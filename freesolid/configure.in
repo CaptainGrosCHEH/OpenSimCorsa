@@ -1,0 +1,46 @@
+dnl Process this file with autoconf to produce a configure script.
+AC_INIT(sample/sample.cpp)
+
+AC_CANONICAL_SYSTEM
+PACKAGE=FreeSOLID
+VERSION=2.1.1
+
+AM_INIT_AUTOMAKE($PACKAGE, $VERSION)
+
+AM_CONFIG_HEADER(include/config.h)
+
+dnl Checks for programs.
+AC_PROG_CXX
+AC_PROG_CC
+AC_PROG_CPP
+AC_PROG_INSTALL
+AC_PROG_RANLIB
+AC_PROG_LIBTOOL
+
+dnl Checks for libraries.
+dnl Replace `main' with a function in -lm:
+AC_CHECK_LIB(m, main)
+dnl Replace `main' with a function in -lqhull:
+AC_CHECK_LIB(qhull, main, s_have_qhull=yes)
+
+if test "X${s_have_qhull}" = Xyes; then
+  QHULL_LIBS="-lqhull"
+else
+  QHULL_LIBS=""
+fi
+AC_SUBST(QHULL_LIBS)
+
+dnl Checks for header files.
+AC_HEADER_STDC
+AC_CHECK_HEADERS(qhull/qhull_a.h)
+AC_CHECK_HEADERS(limits.h)
+
+dnl Checks for typedefs, structures, and compiler characteristics.
+AC_C_CONST
+AC_C_INLINE
+
+dnl Checks for library functions.
+AC_CHECK_FUNCS(sqrt)
+AC_CHECK_FUNCS(fabs)
+
+AC_OUTPUT(doc/Makefile sample/Makefile Makefile libbroad/Makefile libmoto/Makefile libsolid/Makefile)

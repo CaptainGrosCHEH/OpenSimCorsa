@@ -13,3 +13,5 @@ pkginclude_HEADERS = \
 	BP_Endpoint.h \
 	BP_Proxy.h \
 	BP_Scene.h 
+
+EXTRA_DIST = broad.dsp

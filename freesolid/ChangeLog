@@ -1,3 +1,6 @@
+July 16, 2003 steve@borho.org
+    Updated autoconf files to fix several build issues.
+ 
 January 03, 2003 msripada@evl.uic.edu
 	Fixed a bug in Object.cpp at void Object::do_broadphase of a
 	type mismatch bug.

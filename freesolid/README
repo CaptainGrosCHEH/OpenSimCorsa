@@ -78,6 +78,14 @@ The auxiliary C++ classes in `include/3D' may be used for performing 3D
 transformations.  The classes have all their code inlined, so you do not
 need to link a library in order to use them.  
 
+If you've checked out a fresh CVS sandbox, the following steps are
+required to generate a proper 'configure' file.
+
+    aclocal
+    automake -a
+    autoconf
+    autoheader
+
 
 Documentation
 
