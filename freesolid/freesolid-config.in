@@ -40,11 +40,11 @@ while test $# -gt 0; do
       ;;
     --cflags)
 	  includedirs=""
-      echo  $includedirs -I@includedir@/freesolid
+      echo  $includedirs -I@includedir@/FreeSOLID
       ;;
     --libs)
       libdirs=""
-      echo  -L@libdir@ -lfreesolid $libdirs
+      echo  -L@libdir@ -lFreeSOLID $libdirs
       ;;
     *)
       echo "${usage}" 1>&2
