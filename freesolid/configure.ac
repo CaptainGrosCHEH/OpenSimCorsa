@@ -11,7 +11,15 @@ AC_PROG_RANLIB
 AC_PROG_LIBTOOL
 
 # Checks for libraries.
-AC_CHECK_LIB([qhull], [main])
+AC_CHECK_HEADERS(qhull/qhull_a.h)
+AC_CHECK_LIB(qhull, main, s_have_qhull=yes)
+
+if test "X${s_have_qhull}" = Xyes; then
+  QHULL_LIBS="-lqhull"
+else
+  QHULL_LIBS=""
+fi
+AC_SUBST([QHULL_LIBS])
 
 # Checks for header files.
 AC_HEADER_STDC

@@ -31,7 +31,7 @@
 
 #include "MT_Point3.h" 
 
-#include <new.h>
+#include <new>
 
 Object::Object(DtObjectRef obj, ShapePtr shape, BP_SceneHandle broadphase) : 
 	ref(obj), 
@@ -54,8 +54,12 @@ void Object::do_broadphase() {
 	if (m_dirty) {
 		m_dirty = false;
 		bbox = shapePtr->bbox(curr);
-		MT_Point3 lower(bbox.getLower());
-		MT_Point3 upper(bbox.getUpper());
+		Scalar *lower_point = new Scalar[3];
+		Scalar *upper_point = new Scalar[3];
+		lower_point = (bbox.getLower()).getValue();
+		upper_point = (bbox.getUpper()).getValue();
+		MT_Point3 lower(lower_point[0], lower_point[1], lower_point[2]);
+		MT_Point3 upper(upper_point[0], upper_point[1], upper_point[2]);
 		if (m_proxy) {
 			BP_SetBBox(m_proxy, lower, upper);
 		}

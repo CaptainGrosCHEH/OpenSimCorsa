@@ -37,13 +37,13 @@ const Scalar RADS_PER_DEG =  0.01745329251994329547;
 const Scalar TWO_PI =        6.28318530717958623200;
 const Scalar EPSILON =       1.0e-10;
 const Scalar EPSILON2 =      1.0e-20;
-const Scalar INFINITY =      1.0e50;
+const Scalar SOLID_INFINITY =      1.0e50;
 
 
-inline Scalar abs(Scalar x) { return fabs(x); }
 inline Scalar rnd() { return (Scalar(rand()) + 0.5) / (Scalar(RAND_MAX) + 1); }
+inline Scalar sabs(Scalar x) { return x < 0 ? -x : x; }
 inline int    sgn(Scalar x) { return x < 0 ? -1 : x > 0 ? 1 : 0; }
-inline bool   eqz(Scalar x) { return abs(x) <= EPSILON; }
+inline bool   eqz(Scalar x) { return (sabs(x) <= EPSILON); }
 
 inline Scalar min(Scalar x, Scalar y) { return x > y ? y : x; }
 inline Scalar max(Scalar x, Scalar y) { return x < y ? y : x; }

@@ -55,7 +55,7 @@ public:
 
 	void setEmpty() { 
 		center.setValue(0, 0, 0); 
-		extent.setValue(-INFINITY,-INFINITY,-INFINITY);
+		extent.setValue(-SOLID_INFINITY,-SOLID_INFINITY,-SOLID_INFINITY);
 	}
 
 	void include (const Point& p) {

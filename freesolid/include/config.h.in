@@ -7,7 +7,7 @@
 #undef HAVE_FLOAT_H
 
 /* Define if you have the `qhull' library (-lqhull). */
-#undef HAVE_LIBQHULL
+#undef HAVE_QHULL_QHULL_A_H
 
 /* Define if you have the <limits.h> header file. */
 #undef HAVE_LIMITS_H

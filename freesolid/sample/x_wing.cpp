@@ -1,14 +1,14 @@
 
 
 #include <stdio.h>
-#include <fstream.h> //alex
+#include <fstream> //alex
 #include <SOLID/solid.h>
 
 #include <assert.h>
 
 #include <3D/Point.h>
 #include <3D/Quaternion.h>
-#include <vector.h>
+#include <vector>
 
 #define SPACE_SIZE 25
 #define NUM_ITER 10000

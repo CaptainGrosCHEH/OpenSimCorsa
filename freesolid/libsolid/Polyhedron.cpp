@@ -27,15 +27,15 @@
 #include "Polyhedron.h"
 
 #ifdef HAVE_CONFIG_H
-//#include <config.h>
+#include <config.h>
 #endif
 
-#ifdef HAVE_LIBQHULL
-
+#ifdef HAVE_QHULL_A_H
 #include <qhull/qhull_a.h>
 
+
 #include <vector>
-#include <new.h>  
+#include <new>  
 
 typedef std::vector<unsigned int> IndexBuf;
 

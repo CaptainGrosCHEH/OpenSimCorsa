@@ -1,3 +1,16 @@
+January 03, 2003 msripada@evl.uic.edu
+	Fixed a bug in Object.cpp at void Object::do_broadphase of a
+	type mismatch bug.
+	Fixed the names of of some Standard C++ header includes
+	to prevent g++ 3.2.1 from complaining.
+	Lots of minor fixes for all the files in the directory include/3D 
+	to bring the library up to date with g++ 3.2.1 standards.
+	Fixed some header file names in sample/ directory.
+	Added a check for qhull_a.h header file and fixed config.h include 
+	in Polyhedron.cpp.
+	Added a check for qhull library and now depending on its presence
+	the -lqhull switch is added during compilation.
+
 October 19, 2002 gino@dtecta.com 
 	Renamed SOLID to FreeSOLID, in order to avoid confusion with the
 	commercial SOLID at www.libsolid.com.

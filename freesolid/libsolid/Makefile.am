@@ -8,7 +8,7 @@ libsolid_la_SOURCES = \
 
 CPPFLAGS = -DGEN_INLINED
 INCLUDES = -I../libmoto
-LIBS = -lqhull -lm
+LIBS = @QHULL_LIBS@ -lm
 
 pkginclude_HEADERS = \
 	AlgoTable.h \

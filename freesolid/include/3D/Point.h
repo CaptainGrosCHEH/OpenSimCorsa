@@ -33,19 +33,17 @@
 
 class Point : public Vector {
 public:
-	Point() {}
-	explicit Point(const float p[3]) : Vector(p) {} 
-	explicit Point(const double p[3]) : Vector(p) {}
-	Point(Scalar x, Scalar y, Scalar z) : Vector(x, y, z) {}
+  Point() {}
+  Point(const float p[3]) : Vector(p) {} 
+  Point(const double p[3]) : Vector(p) {}
+  Point(Scalar x, Scalar y, Scalar z) : Vector(x, y, z) {}
 
-	operator Scalar *() { return &(*this)[0]; }
+  Point& operator+=(const Vector& v);
+  Point& operator-=(const Vector& v);
+  Point& operator=(const Vector& v);
 
-	Point& operator+=(const Vector& v);
-	Point& operator-=(const Vector& v);
-	Point& operator=(const Vector& v);
-	
-	void setInf(const Point& p);
-	void setSup(const Point& p);
+  void setInf(const Point& p);
+  void setSup(const Point& p);
 };
 
 Point operator+(const Point& p, const Vector& v);

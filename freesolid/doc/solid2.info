@@ -1,4 +1,4 @@
-This is solid2.info, produced by makeinfo version 4.0 from solid2.texi.
+This is solid2.info, produced by makeinfo version 4.2 from solid2.texi.
 
 START-INFO-DIR-ENTRY
 * SOLID: (solid2).      Software Library for Interference Detection.
@@ -51,7 +51,6 @@ GNU LIBRARY GENERAL PUBLIC LICENSE
 **********************************
 
                          Version 2, June 1991
-
      Copyright (C) 1991 Free Software Foundation, Inc.
      59 Temple Place - Suite 330, Boston, MA 02111-1307, USA
      Everyone is permitted to copy and distribute verbatim copies
@@ -152,7 +151,6 @@ works together with the library.
 General Public License rather than by this special one.
 
     TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
-
   0. This License Agreement applies to any software library which
      contains a notice placed by the copyright holder or other
      authorized party saying it may be distributed under the terms of
@@ -1058,11 +1056,11 @@ Eindhoven, The Netherlands.
 Tag Table:
 Node: Top1191
 Node: Copying1738
-Node: Introduction28637
-Node: Installation30693
-Node: Trouble31696
-Node: Usage32063
-Node: Projects48159
-Node: Bugs48460
+Node: Introduction28635
+Node: Installation30691
+Node: Trouble31694
+Node: Usage32061
+Node: Projects48157
+Node: Bugs48458
 
 End Tag Table

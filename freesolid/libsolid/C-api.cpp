@@ -153,7 +153,7 @@ void dtVertexIndices(DtPolyType type,DT_Count cnt,const DT_Index *indices) {
       poly = new Simplex(currentComplex->getBase(), cnt, indices);
       break;
     case DT_POLYGON:
-      poly = new Polygon(currentComplex->getBase(), cnt, indices);
+      poly = new Polygon::Polygon(currentComplex->getBase(), cnt, indices);
       break;
     case DT_POLYHEDRON:
       if (currentComplex->getBase().getPointer()==0) {

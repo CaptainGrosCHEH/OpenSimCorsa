@@ -141,9 +141,9 @@ inline Scalar Matrix::determinant() const {
 }
 
 inline Matrix Matrix::absolute() const {
-  return Matrix(abs(elem[X][X]), abs(elem[X][Y]), abs(elem[X][Z]),
-		abs(elem[Y][X]), abs(elem[Y][Y]), abs(elem[Y][Z]),
-		abs(elem[Z][X]), abs(elem[Z][Y]), abs(elem[Z][Z]));
+  return Matrix(sabs(elem[X][X]), sabs(elem[X][Y]), sabs(elem[X][Z]),
+		sabs(elem[Y][X]), sabs(elem[Y][Y]), sabs(elem[Y][Z]),
+		sabs(elem[Z][X]), sabs(elem[Z][Y]), sabs(elem[Z][Z]));
 }
 
 inline Matrix Matrix::transpose() const {

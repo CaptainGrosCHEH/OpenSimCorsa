@@ -36,16 +36,16 @@ public:
   Quaternion(const float v[4]) : Tuple4(v) {}
   Quaternion(const double v[4]) : Tuple4(v) {}
   Quaternion(Scalar x, Scalar y, Scalar z, Scalar w) : Tuple4(x, y, z, w) {}
-  Quaternion(const Vector& axis, Scalar Angle) { setRotation(axis,Angle); }
+  Quaternion(const Vector& axis, Scalar angle) { setRotation(axis, angle); }
   Quaternion(Scalar yaw, Scalar pitch, Scalar roll) { 
     setEuler(yaw, pitch, roll); 
   }
 
-  void setRotation(const Vector& axis, Scalar Angle) {
+  void setRotation(const Vector& axis, Scalar angle) {
     Scalar d = axis.length();
     assert(!eqz(d));
-    Scalar s = sin(Angle / 2) / d;
-    setValue(axis[X] * s, axis[Y] * s, axis[Z] * s, cos(Angle / 2));
+    Scalar s = sin(angle / 2) / d;
+    setValue(axis[X] * s, axis[Y] * s, axis[Z] * s, cos(angle / 2));
   }
 
   void setEuler(Scalar yaw, Scalar pitch, Scalar roll) {
