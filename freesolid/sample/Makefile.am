@@ -4,9 +4,8 @@ sample_SOURCES = sample.cpp
 x_wing_SOURCES = x_wing.cpp
 teapot_SOURCES = teapot.cpp
 
-CPPFLAGS = -DGEN_INLINED
-INCLUDES = -I../include
+CPPFLAGS = @CPPFLAGS@
 
-LDADD = ../libsolid/libsolid.la ../libbroad/libbroad.la
+LDADD = ../libsolid/libFreeSOLID.la
 
 
