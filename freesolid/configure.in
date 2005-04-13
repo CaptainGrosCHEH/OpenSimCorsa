@@ -19,11 +19,14 @@ AM_CONFIG_HEADER(include/config.h)
 
 dnl Checks for programs.
 AC_LIBTOOL_WIN32_DLL
+AC_LIBTOOL_DLOPEN
 AC_PROG_CXX
 AC_PROG_CC
 AC_PROG_CPP
 AC_PROG_INSTALL
+AC_DISABLE_STATIC
 AC_PROG_LIBTOOL
+
 
 CPPFLAGS="$CPPFLAGS -I../include -I./include -I. -I../libbroad -I../libmoto"
 AC_SUBST(CPPFLAGS)
@@ -87,7 +90,17 @@ dnl Checks for library functions.
 AC_CHECK_FUNCS(sqrt)
 AC_CHECK_FUNCS(fabs)
 
-AC_OUTPUT(doc/Makefile sample/Makefile Makefile libbroad/Makefile libmoto/Makefile libsolid/Makefile freesolid-config)
+AC_OUTPUT([
+ qhull/Makefile
+ qhull/src/Makefile
+ doc/Makefile
+ sample/Makefile
+ Makefile
+ libbroad/Makefile
+ libmoto/Makefile
+ libsolid/Makefile
+ freesolid-config
+ ])
 
 dnl Print some useful information
 echo "Configuration:"

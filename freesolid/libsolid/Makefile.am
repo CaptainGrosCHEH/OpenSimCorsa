@@ -19,25 +19,14 @@ libFreeSOLID_la_SOURCES = \
 	../libmoto/MT_Vector3.cpp \
 	../libmoto/MT_Vector4.cpp
 
-libFreeSOLID_la_LDFLAGS = -no-undefined -version-info @FREESOLID_CURRENT@:@FREESOLID_REVISION@:@FREESOLID_AGE@ -release @VERSION@
+libFreeSOLID_la_LDFLAGS = -version-info @FREESOLID_CURRENT@:@FREESOLID_REVISION@:@FREESOLID_AGE@ -release @VERSION@
 
-AM_CPPFLAGS = @CPPFLAGS@
+AM_CPPFLAGS =  @CPPFLAGS@
 LIBS = -lm
 
 if QHULL
-AM_CPPFLAGS+= -I../qhull/src
-libFreeSOLID_la_SOURCES+=	../qhull/src/user.c \
-				../qhull/src/global.c \
-				../qhull/src/stat.c \
-				../qhull/src/io.c \
-				../qhull/src/geom2.c \
-				../qhull/src/poly2.c \
-			       	../qhull/src/merge.c \
-				../qhull/src/qhull.c \
-				../qhull/src/geom.c \
-				../qhull/src/poly.c \
-				../qhull/src/qset.c \
-				../qhull/src/mem.c
+libFreeSOLID_la_LDFLAGS+= -L../qhull/src -lqhull
+libFreeSOLID_la_CPPFLAGS= -I../qhull/src
 endif
 
 pkginclude_HEADERS = \
