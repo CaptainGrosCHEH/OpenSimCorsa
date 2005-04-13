@@ -30,8 +30,8 @@
 #include <config.h>
 #endif
 
-#ifdef HAVE_QHULL_A_H
-#include <qhull/qhull_a.h>
+#ifdef USE_QHULL
+#include "qhull_a.h"
 
 
 #include <vector>

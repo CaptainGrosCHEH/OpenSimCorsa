@@ -135,7 +135,6 @@ main() {
   dtDeleteObject(&object1);
   dtDeleteObject(&object2);
   dtDeleteShape(shape);
-
   return 0;
 }
 
