@@ -5,8 +5,6 @@ x_wing_SOURCES = x_wing.cpp
 teapot_SOURCES = teapot.cpp
 torus_SOURCES = torus.cpp
 
-CPPFLAGS = @CPPFLAGS@
-
 sample_LDADD = ../libsolid/libFreeSOLID.la
 x_wing_LDADD = ../libsolid/libFreeSOLID.la
 teapot_LDADD = ../libsolid/libFreeSOLID.la

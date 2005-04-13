@@ -19,7 +19,7 @@ libFreeSOLID_la_SOURCES = \
 	../libmoto/MT_Vector3.cpp \
 	../libmoto/MT_Vector4.cpp
 
-libFreeSOLID_la_LDFLAGS = -version-info @FREESOLID_CURRENT@:@FREESOLID_REVISION@:@FREESOLID_AGE@ -release @VERSION@
+libFreeSOLID_la_LDFLAGS = -no-undefined -version-info @FREESOLID_CURRENT@:@FREESOLID_REVISION@:@FREESOLID_AGE@ -release @VERSION@
 
 AM_CPPFLAGS =  @CPPFLAGS@
 LIBS = -lm
