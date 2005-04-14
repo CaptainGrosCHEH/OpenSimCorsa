@@ -20,6 +20,8 @@
 #endif
 */
 
+#define DECLSPEC
+
 #define DT_DECLARE_HANDLE(name) typedef struct name##__ { int unused; } *name
     
 typedef unsigned int  DT_Index;
