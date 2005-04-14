@@ -39,6 +39,8 @@ AC_SUBST(SDL_CFLAGS)
 AC_SUBST(SDL_LIBS)
 AC_MSG_RESULT([$found_sdl])
 
+TOPDIR=`cd $srcdir;pwd`
+AC_SUBST(TOPDIR)
 
 dnl Check for OpenGL
 AC_CHECK_HEADERS(GL/gl.h GL/glu.h GL/glext.h,,,

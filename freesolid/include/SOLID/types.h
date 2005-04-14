@@ -10,17 +10,17 @@
 
 /*
 #if defined(DLL_EXPORT) && defined(WIN32)
-#define DECLSPEC __declspec( dllexport )
+#define DLL __declspec( dllexport )
 #else 
 #if defined(WIN32)
-#define DECLSPEC __declspec( dllimport )
+#define DLL __declspec( dllimport )
 #else
-#define DECLSPEC
+#define DLL
 #endif
 #endif
 */
 
-#define DECLSPEC
+#define DLL
 
 #define DT_DECLARE_HANDLE(name) typedef struct name##__ { int unused; } *name
     

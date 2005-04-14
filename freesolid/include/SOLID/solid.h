@@ -65,77 +65,77 @@ typedef void (*DtResponse)(
 
 /* Shape definition */
 
-extern DECLSPEC DtShapeRef dtBox(DT_Scalar x, DT_Scalar y, DT_Scalar z);
-extern DECLSPEC DtShapeRef dtCone(DT_Scalar radius, DT_Scalar height);
-extern DECLSPEC DtShapeRef dtCylinder(DT_Scalar radius, DT_Scalar height);
-extern DECLSPEC DtShapeRef dtSphere(DT_Scalar radius);
+extern DLL DtShapeRef dtBox(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+extern DLL DtShapeRef dtCone(DT_Scalar radius, DT_Scalar height);
+extern DLL DtShapeRef dtCylinder(DT_Scalar radius, DT_Scalar height);
+extern DLL DtShapeRef dtSphere(DT_Scalar radius);
 
-extern DECLSPEC DtShapeRef dtNewComplexShape();
-extern DECLSPEC void dtEndComplexShape();
+extern DLL DtShapeRef dtNewComplexShape();
+extern DLL void dtEndComplexShape();
 
-extern DECLSPEC void dtBegin(DtPolyType type);
-extern DECLSPEC void dtEnd();
+extern DLL void dtBegin(DtPolyType type);
+extern DLL void dtEnd();
 
-extern DECLSPEC void dtVertex(DT_Scalar x, DT_Scalar y, DT_Scalar z);
-extern DECLSPEC void dtVertexBase(const void *base);
-extern DECLSPEC void dtVertexIndex(DT_Index index);
-extern DECLSPEC void dtVertexIndices(DtPolyType type, DT_Count count, 
+extern DLL void dtVertex(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+extern DLL void dtVertexBase(const void *base);
+extern DLL void dtVertexIndex(DT_Index index);
+extern DLL void dtVertexIndices(DtPolyType type, DT_Count count, 
 			    const DT_Index *indices);
-extern DECLSPEC void dtVertexRange(DtPolyType type, DT_Index first, DT_Count count); 
+extern DLL void dtVertexRange(DtPolyType type, DT_Index first, DT_Count count); 
 
-extern DECLSPEC void dtChangeVertexBase(DtShapeRef shape, const void *base);
+extern DLL void dtChangeVertexBase(DtShapeRef shape, const void *base);
 
-extern DECLSPEC void dtDeleteShape(DtShapeRef shape);
+extern DLL void dtDeleteShape(DtShapeRef shape);
 
 
 /* Object  */
 
-extern DECLSPEC void dtCreateObject(DtObjectRef object, DtShapeRef shape); 
-extern DECLSPEC void dtDeleteObject(DtObjectRef object);
-extern DECLSPEC void dtSelectObject(DtObjectRef object);
+extern DLL void dtCreateObject(DtObjectRef object, DtShapeRef shape); 
+extern DLL void dtDeleteObject(DtObjectRef object);
+extern DLL void dtSelectObject(DtObjectRef object);
 
-extern DECLSPEC void dtLoadIdentity();
+extern DLL void dtLoadIdentity();
 
-extern DECLSPEC void dtLoadMatrixf(const float *m);
-extern DECLSPEC void dtLoadMatrixd(const double *m);
+extern DLL void dtLoadMatrixf(const float *m);
+extern DLL void dtLoadMatrixd(const double *m);
 
-extern DECLSPEC void dtMultMatrixf(const float *m);
-extern DECLSPEC void dtMultMatrixd(const double *m);
+extern DLL void dtMultMatrixf(const float *m);
+extern DLL void dtMultMatrixd(const double *m);
 
-extern DECLSPEC void dtTranslate(DT_Scalar x, DT_Scalar y, DT_Scalar z);
-extern DECLSPEC void dtRotate(DT_Scalar x, DT_Scalar y, DT_Scalar z, DT_Scalar w);
-extern DECLSPEC void dtScale(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+extern DLL void dtTranslate(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+extern DLL void dtRotate(DT_Scalar x, DT_Scalar y, DT_Scalar z, DT_Scalar w);
+extern DLL void dtScale(DT_Scalar x, DT_Scalar y, DT_Scalar z);
 
 
 /* Response */
 
-extern DECLSPEC void dtSetDefaultResponse(DtResponse response, DtResponseType type, 
+extern DLL void dtSetDefaultResponse(DtResponse response, DtResponseType type, 
 				 void *client_data);
 
-extern DECLSPEC void dtClearDefaultResponse();
+extern DLL void dtClearDefaultResponse();
 
-extern DECLSPEC void dtSetObjectResponse(DtObjectRef object, DtResponse response, 
+extern DLL void dtSetObjectResponse(DtObjectRef object, DtResponse response, 
 				DtResponseType type, void *client_data);
-extern DECLSPEC void dtClearObjectResponse(DtObjectRef object);
-extern DECLSPEC void dtResetObjectResponse(DtObjectRef object);
+extern DLL void dtClearObjectResponse(DtObjectRef object);
+extern DLL void dtResetObjectResponse(DtObjectRef object);
 
-extern DECLSPEC void dtSetPairResponse(DtObjectRef object1, DtObjectRef object2, 
+extern DLL void dtSetPairResponse(DtObjectRef object1, DtObjectRef object2, 
 			      DtResponse response, DtResponseType type, 
 			      void *client_data);
-extern DECLSPEC void dtClearPairResponse(DtObjectRef object1, DtObjectRef object2);
-extern DECLSPEC void dtResetPairResponse(DtObjectRef object1, DtObjectRef object2);
+extern DLL void dtClearPairResponse(DtObjectRef object1, DtObjectRef object2);
+extern DLL void dtResetPairResponse(DtObjectRef object1, DtObjectRef object2);
 
 
 /* Global */
 
-extern DECLSPEC DT_Count dtTest();
-extern DECLSPEC void dtTestObjects(DtObjectRef object1, DtObjectRef object2);
-extern DECLSPEC void dtProceed();
+extern DLL DT_Count dtTest();
+extern DLL void dtTestObjects(DtObjectRef object1, DtObjectRef object2);
+extern DLL void dtProceed();
 
-extern DECLSPEC void dtEnableCaching();
-extern DECLSPEC void dtDisableCaching();
+extern DLL void dtEnableCaching();
+extern DLL void dtDisableCaching();
 
-extern DECLSPEC void dtSetTolerance(DT_Scalar tol);
+extern DLL void dtSetTolerance(DT_Scalar tol);
 
 #ifdef __cplusplus
 }

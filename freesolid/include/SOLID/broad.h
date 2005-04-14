@@ -21,19 +21,19 @@ typedef void (*BP_Callback)(void *client_data,
                             void *object1,
                             void *object2);
 
- DECLSPEC BP_SceneHandle BP_CreateScene(void *client_data,
+ DLL BP_SceneHandle BP_CreateScene(void *client_data,
 								 			 BP_Callback beginOverlap,
 											 BP_Callback endOverlap);
  
- DECLSPEC void           BP_DeleteScene(BP_SceneHandle scene);
+ DLL void           BP_DeleteScene(BP_SceneHandle scene);
 	
- DECLSPEC BP_ProxyHandle BP_CreateProxy(BP_SceneHandle scene, void *object,
+ DLL BP_ProxyHandle BP_CreateProxy(BP_SceneHandle scene, void *object,
 									 const DT_Vector3 min, const DT_Vector3 max);
 
- DECLSPEC void           BP_DeleteProxy(BP_SceneHandle scene, 
+ DLL void           BP_DeleteProxy(BP_SceneHandle scene, 
 									 BP_ProxyHandle proxy);
 
- DECLSPEC void BP_SetBBox(BP_ProxyHandle proxy, const DT_Vector3 min, const DT_Vector3 max);
+ DLL void BP_SetBBox(BP_ProxyHandle proxy, const DT_Vector3 min, const DT_Vector3 max);
 
 #ifdef __cplusplus
 }
