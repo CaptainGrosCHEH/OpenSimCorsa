@@ -93,8 +93,6 @@ AC_CHECK_FUNCS(sqrt)
 AC_CHECK_FUNCS(fabs)
 
 AC_OUTPUT([
- qhull/Makefile
- qhull/src/Makefile
  doc/Makefile
  sample/Makefile
  Makefile

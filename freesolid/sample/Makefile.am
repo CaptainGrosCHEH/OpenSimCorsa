@@ -5,9 +5,8 @@ x_wing_SOURCES = x_wing.cpp
 teapot_SOURCES = teapot.cpp
 torus_SOURCES = torus.cpp
 
-sample_LDADD = ../libsolid/libFreeSOLID.la
-x_wing_LDADD = ../libsolid/libFreeSOLID.la
-teapot_LDADD = ../libsolid/libFreeSOLID.la
-torus_LDADD = ../libsolid/libFreeSOLID.la
-torus_LDFLAGS = @SDL_LIBS@ @GL_LIBS@
+sample_LDFLAGS = -L@TOPDIR@/libsolid -lFreeSOLID
+x_wing_LDFLAGS = -L@TOPDIR@/libsolid -lFreeSOLID
+teapot_LDFLAGS = -L@TOPDIR@/libsolid -lFreeSOLID
+torus_LDFLAGS = @SDL_LIBS@ @GL_LIBS@ -L@TOPDIR@/libsolid -lFreeSOLID
 torus_CPPFLAGS = -ggdb @SDL_CFLAGS@

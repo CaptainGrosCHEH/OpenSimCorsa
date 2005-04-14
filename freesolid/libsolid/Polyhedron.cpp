@@ -31,8 +31,10 @@
 #endif
 
 #ifdef USE_QHULL
+extern "C"
+{
 #include "qhull_a.h"
-
+}
 
 #include <vector>
 #include <new>  
