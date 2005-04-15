@@ -119,23 +119,17 @@ int main(int argc, char *argv[])
 	//glColor3f(1.0f,1.0f,1.0f);
 
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-      glLoadIdentity(); // reset current model view matrix
+      glLoadIdentity(); 
       glTranslatef(-10.0f,0.0f,-80.0f);
-      //glPushMatrix();
-      //glTranslatef(-10.0f,0.0f,0.0f);
       glRotatef(fTorus1Rotation,0.0f,1.0f,0.0f);
       DrawTorus();
-      //glPopMatrix();
 
-      glLoadIdentity(); // reset current model view matrix
+      glLoadIdentity(); 
       glTranslatef(10.0f,0.0f,-80.0f);
-      //glPushMatrix();
-      //glTranslatef(10.0f,0.0f,0.0f);
       glRotatef(fTorus2Rotation,0.0f,1.0f,0.0f);
       DrawTorus();
-      //glPopMatrix();
 
-      SDL_GL_SwapBuffers(); // finally we swap our buffers
+      SDL_GL_SwapBuffers();
     } 
   dtDeleteObject(&object1);
   dtDeleteObject(&object2);
