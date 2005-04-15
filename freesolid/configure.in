@@ -99,6 +99,9 @@ AC_OUTPUT([
  libbroad/Makefile
  libmoto/Makefile
  libsolid/Makefile
+ include/Makefile
+ include/3D/Makefile
+ include/SOLID/Makefile
  freesolid-config
  ])
 
