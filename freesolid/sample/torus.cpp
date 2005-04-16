@@ -8,18 +8,19 @@
 #define USE_QUADS
 
 typedef struct MyObject {
-  int id;
+  int id;  
 } MyObject; 
 
-float fColor = 1.0f;
-
+GLfloat LightAmbient[]= { 0.5f, 0.5f, 0.5f, 1.0f };
+GLfloat LightDiffuse[]= { 1.0f, 1.0f, 1.0f, 1.0f };
+GLfloat LightPosition[]= { 0.0f, 0.0f, 200.0f, 100.0f };
 
 /* ARGSUSED */
 void collide1(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 	      const DtCollData *coll_data) 
 {
   fprintf(stdout, "Collision Detected\n"); fflush(stdout);
-  fColor = 0.0;
+  glColor3f(0.125f,1.0f,0.125f);
 }
 
 /* ARGSUSED */
@@ -41,6 +42,8 @@ int main(int argc, char *argv[])
 {
   float fTorus1Rotation = 0.0f;
   float fTorus2Rotation = 0.0f;
+  float offset=0;
+  float speed=0.5f;
   Quaternion q1,q2;
   if(SDL_Init(SDL_INIT_VIDEO)<0) // try to initialize Video System
     {
@@ -73,6 +76,12 @@ int main(int argc, char *argv[])
   glEnable(GL_DEPTH_TEST); // Enables Depth Testing
   glDepthFunc(GL_LEQUAL); // Type of depth test
   glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST); // Use really nice perspective calculations
+
+  //glLightfv(GL_LIGHT1, GL_AMBIENT, LightAmbient);
+  //glLightfv(GL_LIGHT1, GL_DIFFUSE, LightDiffuse);
+  //glLightfv(GL_LIGHT1, GL_POSITION,LightPosition);
+  //glEnable(GL_LIGHT1);
+  //glEnable(GL_LIGHTING);
   
   bool bRunning = true;
   SDL_Event event;
@@ -92,42 +101,36 @@ int main(int argc, char *argv[])
 	      break;
 	    }
 	}
-      fColor = 1.0;
-      if(fTorus1Rotation>360.0f) 
-	fTorus1Rotation=0.0f;
-      else 
-	fTorus1Rotation+=1.0f;
-      if(fTorus2Rotation>360.0f) 
-	fTorus2Rotation=0.0f;
-      else 
-	fTorus2Rotation+=2.0f;
+      if(offset>30.0f) speed = -0.5f;
+      else if(offset<-30.0f) speed = 0.5f;
 
+      offset+=speed;
       dtSelectObject(&object1);
-      dtLoadIdentity();
-      dtTranslate(-10.0f,0.0f,-80.0f);
-      q1.setRotation(Vector(0.0f,1.0f,0.0f),fTorus1Rotation);
+      dtLoadIdentity();      
+      dtTranslate(offset,0.0f,-80.0f);
+      q1.setRotation(Vector(1.0f,0.0f,0.0f),90);
       dtRotate(q1[X], q1[Y], q1[Z], q1[W]);
+
       dtSelectObject(&object2);
       dtLoadIdentity();
-      dtTranslate(10.0f,0.0f,-80.0f);      
-      q2.setRotation(Vector(0.0f,1.0f,0.0f),fTorus2Rotation);
-      dtRotate(q2[X], q2[Y], q2[Z], q2[W]);
+      dtTranslate(0.0f,0.0f,-80.0f);      
+      //q2.setRotation(Vector(0.0f,1.0f,-80.0f),fTorus2Rotation);
+      //dtRotate(q2[X], q2[Y], q2[Z], q2[W]);
+
       dtTest();
-      //if(dtTest())
-	glColor3f(1.0f,fColor,fColor);
-	//else
-	//glColor3f(1.0f,1.0f,1.0f);
 
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
       glLoadIdentity(); 
-      glTranslatef(-10.0f,0.0f,-80.0f);
-      glRotatef(fTorus1Rotation,0.0f,1.0f,0.0f);
+      glTranslatef(offset,0.0f,-80.0f);
+      glRotatef(90,1.0f,0.0f,0.0f);
       DrawTorus();
 
       glLoadIdentity(); 
-      glTranslatef(10.0f,0.0f,-80.0f);
-      glRotatef(fTorus2Rotation,0.0f,1.0f,0.0f);
+      glTranslatef(0.0f,0.0f,-80.0f);
+      //glRotatef(fTorus2Rotation,0.0f,1.0f,0.0f);
       DrawTorus();
+      glColor3f(1.0f,1.0f,1.0f);
+      fprintf(stdout, "Color set to white\n"); fflush(stdout);
 
       SDL_GL_SwapBuffers();
     } 
@@ -199,7 +202,7 @@ void CreateObjects()
   double a = 10; 
   double b = 2; 
 
-  fprintf(stderr, "Loading a torus with a major radius of %d and a minor radius of %d%,\n", (int)a, (int)b); 
+  fprintf(stdout, "Loading a torus with a major radius of %d and a minor radius of %d%,\n", (int)a, (int)b); 
   
   const int n1 = 50;
   const int n2 = 50;
