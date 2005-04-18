@@ -31,7 +31,7 @@
 extern "C" {
 #endif
 
-#include "SOLID/types.h"
+#include "types.h"
 
 typedef void *DtObjectRef;
 DT_DECLARE_HANDLE(DtShapeRef);
