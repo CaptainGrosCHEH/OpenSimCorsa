@@ -19,7 +19,6 @@ GLfloat LightPosition[]= { 0.0f, 0.0f, 200.0f, 100.0f };
 void collide1(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 	      const DtCollData *coll_data) 
 {
-  fprintf(stdout, "Collision Detected\n"); fflush(stdout);
   glColor3f(0.125f,1.0f,0.125f);
 }
 
@@ -57,7 +56,7 @@ int main(int argc, char *argv[])
   SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 ); // Set depth frame buffer size
   SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER,1); // Tell SDL we want Double buffering
   
-  if(SDL_SetVideoMode(800,600,0,SDL_OPENGL|SDL_FULLSCREEN) == 0 )
+  if(SDL_SetVideoMode(800,600,0,SDL_OPENGL) == 0 )
     {
       fprintf(stderr, "Video mode set failed: %s\n",SDL_GetError()); // why did it failed?
       SDL_Quit(); // Release whatever SDL grabbed during SDL_Init
@@ -130,7 +129,6 @@ int main(int argc, char *argv[])
       //glRotatef(fTorus2Rotation,0.0f,1.0f,0.0f);
       DrawTorus();
       glColor3f(1.0f,1.0f,1.0f);
-      fprintf(stdout, "Color set to white\n"); fflush(stdout);
 
       SDL_GL_SwapBuffers();
     } 
@@ -257,7 +255,7 @@ void CreateObjects()
   fprintf(stdout, "done.\n");
   fprintf(stdout, "Building hierarchy..."); fflush(stderr);
   dtEndComplexShape();
-  fprintf(stderr, "done.\n");
+  fprintf(stdout, "done.\n");
  
   dtCreateObject(&object1, shape); 
   dtCreateObject(&object2, shape); 
