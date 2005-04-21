@@ -10,12 +10,12 @@
 
 
 #if defined(DLL_EXPORT) && defined(WIN32)
-#define DLL __declspec( dllexport )
+#define FREESOLID_DLL __declspec( dllexport )
 #else 
 #if defined(WIN32)
-#define DLL __declspec( dllimport )
+#define FREESOLID_DLL __declspec( dllimport )
 #else
-#define DLL
+#define FREESOLID_DLL
 #endif
 #endif
 
