@@ -28,12 +28,13 @@ void MT_Transform::setValue(const float *m) {
     m_type = AFFINE;
 }
 
-void MT_Transform::setValue(const double *m) {
+// Saved for later
+/*void MT_Transform::setValue(const double *m) {
     m_basis.setValue(m);
     m_origin.setValue(&m[12]);
     m_type = AFFINE;
 }
-
+*/
 void MT_Transform::getValue(float *m) const {
     m_basis.getValue(m);
     m_origin.getValue(&m[12]);

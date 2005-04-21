@@ -113,7 +113,7 @@ void dtEndComplexShape() {
     currentComplex->setBase(ptr,true);
     pointBuf.erase(pointBuf.begin(),pointBuf.end());
   }
-  currentComplex->finish(polyList.size(),&polyList[0]);
+  currentComplex->finish(int(polyList.size()),&polyList[0]);
   polyList.erase(polyList.begin(), polyList.end());
   complexList.push_back(currentComplex);
   currentComplex = 0;
@@ -123,14 +123,15 @@ void dtBegin(DtPolyType type) {
   currentType = type;
 }
 
-void dtEnd() {
-  dtVertexIndices(currentType,indexBuf.size(),&indexBuf[0]);
+void dtEnd() 
+{
+  dtVertexIndices(currentType,int(indexBuf.size()),&indexBuf[0]);
   indexBuf.erase(indexBuf.begin(),indexBuf.end());
 }
 
 void dtVertex(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
   Point p(x,y,z);
-  int i = pointBuf.size()-20;
+  int i = int(pointBuf.size())-20;
   if (i < 0) i = 0;
   while (i < (int)pointBuf.size() && !(pointBuf[i] == p)) ++i;
   if (i == (int)pointBuf.size()) pointBuf.push_back(p);
@@ -240,18 +241,22 @@ void dtLoadMatrixf(const float *m) {
   if (currentObject) currentObject->setMatrix(m);
 }
 
+// Saved for later
+/*
 void dtLoadMatrixd(const double *m) { 
   if (currentObject) currentObject->setMatrix(m);
 }
+*/
 
 void dtMultMatrixf(const float *m) { 
   if (currentObject) currentObject->multMatrix(m);
 }
 
-void dtMultMatrixd(const double *m) { 
+// Saved for later
+/*void dtMultMatrixd(const double *m) { 
   if (currentObject) currentObject->multMatrix(m);
 }
-
+*/
 // Response
 
 void dtSetDefaultResponse(DtResponse response, DtResponseType type,

@@ -34,7 +34,8 @@ class Quaternion : public Tuple4 {
 public:
   Quaternion() {}
   Quaternion(const float v[4]) : Tuple4(v) {}
-  Quaternion(const double v[4]) : Tuple4(v) {}
+  // Saved for later
+  //  Quaternion(const double v[4]) : Tuple4(v) {}
   Quaternion(Scalar x, Scalar y, Scalar z, Scalar w) : Tuple4(x, y, z, w) {}
   Quaternion(const Vector& axis, Scalar angle) { setRotation(axis, angle); }
   Quaternion(Scalar yaw, Scalar pitch, Scalar roll) { 

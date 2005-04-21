@@ -19,7 +19,8 @@ class MT_Point2 : public MT_Vector2 {
 public:
     MT_Point2() {}
     explicit MT_Point2(const float *v) : MT_Vector2(v) {} 
-    explicit MT_Point2(const double *v) : MT_Vector2(v) {}
+// Saved for later
+//    explicit MT_Point2(const double *v) : MT_Vector2(v) {}
     MT_Point2(MT_Scalar x, MT_Scalar y) : MT_Vector2(x, y) {}
 
     MT_Point2& operator+=(const MT_Vector2& v);

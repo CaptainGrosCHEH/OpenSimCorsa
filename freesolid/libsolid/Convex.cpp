@@ -28,8 +28,12 @@
 #include "BBox.h"
 #include "Transform.h"
 
+Scalar rel_error = 1e-6f; // relative error in the computed distance
+Scalar abs_error = 1e-10f; // absolute error if the distance is almost zero
+/*
 Scalar rel_error = 1e-6; // relative error in the computed distance
 Scalar abs_error = 1e-10; // absolute error if the distance is almost zero
+*/
 
 BBox Convex::bbox(const Transform& t) const {
   Point mini(t.getOrigin()[X] + 

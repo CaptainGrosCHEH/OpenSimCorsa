@@ -20,7 +20,8 @@ class MT_Tuple2 {
 public:
     MT_Tuple2() {}
     explicit MT_Tuple2(const float *v) { setValue(v); }
-    explicit MT_Tuple2(const double *v) { setValue(v); }
+  // Saved for later
+  //    explicit MT_Tuple2(const double *v) { setValue(v); }
     MT_Tuple2(MT_Scalar x, MT_Scalar y) { setValue(x, y); }
     
     MT_Scalar&       operator[](int i)       { return m_co[i]; }
@@ -53,10 +54,12 @@ public:
         m_co[0] = v[0]; m_co[1] = v[1];
     }
     
+  // Saved for later
+  /*
     void setValue(const double *v) {
         m_co[0] = v[0]; m_co[1] = v[1];
     }
-    
+  */
     void setValue(MT_Scalar x, MT_Scalar y) {
         m_co[0] = x; m_co[1] = y; 
     }

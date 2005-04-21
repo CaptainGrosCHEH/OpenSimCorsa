@@ -33,7 +33,8 @@ class Vector : public Tuple3 {
 public:
   Vector() {}
   Vector(const float v[3]) : Tuple3(v) {}
-  Vector(const double v[3]) : Tuple3(v) {}
+//  Saved for double later
+//  Vector(const double v[3]) : Tuple3(v) {}
   Vector(Scalar x, Scalar y, Scalar z) : Tuple3(x, y, z) {}
   
   Vector& operator+=(const Vector& v);

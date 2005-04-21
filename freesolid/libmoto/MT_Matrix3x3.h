@@ -26,7 +26,8 @@ public:
 
     MT_Matrix3x3() {}
     explicit MT_Matrix3x3(const float *m) { setValue(m); }
-    explicit MT_Matrix3x3(const double *m) { setValue(m); }
+// Saved for later
+//    explicit MT_Matrix3x3(const double *m) { setValue(m); }
     explicit MT_Matrix3x3(const MT_Quaternion& q) { setRotation(q); }
     
 	MT_Matrix3x3(const MT_Quaternion& q, const MT_Vector3& s) { 
@@ -57,12 +58,13 @@ public:
         m_el[0][2] = *m++; m_el[1][2] = *m++; m_el[2][2] = *m;
     }
 
-    void setValue(const double *m) {
+// Saved for later
+/*    void setValue(const double *m) {
         m_el[0][0] = *m++; m_el[1][0] = *m++; m_el[2][0] = *m++; m++;
         m_el[0][1] = *m++; m_el[1][1] = *m++; m_el[2][1] = *m++; m++;
         m_el[0][2] = *m++; m_el[1][2] = *m++; m_el[2][2] = *m;
     }
-
+*/
     void setValue(MT_Scalar xx, MT_Scalar xy, MT_Scalar xz, 
                   MT_Scalar yx, MT_Scalar yy, MT_Scalar yz, 
                   MT_Scalar zx, MT_Scalar zy, MT_Scalar zz) {

@@ -31,12 +31,14 @@ void Transform::setValue(const float m[16]) {
   origin.setValue(&m[12]);
   type = AFFINE;
 }
-
+// Saved for later
+/*
 void Transform::setValue(const double m[16]) {
   basis.setValue(m);
   origin.setValue(&m[12]);
   type = AFFINE;
 }
+*/
 
 Transform& Transform::operator*=(const Transform& t) {
   origin += basis * t.origin;

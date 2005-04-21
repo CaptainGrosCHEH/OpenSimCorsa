@@ -20,7 +20,8 @@ class MT_Vector2 : public MT_Tuple2 {
 public:
     MT_Vector2() {}
     explicit MT_Vector2(const float *v) : MT_Tuple2(v) {}
-    explicit MT_Vector2(const double *v) : MT_Tuple2(v) {}
+  // Saved for later
+  //    explicit MT_Vector2(const double *v) : MT_Tuple2(v) {}
     MT_Vector2(MT_Scalar x, MT_Scalar y) : MT_Tuple2(x, y) {}
   
     MT_Vector2& operator+=(const MT_Vector2& v);

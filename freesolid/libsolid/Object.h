@@ -64,20 +64,22 @@ public:
 		curr.setValue(v); 
 		m_dirty = true;
 	}
-	void setMatrix(const double v[16]) { 
+// Saved for later
+/*	void setMatrix(const double v[16]) { 
 		curr.setValue(v); 
 		m_dirty = true;
 	}
-	
+*/	
 	void multMatrix(const float v[16]) { 
 		curr *= Transform(v);
 		m_dirty = true;
 	}
-	void multMatrix(const double v[16]) { 
+// Saved for later
+/*	void multMatrix(const double v[16]) { 
 		curr *= Transform(v);
 		m_dirty = true;
 	}
-	
+*/	
 	Transform curr;
 	Transform prev;
 	DtObjectRef ref;

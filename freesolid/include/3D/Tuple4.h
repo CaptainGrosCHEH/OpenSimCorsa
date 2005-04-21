@@ -38,7 +38,8 @@ class Tuple4 {
 public:
   Tuple4() {}
   Tuple4(const float v[4]) { setValue(v); }
-  Tuple4(const double v[4]) { setValue(v); }
+  // Saved for later
+  //  Tuple4(const double v[4]) { setValue(v); }
   Tuple4(Scalar x, Scalar y, Scalar z, Scalar w) { setValue(x, y, z, w); }
   
   Scalar&       operator[](int i)       { return comp[i]; }
@@ -50,11 +51,12 @@ public:
   void setValue(const float v[4]) {
     comp[X] = v[X]; comp[Y] = v[Y]; comp[Z] = v[Z]; comp[W] = v[W];
   }
-  
+  // Saved for later
+  /*
   void setValue(const double v[4]) {
     comp[X] = v[X]; comp[Y] = v[Y]; comp[Z] = v[Z]; comp[W] = v[W];
   }
-  
+  */
   void setValue(Scalar x, Scalar y, Scalar z, Scalar w) {
     comp[X] = x; comp[Y] = y; comp[Z] = z; comp[W] = w;
   }

@@ -38,7 +38,8 @@ class Matrix {
 public:
   Matrix() {}
   Matrix(const float *m) { setValue(m); }
-  Matrix(const double *m) { setValue(m); }
+  // Saved for later
+  //  Matrix(const double *m) { setValue(m); }
   Matrix(const Quaternion& q) { setRotation(q); }
   Matrix(Scalar x, Scalar y, Scalar z) { setScaling(x, y, z); }
   Matrix(Scalar xx, Scalar xy, Scalar xz,
@@ -59,12 +60,14 @@ public:
     elem[X][Z] = *m++; elem[Y][Z] = *m++; elem[Z][Z] = *m;
   }
 
+  // Saved for later
+  /*
   void setValue(const double *m) {
     elem[X][X] = *m++; elem[Y][X] = *m++; elem[Z][X] = *m++; m++;
     elem[X][Y] = *m++; elem[Y][Y] = *m++; elem[Z][Y] = *m++; m++;
     elem[X][Z] = *m++; elem[Y][Z] = *m++; elem[Z][Z] = *m;
   }
-
+*/
   void setValue(Scalar xx, Scalar xy, Scalar xz, 
 		Scalar yx, Scalar yy, Scalar yz, 
 		Scalar zx, Scalar zy, Scalar zz) {

@@ -74,16 +74,19 @@ Polyhedron::Polyhedron(const VertexBase& b, int c, const unsigned int v[]) :
   FORALLfacets {
     setT *vertices = qh_facet3vertex(facet);
     FOREACHvertex_(vertices) facetIndices.push_back(qh_pointid(vertex->point));
-    for (int i = 0, j = facetIndices.size()-1; 
-	 i < facetIndices.size(); j = i++)
+	size_t facetIndiceCount = facetIndices.size();
+    for (size_t i = 0, j = facetIndiceCount-1; 
+	 i < facetIndiceCount; j = i++)
+	{
       indexBuf[facetIndices[j]].push_back(facetIndices[i]);
+	}
     facetIndices.erase(facetIndices.begin(), facetIndices.end());
   }
 
   cobound = new IndexArray[numVerts()];
   for (i = 0; i < numVerts(); ++i) 
-    if (indexBuf[i].size())
-      new(&cobound[i]) IndexArray(indexBuf[i].size(), &indexBuf[i][0]);
+    if (indexBuf[i].size()>0)
+      new(&cobound[i]) IndexArray(int(indexBuf[i].size()), &indexBuf[i][0]);
 
   curr_vertex = 0;
   while (indexBuf[curr_vertex].size() == 0) ++curr_vertex;

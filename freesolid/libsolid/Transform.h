@@ -34,7 +34,8 @@ class Transform {
 public:
   Transform() {}
   Transform(const float m[16]) { setValue(m); }
-  Transform(const double m[16]) { setValue(m); }
+// Saved for later
+//  Transform(const double m[16]) { setValue(m); }
  
   Point operator()(const Point& p) const {
     return Point(dot(basis[X], p) + origin[X], 
@@ -46,7 +47,8 @@ public:
   const Point& getOrigin() const { return origin; }
 
   void setValue(const float m[16]);
-  void setValue(const double m[16]);
+// Saved for later
+//  void setValue(const double m[16]);
   
   void setIdentity();
 

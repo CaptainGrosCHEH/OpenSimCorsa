@@ -35,7 +35,8 @@ class Point : public Vector {
 public:
   Point() {}
   Point(const float p[3]) : Vector(p) {} 
-  Point(const double p[3]) : Vector(p) {}
+// Saved for later
+//  Point(const double p[3]) : Vector(p) {}
   Point(Scalar x, Scalar y, Scalar z) : Vector(x, y, z) {}
 
   Point& operator+=(const Vector& v);

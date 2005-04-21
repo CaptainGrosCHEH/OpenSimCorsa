@@ -38,7 +38,6 @@ class Tuple3 {
 public:
   Tuple3() {}
   Tuple3(const float v[3]) { setValue(v); }
-  Tuple3(const double v[3]) { setValue(v); }
   Tuple3(Scalar x, Scalar y, Scalar z) { setValue(x, y, z); }
   
   Scalar&       operator[](int i)       { return comp[i]; }
@@ -50,11 +49,13 @@ public:
   void setValue(const float v[3]) {
     comp[X] = v[X]; comp[Y] = v[Y]; comp[Z] = v[Z];
   }
-  
+  /*
+  // These saved for later PROPER double support
   void setValue(const double v[3]) {
     comp[X] = v[X]; comp[Y] = v[Y]; comp[Z] = v[Z];
   }
-  
+  Tuple3(const double v[3]) { setValue(v); }
+  */
   void setValue(Scalar x, Scalar y, Scalar z) {
     comp[X] = x; comp[Y] = y; comp[Z] = z;
   }
