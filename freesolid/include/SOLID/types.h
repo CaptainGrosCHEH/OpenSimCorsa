@@ -8,7 +8,7 @@
 #ifndef SOLID_TYPES_H
 #define SOLID_TYPES_H
 
-/*
+
 #if defined(DLL_EXPORT) && defined(WIN32)
 #define DLL __declspec( dllexport )
 #else 
@@ -18,9 +18,7 @@
 #define DLL
 #endif
 #endif
-*/
 
-#define DLL
 
 #define DT_DECLARE_HANDLE(name) typedef struct name##__ { int unused; } *name
     
