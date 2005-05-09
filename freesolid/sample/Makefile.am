@@ -41,3 +41,13 @@ clean:
 	rm -rf torus.exe
 	rm -rf ellipsoid
 	rm -rf ellipsoid.exe
+
+EXTRA_DIST = 	sample.cpp \
+	     	x_wing.cpp \
+	     	teapot.cpp \
+		torus.cpp \
+		ellipsoid.cpp \
+		sample.dsp \
+		teapot.vrt \
+		x_wing.vrt
+

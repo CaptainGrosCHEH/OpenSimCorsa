@@ -96,6 +96,9 @@ AC_OUTPUT([
  doc/Makefile
  sample/Makefile
  Makefile
+ FreeSOLID.spec
+ qhull/Makefile
+ qhull/src/Makefile
  libbroad/Makefile
  libmoto/Makefile
  libsolid/Makefile
