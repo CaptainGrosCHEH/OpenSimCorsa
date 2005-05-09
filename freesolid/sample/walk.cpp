@@ -44,13 +44,17 @@ typedef struct Player
 void LoadWorld();
 void DrawWorld();
 void DrawEllipsoid(float xradius, float yradius, float zradius);
+void Step(float step);
 
 int main(int argc, char *argv[]);
 
 void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 		     const DtCollData *coll_data) 
 {
-  
+  fprintf(stdout,"Collided Point 1 %f,%f,%f Point 2 %f,%f,%f Normal %f,%f,%f\n",
+	  coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
+	  coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
+	  coll_data->normal[X],coll_data->normal[Y],coll_data->normal[Z]);
 }
 
 
@@ -64,8 +68,9 @@ PointList points;
 IndexList indexes;
 GLUquadricObj *sphereqobj;
 Player player;
-
-const float gravity = 9.8f;
+float gravityvel = 0.0f;
+const float gravity = -9.8f;
+const float stepsize = 0.016;
 
 int main(int argc, char *argv[]) 
 {    
@@ -140,6 +145,7 @@ int main(int argc, char *argv[])
 	      break;
 	    }
 	}
+      Step(stepsize);
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
       glLoadIdentity();
       gluLookAt(100.0f,100.0f,100.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f);
@@ -236,8 +242,17 @@ void DrawWorld()
       for(IndexList::iterator i = indexes.begin();i!=indexes.end();++i)
 	{
 	  glVertex3f(points[*i][X],points[*i][Y],points[*i][Z]);
-	  fprintf(stdout,"Triangle %f,%f,%f\n",points[*i][X],points[*i][Y],points[*i][Z]);
 	}
     }
   glEnd();
+}
+
+void Step(float step)
+{
+  gravityvel+=gravity*step;
+  player.pos[Z]+=(gravityvel*step);
+  dtSelectObject(&player);
+  dtLoadIdentity();      
+  dtTranslate(player.pos[X],player.pos[Y],player.pos[Z]);
+  dtTest();
 }
