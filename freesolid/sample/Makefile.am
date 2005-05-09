@@ -1,6 +1,6 @@
 # Bypass extra crappy libtool linking
 
-all: sample x_wing teapot torus ellipsoid
+all: sample x_wing teapot torus ellipsoid walk
 
 sample.o: sample.cpp
 	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include -c $< -o $@
@@ -11,6 +11,8 @@ teapot.o: teapot.cpp
 torus.o: torus.cpp
 	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include @SDL_CFLAGS@ -c $< -o $@
 ellipsoid.o: ellipsoid.cpp
+	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include @SDL_CFLAGS@ -c $< -o $@
+walk.o: walk.cpp
 	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include @SDL_CFLAGS@ -c $< -o $@
 
 sample: sample.o
@@ -29,6 +31,9 @@ torus: torus.o
 ellipsoid: ellipsoid.o
 	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
 	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS) @SDL_LIBS@ @GL_LIBS@
+walk: walk.o
+	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
+	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS) @SDL_LIBS@ @GL_LIBS@
 clean:
 	rm -rf *.o
 	rm -rf sample
@@ -41,13 +46,18 @@ clean:
 	rm -rf torus.exe
 	rm -rf ellipsoid
 	rm -rf ellipsoid.exe
+	rm -rf walk
+	rm -rf walk.exe
 
 EXTRA_DIST = 	sample.cpp \
 	     	x_wing.cpp \
 	     	teapot.cpp \
 		torus.cpp \
 		ellipsoid.cpp \
+		walk.cpp \
 		sample.dsp \
 		teapot.vrt \
-		x_wing.vrt
+		x_wing.vrt \
+		world.vrt
+
 
