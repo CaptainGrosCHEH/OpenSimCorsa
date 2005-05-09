@@ -28,7 +28,7 @@ dnl AC_DISABLE_STATIC
 AC_PROG_LIBTOOL
 
 
-CPPFLAGS="$CPPFLAGS -I../include -I./include -I. -I../libbroad -I../libmoto"
+#CPPFLAGS="$CPPFLAGS -I../include -I./include -I. -I../libbroad -I../libmoto"
 AC_SUBST(CPPFLAGS)
 
 dnl Checks for libraries.

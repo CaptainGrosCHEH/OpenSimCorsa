@@ -69,6 +69,7 @@ extern FREESOLID_DLL DtShapeRef dtBox(DT_Scalar x, DT_Scalar y, DT_Scalar z);
 extern FREESOLID_DLL DtShapeRef dtCone(DT_Scalar radius, DT_Scalar height);
 extern FREESOLID_DLL DtShapeRef dtCylinder(DT_Scalar radius, DT_Scalar height);
 extern FREESOLID_DLL DtShapeRef dtSphere(DT_Scalar radius);
+extern FREESOLID_DLL DtShapeRef dtEllipsoid(DT_Scalar radiusx,DT_Scalar radiusy,DT_Scalar radiusz);
 
 extern FREESOLID_DLL DtShapeRef dtNewComplexShape();
 extern FREESOLID_DLL void dtEndComplexShape();

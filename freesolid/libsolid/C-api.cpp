@@ -33,6 +33,7 @@
 #include "Cone.h"
 #include "Cylinder.h"
 #include "Sphere.h"
+#include "Ellipsoid.h"
 #include "Complex.h"
 #include "Encounter.h"
 #include "Object.h"
@@ -84,7 +85,8 @@ static BP_SceneHandle broadphase = BP_CreateScene(&proxList, addPair, removePair
 
 extern Scalar rel_error;
 
-
+extern "C"
+{
 DtShapeRef dtBox(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
   return (DtShapeRef)new Box(x,y,z);
 }
@@ -99,6 +101,11 @@ DtShapeRef dtCylinder(DT_Scalar radius,DT_Scalar height) {
 
 DtShapeRef dtSphere(DT_Scalar radius) {
   return (DtShapeRef)new Sphere(radius);
+}
+
+DtShapeRef dtEllipsoid(DT_Scalar radiusx,DT_Scalar radiusy,DT_Scalar radiusz) 
+{
+  return (DtShapeRef) new Ellipsoid(radiusx,radiusy,radiusz);
 }
 
 DtShapeRef dtNewComplexShape() {
@@ -411,4 +418,5 @@ void dtTestObjects(DtObjectRef object1, DtObjectRef object2) {
       resp(obj1->ref, obj2->ref, p1, p2, Vector(0, 0, 0));
     break;
   }
+}
 }

@@ -1,8 +1,10 @@
 lib_LTLIBRARIES = libFreeSOLID.la
 
+libFreeSOLID_la_CPPFLAGS = -I../include -I./include -I. -I../libbroad -I../libmoto
+
 libFreeSOLID_la_SOURCES = \
 	Transform.cpp Convex.cpp Box.cpp Cone.cpp Cylinder.cpp Sphere.cpp \
-	Simplex.cpp Polygon.cpp Polyhedron.cpp Complex.cpp \
+	Ellipsoid.cpp Simplex.cpp Polygon.cpp Polyhedron.cpp Complex.cpp \
 	BBoxTree.cpp Object.cpp Response.cpp RespTable.cpp \
 	C-api.cpp 	\
 	@TOPDIR@/libbroad/BP_C-api.cpp \
@@ -24,8 +26,9 @@ libFreeSOLID_la_LDFLAGS = -no-undefined -version-info @FREESOLID_CURRENT@:@FREES
 LIBS = -lm
 
 if QHULL
+
+libFreeSOLID_la_CPPFLAGS+= -I@TOPDIR@/qhull/src
 libFreeSOLID_la_LDFLAGS+= -L@TOPDIR@/qhull/src
-libFreeSOLID_la_CPPFLAGS= -I@TOPDIR@/qhull/src
 libFreeSOLID_la_SOURCES+= 	@TOPDIR@/qhull/src/user.c \
 				@TOPDIR@/qhull/src/global.c \
 				@TOPDIR@/qhull/src/stat.c \
@@ -60,6 +63,7 @@ pkginclude_HEADERS = \
 	Shape.h \
 	Simplex.h \
 	Sphere.h \
+	Ellipsoid.h \
 	Transform.h \
 	VertexBase.h \
 	@TOPDIR@/libbroad/BP_Endpoint.h \

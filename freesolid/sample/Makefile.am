@@ -1,12 +1,43 @@
-noinst_PROGRAMS = sample x_wing teapot torus
+# Bypass extra crappy libtool linking
 
-sample_SOURCES = sample.cpp
-x_wing_SOURCES = x_wing.cpp
-teapot_SOURCES = teapot.cpp
-torus_SOURCES = torus.cpp
+all: sample x_wing teapot torus ellipsoid
 
-sample_LDFLAGS = -L@TOPDIR@/libsolid -lFreeSOLID
-x_wing_LDFLAGS = -L@TOPDIR@/libsolid -lFreeSOLID
-teapot_LDFLAGS = -L@TOPDIR@/libsolid -lFreeSOLID
-torus_LDFLAGS  = @SDL_LIBS@ @GL_LIBS@ -L@TOPDIR@/libsolid -lFreeSOLID
-torus_CPPFLAGS = @SDL_CFLAGS@
+sample.o: sample.cpp
+	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include -c $< -o $@
+x_wing.o: x_wing.cpp
+	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include -c $< -o $@
+teapot.o: teapot.cpp
+	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include -c $< -o $@
+torus.o: torus.cpp
+	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include @SDL_CFLAGS@ -c $< -o $@
+ellipsoid.o: ellipsoid.cpp
+	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include @SDL_CFLAGS@ -c $< -o $@
+
+sample: sample.o
+	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
+	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS)
+
+x_wing: x_wing.o
+	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
+	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS) 
+teapot: teapot.o
+	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
+	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS) 
+torus: torus.o
+	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
+	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS) @SDL_LIBS@ @GL_LIBS@
+ellipsoid: ellipsoid.o
+	$(CXX) $(AM_CXXFLAGS) $< -o $@ \
+	-L@TOPDIR@/libsolid/.libs/ -lFreeSOLID $(AM_LDFLAGS) @SDL_LIBS@ @GL_LIBS@
+clean:
+	rm -rf *.o
+	rm -rf sample
+	rm -rf sample.exe
+	rm -rf x_wing
+	rm -rf x_wing.exe
+	rm -rf teapot
+	rm -rf teapot.exe
+	rm -rf torus
+	rm -rf torus.exe
+	rm -rf ellipsoid
+	rm -rf ellipsoid.exe
