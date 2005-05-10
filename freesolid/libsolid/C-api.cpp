@@ -85,8 +85,6 @@ static BP_SceneHandle broadphase = BP_CreateScene(&proxList, addPair, removePair
 
 extern Scalar rel_error;
 
-extern "C"
-{
 DtShapeRef dtBox(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
   return (DtShapeRef)new Box(x,y,z);
 }
@@ -323,6 +321,9 @@ void dtDisableCaching() { caching = false; }
 
 void dtSetTolerance(DT_Scalar tol) { rel_error = tol; }
 
+/*! \brief tests 2 objects for collision
+  \param e data about the 2 colliding objects 
+*/
 bool object_test(Encounter& e) 
 {
   static Point p1, p2;
@@ -348,10 +349,11 @@ bool object_test(Encounter& e)
       }
     break;
   case DT_WITNESSED_RESPONSE:
-    if (common_point(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) { 
-      resp(e.obj1->ref, e.obj2->ref, p1, p2, Vector(0, 0, 0));
-      return true; 
-    }
+    if (common_point(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
+      { 
+	resp(e.obj1->ref, e.obj2->ref, p1, p2, Vector(0, 0, 0));
+	return true; 
+      }
     break;
   default:
     return false;
@@ -359,27 +361,32 @@ bool object_test(Encounter& e)
   return false;
 }
 
-DT_Count dtTest() {
-   DT_Count cnt = 0;
-   if (caching) {
+DT_Count dtTest() 
+{
+  DT_Count cnt = 0;
+  if (caching) 
+    {
       for (ObjectList::const_iterator j = objectList.begin();
-			j != objectList.end(); ++j) {
-	      (*j).second->do_broadphase();
-      }
-    for (ProxList::iterator i = proxList.begin(); i != proxList.end(); ++i) 
-      if (object_test((Encounter &)*i)) ++cnt;
-  }
-  else {
-    int c=0;
-    for (ObjectList::const_iterator j = objectList.begin();
-	 j != objectList.end(); ++j)
-      for (ObjectList::const_iterator i = objectList.begin();
-	   i != j; ++i) {
-	Encounter e((*i).second, (*j).second);
-	c++;
-	if (object_test(e)) ++cnt;
-      } 
-  }
+	   j != objectList.end(); ++j) 
+	{
+	  (*j).second->do_broadphase();
+	}
+      for (ProxList::iterator i = proxList.begin(); i != proxList.end(); ++i) 
+	if (object_test((Encounter &)*i)) ++cnt;
+    }
+  else 
+    {
+      int c=0;
+      for (ObjectList::const_iterator j = objectList.begin();
+	   j != objectList.end(); ++j)
+	for (ObjectList::const_iterator i = objectList.begin();
+	     i != j; ++i) 
+	  {
+	    Encounter e((*i).second, (*j).second);
+	    c++;
+	    if (object_test(e)) ++cnt;
+	  } 
+    }
   return cnt;
 }
 
@@ -415,7 +422,6 @@ void dtTestObjects(DtObjectRef object1, DtObjectRef object2) {
       resp(obj1->ref, obj2->ref);
     break;
   case DT_SMART_RESPONSE:
-    fprintf(stdout,"dtTestObjects DT_SMART_RESPONSE\n");    
     if (prev_closest_points(*obj1, *obj2, sep_axis, p1, p2)) 
       {
 	Vector v = obj1->prev(p1) - obj2->prev(p2);
@@ -427,5 +433,4 @@ void dtTestObjects(DtObjectRef object1, DtObjectRef object2) {
       resp(obj1->ref, obj2->ref, p1, p2, Vector(0, 0, 0));
     break;
   }
-}
 }

@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or

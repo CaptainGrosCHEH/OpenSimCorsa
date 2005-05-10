@@ -86,7 +86,8 @@ private:
 	Vector extent;
 };
 
-inline bool intersect(const BBox& a, const BBox& b) {
+inline bool intersect(const BBox& a,const BBox& b) 
+{
 	return fabs(a.center[X] - b.center[X]) <= a.extent[X] + b.extent[X] &&
 		fabs(a.center[Y] - b.center[Y]) <= a.extent[Y] + b.extent[Y] &&
 		fabs(a.center[Z] - b.center[Z]) <= a.extent[Z] + b.extent[Z];
