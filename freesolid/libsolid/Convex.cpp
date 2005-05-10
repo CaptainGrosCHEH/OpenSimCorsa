@@ -382,7 +382,8 @@ bool common_point(const Convex& a, const Convex& b, const Transform& b2a,
 void catch_me() {}
 #endif
 
-
+/*! \brief Gets the closest points to each of the shapes ?
+ */
 void closest_points(const Convex& a, const Convex& b,
 		    const Transform& a2w, const Transform& b2w,
 		    Point& pa, Point& pb) {

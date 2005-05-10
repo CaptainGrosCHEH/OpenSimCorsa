@@ -145,6 +145,14 @@ bool common_point(const Object& a, const Object& b, Vector& v, Point& pa, Point&
   return cp(*a.shapePtr, *b.shapePtr, a.curr, b.curr, v, pa, pb);
 }
 
+/*! \brief I THINK this returns closest points from last test
+  \param a Object A to test against B ?
+  \param b Object B to test against A ?
+  \param v No idea.
+  \param pa Point in A?
+  \param pb Point in B?
+  \returns true if a collision was detected and false if not.
+*/
 bool prev_closest_points(const Object& a, const Object& b, 
 			 Vector& v, Point& pa, Point& pb) 
 {
@@ -177,6 +185,7 @@ bool prev_closest_points(const Object& a, const Object& b,
       else 
 	{
 	  // If one (a) Shape is Complex
+	  fprintf(stdout,"Simplex vs Convex\n");
 	  if (!find_prim((const Complex&)*a.shapePtr, 
 			 (const Convex&)*b.shapePtr,  
 			 a.curr, b.curr, v, sa)) 
