@@ -185,6 +185,7 @@ bool prev_closest_points(const Object& a, const Object& b,
       else 
 	{
 	  // If one (a) Shape is Complex
+	  // The Error with dtCollData must be in find_prim or closest_points
 	  fprintf(stdout,"Simplex vs Convex\n");
 	  if (!find_prim((const Complex&)*a.shapePtr, 
 			 (const Convex&)*b.shapePtr,  

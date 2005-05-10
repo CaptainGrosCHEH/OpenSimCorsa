@@ -89,6 +89,8 @@ bool intersect(const Complex& a, const Complex& b,
   return intersect(a.root, b.root, b2a, abs_b2a, a2b, abs_a2b, v);
 }
 
+/* \brief Find primitive?
+ */
 bool find_prim(const Complex& a, const Convex& b, 
 	       const Transform& a2w, const Transform& b2w,
 	       Vector& v, ShapePtr& p) {
