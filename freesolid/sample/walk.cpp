@@ -51,10 +51,13 @@ int main(int argc, char *argv[]);
 void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 		     const DtCollData *coll_data) 
 {
-  fprintf(stdout,"Collided Point 1 %f,%f,%f Point 2 %f,%f,%f Normal %f,%f,%f\n",
-	  coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
-	  coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
-	  coll_data->normal[X],coll_data->normal[Y],coll_data->normal[Z]);
+  if(coll_data!=NULL)
+    {
+      fprintf(stdout,"Collided Point 1 %f,%f,%f\nPoint 2 %f,%f,%f\nNormal %f,%f,%f\n",
+	      coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
+	      coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
+	      coll_data->normal[X],coll_data->normal[Y],coll_data->normal[Z]);
+    }
 }
 
 
@@ -129,6 +132,8 @@ int main(int argc, char *argv[])
   glDepthFunc(GL_LEQUAL); // Type of depth test
   glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST); // Use really nice perspective calculations
   sphereqobj = gluNewQuadric();
+
+  dtDisableCaching();
 
   while(bRunning)
     {

@@ -146,30 +146,58 @@ bool common_point(const Object& a, const Object& b, Vector& v, Point& pa, Point&
 }
 
 bool prev_closest_points(const Object& a, const Object& b, 
-			 Vector& v, Point& pa, Point& pb) {
+			 Vector& v, Point& pa, Point& pb) 
+{
   ShapePtr sa, sb;  
-  if (a.shapePtr->getType() == COMPLEX) {
-    if (b.shapePtr->getType() == COMPLEX) {
-      if (!find_prim((const Complex&)*a.shapePtr, (const Complex&)*b.shapePtr, 
-		     a.curr, b.curr, v, sa, sb)) return false;
-      ((Complex *)a.shapePtr)->swapBase();
-      if (b.shapePtr != a.shapePtr) ((Complex *)b.shapePtr)->swapBase();
-      closest_points((const Convex&)*sa, (const Convex&)*sb, a.prev, b.prev, pa, pb); 
-      ((Complex *)a.shapePtr)->swapBase();
-      if (b.shapePtr != a.shapePtr) ((Complex *)b.shapePtr)->swapBase();
+  if (a.shapePtr->getType() == COMPLEX) 
+    {
+      if (b.shapePtr->getType() == COMPLEX) 
+	{
+	  // If both shapes are complex	  
+	  if (!find_prim((const Complex&)*a.shapePtr, 
+			 (const Complex&)*b.shapePtr,
+			 a.curr, 
+			 b.curr, 
+			 v, 
+			 sa, 
+			 sb)) return false;
+	  ((Complex *)a.shapePtr)->swapBase();
+	  if (b.shapePtr != a.shapePtr) 
+	    ((Complex *)b.shapePtr)->swapBase();
+	  closest_points((const Convex&)*sa, 
+			 (const Convex&)*sb, 
+			 a.prev, 
+			 b.prev, 
+			 pa, 
+			 pb); 
+	  ((Complex *)a.shapePtr)->swapBase();
+	  if (b.shapePtr != a.shapePtr) 
+	    ((Complex *)b.shapePtr)->swapBase();
+	}
+      else 
+	{
+	  // If one (a) Shape is Complex
+	  if (!find_prim((const Complex&)*a.shapePtr, 
+			 (const Convex&)*b.shapePtr,  
+			 a.curr, b.curr, v, sa)) 
+	    return false;
+	  ((Complex *)a.shapePtr)->swapBase();
+	  closest_points((const Convex&)*sa, 
+			 (const Convex&)*b.shapePtr, 
+			 a.prev, 
+			 b.prev, 
+			 pa, 
+			 pb);
+	  ((Complex *)a.shapePtr)->swapBase();
+	}
     }
-    else {
-      if (!find_prim((const Complex&)*a.shapePtr, (const Convex&)*b.shapePtr,  
-		a.curr, b.curr, v, sa)) return false;
-      ((Complex *)a.shapePtr)->swapBase();
-      closest_points((const Convex&)*sa, (const Convex&)*b.shapePtr, a.prev, b.prev, pa, pb);
-      ((Complex *)a.shapePtr)->swapBase();
-    }
-  }
-  else {
-    if (!intersect(a, b, v)) return false;
-    closest_points((const Convex&)*a.shapePtr, (const Convex&)*b.shapePtr, a.prev, b.prev, pa, pb);
-  } 
-  
+  else 
+    {
+      // if both are simplex
+      if (!intersect(a, b, v)) return false;
+      closest_points((const Convex&)*a.shapePtr, 
+		     (const Convex&)*b.shapePtr, 
+		     a.prev, b.prev, pa, pb);
+    }   
   return true;
 }

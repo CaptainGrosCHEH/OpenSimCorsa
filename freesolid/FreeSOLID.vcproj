@@ -149,6 +149,9 @@
 				RelativePath=".\libsolid\Cylinder.cpp">
 			</File>
 			<File
+				RelativePath=".\libsolid\Ellipsoid.cpp">
+			</File>
+			<File
 				RelativePath=".\libmoto\GEN_random.cpp">
 			</File>
 			<File
@@ -282,6 +285,9 @@
 			</File>
 			<File
 				RelativePath=".\libsolid\Cylinder.h">
+			</File>
+			<File
+				RelativePath=".\libsolid\Ellipsoid.h">
 			</File>
 			<File
 				RelativePath=".\libsolid\Encounter.h">
