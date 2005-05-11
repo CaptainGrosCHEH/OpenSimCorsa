@@ -69,7 +69,8 @@ int num_irregularities = 0;
 
 
 
-void compute_det() {
+void compute_det() 
+{
   static Scalar dp[4][4];
 
   for (int i = 0, bit = 1; i < 4; ++i, bit <<=1) 
@@ -111,10 +112,16 @@ void compute_det() {
   }
 }
 
-inline bool valid(int s) {  
-  for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) {
-    if (all_bits & bit) {
-      if (s & bit) { if (det[s][i] <= 0) return false; }
+inline bool valid(int s) 
+{  
+  for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) 
+  {
+    if (all_bits & bit) 
+	{
+      if (s & bit) 
+	  { 
+		  if (det[s][i] <= 0) return false; 
+	  }
       else if (det[s|bit][i] > 0) return false;
     }
   }
@@ -133,12 +140,16 @@ inline void compute_vector(int bits1, Vector& v) {
   v *= 1 / sum;
 }
 
-inline void compute_points(int bits1, Point& p1, Point& p2) {
+inline void compute_points(int bits1, Point& p1, Point& p2) 
+{
   Scalar sum = 0;
   p1.setValue(0, 0, 0);
   p2.setValue(0, 0, 0);
-  for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) {
-    if (bits1 & bit) {
+  for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) 
+  {
+    if (bits1 & bit) 
+	{
+		// if the points are the same they cancel each other
       sum += det[bits1][i];
       p1 += p[i] * det[bits1][i];
       p2 += q[i] * det[bits1][i];
@@ -289,10 +300,6 @@ bool intersect(const Convex& a, const Convex& b, const Transform& b2a,
   return true;
 }
 
-
-
-
-
 bool common_point(const Convex& a, const Convex& b,
 		  const Transform& a2w, const Transform& b2w,
 		  Vector& v, Point& pa, Point& pb) {
@@ -386,10 +393,13 @@ void catch_me() {}
  */
 void closest_points(const Convex& a, const Convex& b,
 		    const Transform& a2w, const Transform& b2w,
-		    Point& pa, Point& pb) {
+		    Point& pa, Point& pb) 
+{
   static Vector zero(0, 0, 0);
-  
+  // Transform a's support point relative to the origin as well
+  // as b's, substract b's transformed support point from a's
   Vector v = a2w(a.support(zero)) - b2w(b.support(zero));
+  // Find the distance from the origin to the point found.
   Scalar dist = v.length();
 
   Vector w;

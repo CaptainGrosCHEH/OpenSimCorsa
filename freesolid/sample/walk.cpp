@@ -41,7 +41,7 @@ typedef struct Player
   float radii[3];
 } Player;
 
-void LoadWorld();
+bool LoadWorld();
 void DrawWorld();
 void DrawEllipsoid(float xradius, float yradius, float zradius);
 void Step(float step);
@@ -86,12 +86,14 @@ int main(int argc, char *argv[])
   player.radii[Z]=10.0f;
   object2.id = 2;
   
-  LoadWorld();
+  if (!LoadWorld()) return -1;
   ellipsoid = dtEllipsoid(player.radii[0],player.radii[1],player.radii[2]);
+  //ellipsoid = dtSphere(player.radii[2]);
+  //ellipsoid = dtBox(player.radii[0],player.radii[1],player.radii[2]);
   dtCreateObject(&player, ellipsoid); 
   dtCreateObject(&object2, world); 
 
-  dtDisableCaching();
+  //dtDisableCaching();
 
   dtSetDefaultResponse(CollideCallback, DT_SMART_RESPONSE, stdout);
 
@@ -170,7 +172,7 @@ int main(int argc, char *argv[])
   return 0;
 }
 
-void LoadWorld()
+bool LoadWorld()
 {
   world = dtNewComplexShape();
   ////////////////////////////////////////////////////////////////////////////////
@@ -182,7 +184,7 @@ void LoadWorld()
     
   // Quit if not found.
 
-   if(!arg_s) { cout << "?????" <<endl;return;}
+   if(!arg_s) { cout << "?????" <<endl;return false;}
   
   // if no vertextree is declared, skip the lines
    char ch;
@@ -213,10 +215,10 @@ void LoadWorld()
     { 
       arg_s >> index >> ch;
       if (index >= 0) 
-	{
-	  dtVertexIndex(index);
-	  indexes.push_back(index);
-	}
+	  {
+	    dtVertexIndex(index);
+	    indexes.push_back(index);
+	  }
     }
     while (index >= 0);
     dtEnd();
@@ -229,7 +231,7 @@ void LoadWorld()
   fprintf(stdout, "Building hierarchy..."); fflush(stdout);
   dtEndComplexShape();
   fprintf(stdout, "done.\n");
-
+  return true;
 }
 
 void DrawEllipsoid(float xradius, float yradius, float zradius)

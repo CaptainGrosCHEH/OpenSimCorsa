@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -32,7 +32,8 @@
 
 BBoxInternal *free_node;
 
-Complex::~Complex() {
+Complex::~Complex() 
+{
   if (count >= 2) delete [] root;
   for (int i = 0; i < count; ++i) delete leaves[i].poly;
   delete [] leaves;
@@ -49,13 +50,15 @@ BBox Complex::bbox(const Transform& t) const {
   return bb;
 }
 
-void Complex::changeBase(const void *ptr) {
+void Complex::changeBase(const void *ptr) 
+{
   base = ptr;
   for (int i = 0; i < count; ++i) leaves[i].fitBBox();
   for (int j = count-1; j;) ((BBoxInternal *)root)[--j].refitBBox(); 
 }
 
-void Complex::finish(int n, const Polytope **p) {
+void Complex::finish(int n, const Polytope **p) 
+{
   proceed();
   leaves = new BBoxLeaf[n];
   count = n;

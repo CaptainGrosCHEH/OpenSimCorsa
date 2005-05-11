@@ -81,6 +81,7 @@ public:
 	}
 */	
 	Transform curr;
+	// prev seems to NEVER get set or updated, yet it does get used.
 	Transform prev;
 	DtObjectRef ref;
 	ShapePtr shapePtr;

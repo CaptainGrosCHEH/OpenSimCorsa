@@ -42,7 +42,15 @@ class BBox;
 
 class Complex : public Shape {
 public:
-  Complex() {}
+  Complex() 
+  {
+	  // Lets not asume the compiler sets these for us, 
+	  // VC++ in debug mode doesn't, this may give us a bit of overhead
+	  // when creating Complex shapes, but we won't be creating them as often
+	  // as vectors
+	  root = NULL;
+	  leaves = NULL;
+  }
   ~Complex();
 
   ShapeType getType() const { return COMPLEX; } 

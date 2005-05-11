@@ -5,6 +5,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FreeSOLID", "FreeSOLID.vcpr
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Walk", "Walk.vcproj", "{328CC121-0DA2-44B4-93A7-3ED6ECD31B5E}"
 	ProjectSection(ProjectDependencies) = postProject
+		{A8809DA4-2ADE-4948-80CD-CB766119CE5C} = {A8809DA4-2ADE-4948-80CD-CB766119CE5C}
 	EndProjectSection
 EndProject
 Global

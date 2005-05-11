@@ -46,7 +46,7 @@ typedef enum DtResponseType {
   DT_NO_RESPONSE,
   DT_SIMPLE_RESPONSE,
   DT_SMART_RESPONSE,
-  DT_WITNESSED_RESPONSE
+  DT_WITNESSED_RESPONSE,
 } DtResponseType;
 
 typedef struct DtCollData {

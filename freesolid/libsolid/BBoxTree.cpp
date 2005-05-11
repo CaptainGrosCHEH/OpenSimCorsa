@@ -150,8 +150,6 @@ bool intersect(const BBoxNode *a, const BBoxNode *b,
 bool find_prim(const BBoxNode *tree, const Convex& c, const BBox& bb, 
 	       const Transform& b2a, Vector& v, ShapePtr& p) 
 {
-  // tree is invalid here, why on earth does GCC compiles proper code?
-  // am I missing something? I think it may be the runtime type checks
   if (!intersect(tree->bbox, bb)) return false;  
   if (tree->tag == BBoxNode::LEAF) 
     {

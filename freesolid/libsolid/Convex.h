@@ -37,6 +37,16 @@ public:
   ShapeType getType() const { return CONVEX; } 
 
   virtual ~Convex() {}
+  /*! \brief Returns the support point for the convex shape
+
+	The support point is the point that results from projecting a vector "v" 
+	onto the surface of the shape.
+	In order to add new predefined convex shapes to FreeSOLID one mush create a class
+	derived from Convex and implement it's support function as well as add the apropiate
+	functions in C-api .cpp and .h
+	\param v vector to project
+	\return the support point
+  */
   virtual Point support(const Vector& v) const = 0;
   virtual BBox bbox(const Transform& t) const;
 };

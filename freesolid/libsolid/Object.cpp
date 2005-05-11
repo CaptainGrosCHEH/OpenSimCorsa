@@ -73,7 +73,8 @@ void Object::do_broadphase()
     }
 }
 
-void Object::proceed() {
+void Object::proceed() 
+{
   prev = curr;
 }
 
@@ -185,13 +186,13 @@ bool prev_closest_points(const Object& a, const Object& b,
       else 
 	{
 	  // If one (a) Shape is Complex
-	  // The Error with dtCollData must be in find_prim or closest_points
-	  fprintf(stdout,"Simplex vs Convex\n");
+	  // Find the primitive to which the convex shape is colliding with
 	  if (!find_prim((const Complex&)*a.shapePtr, 
 			 (const Convex&)*b.shapePtr,  
 			 a.curr, b.curr, v, sa)) 
 	    return false;
 	  ((Complex *)a.shapePtr)->swapBase();
+	  // find the closest points between the primitive and the convex shape
 	  closest_points((const Convex&)*sa, 
 			 (const Convex&)*b.shapePtr, 
 			 a.prev, 

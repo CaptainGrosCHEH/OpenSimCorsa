@@ -37,10 +37,15 @@ public:
 // Saved for later
 //  Transform(const double m[16]) { setValue(m); }
  
-  Point operator()(const Point& p) const {
+	/*! \brief transforms a point
+		\param p The point to transform
+		\return The transformed point
+	*/
+  Point operator()(const Point& p) const 
+  {
     return Point(dot(basis[X], p) + origin[X], 
-		 dot(basis[Y], p) + origin[Y], 
-		 dot(basis[Z], p) + origin[Z]);
+		         dot(basis[Y], p) + origin[Y], 
+		         dot(basis[Z], p) + origin[Z]);
   }
   
   const Matrix& getBasis() const { return basis; }
@@ -63,7 +68,8 @@ public:
   void multInverseLeft(const Transform& t1, const Transform& t2); 
 
 private:
-  enum { 
+  enum 
+  { 
     IDENTITY = 0x00, 
     TRANSLATION = 0x01,
     ROTATION = 0x02,

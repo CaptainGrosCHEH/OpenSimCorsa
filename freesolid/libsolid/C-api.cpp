@@ -347,6 +347,10 @@ bool object_test(Encounter& e)
 		  e.obj2->prev(p2)[X],e.obj2->prev(p2)[Y],e.obj1->prev(p2)[Z]);
 	  Vector v = e.obj1->prev(p1) - e.obj2->prev(p2);
 	  resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
+	  // Added these to see if there is any difference, 
+	  // and there is, but not quite what was expected, or is it?.
+	  ((Object *)e.obj1)->proceed();
+	  ((Object *)e.obj2)->proceed();
 	  return true; 
 	}
       break;
@@ -426,8 +430,8 @@ void dtTestObjects(DtObjectRef object1, DtObjectRef object2) {
   case DT_SMART_RESPONSE:
     if (prev_closest_points(*obj1, *obj2, sep_axis, p1, p2)) 
       {
-	Vector v = obj1->prev(p1) - obj2->prev(p2);
-	resp(obj1->ref, obj2->ref, p1, p2, v);
+		Vector v = obj1->prev(p1) - obj2->prev(p2);
+		resp(obj1->ref, obj2->ref, p1, p2, v);
       }
     break;
   case DT_WITNESSED_RESPONSE:
