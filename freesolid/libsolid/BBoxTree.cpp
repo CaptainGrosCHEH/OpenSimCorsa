@@ -150,20 +150,23 @@ bool intersect(const BBoxNode *a, const BBoxNode *b,
 bool find_prim(const BBoxNode *tree, const Convex& c, const BBox& bb, 
 	       const Transform& b2a, Vector& v, ShapePtr& p) 
 {
-	//tree is invalid here, why on earth does GCC compiles proper code?
-	// am I missing something? I think it may be the runtime type checks
+  // tree is invalid here, why on earth does GCC compiles proper code?
+  // am I missing something? I think it may be the runtime type checks
   if (!intersect(tree->bbox, bb)) return false;  
-  if (tree->tag == BBoxNode::LEAF) {
-    if  (intersect(*((const BBoxLeaf *)tree)->poly, c, b2a, v)) {
-      p = ((const BBoxLeaf *)tree)->poly;
-      return true;
+  if (tree->tag == BBoxNode::LEAF) 
+    {
+      if  (intersect(*((const BBoxLeaf *)tree)->poly, c, b2a, v)) 
+	{
+	  p = ((const BBoxLeaf *)tree)->poly;
+	  return true;
+	}
+      else return false;
     }
-    else return false;
-  }
-  else {
-    return find_prim(((const BBoxInternal *)tree)->lson, c, bb, b2a, v, p) ||
-      find_prim(((const BBoxInternal *)tree)->rson, c, bb, b2a, v, p);
-  }
+  else 
+    {
+      return find_prim(((const BBoxInternal *)tree)->lson, c, bb, b2a, v, p) ||
+	find_prim(((const BBoxInternal *)tree)->rson, c, bb, b2a, v, p);
+    }
 }
 
 

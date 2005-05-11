@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -328,36 +328,38 @@ bool object_test(Encounter& e)
 {
   static Point p1, p2;
   const Response& resp = respTable.find(e.obj1->ref, e.obj2->ref);
-  switch (resp.type) {
-  case DT_SIMPLE_RESPONSE:
-    if (intersect(*e.obj1, *e.obj2, e.sep_axis)) { 
-      resp(e.obj1->ref, e.obj2->ref);
-      return true; 
+  switch (resp.type) 
+    {
+    case DT_SIMPLE_RESPONSE:
+      if (intersect(*e.obj1, *e.obj2, e.sep_axis)) 
+	{
+	  resp(e.obj1->ref, e.obj2->ref);
+	  return true; 
+	}
+      break;
+    case DT_SMART_RESPONSE:
+      fprintf(stdout,"object_test DT_SMART_RESPONSE\n");
+      if (prev_closest_points(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
+	{
+	  fprintf(stdout,"prev_closest_points returned true\n");
+	  fprintf(stdout,"Previous Points:\n%f,%f,%f\n%f,%f,%f\n",
+		  e.obj1->prev(p1)[X],e.obj1->prev(p1)[Y],e.obj1->prev(p1)[Z],
+		  e.obj2->prev(p2)[X],e.obj2->prev(p2)[Y],e.obj1->prev(p2)[Z]);
+	  Vector v = e.obj1->prev(p1) - e.obj2->prev(p2);
+	  resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
+	  return true; 
+	}
+      break;
+    case DT_WITNESSED_RESPONSE:
+      if (common_point(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
+	{ 
+	  resp(e.obj1->ref, e.obj2->ref, p1, p2, Vector(0, 0, 0));
+	  return true; 
+	}
+      break;
+    default:
+      return false;
     }
-    break;
-  case DT_SMART_RESPONSE:
-    fprintf(stdout,"object_test DT_SMART_RESPONSE\n");
-    if (prev_closest_points(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
-      {
-	fprintf(stdout,"prev_closest_points returned true\n");
-	fprintf(stdout,"Previous Points:\n%f,%f,%f\n%f,%f,%f\n",
-		e.obj1->prev(p1)[X],e.obj1->prev(p1)[Y],e.obj1->prev(p1)[Z],
-		e.obj2->prev(p2)[X],e.obj2->prev(p2)[Y],e.obj1->prev(p2)[Z]);
-	Vector v = e.obj1->prev(p1) - e.obj2->prev(p2);
-	resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
-	return true; 
-      }
-    break;
-  case DT_WITNESSED_RESPONSE:
-    if (common_point(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
-      { 
-	resp(e.obj1->ref, e.obj2->ref, p1, p2, Vector(0, 0, 0));
-	return true; 
-      }
-    break;
-  default:
-    return false;
-  }
   return false;
 }
 
