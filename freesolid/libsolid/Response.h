@@ -31,7 +31,8 @@
 
 #include <3D/Point.h>
 
-class Response {
+class Response 
+{
 public:
   static DtCollData coll_data;
 

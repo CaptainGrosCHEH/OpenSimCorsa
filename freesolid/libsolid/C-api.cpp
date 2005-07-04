@@ -321,8 +321,9 @@ void dtDisableCaching() { caching = false; }
 
 void dtSetTolerance(DT_Scalar tol) { rel_error = tol; }
 
-/*! \brief tests 2 objects for collision
-  \param e data about the 2 colliding objects 
+/*! 
+  \brief tests 2 objects for collision
+  \param e the Enconter data for the 2 colliding objects 
 */
 bool object_test(Encounter& e) 
 {
@@ -377,26 +378,34 @@ DT_Count dtTest()
 	{
 	  (*j).second->do_broadphase();
 	}
-      for (ProxList::iterator i = proxList.begin(); i != proxList.end(); ++i) 
-	if (object_test((Encounter &)*i)) ++cnt;
+      for (ProxList::iterator i = proxList.begin(); i != proxList.end(); ++i)
+	{
+	  if (object_test((Encounter &)*i))
+	    { 
+	      ++cnt; 
+	    }
+	}
     }
   else 
     {
       int c=0;
       for (ObjectList::const_iterator j = objectList.begin();
 	   j != objectList.end(); ++j)
-	for (ObjectList::const_iterator i = objectList.begin();
-	     i != j; ++i) 
-	  {
-	    Encounter e((*i).second, (*j).second);
-	    c++;
-	    if (object_test(e)) ++cnt;
-	  } 
+	{
+	  for (ObjectList::const_iterator i = objectList.begin();
+	       i != j; ++i) 
+	    {
+	      Encounter e((*i).second, (*j).second);
+	      c++;
+	      if (object_test(e)) ++cnt;
+	    } 
+	}
     }
   return cnt;
 }
 
-void dtTestObjects(DtObjectRef object1, DtObjectRef object2) {
+void dtTestObjects(DtObjectRef object1, DtObjectRef object2) 
+{
   // Programmed by Alok Menghrajani.
   // alok.menghrajani@epfl.ch
   static Object *obj1, *obj2;

@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -30,7 +30,8 @@ DtCollData Response::coll_data;
 
 void Response::operator()(DtObjectRef a, DtObjectRef b, 
 			  const Point& pa, const Point& pb, 
-			  const Vector& v) const {  
+			  const Vector& v) const 
+{  
   coll_data.point1[X] = pa[X];
   coll_data.point1[Y] = pa[Y];
   coll_data.point1[Z] = pa[Z];
@@ -43,6 +44,7 @@ void Response::operator()(DtObjectRef a, DtObjectRef b,
   response(client_data, a, b, &coll_data); 
 }
 
-void Response::operator()(DtObjectRef a, DtObjectRef b) const {  
+void Response::operator()(DtObjectRef a, DtObjectRef b) const 
+{
   response(client_data, a, b, 0); 
 }

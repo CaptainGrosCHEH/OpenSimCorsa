@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -84,7 +84,8 @@ typedef AlgoTable<Common_point> Common_pointTable;
 
 bool intersectConvexConvex(const Shape& a, const Shape& b, 
 			   const Transform& a2w, const Transform& b2w,
-			   Vector& v) {
+			   Vector& v) 
+{
   return intersect((const Convex&)a, (const Convex&)b, a2w, b2w, v);
 }
 
@@ -100,7 +101,8 @@ bool intersectComplexComplex(const Shape& a, const Shape& b,
   return intersect((const Complex&)a, (const Complex&)b, a2w, b2w, v);
 }
 
-IntersectTable *intersectInitialize() {
+IntersectTable *intersectInitialize()
+{
   static IntersectTable p;
   p.addEntry(CONVEX, CONVEX, intersectConvexConvex);
   p.addEntry(COMPLEX, CONVEX, intersectComplexConvex);
@@ -108,7 +110,8 @@ IntersectTable *intersectInitialize() {
   return &p;
 }
 
-bool intersect(const Object& a, const Object& b, Vector& v) {
+bool intersect(const Object& a, const Object& b, Vector& v) 
+{
   static IntersectTable *intersectTable = intersectInitialize();
   Intersect i = intersectTable->lookup(a.shapePtr->getType(),b.shapePtr->getType());
   return i(*a.shapePtr,*b.shapePtr,a.curr,b.curr,v);

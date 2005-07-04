@@ -39,7 +39,9 @@ Point Ellipsoid::support(const Vector& v) const
   if (s > EPSILON) 
     {
       Scalar r = 1/s;
-      return Point((vt[X] * r)*radii[X], (vt[Y] * r)*radii[Y], (vt[Z] * r)*radii[Z]);
+      return Point((vt[X] * r)*radii[X], 
+		   (vt[Y] * r)*radii[Y], 
+		   (vt[Z] * r)*radii[Z]);
     }
   else return Point(0, 0, 0);
 }

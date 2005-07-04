@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -35,7 +35,8 @@ Scalar rel_error = 1e-6; // relative error in the computed distance
 Scalar abs_error = 1e-10; // absolute error if the distance is almost zero
 */
 
-BBox Convex::bbox(const Transform& t) const {
+BBox Convex::bbox(const Transform& t) const 
+{
   Point mini(t.getOrigin()[X] + 
 	     dot(t.getBasis()[X], support(-t.getBasis()[X])) - abs_error,
 	     t.getOrigin()[Y] + 
@@ -51,8 +52,8 @@ BBox Convex::bbox(const Transform& t) const {
   return BBox(mini,maxi);
 }
 
-static Point p[4];    // support points of object A in local coordinates 
-static Point q[4];    // support points of object B in local coordinates 
+static Point  p[4];   // support points of object A in local coordinates 
+static Point  q[4];   // support points of object B in local coordinates 
 static Vector y[4];   // support points of A - B in world coordinates
 
 static int bits;      // identifies current simplex
@@ -67,8 +68,6 @@ int num_iterations = 0;
 int num_irregularities = 0;
 #endif
 
-
-
 void compute_det() 
 {
   static Scalar dp[4][4];
@@ -76,67 +75,71 @@ void compute_det()
   for (int i = 0, bit = 1; i < 4; ++i, bit <<=1) 
     if (bits & bit) dp[i][last] = dp[last][i] = dot(y[i], y[last]);
   dp[last][last] = dot(y[last], y[last]);
-
+  
   det[last_bit][last] = 1;
-  for (int j = 0, sj = 1; j < 4; ++j, sj <<= 1) {
-    if (bits & sj) {
-      int s2 = sj|last_bit;
-      det[s2][j] = dp[last][last] - dp[last][j]; 
-      det[s2][last] = dp[j][j] - dp[j][last];
-      for (int k = 0, sk = 1; k < j; ++k, sk <<= 1) {
-	if (bits & sk) {
-	  int s3 = sk|s2;
-	  det[s3][k] = det[s2][j] * (dp[j][j] - dp[j][k]) + 
-	               det[s2][last] * (dp[last][j] - dp[last][k]);
-	  det[s3][j] = det[sk|last_bit][k] * (dp[k][k] - dp[k][j]) + 
-	               det[sk|last_bit][last] * (dp[last][k] - dp[last][j]);
-	  det[s3][last] = det[sk|sj][k] * (dp[k][k] - dp[k][last]) + 
-	                  det[sk|sj][j] * (dp[j][k] - dp[j][last]);
+  for (int j = 0, sj = 1; j < 4; ++j, sj <<= 1) 
+    {
+      if (bits & sj) {
+	int s2 = sj|last_bit;
+	det[s2][j] = dp[last][last] - dp[last][j]; 
+	det[s2][last] = dp[j][j] - dp[j][last];
+	for (int k = 0, sk = 1; k < j; ++k, sk <<= 1) {
+	  if (bits & sk) {
+	    int s3 = sk|s2;
+	    det[s3][k] = det[s2][j] * (dp[j][j] - dp[j][k]) + 
+	      det[s2][last] * (dp[last][j] - dp[last][k]);
+	    det[s3][j] = det[sk|last_bit][k] * (dp[k][k] - dp[k][j]) + 
+	      det[sk|last_bit][last] * (dp[last][k] - dp[last][j]);
+	    det[s3][last] = det[sk|sj][k] * (dp[k][k] - dp[k][last]) + 
+	      det[sk|sj][j] * (dp[j][k] - dp[j][last]);
+	  }
 	}
       }
     }
-  }
-  if (all_bits == 15) {
-    det[15][0] = det[14][1] * (dp[1][1] - dp[1][0]) + 
-                 det[14][2] * (dp[2][1] - dp[2][0]) + 
-                 det[14][3] * (dp[3][1] - dp[3][0]);
-    det[15][1] = det[13][0] * (dp[0][0] - dp[0][1]) + 
-                 det[13][2] * (dp[2][0] - dp[2][1]) + 
-                 det[13][3] * (dp[3][0] - dp[3][1]);
-    det[15][2] = det[11][0] * (dp[0][0] - dp[0][2]) + 
-                 det[11][1] * (dp[1][0] - dp[1][2]) +  
-                 det[11][3] * (dp[3][0] - dp[3][2]);
-    det[15][3] = det[7][0] * (dp[0][0] - dp[0][3]) + 
-                 det[7][1] * (dp[1][0] - dp[1][3]) + 
-                 det[7][2] * (dp[2][0] - dp[2][3]);
-  }
+  if (all_bits == 15) 
+    {
+      det[15][0] = det[14][1] * (dp[1][1] - dp[1][0]) + 
+	           det[14][2] * (dp[2][1] - dp[2][0]) + 
+	           det[14][3] * (dp[3][1] - dp[3][0]);
+      det[15][1] = det[13][0] * (dp[0][0] - dp[0][1]) + 
+	           det[13][2] * (dp[2][0] - dp[2][1]) + 
+	           det[13][3] * (dp[3][0] - dp[3][1]);
+      det[15][2] = det[11][0] * (dp[0][0] - dp[0][2]) + 
+	           det[11][1] * (dp[1][0] - dp[1][2]) +  
+	           det[11][3] * (dp[3][0] - dp[3][2]);
+      det[15][3] = det[7 ][0] * (dp[0][0] - dp[0][3]) + 
+	           det[7 ][1] * (dp[1][0] - dp[1][3]) + 
+	           det[7 ][2] * (dp[2][0] - dp[2][3]);
+    }
 }
 
 inline bool valid(int s) 
 {  
   for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) 
-  {
-    if (all_bits & bit) 
+    {
+      if (all_bits & bit) 
 	{
-      if (s & bit) 
-	  { 
-		  if (det[s][i] <= 0) return false; 
-	  }
-      else if (det[s|bit][i] > 0) return false;
+	  if (s & bit) 
+	    { 
+	      if (det[s][i] <= 0) return false; 
+	    }
+	  else if (det[s|bit][i] > 0) return false;
+	}
     }
-  }
   return true;
 }
 
-inline void compute_vector(int bits1, Vector& v) {
+inline void compute_vector(int bits1, Vector& v) 
+{
   Scalar sum = 0;
   v.setValue(0, 0, 0);
-  for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) {
-    if (bits1 & bit) {
-      sum += det[bits1][i];
-      v += y[i] * det[bits1][i];
+  for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) 
+    {
+      if (bits1 & bit) {
+	sum += det[bits1][i];
+	v += y[i] * det[bits1][i];
+      }
     }
-  }
   v *= 1 / sum;
 }
 
@@ -146,15 +149,15 @@ inline void compute_points(int bits1, Point& p1, Point& p2)
   p1.setValue(0, 0, 0);
   p2.setValue(0, 0, 0);
   for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) 
-  {
-    if (bits1 & bit) 
+    {
+      if (bits1 & bit) 
 	{
-		// if the points are the same they cancel each other
-      sum += det[bits1][i];
-      p1 += p[i] * det[bits1][i];
-      p2 += q[i] * det[bits1][i];
+	  // if the points are the same they cancel each other
+	  sum += det[bits1][i];
+	  p1 += p[i] * det[bits1][i];
+	  p2 += q[i] * det[bits1][i];
+	}
     }
-  }
   Scalar s = 1 / sum;
   p1 *= s;
   p2 *= s;
@@ -211,18 +214,36 @@ inline bool closest(Vector& v) {
   return false;
 }
 
-// The next function is used for detecting degenerate cases that cause 
-// termination problems due to rounding errors.  
+/*
+  The next function is used for detecting degenerate cases that cause 
+  termination problems due to rounding errors.
+  It checks for duplicate points
+*/
    
-inline bool degenerate(const Vector& w) {
+inline bool degenerate(const Vector& w) 
+{
   for (int i = 0, bit = 1; i < 4; ++i, bit <<= 1) 
-    if ((all_bits & bit) && y[i] == w)  return true;
+    {
+      if((all_bits & bit) && y[i] == w)  return true;
+    }
   return false;
 }
 
-bool intersect(const Convex& a, const Convex& b,
-	       const Transform& a2w, const Transform& b2w,
-	       Vector& v) {
+/*! 
+  \brief Checks whether or not convex shapes A and B intersect
+  \param a   [IN]  Convex Shape A
+  \param b   [IN]  Convex Shape B
+  \param a2w [IN]  Transformation Matrix for A
+  \param b2w [IN]  Transformation Matrix for B
+  \param v   [OUT] Separating axis
+  \note This is core of the GJK Algorithm
+*/
+bool intersect(const Convex& a, 
+	       const Convex& b,
+	       const Transform& a2w, 
+	       const Transform& b2w,
+	       Vector& v) 
+{
   Vector w;
 
   bits = 0;
@@ -235,28 +256,32 @@ bool intersect(const Convex& a, const Convex& b,
   do {
     last = 0;
     last_bit = 1;
-    while (bits & last_bit) { ++last; last_bit <<= 1; }
+    while (bits & last_bit) 
+      { ++last; last_bit <<= 1; }
+
     w = a2w(a.support((-v) * a2w.getBasis())) - 
       b2w(b.support(v * b2w.getBasis())); 
     if (dot(v, w) > 0) return false;
-    if (degenerate(w)) {
+    if (degenerate(w)) 
+      {
 #ifdef STATISTICS
-      ++num_irregularities;
+	++num_irregularities;
 #endif
-      return false;
-    }
+	return false;
+      }
     y[last] = w;
     all_bits = bits|last_bit;
 #ifdef STATISTICS
     ++num_iterations;
 #endif
-    if (!closest(v)) {
+    if (!closest(v)) 
+      {
 #ifdef STATISTICS
-      ++num_irregularities;
+	++num_irregularities;
 #endif
-      return false;
-    }
-  } 
+	return false;
+      }
+  }
   while (bits < 15 && !approxZero(v)); 
   return true;
 }
