@@ -70,4 +70,6 @@ void closest_points(const Convex&, const Convex&,
 		    const Transform&, const Transform&,
 		    Point&, Point&);
 
+void shortest_penetration_depth(Vector& pd);
+
 #endif

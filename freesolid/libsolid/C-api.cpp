@@ -124,7 +124,8 @@ void dtEndComplexShape() {
   currentComplex = 0;
 }
 
-void dtBegin(DtPolyType type) {
+void dtBegin(DtPolyType type) 
+{
   currentType = type;
 }
 
@@ -134,7 +135,8 @@ void dtEnd()
   indexBuf.erase(indexBuf.begin(),indexBuf.end());
 }
 
-void dtVertex(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
+void dtVertex(DT_Scalar x,DT_Scalar y,DT_Scalar z) 
+{
   Point p(x,y,z);
   int i = int(pointBuf.size())-20;
   if (i < 0) i = 0;
@@ -143,69 +145,80 @@ void dtVertex(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
   indexBuf.push_back(i);
 }
 
-void dtVertexBase(const void *base) {
+void dtVertexBase(const void *base) 
+{
   currentComplex->setBase(base); 
 }
 
-void dtVertexIndex(DT_Index idx) {
+void dtVertexIndex(DT_Index idx) 
+{
   indexBuf.push_back(idx);
 }
 
-void dtVertexIndices(DtPolyType type,DT_Count cnt,const DT_Index *indices) {
-  if (currentComplex) {
-    const Polytope *poly;
-    switch (type) {
-    case DT_SIMPLEX:
-      poly = new Simplex(currentComplex->getBase(), cnt, indices);
-      break;
-    case DT_POLYGON:
-      poly = new Polygon(currentComplex->getBase(), cnt, indices);
-      break;
-    case DT_POLYHEDRON:
-      if (currentComplex->getBase().getPointer()==0) {
-	currentComplex->setBase(&pointBuf[0]);
-	poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
-	currentComplex->setBase(0);
+void dtVertexIndices(DtPolyType type,DT_Count cnt,const DT_Index *indices) 
+{
+  if (currentComplex) 
+    {
+      const Polytope *poly;
+      switch (type) {
+      case DT_SIMPLEX:
+	poly = new Simplex(currentComplex->getBase(), cnt, indices);
+	break;
+      case DT_POLYGON:
+	poly = new Polygon(currentComplex->getBase(), cnt, indices);
+	break;
+      case DT_POLYHEDRON:
+	if (currentComplex->getBase().getPointer()==0) {
+	  currentComplex->setBase(&pointBuf[0]);
+	  poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
+	  currentComplex->setBase(0);
+	}
+	else poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
+	break;
       }
-      else poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
-      break;
+      polyList.push_back(poly);
     }
-    polyList.push_back(poly);
-  }
 }
 
-void dtVertexRange(DtPolyType type, DT_Index first, DT_Count cnt) {
+void dtVertexRange(DtPolyType type, DT_Index first, DT_Count cnt) 
+{
   DT_Index *indices = new DT_Index[cnt];
   for (unsigned int i = 0; i < cnt;++i) indices[i] = first + i;
   dtVertexIndices(type,cnt,indices);
   delete [] indices;
 }
 
-void dtDeleteShape(DtShapeRef shape) { 
-  if (((Shape *)shape)->getType() == COMPLEX) {
-    ComplexList::iterator i = 
-      find(complexList.begin(), complexList.end(), (Complex *)shape);
-    if (i != complexList.end()) complexList.erase(i);
-  }
+void dtDeleteShape(DtShapeRef shape) 
+{
+  if (((Shape *)shape)->getType() == COMPLEX) 
+    {
+      ComplexList::iterator i = 
+	find(complexList.begin(), complexList.end(), (Complex *)shape);
+      if (i != complexList.end()) complexList.erase(i);
+    }
   delete (Shape *)shape; 
 }
 
-void dtChangeVertexBase(DtShapeRef shape, const void *base) {
+void dtChangeVertexBase(DtShapeRef shape, const void *base) 
+{
   if (((Shape *)shape)->getType() == COMPLEX)
     ((Complex *)shape)->changeBase(base);
   for (ObjectList::const_iterator i = objectList.begin(); 
-       i != objectList.end(); ++i) {
-    if ((*i).second->shapePtr == (Shape *)shape) {
-      (*i).second->do_broadphase();
+       i != objectList.end(); ++i) 
+    {
+      if ((*i).second->shapePtr == (Shape *)shape) 
+	{
+	  (*i).second->do_broadphase();
+	}
     }
-  }   
 }
 
 
 // Object instantiation
 
-void dtCreateObject(DtObjectRef object, DtShapeRef shape) {
- currentObject = objectList[object] = new Object(object,(Shape *)shape, broadphase);
+void dtCreateObject(DtObjectRef object, DtShapeRef shape) 
+{
+  currentObject = objectList[object] = new Object(object,(Shape *)shape, broadphase);
 }
 
 void dtSelectObject(DtObjectRef object) {
@@ -302,7 +315,8 @@ void dtResetPairResponse(DtObjectRef object1, DtObjectRef object2) {
 
 // Runtime
 
-void dtProceed() {
+void dtProceed() 
+{
   for (ComplexList::iterator i = complexList.begin(); 
        i != complexList.end(); ++i) 
     (*i)->proceed();
@@ -311,15 +325,22 @@ void dtProceed() {
     (*j).second->proceed();
 }
 
-void dtEnableCaching() {
+void dtEnableCaching() 
+{
   for (ObjectList::const_iterator i=objectList.begin();i!=objectList.end();++i)
     (*i).second->do_broadphase();
   caching = true;
 }
 
-void dtDisableCaching() { caching = false; }
+void dtDisableCaching() 
+{ 
+  caching = false; 
+}
 
-void dtSetTolerance(DT_Scalar tol) { rel_error = tol; }
+void dtSetTolerance(DT_Scalar tol) 
+{ 
+  rel_error = tol; 
+}
 
 /*! 
   \brief tests 2 objects for collision
@@ -350,8 +371,8 @@ bool object_test(Encounter& e)
 	  resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
 	  // Added these to see if there is any difference, 
 	  // and there is, but not quite what was expected, or is it?.
-	  ((Object *)e.obj1)->proceed();
-	  ((Object *)e.obj2)->proceed();
+	  //((Object *)e.obj1)->proceed();
+	  //((Object *)e.obj2)->proceed();
 	  return true; 
 	}
       break;

@@ -49,6 +49,7 @@ public:
 
   void normalize();
   Vector normalized() const;
+  void normal(const Vector& p1,const Vector& p2,const Vector& p3);
 
   int closestAxis() const;
 
@@ -130,6 +131,13 @@ inline bool Vector::approxZero() const { return length2() < EPSILON2; }
 
 inline void Vector::normalize() { *this /= length(); }
 inline Vector Vector::normalized() const { return *this / length(); }
+inline void Vector::normal(const Vector& p1,
+			   const Vector& p2,
+			   const Vector& p3) 
+{
+  *this = cross((p2 - p1),(p3 - p1));
+  *this /= length();
+}
 
 inline int Vector::closestAxis() const {
   Scalar a[2];

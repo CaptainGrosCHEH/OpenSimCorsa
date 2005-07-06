@@ -104,7 +104,7 @@ bool intersectComplexComplex(const Shape& a, const Shape& b,
 IntersectTable *intersectInitialize()
 {
   static IntersectTable p;
-  p.addEntry(CONVEX, CONVEX, intersectConvexConvex);
+  p.addEntry(CONVEX,  CONVEX, intersectConvexConvex);
   p.addEntry(COMPLEX, CONVEX, intersectComplexConvex);
   p.addEntry(COMPLEX, COMPLEX, intersectComplexComplex);
   return &p;
@@ -135,7 +135,8 @@ bool common_pointComplexComplex(const Shape& a, const Shape& b,
   return common_point((const Complex&)a, (const Complex&)b, a2w, b2w, v, pa, pb);
 }
 
-Common_pointTable *common_pointInitialize() {
+Common_pointTable *common_pointInitialize() 
+{
   static Common_pointTable p;
   p.addEntry(CONVEX, CONVEX, common_pointConvexConvex);
   p.addEntry(COMPLEX, CONVEX, common_pointComplexConvex);
@@ -150,8 +151,8 @@ bool common_point(const Object& a, const Object& b, Vector& v, Point& pa, Point&
 }
 
 /*! \brief I THINK this returns closest points from last test
-  \param a Object A to test against B ?
-  \param b Object B to test against A ?
+  \param a Object A to test against B
+  \param b Object B to test against A
   \param v No idea.
   \param pa Point in A?
   \param pb Point in B?
@@ -207,8 +208,9 @@ bool prev_closest_points(const Object& a, const Object& b,
     }
   else 
     {
-      // if both are simplex
-      if (!intersect(a, b, v)) return false;
+      // if both are simple convex objects
+      if (!intersect(a, b, v)) // Apply GJK
+	return false;          // If there is no intersection, return false
       closest_points((const Convex&)*a.shapePtr, 
 		     (const Convex&)*b.shapePtr, 
 		     a.prev, b.prev, pa, pb);

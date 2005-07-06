@@ -23,7 +23,7 @@
 		  Eindhoven University of Technology
 		  P.O. Box 513, 5600 MB Eindhoven, The Netherlands
 */
-
+#include <vector>
 #include "Convex.h"
 #include "BBox.h"
 #include "Transform.h"
@@ -55,6 +55,8 @@ BBox Convex::bbox(const Transform& t) const
 static Point  p[4];   // support points of object A in local coordinates 
 static Point  q[4];   // support points of object B in local coordinates 
 static Vector y[4];   // support points of A - B in world coordinates
+
+static std::vector<Vector> inflated_polyhedron; // Inflated Polyhedron for depth penetration
 
 static int bits;      // identifies current simplex
 static int last;      // identifies last found support point
@@ -173,44 +175,51 @@ inline bool proper(int s) {
 
 #endif
 
-inline bool closest(Vector& v) {
+inline bool closest(Vector& v) 
+{
   compute_det();
-  for (int s = bits; s; --s) {
-    if ((s & bits) == s) {
-      if (valid(s|last_bit)) {
-	bits = s|last_bit;
- 	compute_vector(bits, v);
-	return true;
-      }
-    }
-  }
-  if (valid(last_bit)) {
-    bits = last_bit;
-    v = y[last];
-    return true;
-  }
-  // Original GJK calls the backup procedure at this point.
-
-#ifdef USE_BACKUP_PROCEDURE
-
-  Scalar min_dist2 = SOLID_INFINITY;
-  for (int s = all_bits; s; --s) {
-    if ((s & all_bits) == s) {
-      if (proper(s)) {
-	Vector u;
- 	compute_vector(s, u);
-	Scalar dist2 = u.length2();
-	if (dist2 < min_dist2) {
-	  min_dist2 = dist2;
-	  bits = s;
-	  v = u;
+  for (int s = bits; s; --s) 
+    {
+      if ((s & bits) == s) 
+	{
+	  if (valid(s|last_bit)) 
+	    {
+	      bits = s|last_bit;
+	      compute_vector(bits, v);
+	      return true;
+	    }
 	}
-      }
     }
-  }
-
-#endif 
-
+  if (valid(last_bit)) 
+    {
+      bits = last_bit;
+      v = y[last];
+      return true;
+    }
+  // Original GJK calls the backup procedure at this point.
+  
+#ifdef USE_BACKUP_PROCEDURE
+  
+  Scalar min_dist2 = SOLID_INFINITY;
+  for (int s = all_bits; s; --s) 
+    {
+      if ((s & all_bits) == s) 
+	{
+	  if (proper(s)) 
+	    {
+	      Vector u;
+	      compute_vector(s, u);
+	      Scalar dist2 = u.length2();
+	      if (dist2 < min_dist2) {
+		min_dist2 = dist2;
+		bits = s;
+		v = u;
+	      }
+	    }
+	}
+    }
+  
+#endif
   return false;
 }
 
@@ -236,7 +245,7 @@ inline bool degenerate(const Vector& w)
   \param a2w [IN]  Transformation Matrix for A
   \param b2w [IN]  Transformation Matrix for B
   \param v   [OUT] Separating axis
-  \note This is core of the GJK Algorithm
+  \note This is the core of the GJK Algorithm
 */
 bool intersect(const Convex& a, 
 	       const Convex& b,
@@ -244,6 +253,7 @@ bool intersect(const Convex& a,
 	       const Transform& b2w,
 	       Vector& v) 
 {
+  inflated_polyhedron.clear();
   Vector w;
 
   bits = 0;
@@ -252,37 +262,81 @@ bool intersect(const Convex& a,
 #ifdef STATISTICS
   num_iterations = 0;
 #endif
-
-  do {
-    last = 0;
-    last_bit = 1;
-    while (bits & last_bit) 
-      { ++last; last_bit <<= 1; }
-
-    w = a2w(a.support((-v) * a2w.getBasis())) - 
-      b2w(b.support(v * b2w.getBasis())); 
-    if (dot(v, w) > 0) return false;
-    if (degenerate(w)) 
-      {
+  do 
+    {
+      last = 0;
+      last_bit = 1;
+      while (bits & last_bit) 
+	{ ++last; last_bit <<= 1; }
+      
+      w = a2w(a.support((-v) * a2w.getBasis())) - 
+	b2w(b.support(v * b2w.getBasis())); 
+      if (dot(v, w) > 0) return false;
+      if (degenerate(w)) 
+	{
 #ifdef STATISTICS
-	++num_irregularities;
+	  ++num_irregularities;
 #endif
-	return false;
-      }
-    y[last] = w;
-    all_bits = bits|last_bit;
+	  return false;
+	}
+      y[last] = w;
+      all_bits = bits|last_bit;
 #ifdef STATISTICS
-    ++num_iterations;
+      ++num_iterations;
 #endif
-    if (!closest(v)) 
-      {
+      if (!closest(v)) 
+	{
 #ifdef STATISTICS
-	++num_irregularities;
+	  ++num_irregularities;
 #endif
-	return false;
-      }
-  }
-  while (bits < 15 && !approxZero(v)); 
+	  return false;
+	}
+    }
+  while (bits < 15 && !approxZero(v));
+  switch(last)
+    {
+    case 0:
+      /* 
+	 Simplex is a point this should not happen,
+	 maybe if the 2 objects are duplicates and
+	 concentric, for now, just report.
+      */
+      fprintf(stdout,"Panic: Simplex is a Point!\n");
+      break;
+    case 1:
+      // The Simplex is line, return the point closer to the origin
+      if(y[0].length2()<y[1].length2())
+	{
+	  v=y[0];
+	}
+      else
+	{
+	  v=y[1];	  
+	}
+      break;
+    case 2:
+      // The simplex is a triangle, add support points in the normal
+      // of the triangle direction and the inverse of the normal
+      v.normal(y[0],y[1],y[2]);
+      w = a2w(a.support((-v) * a2w.getBasis())) - 
+	b2w(b.support(v * b2w.getBasis())); 
+      inflated_polyhedron.push_back(w);
+      v*=-1;
+      w = a2w(a.support((-v) * a2w.getBasis())) - 
+	b2w(b.support(v * b2w.getBasis())); 
+      inflated_polyhedron.push_back(w);
+      // no break here since we go thru the same process as if this was
+      // a tetrahedron.
+    case 3:
+      // The simplex is a tetrahedron, just what we need!
+      for(int i=0;i<=last;++i)
+	{
+	  inflated_polyhedron.push_back(y[i]);
+	}
+      // ???????
+      // Profit! :)
+      break;
+    }
   return true;
 }
 
@@ -469,5 +523,9 @@ void closest_points(const Convex& a, const Convex& b,
   compute_points(bits, pa, pb);
 }
 
+/*! \brief returns the shortest penetration depth for the last test */
+void shortest_penetration_depth(Vector& pd)
+{
+}
 
 
