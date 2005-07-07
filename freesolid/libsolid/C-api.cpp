@@ -360,13 +360,13 @@ bool object_test(Encounter& e)
 	}
       break;
     case DT_SMART_RESPONSE:
-      fprintf(stdout,"object_test DT_SMART_RESPONSE\n");
+      //fprintf(stdout,"object_test DT_SMART_RESPONSE\n");
       if (prev_closest_points(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
 	{
-	  fprintf(stdout,"prev_closest_points returned true\n");
-	  fprintf(stdout,"Previous Points:\n%f,%f,%f\n%f,%f,%f\n",
-		  e.obj1->prev(p1)[X],e.obj1->prev(p1)[Y],e.obj1->prev(p1)[Z],
-		  e.obj2->prev(p2)[X],e.obj2->prev(p2)[Y],e.obj1->prev(p2)[Z]);
+// 	  fprintf(stdout,"prev_closest_points returned true\n");
+// 	  fprintf(stdout,"Previous Points:\n%f,%f,%f\n%f,%f,%f\n",
+// 		  e.obj1->prev(p1)[X],e.obj1->prev(p1)[Y],e.obj1->prev(p1)[Z],
+// 		  e.obj2->prev(p2)[X],e.obj2->prev(p2)[Y],e.obj1->prev(p2)[Z]);
 	  Vector v = e.obj1->prev(p1) - e.obj2->prev(p2);
 	  resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
 	  // Added these to see if there is any difference, 

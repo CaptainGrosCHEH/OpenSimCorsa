@@ -7,7 +7,8 @@
 
 #define USE_QUADS
 
-typedef struct MyObject {
+typedef struct MyObject 
+{
   int id;  
 } MyObject; 
 
@@ -95,8 +96,13 @@ int main(int argc, char *argv[])
 	      bRunning = false;
 	      break;
             case SDL_KEYDOWN: /* Handle a KEYDOWN event */
-	      if(event.key.keysym.sym==SDLK_ESCAPE)
-                bRunning = false; // quit if ESCAPE is pressed
+	      switch(event.key.keysym.sym)
+		{
+		case SDLK_ESCAPE:
+		case SDLK_q:
+		  bRunning = false; // quit if ESCAPE is pressed
+		  break;
+		}
 	      break;
 	    }
 	}

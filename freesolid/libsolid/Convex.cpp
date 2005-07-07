@@ -23,6 +23,18 @@
 		  Eindhoven University of Technology
 		  P.O. Box 513, 5600 MB Eindhoven, The Netherlands
 */
+
+#ifdef HAVE_CONFIG_H
+#include <config.h>
+#endif
+
+#ifdef USE_QHULL
+extern "C"
+{
+#include "qhull_a.h"
+}
+#endif
+
 #include <vector>
 #include "Convex.h"
 #include "BBox.h"
@@ -238,6 +250,251 @@ inline bool degenerate(const Vector& w)
   return false;
 }
 
+
+void closest_point_in_triangle(const Vector& p,
+			       const Vector& a,
+			       const Vector& b,
+			       const Vector& c, 
+			       Vector& out)
+{
+  // Check if P in vertex region outside A
+  Vector ab = b - a;
+  Vector ac = b - a;
+  Vector ap = p - a;
+  float d1 = dot(ab,ap);
+  float d2 = dot(ac,ap);
+  if (d1 <= 0.0f && d2 <= 0.0f)
+    { 
+      out = a; // barycentric coordinates (1,0,0)
+      //fprintf(stdout,"1\n");	
+      return;
+    }
+
+    // Check if P in vertex region outside B
+    Vector bp = p - b;
+    float d3 = dot(ab,bp);
+    float d4 = dot(ac,bp);
+    if (d3 >= 0.0f && d4 <= d3)
+      {
+	out = b;
+	return; // barycentric coordinates (0,1,0)
+      }
+
+    // Check if P in edge region of AB, if so return projection of P onto AB
+    float vc = (d1*d4) - (d3*d2);
+    if (vc <= 0.0f && d1 >= 0.0f && d3 <= 0.0f) 
+      {
+        float v = d1 / (d1 - d3);
+        out = a + (ab*v); // barycentric coordinates (1-v,v,0)
+	return;
+      }
+
+    // Check if P in vertex region outside C
+    Vector cp = p - b;
+    float d5 = dot(ab,cp);
+    float d6 = dot(ac,cp);
+    if (d6 >= 0.0f && d5 <= d6) 
+      {
+	out=b;
+	return; // barycentric coordinates (0,0,1)
+      }
+    
+    // Check if P in edge region of AC, if so return projection of P onto AC
+    float vb = (d5*d2) - (d1*d6);
+    if (vb <= 0.0f && d2 >= 0.0f && d6 <= 0.0f) 
+      {
+        float w = d2 / (d2 - d6);
+        out = a + (ac*w); // barycentric coordinates (1-w,0,w)
+	return;
+      }
+
+    // Check if P in edge region of BC, if so return projection of P onto BC
+    float va = (d3*d6) - (d5*d4);
+    if (va <= 0.0f && (d4 - d3) >= 0.0f && (d5 - d6) >= 0.0f) 
+      {
+        float w = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+        out= b + ((b - b)*w); 
+	// barycentric coordinates (0,1-w,w)
+	return;
+      }
+
+    // P inside face region. Compute Q through its barycentric coordinates (u,v,w)
+    float denom = 1.0f / (va + vb + vc);
+    float v = vb * denom;
+    float w = vc * denom;
+    out = a + (ab * v) + (ac * w); 
+}
+
+void closest_point_in_line(const Vector& p, 
+			   const Vector& a, 
+			   const Vector& b,
+			   Vector& out)
+{
+  // Create the vector from end point a to our point p.
+  Vector vVector1 = p - a;
+  // Create a normalized direction vector from end point a to end point b
+  Vector vVector2 = b - a;
+  vVector2.normalize();
+  // Use the distance formula to find the distance of 
+  // the line segment (or magnitude)
+  float d = sqrtf((vVector2[X]*vVector2[X])+
+		  (vVector2[Y]*vVector2[Y])+
+		  (vVector2[Z]*vVector2[Z]));
+
+  // Using the dot product, we project the vVector1 onto the vector vVector2.
+  // This essentially gives us the distance from our projected vector from a.
+  float t = dot(vVector2,vVector1);
+  // If our projected distance from a, "t", is less than or equal to 0,
+  // it must be closest to the end point a.  We want to return this end point.
+  if (t <= 0) 
+    {
+      out = a;
+      return;
+    }
+  
+  // If our projected distance from a, "t", 
+  // is greater than or equal to the magnitude
+  // or distance of the line segment, 
+  // it must be closest to the end point b.  So, return b.
+  if (t >= d)
+    { 
+      out = b;
+      return;
+    }
+  
+  // Here we create a vector that is of length t 
+  // and in the direction of vVector2
+  Vector vVector3 = vVector2 * t;
+  
+  // To find the closest point on the line segment,
+  // we just add vVector3 to the original
+  // end point a.  
+  Vector vClosestPoint = a + vVector3;
+  // Return the closest point on the line segment
+  out = vClosestPoint;
+}
+
+/*!
+  \brief Determines minimum penetration depth vector for current simplex
+  \param [IN] a Convex Shape A
+  \param [IN] b Convex Shape B
+  \param [IN] a2w A transformation
+  \param [IN] b2w B transformation
+  \param [OUT] v penetration depth vector
+*/
+inline void determine_minimum_penetration_depth(const Convex& a, 
+						const Convex& b,
+						const Transform& a2w, 
+						const Transform& b2w,
+						Vector& v)
+{
+#ifdef USE_QHULL
+  /* 
+     This is a very RAW implementation of the Penetration Depth calculation
+     described on the paper 
+     "Proximity Queries and Penetration Depth Computation on 3D Game Objects"
+     found at http://www.win.tue.nl/~gino/solid/gdc2001depth.pdf
+  */
+  boolT ismalloc;
+  int curlong, totlong, exitcode;
+  char options[200];
+  
+  facetT *facet;
+  vertexT *vertex;
+  vertexT **vertexp;
+  const Vector origin(0,0,0);
+  Vector closest;
+  Vector close_test;
+  Vector w;
+  boolT isoutside;
+  realT bestdist;
+  int triangle_index[3];
+  Vector triangle[3];
+  int iterations=0;
+  // LOOP Starts Here, testing with 100 iterations:
+  for(int j=0;j<100;++j)
+    {
+  size_t numVerts = inflated_polyhedron.size();
+  
+  coordT *array = new coordT[numVerts*3];
+  coordT *p = &array[0];
+  int i;
+  for (i = 0; i < numVerts; ++i) 
+    {
+      *p++ = inflated_polyhedron[i][X];
+      *p++ = inflated_polyhedron[i][Y];
+      *p++ = inflated_polyhedron[i][Z];
+    }
+
+  ismalloc = False; // True if qh_freeqhull should 'free(array)'
+  qh_init_A(stdin, stdout, stderr, 0, NULL);
+  if (exitcode = setjmp(qh errexit)) exit(exitcode);
+  sprintf(options, "qhull Qx i s Tcv C-0");
+  qh_initflags(options);
+  qh_init_B(&array[0], numVerts, 3, ismalloc);
+  qh_qhull();
+  qh_check_output();
+  
+  Scalar distance=FLT_MAX;
+
+  FORALLfacets 
+    {
+      setT *vertices = qh_facet3vertex(facet);
+      i=0;
+      FOREACHvertex_(vertices) 
+	{
+	  triangle_index[i]=qh_pointid(vertex->point);
+	  ++i;
+	}
+      closest_point_in_triangle(origin,
+				inflated_polyhedron[triangle_index[0]],
+				inflated_polyhedron[triangle_index[1]],
+				inflated_polyhedron[triangle_index[2]],
+				close_test);
+      if(close_test.length2()<distance)
+	{
+	  triangle[0]=inflated_polyhedron[triangle_index[0]];
+	  triangle[1]=inflated_polyhedron[triangle_index[1]];
+	  triangle[2]=inflated_polyhedron[triangle_index[2]];
+	  distance=close_test.length2();
+	  closest=close_test;
+	}      
+    }
+  
+  // Split triangle, add points to the convex hull
+  /* 
+     Removing points NOT in the convex hull here from inflated_polyhedron
+     would probably be a good idea.
+  */
+  w = a2w(a.support((-closest) * a2w.getBasis())) - 
+    b2w(b.support(closest * b2w.getBasis())); 
+  inflated_polyhedron.push_back(w);
+  
+  for(i=0;i<3;++i)
+    {
+      // Use closest point in line to find new w
+      closest_point_in_line(origin,triangle[i],triangle[(i+1)%3],closest);
+      w = a2w(a.support((-closest) * a2w.getBasis())) - 
+	b2w(b.support(closest * b2w.getBasis())); 
+      if(dot(w,closest)!=dot(closest,closest))
+	{
+	  inflated_polyhedron.push_back(w);
+	}
+    }
+  
+  delete [] array;  
+  qh NOerrexit = True;
+  qh_freeqhull(!qh_ALL);
+  qh_memfreeshort(&curlong, &totlong);
+    }
+  v=w;
+  fprintf(stdout,"Last V %f,%f,%f\n",v[X],v[Y],v[Z]);
+  
+#else
+#warning "Determination of minimum penetration depth without QHULL has not been implemented"
+#endif
+}
+
 /*! 
   \brief Checks whether or not convex shapes A and B intersect
   \param a   [IN]  Convex Shape A
@@ -297,11 +554,11 @@ bool intersect(const Convex& a,
     {
     case 0:
       /* 
-	 Simplex is a point this should not happen,
-	 maybe if the 2 objects are duplicates and
-	 concentric, for now, just report.
+	 Simplex is a point this happens if the 2 surfaces barelly touch
       */
-      fprintf(stdout,"Panic: Simplex is a Point!\n");
+      v[X]=0.0f;
+      v[Y]=0.0f;
+      v[Z]=0.0f;
       break;
     case 1:
       // The Simplex is line, return the point closer to the origin
@@ -333,8 +590,7 @@ bool intersect(const Convex& a,
 	{
 	  inflated_polyhedron.push_back(y[i]);
 	}
-      // ???????
-      // Profit! :)
+      determine_minimum_penetration_depth(a,b,a2w,b2w,v);
       break;
     }
   return true;
@@ -522,10 +778,4 @@ void closest_points(const Convex& a, const Convex& b,
   }
   compute_points(bits, pa, pb);
 }
-
-/*! \brief returns the shortest penetration depth for the last test */
-void shortest_penetration_depth(Vector& pd)
-{
-}
-
 

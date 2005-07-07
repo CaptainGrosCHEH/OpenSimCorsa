@@ -1,5 +1,5 @@
 /*
-  SOLID - Software Library for Interference Detection
+  FreeSOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -42,7 +42,8 @@ extern "C"
 typedef std::vector<unsigned int> IndexBuf;
 
 Polyhedron::Polyhedron(const VertexBase& b, int c, const unsigned int v[]) :
-    Polytope(b, c, v), cobound(0) {
+    Polytope(b, c, v), cobound(0) 
+{
   boolT ismalloc;
   int curlong, totlong, exitcode;
   char options[200];
@@ -54,13 +55,14 @@ Polyhedron::Polyhedron(const VertexBase& b, int c, const unsigned int v[]) :
   coordT *array = new coordT[numVerts()*3];
   coordT *p = &array[0];
   int i;
-  for (i = 0; i < numVerts(); ++i) {
-    *p++ = (*this)[i][X];
-    *p++ = (*this)[i][Y];
-    *p++ = (*this)[i][Z];
-  }
+  for (i = 0; i < numVerts(); ++i) 
+    {
+      *p++ = (*this)[i][X];
+      *p++ = (*this)[i][Y];
+      *p++ = (*this)[i][Z];
+    }
 
-  ismalloc = False; 	// True if qh_freeqhull should 'free(array)'
+  ismalloc = False; // True if qh_freeqhull should 'free(array)'
   qh_init_A(stdin, stdout, stderr, 0, NULL);
   if (exitcode = setjmp(qh errexit)) exit(exitcode);
   sprintf(options, "qhull Qx i s Tcv C-0");
@@ -71,17 +73,19 @@ Polyhedron::Polyhedron(const VertexBase& b, int c, const unsigned int v[]) :
 
   IndexBuf* indexBuf = new IndexBuf[numVerts()];
   IndexBuf facetIndices;
-  FORALLfacets {
-    setT *vertices = qh_facet3vertex(facet);
-    FOREACHvertex_(vertices) facetIndices.push_back(qh_pointid(vertex->point));
-	size_t facetIndiceCount = facetIndices.size();
-    for (size_t i = 0, j = facetIndiceCount-1; 
-	 i < facetIndiceCount; j = i++)
+  FORALLfacets 
+    {
+      setT *vertices = qh_facet3vertex(facet);
+      FOREACHvertex_(vertices) 
+	facetIndices.push_back(qh_pointid(vertex->point));
+      size_t facetIndiceCount = facetIndices.size();
+      for (size_t i = 0, j = facetIndiceCount-1; 
+	   i < facetIndiceCount; j = i++)
 	{
-      indexBuf[facetIndices[j]].push_back(facetIndices[i]);
+	  indexBuf[facetIndices[j]].push_back(facetIndices[i]);
 	}
-    facetIndices.erase(facetIndices.begin(), facetIndices.end());
-  }
+      facetIndices.erase(facetIndices.begin(), facetIndices.end());
+    }
 
   cobound = new IndexArray[numVerts()];
   for (i = 0; i < numVerts(); ++i) 
@@ -90,16 +94,17 @@ Polyhedron::Polyhedron(const VertexBase& b, int c, const unsigned int v[]) :
 
   curr_vertex = 0;
   while (indexBuf[curr_vertex].size() == 0) ++curr_vertex;
-
+  
   delete [] indexBuf;
   delete [] array;
-
+  
   qh NOerrexit = True;
   qh_freeqhull(!qh_ALL);
   qh_memfreeshort(&curlong, &totlong);
 } 
 
-Polyhedron::~Polyhedron() {
+Polyhedron::~Polyhedron() 
+{
   delete [] cobound;
 }
 
@@ -127,12 +132,14 @@ Polyhedron::Polyhedron(const VertexBase& b, int c, const unsigned int v[]) :
 
 Polyhedron::~Polyhedron() {}
 
-Point Polyhedron::support(const Vector& v) const {
+Point Polyhedron::support(const Vector& v) const 
+{
   int c = 0;
   Scalar h = dot((*this)[0], v), d;
-  for (int i = 1; i < numVerts(); ++i) {
-    if ((d = dot((*this)[i], v)) > h) { c = i; h = d; }
-  }
+  for (int i = 1; i < numVerts(); ++i) 
+    {
+      if ((d = dot((*this)[i], v)) > h) { c = i; h = d; }
+    }
   return (*this)[c];
 }
 
