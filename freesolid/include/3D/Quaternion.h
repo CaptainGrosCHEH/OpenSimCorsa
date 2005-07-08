@@ -62,6 +62,8 @@ public:
 	     cosRoll * cosPitch * cosYaw + sinRoll * sinPitch * sinYaw);
   }
   
+  inline void getMatrix(float *pMatrix) const;
+
   Quaternion& operator+=(const Quaternion& q);
   Quaternion& operator-=(const Quaternion& q);
   Quaternion& operator*=(const Quaternion& q);
@@ -207,6 +209,33 @@ inline Quaternion Quaternion::random() {
   Scalar c1 = cos(t1), s1 = sin(t1);
   Scalar c2 = cos(t2), s2 = sin(t2);
   return Quaternion(s1 * r1, c1 * r1, s2 * r2, c2 * r2);
+}
+
+inline void Quaternion::getMatrix(float *pMatrix) const
+{
+	if(!pMatrix) return;
+	pMatrix[ 0] = 1.0f - 2.0f * ( comp[Y] * comp[Y] + comp[Z] * comp[Z] ); 
+	pMatrix[ 1] = 2.0f * (comp[X] * comp[Y] + comp[Z] * comp[W]);
+	pMatrix[ 2] = 2.0f * (comp[X] * comp[Z] - comp[Y] * comp[W]);
+	pMatrix[ 3] = 0.0f;  
+
+	// Second row
+	pMatrix[ 4] = 2.0f * ( comp[X] * comp[Y] - comp[Z] * comp[W] );  
+	pMatrix[ 5] = 1.0f - 2.0f * ( comp[X] * comp[X] + comp[Z] * comp[Z] ); 
+	pMatrix[ 6] = 2.0f * (comp[Z] * comp[Y] + comp[X] * comp[W] );  
+	pMatrix[ 7] = 0.0f;  
+
+	// Third row
+	pMatrix[ 8] = 2.0f * ( comp[X] * comp[Z] + comp[Y] * comp[W] );
+	pMatrix[ 9] = 2.0f * ( comp[Y] * comp[Z] - comp[X] * comp[W] );
+	pMatrix[10] = 1.0f - 2.0f * ( comp[X] * comp[X] + comp[Y] * comp[Y] );  
+	pMatrix[11] = 0.0f;  
+
+	// Fourth row
+	pMatrix[12] = 0;  
+	pMatrix[13] = 0;  
+	pMatrix[14] = 0;  
+	pMatrix[15] = 1.0f;
 }
 
 #endif

@@ -142,7 +142,6 @@ int main(int argc, char *argv[])
   dtSelectObject(&object3);
   dtLoadIdentity();
   //dtTranslate(player.pos[X],player.pos[Y],player.pos[Z]);
-
   while(bRunning)
     {
       if(SDL_PollEvent(&event))

@@ -406,8 +406,6 @@ inline void determine_minimum_penetration_depth(const Convex& a,
   Vector closest;
   Vector close_test;
   Vector w;
-  boolT isoutside;
-  realT bestdist;
   int triangle_index[3];
   Vector triangle[3];
   int iterations=0;
@@ -435,10 +433,10 @@ inline void determine_minimum_penetration_depth(const Convex& a,
   qh_qhull();
   qh_check_output();
   
-  Scalar distance=FLT_MAX;
 
   FORALLfacets 
     {
+      Scalar distance=FLT_MAX;
       setT *vertices = qh_facet3vertex(facet);
       i=0;
       FOREACHvertex_(vertices) 
@@ -468,6 +466,8 @@ inline void determine_minimum_penetration_depth(const Convex& a,
   */
   w = a2w(a.support((-closest) * a2w.getBasis())) - 
     b2w(b.support(closest * b2w.getBasis())); 
+//   distance = dot((w-inflated_polyhedron[inflated_polyhedron.size()-1]),
+// 		 (w-inflated_polyhedron[inflated_polyhedron.size()-1]));
   inflated_polyhedron.push_back(w);
   
   for(i=0;i<3;++i)
@@ -478,18 +478,17 @@ inline void determine_minimum_penetration_depth(const Convex& a,
 	b2w(b.support(closest * b2w.getBasis())); 
       if(dot(w,closest)!=dot(closest,closest))
 	{
+// 	  distance = dot((w-inflated_polyhedron[inflated_polyhedron.size()-1]),
+// 			 (w-inflated_polyhedron[inflated_polyhedron.size()-1]))
 	  inflated_polyhedron.push_back(w);
 	}
-    }
-  
+    }  
   delete [] array;  
   qh NOerrexit = True;
   qh_freeqhull(!qh_ALL);
   qh_memfreeshort(&curlong, &totlong);
     }
-  v=w;
-  fprintf(stdout,"Last V %f,%f,%f\n",v[X],v[Y],v[Z]);
-  
+  v=w;  
 #else
 #warning "Determination of minimum penetration depth without QHULL has not been implemented"
 #endif
@@ -550,6 +549,7 @@ bool intersect(const Convex& a,
 	}
     }
   while (bits < 15 && !approxZero(v));
+  
   switch(last)
     {
     case 0:

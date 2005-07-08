@@ -113,8 +113,12 @@ IntersectTable *intersectInitialize()
 bool intersect(const Object& a, const Object& b, Vector& v) 
 {
   static IntersectTable *intersectTable = intersectInitialize();
-  Intersect i = intersectTable->lookup(a.shapePtr->getType(),b.shapePtr->getType());
-  return i(*a.shapePtr,*b.shapePtr,a.curr,b.curr,v);
+  Intersect i = intersectTable->lookup(a.shapePtr->getType(),
+				       b.shapePtr->getType());
+  return i(*a.shapePtr,
+	   *b.shapePtr,
+	   a.curr,
+	   b.curr,v);
 }
 
 bool common_pointConvexConvex(const Shape& a, const Shape& b, 
@@ -214,6 +218,7 @@ bool prev_closest_points(const Object& a, const Object& b,
       closest_points((const Convex&)*a.shapePtr, 
 		     (const Convex&)*b.shapePtr, 
 		     a.prev, b.prev, pa, pb);
+      //fprintf(stdout,"V: %f,%f,%f\n",v[X],v[Y],v[Z]);
     }   
   return true;
 }
