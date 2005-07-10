@@ -398,7 +398,7 @@ inline void determine_minimum_penetration_depth(const Convex& a,
   boolT ismalloc;
   int curlong, totlong, exitcode;
   char options[200];
-  
+  vector<Vector> new_polyhedron;
   facetT *facet;
   vertexT *vertex;
   vertexT **vertexp;
@@ -406,89 +406,96 @@ inline void determine_minimum_penetration_depth(const Convex& a,
   Vector closest;
   Vector close_test;
   Vector w;
+  Vector last;
   int triangle_index[3];
   Vector triangle[3];
-  int iterations=0;
+  int iterations=0,vertcount;
   // LOOP Starts Here, testing with 100 iterations:
-  for(int j=0;j<100;++j)
+  //for(int j=0;j<100;++j)
+  while(1)
     {
-  size_t numVerts = inflated_polyhedron.size();
+      size_t numVerts = inflated_polyhedron.size();
   
-  coordT *array = new coordT[numVerts*3];
-  coordT *p = &array[0];
-  int i;
-  for (i = 0; i < numVerts; ++i) 
-    {
-      *p++ = inflated_polyhedron[i][X];
-      *p++ = inflated_polyhedron[i][Y];
-      *p++ = inflated_polyhedron[i][Z];
-    }
-
-  ismalloc = False; // True if qh_freeqhull should 'free(array)'
-  qh_init_A(stdin, stdout, stderr, 0, NULL);
-  if (exitcode = setjmp(qh errexit)) exit(exitcode);
-  sprintf(options, "qhull Qx i s Tcv C-0");
-  qh_initflags(options);
-  qh_init_B(&array[0], numVerts, 3, ismalloc);
-  qh_qhull();
-  qh_check_output();
-  
-
-  FORALLfacets 
-    {
+      coordT *array = new coordT[numVerts*3];
+      coordT *p = &array[0];
+      int i;
+      for (i = 0; i < numVerts; ++i) 
+	{
+	  *p++ = inflated_polyhedron[i][X];
+	  *p++ = inflated_polyhedron[i][Y];
+	  *p++ = inflated_polyhedron[i][Z];
+	}
+      
+      ismalloc = False; // True if qh_freeqhull should 'free(array)'
+      qh_init_A(stdin, stdout, stderr, 0, NULL);
+      if (exitcode = setjmp(qh errexit)) exit(exitcode);
+      sprintf(options, "qhull Qx i s Tcv C-0");
+      qh_initflags(options);
+      qh_init_B(&array[0], numVerts, 3, ismalloc);
+      qh_qhull();
+      qh_check_output();
+      vertcount=0;
+      
       Scalar distance=FLT_MAX;
-      setT *vertices = qh_facet3vertex(facet);
-      i=0;
-      FOREACHvertex_(vertices) 
+      
+      FORALLfacets 
+	{      
+	  setT *vertices = qh_facet3vertex(facet);
+	  i=0;
+	  
+	  FOREACHvertex_(vertices) 
+	    {
+	      triangle_index[i]=qh_pointid(vertex->point);
+	      ++i;
+	    }
+	  closest_point_in_triangle(origin,
+				    inflated_polyhedron[triangle_index[0]],
+				    inflated_polyhedron[triangle_index[1]],
+				    inflated_polyhedron[triangle_index[2]],
+				    close_test);
+	  if(close_test.length2()<distance)
+	    {
+	      triangle[0]=inflated_polyhedron[triangle_index[0]];
+	      triangle[1]=inflated_polyhedron[triangle_index[1]];
+	      triangle[2]=inflated_polyhedron[triangle_index[2]];
+	      distance=close_test.length2();
+	      closest=close_test;
+	    }      
+	}  
+      // Split triangle, add points to the convex hull
+      FORALLvertices
 	{
-	  triangle_index[i]=qh_pointid(vertex->point);
-	  ++i;
+	  vertcount++;
+	  new_polyhedron.push_back(inflated_polyhedron[qh_pointid(vertex->point)]);
 	}
-      closest_point_in_triangle(origin,
-				inflated_polyhedron[triangle_index[0]],
-				inflated_polyhedron[triangle_index[1]],
-				inflated_polyhedron[triangle_index[2]],
-				close_test);
-      if(close_test.length2()<distance)
-	{
-	  triangle[0]=inflated_polyhedron[triangle_index[0]];
-	  triangle[1]=inflated_polyhedron[triangle_index[1]];
-	  triangle[2]=inflated_polyhedron[triangle_index[2]];
-	  distance=close_test.length2();
-	  closest=close_test;
-	}      
-    }
-  
-  // Split triangle, add points to the convex hull
-  /* 
-     Removing points NOT in the convex hull here from inflated_polyhedron
-     would probably be a good idea.
-  */
-  w = a2w(a.support((-closest) * a2w.getBasis())) - 
-    b2w(b.support(closest * b2w.getBasis())); 
-//   distance = dot((w-inflated_polyhedron[inflated_polyhedron.size()-1]),
-// 		 (w-inflated_polyhedron[inflated_polyhedron.size()-1]));
-  inflated_polyhedron.push_back(w);
-  
-  for(i=0;i<3;++i)
-    {
-      // Use closest point in line to find new w
-      closest_point_in_line(origin,triangle[i],triangle[(i+1)%3],closest);
+      inflated_polyhedron.swap(new_polyhedron);
+      new_polyhedron.clear();
       w = a2w(a.support((-closest) * a2w.getBasis())) - 
-	b2w(b.support(closest * b2w.getBasis())); 
-      if(dot(w,closest)!=dot(closest,closest))
+	b2w(b.support(closest * b2w.getBasis()));
+      if(w==last)
 	{
-// 	  distance = dot((w-inflated_polyhedron[inflated_polyhedron.size()-1]),
-// 			 (w-inflated_polyhedron[inflated_polyhedron.size()-1]))
-	  inflated_polyhedron.push_back(w);
+	  v=w;
+	  return;
 	}
-    }  
-  delete [] array;  
-  qh NOerrexit = True;
-  qh_freeqhull(!qh_ALL);
-  qh_memfreeshort(&curlong, &totlong);
+      last=w;
+      inflated_polyhedron.push_back(w);
+      
+      for(i=0;i<3;++i)
+	{
+	  closest_point_in_line(origin,triangle[i],triangle[(i+1)%3],closest);
+	  w = a2w(a.support((-closest) * a2w.getBasis())) - 
+	    b2w(b.support(closest * b2w.getBasis())); 
+	  if(dot(w,closest)!=dot(closest,closest))
+	    {
+	      inflated_polyhedron.push_back(w);
+	    }
+	}  
+      delete [] array;  
+      qh NOerrexit = True;
+      qh_freeqhull(!qh_ALL);
+      qh_memfreeshort(&curlong, &totlong);
+      iterations++;
     }
-  v=w;  
 #else
 #warning "Determination of minimum penetration depth without QHULL has not been implemented"
 #endif

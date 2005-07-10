@@ -44,21 +44,11 @@ typedef struct Player
 bool LoadWorld();
 void DrawWorld();
 void DrawEllipsoid(float xradius, float yradius, float zradius);
+void DrawBox(float width, float height, float depth);
 void Step(float step);
 
 int main(int argc, char *argv[]);
 
-void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
-		     const DtCollData *coll_data) 
-{
-  if(coll_data!=NULL)
-    {
-//       fprintf(stdout,"Collided Point 1 %f,%f,%f\nPoint 2 %f,%f,%f\nNormal %f,%f,%f\n",
-// 	      coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
-// 	      coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
-// 	      coll_data->normal[X],coll_data->normal[Y],coll_data->normal[Z]);
-    }
-}
 
 
 //----------------------
@@ -76,6 +66,23 @@ Player player;
 float gravityvel = 0.0f;
 const float gravity = -9.8f;
 const float stepsize = 0.016;
+float boxsize[3]={20.0f,20.0f,5.0f};
+
+void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
+		     const DtCollData *coll_data) 
+{
+  if(coll_data!=NULL)
+    {
+//       fprintf(stdout,"Collided Point 1 %f,%f,%f\nPoint 2 %f,%f,%f\nNormal %f,%f,%f\n",
+// 	      coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
+// 	      coll_data->point1[X],coll_data->point1[Y],coll_data->point1[Z],
+// 	      coll_data->normal[X],coll_data->normal[Y],coll_data->normal[Z]);
+
+      player.pos[X]-=coll_data->normal[X];
+      player.pos[Y]-=coll_data->normal[Y];
+      player.pos[Z]-=coll_data->normal[Z];
+    }
+}
 
 int main(int argc, char *argv[]) 
 {    
@@ -91,7 +98,7 @@ int main(int argc, char *argv[])
   if (!LoadWorld()) return -1;
   ellipsoid = dtEllipsoid(player.radii[0],player.radii[1],player.radii[2]);
   //ellipsoid = dtSphere(player.radii[2]);
-  box = dtBox(player.radii[0],player.radii[1],player.radii[2]);
+  box = dtBox(boxsize[0],boxsize[1],boxsize[2]);
   dtCreateObject(&player, ellipsoid); 
   dtCreateObject(&object2, world); 
   dtCreateObject(&object3, box); 
@@ -141,7 +148,6 @@ int main(int argc, char *argv[])
   dtDisableCaching();
   dtSelectObject(&object3);
   dtLoadIdentity();
-  //dtTranslate(player.pos[X],player.pos[Y],player.pos[Z]);
   while(bRunning)
     {
       if(SDL_PollEvent(&event))
@@ -168,6 +174,7 @@ int main(int argc, char *argv[])
       glTranslatef(player.pos[X],player.pos[Y],player.pos[Z]);
       DrawEllipsoid(player.radii[X],player.radii[Y],player.radii[Z]);
       glPopMatrix();
+      DrawBox(boxsize[0],boxsize[1],boxsize[2]);
       SDL_GL_SwapBuffers();
     } 
   gluDeleteQuadric(sphereqobj);
@@ -245,7 +252,54 @@ void DrawEllipsoid(float xradius, float yradius, float zradius)
   glScalef(xradius,yradius,zradius);
   gluSphere(sphereqobj, 1.0, 30, 30);
 }
+void DrawBox(float width, float height, float depth)
+{
+  float wdiv2=width/2;
+  float hdiv2=height/2;
+  float ddiv2=depth/2;
+  glPushMatrix();
+  glBegin(GL_LINES);
+  {
+    glVertex3f(wdiv2,hdiv2,ddiv2);
+    glVertex3f(-wdiv2,hdiv2,ddiv2);
 
+    glVertex3f(-wdiv2,-hdiv2,ddiv2);
+    glVertex3f(wdiv2,-hdiv2,ddiv2);
+
+    glVertex3f(wdiv2,hdiv2,ddiv2);
+    glVertex3f(wdiv2,-hdiv2,ddiv2);
+
+    glVertex3f(-wdiv2,-hdiv2,ddiv2);
+    glVertex3f(-wdiv2,hdiv2,ddiv2);
+
+    glVertex3f(wdiv2,hdiv2,-ddiv2);
+    glVertex3f(-wdiv2,hdiv2,-ddiv2);
+
+    glVertex3f(-wdiv2,-hdiv2,-ddiv2);
+    glVertex3f(wdiv2,-hdiv2,-ddiv2);
+
+    glVertex3f(wdiv2,hdiv2,-ddiv2);
+    glVertex3f(wdiv2,-hdiv2,-ddiv2);
+
+    glVertex3f(-wdiv2,-hdiv2,-ddiv2);
+    glVertex3f(-wdiv2,hdiv2,-ddiv2);
+
+    glVertex3f(-wdiv2,-hdiv2,ddiv2);
+    glVertex3f(-wdiv2,-hdiv2,-ddiv2);    
+
+    glVertex3f(wdiv2,-hdiv2,ddiv2);
+    glVertex3f(wdiv2,-hdiv2,-ddiv2);
+
+    glVertex3f(wdiv2,hdiv2,-ddiv2);
+    glVertex3f(wdiv2,hdiv2,ddiv2);
+
+    glVertex3f(-wdiv2,hdiv2,ddiv2);
+    glVertex3f(-wdiv2,hdiv2,-ddiv2);
+  }
+  glEnd();
+  glPopMatrix();
+  
+}
 void DrawWorld()
 {
   glColor3ub(255,0,0);

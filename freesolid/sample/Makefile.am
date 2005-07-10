@@ -1,6 +1,6 @@
 # Bypass extra crappy libtool linking
 
-all: sample x_wing teapot torus ellipsoid walk depth
+all: sample x_wing teapot torus ellipsoid walk
 
 sample.o: sample.cpp
 	$(CXX) $(AM_CXXFLAGS) -I@TOPDIR@/include -c $< -o $@
