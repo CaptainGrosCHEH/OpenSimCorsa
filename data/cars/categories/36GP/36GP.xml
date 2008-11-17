@@ -19,7 +19,7 @@
 
 <params name="1936 Grand Prix" type="template">
   <section name="Car">
-    <attstr name="category" val="1936 Grand Prix"/>
+    <attstr name="category" val="36GP"/>
     <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>
     <attnum name="body width" unit="m" min="0.5" max="4.0" val="1.4"/>
     <attnum name="body height" unit="m" min="0.5" max="10.0" val="1.173"/>
@@ -208,7 +208,7 @@
   <section name="Front Differential">
 
     <!-- type of differential : SPOOL (locked), FREE, LIMITED SLIP -->
-    <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP" val="NONE"/>
+    <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP,LOCKING" val="NONE"/>
     <attnum name="inertia" unit="kg.m2" val="0.0488" min="0.001" max="0.1"/>
     <attnum name="ratio" min="0" max="10" val="3.444"/>
     <attnum name="efficiency" val="0.9625" min="0.5" max="1.0"/>
@@ -217,7 +217,7 @@
   <section name="Rear Differential">
 
     <!-- type of differential : SPOOL (locked), FREE, LIMITED SLIP -->
-    <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP" val="FREE"/>
+    <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP,LOCKING" val="FREE"/>
     <attnum name="inertia" unit="kg.m2" val="0.0488" min="0.001" max="0.1"/>
     <attnum name="ratio" min="0" max="10" val="3.444"/>
     <attnum name="efficiency" val="0.9625" min="0.5" max="1.0"/>
