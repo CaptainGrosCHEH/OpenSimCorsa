@@ -16,7 +16,7 @@
 ##############################################################################
 
 
-DATASUBDIRS	= $(shell find * -maxdepth 0 -type d -print | grep -v CVS)
+DATASUBDIRS	= $(shell find * -maxdepth 0 -type d -print | grep -v .svn)
 
 PKGSUBDIRS	= $(DATASUBDIRS)
 
