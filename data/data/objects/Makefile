@@ -18,7 +18,7 @@
 
 DATADIR      = data/objects
 
-DATA         = $(shell find *.ac -maxdepth 0 -print)
+DATA         = $(shell find *.ac -maxdepth 0 -print) $(shell find *.acc -maxdepth 0 -print)
 
 data-devel_PKGFILES	= $(DATA)
 
