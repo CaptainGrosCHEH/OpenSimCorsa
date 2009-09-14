@@ -18,7 +18,7 @@
 
 DATADIR   = categories
 
-DATA      = free.xml
+DATA      = Preview.xml
 
 data_PKGFILES	= $(DATA)
 
