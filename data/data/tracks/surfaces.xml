@@ -272,7 +272,7 @@
 	<attstr name="texture name" val="tr-b-concrete4-concrete-l1p.rgb"/>
 	<attstr name="texture type" in="discrete, continuous" val="discrete"/>
 	<attnum name="texture size" val="1.0" unit="m"/>
-	<attnum name="texture mipmap" val="0.06"/>
+	<attnum name="texture mipmap" val="0.0"/>
 
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
