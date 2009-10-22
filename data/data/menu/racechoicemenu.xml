@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+        racechoice
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="racechoice" version="0.12">
+  <section name = "dynamiccontrols">
+	<section name="newrace">
+	<attstr name="type" val="textbutton"/>	  
+	<attstr name="text" val="NEW RACE"/>
+	<attstr name="tip" val="Start a new race"/>
+	<attnum name="x" val="270"/>
+	<attnum name="y" val="300"/>
+	<attnum name="color" val="0xFFFFFF"/>
+	<attnum name="focuscolor" val="0XFFFF00"/>
+	<attnum name="pushedcolor" val="0xFFFF00"/>
+	<attstr name="alignH" val="center"/>
+	</section>
+	<section name="configurerace">
+	<attstr name="type" val="textbutton"/>	  		
+	<attstr name="text" val="CONFIGURE RACE"/>
+	<attstr name="tip" val="Configure the race"/>
+	<attnum name="x" val="270"/>
+	<attnum name="y" val="270"/>
+	<attnum name="color" val="0xFFFFFF"/>
+	<attnum name="focuscolor" val="0XFFFF00"/>
+	<attnum name="pushedcolor" val="0xFFFF00"/>
+	<attstr name="alignH" val="center"/>
+	</section>
+	<section name="configureplayers">
+	<attstr name="type" val="textbutton"/>	  		
+	<attstr name="text" val="CONFIGURE PLAYERS"/>
+	<attstr name="tip" val="Players configuration menu"/>
+	<attnum name="x" val="270"/>
+	<attnum name="y" val="240"/>
+	<attnum name="color" val="0xFFFFFF"/>
+	<attnum name="focuscolor" val="0XFFFF00"/>
+	<attnum name="pushedcolor" val="0xFFFF00"/>
+	<attstr name="alignH" val="center"/>
+	</section>
+  <section name="load">
+      <attstr name="type" val="textbutton"/>
+      <attstr name="text" val="Load"/>
+      <attstr name="tip" val="Load a Previously Saved Game"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="210"/>
+      <attnum name="color" val="0xFFFFFF"/>
+      <attnum name="focuscolor" val="0XFFFF00"/>
+      <attnum name="pushedcolor" val="0xFFFF00"/>
+      <attstr name="alignH" val="center"/>
+ </section>
+
+    <section name="backtomain">
+	<attstr name="type" val="textbutton"/>	  		
+	<attstr name="text" val="BACK TO MAIN"/>
+	<attstr name="tip" val="Return to previous menu"/>
+	<attnum name="x" val="270"/>
+	<attnum name="y" val="100"/>
+	<attnum name="color" val="0xFFFFFF"/>
+	<attnum name="focuscolor" val="0XFFFF00"/>
+	<attnum name="pushedcolor" val="0xFFFF00"/>
+	<attstr name="alignH" val="center"/>
+	</section>
+  <section name ="title">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="450"/>
+      <attstr name="text" val="Race"/>
+      <attstr name="alignH" val="center"/>
+      <attstr name ="textsize" val ="big"/>
+  </section>
+ </section>
+  <section name="staticcontrols">
+    <section name ="1">
+      <attstr name="type" val="staticimage"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="360"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="120"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>
+    <section name ="2">
+      <attstr name="type" val="backgroundimage"/>
+      <attstr name="image" val="data/img/splash-main.png"/>
+    </section>
+  </section>>
+  </params>

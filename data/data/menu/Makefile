@@ -18,7 +18,7 @@
 
 DATADIR   = menu
 
-DATA      = entry.xml
+DATA      	= $(shell find *.xml -maxdepth 0 -type f)
 
 data_PKGFILES	= $(DATA)
 
