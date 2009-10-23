@@ -16,7 +16,7 @@
 ##############################################################################
 
 
-DATADIR   = menu
+DATADIR   = data/menu
 
 DATA      	= $(shell find *.xml -maxdepth 0 -type f)
 
