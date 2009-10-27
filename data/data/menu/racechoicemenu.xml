@@ -4,64 +4,92 @@
 	allows for customization
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="racechoice" version="0.12">
+<params name="racechoice" version="0.123">
   <section name = "dynamiccontrols">
-	<section name="newrace">
-	<attstr name="type" val="textbutton"/>	  
-	<attstr name="text" val="NEW RACE"/>
-	<attstr name="tip" val="Start a new race"/>
-	<attnum name="x" val="270"/>
-	<attnum name="y" val="300"/>
-	<attnum name="color" val="0xFFFFFF"/>
-	<attnum name="focuscolor" val="0XFFFF00"/>
-	<attnum name="pushedcolor" val="0xFFFF00"/>
-	<attstr name="alignH" val="center"/>
-	</section>
+	
+  <section name="newrace">
+	  <attstr name="type" val="textbutton"/>	  
+	  <attstr name="text" val="NEW RACE"/>
+    <attstr name ="textsize" val ="large"/>
+	  <attstr name="tip" val="Start a new race"/>
+	  <attnum name="x" val="210"/>
+	  <attnum name="y" val="300"/>
+	  <attnum name="color" val="0xFFFFFF"/>
+	  <attnum name="focuscolor" val="0XFFFF00"/>
+	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="alignH" val="left"/>
+    <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+  </section>
+    
 	<section name="configurerace">
-	<attstr name="type" val="textbutton"/>	  		
-	<attstr name="text" val="CONFIGURE RACE"/>
-	<attstr name="tip" val="Configure the race"/>
-	<attnum name="x" val="270"/>
-	<attnum name="y" val="270"/>
-	<attnum name="color" val="0xFFFFFF"/>
-	<attnum name="focuscolor" val="0XFFFF00"/>
-	<attnum name="pushedcolor" val="0xFFFF00"/>
-	<attstr name="alignH" val="center"/>
-	</section>
-	<section name="configureplayers">
-	<attstr name="type" val="textbutton"/>	  		
-	<attstr name="text" val="CONFIGURE PLAYERS"/>
-	<attstr name="tip" val="Players configuration menu"/>
-	<attnum name="x" val="270"/>
-	<attnum name="y" val="240"/>
-	<attnum name="color" val="0xFFFFFF"/>
-	<attnum name="focuscolor" val="0XFFFF00"/>
-	<attnum name="pushedcolor" val="0xFFFF00"/>
-	<attstr name="alignH" val="center"/>
-	</section>
-  <section name="load">
+	  <attstr name="type" val="textbutton"/>	  		
+	  <attstr name="text" val="CONFIGURE RACE"/>
+    <attstr name ="textsize" val ="large"/>
+	  <attstr name="tip" val="Configure the race"/>
+	  <attnum name="x" val="210"/>
+	  <attnum name="y" val="270"/>
+	  <attnum name="color" val="0xFFFFFF"/>
+	  <attnum name="focuscolor" val="0XFFFF00"/>
+	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="alignH" val="left"/>
+    <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/options-img.png"/>
+  </section>
+	
+  <section name="configureplayers">
+	  <attstr name="type" val="textbutton"/>	  		
+	  <attstr name="text" val="CONFIGURE PLAYERS"/>
+    <attstr name ="textsize" val ="large"/>
+	  <attstr name="tip" val="Players configuration menu"/>
+	  <attnum name="x" val="210"/>
+	  <attnum name="y" val="240"/>
+	  <attnum name="color" val="0xFFFFFF"/>
+	  <attnum name="focuscolor" val="0XFFFF00"/>
+	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="alignH" val="left"/>
+    <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/config-players.png"/>
+  </section>
+  
+   <section name="load">
       <attstr name="type" val="textbutton"/>
       <attstr name="text" val="Load"/>
+     <attstr name ="textsize" val ="large"/>
       <attstr name="tip" val="Load a Previously Saved Game"/>
-      <attnum name="x" val="270"/>
+      <attnum name="x" val="210"/>
       <attnum name="y" val="210"/>
       <attnum name="color" val="0xFFFFFF"/>
       <attnum name="focuscolor" val="0XFFFF00"/>
       <attnum name="pushedcolor" val="0xFFFF00"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="left"/>
  </section>
 
-    <section name="backtomain">
-	<attstr name="type" val="textbutton"/>	  		
-	<attstr name="text" val="BACK TO MAIN"/>
-	<attstr name="tip" val="Return to previous menu"/>
-	<attnum name="x" val="270"/>
-	<attnum name="y" val="100"/>
-	<attnum name="color" val="0xFFFFFF"/>
-	<attnum name="focuscolor" val="0XFFFF00"/>
-	<attnum name="pushedcolor" val="0xFFFF00"/>
-	<attstr name="alignH" val="center"/>
+  <section name="backtomain">
+	  <attstr name="type" val="textbutton"/>	  		
+	  <attstr name="text" val="BACK"/>
+    <attstr name ="textsize" val ="large"/>
+	  <attstr name="tip" val="Return to previous menu"/>
+	  <attnum name="x" val="270"/>
+	  <attnum name="y" val="100"/>
+	  <attnum name="color" val="0xFFFFFF"/>
+	  <attnum name="focuscolor" val="0XFFFF00"/>
+	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="alignH" val="center"/>
 	</section>
+  
   <section name ="title">
       <attstr name="type" val="label"/>
       <attnum name="x" val="270"/>
