@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="controlconfigmenu" version="0.1292">	
+  
+<section name ="dynamiccontrols">
+  <section name ="left steer">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="380"/>
+    <attstr name="text" val="left steer"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="left steer button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="380"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="reverse gear">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="380"/>
+    <attstr name="text" val="reverse gear"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="reverse gear button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="510"/>
+    <attnum name="y" val="380"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="right steer">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="350"/>
+    <attstr name="text" val="right steer"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+  
+  <section name="right steer button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="350"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+
+  <section name ="neutral gear">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="350"/>
+    <attstr name="text" val="neutral gear"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+  
+  <section name="neutral gear button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="510"/>
+    <attnum name="y" val="350"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="throttle">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="320"/>
+    <attstr name="text" val="throttle"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+  
+  <section name="throttle button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="320"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>    
+  </section>
+
+  <section name ="down shift">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="320"/>
+    <attstr name="text" val="down shift"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="down shift button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="510"/>
+    <attnum name="y" val="320"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="brake">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="290"/>
+    <attstr name="text" val="brake"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="brake button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="290"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="up shift">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="290"/>
+    <attstr name="text" val="up shift"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+  
+  <section name="up shift button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="510"/>
+    <attnum name="y" val="290"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="clutch">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="260"/>
+    <attstr name="text" val="clutch"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="clutch button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="260"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>    
+  </section>
+
+  <section name ="ABS cmd">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="230"/>
+    <attstr name="text" val="ABS cmd"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="ABS cmd button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="230"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="ASR cmd">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="200"/>
+    <attstr name="text" val="ASR cmd"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="ASR cmd button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="200"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="Speed Limiter">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="170"/>
+    <attstr name="text" val="Speed Limiter"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="Speed Limiter button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="250"/>
+    <attnum name="y" val="170"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="Light1 cmd">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="140"/>
+    <attstr name="text" val="Light1 cmd"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="Light1 cmd button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="140"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name ="textsize" val ="small"/>
+    <attstr name="color" val="0xFFFF00"/>
+  </section>
+
+  <section name ="Steer Sensitivity">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="80"/>
+    <attstr name="text" val="Steer Sensitivity"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="SteerSensitivityEdit">
+    <attstr name="type" val="editbox"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="195"/>
+    <attnum name="y" val="80"/>
+    <attnum name="maxlen" val="8"/>
+    <attnum name="width" val="85"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name ="Steer Dead Zone">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="80"/>
+    <attstr name="text" val="Steer Dead Zone"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="Steer Dead Zone Edit">
+    <attstr name="type" val="editbox"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="485"/>
+    <attnum name="y" val="80"/>
+    <attnum name="maxlen" val="8"/>
+    <attnum name="width" val="85"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="save">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Save"/>
+    <attstr name="tip" val=""/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="160"/>
+    <attnum name="y" val="40"/>
+    <attstr name ="textsize" val ="large"/>
+    <attnum name="width" val="150"/>
+  </section>
+  <section name="mousecalibrate">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Calibrate"/>
+    <attstr name="tip" val=""/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="40"/>
+    <attstr name ="textsize" val ="large"/>
+    <attnum name="width" val="150"/>
+  </section>
+  <section name="joycalibrate">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Calibrate"/>
+    <attstr name="tip" val=""/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="40"/>
+    <attstr name ="textsize" val ="large"/>
+    <attnum name="width" val="150"/>
+  </section>
+
+  <section name="cancel">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Cancel"/>
+    <attstr name="tip" val=""/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="480"/>
+    <attnum name="y" val="40"/>
+    <attstr name ="textsize" val ="large"/>
+    <attnum name="width" val="150"/>
+  </section>
+
+</section>
+<section name="staticcontrols">
+	<section name ="1">
+		<attstr name="type" val="backgroundimage"/>
+		<attstr name="image" val="data/img/splash-mouseconf.png"/>
+	</section>	
+	<section name ="2">
+		<attstr name="type" val="staticimage"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="380"/>
+		<attnum name="width" val="170"/>
+		<attnum name="height" val="100"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>	
+	<section name ="3">
+  <attstr name="type" val="label"/>
+  <attnum name="x" val="320"/>
+  <attnum name="y" val="450"/>
+	<attstr name="text" val="Control Configuration"/>
+	<attstr name="alignH" val="center"/>	
+	<attstr name ="textsize" val ="large"/>
+	</section>
+
+
+</section>
+
+</params>
