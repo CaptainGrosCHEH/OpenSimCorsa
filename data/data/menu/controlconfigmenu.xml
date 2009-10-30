@@ -252,7 +252,7 @@
     <attstr name="type" val="textbutton"/>
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="250"/>
+    <attnum name="x" val="220"/>
     <attnum name="y" val="170"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
