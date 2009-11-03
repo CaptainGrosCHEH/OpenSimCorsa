@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+	File selection menu values
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="fileselectmenu" version="0.0">	
+<section name ="dynamiccontrols">
+	<section name="titlelabel">
+		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="text" val="(title)"/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="320"/>
+		<attnum name="y" val="450"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="alignH" val="center"/>
+		<attstr name ="textsize" val ="large"/>
+		<attnum name ="maxlen" val ="100"/>
+	</section>
+	<section name="filescrolllist">
+		<attstr name="type" val="scrolllist"/>	  	  	  	  
+		<attnum name="x" val="120"/>
+		<attnum name="y" val="80"/>
+		<attnum name="width" val="400"/>
+		<attnum name="height" val="310"/>
+		<attstr name="alignH" val="right"/>
+		<attstr name="textsize" val ="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="selectcolor" val="0xFF0000"/>
+		<attstr name ="scrollbarposition" val ="right"/>
+	</section>  
+	<section name="selectbutton">
+		<attstr name="type" val="textbutton"/>
+		<attstr name="text" val="Select"/>
+		<attstr name="tip" val="Load selected file"/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="210"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFFF00"/>
+		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name ="textsize" val ="large"/>
+		<attnum name="width" val="150"/>
+	</section>
+	<section name="cancelbutton">
+		<attstr name="type" val="textbutton"/>
+		<attstr name="text" val="Cancel"/>
+		<attstr name="tip" val="Cancel and return to previous menu"/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="430"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFFF00"/>
+		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name ="textsize" val ="large"/>
+		<attnum name="width" val="150"/>
+	</section>
+</section>
+<section name="staticcontrols">
+	<section name ="1">
+		<attstr name="type" val="backgroundimage"/>
+		<attstr name="image" val="data/img/splash-filesel.png"/>
+	</section>	
+	<section name ="2">
+		<attstr name="type" val="staticimage"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="360"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>	
+</section>
+
+</params>
