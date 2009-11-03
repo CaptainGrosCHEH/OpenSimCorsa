@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+	Mouse calibration menu values
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="mouseconfigmenu" version="0.0">	
+<section name ="dynamiccontrols">
+	<section name="instructionlabel">
+		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="text" val="(instruction)"/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="320"/>
+		<attnum name="y" val="80"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="alignH" val="center"/>
+		<attstr name ="textsize" val ="medium"/>
+		<attnum name ="maxlen" val ="100"/>
+	</section>
+	<section name="backbutton">
+		<attstr name="type" val="textbutton"/>
+		<attstr name="text" val="Back"/>
+		<attstr name="tip" val="Return to previous menu"/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="160"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFFF00"/>
+		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name ="textsize" val ="large"/>
+		<attnum name="width" val="150"/>
+	</section>
+	<section name="resetbutton">
+		<attstr name="type" val="textbutton"/>
+		<attstr name="text" val="Reset"/>
+		<attstr name="tip" val="Do it again"/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="480"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFFF00"/>
+		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name ="textsize" val ="large"/>
+		<attnum name="width" val="150"/>
+	</section>
+</section>
+<section name="staticcontrols">
+	<section name ="1">
+		<attstr name="type" val="backgroundimage"/>
+		<attstr name="image" val="data/img/splash-mousecal.png"/>
+	</section>	
+	<section name ="2">
+		<attstr name="type" val="staticimage"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="360"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>	
+	<section name ="3">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="450"/>
+		<attstr name="text" val="Mouse Calibration"/>
+		<attstr name="alignH" val="center"/>	
+		<attstr name ="textsize" val ="large"/>
+	</section>
+</section>
+
+</params>
