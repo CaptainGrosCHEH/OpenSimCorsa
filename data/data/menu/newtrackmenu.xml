@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+        New track menu
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="newtrackmenu" version="0.123">
+  
+<section name = "dynamiccontrols">
+  <section name ="titlelabel">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="440"/>
+    <attstr name="text" val="(title)"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="big"/>
+  </section>
+  <section name ="subtitlelabel">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="420"/>
+    <attstr name="text" val="(subtitle)"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <section name="startbutton">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Start Event"/>
+    <attstr name="tip" val="Start The Current Race"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="40"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="150"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <section name="abandonbutton">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Abandon"/>
+    <attstr name="tip" val="Abandon The Race"/>
+    <attnum name="x" val="430"/>
+    <attnum name="y" val="40"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="150"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+</section>
+
+<section name="staticcontrols">
+  <section name="1">
+    <attstr name="type" val="staticimage"/>
+    <attnum name="x" val="-10"/>
+    <attnum name="y" val="360"/>
+    <attnum name="width" val="200"/>
+    <attnum name="height" val="120"/>
+    <attstr name="image" val="data/img/sd-logo.png"/>
+  </section>
+</section>
+
+</params>

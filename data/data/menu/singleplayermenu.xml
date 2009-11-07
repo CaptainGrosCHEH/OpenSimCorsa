@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+        Single Player menu descriptor
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="singleplayer" version="0.123">
+  
+<section name= "dynamiccontrols">
+
+  <section name="titlelabel">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="440"/>
+    <attstr name="text" val="(title)"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val ="big"/>
+  </section>
+
+  <section name="backbutton">
+    <attstr name="type" val="textbutton"/>        
+    <attstr name="text" val="Back"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Back To Main"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="40"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+  
+</section>
+
+<section name="staticcontrols">
+  <section name="1">
+    <attstr name="type" val="staticimage"/>
+    <attnum name="x" val="-10"/>
+    <attnum name="y" val="360"/>
+    <attnum name="width" val="200"/>
+    <attnum name="height" val="120"/>
+    <attstr name="image" val="data/img/sd-logo.png"/>
+  </section>
+  <section name="2">
+    <attstr name="type" val="backgroundimage"/>
+    <attstr name="image" val="data/img/splash-single-player.png"/>
+  </section>
+  <section name="3">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="440"/>
+    <attstr name="text" val="Select Race"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val ="big"/>
+  </section>
+</section>>
+
+</params>
