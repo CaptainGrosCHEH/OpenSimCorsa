@@ -13,8 +13,9 @@
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="320"/>
 		<attnum name="y" val="440"/>
+		<attnum name="maxlen" val="50"/>
 		<attstr name="alignH" val="center"/>	
-		<attstr name ="textsize" val ="large"/>
+		<attstr name="textsize" val ="large"/>
 	</section>
 	<section name="nextpagearrow">
 		<attstr name="type" val="imagebutton"/>	  	  	  	  
@@ -22,10 +23,10 @@
 		<attstr name="tip" val="Next page"/>
 		<attnum name="x" val="540"/>
 		<attnum name="y" val="40"/>
-		<attstr name ="disabledimage" val ="data/img/arrow-down.png"/>
-		<attstr name ="enabledimage" val ="data/img/arrow-down.png"/>
-		<attstr name ="focusedimage" val ="data/img/arrow-down.png"/>
-		<attstr name ="pushedimage" val ="data/img/arrow-down-pushed.png"/>
+		<attstr name="disabledimage" val ="data/img/arrow-down.png"/>
+		<attstr name="enabledimage" val ="data/img/arrow-down.png"/>
+		<attstr name="focusedimage" val ="data/img/arrow-down.png"/>
+		<attstr name="pushedimage" val ="data/img/arrow-down-pushed.png"/>
 		<attstr name="alignH" val="right"/>
 	</section>
 	<section name="previouspagearrow">
@@ -34,10 +35,10 @@
 		<attstr name="tip" val="Previous page"/>
 		<attnum name="x" val="80"/>
 		<attnum name="y" val="40"/>
-		<attstr name ="disabledimage" val ="data/img/arrow-up.png"/>
-		<attstr name ="enabledimage" val ="data/img/arrow-up.png"/>
-		<attstr name ="focusedimage" val ="data/img/arrow-up.png"/>
-		<attstr name ="pushedimage" val ="data/img/arrow-up-pushed.png"/>
+		<attstr name="disabledimage" val ="data/img/arrow-up.png"/>
+		<attstr name="enabledimage" val ="data/img/arrow-up.png"/>
+		<attstr name="focusedimage" val ="data/img/arrow-up.png"/>
+		<attstr name="pushedimage" val ="data/img/arrow-up-pushed.png"/>
 		<attstr name="alignH" val="left"/>
 	</section>
 	<section name="backbutton">
@@ -50,16 +51,16 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFFF00"/>
 		<attstr name="pushedcolor" val="0xFFFF00"/>
-		<attstr name ="textsize" val ="large"/>
+		<attstr name="textsize" val ="large"/>
 		<attnum name="width" val="150"/>
 	</section>
 </section>
 <section name="staticcontrols">
-	<section name ="1">
+	<section name="1">
 		<attstr name="type" val="backgroundimage"/>
 		<attstr name="image" val="data/img/splash-dtm.png"/>
 	</section>	
-	<section name ="2">
+	<section name="2">
 		<attstr name="type" val="staticimage"/>
 		<attnum name="x" val="-10"/>
 		<attnum name="y" val="360"/>
