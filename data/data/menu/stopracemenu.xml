@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+	Stop race screen values
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="stopracemenu" version="0.0">	
+<section name ="dynamiccontrols">
+	<section name="titlelabel">
+		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="text" val="(title)"/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="320"/>
+		<attnum name="y" val="440"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="alignH" val="center"/>
+		<attstr name ="textsize" val ="big"/>
+	</section>
+</section>
+<section name="staticcontrols">
+	<section name ="1">
+		<attstr name="type" val="backgroundimage"/>
+		<attstr name="image" val="data/img/splash-stoprace.png"/>
+	</section>	
+	<section name ="2">
+		<attstr name="type" val="staticimage"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="360"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>	
+</section>
+
+</params>

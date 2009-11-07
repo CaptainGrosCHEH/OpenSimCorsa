@@ -14,7 +14,7 @@
 		<attnum name="x" val="320"/>
 		<attnum name="y" val="440"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="right"/>
+		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="big"/>
 	</section>
 </section>

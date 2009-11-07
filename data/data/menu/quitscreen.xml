@@ -10,7 +10,7 @@
   <section name="yesquit">
     <attstr name="type" val="textbutton"/>	  
     <attstr name="text" val="Yes, let's Quit"/>
-    <attstr name="tip" val="Exit of Speed Dreams"/>
+    <attstr name="tip" val="Exit from the game"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="300"/>
     <attstr name="alignH" val="left"/>
@@ -23,7 +23,7 @@
   <section name="nobacktogame">
     <attstr name="type" val="textbutton"/>	  	  
     <attstr name="text" val="No, back to Game"/>
-    <attstr name="tip" val="Return to Speed Dreams"/>
+    <attstr name="tip" val="Return to the game"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="270"/>
