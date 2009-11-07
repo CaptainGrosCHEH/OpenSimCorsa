@@ -14,9 +14,9 @@
 	  <attstr name="tip" val="Start a new race"/>
 	  <attnum name="x" val="210"/>
 	  <attnum name="y" val="300"/>
-	  <attnum name="color" val="0xFFFFFF"/>
-	  <attnum name="focuscolor" val="0XFFFF00"/>
-	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focuscolor" val="0XFFFF00"/>
+	  <attstr name="pushedcolor" val="0xFFFF00"/>
 	  <attstr name="alignH" val="left"/>
     <attstr name ="showbox" val ="no"/>
     <attnum name="imagex" val="-20"/>
@@ -33,9 +33,9 @@
 	  <attstr name="tip" val="Configure the race"/>
 	  <attnum name="x" val="210"/>
 	  <attnum name="y" val="270"/>
-	  <attnum name="color" val="0xFFFFFF"/>
-	  <attnum name="focuscolor" val="0XFFFF00"/>
-	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focuscolor" val="0XFFFF00"/>
+	  <attstr name="pushedcolor" val="0xFFFF00"/>
 	  <attstr name="alignH" val="left"/>
     <attstr name ="showbox" val ="no"/>
     <attnum name="imagex" val="-20"/>
@@ -52,9 +52,9 @@
 	  <attstr name="tip" val="Players configuration menu"/>
 	  <attnum name="x" val="210"/>
 	  <attnum name="y" val="240"/>
-	  <attnum name="color" val="0xFFFFFF"/>
-	  <attnum name="focuscolor" val="0XFFFF00"/>
-	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focuscolor" val="0XFFFF00"/>
+	  <attstr name="pushedcolor" val="0xFFFF00"/>
 	  <attstr name="alignH" val="left"/>
     <attstr name ="showbox" val ="no"/>
     <attnum name="imagex" val="-20"/>
@@ -71,9 +71,9 @@
       <attstr name="tip" val="Load a Previously Saved Game"/>
       <attnum name="x" val="210"/>
       <attnum name="y" val="210"/>
-      <attnum name="color" val="0xFFFFFF"/>
-      <attnum name="focuscolor" val="0XFFFF00"/>
-      <attnum name="pushedcolor" val="0xFFFF00"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focuscolor" val="0XFFFF00"/>
+      <attstr name="pushedcolor" val="0xFFFF00"/>
       <attstr name="alignH" val="left"/>
  </section>
 
@@ -84,9 +84,9 @@
 	  <attstr name="tip" val="Return to previous menu"/>
 	  <attnum name="x" val="270"/>
 	  <attnum name="y" val="100"/>
-	  <attnum name="color" val="0xFFFFFF"/>
-	  <attnum name="focuscolor" val="0XFFFF00"/>
-	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focuscolor" val="0XFFFF00"/>
+	  <attstr name="pushedcolor" val="0xFFFF00"/>
 	  <attstr name="alignH" val="center"/>
 	</section>
   

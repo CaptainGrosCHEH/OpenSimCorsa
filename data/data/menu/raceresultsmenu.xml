@@ -27,7 +27,7 @@
         <attnum name="y" val="450"/>
 	      <attstr name ="textsize" val ="big"/>
         <attstr name="alignH" val="center"/>
-        <attnum name="color" val="0xFFFFFF"/>
+        <attstr name="color" val="0xFFFFFF"/>
 	</section>
 	<section name ="2">
         <attstr name="type" val="backgroundimage"/>

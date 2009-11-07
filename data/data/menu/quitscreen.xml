@@ -14,9 +14,9 @@
     <attnum name="x" val="270"/>
     <attnum name="y" val="300"/>
     <attstr name="alignH" val="left"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name ="textsize" val ="large"/>
   </section>
 
@@ -27,9 +27,9 @@
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="270"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name ="textsize" val ="large"/>
   </section>
 </section>
@@ -40,7 +40,7 @@
         <attnum name="x" val="270"/>
         <attnum name="y" val="420"/>
 	<attstr name ="textsize" val ="big"/>
-        <attnum name="color" val="0xFFFFFF"/>
+        <attstr name="color" val="0xFFFFFF"/>
 	</section>
 	<section name ="2">
         <attstr name="type" val="backgroundimage"/>

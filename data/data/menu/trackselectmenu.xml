@@ -37,7 +37,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="310"/>
     <attnum name="y" val="360"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val ="medium"/>
   </section>
@@ -71,7 +71,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="310"/>
     <attnum name="y" val="330"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val ="medium"/>
   </section>
@@ -81,9 +81,9 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="80"/>
     <attstr name ="textsize" val ="medium"/>
@@ -94,9 +94,9 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="430"/>
     <attnum name="y" val="40"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="80"/>
     <attstr name ="textsize" val ="medium"/>
@@ -107,7 +107,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="410"/>
     <attnum name="y" val="280"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="descriptionlabel2">
     <attstr name="type" val="label"/>
@@ -115,7 +115,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="290"/>
     <attnum name="y" val="260"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="lengthlabel">
     <attstr name="type" val="label"/>
@@ -123,7 +123,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="410"/>
     <attnum name="y" val="220"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="widthlabel">
     <attstr name="type" val="label"/>
@@ -131,7 +131,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="410"/>
     <attnum name="y" val="190"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="pitslabel">
     <attstr name="type" val="label"/>
@@ -139,7 +139,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="410"/>
     <attnum name="y" val="160"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="authorlabel">
     <attstr name="type" val="label"/>
@@ -147,7 +147,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="410"/>
     <attnum name="y" val="130"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="trackimage">
     <attstr name="type" val="staticimage"/>
@@ -165,7 +165,7 @@
         <attnum name="x" val="240"/>
         <attnum name="y" val="400"/>
 	<attstr name ="textsize" val ="medium"/>
-        <attnum name="color" val="0xFFFFFF"/>
+        <attstr name="color" val="0xFFFFFF"/>
 	</section>
 	<section name ="2">
         <attstr name="type" val="backgroundimage"/>
@@ -185,7 +185,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="280"/>
     <attnum name="y" val="280"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="5">
     <attstr name="type" val="label"/>
@@ -193,7 +193,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="280"/>
     <attnum name="y" val="220"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="6">
     <attstr name="type" val="label"/>
@@ -201,7 +201,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="280"/>
     <attnum name="y" val="190"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="7">
     <attstr name="type" val="label"/>
@@ -209,7 +209,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="280"/>
     <attnum name="y" val="160"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name ="8">
     <attstr name="type" val="label"/>
@@ -217,7 +217,7 @@
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="280"/>
     <attnum name="y" val="130"/>
-    <attnum name="color" val="0xFFFFFF"/>
+    <attstr name="color" val="0xFFFFFF"/>
   </section>
 
 </section>

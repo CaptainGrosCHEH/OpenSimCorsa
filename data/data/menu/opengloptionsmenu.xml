@@ -37,7 +37,7 @@
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="160"/>
 		<attnum name="y" val="320"/>
-		<attnum name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="large"/>
 	</section>
@@ -47,7 +47,7 @@
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="160"/>
 		<attnum name="y" val="320"/>
-		<attnum name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="large"/>
 	</section>
@@ -81,7 +81,7 @@
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="480"/>
 		<attnum name="y" val="320"/>
-		<attnum name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="large"/>
 	</section>
@@ -92,9 +92,9 @@
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name ="textsize" val ="large"/>
     <attnum name="width" val="150"/>
   </section>
@@ -105,9 +105,9 @@
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="430"/>
     <attnum name="y" val="40"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name ="textsize" val ="large"/>
     <attnum name="width" val="150"/>
   </section>
