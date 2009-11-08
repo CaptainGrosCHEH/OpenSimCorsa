@@ -12,13 +12,18 @@
     <attstr name="text" val="Graphic"/>
     <attstr name="tip" val="Configure graphic parameters"/>
     <attnum name="x" val="270"/>
-    <attnum name="y" val="300"/>
+    <attnum name="y" val="360"/>
     <attstr name="alignH" val="left"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0X000000"/>
+    <attstr name="pushedcolor" val="0X000000"/>
     <attstr name ="textsize" val ="large"/>
     <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/options-img.png"/>
   </section>
 
   <section name="display">
@@ -27,12 +32,17 @@
     <attstr name="tip" val="Configure display parameters"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
-    <attnum name="y" val="270"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attnum name="y" val="330"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0X000000"/>
+    <attstr name="pushedcolor" val="0X000000"/>
     <attstr name ="textsize" val ="large"/>
     <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/options-img.png"/>
   </section>
 
   <section name="simulation">
@@ -41,12 +51,17 @@
     <attstr name="text" val="Simulation"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
-    <attnum name="y" val="240"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attnum name="y" val="300"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0X000000"/>
+    <attstr name="pushedcolor" val="0X000000"/>
     <attstr name ="textsize" val ="large"/>
     <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/options-img.png"/>
   </section>
 
   <section name="sound">
@@ -55,12 +70,17 @@
     <attstr name="alignH" val="left"/>
     <attstr name="tip" val="Configure sound parameters"/>
     <attnum name="x" val="270"/>
-    <attnum name="y" val="210"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attnum name="y" val="270"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0X000000"/>
+    <attstr name="pushedcolor" val="0X000000"/>
     <attstr name ="textsize" val ="large"/>
     <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/options-img.png"/>
   </section>
 
   <section name="opengl">
@@ -69,12 +89,17 @@
     <attstr name="tip" val="Configure OpenGL parameters"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
-    <attnum name="y" val="180"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0X000000"/>
+    <attstr name="pushedcolor" val="0X000000"/>
     <attstr name ="textsize" val ="large"/>
     <attstr name ="showbox" val ="no"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/options-img.png"/>
   </section>
   <section name="back">
 	  <attstr name="type" val="textbutton"/>	  	  
@@ -82,12 +107,12 @@
 	  <attstr name="tip" val="Back to Main"/>
 	  <attstr name="alignH" val="left"/>
 	  <attnum name="x" val="270"/>
-	  <attnum name="y" val="100"/>
-	  <attnum name="color" val="0xFFFFFF"/>
-	  <attnum name="focuscolor" val="0XFFFF00"/>
-	  <attnum name="pushedcolor" val="0xFFFF00"/>
+	  <attnum name="y" val="40"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focuscolor" val="0XFFFF00"/>
+	  <attstr name="pushedcolor" val="0XFFFF00"/>
 	  <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
+    <attnum name="width" val="80"/>
   </section>
 
 </section>
@@ -95,7 +120,7 @@
 	<section name ="1">
         <attstr name="type" val="label"/>
         <attnum name="x" val="270"/>
-        <attnum name="y" val="450"/>
+        <attnum name="y" val="440"/>
 	<attstr name="text" val="OPTIONS"/>
 	<attstr name="alignH" val="left"/>	
 	<attstr name ="textsize" val ="large"/>

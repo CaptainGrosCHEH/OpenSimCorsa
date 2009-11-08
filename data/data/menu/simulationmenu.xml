@@ -12,7 +12,7 @@
 		<attstr name="text" val=""/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="240"/>
-		<attnum name="y" val="370"/>
+		<attnum name="y" val="355"/>
 		<attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
 		<attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
 		<attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
@@ -24,7 +24,7 @@
 		<attstr name="text" val=""/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="440"/>
-		<attnum name="y" val="370"/>
+		<attnum name="y" val="355"/>
 		<attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
 		<attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
 		<attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
@@ -36,7 +36,7 @@
 		<attstr name="text" val=""/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="340"/>
-		<attnum name="y" val="370"/>
+		<attnum name="y" val="360"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="medium"/>
@@ -85,7 +85,7 @@
 	<section name ="3">
         <attstr name="type" val="label"/>
         <attnum name="x" val="340"/>
-        <attnum name="y" val="450"/>
+        <attnum name="y" val="440"/>
 	<attstr name="text" val="Simulation Configuration"/>
 	<attstr name="alignH" val="center"/>	
 	<attstr name ="textsize" val ="large"/>
@@ -93,7 +93,7 @@
 	<section name ="4">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="370"/>
+		<attnum name="y" val="360"/>
 		<attstr name="text" val="Simulation version:"/>
 		<attstr name="alignH" val="left"/>	
 		<attstr name ="textsize" val ="medium"/>

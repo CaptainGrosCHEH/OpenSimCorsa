@@ -17,6 +17,97 @@
     <attstr name="textsize" val ="big"/>
   </section>
 
+  <section name="Quick Race">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Quick Race"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Quick Race"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="380"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
+  <section name="Non-Championship Race">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Non-Championship Race"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Non-Championship Race"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="350"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
+  <section name="Endurance Race">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Endurance Race"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Endurance Race"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="320"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
+  <section name="Supercar Championship">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Supercar Championship"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Supercar Championship"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="290"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
+  <section name="Championship">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Championship"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Championship"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="260"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
+  <section name="Challenge Race">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Challenge Race"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Challenge Race"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="230"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
+  <section name="Practice">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Practice"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Practice"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="200"/>
+    <attnum name="color" val="0xFFFFFF"/>
+    <attnum name="focuscolor" val="0XFFFF00"/>
+    <attnum name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="center"/>
+  </section>
+
   <section name="backbutton">
     <attstr name="type" val="textbutton"/>        
     <attstr name="text" val="Back"/>
