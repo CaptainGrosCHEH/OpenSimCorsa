@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+	welcome screen menu values
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="raceglscreen" version="0.1">
+<section name ="dynamiccontrols">
+  <section name="message">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="420"/>
+    <attstr name="color" val="0xFF0000"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val ="large_c"/>
+  </section>
+  <section name="pause">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="pause"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="420"/>
+    <attstr name="color" val="0xFF0000"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val ="big_c"/>
+  </section>
+  <section name="bigmessage">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="360"/>
+    <attstr name="color" val="0xFF0000"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val ="large_c"/>
+  </section>
+
+</section>
+  
+<section name="staticcontrols">
+</section>
+
+</params>
