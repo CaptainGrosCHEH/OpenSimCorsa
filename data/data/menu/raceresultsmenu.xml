@@ -6,7 +6,7 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
 <params name="raceresultsmenu" version="0.1">
-<section name ="dynamiccontrols">
+<section name="dynamiccontrols">
   <section name="racetitle">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
@@ -20,27 +20,27 @@
 </section>
   
 <section name="staticcontrols">
-	<section name ="1">
-        <attstr name="type" val="label"/>
-	      <attstr name="text" val="Race Results"/>
-        <attnum name="x" val="320"/>
-        <attnum name="y" val="450"/>
-	      <attstr name ="textsize" val ="big"/>
-        <attstr name="alignH" val="center"/>
-        <attstr name="color" val="0xFFFFFF"/>
-	</section>
-	<section name ="2">
-        <attstr name="type" val="backgroundimage"/>
-	<attstr name="image" val="data/img/splash-result.png"/>
-	</section>
-	<section name ="3">
-	<attstr name="type" val="staticimage"/>
-	<attnum name="x" val="-10"/>
-	<attnum name="y" val="380"/>
-	<attnum name="width" val="170"/>
-	<attnum name="height" val="95"/>
-	<attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
+  <section name="1">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Race Results"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="450"/>
+    <attstr name ="textsize" val ="big"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="color" val="0xFFFFFF"/>
+  </section>
+  <section name="2">
+    <attstr name="type" val="backgroundimage"/>
+    <attstr name="image" val="data/img/splash-result.png"/>
+  </section>
+  <section name="3">
+    <attstr name="type" val="staticimage"/>
+    <attnum name="x" val="-10"/>
+    <attnum name="y" val="380"/>
+    <attnum name="width" val="170"/>
+    <attnum name="height" val="95"/>
+    <attstr name="image" val="data/img/sd-logo.png"/>
+  </section>	
 
 </section>
 

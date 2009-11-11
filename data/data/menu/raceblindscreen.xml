@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+	Blind mode race screen values
+	allows for customization
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="raceresultsmenu" version="0.1">
+<section name="dynamiccontrols">
+  <section name="title">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="440"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="big"/>
+  </section>
+  <section name="subtitle">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="420"/>
+    <attstr name="color" val="0xFF0000"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="large"/>
+    <attnum name="maxlen" val="50"/>
+  </section>
+</section>
+  
+<section name="staticcontrols">
+  <section name="1">
+    <attstr name="type" val="staticimage"/>
+    <attnum name="x" val="-10"/>
+    <attnum name="y" val="380"/>
+    <attnum name="width" val="170"/>
+    <attnum name="height" val="95"/>
+    <attstr name="image" val="data/img/sd-logo.png"/>
+  </section>	
+
+</section>
+
+</params>
