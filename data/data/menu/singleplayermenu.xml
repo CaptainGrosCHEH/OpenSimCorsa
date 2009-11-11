@@ -8,26 +8,20 @@
   
 <section name= "dynamiccontrols">
 
-  <section name="titlelabel">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="440"/>
-    <attstr name="text" val="(title)"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val ="big"/>
-  </section>
-
   <section name="Quick Race">
     <attstr name="type" val="textbutton"/>
     <attstr name="text" val="Quick Race"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Quick Race"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="380"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="350"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="Non-Championship Race">
@@ -35,12 +29,15 @@
     <attstr name="text" val="Non-Championship Race"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Non-Championship Race"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="350"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="320"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="Endurance Race">
@@ -48,12 +45,15 @@
     <attstr name="text" val="Endurance Race"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Endurance Race"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="320"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="290"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="Supercar Championship">
@@ -61,12 +61,15 @@
     <attstr name="text" val="Supercar Championship"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Supercar Championship"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="290"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="260"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="Championship">
@@ -74,12 +77,15 @@
     <attstr name="text" val="Championship"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Championship"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="260"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="230"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="Challenge Race">
@@ -87,12 +93,15 @@
     <attstr name="text" val="Challenge Race"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Challenge Race"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="230"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="200"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="Practice">
@@ -100,12 +109,15 @@
     <attstr name="text" val="Practice"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Practice"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="200"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="170"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/drive-img.png"/>
+    <attstr name ="showbox" val ="no"/>
   </section>
 
   <section name="backbutton">
@@ -113,12 +125,13 @@
     <attstr name="text" val="Back"/>
     <attstr name="textsize" val="large"/>
     <attstr name="tip" val="Back To Main"/>
-    <attnum name="x" val="320"/>
+    <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
-    <attnum name="color" val="0xFFFFFF"/>
-    <attnum name="focuscolor" val="0XFFFF00"/>
-    <attnum name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="width" val="80"/>
   </section>
   
 </section>
@@ -138,11 +151,12 @@
   </section>
   <section name="3">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
+    <attnum name="x" val="210"/>
     <attnum name="y" val="440"/>
     <attstr name="text" val="Select Race"/>
-    <attstr name="alignH" val="center"/>
+    <attstr name="alignH" val="left"/>
     <attstr name="textsize" val ="big"/>
+    <attstr name="alignH" val="left"/>
   </section>
 </section>>
 
