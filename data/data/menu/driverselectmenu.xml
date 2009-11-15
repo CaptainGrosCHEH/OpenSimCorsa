@@ -103,6 +103,9 @@
 	  <attnum name="y" val="40"/>
 	  <attstr name="alignH" val="center"/>
 	  <attnum name="width" val="80"/>
+          <attstr name="color" val="0xFFFFFF"/>
+          <attstr name="focuscolor" val="0XFFFF00"/>
+          <attstr name="pushedcolor" val="0XFFFF00"/>
 	  <attstr name ="textsize" val ="medium"/>
   </section>
   <section name="cancel">
@@ -113,6 +116,9 @@
 	  <attnum name="y" val="40"/>
 	  <attstr name="alignH" val="center"/>
 	  <attnum name="width" val="80"/>
+          <attstr name="color" val="0xFFFFFF"/>
+          <attstr name="focuscolor" val="0XFFFF00"/>
+          <attstr name="pushedcolor" val="0XFFFF00"/>
 	  <attstr name ="textsize" val ="medium"/>
   </section>
   <section name="selectedscrolllist">

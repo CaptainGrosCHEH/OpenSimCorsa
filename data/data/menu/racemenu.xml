@@ -103,6 +103,9 @@
     <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
     <attstr name="alignH" val="center"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0XFFFF00"/>
     <attnum name="width" val="80"/>
     <attstr name ="textsize" val ="medium"/>
   </section>
@@ -113,6 +116,9 @@
     <attnum name="x" val="430"/>
     <attnum name="y" val="40"/>
     <attstr name="alignH" val="center"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0XFFFF00"/>
     <attnum name="width" val="80"/>
     <attstr name ="textsize" val ="medium"/>
   </section>

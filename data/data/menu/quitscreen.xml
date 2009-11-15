@@ -17,6 +17,7 @@
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFFF00"/>
     <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attnum name="width" val="220"/>
     <attstr name ="textsize" val ="large"/>
   </section>
 
@@ -30,6 +31,7 @@
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFFF00"/>
     <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attnum name="width" val="220"/>
     <attstr name ="textsize" val ="large"/>
   </section>
 </section>

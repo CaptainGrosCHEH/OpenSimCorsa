@@ -455,7 +455,10 @@
     <attnum name="x" val="160"/>
     <attnum name="y" val="40"/>
     <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
+    <attnum name="width" val="85"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0XFFFF00"/>
   </section>
   <section name="mousecalibrate">
     <attstr name="type" val="textbutton"/>
@@ -465,7 +468,10 @@
     <attnum name="x" val="320"/>
     <attnum name="y" val="40"/>
     <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
+    <attnum name="width" val="100"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0XFFFF00"/>
   </section>
   <section name="joycalibrate">
     <attstr name="type" val="textbutton"/>
@@ -475,7 +481,10 @@
     <attnum name="x" val="320"/>
     <attnum name="y" val="40"/>
     <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
+    <attnum name="width" val="100"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0XFFFF00"/>
   </section>
 
   <section name="cancel">
@@ -486,7 +495,10 @@
     <attnum name="x" val="480"/>
     <attnum name="y" val="40"/>
     <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
+    <attnum name="width" val="85"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0XFFFF00"/>
   </section>
 
 </section>
