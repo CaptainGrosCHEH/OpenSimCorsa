@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	Mouse calibration menu values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Mouse calibration menu, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="mouseconfigmenu" version="0.0">	
 <section name ="dynamiccontrols">
 	<section name="instructionlabel">

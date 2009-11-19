@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	Credits menu values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Credits screen, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="creditsmenu" version="0.0">	
 <section name ="dynamiccontrols">
 	<section name="title">
@@ -41,33 +45,35 @@
 		<attstr name="pushedimage" val ="data/img/arrow-up-pushed.png"/>
 		<attstr name="alignH" val="left"/>
 	</section>
-	<section name="backbutton">
-		<attstr name="type" val="textbutton"/>
-		<attstr name="text" val="Back"/>
-		<attstr name="tip" val="Return to previous menu"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="320"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFFF00"/>
-		<attstr name="pushedcolor" val="0xFFFF00"/>
-		<attstr name="textsize" val ="large"/>
-		<attnum name="width" val="150"/>
+	
+		<!-- Back button -->
+		<section name="backbutton">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Back"/>
+			<attstr name="tip" val="Return to previous menu"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="320"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
 	</section>
-</section>
-<section name="staticcontrols">
-	<section name="1">
-		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-dtm.png"/>
-	</section>	
-	<section name="2">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="360"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
-</section>
-
+	
+	<section name="staticcontrols">
+		<section name="1">
+			<attstr name="type" val="backgroundimage"/>
+			<attstr name="image" val="data/img/splash-dtm.png"/>
+		</section>	
+		<section name="2">
+			<attstr name="type" val="staticimage"/>
+			<attnum name="x" val="-10"/>
+			<attnum name="y" val="360"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="120"/>
+			<attstr name="image" val="data/img/sd-logo.png"/>
+		</section>	
+	</section>
 </params>

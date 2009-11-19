@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Race options menu, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racemenu" version="0.12">	
 <section name ="dynamiccontrols">
   <section name="title">
@@ -96,47 +102,49 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
-  <section name="accept">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Accept"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="210"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0XFFFF00"/>
-    <attnum name="width" val="80"/>
-    <attstr name ="textsize" val ="medium"/>
-  </section>
-  <section name="cancel">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Cancel"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="430"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0XFFFF00"/>
-    <attnum name="width" val="80"/>
-    <attstr name ="textsize" val ="medium"/>
-  </section>
-</section>
+		<!-- Accept button -->
+		<section name="accept">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Accept"/>
+			<attstr name="tip" val="Apply changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="210"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
+		
+		<!-- Cancel button -->
+		<section name="cancel">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Cancel"/>
+			<attstr name="tip" val="Cancel changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="430"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
+	</section>
   
-<section name="staticcontrols">
-  <section name ="1">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="360"/>
-    <attnum name="width" val="200"/>
-    <attnum name="height" val="120"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>	
-  <section name ="2">
-    <attstr name="type" val="backgroundimage"/>
-    <attstr name="image" val="data/img/splash-raceopt.png"/>
-  </section>	
-</section>
-
+	<section name="staticcontrols">
+		<section name ="1">
+			<attstr name="type" val="staticimage"/>
+			<attnum name="x" val="-10"/>
+			<attnum name="y" val="360"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="120"/>
+			<attstr name="image" val="data/img/sd-logo.png"/>
+		</section>	
+		<section name ="2">
+			<attstr name="type" val="backgroundimage"/>
+			<attstr name="image" val="data/img/splash-raceopt.png"/>
+		</section>	
+	</section>
 </params>

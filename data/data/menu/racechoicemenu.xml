@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <!-- 
-        racechoice
-	allows for customization
+
+	Race choice menu, customizable
+	
+	$Id$
+
 -->
+
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
 <params name="racechoice" version="0.123">
   
-<section name= "dynamiccontrols">
+	<section name= "dynamiccontrols">
 
   <section name="newrace">
     <attstr name="type" val="textbutton"/>    
@@ -78,20 +84,21 @@
     <attstr name="alignH" val="left"/>
   </section>
 
-  <section name="backtomain">
-    <attstr name="type" val="textbutton"/>        
-    <attstr name="text" val="Back"/>
-    <attstr name="textsize" val ="large"/>
-    <attstr name="tip" val="Return to previous menu"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="width" val="80"/>
-  </section>
-  
+		<!-- Back button -->
+		<section name="backtomain">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Back"/>
+			<attstr name="tip" val="Return to previous menu"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="80"/>
+		</section>
+		
   <section name="title">
     <attstr name="type" val="label"/>
     <attnum name="x" val="270"/>

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	welcome screen menu values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Quit screen, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="quitmenu" version="0.1">	
 <section name ="dynamiccontrols">
   <section name="yesquit">

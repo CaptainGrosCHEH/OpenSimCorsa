@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	welcome screen menu values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	OpenGL options screen, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="optionsmenu" version="0.111">	
 <section name ="dynamiccontrols">
 	<section name="compressleftarrow">
@@ -85,35 +89,39 @@
 		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="large"/>
 	</section>
-  <section name="accept">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Accept"/>
-    <attstr name="tip" val=""/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="210"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
-  </section>
-  <section name="cancel">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Cancel"/>
-    <attstr name="tip" val=""/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="430"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="150"/>
-  </section>
 
-</section>
-<section name="staticcontrols">
+		<!-- Accept button -->
+		<section name="accept">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Accept"/>
+			<attstr name="tip" val="Apply changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="210"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
+		
+		<!-- Cancel button -->
+		<section name="cancel">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Cancel"/>
+			<attstr name="tip" val="Cancel changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="430"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
+	</section>
+
+  <section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>
 		<attstr name="image" val="data/img/splash-simucfg.png"/>

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	Normal race screen (non blind mode) values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Normal race screen controls, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="raceglscreen" version="0.1">
 <section name="dynamiccontrols">
   <section name="message">

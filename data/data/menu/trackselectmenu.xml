@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-    Track selection menu values
-    allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Track select menu, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="trackselectmenu" version="0.11231">   
 <section name ="dynamiccontrols">
  <section name="trackcatleftarrow">
@@ -75,19 +79,22 @@
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val ="medium"/>
   </section>
-  <section name="accept">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Accept"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="210"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="80"/>
-    <attstr name ="textsize" val ="medium"/>
-  </section>
+
+		<!-- Accept button -->
+		<section name="accept">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Accept"/>
+			<attstr name="tip" val="Apply changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="210"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
+		
   <section name="back">
     <attstr name="type" val="textbutton"/>
     <attstr name="text" val="Back"/>

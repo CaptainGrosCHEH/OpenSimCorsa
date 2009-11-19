@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <!-- 
-        Single Player menu descriptor
-	allows for customization
+
+	Single Player race menu, customizable
+	
+	$Id$
+
 -->
+
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="singleplayer" version="0.123">
   
@@ -120,44 +125,43 @@
     <attstr name ="showbox" val ="no"/>
   </section>
 
-  <section name="backbutton">
-    <attstr name="type" val="textbutton"/>        
-    <attstr name="text" val="Back"/>
-    <attstr name="textsize" val="large"/>
-    <attstr name="tip" val="Back To Main"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="width" val="80"/>
-  </section>
-  
-</section>
+		<!-- Back button -->
+		<section name="backbutton">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Back"/>
+			<attstr name="tip" val="Back to Main"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="80"/>
+		</section>
+	</section>
 
-<section name="staticcontrols">
-  <section name="1">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="360"/>
-    <attnum name="width" val="200"/>
-    <attnum name="height" val="120"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>
-  <section name="2">
-    <attstr name="type" val="backgroundimage"/>
-    <attstr name="image" val="data/img/splash-single-player.png"/>
-  </section>
-  <section name="3">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="text" val="Select Race"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val ="big"/>
-    <attstr name="alignH" val="left"/>
-  </section>
-</section>>
-
+	<section name="staticcontrols">
+		<section name="1">
+			<attstr name="type" val="staticimage"/>
+			<attnum name="x" val="-10"/>
+			<attnum name="y" val="360"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="120"/>
+			<attstr name="image" val="data/img/sd-logo.png"/>
+		</section>
+		<section name="2">
+			<attstr name="type" val="backgroundimage"/>
+			<attstr name="image" val="data/img/splash-single-player.png"/>
+		</section>
+		<section name="3">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="440"/>
+			<attstr name="text" val="Select Race"/>
+			<attstr name="alignH" val="left"/>
+			<attstr name="textsize" val ="big"/>
+			<attstr name="alignH" val="left"/>
+		</section>
+	</section>>
 </params>

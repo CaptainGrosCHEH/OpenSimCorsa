@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	Controls config screen, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="controlconfigmenu" version="0.1292">	
   
 <section name ="dynamiccontrols">
@@ -487,21 +492,22 @@
     <attstr name="pushedcolor" val="0XFFFF00"/>
   </section>
 
-  <section name="cancel">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Cancel"/>
-    <attstr name="tip" val=""/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="480"/>
-    <attnum name="y" val="40"/>
-    <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="85"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0XFFFF00"/>
-  </section>
+		<!-- Cancel button -->
+		<section name="cancel">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Cancel"/>
+			<attstr name="tip" val="Cancel changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="480"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="85"/>
+		</section>
+	</section>
 
-</section>
 <section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>

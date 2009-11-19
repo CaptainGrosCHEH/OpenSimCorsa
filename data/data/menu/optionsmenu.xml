@@ -1,143 +1,155 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <!-- 
-	welcome screen menu values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="optionsmenu" version="0.1">	
-<section name ="dynamiccontrols">
-  <section name="graphic">
-    <attstr name="type" val="textbutton"/>	  
-    <attstr name="text" val="Graphic"/>
-    <attstr name="tip" val="Configure graphic parameters"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="360"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0X000000"/>
-    <attstr name="pushedcolor" val="0X000000"/>
-    <attstr name ="textsize" val ="large"/>
-    <attstr name ="showbox" val ="no"/>
-    <attnum name="imagex" val="-20"/>
-    <attnum name="imagey" val="0"/>
-    <attnum name="imagewidth" val="30"/>
-    <attnum name="imageheight" val="30"/>
-    <attstr name="focusedimage" val="data/img/options-img.png"/>
-  </section>
-
-  <section name="display">
-    <attstr name="type" val="textbutton"/>	  	  
-    <attstr name="text" val="Display"/>
-    <attstr name="tip" val="Configure display parameters"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="330"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0X000000"/>
-    <attstr name="pushedcolor" val="0X000000"/>
-    <attstr name ="textsize" val ="large"/>
-    <attstr name ="showbox" val ="no"/>
-    <attnum name="imagex" val="-20"/>
-    <attnum name="imagey" val="0"/>
-    <attnum name="imagewidth" val="30"/>
-    <attnum name="imageheight" val="30"/>
-    <attstr name="focusedimage" val="data/img/options-img.png"/>
-  </section>
-
-  <section name="simulation">
-    <attstr name="type" val="textbutton"/>	  	  
-    <attstr name="tip" val="Configure simulation parameters"/>
-    <attstr name="text" val="Simulation"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="300"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0X000000"/>
-    <attstr name="pushedcolor" val="0X000000"/>
-    <attstr name ="textsize" val ="large"/>
-    <attstr name ="showbox" val ="no"/>
-    <attnum name="imagex" val="-20"/>
-    <attnum name="imagey" val="0"/>
-    <attnum name="imagewidth" val="30"/>
-    <attnum name="imageheight" val="30"/>
-    <attstr name="focusedimage" val="data/img/options-img.png"/>
-  </section>
-
-  <section name="sound">
-    <attstr name="type" val="textbutton"/>	      
-    <attstr name="text" val="Sound"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="tip" val="Configure sound parameters"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="270"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0X000000"/>
-    <attstr name="pushedcolor" val="0X000000"/>
-    <attstr name ="textsize" val ="large"/>
-    <attstr name ="showbox" val ="no"/>
-    <attnum name="imagex" val="-20"/>
-    <attnum name="imagey" val="0"/>
-    <attnum name="imagewidth" val="30"/>
-    <attnum name="imageheight" val="30"/>
-    <attstr name="focusedimage" val="data/img/options-img.png"/>
-  </section>
-
-  <section name="opengl">
-    <attstr name="type" val="textbutton"/>	  	  
-    <attstr name="text" val="OpenGL"/>
-    <attstr name="tip" val="Configure OpenGL parameters"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="240"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0X000000"/>
-    <attstr name="pushedcolor" val="0X000000"/>
-    <attstr name ="textsize" val ="large"/>
-    <attstr name ="showbox" val ="no"/>
-    <attnum name="imagex" val="-20"/>
-    <attnum name="imagey" val="0"/>
-    <attnum name="imagewidth" val="30"/>
-    <attnum name="imageheight" val="30"/>
-    <attstr name="focusedimage" val="data/img/options-img.png"/>
-  </section>
-  <section name="back">
-	  <attstr name="type" val="textbutton"/>	  	  
-	  <attstr name="text" val="Back"/>
-	  <attstr name="tip" val="Back to Main"/>
-	  <attstr name="alignH" val="left"/>
-	  <attnum name="x" val="270"/>
-	  <attnum name="y" val="40"/>
-	  <attstr name="color" val="0xFFFFFF"/>
-	  <attstr name="focuscolor" val="0XFFFF00"/>
-	  <attstr name="pushedcolor" val="0XFFFF00"/>
-	  <attstr name ="textsize" val ="large"/>
-    <attnum name="width" val="80"/>
-  </section>
-
-</section>
-<section name="staticcontrols">
-	<section name ="1">
-        <attstr name="type" val="label"/>
-        <attnum name="x" val="270"/>
-        <attnum name="y" val="440"/>
-	<attstr name="text" val="OPTIONS"/>
-	<attstr name="alignH" val="left"/>	
-	<attstr name ="textsize" val ="large"/>
-	</section>
-	<section name ="2">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="360"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
-	<section name ="3">
-		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-options.png"/>
-	</section>	
+	Options menu, customizable
 	
-</section>
+	$Id$
 
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="optionsmenu" version="0.1">	
+	<section name ="dynamiccontrols">
+	
+		<!-- Graphic button -->
+		<section name="graphic">
+			<attstr name="type" val="textbutton"/>	  
+			<attstr name="text" val="Graphic"/>
+			<attstr name="tip" val="Configure graphic parameters"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="360"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0X000000"/>
+			<attstr name="pushedcolor" val="0X000000"/>
+			<attstr name="textsize" val="large"/>
+			<attstr name="showbox" val="no"/>
+			<attnum name="imagex" val="-20"/>
+			<attnum name="imagey" val="0"/>
+			<attnum name="imagewidth" val="30"/>
+			<attnum name="imageheight" val="30"/>
+			<attstr name="focusedimage" val="data/img/options-img.png"/>
+		</section>
+
+		<!-- Display button -->
+		<section name="display">
+			<attstr name="type" val="textbutton"/>	  	  
+			<attstr name="text" val="Display"/>
+			<attstr name="tip" val="Configure display parameters"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="330"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0X000000"/>
+			<attstr name="pushedcolor" val="0X000000"/>
+			<attstr name="textsize" val="large"/>
+			<attstr name="showbox" val="no"/>
+			<attnum name="imagex" val="-20"/>
+			<attnum name="imagey" val="0"/>
+			<attnum name="imagewidth" val="30"/>
+			<attnum name="imageheight" val="30"/>
+			<attstr name="focusedimage" val="data/img/options-img.png"/>
+		</section>
+  
+		<!-- Simulation button -->
+		<section name="simulation">
+			<attstr name="type" val="textbutton"/>	  	  
+			<attstr name="text" val="Simulation"/>
+			<attstr name="tip" val="Configure simulation parameters"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="300"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0X000000"/>
+			<attstr name="pushedcolor" val="0X000000"/>
+			<attstr name="textsize" val="large"/>
+			<attstr name="showbox" val="no"/>
+			<attnum name="imagex" val="-20"/>
+			<attnum name="imagey" val="0"/>
+			<attnum name="imagewidth" val="30"/>
+			<attnum name="imageheight" val="30"/>
+			<attstr name="focusedimage" val="data/img/options-img.png"/>
+		</section>
+
+		<!-- Sound button -->
+		<section name="sound">
+			<attstr name="type" val="textbutton"/>	      
+			<attstr name="text" val="Sound"/>
+			<attstr name="tip" val="Configure sound parameters"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="270"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0X000000"/>
+			<attstr name="pushedcolor" val="0X000000"/>
+			<attstr name="textsize" val="large"/>
+			<attstr name="showbox" val="no"/>
+			<attnum name="imagex" val="-20"/>
+			<attnum name="imagey" val="0"/>
+			<attnum name="imagewidth" val="30"/>
+			<attnum name="imageheight" val="30"/>
+			<attstr name="focusedimage" val="data/img/options-img.png"/>
+		</section>
+  
+		<!-- OpenGL button -->
+		<section name="opengl">
+			<attstr name="type" val="textbutton"/>	  	  
+			<attstr name="text" val="OpenGL"/>
+			<attstr name="tip" val="Configure OpenGL parameters"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="240"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0X000000"/>
+			<attstr name="pushedcolor" val="0X000000"/>
+			<attstr name="textsize" val="large"/>
+			<attstr name="showbox" val="no"/>
+			<attnum name="imagex" val="-20"/>
+			<attnum name="imagey" val="0"/>
+			<attnum name="imagewidth" val="30"/>
+			<attnum name="imageheight" val="30"/>
+			<attstr name="focusedimage" val="data/img/options-img.png"/>
+		</section>
+
+		<!-- Back button -->
+		<section name="back">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Back"/>
+			<attstr name="tip" val="Back to Main"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="80"/>
+		</section>
+	</section>
+	
+	<section name="staticcontrols">
+		<section name ="1">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="440"/>
+			<attstr name="text" val="OPTIONS"/>
+			<attstr name="alignH" val="left"/>	
+			<attstr name="textsize" val="large"/>
+		</section>
+
+		<section name ="2">
+			<attstr name="type" val="staticimage"/>
+			<attnum name="x" val="-10"/>
+			<attnum name="y" val="360"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="120"/>
+			<attstr name="image" val="data/img/sd-logo.png"/>
+		</section>	
+
+		<section name ="3">
+			<attstr name="type" val="backgroundimage"/>
+			<attstr name="image" val="data/img/splash-options.png"/>
+		</section>	
+	</section>
 </params>

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-	File selection menu values
-	allows for customization
--->
-<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
+<!-- 
+
+	File select menu, customizable
+	
+	$Id$
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="fileselectmenu" version="0.0">	
 <section name ="dynamiccontrols">
 	<section name="titlelabel">
@@ -43,21 +47,24 @@
 		<attstr name ="textsize" val ="large"/>
 		<attnum name="width" val="150"/>
 	</section>
-	<section name="cancelbutton">
-		<attstr name="type" val="textbutton"/>
-		<attstr name="text" val="Cancel"/>
-		<attstr name="tip" val="Cancel and return to previous menu"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="430"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFFF00"/>
-		<attstr name="pushedcolor" val="0xFFFF00"/>
-		<attstr name ="textsize" val ="large"/>
-		<attnum name="width" val="150"/>
+
+		<!-- Cancel button -->
+		<section name="cancel">
+			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="text" val="Cancel"/>
+			<attstr name="tip" val="Cancel changes"/>
+			<attstr name="alignH" val="center"/>
+			<attnum name="x" val="430"/>
+			<attnum name="y" val="40"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFFF00"/>
+			<attstr name="pushedcolor" val="0xFFFF00"/>
+			<attstr name="textsize" val="large"/>
+			<attnum name="width" val="150"/>
+		</section>
 	</section>
-</section>
-<section name="staticcontrols">
+
+	<section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>
 		<attstr name="image" val="data/img/splash-filesel.png"/>
