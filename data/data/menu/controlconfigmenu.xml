@@ -511,7 +511,7 @@
 <section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-mouseconf.png"/>
+		<attstr name="image" val="data/img/splash-controlconf.png"/>
 	</section>	
 	<section name ="2">
 		<attstr name="type" val="staticimage"/>
