@@ -80,20 +80,20 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
-		<!-- Accept button -->
-		<section name="accept">
-			<attstr name="type" val="textbutton"/>	  	  	  
-			<attstr name="text" val="Accept"/>
-			<attstr name="tip" val="Apply changes"/>
-			<attstr name="alignH" val="center"/>
-			<attnum name="x" val="210"/>
-			<attnum name="y" val="40"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFFF00"/>
-			<attstr name="pushedcolor" val="0xFFFF00"/>
-			<attstr name="textsize" val="large"/>
-			<attnum name="width" val="150"/>
-		</section>
+  <!-- Accept button -->
+  <section name="accept">
+    <attstr name="type" val="textbutton"/>	  	  	  
+    <attstr name="text" val="Accept"/>
+    <attstr name="tip" val="Apply changes"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="210"/>
+    <attnum name="y" val="40"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="textsize" val="large"/>
+    <attnum name="width" val="150"/>
+  </section>
 		
   <section name="back">
     <attstr name="type" val="textbutton"/>
@@ -106,7 +106,7 @@
     <attstr name="pushedcolor" val="0xFFFF00"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="80"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name ="textsize" val ="large"/>
   </section>
   <section name ="descriptionlabel">
     <attstr name="type" val="label"/>
