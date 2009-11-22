@@ -36,7 +36,7 @@
     <attnum name="y" val="40"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="150"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="textsize" val="large"/>
   </section>
   <section name="abandonbutton">
     <attstr name="type" val="textbutton"/>
@@ -46,7 +46,7 @@
     <attnum name="y" val="40"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="150"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="textsize" val="large"/>
   </section>
 </section>
 
