@@ -13,7 +13,7 @@
 <section name ="dynamiccontrols">
   <section name="race">
     <attstr name="type" val="textbutton"/>	  
-    <attstr name="text" val="RACE"/>
+    <attstr name="text" val="Race"/>
     <attstr name="tip" val="Race Menus"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="300"/>
@@ -29,7 +29,7 @@
 
   <section name="configure">
     <attstr name="type" val="textbutton"/>	  	  
-    <attstr name="text" val="CONFIGURE PLAYER"/>
+    <attstr name="text" val="Configure Player"/>
     <attstr name="tip" val="Players configuration menu"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
@@ -45,7 +45,7 @@
 
   <section name="options">
     <attstr name="type" val="textbutton"/>	  	  
-    <attstr name="text" val="OPTIONS"/>
+    <attstr name="text" val="Options"/>
     <attstr name="tip" val="Configure"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
@@ -61,7 +61,7 @@
 
   <section name="credits">
     <attstr name="type" val="textbutton"/>	      
-    <attstr name="text" val="CREDITS"/>
+    <attstr name="text" val="Credits"/>
     <attstr name="alignH" val="left"/>
     <attstr name="tip" val="Thanks to all contributors"/>
     <attnum name="x" val="270"/>
@@ -77,7 +77,7 @@
 
   <section name="quit">
     <attstr name="type" val="textbutton"/>	  	  
-    <attstr name="text" val="QUIT"/>
+    <attstr name="text" val="Quit"/>
     <attstr name="tip" val="Quit - Speed Dreams"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
@@ -93,12 +93,13 @@
   
 <section name="staticcontrols">
 	<section name ="1">
-        <attstr name="type" val="staticimage"/>
-        <attnum name="x" val="235"/>
+        <attstr name="type" val="label"/>
+        <attnum name="x" val="270"/>
         <attnum name="y" val="350"/>
-	      <attnum name="width" val="120"/>
-	      <attnum name="height" val="50"/>
-	      <attstr name="image" val="data/img/welcome.png"/>
+        <attstr name="text" val="Welcome"/>
+        <attstr name ="textsize" val ="medium"/>
+        <attstr name="color" val="0xFFFFFF"/>
+        <attstr name="alignH" val="left"/>
 	</section>
 	<section name ="2">
 		<attstr name="type" val="staticimage"/>

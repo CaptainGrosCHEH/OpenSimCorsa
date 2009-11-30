@@ -133,7 +133,7 @@
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="440"/>
-			<attstr name="text" val="OPTIONS"/>
+			<attstr name="text" val="Options"/>
 			<attstr name="alignH" val="left"/>	
 			<attstr name="textsize" val="large"/>
 		</section>
