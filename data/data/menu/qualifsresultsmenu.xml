@@ -91,7 +91,7 @@
 
     <section name="2">
       <attstr name="type" val="backgroundimage"/>
-      <attstr name="image" val="data/img/splash-result.png"/>
+      <attstr name="image" val="data/img/splash-qualifresults.png"/>
     </section>
 
     <section name="3">

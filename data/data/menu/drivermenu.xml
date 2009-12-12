@@ -88,7 +88,7 @@
 	  <!-- Background -->
 	  <section name ="10">
 		  <attstr name="type" val="backgroundimage"/>
-		  <attstr name="image" val="data/img/splash-qrdrv.png"/>   
+		  <attstr name="image" val="data/img/splash-driverconf.png"/>   
 	  </section>
 	  <!-- Logo -->
     <section name ="11">

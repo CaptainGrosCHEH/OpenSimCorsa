@@ -80,7 +80,7 @@
 	<section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-simucfg.png"/>
+		<attstr name="image" val="data/img/splash-simuconf.png"/>
 	</section>	
 	<section name ="2">
 		<attstr name="type" val="staticimage"/>

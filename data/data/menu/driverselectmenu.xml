@@ -22,7 +22,7 @@
   </section>
   <section name ="2">
 	  <attstr name="type" val="backgroundimage"/>
-	  <attstr name="image" val="data/img/splash-qrdrv.png"/>   
+	  <attstr name="image" val="data/img/splash-driverselect.png"/>   
   </section>
     <section name ="3">
       <attstr name="type" val="staticimage"/>

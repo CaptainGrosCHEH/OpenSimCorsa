@@ -90,7 +90,7 @@
 <section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-qrdrv.png"/>
+		<attstr name="image" val="data/img/splash-soundconf.png"/>
 	</section>	
 	<section name ="2">
 		<attstr name="type" val="staticimage"/>

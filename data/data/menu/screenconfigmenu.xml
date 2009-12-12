@@ -197,7 +197,7 @@
 <section name="staticcontrols">
 	<section name ="1">
 		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-graphic.png"/>
+		<attstr name="image" val="data/img/splash-screenconf.png"/>
 	</section>	
 	<section name ="2">
 		<attstr name="type" val="staticimage"/>

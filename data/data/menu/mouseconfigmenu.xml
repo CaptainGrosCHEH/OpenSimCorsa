@@ -16,7 +16,7 @@
 		<attstr name="text" val="(instruction)"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="320"/>
-		<attnum name="y" val="80"/>
+		<attnum name="y" val="100"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name ="textsize" val ="medium"/>
