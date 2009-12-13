@@ -10,7 +10,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="loadingscreen" version="0.0">	
-<section name ="dynamiccontrols">
+<section name="dynamiccontrols">
 	<section name="titlelabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val="(title)"/>
@@ -19,11 +19,11 @@
 		<attnum name="y" val="440"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
-		<attstr name ="textsize" val ="big"/>
+		<attstr name="textsize" val="big"/>
 	</section>
 </section>
 <section name="staticcontrols">
-	<section name ="1">
+	<section name="1">
 		<attstr name="type" val="staticimage"/>
 		<attnum name="x" val="-10"/>
 		<attnum name="y" val="360"/>

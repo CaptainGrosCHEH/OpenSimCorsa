@@ -11,14 +11,14 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="controlconfigmenu" version="0.1292">	
   
-<section name ="dynamiccontrols">
-  <section name ="left steer">
+<section name="dynamiccontrols">
+  <section name="left steer">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="380"/>
     <attstr name="text" val="left steer"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="left steer button">
@@ -29,17 +29,17 @@
     <attnum name="y" val="380"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="reverse gear">
+  <section name="reverse gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="380"/>
     <attstr name="text" val="reverse gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="reverse gear button">
@@ -50,17 +50,17 @@
     <attnum name="y" val="380"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="right steer">
+  <section name="right steer">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="350"/>
     <attstr name="text" val="right steer"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
   
   <section name="right steer button">
@@ -71,18 +71,18 @@
     <attnum name="y" val="350"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
 
-  <section name ="neutral gear">
+  <section name="neutral gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="350"/>
     <attstr name="text" val="neutral gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
   
   <section name="neutral gear button">
@@ -93,17 +93,17 @@
     <attnum name="y" val="350"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="throttle">
+  <section name="throttle">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="320"/>
     <attstr name="text" val="throttle"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
   
   <section name="throttle button">
@@ -114,17 +114,17 @@
     <attnum name="y" val="320"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>    
   </section>
 
-  <section name ="down shift">
+  <section name="down shift">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="320"/>
     <attstr name="text" val="down shift"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="down shift button">
@@ -135,17 +135,17 @@
     <attnum name="y" val="320"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="1st gear">
+  <section name="1st gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="320"/>
     <attstr name="text" val="1st gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="1st gear button">
@@ -156,17 +156,17 @@
     <attnum name="y" val="320"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="brake">
+  <section name="brake">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="290"/>
     <attstr name="text" val="brake"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="brake button">
@@ -177,17 +177,17 @@
     <attnum name="y" val="290"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="up shift">
+  <section name="up shift">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="290"/>
     <attstr name="text" val="up shift"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
   
   <section name="up shift button">
@@ -198,17 +198,17 @@
     <attnum name="y" val="290"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="2nd gear">
+  <section name="2nd gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="290"/>
     <attstr name="text" val="2nd gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
   
   <section name="2nd gear button">
@@ -219,17 +219,17 @@
     <attnum name="y" val="290"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="clutch">
+  <section name="clutch">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="260"/>
     <attstr name="text" val="clutch"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="clutch button">
@@ -240,17 +240,17 @@
     <attnum name="y" val="260"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>    
   </section>
 
-  <section name ="3rd gear">
+  <section name="3rd gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="260"/>
     <attstr name="text" val="3rd gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="3rd gear button">
@@ -261,17 +261,17 @@
     <attnum name="y" val="260"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>    
   </section>
 
-  <section name ="ABS cmd">
+  <section name="ABS cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="230"/>
     <attstr name="text" val="ABS cmd"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="ABS cmd button">
@@ -282,17 +282,17 @@
     <attnum name="y" val="230"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="4th gear">
+  <section name="4th gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="230"/>
     <attstr name="text" val="4th gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="4th gear button">
@@ -303,17 +303,17 @@
     <attnum name="y" val="230"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>    
   </section>
 
-  <section name ="ASR cmd">
+  <section name="ASR cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="200"/>
     <attstr name="text" val="ASR cmd"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="ASR cmd button">
@@ -324,17 +324,17 @@
     <attnum name="y" val="200"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="5th gear">
+  <section name="5th gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="200"/>
     <attstr name="text" val="5th gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="5th gear button">
@@ -345,17 +345,17 @@
     <attnum name="y" val="200"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>    
   </section>
 
-  <section name ="Speed Limiter">
+  <section name="Speed Limiter">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="170"/>
     <attstr name="text" val="Speed Limiter"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="Speed Limiter button">
@@ -366,17 +366,17 @@
     <attnum name="y" val="170"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="6th gear">
+  <section name="6th gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="170"/>
     <attstr name="text" val="6th gear"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="6th gear button">
@@ -387,17 +387,17 @@
     <attnum name="y" val="170"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>    
   </section>
 
-  <section name ="Light1 cmd">
+  <section name="Light1 cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="140"/>
     <attstr name="text" val="Light1 cmd"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="Light1 cmd button">
@@ -408,17 +408,17 @@
     <attnum name="y" val="140"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
-    <attstr name ="textsize" val ="small"/>
+    <attstr name="textsize" val="small"/>
     <attstr name="color" val="0xFFFF00"/>
   </section>
 
-  <section name ="Steer Sensitivity">
+  <section name="Steer Sensitivity">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="80"/>
     <attstr name="text" val="Steer Sensitivity"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="SteerSensitivityEdit">
@@ -429,16 +429,16 @@
     <attnum name="y" val="80"/>
     <attnum name="maxlen" val="8"/>
     <attnum name="width" val="85"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
-  <section name ="Steer Dead Zone">
+  <section name="Steer Dead Zone">
     <attstr name="type" val="label"/>
     <attnum name="x" val="315"/>
     <attnum name="y" val="80"/>
     <attstr name="text" val="Steer Dead Zone"/>
     <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="Steer Dead Zone Edit">
@@ -449,7 +449,7 @@
     <attnum name="y" val="80"/>
     <attnum name="maxlen" val="8"/>
     <attnum name="width" val="85"/>
-    <attstr name ="textsize" val ="medium"/>
+    <attstr name="textsize" val="medium"/>
   </section>
 
   <section name="save">
@@ -459,7 +459,7 @@
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="160"/>
     <attnum name="y" val="40"/>
-    <attstr name ="textsize" val ="large"/>
+    <attstr name="textsize" val="large"/>
     <attnum name="width" val="85"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFFF00"/>
@@ -472,7 +472,7 @@
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="40"/>
-    <attstr name ="textsize" val ="large"/>
+    <attstr name="textsize" val="large"/>
     <attnum name="width" val="100"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFFF00"/>
@@ -485,52 +485,50 @@
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="40"/>
-    <attstr name ="textsize" val ="large"/>
+    <attstr name="textsize" val="large"/>
     <attnum name="width" val="100"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFFF00"/>
     <attstr name="pushedcolor" val="0XFFFF00"/>
   </section>
 
-		<!-- Cancel button -->
-		<section name="cancel">
-			<attstr name="type" val="textbutton"/>	  	  	  
-			<attstr name="text" val="Cancel"/>
-			<attstr name="tip" val="Cancel changes"/>
-			<attstr name="alignH" val="center"/>
-			<attnum name="x" val="480"/>
-			<attnum name="y" val="40"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFFF00"/>
-			<attstr name="pushedcolor" val="0xFFFF00"/>
-			<attstr name="textsize" val="large"/>
-			<attnum name="width" val="85"/>
-		</section>
-	</section>
+<!-- Cancel button -->
+  <section name="cancel">
+    <attstr name="type" val="textbutton"/>                  
+    <attstr name="text" val="Cancel"/>
+    <attstr name="tip" val="Cancel changes"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="x" val="480"/>
+    <attnum name="y" val="40"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="textsize" val="large"/>
+    <attnum name="width" val="85"/>
+  </section>
+</section>
 
 <section name="staticcontrols">
-	<section name ="1">
-		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-controlconf.png"/>
-	</section>	
-	<section name ="2">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="380"/>
-		<attnum name="width" val="170"/>
-		<attnum name="height" val="100"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
-	<section name ="3">
-  <attstr name="type" val="label"/>
-  <attnum name="x" val="320"/>
-  <attnum name="y" val="450"/>
-	<attstr name="text" val="Control Configuration"/>
-	<attstr name="alignH" val="center"/>	
-	<attstr name ="textsize" val ="large"/>
-	</section>
-
-
+  <section name="1">
+    <attstr name="type" val="backgroundimage"/>
+    <attstr name="image" val="data/img/splash-controlconf.png"/>
+  </section>    
+  <section name="2">
+    <attstr name="type" val="staticimage"/>
+    <attnum name="x" val="-10"/>
+    <attnum name="y" val="380"/>
+    <attnum name="width" val="170"/>
+    <attnum name="height" val="100"/>
+    <attstr name="image" val="data/img/sd-logo.png"/>
+  </section>    
+  <section name="3">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="440"/>
+    <attstr name="text" val="Control Configuration"/>
+    <attstr name="alignH" val="center"/>    
+    <attstr name="textsize" val="large"/>
+  </section>
 </section>
 
 </params>

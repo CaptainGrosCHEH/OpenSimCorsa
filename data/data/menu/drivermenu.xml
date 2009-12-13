@@ -11,7 +11,7 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="drivermenu" version="0.12">	
   <section name="staticcontrols">
-	  <section name ="1">
+	  <section name="1">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Name:"/>
 		  <attstr name="textsize" val="medium"/>
@@ -19,7 +19,7 @@
 		  <attnum name="y" val="370"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="2">
+	  <section name="2">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Level:"/>
 		  <attstr name="textsize" val="medium"/>
@@ -27,7 +27,7 @@
 		  <attnum name="y" val="340"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="3">
+	  <section name="3">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Race Number:"/>
 		  <attstr name="textsize" val="medium"/>
@@ -35,15 +35,15 @@
 		  <attnum name="y" val="310"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="4">
+	  <section name="4">
 		  <attstr name="type" val="label"/>
-		  <attstr name="text" val="Pit Stops"/>
+		  <attstr name="text" val="Pit Stops:"/>
 		  <attstr name="textsize" val="medium"/>
 		  <attnum name="x" val="20"/>
 		  <attnum name="y" val="280"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="5">
+	  <section name="5">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Gear change:"/>
 		  <attstr name="textsize" val="medium"/>
@@ -52,7 +52,7 @@
 		  <attstr name="alignH" val="left"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="6">
+	  <section name="6">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Category:"/>
 		  <attstr name="textsize" val="medium"/>
@@ -60,7 +60,7 @@
 		  <attnum name="y" val="160"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="7">
+	  <section name="7">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Car:"/>
 		  <attstr name="textsize" val="medium"/>
@@ -68,7 +68,7 @@
 		  <attnum name="y" val="130"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="8">
+	  <section name="8">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Players"/>
 		  <attstr name="textsize" val="large"/>
@@ -76,7 +76,7 @@
 		  <attnum name="y" val="400"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
-	  <section name ="9">
+	  <section name="9">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Player Configuration"/>
 		  <attstr name="textsize" val="big"/>
@@ -86,12 +86,12 @@
 		  <attstr name="alignH" val="center"/>   
 	  </section>
 	  <!-- Background -->
-	  <section name ="10">
+	  <section name="10">
 		  <attstr name="type" val="backgroundimage"/>
 		  <attstr name="image" val="data/img/splash-driverconf.png"/>   
 	  </section>
 	  <!-- Logo -->
-    <section name ="11">
+    <section name="11">
       <attstr name="type" val="staticimage"/>
       <attnum name="x" val="-10"/>
       <attnum name="y" val="360"/>
@@ -101,7 +101,7 @@
     </section>
   </section>
 
-	<section name ="dynamiccontrols">
+	<section name="dynamiccontrols">
 		<!-- New player button -->
 		<section name="new">
 			<attstr name="type" val="textbutton"/>	  	  
@@ -189,7 +189,7 @@
 			<attnum name="y" val="370"/>
 			<attnum name="maxlen" val="16"/>
 			<attnum name="width" val="180"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 		</section>
 		
 		<!-- Race number editbox -->
@@ -199,7 +199,7 @@
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="180"/>
 			<attnum name="y" val="310"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attnum name="maxlen" val="2"/>
 			<attnum name="width" val="30"/>
 		</section>
@@ -212,10 +212,10 @@
 			<attnum name="width" val="200"/>
 			<attnum name="height" val="144"/>
 			<attstr name="alignH" val="left"/>
-			<attstr name ="textsize" val ="small"/>
+			<attstr name="textsize" val="small"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="selectcolor" val="0xFF0000"/>
-			<attstr name ="scrollbarposition" val ="right"/>
+			<attstr name="scrollbarposition" val="right"/>
 		</section>
 		
 		<!-- Level chooser left/right buttons -->
@@ -225,10 +225,10 @@
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="170"/>
 			<attnum name="y" val="335"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="levelrightarrow">
@@ -237,10 +237,10 @@
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="370"/>
 			<attnum name="y" val="335"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
 			<attstr name="alignH" val="right"/>
 		</section>
 		
@@ -253,7 +253,7 @@
 			<attnum name="y" val="340"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="alignH" val="center"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 		</section>
 		
 		<!-- Pit stop editbox -->
@@ -264,7 +264,7 @@
 			<attnum name="x" val="180"/>
 			<attnum name="y" val="280"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attnum name="maxlen" val="2"/>
 			<attnum name="width" val="30"/>
 		</section>
@@ -276,10 +276,10 @@
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="170"/>
 			<attnum name="y" val="245"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="gearrightarrow">
@@ -289,11 +289,11 @@
 			<attnum name="x" val="370"/>
 			<attnum name="y" val="245"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>	  
+			<attstr name="textsize" val="medium"/>
+			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
 			<attstr name="alignH" val="right"/>
 		</section>
 		
@@ -306,7 +306,7 @@
 			<attnum name="y" val="250"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="alignH" val="center"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 		</section>
 
 		<!-- Autoreverse label, only shown when gear type is ''auto' -->
@@ -317,7 +317,7 @@
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="220"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 		</section>
 
 		<!-- Autoreverse chooser left/right buttons -->
@@ -328,12 +328,12 @@
 			<attnum name="x" val="170"/>
 			<attnum name="y" val="215"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="left"/>	  
-			<attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>	  
+			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>	  
 		</section>
 		<section name="autorightarrow">
 			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
@@ -342,12 +342,12 @@
 			<attnum name="x" val="370"/>
 			<attnum name="y" val="215"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="right"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>	  
+			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
 		</section>
 		
 		<!-- Autoreverse on/off display -->
@@ -358,7 +358,7 @@
 			<attnum name="x" val="260"/>
 			<attnum name="y" val="220"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="center"/>	  
 		</section>
 		
@@ -370,11 +370,11 @@
 			<attnum name="x" val="120"/>
 			<attnum name="y" val="155"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+			<attstr name="textsize" val="medium"/>
+			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="categoryrightarrow">
@@ -384,11 +384,11 @@
 			<attnum name="x" val="390"/>
 			<attnum name="y" val="155"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>	  
+			<attstr name="textsize" val="medium"/>
+			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
 			<attstr name="alignH" val="right"/>
 		</section> 
 		
@@ -400,7 +400,7 @@
 			<attnum name="x" val="250"/>
 			<attnum name="y" val="160"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="center"/>
 		</section> 
 		
@@ -412,11 +412,11 @@
 			<attnum name="x" val="120"/>
 			<attnum name="y" val="125"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+			<attstr name="textsize" val="medium"/>
+			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="carrightarrow">
@@ -426,11 +426,11 @@
 			<attnum name="x" val="390"/>
 			<attnum name="y" val="125"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
-			<attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
-			<attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>	  
+			<attstr name="textsize" val="medium"/>
+			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
 			<attstr name="alignH" val="right"/>
 		</section> 
 		
@@ -442,7 +442,7 @@
 			<attnum name="x" val="253"/>
 			<attnum name="y" val="130"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name ="textsize" val ="medium"/>
+			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="center"/>
 		</section>  
 	</section>

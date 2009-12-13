@@ -10,17 +10,17 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="fileselectmenu" version="0.0">	
-<section name ="dynamiccontrols">
+<section name="dynamiccontrols">
 	<section name="titlelabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val="(title)"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="320"/>
-		<attnum name="y" val="450"/>
+		<attnum name="y" val="440"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
-		<attstr name ="textsize" val ="large"/>
-		<attnum name ="maxlen" val ="100"/>
+		<attstr name="textsize" val="big"/>
+		<attnum name="maxlen" val="100"/>
 	</section>
 	<section name="filescrolllist">
 		<attstr name="type" val="scrolllist"/>	  	  	  	  
@@ -29,10 +29,10 @@
 		<attnum name="width" val="400"/>
 		<attnum name="height" val="310"/>
 		<attstr name="alignH" val="right"/>
-		<attstr name="textsize" val ="medium"/>
+		<attstr name="textsize" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="selectcolor" val="0xFF0000"/>
-		<attstr name ="scrollbarposition" val ="right"/>
+		<attstr name="scrollbarposition" val="right"/>
 	</section>  
 	<section name="selectbutton">
 		<attstr name="type" val="textbutton"/>
@@ -44,7 +44,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFFF00"/>
 		<attstr name="pushedcolor" val="0xFFFF00"/>
-		<attstr name ="textsize" val ="large"/>
+		<attstr name="textsize" val="large"/>
 		<attnum name="width" val="150"/>
 	</section>
 
@@ -65,11 +65,11 @@
 	</section>
 
 	<section name="staticcontrols">
-	<section name ="1">
+	<section name="1">
 		<attstr name="type" val="backgroundimage"/>
 		<attstr name="image" val="data/img/splash-filesel.png"/>
 	</section>	
-	<section name ="2">
+	<section name="2">
 		<attstr name="type" val="staticimage"/>
 		<attnum name="x" val="-10"/>
 		<attnum name="y" val="360"/>

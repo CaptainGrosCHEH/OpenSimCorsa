@@ -11,8 +11,8 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="newtrackmenu" version="0.123">
   
-<section name = "dynamiccontrols">
-  <section name ="titlelabel">
+<section name= "dynamiccontrols">
+  <section name="titlelabel">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="440"/>
@@ -20,7 +20,7 @@
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="big"/>
   </section>
-  <section name ="subtitlelabel">
+  <section name="subtitlelabel">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="420"/>

@@ -10,7 +10,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="quitmenu" version="0.1">	
-<section name ="dynamiccontrols">
+<section name="dynamiccontrols">
   <section name="yesquit">
     <attstr name="type" val="textbutton"/>	  
     <attstr name="text" val="Yes, let's Quit"/>
@@ -22,7 +22,7 @@
     <attstr name="focuscolor" val="0XFFFF00"/>
     <attstr name="pushedcolor" val="0xFFFF00"/>
     <attnum name="width" val="220"/>
-    <attstr name ="textsize" val ="large"/>
+    <attstr name="textsize" val="large"/>
   </section>
 
   <section name="nobacktogame">
@@ -36,23 +36,23 @@
     <attstr name="focuscolor" val="0XFFFF00"/>
     <attstr name="pushedcolor" val="0xFFFF00"/>
     <attnum name="width" val="220"/>
-    <attstr name ="textsize" val ="large"/>
+    <attstr name="textsize" val="large"/>
   </section>
 </section>
 <section name="staticcontrols">
-	<section name ="1">
+	<section name="1">
         <attstr name="type" val="label"/>
 	<attstr name="text" val="Quit ?"/>
         <attnum name="x" val="270"/>
-        <attnum name="y" val="420"/>
-	<attstr name ="textsize" val ="big"/>
+        <attnum name="y" val="440"/>
+	<attstr name="textsize" val="big"/>
         <attstr name="color" val="0xFFFFFF"/>
 	</section>
-	<section name ="2">
+	<section name="2">
         <attstr name="type" val="backgroundimage"/>
 	<attstr name="image" val="data/img/splash-quit.png"/>
 	</section>
-	<section name ="3">
+	<section name="3">
 	<attstr name="type" val="staticimage"/>
 	<attnum name="x" val="-10"/>
 	<attnum name="y" val="360"/>

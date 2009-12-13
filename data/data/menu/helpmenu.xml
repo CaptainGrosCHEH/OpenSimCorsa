@@ -10,7 +10,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="helpmenu" version="0.0">	
-	<section name ="dynamiccontrols">
+	<section name="dynamiccontrols">
 		<!-- Back button -->
 		<section name="backbutton">
 			<attstr name="type" val="textbutton"/>	  	  	  
@@ -40,11 +40,11 @@
 	</section>
 	
 	<section name="staticcontrols">
-		<section name ="1">
+		<section name="1">
 			<attstr name="type" val="backgroundimage"/>
 			<attstr name="image" val="data/img/splash-help.png"/>
 		</section>	
-		<section name ="2">
+		<section name="2">
 			<attstr name="type" val="staticimage"/>
 			<attnum name="x" val="-10"/>
 			<attnum name="y" val="360"/>
@@ -60,7 +60,7 @@
 			<attnum name="y" val="440"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="alignH" val="center"/>
-			<attstr name ="textsize" val ="big"/>
+			<attstr name="textsize" val="big"/>
 		</section>
 	</section>
 </params>
