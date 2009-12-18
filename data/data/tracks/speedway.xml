@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 
-    file                 : oval.xml
+    file                 : speedway.xml
     created              : Thu Apr 25 21:48:09 CEST 2002
     copyright            : (C) 2001 by Eric Espié                         
     email                : Eric.Espie@torcs.org   
@@ -14,9 +14,9 @@
 
 <!DOCTYPE params SYSTEM "../../../src/libs/tgf/params.dtd">
 
-<params name="Oval" type="parameter">
+<params name="Speedway" type="parameter">
   <section name="Header">
-    <attstr name="name" val="Oval Tracks"/>
+    <attstr name="name" val="Speedways"/>
   </section>
 </params>
 
