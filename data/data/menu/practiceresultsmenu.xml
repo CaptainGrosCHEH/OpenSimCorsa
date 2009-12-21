@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="practiceresultsmenu" version="0.1">
+<params name="practiceresultsmenu" version="0.2">
   <section name="dynamiccontrols">
     <section name="playertitle">
       <attstr name="type" val="label"/>
@@ -20,6 +20,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
       <attstr name="textsize" val="large"/>
+      <attnum name="maxlen" val="64"/>
     </section>
     <section name="nextpagearrow">
       <attstr name="type" val="imagebutton"/>                

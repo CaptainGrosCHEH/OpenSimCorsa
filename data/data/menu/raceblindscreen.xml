@@ -30,7 +30,7 @@
     <attstr name="color" val="0xFF0000"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="large"/>
-    <attnum name="maxlen" val="50"/>
+    <attnum name="maxlen" val="64"/>
   </section>
 </section>
   
