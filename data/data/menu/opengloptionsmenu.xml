@@ -49,7 +49,7 @@
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val="not available"/>
 		<attstr name="tip" val=""/>
-		<attnum name="x" val="660"/>
+		<attnum name="x" val="360"/>
 		<attnum name="y" val="360"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
