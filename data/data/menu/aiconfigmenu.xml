@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 
+
+	AI opponents options menu, customizable
+	
+	$Id: aiconfigmenu.xml 2063 2009/12/26 12:00:00 pouillot $
+
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="aiconfigmenu" version="0.114">	
+<section name="dynamiccontrols">
+	<section name="skillleftarrow">
+		<attstr name="type" val="imagebutton"/>	  	  	  	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="240"/>
+		<attnum name="y" val="355"/>
+		<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+		<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
+		<attstr name="alignH" val="left"/>
+	</section>
+	<section name="skillrightarrow">
+		<attstr name="type" val="imagebutton"/>	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="440"/>
+		<attnum name="y" val="355"/>
+		<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+		<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
+		<attstr name="alignH" val="right"/>
+	</section>
+	<section name="skilllabel">
+		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="360"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="alignH" val="center"/>
+		<attstr name="textsize" val="medium"/>
+	</section>
+
+	<!-- Accept button -->
+	<section name="accept">
+		<attstr name="type" val="textbutton"/>	  	  	  
+		<attstr name="text" val="Accept"/>
+		<attstr name="tip" val="Apply changes"/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="210"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFFF00"/>
+		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name="textsize" val="large"/>
+		<attnum name="width" val="150"/>
+	</section>
+	
+	<!-- Cancel button -->
+	<section name="cancel">
+		<attstr name="type" val="textbutton"/>	  	  	  
+		<attstr name="text" val="Cancel"/>
+		<attstr name="tip" val="Cancel changes"/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="430"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFFF00"/>
+		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name="textsize" val="large"/>
+		<attnum name="width" val="150"/>
+	</section>
+</section>
+	
+<section name="staticcontrols">
+	<section name="1">
+		<attstr name="type" val="backgroundimage"/>
+		<attstr name="image" val="data/img/splash-aiconf.png"/>
+	</section>	
+	<section name="2">
+		<attstr name="type" val="staticimage"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="360"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>	
+	<section name="3">
+        	<attstr name="type" val="label"/>
+        	<attnum name="x" val="400"/>
+        	<attnum name="y" val="440"/>
+		<attstr name="text" val="AI Opponents Configuration"/>
+		<attstr name="alignH" val="center"/>	
+		<attstr name="textsize" val="big"/>
+	</section>
+	<section name="4">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="20"/>
+		<attnum name="y" val="360"/>
+		<attstr name="text" val="Skill level:"/>
+		<attstr name="alignH" val="left"/>	
+		<attstr name="textsize" val="medium"/>
+	</section>
+	
+</section>
+
+</params>

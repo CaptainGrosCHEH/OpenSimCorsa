@@ -12,11 +12,11 @@
 <params name="optionsmenu" version="0.1">	
 	<section name="dynamiccontrols">
 	
-		<!-- Graphic button -->
-		<section name="graphic">
-			<attstr name="type" val="textbutton"/>	  
-			<attstr name="text" val="Graphic"/>
-			<attstr name="tip" val="Configure graphic parameters"/>
+		<!-- Display button -->
+		<section name="display">
+			<attstr name="type" val="textbutton"/>	  	  
+			<attstr name="text" val="Display"/>
+			<attstr name="tip" val="Configure screen parameters"/>
 			<attstr name="alignH" val="left"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="300"/>
@@ -28,12 +28,12 @@
 			<attnum name="imageheight" val="30"/>
 			<attstr name="focusedimage" val="data/img/options-img.png"/>
 		</section>
-
-		<!-- Display button -->
-		<section name="display">
-			<attstr name="type" val="textbutton"/>	  	  
-			<attstr name="text" val="Display"/>
-			<attstr name="tip" val="Configure display parameters"/>
+  
+		<!-- Graphic button -->
+		<section name="graphic">
+			<attstr name="type" val="textbutton"/>	  
+			<attstr name="text" val="Graphic"/>
+			<attstr name="tip" val="Configure graphic parameters"/>
 			<attstr name="alignH" val="left"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="270"/>
@@ -45,12 +45,12 @@
 			<attnum name="imageheight" val="30"/>
 			<attstr name="focusedimage" val="data/img/options-img.png"/>
 		</section>
-  
-		<!-- Simulation button -->
-		<section name="simulation">
+
+		<!-- OpenGL button -->
+		<section name="opengl">
 			<attstr name="type" val="textbutton"/>	  	  
-			<attstr name="text" val="Simulation"/>
-			<attstr name="tip" val="Configure simulation parameters"/>
+			<attstr name="text" val="Open GL"/>
+			<attstr name="tip" val="Configure Open GL parameters"/>
 			<attstr name="alignH" val="left"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="240"/>
@@ -80,14 +80,31 @@
 			<attstr name="focusedimage" val="data/img/options-img.png"/>
 		</section>
   
-		<!-- OpenGL button -->
-		<section name="opengl">
+		<!-- Simulation button -->
+		<section name="simulation">
 			<attstr name="type" val="textbutton"/>	  	  
-			<attstr name="text" val="OpenGL"/>
-			<attstr name="tip" val="Configure OpenGL parameters"/>
+			<attstr name="text" val="Simulation"/>
+			<attstr name="tip" val="Configure simulation parameters"/>
 			<attstr name="alignH" val="left"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="180"/>
+			<attstr name="textsize" val="large"/>
+			<attstr name="showbox" val="no"/>
+			<attnum name="imagex" val="-20"/>
+			<attnum name="imagey" val="0"/>
+			<attnum name="imagewidth" val="30"/>
+			<attnum name="imageheight" val="30"/>
+			<attstr name="focusedimage" val="data/img/options-img.png"/>
+		</section>
+
+		<!-- AI button -->
+		<section name="ai">
+			<attstr name="type" val="textbutton"/>	  	  
+			<attstr name="text" val="AI Opponents"/>
+			<attstr name="tip" val="Configure AI parameters"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="150"/>
 			<attstr name="textsize" val="large"/>
 			<attstr name="showbox" val="no"/>
 			<attnum name="imagex" val="-20"/>
