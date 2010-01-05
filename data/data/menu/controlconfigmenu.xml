@@ -513,7 +513,7 @@
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>
     <attstr name="text" val="Save"/>
-    <attstr name="tip" val=""/>
+    <attstr name="tip" val="Apply changes"/>
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="160"/>
     <attnum name="y" val="40"/>
