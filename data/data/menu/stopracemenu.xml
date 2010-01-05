@@ -15,11 +15,11 @@
 			<attstr name="type" val="label"/>	  	  	  	  	  
 			<attstr name="text" val="(title)"/>
 			<attstr name="tip" val=""/>
-			<attnum name="x" val="320"/>
+			<attnum name="x" val="270"/>
 			<attnum name="y" val="440"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="alignH" val="center"/>
-			<attstr name="textsize" val="big"/>
+			<attstr name="alignH" val="left"/>
+			<attstr name="textsize" val="medium"/>
 		</section>
 	</section>
 

@@ -12,29 +12,41 @@
 <params name="quitmenu" version="0.1">  
 <section name="dynamiccontrols">
   <section name="yesquit">
-    <attstr name="type" val="textbutton"/>        
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>        
     <attstr name="text" val="Yes, let's quit"/>
     <attstr name="tip" val="Exit from the game"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="300"/>
     <attstr name="alignH" val="left"/>
     <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>    
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/icon-ok.png"/>
     <attnum name="width" val="220"/>
     <attstr name="textsize" val="large"/>
   </section>
 
   <section name="nobacktogame">
-    <attstr name="type" val="textbutton"/>                
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>                
     <attstr name="text" val="No, back to game"/>
     <attstr name="tip" val="Return to the game"/>
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="270"/>
     <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>    
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/icon-cancel.png"/>
     <attnum name="width" val="220"/>
     <attstr name="textsize" val="large"/>
   </section>
@@ -42,10 +54,10 @@
 <section name="staticcontrols">
         <section name="1">
         <attstr name="type" val="label"/>
-        <attstr name="text" val="Quit?"/>
+        <attstr name="text" val="Quit game?"/>
         <attnum name="x" val="270"/>
         <attnum name="y" val="440"/>
-        <attstr name="textsize" val="big"/>
+        <attstr name="textsize" val="medium"/>
         <attstr name="color" val="0xFFFFFF"/>
         </section>
         <section name="2">

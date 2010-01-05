@@ -29,7 +29,7 @@
 	  </section>
 	  <section name="3">
 		  <attstr name="type" val="label"/>
-		  <attstr name="text" val="Race Number:"/>
+		  <attstr name="text" val="Race number:"/>
 		  <attstr name="textsize" val="medium"/>
 		  <attnum name="x" val="20"/>
 		  <attnum name="y" val="310"/>
@@ -37,7 +37,7 @@
 	  </section>
 	  <section name="4">
 		  <attstr name="type" val="label"/>
-		  <attstr name="text" val="Pit Stops:"/>
+		  <attstr name="text" val="Pit stops:"/>
 		  <attstr name="textsize" val="medium"/>
 		  <attnum name="x" val="20"/>
 		  <attnum name="y" val="280"/>
@@ -70,20 +70,20 @@
 	  </section>
 	  <section name="8">
 		  <attstr name="type" val="label"/>
-		  <attstr name="text" val="Players"/>
-		  <attstr name="textsize" val="large"/>
-		  <attnum name="x" val="460"/>
+		  <attstr name="text" val="Available players:"/>
+		  <attstr name="textsize" val="medium"/>
+		  <attnum name="x" val="400"/>
 		  <attnum name="y" val="400"/>
 		  <attstr name="color" val="0xFFFFFF"/>
 	  </section>
 	  <section name="9">
 		  <attstr name="type" val="label"/>
 		  <attstr name="text" val="Player Configuration"/>
-		  <attstr name="textsize" val="big"/>
-		  <attnum name="x" val="320"/>
+		  <attstr name="textsize" val="medium"/>
+		  <attnum name="x" val="270"/>
 		  <attnum name="y" val="440"/>
 		  <attstr name="color" val="0xFFFFFF"/>
-		  <attstr name="alignH" val="center"/>   
+		  <attstr name="alignH" val="left"/>   
 	  </section>
 	  <!-- Background -->
 	  <section name="10">
@@ -104,7 +104,8 @@
 	<section name="dynamiccontrols">
 		<!-- New player button -->
 		<section name="new">
-			<attstr name="type" val="textbutton"/>	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  
 			<attstr name="text" val="New"/>
 			<attstr name="tip" val="Create a new player"/>
 			<attnum name="x" val="480"/>
@@ -112,11 +113,15 @@
 			<attnum name="width" val="80"/>
 			<attstr name="alignH" val="left"/>   
 			<attstr name="textsize" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
 		</section>
 		
 		<!-- Copy player button -->
 		<section name="copy">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Copy"/>
 			<attstr name="tip" val="Copy the selected player"/>
 			<attnum name="x" val="480"/>
@@ -124,11 +129,15 @@
 			<attnum name="width" val="80"/>	  
 			<attstr name="alignH" val="left"/>
 			<attstr name="textsize" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
 		</section>
 		
 		<!-- Delete player button -->
 		<section name="delete">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Delete"/>
 			<attstr name="tip" val="Delete the selected player"/>
 			<attnum name="x" val="480"/>
@@ -136,11 +145,15 @@
 			<attnum name="width" val="80"/>
 			<attstr name="alignH" val="left"/>
 			<attstr name="textsize" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
 		</section>
 		
 		<!-- Player controls button -->
 		<section name="controls">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Controls"/>
 			<attstr name="tip" val="Set up player controls"/>
 			<attnum name="x" val="480"/>
@@ -148,35 +161,40 @@
 			<attnum name="width" val="80"/>
 			<attstr name="alignH" val="left"/>
 			<attstr name="textsize" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
 		</section>
 		
 		<!-- Accept button -->
 		<section name="accept">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Accept"/>
 			<attstr name="tip" val="Apply changes"/>
 			<attstr name="alignH" val="center"/>
 			<attnum name="x" val="210"/>
 			<attnum name="y" val="40"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFFF00"/>
-			<attstr name="pushedcolor" val="0xFFFF00"/>
-			<attstr name="textsize" val="large"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
+			<attstr name="textsize" val="medium"/>
 			<attnum name="width" val="150"/>
 		</section>
 		
 		<!-- Cancel button -->
 		<section name="cancel">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Cancel"/>
 			<attstr name="tip" val="Cancel changes"/>
 			<attstr name="alignH" val="center"/>
 			<attnum name="x" val="430"/>
 			<attnum name="y" val="40"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFFF00"/>
-			<attstr name="pushedcolor" val="0xFFFF00"/>
-			<attstr name="textsize" val="large"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
+			<attstr name="textsize" val="medium"/>
 			<attnum name="width" val="150"/>
 		</section>
 		
@@ -220,24 +238,28 @@
 		
 		<!-- Level chooser left/right buttons -->
 		<section name="levelleftarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="170"/>
 			<attnum name="y" val="335"/>
-			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="levelrightarrow">
-			<attstr name="type" val="imagebutton"/>	  
+			<attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="370"/>
 			<attnum name="y" val="335"/>
-			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
@@ -271,26 +293,30 @@
 		
 		<!-- Gear type chooser left/right buttons -->
 		<section name="gearleftarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="170"/>
 			<attnum name="y" val="245"/>
-			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="gearrightarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="370"/>
 			<attnum name="y" val="245"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
-			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
@@ -312,7 +338,7 @@
 		<!-- Autoreverse label, only shown when gear type is ''auto' -->
 		<section name="autoreversetext">
 			<attstr name="type" val="label"/>
-			<attstr name="text" val="Auto Reverse:"/>
+			<attstr name="text" val="Auto reverse:"/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="220"/>
@@ -322,7 +348,9 @@
 
 		<!-- Autoreverse chooser left/right buttons -->
 		<section name="autoleftarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+			<attnum name="width" val="32"/>
+			<attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="170"/>
@@ -330,13 +358,15 @@
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="left"/>	  
-			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>	  
 		</section>
 		<section name="autorightarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+			<attnum name="width" val="32"/>
+			<attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="370"/>
@@ -344,7 +374,7 @@
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
 			<attstr name="alignH" val="right"/>
-			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
@@ -364,28 +394,32 @@
 		
 		<!-- Car category chooser left/right buttons -->
 		<section name="categoryleftarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+			<attnum name="width" val="32"/>
+			<attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="120"/>
 			<attnum name="y" val="155"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
-			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="categoryrightarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+			<attnum name="width" val="32"/>
+			<attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="390"/>
 			<attnum name="y" val="155"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
-			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  
@@ -406,28 +440,32 @@
 		
 		<!-- Car chooser left/right buttons -->
 		<section name="carleftarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+			<attnum name="width" val="32"/>
+			<attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="120"/>
 			<attnum name="y" val="125"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
-			<attstr name="disabledimage" val="data/img/arrow-left.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-left.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 			<attstr name="alignH" val="left"/>
 		</section>
 		<section name="carrightarrow">
-			<attstr name="type" val="imagebutton"/>	  	  	  	  	  
+			<attstr name="type" val="imagebutton"/>
+			<attnum name="width" val="32"/>
+			<attnum name="height" val="32"/>	  	  	  	  	  
 			<attstr name="text" val=""/>
 			<attstr name="tip" val=""/>
 			<attnum name="x" val="390"/>
 			<attnum name="y" val="125"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="textsize" val="medium"/>
-			<attstr name="disabledimage" val="data/img/arrow-right.png"/>
+			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
 			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
 			<attstr name="focusedimage" val="data/img/arrow-right.png"/>
 			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>	  

@@ -16,15 +16,15 @@
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="320"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="440"/>
     <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="large"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
   </section>
   <section name="racedistance">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Race Distance (km):"/>
+    <attstr name="text" val="Race Distance km:"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="80"/>
     <attnum name="y" val="360"/>
@@ -76,11 +76,13 @@
   </section>
   <section name="displayleftarrow">
     <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="205"/>
-    <attstr name="disabledimage" val="data/img/arrow-left.png"/>
+    <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
     <attstr name="enabledimage" val="data/img/arrow-left.png"/>
     <attstr name="focusedimage" val="data/img/arrow-left.png"/>
     <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
@@ -88,11 +90,13 @@
   </section>
   <section name="displayrightarrow">
     <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="205"/>
-    <attstr name="disabledimage" val="data/img/arrow-right.png"/>
+    <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
     <attstr name="enabledimage" val="data/img/arrow-right.png"/>
     <attstr name="focusedimage" val="data/img/arrow-right.png"/>
     <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
@@ -111,31 +115,33 @@
 
   <!-- Accept button -->
   <section name="accept">
-    <attstr name="type" val="textbutton"/>                  
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>                  
     <attstr name="text" val="Accept"/>
     <attstr name="tip" val="Apply changes"/>
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="textsize" val="large"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>
+    <attstr name="textsize" val="medium"/>
     <attnum name="width" val="150"/>
   </section>
 
   <!-- Cancel button -->
   <section name="cancel">
-    <attstr name="type" val="textbutton"/>                  
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>                  
     <attstr name="text" val="Cancel"/>
     <attstr name="tip" val="Cancel changes"/>
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="430"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="textsize" val="large"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>
+    <attstr name="textsize" val="medium"/>
     <attnum name="width" val="150"/>
   </section>
 </section>

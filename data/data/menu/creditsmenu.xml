@@ -15,14 +15,16 @@
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val="Credits - (chapter)"/>
 		<attstr name="tip" val=""/>
-		<attnum name="x" val="380"/>
+		<attnum name="x" val="270"/>
 		<attnum name="y" val="440"/>
 		<attnum name="maxlen" val="50"/>
-		<attstr name="alignH" val="center"/>	
-		<attstr name="textsize" val="large"/>
+		<attstr name="alignH" val="left"/>	
+		<attstr name="textsize" val="medium"/>
 	</section>
 	<section name="nextpagearrow">
-		<attstr name="type" val="imagebutton"/>	  	  	  	  
+		<attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>	  	  	  	  
 		<attstr name="text" val=""/>
 		<attstr name="tip" val="Next page"/>
 		<attnum name="x" val="540"/>
@@ -34,30 +36,33 @@
 		<attstr name="alignH" val="right"/>
 	</section>
 	<section name="previouspagearrow">
-		<attstr name="type" val="imagebutton"/>	  
+		<attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>	  
 		<attstr name="text" val=""/>
 		<attstr name="tip" val="Previous page"/>
-		<attnum name="x" val="80"/>
-		<attnum name="y" val="40"/>
+		<attnum name="x" val="540"/>
+		<attnum name="y" val="60"/>
 		<attstr name="disabledimage" val="data/img/arrow-up.png"/>
 		<attstr name="enabledimage" val="data/img/arrow-up.png"/>
 		<attstr name="focusedimage" val="data/img/arrow-up.png"/>
 		<attstr name="pushedimage" val="data/img/arrow-up-pushed.png"/>
-		<attstr name="alignH" val="left"/>
+		<attstr name="alignH" val="right"/>
 	</section>
 	
 	<!-- Back button -->
 	<section name="backbutton">
-		<attstr name="type" val="textbutton"/>	  	  	  
+		<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 		<attstr name="text" val="Back"/>
 		<attstr name="tip" val="Return to previous menu"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="320"/>
+		<attstr name="alignH" val="left"/>
+		<attnum name="x" val="270"/>
 		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFFF00"/>
-		<attstr name="pushedcolor" val="0xFFFF00"/>
-		<attstr name="textsize" val="large"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
+		<attstr name="pushedcolor" val="0xE61933"/>
+		<attstr name="textsize" val="medium"/>
 		<attnum name="width" val="150"/>
 	</section>
 </section>

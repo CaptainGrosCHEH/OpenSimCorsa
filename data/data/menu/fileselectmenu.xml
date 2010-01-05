@@ -15,11 +15,11 @@
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val="(title)"/>
 		<attstr name="tip" val=""/>
-		<attnum name="x" val="320"/>
+		<attnum name="x" val="270"/>
 		<attnum name="y" val="440"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="center"/>
-		<attstr name="textsize" val="big"/>
+		<attstr name="alignH" val="left"/>
+		<attstr name="textsize" val="medium"/>
 		<attnum name="maxlen" val="100"/>
 	</section>
 	<section name="filescrolllist">
@@ -36,30 +36,32 @@
 	</section>  
 	<section name="selectbutton">
 		<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>
 		<attstr name="text" val="Select"/>
 		<attstr name="tip" val="Load selected file"/>
 		<attstr name="alignH" val="center"/>
 		<attnum name="x" val="210"/>
 		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFFF00"/>
-		<attstr name="pushedcolor" val="0xFFFF00"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
+		<attstr name="pushedcolor" val="0xE61933"/>
 		<attstr name="textsize" val="large"/>
 		<attnum name="width" val="150"/>
 	</section>
 
 		<!-- Cancel button -->
 		<section name="cancel">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Cancel"/>
 			<attstr name="tip" val="Cancel changes"/>
 			<attstr name="alignH" val="center"/>
 			<attnum name="x" val="430"/>
 			<attnum name="y" val="40"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFFF00"/>
-			<attstr name="pushedcolor" val="0xFFFF00"/>
-			<attstr name="textsize" val="large"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
+			<attstr name="textsize" val="medium"/>
 			<attnum name="width" val="150"/>
 		</section>
 	</section>

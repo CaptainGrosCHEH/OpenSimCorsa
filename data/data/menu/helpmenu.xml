@@ -13,16 +13,17 @@
 	<section name="dynamiccontrols">
 		<!-- Back button -->
 		<section name="backbutton">
-			<attstr name="type" val="textbutton"/>	  	  	  
+			<attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Back"/>
 			<attstr name="tip" val="Back to previous menu"/>
-			<attstr name="alignH" val="center"/>
-			<attnum name="x" val="320"/>
+			<attstr name="alignH" val="left"/>
+			<attnum name="x" val="270"/>
 			<attnum name="y" val="40"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFFF00"/>
-			<attstr name="pushedcolor" val="0xFFFF00"/>
-			<attstr name="textsize" val="large"/>
+			<attstr name="focuscolor" val="0XFFCC00"/>
+			<attstr name="pushedcolor" val="0xE61933"/>
+			<attstr name="textsize" val="medium"/>
 			<attnum name="width" val="150"/>
 		</section>
 
@@ -34,7 +35,7 @@
 			<attstr name="alignH" val="right"/>
 			<attnum name="x" val="632"/>
 			<attnum name="y" val="8"/>
-			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="color" val="0x00CCFF"/>
 			<attstr name="textsize" val="small"/>
 		</section>
 	</section>
@@ -56,11 +57,11 @@
 			<attstr name="type" val="label"/>	  	  	  	  	  
 			<attstr name="text" val="Keys Definition"/>
 			<attstr name="tip" val=""/>
-			<attnum name="x" val="320"/>
+			<attnum name="x" val="270"/>
 			<attnum name="y" val="440"/>
 			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="alignH" val="center"/>
-			<attstr name="textsize" val="big"/>
+			<attstr name="alignH" val="left"/>
+			<attstr name="textsize" val="medium"/>
 		</section>
 	</section>
 </params>

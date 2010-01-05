@@ -11,12 +11,13 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="raceglscreen" version="0.1">
 <section name="dynamiccontrols">
+
   <section name="message">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="420"/>
-    <attstr name="color" val="0xFF0000"/>
+    <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="large_c"/>
     <attnum name="maxlen" val="64"/>
@@ -26,7 +27,7 @@
     <attstr name="text" val="pause"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="420"/>
-    <attstr name="color" val="0xFF0000"/>
+    <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="big_c"/>
     <attnum name="maxlen" val="32"/>
@@ -36,7 +37,7 @@
     <attstr name="text" val=""/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="360"/>
-    <attstr name="color" val="0xFF0000"/>
+    <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="large_c"/>
     <attnum name="maxlen" val="32"/>
