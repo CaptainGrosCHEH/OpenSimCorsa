@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- 
-    file                 : TRB1.xml
+    file                 : LS-GT1.xml
     created              : Sun Jan 04 16:00:00 CET 2008
     copyright            : (C) 2008 by Jean-Philippe MEURET
     email                : jpmeuret@free.fr
@@ -16,9 +16,9 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="LD-GT1" type="template">
+<params name="LS-GT1" type="template">
   <section name="Car">
-    <attstr name="category" val="LongDay Series 1"/>
+    <attstr name="category" val="LongDay Series GT1"/>
     <attnum name="body length" unit="m" min="4.0" max="5.0" val="4.683"/>
     <attnum name="body width" unit="m" min="0.8" max="2.2" val="1.4"/>
     <attnum name="body height" unit="m" min="1.0" max="2.0" val="1.173"/>
