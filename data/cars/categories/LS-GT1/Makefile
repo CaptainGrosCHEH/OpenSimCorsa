@@ -18,12 +18,10 @@
 
 DATADIR   = categories
 
-DATA      = LD-GT1.xml
+DATA      = LS-GT1.xml
 
 data_PKGFILES	= $(DATA)
 
 data_PKGDIR	= $(DATADIR)
 
 include ${MAKE_DEFAULT}
-
-
