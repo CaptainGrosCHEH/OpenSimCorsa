@@ -380,7 +380,7 @@
   <section name="outlineimage">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="10"/>
-    <attnum name="y" val="200"/>
+    <attnum name="y" val="220"/>
     <attnum name="width" val="150"/>
     <attnum name="height" val="150"/>
     <attstr name="image" val="data/img/transparent.png"/>

@@ -78,21 +78,6 @@
     <attstr name="alignH" val="center"/>
   </section>
 
-  <!-- Garage button -->
-  <section name="garage">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Garage"/>
-    <attstr name="tip" val="Car Settings"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="80"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="textsize" val="large"/>
-    <attnum name="width" val="100"/>
-  </section>
-
   <!-- Accept button -->
 		<section name="accept">
 			<attstr name="type" val="textbutton"/>	  	  	  
