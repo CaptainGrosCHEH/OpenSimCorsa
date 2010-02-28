@@ -13,6 +13,25 @@
   
 <section name= "dynamiccontrols">
 
+  <section name="Online Race">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>
+    <attstr name="text" val="Online Race"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Online Race"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>  
+    <attnum name="x" val="270"/>
+    <attnum name="y" val="380"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/icon-race.png"/>
+  </section>
+
   <section name="Quick Race">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>
@@ -113,6 +132,44 @@
     
   </section>
 
+  <section name="Indycar Championship">
+    <attstr name="type" val="textbutton"/>
+    <attstr name ="showbox" val ="no"/>
+    <attstr name="text" val="Indycar Championship"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Indycar Championship"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>  
+    <attnum name="x" val="270"/>
+    <attnum name="y" val="200"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/icon-race.png"/>
+  </section>
+
+  <section name="Career">
+    <attstr name="type" val="textbutton"/>
+    <attstr name ="showbox" val ="no"/>
+    <attstr name="text" val="Career"/>
+    <attstr name="textsize" val="large"/>
+    <attstr name="tip" val="Career racing"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>  
+    <attnum name="x" val="270"/>
+    <attnum name="y" val="170"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="imagex" val="-20"/>
+    <attnum name="imagey" val="0"/>
+    <attnum name="imagewidth" val="30"/>
+    <attnum name="imageheight" val="30"/>
+    <attstr name="focusedimage" val="data/img/icon-race.png"/>
+  </section>
+
   <section name="Challenge Race">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>
@@ -123,7 +180,7 @@
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>  
     <attnum name="x" val="270"/>
-    <attnum name="y" val="200"/>
+    <attnum name="y" val="140"/>
     <attstr name="alignH" val="left"/>
     <attnum name="imagex" val="-20"/>
     <attnum name="imagey" val="0"/>
@@ -143,7 +200,7 @@
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>  
     <attnum name="x" val="270"/>
-    <attnum name="y" val="170"/>
+    <attnum name="y" val="110"/>
     <attstr name="alignH" val="left"/>
     <attnum name="imagex" val="-20"/>
     <attnum name="imagey" val="0"/>

@@ -22,11 +22,11 @@
 		<attstr name="textsize" val="small"/>
 		<attnum name="maxlen" val="100"/>
 	</section>
-	<section name="backbutton">
+	<section name="nextbutton">
 		<attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-		<attstr name="text" val="Back"/>
-		<attstr name="tip" val="Return to previous menu"/>
+    		<attstr name="showbox" val="no"/>
+		<attstr name="text" val="Next"/>
+		<attstr name="tip" val="Calibrate next device or return to control config."/>
 		<attstr name="alignH" val="center"/>
 		<attnum name="x" val="160"/>
 		<attnum name="y" val="40"/>
@@ -38,7 +38,7 @@
 	</section>
 	<section name="resetbutton">
 		<attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
+    		<attstr name="showbox" val="no"/>
 		<attstr name="text" val="Reset"/>
 		<attstr name="tip" val="Do it again"/>
 		<attstr name="alignH" val="center"/>

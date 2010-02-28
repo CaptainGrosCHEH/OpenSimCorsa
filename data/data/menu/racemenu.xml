@@ -64,6 +64,105 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
+  <section name="sessiontime">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Session time:"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="80"/>
+    <attnum name="y" val="300"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+  <section name="sessiontimeedit">
+    <attstr name="type" val="editbox"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="290"/>
+    <attnum name="y" val="300"/>
+    <attnum name="maxlen" val="8"/>
+    <attnum name="width" val="180"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="timeofdayleftarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="270"/>
+    <attnum name="y" val="270"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+    <attstr name="alignH" val="left"/>
+  </section>
+  <section name="timeofdayrightarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="490"/>
+    <attnum name="y" val="270"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
+    <attstr name="alignH" val="right"/>
+  </section>
+  <section name="timeofdayedit">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="380"/>
+    <attnum name="y" val="270"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
+  <section name="weatherleftarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="270"/>
+    <attnum name="y" val="240"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+    <attstr name="alignH" val="left"/>
+  </section>
+  <section name="weatherrightarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="490"/>
+    <attnum name="y" val="240"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
+    <attstr name="alignH" val="right"/>
+  </section>
+  <section name="weatheredit">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="380"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+
   <section name="display">
     <attstr name="type" val="label"/>
     <attstr name="text" val="Display mode:"/>
@@ -158,6 +257,26 @@
   <section name="2">
     <attstr name="type" val="backgroundimage"/>
     <attstr name="image" val="data/img/splash-raceopt.png"/>
+  </section>
+  <section name="3">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Time of day:"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="80"/>
+    <attnum name="y" val="270"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
+  <section name="4">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Weather:"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="80"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
   </section>
 </section>
 </params>

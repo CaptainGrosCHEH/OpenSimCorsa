@@ -31,7 +31,7 @@
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
-    <attstr name="color" val="0XFFCC00"/>    
+    <attstr name="color" val="0XFFFFFF"/>    
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>   
   </section>
@@ -55,7 +55,7 @@
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
-    <attstr name="color" val="0XFFCC00"/>    
+    <attstr name="color" val="0XFFFFFF"/>    
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>   
   </section>
@@ -79,7 +79,7 @@
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
-    <attstr name="color" val="0XFFCC00"/>    
+    <attstr name="color" val="0XFFFFFF"/>    
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>   
   </section>
@@ -509,6 +509,7 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
+  <!-- Save button -->
   <section name="save">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>
@@ -523,25 +524,13 @@
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>
   </section>
-  <section name="mousecalibrate">
+
+  <!-- Calibrate button -->
+  <section name="calibrate">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>
     <attstr name="text" val="Calibrate"/>
-    <attstr name="tip" val="Calibrate your mouse"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="40"/>
-    <attstr name="textsize" val="medium"/>
-    <attnum name="width" val="100"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-  <section name="joycalibrate">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="Calibrate"/>
-    <attstr name="tip" val="Calibrate your game controller"/>
+    <attstr name="tip" val="Calibrate input device(s)"/>
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="40"/>
@@ -552,7 +541,7 @@
     <attstr name="pushedcolor" val="0xE61933"/>
   </section>
 
-<!-- Cancel button -->
+  <!-- Cancel button -->
   <section name="cancel">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>                  

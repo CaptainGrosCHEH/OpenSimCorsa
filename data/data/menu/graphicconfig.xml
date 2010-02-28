@@ -10,7 +10,9 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="graphconfigmenu" version="0.125">
+
 <section name="dynamiccontrols">
+
   <section name="fovedit">
     <attstr name="type" val="editbox"/>                
     <attstr name="text" val=""/>
@@ -51,6 +53,90 @@
     <attnum name="width" val="100"/>
     <attstr name="alignH" val="left"/>
   </section>
+  <section name="skydomeleftarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="240"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="width" val="24"/>
+    <attnum name="height" val="24"/>
+  </section>
+  <section name="skydomerightarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="490"/>
+    <attnum name="y" val="240"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
+    <attstr name="alignH" val="right"/>
+    <attnum name="width" val="24"/>
+    <attnum name="height" val="24"/>
+  </section>
+  <section name="skydomelabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="390"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <section name="dynamictimeleftarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="300"/>
+    <attnum name="y" val="210"/>
+    <attstr name="disabledimage" val="data/img/arrow-left.png"/>
+    <attstr name="enabledimage" val="data/img/arrow-left.png"/>
+    <attstr name="focusedimage" val="data/img/arrow-left.png"/>
+    <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="width" val="24"/>
+    <attnum name="height" val="24"/>
+  </section>
+  <section name="dynamictimerightarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="490"/>
+    <attnum name="y" val="210"/>
+    <attstr name="disabledimage" val="data/img/arrow-right.png"/>
+    <attstr name="enabledimage" val="data/img/arrow-right.png"/>
+    <attstr name="focusedimage" val="data/img/arrow-right.png"/>
+    <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
+    <attstr name="alignH" val="right"/>
+    <attnum name="width" val="24"/>
+    <attnum name="height" val="24"/>
+  </section>
+  <section name="dynamictimelabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="390"/>
+    <attnum name="y" val="210"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
 
   <!-- Accept button -->
   <section name="accept">
@@ -83,9 +169,9 @@
     <attstr name="textsize" val="medium"/>
     <attnum name="width" val="150"/>
   </section>
-  </section>
+</section>
 
-  <section name="staticcontrols">
+<section name="staticcontrols">
   <section name="1">
     <attstr name="type" val="backgroundimage"/>
     <attstr name="image" val="data/img/splash-graphconf.png"/>
@@ -138,6 +224,23 @@
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
+  <section name="8">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="120"/>
+    <attnum name="y" val="240"/>
+    <attstr name="text" val="Sky dome:"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <section name="9">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="120"/>
+    <attnum name="y" val="210"/>
+    <attstr name="text" val="Dynamic time :"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+
 </section>
 
 </params>

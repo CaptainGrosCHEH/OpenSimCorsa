@@ -1,0 +1,7 @@
+INCLUDE(../../cmake/macros.cmake)
+
+ADD_SUBDIRECTORY(dirt)
+ADD_SUBDIRECTORY(circuit)
+ADD_SUBDIRECTORY(speedway)
+ADD_SUBDIRECTORY(road)
+ADD_SUBDIRECTORY(gprix)
