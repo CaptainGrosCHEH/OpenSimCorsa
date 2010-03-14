@@ -146,7 +146,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="rolling resistance" val="0.2"/>
+	<attnum name="rolling resistance" val="0.01"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
