@@ -1,0 +1,13 @@
+Sports car model
+--
+Copyright 2002 Eric Espie, Jean-Christophe Durieu
+Copyright 2006 Bernhard Wymann
+Reused parts from porsche-gt3-rs Copyright 2005 Olaf Sassnick, Bernhard Wymann
+New driver & setup altered for production class, Andrew Sumner 2007.
+Reworked texture and various optimizations Eckhard M. Jaeger 2008
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites.
+
