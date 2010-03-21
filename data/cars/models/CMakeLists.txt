@@ -1,14 +1,14 @@
 INCLUDE(../../../cmake/macros.cmake)
 
 # Official car sets.
-ADD_SUBDIRECTORY(36GP-alfa12c)
-ADD_SUBDIRECTORY(36GP-alfatipo)
-ADD_SUBDIRECTORY(36GP-autounion)
-ADD_SUBDIRECTORY(36GP-bugatti)
-ADD_SUBDIRECTORY(36GP-era)
-ADD_SUBDIRECTORY(36GP-maserati)
-ADD_SUBDIRECTORY(36GP-maserati6C34)
-ADD_SUBDIRECTORY(36GP-mercedes)
+ADD_SUBDIRECTORY(36gp-century-r11b)
+ADD_SUBDIRECTORY(36gp-ettore-t59)
+ADD_SUBDIRECTORY(36gp-milano-12c36)
+ADD_SUBDIRECTORY(36gp-milano-tipop3)
+ADD_SUBDIRECTORY(36gp-motorunion-typec)
+ADD_SUBDIRECTORY(36gp-silber-w25b)
+ADD_SUBDIRECTORY(36gp-tridenti-6c34)
+ADD_SUBDIRECTORY(36gp-tridenti-v8ri)
 
 ADD_SUBDIRECTORY(trb1-boxer-trbrs)
 ADD_SUBDIRECTORY(trb1-cavallo-360rb)
