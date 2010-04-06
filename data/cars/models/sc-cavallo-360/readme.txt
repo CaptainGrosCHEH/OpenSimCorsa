@@ -1,10 +1,10 @@
-Sports car model
+﻿Supercar Cavallo 360 model
 --
-Copyright 2002 Eric Espie, Jean-Christophe Durieu
-Copyright 2006 Bernhard Wymann
-Reused parts from porsche-gt3-rs Copyright 2005 Olaf Sassnick, Bernhard Wymann
+Copyright © 2002 Eric Espie, Jean-Christophe Durieu
+Copyright © 2006 Bernhard Wymann
+Reused parts from porsche-gt3-rs Copyright © 2005 Olaf Saßnick, Bernhard Wymann
 New driver & setup altered for production class, Andrew Sumner 2007.
-Reworked texture and various optimizations Eckhard M. Jaeger 2008
+Reworked texture and various optimizations Eckhard M. Jäger 2008/ 2010
 
 Copyleft: this work of art is free, you can redistribute
 it and/or modify it according to terms of the Free Art license.
