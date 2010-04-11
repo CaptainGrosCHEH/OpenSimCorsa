@@ -39,10 +39,10 @@
   <section name="Graphic Objects">
     <attstr name="env" val="sc-cavallo-360.acc"/>
     <attstr name="shadow texture" val="shadow.png"/>
-    <attstr name="tachometer texture" val="rpm8500.png"/>
+    <attstr name="tachometer texture" val="sc-cavallo-360-rpm.png"/>
     <attnum name="tachometer min value" val="0" unit="rpm"/>
     <attnum name="tachometer max value" val="10000" unit="rpm"/>
-    <attstr name="speedometer texture" val="speed360.png"/>
+    <attstr name="speedometer texture" val="sc-cavallo-360-speed.png"/>
     <attnum name="speedometer min value" val="0" unit="km/h"/>
     <attnum name="speedometer max value" val="360" unit="km/h"/>
     
