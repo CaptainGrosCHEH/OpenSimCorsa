@@ -16,7 +16,7 @@ ADD_SUBDIRECTORY(trb1-sector-rb1)
 ADD_SUBDIRECTORY(trb1-silber-rblk)
 ADD_SUBDIRECTORY(trb1-spirit-rb1lt)
 ADD_SUBDIRECTORY(trb1-taipan-rb1)
-ADD_SUBDIRECTORY(trb1-vieringe-4rb/)
+ADD_SUBDIRECTORY(trb1-vieringe-5rb/)
 ADD_SUBDIRECTORY(trb1-zaxxon-rb)
 
 ADD_SUBDIRECTORY(sc-boxer-96)
