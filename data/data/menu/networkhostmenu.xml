@@ -3,14 +3,14 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="networkhostmenu" version="0.109452">	
+<params name="networkhostmenu" version="0.11">	
 <section name ="dynamiccontrols">
   <section name ="trackname">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="210"/>
-    <attnum name="y" val="410"/>
+    <attnum name="y" val="450"/>
     <attstr name="alignH" val="left"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
@@ -18,8 +18,8 @@
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name ="textsize" val ="medium"/>
-    <attnum name="x" val="500"/>
-    <attnum name="y" val="410"/>
+    <attnum name="x" val="520"/>
+    <attnum name="y" val="450"/>
     <attstr name="alignH" val="left"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
@@ -27,8 +27,8 @@
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name ="textsize" val ="medium"/>
-    <attnum name="x" val="210"/>
-    <attnum name="y" val="385"/>
+    <attnum name="x" val="250"/>
+    <attnum name="y" val="425"/>
     <attstr name="alignH" val="left"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
@@ -36,7 +36,7 @@
   <section name ="ready0">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="345"/>
+    <attnum name="y" val="390"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -49,7 +49,7 @@
     <attstr name="text" val="(Driver0)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="345"/>
+    <attnum name="y" val="390"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -59,7 +59,7 @@
     <attstr name="text" val="(Car0)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="345"/>
+    <attnum name="y" val="390"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>   
     <attstr name="color" val="0xFFFFFF"/>
@@ -67,7 +67,7 @@
   <section name ="ready1">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="325"/>
+    <attnum name="y" val="375"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -79,7 +79,7 @@
     <attstr name="text" val="(Driver1)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="325"/>
+    <attnum name="y" val="375"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>    
@@ -89,7 +89,7 @@
     <attstr name="text" val="(Car1)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="325"/>
+    <attnum name="y" val="375"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -97,7 +97,7 @@
   <section name ="ready2">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="305"/>
+    <attnum name="y" val="360"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -109,7 +109,7 @@
     <attstr name="text" val="(Driver2)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="305"/>
+    <attnum name="y" val="360"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -119,7 +119,7 @@
     <attstr name="text" val="(Car2)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="305"/>
+    <attnum name="y" val="360"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -127,7 +127,7 @@
   <section name ="ready3">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="285"/>
+    <attnum name="y" val="245"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -139,7 +139,7 @@
     <attstr name="text" val="(Driver3)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="285"/>
+    <attnum name="y" val="245"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>   
@@ -149,7 +149,7 @@
     <attstr name="text" val="(Car3)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="285"/>
+    <attnum name="y" val="245"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -157,7 +157,7 @@
   <section name ="ready4">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="265"/>
+    <attnum name="y" val="230"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -169,7 +169,7 @@
     <attstr name="text" val="(Driver4)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="265"/>
+    <attnum name="y" val="230"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -179,7 +179,7 @@
     <attstr name="text" val="(Car4)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="265"/>
+    <attnum name="y" val="230"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -187,7 +187,7 @@
   <section name ="ready5">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="245"/>
+    <attnum name="y" val="215"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -199,7 +199,7 @@
     <attstr name="text" val="(Driver5)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="245"/>
+    <attnum name="y" val="215"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -209,7 +209,7 @@
     <attstr name="text" val="(Car5)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="245"/>
+    <attnum name="y" val="215"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -217,7 +217,7 @@
   <section name ="ready6">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="225"/>
+    <attnum name="y" val="200"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -229,7 +229,7 @@
     <attstr name="text" val="(Driver6)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="225"/>
+    <attnum name="y" val="200"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -239,7 +239,7 @@
     <attstr name="text" val="(Car6)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="225"/>
+    <attnum name="y" val="200"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -247,7 +247,7 @@
   <section name ="ready7">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="240"/>
-    <attnum name="y" val="205"/>
+    <attnum name="y" val="185"/>
     <attnum name="width" val="20"/>
     <attnum name="height" val="20"/>
     <attstr name="alignV" val="center"/>
@@ -259,7 +259,7 @@
     <attstr name="text" val="(Driver7)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="225"/>
+    <attnum name="y" val="185"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -267,36 +267,6 @@
   <section name ="car7">
     <attstr name="type" val="label"/>
     <attstr name="text" val="(Car7)"/>
-    <attstr name ="textsize" val ="small"/>
-    <attnum name="x" val="450"/>
-    <attnum name="y" val="205"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="alignV" val="center"/>
-    <attstr name="color" val="0xFFFFFF"/>
-  </section>
-  <section name ="ready8">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="240"/>
-    <attnum name="y" val="185"/>
-    <attnum name="width" val="20"/>
-    <attnum name="height" val="20"/>
-    <attstr name="alignV" val="center"/>
-    <attstr name="image" val="data/img/notready.png"/>
-    <attstr name="image2" val="data/img/ready.png"/>
-  </section>
-  <section name ="driver8">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="(Driver8)"/>
-    <attstr name ="textsize" val ="small"/>
-    <attnum name="x" val="260"/>
-    <attnum name="y" val="185"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="alignV" val="center"/>
-    <attstr name="color" val="0xFFFFFF"/>
-  </section>
-  <section name ="car8">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="(Car8)"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
     <attnum name="y" val="185"/>
@@ -318,10 +288,10 @@
     <attstr name ="checked" val ="no"/>
   </section>
 
-  <section name="race settings">
+  <section name="networkhostsettings">
     <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Settings"/>
-    <attstr name="tip" val="Configure Host/Race settings"/>
+    <attstr name="text" val="Host"/>
+    <attstr name="tip" val="Configure Host settings"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="40"/>
     <attstr name="alignH" val="left"/>
@@ -335,13 +305,28 @@
 
   <section name="car">
     <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Car"/>
+    <attstr name="text" val="Garage"/>
     <attstr name="tip" val="Configure Car Setup"/>
     <attnum name="x" val="150"/>
     <attnum name="y" val="40"/>
     <attstr name="alignH" val="left"/>
     <attstr name="alignV" val="center"/>
     <attnum name="width" val="90"/>
+    <attstr name ="textsize" val ="medium"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFFF00"/>
+    <attstr name="pushedcolor" val="0xFFFF00"/>
+  </section>
+
+  <section name="racesetup">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="text" val="Race"/>
+    <attstr name="tip" val="Configure Race Settings"/>
+    <attnum name="x" val="290"/>
+    <attnum name="y" val="40"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="alignV" val="center"/>
+    <attnum name="width" val="80"/>
     <attstr name ="textsize" val ="medium"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFFF00"/>
@@ -362,6 +347,7 @@
     <attstr name="focuscolor" val="0XFFFF00"/>
     <attstr name="pushedcolor" val="0xFFFF00"/>
   </section>
+
 
   <section name="cancel">
     <attstr name="type" val="textbutton"/>
@@ -403,8 +389,8 @@
     <attstr name="type" val="label"/>
     <attstr name="text" val="Car Class:"/>
     <attstr name ="textsize" val ="medium"/>
-    <attnum name="x" val="200"/>
-    <attnum name="y" val="385"/>
+    <attnum name="x" val="240"/>
+    <attnum name="y" val="425"/>
     <attstr name="alignH" val="right"/>
     <attstr name="color" val="0x000000"/>
   </section>
@@ -412,8 +398,8 @@
     <attstr name="type" val="label"/>
     <attstr name="text" val="Laps:"/>
     <attstr name ="textsize" val ="medium"/>
-    <attnum name="x" val="500"/>
-    <attnum name="y" val="410"/>
+    <attnum name="x" val="520"/>
+    <attnum name="y" val="450"/>
     <attstr name="alignH" val="right"/>
     <attstr name="color" val="0x000000"/>    
   </section>
@@ -422,7 +408,7 @@
     <attstr name="text" val="Track:"/>
     <attstr name ="textsize" val ="medium"/>
     <attnum name="x" val="200"/>
-    <attnum name="y" val="410"/>
+    <attnum name="y" val="450"/>
     <attstr name="alignH" val="right"/>
     <attstr name="color" val="0x000000"/>
   </section>
@@ -431,7 +417,7 @@
     <attstr name="text" val="Driver"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="260"/>
-    <attnum name="y" val="355"/>
+    <attnum name="y" val="400"/>
     <attstr name="alignH" val="left"/>
     <attstr name="color" val="0x000000"/>
   </section>
@@ -440,18 +426,9 @@
     <attstr name="text" val="Car"/>
     <attstr name ="textsize" val ="small"/>
     <attnum name="x" val="450"/>
-    <attnum name="y" val="355"/>
+    <attnum name="y" val="400"/>
     <attstr name="alignH" val="left"/>
     <attstr name="color" val="0x000000"/>
-  </section>
-  <section name ="8">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="Host Race"/>
-    <attstr name ="textsize" val ="large"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="450"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="color" val="0xFFFFFF"/>
   </section>
 
 </section>

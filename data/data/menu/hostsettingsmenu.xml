@@ -34,22 +34,7 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
-
-  <section name="race setup">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Race Setup"/>
-    <attstr name="tip" val="Configure race settings"/>
-    <attnum name="x" val="100"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="100"/>
-    <attstr name ="textsize" val ="medium"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-  </section>
-
-   <section name="accept">
+  <section name="accept">
     <attstr name="type" val="textbutton"/>
     <attstr name="text" val="Accept"/>
     <attstr name="tip" val="Accept Host Settings"/>
