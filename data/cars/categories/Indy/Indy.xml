@@ -47,14 +47,14 @@
 
   <section name="Front Wing">
     <attnum name="area" unit="m2" min="0" max="10.0" val="0.5"/>
-    <attnum name="angle" unit="deg" min="0" max="16" val="10"/>
+    <attnum name="angle" unit="deg" min="0" max="29" val="10"/>
     <attnum name="xpos" unit="m" min="0.0" max="12.0" val="2"/>
     <attnum name="zpos" unit="m" min="0.0" max="10.0" val="0.1"/>
   </section>
 
   <section name="Rear Wing">
     <attnum name="area" unit="m2" min="0" max="10.0" val="1.0"/>
-    <attnum name="angle" unit="deg" min="0" max="16" val="10"/>
+    <attnum name="angle" unit="deg" min="0" max="29" val="10"/>
     <attnum name="xpos" unit="m" min="-12.5" max="0.0" val="-2.3"/>
     <attnum name="zpos" unit="m" min="0.0" max="10.0" val=".6"/>
   </section>
@@ -121,7 +121,7 @@
   <section name="Clutch">
 
     <!-- pressure plate -->
-    <attnum name="inertia" val="0.1150" unit="kg.m2" min="0.05" max="0.2"/>
+    <attnum name="inertia" val="0.1150" unit="kg.m2" min="0.01" max="0.2"/>
   </section>
 
   <section name="Gearbox">
