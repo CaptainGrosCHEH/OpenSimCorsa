@@ -53,3 +53,5 @@ ADD_SUBDIRECTORY(subaru-wr)
 ADD_SUBDIRECTORY(gp1600)
 
 ADD_SUBDIRECTORY(gtc-aichi-aidoru)
+
+ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
