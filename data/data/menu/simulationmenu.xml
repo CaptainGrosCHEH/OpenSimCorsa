@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="simulationmenu" version="1.1">	
+<params name="simulationmenu" version="1.2">	
 
 <section name="dynamiccontrols">
 
@@ -91,6 +91,45 @@
 		<attstr name="textsize" val="medium"/>
 	</section>
 
+	<section name="threadaffleftarrow">
+		<attstr name="type" val="imagebutton"/>
+		<attnum name="width" val="32"/>
+		<attnum name="height" val="32"/>	  	  	  	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="240"/>
+		<attnum name="y" val="295"/>
+		<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
+		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
+		<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
+		<attstr name="alignH" val="left"/>
+	</section>
+	<section name="threadaffrightarrow">
+		<attstr name="type" val="imagebutton"/>
+		<attnum name="width" val="32"/>
+		<attnum name="height" val="32"/>	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="440"/>
+		<attnum name="y" val="295"/>
+		<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
+		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
+		<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
+		<attstr name="alignH" val="right"/>
+	</section>
+	<section name="threadafflabel">
+		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val=""/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="300"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="alignH" val="center"/>
+		<attstr name="textsize" val="medium"/>
+	</section>
+
 	<!-- Accept button -->
 	<section name="accept">
 		<attstr name="type" val="textbutton"/>
@@ -158,6 +197,14 @@
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="330"/>
 		<attstr name="text" val="Multi-threading:"/>
+		<attstr name="alignH" val="left"/>	
+		<attstr name="textsize" val="medium"/>
+	</section>
+	<section name="6">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="20"/>
+		<attnum name="y" val="300"/>
+		<attstr name="text" val="CPU affinity:"/>
 		<attstr name="alignH" val="left"/>	
 		<attstr name="textsize" val="medium"/>
 	</section>
