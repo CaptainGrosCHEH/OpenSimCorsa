@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="trackselectmenu" version="0.11231">   
+<params name="trackselectmenu" version="1.0">   
 <section name="dynamiccontrols">
  <section name="trackcatleftarrow">
     <attstr name="type" val="imagebutton"/>
@@ -92,8 +92,8 @@
   <section name="accept">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>	  	  	  
-    <attstr name="text" val="Accept"/>
-    <attstr name="tip" val="Apply changes"/>
+    <attstr name="text" val="Next"/>
+    <attstr name="tip" val="Apply changes and jump to the competitors selection menu"/>
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
@@ -107,8 +107,8 @@
   <section name="back">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>
-    <attstr name="text" val="Back"/>
-    <attstr name="tip" val="Back to previous menu screen"/>
+    <attstr name="text" val="Previous"/>
+    <attstr name="tip" val="Cancel changes and get back to the race type choice menu"/>
     <attnum name="x" val="430"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
