@@ -14,9 +14,9 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="F1" type="template">
+<params name="MP1" type="template">
   <section name="Car">
-    <attstr name="category" val="F1"/>
+    <attstr name="category" val="MP1"/>
     <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>
     <attnum name="body width" unit="m" min="0.5" max="4.0" val="1.4"/>
     <attnum name="body height" unit="m" min="0.5" max="10.0" val="1.173"/>
