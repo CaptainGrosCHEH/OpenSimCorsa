@@ -36,7 +36,7 @@ ADD_SUBDIRECTORY(ls1-zentek-z7r)
 
 # Work-in-progress car sets.
 ADD_SUBDIRECTORY(mp1-diamond-d25)
-ADD_SUBDIRECTORY(F1-REDBULL)
+ADD_SUBDIRECTORY(mp1-cavallo-tr06)
 
 ADD_SUBDIRECTORY(indycar01)
 
