@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="racemenu" version="1.0">
+<params name="racemenu" version="1.1">
 
 <section name="dynamiccontrols">
   <section name="title">
@@ -212,14 +212,14 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
-  <!-- Accept button -->
-  <section name="accept">
+  <!-- Next button -->
+  <section name="nextbutton">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>                  
     <attstr name="text" val="Next"/>
     <attstr name="tip" val="Apply changes and prepare yourself for the race"/>
     <attstr name="alignH" val="center"/>
-    <attnum name="x" val="210"/>
+    <attnum name="x" val="430"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
@@ -228,14 +228,14 @@
     <attnum name="width" val="150"/>
   </section>
 
-  <!-- Cancel button -->
-  <section name="cancel">
+  <!-- Previous button -->
+  <section name="previousbutton">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>                  
     <attstr name="text" val="Previous"/>
     <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
     <attstr name="alignH" val="center"/>
-    <attnum name="x" val="430"/>
+    <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
