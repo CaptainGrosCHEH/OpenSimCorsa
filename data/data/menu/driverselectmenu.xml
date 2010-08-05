@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="driverselectmenu" version="1.1">	
+<params name="driverselectmenu" version="1.2">	
 
   <section name="staticcontrols">
 
@@ -139,7 +139,7 @@
       <attstr name="text" val="Next"/>
       <attstr name="tip" val="Apply changes and go on with race configuration menu"/>
       <attstr name="alignH" val="center"/>
-      <attnum name="x" val="120"/>
+      <attnum name="x" val="540"/>
       <attnum name="y" val="40"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
@@ -155,7 +155,7 @@
       <attstr name="text" val="Previous"/>
       <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
       <attstr name="alignH" val="center"/>
-      <attnum name="x" val="540"/>
+      <attnum name="x" val="120"/>
       <attnum name="y" val="40"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
@@ -164,6 +164,7 @@
       <attnum name="width" val="150"/>
     </section>
       
+    <!-- Scroll lists -->
     <section name="competitorsscrolllist">
       <attstr name="type" val="scrolllist"/>                  
       <attnum name="x" val="20"/>
@@ -189,6 +190,7 @@
       <attstr name="scrollbarposition" val="right"/>
     </section>  
   
+    <!-- Skin combo-box -->
     <section name="skinleftarrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
@@ -228,6 +230,7 @@
       <attstr name="textsize" val="medium"/>
     </section>
 
+    <!-- Car preview image -->
     <section name ="carpreviewimage">
       <attstr name="type" val="staticimage"/>
       <attnum name="x" val="120"/>
@@ -237,6 +240,7 @@
       <attstr name="alignH" val="center"/>
     </section>
 
+    <!-- Filtering combo-boxes -->
     <section name="carcategoryleftarrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
@@ -348,29 +352,29 @@
     <!-- Select/deselect buttons -->
     <section name="selectbutton">
       <attstr name="type" val="imagebutton"/>
-      <attnum name="width" val="64"/>
+      <attnum name="width" val="80"/>
       <attnum name="height" val="56"/>                  
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
-      <attnum name="x" val="310"/>
+      <attnum name="x" val="320"/>
       <attnum name="y" val="310"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
       <attstr name="focusedimage" val="data/img/arrow-left.png"/>
       <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-      <attstr name="alignH" val="left"/>
+      <attstr name="alignH" val="center"/>
     </section>
     <section name="deselectbutton">
       <attstr name="type" val="imagebutton"/>
-      <attnum name="width" val="64"/>
+      <attnum name="width" val="80"/>
       <attnum name="height" val="56"/>      
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
-      <attnum name="x" val="330"/>
+      <attnum name="x" val="320"/>
       <attnum name="y" val="310"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
       <attstr name="focusedimage" val="data/img/arrow-right.png"/>
       <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-      <attstr name="alignH" val="right"/>
+      <attstr name="alignH" val="center"/>
     </section>
 
     <section name="pickeddrivertypelabel">
