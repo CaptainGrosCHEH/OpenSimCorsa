@@ -38,7 +38,7 @@ ADD_SUBDIRECTORY(ls1-zentek-z7r)
 ADD_SUBDIRECTORY(mp1-diamond-d25)
 ADD_SUBDIRECTORY(mp1-cavallo-tr06)
 
-ADD_SUBDIRECTORY(indycar01)
+ADD_SUBDIRECTORY(mpa1-murasama)
 
 ADD_SUBDIRECTORY(lmp1-spire)
 
