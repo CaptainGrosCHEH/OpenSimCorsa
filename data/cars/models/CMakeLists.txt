@@ -39,6 +39,7 @@ ADD_SUBDIRECTORY(mp1-diamond-d25)
 ADD_SUBDIRECTORY(mp1-cavallo-tr06)
 
 ADD_SUBDIRECTORY(mpa1-murasama)
+ADD_SUBDIRECTORY(mpa1-hartbill-2002)
 
 ADD_SUBDIRECTORY(lmp1-spire)
 
