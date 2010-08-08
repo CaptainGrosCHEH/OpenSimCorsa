@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="driverselectmenu" version="1.2">	
+<params name="driverselectmenu" version="1.3">	
 
   <section name="staticcontrols">
 
@@ -355,26 +355,26 @@
       <attnum name="width" val="80"/>
       <attnum name="height" val="56"/>                  
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
-      <attnum name="x" val="320"/>
+      <attnum name="x" val="330"/>
       <attnum name="y" val="310"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
       <attstr name="focusedimage" val="data/img/arrow-left.png"/>
       <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="left"/>
     </section>
     <section name="deselectbutton">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="80"/>
       <attnum name="height" val="56"/>      
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
-      <attnum name="x" val="320"/>
+      <attnum name="x" val="310"/>
       <attnum name="y" val="310"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
       <attstr name="focusedimage" val="data/img/arrow-right.png"/>
       <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="right"/>
     </section>
 
     <section name="pickeddrivertypelabel">
