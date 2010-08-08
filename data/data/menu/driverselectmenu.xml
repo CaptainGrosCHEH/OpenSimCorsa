@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="driverselectmenu" version="1.3">	
+<params name="driverselectmenu" version="1.4">	
 
   <section name="staticcontrols">
 
@@ -238,6 +238,7 @@
       <attnum name="width" val="170"/>
       <attnum name="height" val="110"/>
       <attstr name="alignH" val="center"/>
+      <attstr name="image" val="data/img/nocarpreview.png"/>
     </section>
 
     <!-- Filtering combo-boxes -->

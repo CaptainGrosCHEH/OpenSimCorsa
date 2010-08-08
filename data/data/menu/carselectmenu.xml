@@ -2,7 +2,7 @@
 
 <!-- 
 
-	carselectmenu : 
+    Car selection and settings menu : 
      - where drivers choose their car, select the desired skin,
        have a visual and technical preview of it,
        and enter the garage in order to check / change the car settings
@@ -12,7 +12,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="carselectmenu" version="0.2">	
+<params name="carselectmenu" version="0.3">	
 <section name="dynamiccontrols">
 
   <section name="categorycombo">
@@ -56,6 +56,7 @@
     <attnum name="width" val="320"/>
     <attnum name="height" val="200"/>
     <attstr name="alignH" val="left"/>
+    <attstr name="image" val="data/img/nocarpreview.png"/>
   </section>
 
   <section name="masslabel">
