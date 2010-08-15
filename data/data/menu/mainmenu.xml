@@ -2,14 +2,14 @@
 
 <!-- 
 
-	Welcome screen, customizable
+	Main menu
 
 	$Id$
 
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="welcomemenu" version="0.123">	
+<params name="mainmenu" version="1.0">	
 <section name="dynamiccontrols">
   <section name="race">
     <attstr name="type" val="textbutton"/>
