@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="singleplayer" version="0.123">
+<params name="singleplayer" version="0.124">
   
 <section name= "dynamiccontrols">
 
@@ -132,12 +132,12 @@
     
   </section>
 
-  <section name="Indycar Championship">
+  <section name="MPA1 Championship">
     <attstr name="type" val="textbutton"/>
     <attstr name ="showbox" val ="no"/>
-    <attstr name="text" val="Indycar Championship"/>
+    <attstr name="text" val="MPA1 Championship"/>
     <attstr name="textsize" val="large"/>
-    <attstr name="tip" val="Indycar Championship"/>
+    <attstr name="tip" val="MPA1 Championship"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>  
