@@ -238,6 +238,7 @@
       <attnum name="width" val="170"/>
       <attnum name="height" val="110"/>
       <attstr name="alignH" val="center"/>
+      <attstr name="canDeform" val="yes"/>
       <attstr name="image" val="data/img/nocarpreview.png"/>
     </section>
 
