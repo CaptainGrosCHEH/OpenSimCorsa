@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="helpmenu" version="0.0">	
+<params name="helpmenu" version="1.0">	
 	<section name="dynamiccontrols">
 		<!-- Back button -->
 		<section name="backbutton">
@@ -36,7 +36,7 @@
 			<attnum name="x" val="632"/>
 			<attnum name="y" val="8"/>
 			<attstr name="color" val="0x00CCFF"/>
-			<attstr name="textsize" val="small"/>
+			<attstr name="textsize" val="small_c"/>
 		</section>
 	</section>
 	
