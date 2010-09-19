@@ -5,4 +5,4 @@ FILE(GLOB bmp *.bmp)
 FILE(GLOB ico *.ico)
 FILE(GLOB svg *.svg)
 
-TORCS_INSTALL_FILES(DATA data/icons FILES ${png} ${bmp} ${ico} ${svg})
+SD_INSTALL_FILES(DATA data/icons FILES ${png} ${bmp} ${ico} ${svg})

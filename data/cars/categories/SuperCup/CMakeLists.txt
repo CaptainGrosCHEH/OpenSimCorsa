@@ -1,4 +1,4 @@
 INCLUDE(../../../../cmake/macros.cmake)
 
-TORCS_INSTALL_FILES(DATA categories FILES SuperCup.xml)
+SD_INSTALL_FILES(DATA categories FILES SuperCup.xml)
 

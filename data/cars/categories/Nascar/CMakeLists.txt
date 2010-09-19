@@ -1,4 +1,4 @@
 INCLUDE(../../../../cmake/macros.cmake)
 
-TORCS_INSTALL_FILES(DATA categories FILES Nascar.xml)
+SD_INSTALL_FILES(DATA categories FILES Nascar.xml)
 

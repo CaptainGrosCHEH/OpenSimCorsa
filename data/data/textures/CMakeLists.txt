@@ -4,4 +4,4 @@ FILE(GLOB rgb *.rgb)
 FILE(GLOB rgba *.rgba)
 FILE(GLOB png *.png)
 
-TORCS_INSTALL_FILES(DATA data/textures FILES ${rgb} ${rgba} ${png})
+SD_INSTALL_FILES(DATA data/textures FILES ${rgb} ${rgba} ${png})
