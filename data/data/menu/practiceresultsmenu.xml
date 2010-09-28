@@ -9,16 +9,16 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="practiceresultsmenu" version="0.2">
+<params name="practiceresultsmenu" version="1.0">
   <section name="dynamiccontrols">
     <section name="playertitle">
       <attstr name="type" val="label"/>
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="270"/>
+      <attnum name="x" val="400"/>
       <attnum name="y" val="420"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="left"/>
+      <attstr name="alignH" val="center"/>
       <attstr name="textsize" val="medium"/>
       <attnum name="maxlen" val="64"/>
     </section>
