@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="controlconfigmenu" version="0.1292">	
+<params name="controlconfigmenu" version="1.0">	
   
 <section name="dynamiccontrols">
   <section name="left steer">
@@ -63,7 +63,7 @@
   <section name="right steer">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="350"/>
+    <attnum name="y" val="353"/>
     <attstr name="text" val="Right steer"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -75,7 +75,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="350"/>
+    <attnum name="y" val="353"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -88,7 +88,7 @@
   <section name="neutral gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="350"/>
+    <attnum name="y" val="353"/>
     <attstr name="text" val="Neutral gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -100,7 +100,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="350"/>
+    <attnum name="y" val="353"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -112,7 +112,7 @@
   <section name="throttle">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="320"/>
+    <attnum name="y" val="326"/>
     <attstr name="text" val="Throttle"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -124,7 +124,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="320"/>
+    <attnum name="y" val="326"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -136,7 +136,7 @@
   <section name="down shift">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="320"/>
+    <attnum name="y" val="326"/>
     <attstr name="text" val="Down shift"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -148,7 +148,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="320"/>
+    <attnum name="y" val="326"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -160,7 +160,7 @@
   <section name="1st gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="320"/>
+    <attnum name="y" val="326"/>
     <attstr name="text" val="1st gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -172,7 +172,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="320"/>
+    <attnum name="y" val="326"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -184,7 +184,7 @@
   <section name="brake">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="290"/>
+    <attnum name="y" val="299"/>
     <attstr name="text" val="Brake"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -196,7 +196,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="290"/>
+    <attnum name="y" val="299"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -208,7 +208,7 @@
   <section name="up shift">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="290"/>
+    <attnum name="y" val="299"/>
     <attstr name="text" val="Up shift"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -220,7 +220,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="290"/>
+    <attnum name="y" val="299"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -232,7 +232,7 @@
   <section name="2nd gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="290"/>
+    <attnum name="y" val="299"/>
     <attstr name="text" val="2nd gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -244,7 +244,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="290"/>
+    <attnum name="y" val="299"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -256,7 +256,7 @@
   <section name="clutch">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="260"/>
+    <attnum name="y" val="272"/>
     <attstr name="text" val="Clutch"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -268,7 +268,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="260"/>
+    <attnum name="y" val="272"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -280,7 +280,7 @@
   <section name="3rd gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="260"/>
+    <attnum name="y" val="272"/>
     <attstr name="text" val="3rd gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -292,7 +292,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="260"/>
+    <attnum name="y" val="272"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -304,8 +304,8 @@
   <section name="ABS cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="230"/>
-    <attstr name="text" val="ABS cmd"/>
+    <attnum name="y" val="245"/>
+    <attstr name="text" val="ABS"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
@@ -316,7 +316,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="230"/>
+    <attnum name="y" val="245"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -328,7 +328,7 @@
   <section name="4th gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="230"/>
+    <attnum name="y" val="245"/>
     <attstr name="text" val="4th gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -340,7 +340,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="230"/>
+    <attnum name="y" val="245"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -352,8 +352,8 @@
   <section name="ASR cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="200"/>
-    <attstr name="text" val="ASR cmd"/>
+    <attnum name="y" val="218"/>
+    <attstr name="text" val="TCS"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
@@ -364,7 +364,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="200"/>
+    <attnum name="y" val="218"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -376,7 +376,7 @@
   <section name="5th gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="200"/>
+    <attnum name="y" val="218"/>
     <attstr name="text" val="5th gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -388,7 +388,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="200"/>
+    <attnum name="y" val="218"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -400,7 +400,7 @@
   <section name="Speed Limiter">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="170"/>
+    <attnum name="y" val="191"/>
     <attstr name="text" val="Speed limiter"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -412,7 +412,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="170"/>
+    <attnum name="y" val="191"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -424,7 +424,7 @@
   <section name="6th gear">
     <attstr name="type" val="label"/>
     <attnum name="x" val="320"/>
-    <attnum name="y" val="170"/>
+    <attnum name="y" val="191"/>
     <attstr name="text" val="6th gear"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
@@ -436,7 +436,7 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="170"/>
+    <attnum name="y" val="191"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
@@ -448,8 +448,8 @@
   <section name="Light1 cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
-    <attnum name="y" val="140"/>
-    <attstr name="text" val="Light cmd"/>
+    <attnum name="y" val="164"/>
+    <attstr name="text" val="Light"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
@@ -460,7 +460,31 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
-    <attnum name="y" val="140"/>
+    <attnum name="y" val="164"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name="textsize" val="small"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>
+  </section>
+
+  <section name="ebrake cmd">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="137"/>
+    <attstr name="text" val="E-brake"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+
+  <section name="ebrake cmd button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val="Click into for setup"/>
+    <attnum name="x" val="220"/>
+    <attnum name="y" val="137"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
     <attstr name="textsize" val="small"/>
