@@ -9,7 +9,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="screenconfigmenu" version="0.9">	
+<params name="screenconfigmenu" version="1.0">	
 
 <section name="dynamiccontrols">
 
@@ -61,24 +61,17 @@
     <attnum name="width" val="220"/>
   </section>
 
-  <section name="MaxRefreshRateLabel">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="240"/>
-    <attstr name="text" val="Max refresh rate:"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
-  </section>
-  <section name="MaxRefreshRateEdit">
-    <attstr name="type" val="editbox"/>
+  <!-- <section name="MaxRefreshRateCombo">
+    <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="315"/>
-    <attnum name="y" val="244"/>
-    <attnum name="maxlen" val="8"/>
-    <attnum name="width" val="100"/>
-    <attstr name="alignH" val="left"/>
-  </section>
+    <attstr name="tip" val="Select your max. refresh rate"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+    <attnum name="width" val="220"/>
+  </section> -->
 
   <section name="ApplyButton">
     <attstr name="type" val="textbutton"/>
@@ -166,6 +159,14 @@
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
+  <!-- <section name="8">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="240"/>
+    <attstr name="text" val="Max. refresh rate:"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
+  </section> -->
 
 </section>
 
