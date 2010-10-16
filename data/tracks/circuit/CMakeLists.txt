@@ -1,6 +1,7 @@
 INCLUDE(../../../cmake/macros.cmake)
 
 ADD_SUBDIRECTORY(aalborg)
+ADD_SUBDIRECTORY(bueno)
 ADD_SUBDIRECTORY(brondehach)
 ADD_SUBDIRECTORY(Corkscrew)
 ADD_SUBDIRECTORY(espie)
