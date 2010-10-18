@@ -34,24 +34,29 @@ ADD_SUBDIRECTORY(ls1-toro-rgt)
 ADD_SUBDIRECTORY(ls1-vulture-v6r)
 ADD_SUBDIRECTORY(ls1-zentek-z7r)
 
-# Work-in-progress car sets.
-ADD_SUBDIRECTORY(mp1-diamond-d25)
-ADD_SUBDIRECTORY(mp1-cavallo-tr06)
-
-ADD_SUBDIRECTORY(mpa1-murasama)
-ADD_SUBDIRECTORY(mpa1-hartbill-2002)
-
-ADD_SUBDIRECTORY(lmp1-spire)
-
-ADD_SUBDIRECTORY(wr-citrus-cs4)
-ADD_SUBDIRECTORY(wr-fmc-centre)
-ADD_SUBDIRECTORY(wr-kenji08)
-ADD_SUBDIRECTORY(wr-fai-dot)
-ADD_SUBDIRECTORY(wr-lion-2m)
-ADD_SUBDIRECTORY(lancer09-wr)
-
 ADD_SUBDIRECTORY(gp1600)
 
-ADD_SUBDIRECTORY(gtc-aichi-aidoru)
+# Work-in-progress car sets.
+IF(NOT OPTION_OFFICIAL_ONLY)
 
-ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
+	ADD_SUBDIRECTORY(mp1-diamond-d25)
+	ADD_SUBDIRECTORY(mp1-cavallo-tr06)
+
+	ADD_SUBDIRECTORY(mpa1-murasama)
+	ADD_SUBDIRECTORY(mpa1-hartbill-2002)
+
+	ADD_SUBDIRECTORY(lmp1-spire)
+
+	ADD_SUBDIRECTORY(wr-citrus-cs4)
+	ADD_SUBDIRECTORY(wr-fmc-centre)
+	ADD_SUBDIRECTORY(wr-kenji08)
+	ADD_SUBDIRECTORY(wr-fai-dot)
+	ADD_SUBDIRECTORY(wr-lion-2m)
+
+	ADD_SUBDIRECTORY(lancer09-wr)
+
+	ADD_SUBDIRECTORY(gtc-aichi-aidoru)
+
+	ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
+
+ENDIF()
