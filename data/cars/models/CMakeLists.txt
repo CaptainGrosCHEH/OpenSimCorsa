@@ -34,7 +34,6 @@ ADD_SUBDIRECTORY(ls1-toro-rgt)
 ADD_SUBDIRECTORY(ls1-vulture-v6r)
 ADD_SUBDIRECTORY(ls1-zentek-z7r)
 
-ADD_SUBDIRECTORY(gp1600)
 ADD_SUBDIRECTORY(mp5-fmc)
 
 # Work-in-progress car sets.
