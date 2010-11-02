@@ -339,19 +339,20 @@
     <attnum name="height" val="150"/>
     <attstr name="image" val="data/img/transparent.png"/>
   </section>
-  </section>
-  <section name="staticcontrols">
-   <section name ="1">
+</section>
+
+<section name="staticcontrols">
+  <section name ="1">
 	<attstr name="type" val="backgroundimage"/>
-	<attstr name="image" val="data/img/splash-network.png"/>
+	<attstr name="image" val="data/img/splash-networkclient.jpg"/>
   </section>
- <section name ="2">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="380"/>
-		<attnum name="width" val="170"/>
-		<attnum name="height" val="100"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+  <section name ="2">
+	<attstr name="type" val="staticimage"/>
+	<attnum name="x" val="-10"/>
+	<attnum name="y" val="380"/>
+	<attnum name="width" val="170"/>
+	<attnum name="height" val="100"/>
+	<attstr name="image" val="data/img/sd-logo.png"/>
   </section>
     <section name ="3">
       <attstr name="type" val="label"/>

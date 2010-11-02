@@ -375,7 +375,7 @@
 <section name="staticcontrols">
    <section name ="1">
 	<attstr name="type" val="backgroundimage"/>
-	<attstr name="image" val="data/img/splash-network.png"/>
+	<attstr name="image" val="data/img/splash-networkhost.jpg"/>
   </section>
  <section name ="2">
 		<attstr name="type" val="staticimage"/>
