@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : racemanmenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger, 2010 Jean-Philippe Meuret
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Race manager menu
+	Race manager menu (where you load, save, configure, start ... a race, whichever its type)
 	
-	$Id $
-
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="racechoice" version="1.0">
+<params name="racemanmenu" version="1.0">
   
 <section name= "dynamiccontrols">
 
@@ -136,7 +147,7 @@
 	</section>
 	<section name="2">
 		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-racechoice.png"/>
+		<attstr name="image" val="data/img/splash-racechoice.jpg"/>
 	</section>
 </section>>
 

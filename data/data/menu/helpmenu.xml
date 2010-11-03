@@ -1,20 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : helpmenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Help screen, customizable
+	Help screen (behind the F1 key in every menu)
 	
-	$Id$
-
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="helpmenu" version="1.0">	
+<params name="helpmenu" version="1.0">
+	
 	<section name="dynamiccontrols">
+
 		<!-- Back button -->
 		<section name="backbutton">
 			<attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>	  	  	  
+			<attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Back"/>
 			<attstr name="tip" val="Back to previous menu"/>
 			<attstr name="alignH" val="left"/>
@@ -43,7 +56,7 @@
 	<section name="staticcontrols">
 		<section name="1">
 			<attstr name="type" val="backgroundimage"/>
-			<attstr name="image" val="data/img/splash-help.png"/>
+			<attstr name="image" val="data/img/splash-help.jpg"/>
 		</section>	
 		<section name="2">
 			<attstr name="type" val="staticimage"/>

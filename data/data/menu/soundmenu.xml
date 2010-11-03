@@ -1,16 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : soundoptionsmenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Sound options menu, customizable
-	
-	$Id$
+	Sound options menu
 
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="soundmenu" version="0.116">	
+<params name="soundoptionsmenu" version="1.0">	
+
 <section name="dynamiccontrols">
+
   <section name="soundleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
@@ -96,7 +109,7 @@
 <section name="staticcontrols">
   <section name="1">
     <attstr name="type" val="backgroundimage"/>
-    <attstr name="image" val="data/img/splash-soundconf.png"/>
+    <attstr name="image" val="data/img/splash-soundconf.jpg"/>
   </section>  
   <section name="2">
     <attstr name="type" val="staticimage"/>

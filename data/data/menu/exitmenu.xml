@@ -1,16 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : exitmenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-        Quit screen, customizable
+        Exit confirmation / cancellation menu
         
-        $Id$
-
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="quitmenu" version="0.1">  
+
+<params name="exitmenu" version="1.0">  
+
 <section name="dynamiccontrols">
+
   <section name="yesquit">
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>        
@@ -62,7 +76,7 @@
         </section>
         <section name="2">
         <attstr name="type" val="backgroundimage"/>
-        <attstr name="image" val="data/img/splash-quit.png"/>
+        <attstr name="image" val="data/img/splash-quit.jpg"/>
         </section>
         <section name="3">
         <attstr name="type" val="staticimage"/>

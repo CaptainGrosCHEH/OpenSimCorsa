@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : simulationoptionsmenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Simulation options menu, customizable
+	Simulation options menu
 	
-	$Id$
-
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="simulationmenu" version="1.2">	
+<params name="simulationoptionsmenu" version="1.2">	
 
 <section name="dynamiccontrols">
 
@@ -166,7 +177,7 @@
 <section name="staticcontrols">
 	<section name="1">
 		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-simuconf.png"/>
+		<attstr name="image" val="data/img/splash-simuconf.jpg"/>
 	</section>	
 	<section name="2">
 		<attstr name="type" val="staticimage"/>

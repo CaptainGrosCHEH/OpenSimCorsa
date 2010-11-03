@@ -1,16 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : startracemenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Start race screen, customizable
-	
-	$Id$
+	Start next race menu (after qualifications, as an ex)
 
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="creditsmenu" version="0.0">	
+
+<params name="startracemenu" version="1.0">	
+
 <section name ="dynamiccontrols">
+
 	<section name="titlelabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val="(race)"/>
@@ -30,8 +44,8 @@
 	</section>
 	<section name="nextpagearrow">
 		<attstr name="type" val="imagebutton"/>
-    <attnum name="width" val="32"/>
-    <attnum name="height" val="32"/>	  	  	  	  
+    	<attnum name="width" val="32"/>
+    	<attnum name="height" val="32"/>	  	  	  	  
 		<attstr name="text" val=""/>
 		<attstr name="tip" val="Next drivers"/>
 		<attnum name="x" val="540"/>
@@ -44,8 +58,8 @@
 	</section>
 	<section name="previouspagearrow">
 		<attstr name="type" val="imagebutton"/>
-    <attnum name="width" val="32"/>
-    <attnum name="height" val="32"/>	  
+    	<attnum name="width" val="32"/>
+    	<attnum name="height" val="32"/>	  
 		<attstr name="text" val=""/>
 		<attstr name="tip" val="Previous drivers"/>
 		<attnum name="x" val="80"/>
@@ -58,7 +72,7 @@
 	</section>
 	<section name="startbutton">
 		<attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
+    	<attstr name="showbox" val="no"/>
 		<attstr name="text" val="Start"/>
 		<attstr name="tip" val="Start the race"/>
 		<attstr name="alignH" val="center"/>
@@ -72,7 +86,7 @@
 	</section>
 	<section name="abandonbutton">
 		<attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
+    	<attstr name="showbox" val="no"/>
 		<attstr name="text" val="Abandon"/>
 		<attstr name="tip" val="Abandon the race"/>
 		<attstr name="alignH" val="center"/>
@@ -85,6 +99,7 @@
 		<attnum name="width" val="150"/>
 	</section>
 </section>
+
 <section name="staticcontrols">
 	<section name="1">
 		<attstr name="type" val="staticimage"/>

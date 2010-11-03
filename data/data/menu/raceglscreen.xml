@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : raceglscreen.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Normal race screen controls, customizable
+	Normal race screen (real-time animated virtual 3D world)
 	
-	$Id$
-
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="raceglscreen" version="0.1">
+
+<params name="raceglscreen" version="1.0">
+
 <section name="dynamiccontrols">
 
   <section name="message">

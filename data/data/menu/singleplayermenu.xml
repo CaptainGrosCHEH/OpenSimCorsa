@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+    file                 : singleplayermenu.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id$
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
 <!-- 
 
-	Single Player race menu, customizable
-	
-	$Id$
+	Single Player race menu
 
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="singleplayer" version="0.124">
+
+<params name="singleplayermenu" version="1.0">
   
 <section name= "dynamiccontrols">
 
@@ -213,7 +225,7 @@
 		<!-- Back button -->
 		<section name="backbutton">
 			<attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>	  	  	  
+			<attstr name="showbox" val="no"/>	  	  	  
 			<attstr name="text" val="Back"/>
 			<attstr name="tip" val="Back to Main"/>
 			<attstr name="alignH" val="left"/>
@@ -238,7 +250,7 @@
 		</section>
 		<section name="2">
 			<attstr name="type" val="backgroundimage"/>
-			<attstr name="image" val="data/img/splash-single-player.png"/>
+			<attstr name="image" val="data/img/splash-single-player.jpg"/>
 		</section>
 		<section name="3">
 			<attstr name="type" val="label"/>
