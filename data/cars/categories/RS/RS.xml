@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- 
-    file                 : Offroad-4WD-GrA.xml
+    file                 : RS.xml
     created              : Sat Mar 18 22:59:09 CET 2000
     copyright            : (C) 2000 by Eric Espie
     email                : torcs@free.fr
@@ -17,9 +17,9 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="Offroad-4WD-GrA" type="template">
+<params name="Rally Series" type="template">
   <section name="Car">
-    <attstr name="category" val="Offroad-4WD-GrA"/>
+    <attstr name="category" val="Rally Series"/>
     <attnum name="body length" min="3.5" max="5.0" unit="m" val="4.7"/>
     <attnum name="body width" min="1.7" max="2.1" unit="m" val="2.0"/>
     <attnum name="body height" min="1.0" max="2.0" unit="m" val="1.3"/>

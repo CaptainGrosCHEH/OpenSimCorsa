@@ -36,8 +36,23 @@ ADD_SUBDIRECTORY(ls1-zentek-z7r)
 
 ADD_SUBDIRECTORY(mp5-fmc)
 
+ADD_SUBDIRECTORY(wr-citrus-cs4)
+ADD_SUBDIRECTORY(wr-fmc-centre)
+ADD_SUBDIRECTORY(wr-kenji-08)
+ADD_SUBDIRECTORY(wr-fai-dot)
+ADD_SUBDIRECTORY(wr-lion-2m)
+
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
+
+	#ADD_SUBDIRECTORY(ls2-boxer-96rsr)
+	#ADD_SUBDIRECTORY(ls2-cavallo-360r)
+	#ADD_SUBDIRECTORY(ls2-condor-c400r)
+	#ADD_SUBDIRECTORY(ls2-m3)
+	#ADD_SUBDIRECTORY(ls2-mt900r)
+	#ADD_SUBDIRECTORY(ls2-sprite)
+	#ADD_SUBDIRECTORY(ls2-vector)
+	#ADD_SUBDIRECTORY(ls2-xkr)
 
 	ADD_SUBDIRECTORY(mp1-diamond-d25)
 	ADD_SUBDIRECTORY(mp1-cavallo-tr06)
@@ -46,12 +61,6 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	ADD_SUBDIRECTORY(mpa1-hartbill-2002)
 
 	ADD_SUBDIRECTORY(lmp1-spire)
-
-	ADD_SUBDIRECTORY(wr-citrus-cs4)
-	ADD_SUBDIRECTORY(wr-fmc-centre)
-	ADD_SUBDIRECTORY(wr-kenji08)
-	ADD_SUBDIRECTORY(wr-fai-dot)
-	ADD_SUBDIRECTORY(wr-lion-2m)
 
 	ADD_SUBDIRECTORY(lancer09-wr)
 

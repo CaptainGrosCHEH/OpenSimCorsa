@@ -5,21 +5,20 @@ ADD_SUBDIRECTORY(Supercars)
 ADD_SUBDIRECTORY(36GP)
 ADD_SUBDIRECTORY(TRB1)
 ADD_SUBDIRECTORY(LS-GT1)
+ADD_SUBDIRECTORY(MP5)
+ADD_SUBDIRECTORY(RS)
+ADD_SUBDIRECTORY(Preview)
 
-# Work-in-progress car sets.
-IF(NOT OPTION_OFFICIAL_ONLY)
+# Internal / non-official / work-in-progress car sets
+# (we deliver all of them in case some advanced users / developers
+#  manually install cars from these categories).
+ADD_SUBDIRECTORY(References)
 
-	ADD_SUBDIRECTORY(LMP1)
-	ADD_SUBDIRECTORY(MP1)
-	ADD_SUBDIRECTORY(MPA1)
-	ADD_SUBDIRECTORY(MP5)
-	ADD_SUBDIRECTORY(Nascar)
-	ADD_SUBDIRECTORY(Offroad-4WD-GrA) # To be renamed to WR?.
-	ADD_SUBDIRECTORY(Preview)
-	ADD_SUBDIRECTORY(Raid-T1)
-	ADD_SUBDIRECTORY(SuperCup)
-	ADD_SUBDIRECTORY(References)
+ADD_SUBDIRECTORY(LMP1)
+ADD_SUBDIRECTORY(MP1)
+ADD_SUBDIRECTORY(MPA1)
 
-ENDIF()
+ADD_SUBDIRECTORY(Raid-T1)
+ADD_SUBDIRECTORY(Nascar)
 
 
