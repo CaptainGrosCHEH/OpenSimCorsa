@@ -19,7 +19,7 @@
 
 <params name="Rally Series" type="template">
   <section name="Car">
-    <attstr name="category" val="Rally Series"/>
+    <attstr name="category" val="RS"/>
     <attnum name="body length" min="3.5" max="5.0" unit="m" val="4.7"/>
     <attnum name="body width" min="1.7" max="2.1" unit="m" val="2.0"/>
     <attnum name="body height" min="1.0" max="2.0" unit="m" val="1.3"/>
