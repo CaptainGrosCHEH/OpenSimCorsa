@@ -36,11 +36,11 @@ ADD_SUBDIRECTORY(ls1-zentek-z7r)
 
 ADD_SUBDIRECTORY(mp5-fmc)
 
-ADD_SUBDIRECTORY(wr-citrus-cs4)
-ADD_SUBDIRECTORY(wr-fmc-centre)
-ADD_SUBDIRECTORY(wr-kenji-08)
-ADD_SUBDIRECTORY(wr-fai-dot)
-ADD_SUBDIRECTORY(wr-lion-2m)
+ADD_SUBDIRECTORY(rs1-citrus-cs4)
+ADD_SUBDIRECTORY(rs1-fmc-centre)
+ADD_SUBDIRECTORY(rs1-kenji-08)
+ADD_SUBDIRECTORY(rs2-fai-dot)
+ADD_SUBDIRECTORY(rs2-lion-2m)
 
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
