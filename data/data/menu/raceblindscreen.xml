@@ -38,7 +38,7 @@
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="400"/>
+    <attnum name="x" val="380"/>
     <attnum name="y" val="420"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>

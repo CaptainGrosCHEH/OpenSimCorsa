@@ -25,15 +25,24 @@
 
   <section name="dynamiccontrols">
 
+    <section name="title">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val=""/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="450"/>
+      <attstr name="textsize" val="medium"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="color" val="0xFFFFFF"/>
+    </section>
     <section name="playertitle">
       <attstr name="type" val="label"/>
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="380"/>
       <attnum name="y" val="420"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="textsize" val="small"/>
       <attnum name="maxlen" val="64"/>
     </section>
     <section name="nextpagearrow">
@@ -101,19 +110,10 @@
   
   <section name="staticcontrols">
     <section name="1">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Practice Results"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="450"/>
-      <attstr name="textsize" val="medium"/>
-      <attstr name="alignH" val="left"/>
-      <attstr name="color" val="0xFFFFFF"/>
-    </section>
-    <section name="2">
       <attstr name="type" val="backgroundimage"/>
       <attstr name="image" val="data/img/splash-practiceresults.jpg"/>
     </section>
-    <section name="3">
+    <section name="2">
       <attstr name="type" val="staticimage"/>
       <attnum name="x" val="-10"/>
       <attnum name="y" val="380"/>
