@@ -261,7 +261,7 @@
       <attnum name="height" val="32"/>                  
       <attstr name="text" val=""/>
       <attstr name="tip" val="Previous car category"/>
-      <attnum name="x" val="396"/>
+      <attnum name="x" val="385"/>
       <attnum name="y" val="110"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
@@ -275,7 +275,7 @@
       <attnum name="height" val="32"/>      
       <attstr name="text" val=""/>
       <attstr name="tip" val="Next car category"/>
-      <attnum name="x" val="596"/>
+      <attnum name="x" val="607"/>
       <attnum name="y" val="110"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
@@ -291,7 +291,7 @@
       <attnum name="y" val="115"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="textsize" val="small"/>
     </section>
 
     <section name="drivertypeleftarrow">
@@ -300,7 +300,7 @@
       <attnum name="height" val="32"/>                  
       <attstr name="text" val=""/>
       <attstr name="tip" val="Previous driver type"/>
-      <attnum name="x" val="396"/>
+      <attnum name="x" val="385"/>
       <attnum name="y" val="80"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
@@ -314,7 +314,7 @@
       <attnum name="height" val="32"/>      
       <attstr name="text" val=""/>
       <attstr name="tip" val="Next driver type"/>
-      <attnum name="x" val="596"/>
+      <attnum name="x" val="607"/>
       <attnum name="y" val="80"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
@@ -330,7 +330,7 @@
       <attnum name="y" val="85"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="textsize" val="small"/>
     </section>
 
     <!-- Move up and down buttons -->

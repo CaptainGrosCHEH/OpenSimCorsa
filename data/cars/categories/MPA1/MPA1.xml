@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="MPA1" type="template">
+<params name="Monoposto America 1" type="template">
   <section name="Car">
     <attstr name="category" val="MPA1"/>
     <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>

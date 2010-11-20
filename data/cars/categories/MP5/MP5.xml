@@ -17,7 +17,7 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="MP5" type="template">
+<params name="Monoposto 5" type="template">
   <section name="Car">
     <attstr name="category" val="MP5"/>
     <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>

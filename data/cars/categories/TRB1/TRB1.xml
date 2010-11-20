@@ -16,7 +16,7 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="TRB1" type="template">
+<params name="TORCS Racing Board 1" type="template">
   <section name="Car">
     <attstr name="category" val="TRB1"/>
     <attnum name="body length" unit="m" min="4.0" max="5.0" val="4.683"/>
