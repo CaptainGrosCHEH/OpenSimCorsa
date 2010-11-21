@@ -15,7 +15,7 @@
 
 <!-- 
 
-	Graphic config menu (FOV, LOD, Smoke, Sky dome, Skid marks, ...)
+	Graphic config menu (FOV, LOD, Smoke, Skid marks, Sky dome distance, ...)
 	
 -->
 
@@ -28,49 +28,49 @@
     <attstr name="type" val="editbox"/>                
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="300"/>
+    <attnum name="x" val="420"/>
     <attnum name="y" val="360"/>
     <attnum name="maxlen" val="16"/>
     <attnum name="width" val="100"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="alignH" val="right"/>
   </section>
   <section name="smokeedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="300"/>
+    <attnum name="x" val="420"/>
     <attnum name="y" val="330"/>
     <attnum name="maxlen" val="16"/>
     <attnum name="width" val="100"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="alignH" val="right"/>
   </section>
   <section name="skidedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="300"/>
+    <attnum name="x" val="420"/>
     <attnum name="y" val="300"/>
     <attnum name="maxlen" val="16"/>
     <attnum name="width" val="100"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="alignH" val="right"/>
   </section>
   <section name="lodedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="300"/>
+    <attnum name="x" val="420"/>
     <attnum name="y" val="270"/>
     <attnum name="maxlen" val="16"/>
     <attnum name="width" val="100"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="alignH" val="right"/>
   </section>
-  <section name="skydomeleftarrow">
+  <section name="skydomedistleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="300"/>
+    <attnum name="x" val="400"/>
     <attnum name="y" val="240"/>
     <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
@@ -80,13 +80,13 @@
     <attnum name="width" val="24"/>
     <attnum name="height" val="24"/>
   </section>
-  <section name="skydomerightarrow">
+  <section name="skydomedistrightarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="490"/>
+    <attnum name="x" val="530"/>
     <attnum name="y" val="240"/>
     <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
@@ -96,23 +96,23 @@
     <attnum name="width" val="24"/>
     <attnum name="height" val="24"/>
   </section>
-  <section name="skydomelabel">
+  <section name="skydomedistlabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="390"/>
+    <attnum name="x" val="465"/>
     <attnum name="y" val="240"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="medium"/>
   </section>
-  <section name="dynamictimeleftarrow">
+  <section name="precipdensityleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="300"/>
+    <attnum name="x" val="400"/>
     <attnum name="y" val="210"/>
     <attstr name="disabledimage" val="data/img/arrow-left.png"/>
     <attstr name="enabledimage" val="data/img/arrow-left.png"/>
@@ -122,13 +122,13 @@
     <attnum name="width" val="24"/>
     <attnum name="height" val="24"/>
   </section>
-  <section name="dynamictimerightarrow">
+  <section name="precipdensityrightarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="490"/>
+    <attnum name="x" val="530"/>
     <attnum name="y" val="210"/>
     <attstr name="disabledimage" val="data/img/arrow-right.png"/>
     <attstr name="enabledimage" val="data/img/arrow-right.png"/>
@@ -138,11 +138,11 @@
     <attnum name="width" val="24"/>
     <attnum name="height" val="24"/>
   </section>
-  <section name="dynamictimelabel">
+  <section name="precipdensitylabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
-    <attnum name="x" val="390"/>
+    <attnum name="x" val="465"/>
     <attnum name="y" val="210"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
@@ -205,15 +205,15 @@
   </section>
   <section name="4">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="120"/>
+    <attnum name="x" val="100"/>
     <attnum name="y" val="360"/>
-    <attstr name="text" val="Visibility %:"/>
+    <attstr name="text" val="Visibility (%):"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
   <section name="5">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="120"/>
+    <attnum name="x" val="100"/>
     <attnum name="y" val="330"/>
     <attstr name="text" val="Smoke:"/>
     <attstr name="alignH" val="left"/>
@@ -221,7 +221,7 @@
   </section>
   <section name="6">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="120"/>
+    <attnum name="x" val="100"/>
     <attnum name="y" val="300"/>
     <attstr name="text" val="Skid marks:"/>
     <attstr name="alignH" val="left"/>
@@ -229,7 +229,7 @@
   </section>
   <section name="7">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="120"/>
+    <attnum name="x" val="100"/>
     <attnum name="y" val="270"/>
     <attstr name="text" val="LOD factor:"/>
     <attstr name="alignH" val="left"/>
@@ -237,17 +237,17 @@
   </section>
   <section name="8">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="120"/>
+    <attnum name="x" val="100"/>
     <attnum name="y" val="240"/>
-    <attstr name="text" val="Sky dome:"/>
+    <attstr name="text" val="Sky dome distance (m):"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
   <section name="9">
     <attstr name="type" val="label"/>
-    <attnum name="x" val="120"/>
+    <attnum name="x" val="100"/>
     <attnum name="y" val="210"/>
-    <attstr name="text" val="Dynamic time :"/>
+    <attstr name="text" val="Precipitation density (%):"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>

@@ -35,7 +35,7 @@
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
-  <section name="racedistance">
+  <section name="racedistancelabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val="Race Distance km:"/>
     <attstr name="tip" val=""/>
@@ -56,7 +56,7 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
-  <section name="laps">
+  <section name="lapslabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val="Laps:"/>
     <attstr name="tip" val=""/>
@@ -77,7 +77,7 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
-  <section name="sessiontime">
+  <section name="sessiontimelabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val="Session time:"/>
     <attstr name="tip" val=""/>
@@ -98,6 +98,16 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
+  <section name="timeofdaylabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Time of day:"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="80"/>
+    <attnum name="y" val="270"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
   <section name="timeofdayleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
@@ -137,6 +147,16 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
+  <section name="cloudslabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Cloud cover:"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="80"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
   <section name="cloudsleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
@@ -176,6 +196,16 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
+  <section name="rainlabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Rain:"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="80"/>
+    <attnum name="y" val="210"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val ="medium"/>
+  </section>
   <section name="rainleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
@@ -215,7 +245,7 @@
     <attstr name ="textsize" val ="medium"/>
   </section>
 
-  <section name="display">
+  <section name="displaylabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val="Display mode:"/>
     <attstr name="tip" val=""/>
@@ -298,6 +328,7 @@
 </section>
   
 <section name="staticcontrols">
+
   <section name="1">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="-10"/>
@@ -310,35 +341,6 @@
     <attstr name="type" val="backgroundimage"/>
     <attstr name="image" val="data/img/splash-raceopt.jpg"/>
   </section>
-  <section name="3">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="Time of day:"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="80"/>
-    <attnum name="y" val="270"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
-  </section>
-  <section name="4">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="Sky:"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="80"/>
-    <attnum name="y" val="240"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
-  </section>
-  <section name="5">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="Rain:"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="80"/>
-    <attnum name="y" val="210"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val ="medium"/>
-  </section>
+
 </section>
 </params>
