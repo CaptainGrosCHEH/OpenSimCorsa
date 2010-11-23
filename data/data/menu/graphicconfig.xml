@@ -27,7 +27,7 @@
   <section name="fovedit">
     <attstr name="type" val="editbox"/>                
     <attstr name="text" val=""/>
-    <attstr name="tip" val=""/>
+    <attstr name="tip" val="Factor of visibility"/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="360"/>
     <attnum name="maxlen" val="16"/>
@@ -47,7 +47,7 @@
   <section name="skidedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
-    <attstr name="tip" val=""/>
+    <attstr name="tip" val="Max number of skid marks"/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="300"/>
     <attnum name="maxlen" val="16"/>
@@ -57,7 +57,7 @@
   <section name="lodedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
-    <attstr name="tip" val=""/>
+    <attstr name="tip" val="Level of detail"/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="270"/>
     <attnum name="maxlen" val="16"/>
@@ -99,9 +99,51 @@
   <section name="skydomedistlabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
-    <attstr name="tip" val=""/>
+    <attstr name="tip" val="Distance to the sky dome (meters, 0 means static sky)"/>
     <attnum name="x" val="465"/>
     <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <section name="dynamictimeleftarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="400"/>
+    <attnum name="y" val="210"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
+    <attstr name="alignH" val="left"/>
+    <attnum name="width" val="24"/>
+    <attnum name="height" val="24"/>
+  </section>
+  <section name="dynamictimerightarrow">
+    <attstr name="type" val="imagebutton"/>
+    <attnum name="width" val="32"/>
+    <attnum name="height" val="32"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="530"/>
+    <attnum name="y" val="210"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
+    <attstr name="alignH" val="right"/>
+    <attnum name="width" val="24"/>
+    <attnum name="height" val="24"/>
+  </section>
+  <section name="dynamictimelabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val=""/>
+    <attstr name="tip" val="Dynamic time during the races (sun, moon, stars ... move)"/>
+    <attnum name="x" val="465"/>
+    <attnum name="y" val="210"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="medium"/>
@@ -113,7 +155,7 @@
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
-    <attnum name="y" val="210"/>
+    <attnum name="y" val="180"/>
     <attstr name="disabledimage" val="data/img/arrow-left.png"/>
     <attstr name="enabledimage" val="data/img/arrow-left.png"/>
     <attstr name="focusedimage" val="data/img/arrow-left.png"/>
@@ -127,9 +169,9 @@
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
     <attstr name="text" val=""/>
-    <attstr name="tip" val=""/>
+    <attstr name="tip" val="Density of rain streaks (%)"/>
     <attnum name="x" val="530"/>
-    <attnum name="y" val="210"/>
+    <attnum name="y" val="180"/>
     <attstr name="disabledimage" val="data/img/arrow-right.png"/>
     <attstr name="enabledimage" val="data/img/arrow-right.png"/>
     <attstr name="focusedimage" val="data/img/arrow-right.png"/>
@@ -143,7 +185,7 @@
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="465"/>
-    <attnum name="y" val="210"/>
+    <attnum name="y" val="180"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="medium"/>
@@ -247,6 +289,14 @@
     <attstr name="type" val="label"/>
     <attnum name="x" val="100"/>
     <attnum name="y" val="210"/>
+    <attstr name="text" val="Dynamic time:"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <section name="10">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="100"/>
+    <attnum name="y" val="180"/>
     <attstr name="text" val="Precipitation density (%):"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
