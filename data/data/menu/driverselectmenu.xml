@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="driverselectmenu" version="1.4">	
+<params name="driverselectmenu">	
 
   <section name="staticcontrols">
 
@@ -65,62 +65,42 @@
       <attstr name="alignH" val="left"/>   
     </section>    
 
-    <!-- Filtering combo boxes for the "Candidates" driver list  -->
+    <!-- Picked driver info Display -->
     <section name="6">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="Car category:"/>
+      <attstr name="text" val="Driver type"/>
       <attstr name="textsize" val="small"/>
-      <attnum name="x" val="260"/>
-      <attnum name="y" val="115"/>
+      <attnum name="x" val="220"/>
+      <attnum name="y" val="165"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="left"/>   
     </section>    
     <section name="7">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="Driver type:"/>
+      <attstr name="text" val="Car category"/>
       <attstr name="textsize" val="small"/>
-      <attnum name="x" val="260"/>
+      <attnum name="x" val="220"/>
+      <attnum name="y" val="125"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>   
+    </section>    
+    <section name="8">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Car model"/>
+      <attstr name="textsize" val="small"/>
+      <attnum name="x" val="220"/>
       <attnum name="y" val="85"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="left"/>   
-    </section>
-    
-    <!-- Info Display -->
-    <section name="8">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Driver type:"/>
-      <attstr name="textsize" val="small"/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="280"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>   
-    </section>    
-    <section name="9">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Car category:"/>
-      <attstr name="textsize" val="small"/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="240"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>   
-    </section>    
-    <section name="10">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Car model:"/>
-      <attstr name="textsize" val="small"/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="200"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>   
     </section>    
 
     <!-- Skin selection combobox  -->
-    <section name="11">
+    <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Skin:"/>
       <attstr name="textsize" val="small"/>
       <attnum name="x" val="20"/>
-      <attnum name="y" val="185"/>
+      <attnum name="y" val="190"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="left"/>   
     </section>    
@@ -209,8 +189,8 @@
       <attnum name="height" val="32"/>                  
       <attstr name="text" val=""/>
       <attstr name="tip" val="Previous available skin"/>
-      <attnum name="x" val="80"/>
-      <attnum name="y" val="180"/>
+      <attnum name="x" val="70"/>
+      <attnum name="y" val="185"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
       <attstr name="focusedimage" val="data/img/arrow-left.png"/>
@@ -224,7 +204,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val="Next available skin"/>
       <attnum name="x" val="220"/>
-      <attnum name="y" val="180"/>
+      <attnum name="y" val="185"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
       <attstr name="focusedimage" val="data/img/arrow-right.png"/>
@@ -235,21 +215,21 @@
       <attstr name="type" val="label"/>                        
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="150"/>
-      <attnum name="y" val="185"/>
+      <attnum name="x" val="145"/>
+      <attnum name="y" val="192"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="textsize" val="small"/>
     </section>
 
     <!-- Car preview image -->
     <section name ="carpreviewimage">
       <attstr name="type" val="staticimage"/>
-      <attnum name="x" val="120"/>
+      <attnum name="x" val="20"/>
       <attnum name="y" val="70"/>
-      <attnum name="width" val="170"/>
+      <attnum name="width" val="180"/>
       <attnum name="height" val="110"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="left"/>
       <attstr name="canDeform" val="yes"/>
       <attstr name="image" val="data/img/nocarpreview.png"/>
     </section>
@@ -262,7 +242,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val="Previous car category"/>
       <attnum name="x" val="385"/>
-      <attnum name="y" val="110"/>
+      <attnum name="y" val="115"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
       <attstr name="focusedimage" val="data/img/arrow-left.png"/>
@@ -276,7 +256,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val="Next car category"/>
       <attnum name="x" val="607"/>
-      <attnum name="y" val="110"/>
+      <attnum name="y" val="115"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
       <attstr name="focusedimage" val="data/img/arrow-right.png"/>
@@ -288,7 +268,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="496"/>
-      <attnum name="y" val="115"/>
+      <attnum name="y" val="120"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
       <attstr name="textsize" val="small"/>
@@ -301,7 +281,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val="Previous driver type"/>
       <attnum name="x" val="385"/>
-      <attnum name="y" val="80"/>
+      <attnum name="y" val="85"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
       <attstr name="focusedimage" val="data/img/arrow-left.png"/>
@@ -315,7 +295,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val="Next driver type"/>
       <attnum name="x" val="607"/>
-      <attnum name="y" val="80"/>
+      <attnum name="y" val="85"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
       <attstr name="focusedimage" val="data/img/arrow-right.png"/>
@@ -327,7 +307,7 @@
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="496"/>
-      <attnum name="y" val="85"/>
+      <attnum name="y" val="90"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
       <attstr name="textsize" val="small"/>
@@ -370,7 +350,7 @@
       <attnum name="height" val="56"/>                  
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
       <attnum name="x" val="330"/>
-      <attnum name="y" val="310"/>
+      <attnum name="y" val="320"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
       <attstr name="focusedimage" val="data/img/arrow-left.png"/>
@@ -383,7 +363,7 @@
       <attnum name="height" val="56"/>      
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
       <attnum name="x" val="310"/>
-      <attnum name="y" val="310"/>
+      <attnum name="y" val="320"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
       <attstr name="focusedimage" val="data/img/arrow-right.png"/>
@@ -391,34 +371,80 @@
       <attstr name="alignH" val="right"/>
     </section>
 
+    <!-- Select random candidates button -->
+    <section name="selectrandombutton">
+      <attstr name="type" val="imagebutton"/>
+      <attnum name="width" val="80"/>
+      <attnum name="height" val="56"/>                  
+      <attstr name="tip" val="Select 5 random candidates for the race"/>
+      <attnum name="x" val="325"/>
+      <attnum name="y" val="270"/>
+      <attstr name="disabledimage" val="data/img/select-random-disabled.png"/>
+      <attstr name="enabledimage" val="data/img/select-random.png"/>
+      <attstr name="focusedimage" val="data/img/select-random.png"/>
+      <attstr name="pushedimage" val="data/img/select-random-pushed.png"/>
+      <attstr name="alignH" val="left"/>
+    </section>
+
+    <!-- Remove all competitors button -->
+    <section name="removeallbutton">
+      <attstr name="type" val="imagebutton"/>
+      <attnum name="width" val="80"/>
+      <attnum name="height" val="56"/>                  
+      <attstr name="tip" val="Remove all the competitors from the race"/>
+      <attnum name="x" val="235"/>
+      <attnum name="y" val="270"/>
+      <attstr name="disabledimage" val="data/img/remove-all-disabled.png"/>
+      <attstr name="enabledimage" val="data/img/remove-all.png"/>
+      <attstr name="focusedimage" val="data/img/remove-all.png"/>
+      <attstr name="pushedimage" val="data/img/remove-all-pushed.png"/>
+      <attstr name="alignH" val="left"/>
+    </section>
+
+    <!-- Shuffle competitors button -->
+    <section name="shufflebutton">
+      <attstr name="type" val="imagebutton"/>
+      <attnum name="width" val="56"/>
+      <attnum name="height" val="56"/>                  
+      <attstr name="tip" val="Shuffle the current competitors"/>
+      <attnum name="x" val="255"/>
+      <attnum name="y" val="210"/>
+      <attstr name="disabledimage" val="data/img/shuffle-disabled.png"/>
+      <attstr name="enabledimage" val="data/img/shuffle.png"/>
+      <attstr name="focusedimage" val="data/img/shuffle.png"/>
+      <attstr name="pushedimage" val="data/img/shuffle-pushed.png"/>
+      <attstr name="alignH" val="left"/>
+    </section>
+
+    <!-- Picked driver info Display -->
     <section name="pickeddrivertypelabel">
       <attstr name="type" val="label"/>                        
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="260"/>
+      <attnum name="x" val="227"/>
+      <attnum name="y" val="147"/>
       <attstr name="color" val="0x00CCFF"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="left"/>
       <attstr name="textsize" val="small"/>
     </section>
     <section name="pickeddrivercarcategorylabel">
       <attstr name="type" val="label"/>                        
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="220"/>
+      <attnum name="x" val="227"/>
+      <attnum name="y" val="107"/>
       <attstr name="color" val="0x00CCFF"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="left"/>
       <attstr name="textsize" val="small"/>
     </section>
     <section name="pickeddrivercarlabel">
       <attstr name="type" val="label"/>      
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="180"/>
+      <attnum name="x" val="227"/>
+      <attnum name="y" val="67"/>
       <attstr name="color" val="0x00CCFF"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="alignH" val="left"/>
       <attstr name="textsize" val="small"/>
     </section>
 
