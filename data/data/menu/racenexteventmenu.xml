@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
-    file                 : newtrackmenu.xml
+    file                 : racenexteventmenu.xml
     created              : 2009
     copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
     web                  : speed-dreams.sourceforge.net
@@ -20,7 +20,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="newtrackmenu" version="1.0">
+<params name="racenexteventmenu" version="1.0">
   
 <section name= "dynamiccontrols">
   <section name="titlelabel">

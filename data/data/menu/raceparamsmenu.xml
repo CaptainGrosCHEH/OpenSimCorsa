@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="racemenu" version="1.1">
+<params name="racemenu">
 
 <section name="dynamiccontrols">
 
@@ -301,7 +301,7 @@
     <attstr name="text" val="Next"/>
     <attstr name="tip" val="Apply changes and prepare yourself for the race"/>
     <attstr name="alignH" val="center"/>
-    <attnum name="x" val="430"/>
+    <attnum name="x" val="540"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
@@ -317,7 +317,7 @@
     <attstr name="text" val="Previous"/>
     <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
     <attstr name="alignH" val="center"/>
-    <attnum name="x" val="210"/>
+    <attnum name="x" val="120"/>
     <attnum name="y" val="40"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>

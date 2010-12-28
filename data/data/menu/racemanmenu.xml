@@ -15,21 +15,22 @@
 
 <!-- 
 
-	Race manager menu (where you load, save, configure, start ... a race, whichever its type)
+	Race manager menu (where you load, save, configure, start ... a race, whichever its type,
+    and have a preview of the race : type, track, opponents)
 	
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="racemanmenu" version="1.0">
+<params name="racemanmenu">
   
 <section name= "dynamiccontrols">
 
 	<section name="TitleLabel">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="200"/>
 		<attnum name="y" val="440"/>
-		<attstr name="text" val="Race"/>
+		<attstr name="text" val="(race type) on (track name)"/>
 		<attstr name="alignH" val="left"/>
 		<attstr name="textsize" val="medium"/>
 	</section>
@@ -37,103 +38,115 @@
 	<section name="StartRaceButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>		
-		<attstr name="text" val="Start Race"/>
-		<attstr name="textsize" val="large"/>
+		<attstr name="text" val="Start"/>
 		<attstr name="tip" val="Start the configured race"/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="300"/>
+		<attnum name="x" val="570"/>
+		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
+		<attstr name="textsize" val="medium"/>
+		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
-		<attnum name="imagex" val="-20"/>
-		<attnum name="imagey" val="0"/>
-		<attnum name="imagewidth" val="30"/>
-		<attnum name="imageheight" val="30"/>
-		<attstr name="focusedimage" val="data/img/icon-race.png"/>
 	</section>
 		
 	<section name="ConfigureRaceButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>				
-		<attstr name="text" val="Configure Race"/>
-		<attstr name="textsize" val="large"/>
+		<attstr name="text" val="Configure"/>
 		<attstr name="tip" val="Configure the race"/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="270"/>
+		<attnum name="x" val="440"/>
+		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
+		<attstr name="textsize" val="medium"/>
+		<attnum name="width" val="100"/>
 		<attstr name="alignH" val="left"/>
-		<attnum name="imagex" val="-20"/>
-		<attnum name="imagey" val="0"/>
-		<attnum name="imagewidth" val="30"/>
-		<attnum name="imageheight" val="30"/>
-		<attstr name="focusedimage" val="data/img/icon-options.png"/>
 	</section>
 	
 	<section name="LoadRaceButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>
-		<attstr name="text" val="Load Race"/>
-		<attstr name="textsize" val="large"/>
+		<attstr name="text" val="Load"/>
 		<attstr name="tip" val="Load a previously saved race from a file"/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="240"/>
+		<attnum name="x" val="360"/>
+		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
+		<attstr name="textsize" val="medium"/>
+		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
 	</section>
 
 	<section name="SaveRaceButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>
-		<attstr name="text" val="Save Race"/>
-		<attstr name="textsize" val="large"/>
+		<attstr name="text" val="Save"/>
 		<attstr name="tip" val="Save the configured race to a file"/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="210"/>
+		<attnum name="x" val="285"/>
+		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
+		<attstr name="textsize" val="medium"/>
+		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
 	</section>
 
 	<section name="ConfigurePlayersButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>				
-		<attstr name="text" val="Configure Players"/>
-		<attstr name="textsize" val="large"/>
+		<attstr name="text" val="Players"/>
 		<attstr name="tip" val="Configure players"/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="180"/>
+		<attnum name="x" val="185"/>
+		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
+		<attstr name="textsize" val="medium"/>
+		<attnum name="width" val="70"/>
 		<attstr name="alignH" val="left"/>
-		<attnum name="imagex" val="-20"/>
-		<attnum name="imagey" val="0"/>
-		<attnum name="imagewidth" val="30"/>
-		<attnum name="imageheight" val="30"/>
-		<attstr name="focusedimage" val="data/img/icon-players.png"/>
 	</section>
 	
-	<section name="BackButton">
+	<section name="PreviousButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>						
-		<attstr name="text" val="Back"/>
+		<attstr name="text" val="Previous"/>
 		<attstr name="tip" val="Return to main menu"/>
-		<attstr name="alignH" val="left"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="20"/>
 		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
 		<attstr name="textsize" val="medium"/>
 		<attnum name="width" val="80"/>
+		<attstr name="alignH" val="left"/>
 	</section>
 		
+	<section name="TrackOutlineImage">
+		<attstr name="type" val="staticimage"/>
+		<attnum name="x" val="10"/>
+		<attnum name="y" val="220"/>
+		<attnum name="width" val="170"/>
+		<attnum name="height" val="170"/>
+		<attstr name="image" val="data/img/transparent.png"/>
+	</section>
+
+    <section name="CompetitorsScrollList">
+      <attstr name="type" val="scrolllist"/>                  
+      <attnum name="x" val="220"/>
+      <attnum name="y" val="80"/>
+      <attnum name="width" val="380"/>
+      <attnum name="height" val="300"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="textsize" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="selectcolor" val="0xFFCC00"/>
+      <attstr name="scrollbarposition" val="right"/>
+    </section>  
+
 </section>
 
 <section name="staticcontrols">
