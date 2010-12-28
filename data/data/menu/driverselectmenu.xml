@@ -65,7 +65,7 @@
       <attstr name="alignH" val="left"/>   
     </section>    
 
-    <!-- Picked driver info Display -->
+    <!-- Current driver info -->
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver type"/>
@@ -416,8 +416,8 @@
       <attstr name="alignH" val="left"/>
     </section>
 
-    <!-- Picked driver info Display -->
-    <section name="pickeddrivertypelabel">
+    <!-- Current driver info -->
+    <section name="currentdrivertypelabel">
       <attstr name="type" val="label"/>                        
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
@@ -427,7 +427,7 @@
       <attstr name="alignH" val="left"/>
       <attstr name="textsize" val="small"/>
     </section>
-    <section name="pickeddrivercarcategorylabel">
+    <section name="currentdrivercarcategorylabel">
       <attstr name="type" val="label"/>                        
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
@@ -437,7 +437,7 @@
       <attstr name="alignH" val="left"/>
       <attstr name="textsize" val="small"/>
     </section>
-    <section name="pickeddrivercarlabel">
+    <section name="currentdrivercarlabel">
       <attstr name="type" val="label"/>      
       <attstr name="text" val=""/>
       <attstr name="tip" val=""/>
