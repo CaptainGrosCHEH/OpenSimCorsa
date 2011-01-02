@@ -26,11 +26,11 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="carselectmenu" version="1.0">	
+<params name="carselectmenu">	
 
 <section name="dynamiccontrols">
 
-  <section name="drivernamelabel">
+  <section name="DriverNameLabel">
     <attstr name="type" val="label"/>
     <attnum name="x" val="260"/>
     <attnum name="y" val="410"/>
@@ -38,7 +38,7 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
-  <section name="categorycombo">
+  <section name="CategoryCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
     <attstr name="tip" val="Select the desired car category"/>
@@ -49,7 +49,7 @@
     <attstr name="textsize" val="small"/>
     <attnum name="width" val="220"/>
   </section>
-  <section name="modelcombo">
+  <section name="ModelCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
     <attstr name="tip" val="Select the desired car model"/>
@@ -60,10 +60,10 @@
     <attstr name="textsize" val="small"/>
     <attnum name="width" val="220"/>
   </section>
-  <section name="skincombo">
+  <section name="SkinCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
-    <attstr name="tip" val="Select the desired car skin / livery"/>
+    <attstr name="tip" val="Select the desired car skin"/>
     <attnum name="x" val="120"/>
     <attnum name="y" val="300"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -72,7 +72,7 @@
     <attnum name="width" val="220"/>
   </section>
 
-  <section name="previewimage">
+  <section name="PreviewImage">
     <attstr name="type" val="staticimage"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="80"/>
@@ -82,53 +82,75 @@
     <attstr name="image" val="data/img/nocarpreview.png"/>
   </section>
 
-  <section name="masslabel">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="620"/>
-    <attnum name="y" val="230"/>
-    <attstr name="alignH" val="right"/>  
-    <attstr name="textsize" val="small"/>
-  </section>
-  <section name="maxpowerlabel">
+  <section name="MassLabel">
     <attstr name="type" val="label"/>
     <attnum name="x" val="620"/>
     <attnum name="y" val="210"/>
     <attstr name="alignH" val="right"/>  
     <attstr name="textsize" val="small"/>
   </section>
-  <section name="maxtorquelabel">
+  <section name="DriveTrainLabel">
     <attstr name="type" val="label"/>
     <attnum name="x" val="620"/>
     <attnum name="y" val="190"/>
     <attstr name="alignH" val="right"/>  
     <attstr name="textsize" val="small"/>
   </section>
+  <section name="MaxPowerLabel">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="620"/>
+    <attnum name="y" val="170"/>
+    <attstr name="alignH" val="right"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
+  <section name="MaxTorqueLabel">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="620"/>
+    <attnum name="y" val="150"/>
+    <attstr name="alignH" val="right"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
+  <section name="Engine1Label">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="620"/>
+    <attnum name="y" val="130"/>
+    <attstr name="alignH" val="right"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
+  <section name="Engine2Label">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="620"/>
+    <attnum name="y" val="110"/>
+    <attstr name="alignH" val="right"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
 
-  <section name ="handlingprogress">
+  <section name="TopSpeedProgress">
     <attstr name="type" val="progressbar"/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="353"/>
     <attnum name="width" val="130"/>
     <attnum name="height" val="12"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
-    <attnum name="value" val="50"/>
+    <attnum name="max" val="400"/>
+    <attnum name="min" val="100"/>
+    <attnum name="value" val="250"/>
     <attstr name="alignH" val="left"/>
+    <attstr name="tip" val=""/>
   </section>
 
-  <section name ="topspeedprogress">
+  <section name="PowerMassRatioProgress">
     <attstr name="type" val="progressbar"/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="333"/>
     <attnum name="width" val="130"/>
     <attnum name="height" val="12"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
+    <attnum name="max" val="1.0"/>
+    <attnum name="min" val="0.1"/>
     <attnum name="value" val="85"/>
     <attstr name="alignH" val="left"/>
   </section>
 
-  <section name ="accelerationprogress">
+  <section name="LowSpeedGripProgress">
     <attstr name="type" val="progressbar"/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="313"/>
@@ -140,7 +162,7 @@
     <attstr name="alignH" val="left"/>
   </section>
 
-  <section name ="brakingprogress">
+  <section name="HighSpeedGripProgress">
     <attstr name="type" val="progressbar"/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="293"/>
@@ -152,8 +174,20 @@
     <attstr name="alignH" val="left"/>
   </section>
 
+  <section name="CorneringProgress">
+    <attstr name="type" val="progressbar"/>
+    <attnum name="x" val="490"/>
+    <attnum name="y" val="273"/>
+    <attnum name="width" val="130"/>
+    <attnum name="height" val="12"/>
+    <attnum name="max" val="0.008"/>
+    <attnum name="min" val="0.0004"/>
+    <attnum name="value" val="50"/>
+    <attstr name="alignH" val="left"/>
+  </section>
+
   <!-- Garage button -->
-  <section name="garagebutton">
+  <section name="GarageButton">
     <attstr name="type" val="textbutton"/>
     <attstr name="text" val="Garage"/>
     <attstr name="tip" val="Car Settings (not yet implemented)"/>
@@ -168,7 +202,7 @@
   </section>
 
   <!-- Accept button -->
-  <section name="acceptbutton">
+  <section name="AcceptButton">
     <attstr name="type" val="textbutton"/>            
     <attstr name="text" val="Apply"/>
     <attstr name="tip" val="Apply changes"/>
@@ -183,7 +217,7 @@
   </section>
   
   <!-- Cancel button -->
-  <section name="cancelbutton">
+  <section name="CancelButton">
     <attstr name="type" val="textbutton"/>            
     <attstr name="text" val="Cancel"/>
     <attstr name="tip" val="Cancel changes"/>
@@ -231,7 +265,7 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
-  <!-- Combo boxes labels -->
+  <!-- Combo-boxes labels -->
   <section name="5">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
@@ -261,7 +295,7 @@
   <section name="8">
     <attstr name="type" val="label"/>
     <attnum name="x" val="400"/>
-    <attnum name="y" val="250"/>
+    <attnum name="y" val="230"/>
     <attstr name="text" val="Data sheet"/>
     <attstr name="alignH" val="left"/>  
     <attstr name="textsize" val="medium"/>
@@ -269,7 +303,7 @@
   <section name="9">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
-    <attnum name="y" val="230"/>
+    <attnum name="y" val="210"/>
     <attstr name="text" val="Mass:"/>
     <attstr name="alignH" val="left"/>  
     <attstr name="textsize" val="small"/>
@@ -277,30 +311,64 @@
   <section name="10">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
-    <attnum name="y" val="210"/>
-    <attstr name="text" val="Power:"/>
+    <attnum name="y" val="190"/>
+    <attstr name="text" val="Drive train:"/>
     <attstr name="alignH" val="left"/>  
     <attstr name="textsize" val="small"/>
   </section>
   <section name="11">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
-    <attnum name="y" val="190"/>
-    <attstr name="text" val="Torque:"/>
+    <attnum name="y" val="170"/>
+    <attstr name="text" val="Power:"/>
     <attstr name="alignH" val="left"/>  
     <attstr name="textsize" val="small"/>
   </section>
   <section name="12">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
-    <attnum name="y" val="170"/>
-    <attstr name="text" val="... to be completed ..."/>
+    <attnum name="y" val="150"/>
+    <attstr name="text" val="Torque:"/>
+    <attstr name="alignH" val="left"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
+  <section name="13">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="130"/>
+    <attstr name="text" val="Engine:"/>
     <attstr name="alignH" val="left"/>  
     <attstr name="textsize" val="small"/>
   </section>
 
+  <!-- Empty for the moment (reserve) -->
+  <section name="14">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="110"/>
+    <attstr name="text" val=""/>
+    <attstr name="alignH" val="left"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
+  <section name="15">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="90"/>
+    <attstr name="text" val=""/>
+    <attstr name="alignH" val="left"/>  
+    <attstr name="textsize" val="small"/>
+  </section>
+  <section name="16">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="70"/>
+    <attstr name="text" val=""/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="small"/>
+  </section>
+
   <!-- Overall rating labels -->
-  <section name ="13">
+  <section name="17">
     <attstr name="type" val="label"/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="370"/>
@@ -308,35 +376,43 @@
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val="medium"/>
   </section>
-  <section name ="14">
+  <section name="18">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
     <attnum name="y" val="350"/>
-    <attstr name="text" val="Handling:"/>
+    <attstr name="text" val="Top speed:"/>
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val="small"/>
   </section>
-  <section name ="15">
+  <section name="19">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
     <attnum name="y" val="330"/>
-    <attstr name="text" val="Top Speed:"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name ="textsize" val="small"/>
-  </section>
-  <section name ="16">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="360"/>
-    <attnum name="y" val="310"/>
     <attstr name="text" val="Acceleration:"/>
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val="small"/>
   </section>
-  <section name ="17">
+  <section name="20">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="310"/>
+    <attstr name="text" val="Tire grip:"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name ="textsize" val="small"/>
+  </section>
+  <section name="21">
     <attstr name="type" val="label"/>
     <attnum name="x" val="360"/>
     <attnum name="y" val="290"/>
-    <attstr name="text" val="Braking:"/>
+    <attstr name="text" val="Aero. grip:"/>
+    <attstr name="alignH" val="left"/>    
+    <attstr name ="textsize" val="small"/>
+  </section>
+  <section name="22">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="360"/>
+    <attnum name="y" val="270"/>
+    <attstr name="text" val="Cornering:"/>
     <attstr name="alignH" val="left"/>    
     <attstr name ="textsize" val="small"/>
   </section>
