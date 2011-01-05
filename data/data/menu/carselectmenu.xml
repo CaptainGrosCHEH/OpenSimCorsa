@@ -132,7 +132,7 @@
     <attnum name="width" val="130"/>
     <attnum name="height" val="12"/>
     <attnum name="max" val="400"/>
-    <attnum name="min" val="100"/>
+    <attnum name="min" val="200"/>
     <attnum name="value" val="250"/>
     <attstr name="alignH" val="left"/>
     <attstr name="tip" val=""/>
@@ -156,8 +156,8 @@
     <attnum name="y" val="313"/>
     <attnum name="width" val="130"/>
     <attnum name="height" val="12"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
+    <attnum name="max" val="20"/>
+    <attnum name="min" val="10"/>
     <attnum name="value" val="45"/>
     <attstr name="alignH" val="left"/>
   </section>
