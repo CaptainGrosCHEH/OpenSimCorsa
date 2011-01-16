@@ -28,8 +28,8 @@
   <section name="ScreenSizeCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
-    <attstr name="tip" val="Select your screen size (width x height in pixels)"/>
-    <attnum name="x" val="360"/>
+    <attstr name="tip" val="Select your screen / window size (width x height, in pixels)"/>
+    <attnum name="x" val="380"/>
     <attnum name="y" val="360"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
@@ -40,8 +40,8 @@
   <section name="ColorDepthCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
-    <attstr name="tip" val="Select your color depth (bits per pixel)"/>
-    <attnum name="x" val="360"/>
+    <attstr name="tip" val="Select the overall color depth (bits per pixel), alpha channel included"/>
+    <attnum name="x" val="380"/>
     <attnum name="y" val="330"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
@@ -52,9 +52,21 @@
   <section name="DisplayModeCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
-    <attstr name="tip" val="Select your display mode"/>
-    <attnum name="x" val="360"/>
+    <attstr name="tip" val="Select full-screen or windowed display mode"/>
+    <attnum name="x" val="380"/>
     <attnum name="y" val="300"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+    <attnum name="width" val="220"/>
+  </section>
+
+  <section name="VideoDetectModeCombo">
+    <attstr name="type" val="combobox"/>	  	  	  	  	  
+    <attstr name="text" val=""/>
+    <attstr name="tip" val="Use manual detection only when you don't see expected sizes / color depths"/>
+    <attnum name="x" val="380"/>
+    <attnum name="y" val="270"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="medium"/>
@@ -64,9 +76,9 @@
   <section name="VideoInitModeCombo">
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
-    <attstr name="tip" val="Select your display mode"/>
-    <attnum name="x" val="360"/>
-    <attnum name="y" val="270"/>
+    <attstr name="tip" val="Compatible initialization should work most of the time ; best might not"/>
+    <attnum name="x" val="380"/>
+    <attnum name="y" val="240"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="medium"/>
@@ -77,8 +89,8 @@
     <attstr name="type" val="combobox"/>	  	  	  	  	  
     <attstr name="text" val=""/>
     <attstr name="tip" val="Select your max. refresh rate"/>
-    <attnum name="x" val="360"/>
-    <attnum name="y" val="240"/>
+    <attnum name="x" val="380"/>
+    <attnum name="y" val="210"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="textsize" val="medium"/>
@@ -89,7 +101,7 @@
     <attstr name="type" val="textbutton"/>
     <attstr name="showbox" val="no"/>            
     <attstr name="text" val="Apply"/>
-    <attstr name="tip" val="Apply changes"/>
+    <attstr name="tip" val="Save and apply changes ; implies restarting the game"/>
     <attstr name="alignH" val="center"/>
     <attnum name="x" val="210"/>
     <attnum name="y" val="40"/>
@@ -167,11 +179,19 @@
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="270"/>
-    <attstr name="text" val="Video mode init.:"/>
+    <attstr name="text" val="Video modes detection:"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
-  <!-- <section name="8">
+  <section name="8">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="20"/>
+    <attnum name="y" val="240"/>
+    <attstr name="text" val="Video initialization:"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="textsize" val="medium"/>
+  </section>
+  <!-- <section name="9">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
     <attnum name="y" val="240"/>
