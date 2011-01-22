@@ -32,9 +32,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.001"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -56,9 +54,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.001"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -80,9 +76,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.001"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -104,9 +98,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.001"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -130,9 +122,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.001"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -156,9 +146,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.001"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -180,9 +168,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="0.5"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -204,9 +190,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.5"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" unit="mm" val="1.0"/>
 	<attnum name="roughness wavelength" unit="cm" val="5.0"/>
@@ -228,9 +212,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.7"/>
-	<attnum name="friction rain"      val="0.4"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -252,9 +234,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.1"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" unit="mm" val="0.5"/>
 	<attnum name="roughness wavelength" unit="cm" val="1.0"/>
@@ -276,9 +256,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.9"/>
-	<attnum name="friction rain"      val="0.6"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" unit="mm" val="0.8"/>
 	<attnum name="roughness wavelength" unit="cm" val="5.0"/>
@@ -300,9 +278,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.9"/>
-	<attnum name="friction rain"      val="0.6"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" unit="mm" val="0.8"/>
 	<attnum name="roughness wavelength" unit="cm" val="5.0"/>
@@ -326,9 +302,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.1"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.015"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" unit="mm" val="0.8"/>
 	<attnum name="roughness wavelength" unit="cm" val="5.0"/>
@@ -350,9 +324,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.4"/>
-	<attnum name="friction rain"      val="0.2"/>
 	<attnum name="rolling resistance" val="0.08"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.5"/>
@@ -374,9 +346,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.6"/>
-	<attnum name="friction rain"      val="0.8"/>
 	<attnum name="rolling resistance" val="0.12"/>
-	<attnum name="rolling resistance rain" val="0.20"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -398,9 +368,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.9"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.12"/>
-	<attnum name="rolling resistance rain" val="0.20"/>
 
 	<attnum name="roughness" val="0.02"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -422,9 +390,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.6"/>
 	<attnum name="rolling resistance" val="0.12"/>
-	<attnum name="rolling resistance rain" val="0.20"/>
 
 	<attnum name="roughness" val="0.04"/>
 	<attnum name="roughness wavelength" val="8.0"/>
@@ -490,7 +456,6 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.4"/>
-	<attnum name="friction rain"      val="0.2"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -538,7 +503,6 @@
 	<attnum name="friction"           val="1.4"/>
 	<attnum name="friction rain"      val="0.9"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -560,9 +524,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.4"/>
-	<attnum name="friction rain"      val="0.9"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -584,9 +546,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.4"/>
-	<attnum name="friction rain"      val="0.9"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -608,9 +568,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.4"/>
-	<attnum name="friction rain"      val="0.9"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -632,9 +590,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.25"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.3"/>
@@ -656,9 +612,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.25"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.3"/>
@@ -680,9 +634,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.25"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.005"/>
 	<attnum name="roughness wavelength" val="0.3"/>
@@ -704,7 +656,6 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.05"/>
-	<attnum name="friction rain"      val="0.005"/>
       </section>
 
 
@@ -766,7 +717,6 @@
 	<attnum name="friction"           val="0.4"/>
 	<attnum name="friction rain"      val="0.2"/>
 	<attnum name="rolling resistance" val="0.08"/>
-	<attnum name="rolling resistance rain" val="0.03"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.5"/>
@@ -790,9 +740,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.4"/>
-	<attnum name="friction rain"      val="0.2"/>
 	<attnum name="rolling resistance" val="0.08"/>
-	<attnum name="rolling resistance rain" val="0.03"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.5"/>
@@ -814,9 +762,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.04"/>
-	<attnum name="rolling resistance rain" val="0.01"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="0.2"/>
@@ -838,9 +784,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.04"/>
-	<attnum name="rolling resistance rain" val="0.01"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="0.2"/>
@@ -862,9 +806,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="1.1"/>
 	<attnum name="rolling resistance" val="0.06"/>
-	<attnum name="rolling resistance rain" val="0.10"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="0.2"/>
@@ -889,9 +831,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.25"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.01"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -913,9 +853,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.1"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -939,9 +877,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -963,9 +899,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.1"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.002"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -987,9 +921,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.1"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1011,9 +943,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="0.6"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1035,9 +965,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.6"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.005"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1059,9 +987,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.6"/>
 	<attnum name="rolling resistance" val="0.01"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.005"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1083,9 +1009,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.4"/>
-	<attnum name="friction rain"      val="0.2"/>
 	<attnum name="rolling resistance" val="0.08"/>
-	<attnum name="rolling resistance rain" val="0.04"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.8"/>
@@ -1107,9 +1031,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.7"/>
-	<attnum name="friction rain"      val="0.4"/>
 	<attnum name="rolling resistance" val="0.03"/>
-	<attnum name="rolling resistance rain" val="0.01"/>
 
 	<attnum name="roughness" val="0.02"/>
 	<attnum name="roughness wavelength" val="1.5"/>
@@ -1131,9 +1053,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.7"/>
-	<attnum name="friction rain"      val="0.4"/>
 	<attnum name="rolling resistance" val="0.03"/>
-	<attnum name="rolling resistance rain" val="0.01"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="1.5"/>
@@ -1157,9 +1077,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.7"/>
-	<attnum name="friction rain"      val="0.4"/>
 	<attnum name="rolling resistance" val="0.05"/>
-	<attnum name="rolling resistance rain" val="0.03"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="0.3"/>
@@ -1181,9 +1099,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.6"/>
-	<attnum name="friction rain"      val="0.4"/>
 	<attnum name="rolling resistance" val="0.12"/>
-	<attnum name="rolling resistance rain" val="0.15"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="0.1"/>
@@ -1205,9 +1121,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.6"/>
-	<attnum name="friction rain"      val="0.4"/>
 	<attnum name="rolling resistance" val="0.13"/>
-	<attnum name="rolling resistance rain" val="0.23"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -1229,9 +1143,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.9"/>
-	<attnum name="friction rain"      val="1.1"/>
 	<attnum name="rolling resistance" val="0.07"/>
-	<attnum name="rolling resistance rain" val="0.1"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -1253,9 +1165,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="1.0"/>
 	<attnum name="rolling resistance" val="0.07"/>
-	<attnum name="rolling resistance rain" val="0.1"/>
 
 	<attnum name="roughness" val="0.02"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -1277,9 +1187,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.4"/>
-	<attnum name="friction rain"      val="0.2"/>
 	<attnum name="rolling resistance" val="0.09"/>
-	<attnum name="rolling resistance rain" val="0.05"/>
 
 	<attnum name="roughness" val="0.05"/>
 	<attnum name="roughness wavelength" val="0.5"/>
@@ -1303,9 +1211,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1329,9 +1235,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1355,9 +1259,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.2"/>
-	<attnum name="friction rain"      val="0.7"/>
 	<attnum name="rolling resistance" val="0.02"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0"/>
 	<attnum name="roughness wavelength" val="1.0"/>
@@ -1379,9 +1281,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.5"/>
 	<attnum name="rolling resistance" val="0.05"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="1.5"/>
@@ -1403,9 +1303,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.5"/>
 	<attnum name="rolling resistance" val="0.05"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="1.5"/>
@@ -1427,9 +1325,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.5"/>
 	<attnum name="rolling resistance" val="0.05"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="1.5"/>
@@ -1451,9 +1347,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="0.8"/>
-	<attnum name="friction rain"      val="0.5"/>
 	<attnum name="rolling resistance" val="0.05"/>
-	<attnum name="rolling resistance rain" val="0.005"/>
 
 	<attnum name="roughness" val="0.03"/>
 	<attnum name="roughness wavelength" val="1.5"/>
@@ -1475,9 +1369,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="1.1"/>
 	<attnum name="rolling resistance" val="0.07"/>
-	<attnum name="rolling resistance rain" val="0.1"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="4.0"/>
@@ -1499,9 +1391,7 @@
 	<attnum name="bump size" val="2.0" unit="m"/>
 
 	<attnum name="friction"           val="1.0"/>
-	<attnum name="friction rain"      val="1.1"/>
 	<attnum name="rolling resistance" val="0.07"/>
-	<attnum name="rolling resistance rain" val="0.1"/>
 
 	<attnum name="roughness" val="0.01"/>
 	<attnum name="roughness wavelength" val="4.0"/>
