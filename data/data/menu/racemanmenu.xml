@@ -33,6 +33,7 @@
 		<attstr name="text" val="(race type) on (track name)"/>
 		<attstr name="alignH" val="left"/>
 		<attstr name="textsize" val="medium"/>
+		<attnum name="maxlen" val="45"/>
 	</section>
 
 	<section name="StartRaceButton">
