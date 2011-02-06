@@ -500,7 +500,7 @@
 	<attstr name="bump name" val="bump-as.rgb"/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.4"/>
+	<attnum name="friction"           val="1.2"/>
 	<attnum name="friction rain"      val="0.9"/>
 	<attnum name="rolling resistance" val="0.01"/>
 
@@ -523,7 +523,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.4"/>
+	<attnum name="friction"           val="1.2"/>
 	<attnum name="rolling resistance" val="0.01"/>
 
 	<attnum name="roughness" val="0"/>
@@ -545,7 +545,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.4"/>
+	<attnum name="friction"           val="1.2"/>
 	<attnum name="rolling resistance" val="0.01"/>
 
 	<attnum name="roughness" val="0"/>
@@ -567,7 +567,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.4"/>
+	<attnum name="friction"           val="1.2"/>
 	<attnum name="rolling resistance" val="0.01"/>
 
 	<attnum name="roughness" val="0"/>
@@ -589,7 +589,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.25"/>
+	<attnum name="friction"           val="1.1"/>
 	<attnum name="rolling resistance" val="0.02"/>
 
 	<attnum name="roughness" val="0.05"/>
@@ -611,7 +611,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.25"/>
+	<attnum name="friction"           val="1.1"/>
 	<attnum name="rolling resistance" val="0.02"/>
 
 	<attnum name="roughness" val="0.05"/>
@@ -633,7 +633,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.25"/>
+	<attnum name="friction"           val="1.1"/>
 	<attnum name="rolling resistance" val="0.02"/>
 
 	<attnum name="roughness" val="0.005"/>
@@ -830,7 +830,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.25"/>
+	<attnum name="friction"           val="1.2"/>
 	<attnum name="rolling resistance" val="0.02"/>
 
 	<attnum name="roughness" val="0"/>
@@ -876,7 +876,7 @@
 	<attstr name="bump name" val=""/>
 	<attnum name="bump size" val="2.0" unit="m"/>
 
-	<attnum name="friction"           val="1.2"/>
+	<attnum name="friction"           val="1.1"/>
 	<attnum name="rolling resistance" val="0.01"/>
 
 	<attnum name="roughness" val="0"/>
