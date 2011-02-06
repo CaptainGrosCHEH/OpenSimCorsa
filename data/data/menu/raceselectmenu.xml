@@ -172,6 +172,18 @@
 		<attstr name="focusedimage" val="data/img/icon-race-championship.png"/>
 	</section>
 
+	<section name="CareerCombo">
+		<attstr name="type" val="combobox"/>	  	  	  	  	  
+		<attstr name="text" val=""/>
+		<attstr name="tip" val="Select the career mode variant"/>
+		<attnum name="x" val="310"/>
+		<attnum name="y" val="90"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="alignH" val="left"/>
+		<attstr name="textsize" val="medium"/>
+		<attnum name="width" val="180"/>
+	</section>
+
 	<section name="BackButton">
 		<attstr name="type" val="textbutton"/>
 		<attstr name="showbox" val="no"/>						
@@ -209,7 +221,7 @@
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="270"/>
 		<attnum name="y" val="440"/>
-		<attstr name="text" val="Select Race"/>
+		<attstr name="text" val="Select Racing mode"/>
 		<attstr name="alignH" val="left"/>
 		<attstr name="textsize" val="medium"/>
 		<attstr name="alignH" val="left"/>
