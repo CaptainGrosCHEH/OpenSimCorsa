@@ -138,45 +138,47 @@
     <attstr name="textsize" val="medium"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="280"/>
+    <attnum name="maxlen" val="35"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name="descriptionlabel2">
     <attstr name="type" val="label"/>
     <attstr name="text" val="Description:"/>
     <attstr name="textsize" val="medium"/>
-    <attnum name="x" val="270"/>
+    <attnum name="x" val="280"/>
     <attnum name="y" val="260"/>
+    <attnum name="maxlen" val="35"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name="lengthlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Length:"/>
+    <attstr name="text" val="(length)"/>
     <attstr name="textsize" val="medium"/>
-    <attnum name="x" val="410"/>
+    <attnum name="x" val="360"/>
     <attnum name="y" val="220"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name="widthlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Width:"/>
+    <attstr name="text" val="(pits)"/>
     <attstr name="textsize" val="medium"/>
-    <attnum name="x" val="410"/>
+    <attnum name="x" val="360"/>
     <attnum name="y" val="190"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name="pitslabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Pits:"/>
+    <attstr name="text" val="(pits)"/>
     <attstr name="textsize" val="medium"/>
-    <attnum name="x" val="410"/>
+    <attnum name="x" val="360"/>
     <attnum name="y" val="160"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
   <section name="authorlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Author:"/>
+    <attstr name="text" val="(authors)"/>
     <attstr name="textsize" val="medium"/>
-    <attnum name="x" val="410"/>
+    <attnum name="x" val="360"/>
     <attnum name="y" val="130"/>
     <attstr name="color" val="0xFFFFFF"/>
   </section>
@@ -234,7 +236,7 @@
   </section>
   <section name="6">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Author:"/>
+    <attstr name="text" val="Authors:"/>
     <attstr name="textsize" val="medium"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="130"/>
