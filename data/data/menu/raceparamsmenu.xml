@@ -25,7 +25,7 @@
 
 <section name="dynamiccontrols">
 
-  <section name="title">
+  <section name="titlelabel">
     <attstr name="type" val="label"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
@@ -35,9 +35,22 @@
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
-  <section name="racedistancelabel">
+
+  <section name="nooptionlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Race Distance km:"/>
+    <attstr name="text" val="Sorry, no option supported; please go on"/>
+    <attstr name="tip" val=""/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="240"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="alignH" val="center"/>
+    <attstr name="textsize" val="medium"/>
+    <attnum name="maxlen" val="50"/>
+  </section>
+
+  <section name="distancelabel">
+    <attstr name="type" val="label"/>
+    <attstr name="text" val="Distance (km):"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="80"/>
     <attnum name="y" val="360"/>
@@ -45,7 +58,7 @@
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
   </section>
-  <section name="racedistanceedit">
+  <section name="distanceedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
@@ -58,7 +71,7 @@
 
   <section name="lapslabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Laps:"/>
+    <attstr name="text" val="Nb of laps:"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="80"/>
     <attnum name="y" val="330"/>
@@ -77,9 +90,9 @@
     <attstr name="textsize" val="medium"/>
   </section>
 
-  <section name="sessiontimelabel">
+  <section name="durationlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Session time:"/>
+    <attstr name="text" val="Duration (h:mm:ss):"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="80"/>
     <attnum name="y" val="300"/>
@@ -87,7 +100,7 @@
     <attstr name="alignH" val="left"/>
     <attstr name ="textsize" val ="medium"/>
   </section>
-  <section name="sessiontimeedit">
+  <section name="durationedit">
     <attstr name="type" val="editbox"/>
     <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
