@@ -72,7 +72,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="240"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
@@ -88,7 +88,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="530"/>
     <attnum name="y" val="240"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
@@ -114,7 +114,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="210"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
@@ -130,7 +130,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="530"/>
     <attnum name="y" val="210"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
@@ -156,7 +156,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="180"/>
-    <attstr name="disabledimage" val="data/img/arrow-left.png"/>
+    <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
     <attstr name="enabledimage" val="data/img/arrow-left.png"/>
     <attstr name="focusedimage" val="data/img/arrow-left.png"/>
     <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
@@ -172,7 +172,7 @@
     <attstr name="tip" val="Density of rain streaks (%)"/>
     <attnum name="x" val="530"/>
     <attnum name="y" val="180"/>
-    <attstr name="disabledimage" val="data/img/arrow-right.png"/>
+    <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
     <attstr name="enabledimage" val="data/img/arrow-right.png"/>
     <attstr name="focusedimage" val="data/img/arrow-right.png"/>
     <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>

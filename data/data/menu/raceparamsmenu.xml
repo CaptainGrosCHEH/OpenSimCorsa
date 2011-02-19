@@ -129,7 +129,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="265"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
@@ -143,7 +143,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="265"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
@@ -178,7 +178,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="235"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
@@ -192,7 +192,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="235"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>
@@ -227,7 +227,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="205"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-left.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-left-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-left.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-left.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-left-pushed.png"/>
@@ -241,7 +241,7 @@
     <attstr name="tip" val=""/>
     <attnum name="x" val="490"/>
     <attnum name="y" val="205"/>
-    <attstr name ="disabledimage" val ="data/img/arrow-right.png"/>
+    <attstr name ="disabledimage" val ="data/img/arrow-right-disabled.png"/>
     <attstr name ="enabledimage" val ="data/img/arrow-right.png"/>
     <attstr name ="focusedimage" val ="data/img/arrow-right.png"/>
     <attstr name ="pushedimage" val ="data/img/arrow-right-pushed.png"/>

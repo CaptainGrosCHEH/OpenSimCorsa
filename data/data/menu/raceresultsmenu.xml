@@ -43,7 +43,7 @@
       <attstr name="tip" val="Next page"/>
       <attnum name="x" val="540"/>
       <attnum name="y" val="40"/>
-      <attstr name="disabledimage" val="data/img/arrow-down.png"/>
+      <attstr name="disabledimage" val="data/img/arrow-down-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-down.png"/>
       <attstr name="focusedimage" val="data/img/arrow-down.png"/>
       <attstr name="pushedimage" val="data/img/arrow-down-pushed.png"/>
@@ -57,7 +57,7 @@
       <attstr name="tip" val="Previous page"/>
       <attnum name="x" val="80"/>
       <attnum name="y" val="40"/>
-      <attstr name="disabledimage" val="data/img/arrow-up.png"/>
+      <attstr name="disabledimage" val="data/img/arrow-up-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-up.png"/>
       <attstr name="focusedimage" val="data/img/arrow-up.png"/>
       <attstr name="pushedimage" val="data/img/arrow-up-pushed.png"/>
