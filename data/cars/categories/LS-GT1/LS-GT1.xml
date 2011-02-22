@@ -200,43 +200,43 @@
     <attnum name="shift time" min="0.10" max="2.0" val="0.25" unit="s"/>
     <section name="gears">
       <section name="r">
-        <attnum name="ratio" min="-3" max="0" val="-2.0"/>
+        <attnum name="ratio" min="-15" max="0" val="-2.0"/>
         <attnum name="inertia" val="0.0037"/>
         <attnum name="efficiency" val="0.957"/>
       </section>
 
       <section name="1">
-        <attnum name="ratio" min="0" max="5" val="3.82"/>
+        <attnum name="ratio" min="0" max="15" val="3.82"/>
         <attnum name="inertia" val="0.003"/>
         <attnum name="efficiency" val="0.955"/>
       </section>
 
       <section name="2">
-        <attnum name="ratio" min="0" max="5" val="2.15"/>
+        <attnum name="ratio" min="0" max="15" val="2.15"/>
         <attnum name="inertia" val="0.0037"/>
         <attnum name="efficiency" val="0.957"/>
       </section>
 
       <section name="3">
-        <attnum name="ratio" min="0" max="5" val="1.56"/>
+        <attnum name="ratio" min="0" max="15" val="1.56"/>
         <attnum name="inertia" val="0.0048"/>
         <attnum name="efficiency" val="0.950"/>
       </section>
 
       <section name="4">
-        <attnum name="ratio" min="0" max="5" val="1.21"/>
+        <attnum name="ratio" min="0" max="15" val="1.21"/>
         <attnum name="inertia" val="0.0064"/>
         <attnum name="efficiency" val="0.983"/>
       </section>
 
       <section name="5">
-        <attnum name="ratio" min="0" max="5" val="0.97"/>
+        <attnum name="ratio" min="0" max="15" val="0.97"/>
         <attnum name="inertia" val="0.0107"/>
         <attnum name="efficiency" val="0.948"/>
       </section>
 
       <section name="6">
-        <attnum name="ratio" min="0" max="5" val="0.75"/>
+        <attnum name="ratio" min="0" max="15" val="0.75"/>
         <attnum name="inertia" val="0.0150"/>
         <attnum name="efficiency" val="0.940"/>
       </section>
@@ -253,13 +253,13 @@
   </section>
 
   <section name="Steer">
-    <attnum name="steer lock" unit="deg" min="1" max="45" val="45"/>
+    <attnum name="steer lock" unit="deg" min="1" max="45" val="25"/>
     <attnum name="max steer speed" unit="deg/s" min="1" max="540" val="540"/>
   </section>
 
   <section name="Brake System">
     <attnum name="front-rear brake repartition" min="0.3" max="0.9" val="0.65"/>
-    <attnum name="max pressure" unit="kPa" min="100" max="150000" val="10000"/>
+    <attnum name="max pressure" unit="kPa" min="100" max="150000" val="20000"/>
     <attnum name="emergency brake pressure" unit="kPa" min="0" max="1500000" val="0"/>
   </section>
 
