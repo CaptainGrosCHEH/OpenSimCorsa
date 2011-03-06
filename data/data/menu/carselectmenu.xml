@@ -45,6 +45,7 @@
     <attnum name="x" val="120"/>
     <attnum name="y" val="360"/>
     <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="small"/>
     <attnum name="width" val="220"/>
@@ -56,6 +57,7 @@
     <attnum name="x" val="120"/>
     <attnum name="y" val="330"/>
     <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="small"/>
     <attnum name="width" val="220"/>
@@ -67,6 +69,7 @@
     <attnum name="x" val="120"/>
     <attnum name="y" val="300"/>
     <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="small"/>
     <attnum name="width" val="220"/>

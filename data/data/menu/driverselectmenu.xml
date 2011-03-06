@@ -193,7 +193,7 @@
       <attnum name="y" val="185"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-left.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
@@ -207,7 +207,7 @@
       <attnum name="y" val="185"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-right.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
@@ -245,7 +245,7 @@
       <attnum name="y" val="115"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-left.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
@@ -259,7 +259,7 @@
       <attnum name="y" val="115"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-right.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
@@ -284,7 +284,7 @@
       <attnum name="y" val="85"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-left.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
@@ -298,7 +298,7 @@
       <attnum name="y" val="85"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-right.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
@@ -323,7 +323,7 @@
       <attnum name="y" val="348"/>
       <attstr name="disabledimage" val="data/img/arrow-up-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-up.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-up.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-up-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-up-pushed.png"/>
       <attstr name="alignH" val="center"/>
       <attstr name="alignV" val="down"/>
@@ -337,7 +337,7 @@
       <attnum name="y" val="368"/>
       <attstr name="disabledimage" val="data/img/arrow-down-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-down.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-down.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-down-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-down-pushed.png"/>
       <attstr name="alignH" val="center"/>
       <attstr name="alignV" val="up"/>
@@ -353,7 +353,7 @@
       <attnum name="y" val="320"/>
       <attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-left.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-left.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
@@ -366,7 +366,7 @@
       <attnum name="y" val="320"/>
       <attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-right.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-right.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
@@ -381,7 +381,7 @@
       <attnum name="y" val="270"/>
       <attstr name="disabledimage" val="data/img/select-random-disabled.png"/>
       <attstr name="enabledimage" val="data/img/select-random.png"/>
-      <attstr name="focusedimage" val="data/img/select-random.png"/>
+      <attstr name="focusedimage" val="data/img/select-random-focused.png"/>
       <attstr name="pushedimage" val="data/img/select-random-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
@@ -396,7 +396,7 @@
       <attnum name="y" val="270"/>
       <attstr name="disabledimage" val="data/img/remove-all-disabled.png"/>
       <attstr name="enabledimage" val="data/img/remove-all.png"/>
-      <attstr name="focusedimage" val="data/img/remove-all.png"/>
+      <attstr name="focusedimage" val="data/img/remove-all-focused.png"/>
       <attstr name="pushedimage" val="data/img/remove-all-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
@@ -411,7 +411,7 @@
       <attnum name="y" val="210"/>
       <attstr name="disabledimage" val="data/img/shuffle-disabled.png"/>
       <attstr name="enabledimage" val="data/img/shuffle.png"/>
-      <attstr name="focusedimage" val="data/img/shuffle.png"/>
+      <attstr name="focusedimage" val="data/img/shuffle-focused.png"/>
       <attstr name="pushedimage" val="data/img/shuffle-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>

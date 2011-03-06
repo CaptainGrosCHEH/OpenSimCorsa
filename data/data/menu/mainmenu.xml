@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="mainmenu" version="1.0">	
+<params name="mainmenu">	
 
 <section name="dynamiccontrols">
 

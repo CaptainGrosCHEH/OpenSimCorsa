@@ -32,7 +32,7 @@
 		<attnum name="y" val="355"/>
 		<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
 		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-left.png"/>
+		<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
 		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -46,7 +46,7 @@
 		<attnum name="y" val="355"/>
 		<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
 		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-right.png"/>
+		<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
 		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
 		<attstr name="alignH" val="right"/>
 	</section>

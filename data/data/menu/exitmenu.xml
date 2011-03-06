@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="exitmenu" version="1.0">  
+<params name="exitmenu">  
 
 <section name="dynamiccontrols">
 

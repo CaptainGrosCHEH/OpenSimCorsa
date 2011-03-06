@@ -20,7 +20,7 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="carselectionmenu" version="1.0">
+<params name="carselectionmenu">
 	
 <section name="dynamiccontrols">
 
@@ -31,6 +31,7 @@
     <attnum name="x" val="320"/>
     <attnum name="y" val="450"/>
     <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
     <attnum name="width" val="220"/>
@@ -42,6 +43,7 @@
     <attnum name="x" val="320"/>
     <attnum name="y" val="420"/>
     <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="alignH" val="left"/>
     <attstr name="textsize" val="medium"/>
     <attnum name="width" val="220"/>

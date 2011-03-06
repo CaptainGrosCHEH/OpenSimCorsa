@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="practiceresultsmenu" version="1.0">
+<params name="practiceresultsmenu">
 
   <section name="dynamiccontrols">
 
@@ -55,7 +55,7 @@
       <attnum name="y" val="40"/>
       <attstr name="disabledimage" val="data/img/arrow-down-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-down.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-down.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-down-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-down-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
@@ -69,7 +69,7 @@
       <attnum name="y" val="40"/>
       <attstr name="disabledimage" val="data/img/arrow-up-disabled.png"/>
       <attstr name="enabledimage" val="data/img/arrow-up.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-up.png"/>
+      <attstr name="focusedimage" val="data/img/arrow-up-focused.png"/>
       <attstr name="pushedimage" val="data/img/arrow-up-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>

@@ -117,6 +117,7 @@
 		<attnum name="x" val="310"/>
 		<attnum name="y" val="210"/>
 		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="alignH" val="left"/>
 		<attstr name="textsize" val="medium"/>
 		<attnum name="width" val="180"/>
@@ -148,6 +149,7 @@
 		<attnum name="x" val="310"/>
 		<attnum name="y" val="150"/>
 		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="alignH" val="left"/>
 		<attstr name="textsize" val="medium"/>
 		<attnum name="width" val="180"/>
@@ -179,6 +181,7 @@
 		<attnum name="x" val="310"/>
 		<attnum name="y" val="90"/>
 		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="alignH" val="left"/>
 		<attstr name="textsize" val="medium"/>
 		<attnum name="width" val="180"/>
