@@ -95,7 +95,7 @@
 	<section name="MaxTextureSizeLabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val=""/>
-		<attstr name="tip" val="Lower values improve frame rate, at the expense of lower quality graphics"/>
+		<attstr name="tip" val="Lower values improve the frame rates, but lower the graphics quality"/>
 		<attnum name="x" val="360"/>
 		<attnum name="y" val="330"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -134,7 +134,7 @@
 	<section name="MultiTextureLabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val=""/>
-		<attstr name="tip" val=""/>
+		<attstr name="tip" val="Enable it to get full landscape quality, but frame rates might fall down"/>
 		<attnum name="x" val="360"/>
 		<attnum name="y" val="300"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -173,7 +173,7 @@
 	<section name="MultiSampleLabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attstr name="text" val=""/>
-		<attstr name="tip" val="Anti-aliasing support not yet implemented"/>
+		<attstr name="tip" val="Higher values give smoother images, but may lower frame rates"/>
 		<attnum name="x" val="360"/>
 		<attnum name="y" val="270"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -247,7 +247,7 @@
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="330"/>
-		<attstr name="text" val="Max. texture size (kb):"/>
+		<attstr name="text" val="Max. texture size:"/>
 		<attstr name="alignH" val="left"/>	
 		<attstr name="textsize" val="medium"/>
 	</section>
