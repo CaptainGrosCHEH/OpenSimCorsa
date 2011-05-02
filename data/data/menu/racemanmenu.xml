@@ -199,10 +199,6 @@
 		<attnum name="height" val="120"/>
 		<attstr name="image" val="data/img/sd-logo.png"/>
 	</section>
-	<section name="2">
-		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-racechoice.jpg"/>
-	</section>
 </section>>
 
 </params>
