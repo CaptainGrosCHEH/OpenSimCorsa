@@ -38,7 +38,7 @@
 
   <section name="nooptionlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val="Sorry, no option supported; please go on"/>
+    <attstr name="text" val="No option to configure; please, go on"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="240"/>
