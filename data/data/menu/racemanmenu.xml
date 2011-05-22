@@ -30,20 +30,18 @@
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="200"/>
 		<attnum name="y" val="440"/>
-		<attstr name="text" val="(race mode) on (track name)"/>
+		<attnum name="maxlen" val="20"/>
 		<attstr name="alignH" val="left"/>
-		<attstr name="textsize" val="medium"/>
-		<attnum name="maxlen" val="45"/>
+		<attstr name="font" val="medium"/>
 	</section>
 
 	<section name="TrackTitleLabel">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="220"/>
 		<attnum name="y" val="410"/>
-		<attstr name="text" val="at (track name)"/>
+		<attnum name="maxlen" val="40"/>
 		<attstr name="alignH" val="left"/>
-		<attstr name="textsize" val="medium"/>
-		<attnum name="maxlen" val="45"/>
+		<attstr name="font" val="medium"/>
 	</section>
 
 	<section name="PreviousButton">
@@ -56,7 +54,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="80"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -71,7 +69,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="70"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -86,7 +84,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="100"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -101,7 +99,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -116,7 +114,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -131,7 +129,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -146,7 +144,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="60"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -161,7 +159,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="50"/>
 		<attstr name="alignH" val="left"/>
 	</section>
@@ -182,7 +180,7 @@
       <attnum name="width" val="380"/>
       <attnum name="height" val="300"/>
       <attstr name="alignH" val="left"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="selectcolor" val="0xFFCC00"/>
       <attstr name="scrollbarposition" val="right"/>

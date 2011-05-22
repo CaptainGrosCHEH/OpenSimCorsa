@@ -33,7 +33,7 @@
     <attnum name="x" val="270"/>
     <attnum name="y" val="300"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val ="large"/>
+    <attstr name="font" val ="large"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>      
@@ -52,7 +52,7 @@
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="270"/>
-    <attstr name="textsize" val ="large"/>
+    <attstr name="font" val ="large"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>  
@@ -71,7 +71,7 @@
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="240"/>
-    <attstr name="textsize" val ="large"/>
+    <attstr name="font" val ="large"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>  
@@ -90,7 +90,7 @@
     <attstr name="tip" val="Thanks to all contributors"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="210"/>
-    <attstr name="textsize" val ="large"/>
+    <attstr name="font" val ="large"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>  
@@ -109,7 +109,7 @@
     <attstr name="alignH" val="left"/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="40"/>
-    <attstr name="textsize" val ="medium"/>
+    <attstr name="font" val ="medium"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>    
@@ -123,7 +123,7 @@
         <attnum name="x" val="270"/>
         <attnum name="y" val="440"/>
         <attstr name="text" val="Welcome"/>
-        <attstr name="textsize" val ="medium"/>
+        <attstr name="font" val ="medium"/>
         <attstr name="color" val="0xFFFFFF"/>
         <attstr name="alignH" val="left"/>
 	</section>

@@ -25,14 +25,13 @@
 <section name="dynamiccontrols">
 	<section name="instructionlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(instruction)"/>
+		<attnum name="maxlen" val="60"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="320"/>
 		<attnum name="y" val="80"/>
 		<attstr name="color" val="0x00CCFF"/>
 		<attstr name="alignH" val="center"/>
-		<attstr name="textsize" val="small"/>
-		<attnum name="maxlen" val="100"/>
+		<attstr name="font" val="small"/>
 	</section>
 	<section name="nextbutton">
 		<attstr name="type" val="textbutton"/>
@@ -45,7 +44,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="150"/>
 	</section>
 	<section name="resetbutton">
@@ -59,140 +58,140 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="150"/>
 	</section>
 	<section name="steeraxislabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(steer axis)"/>
+		<attnum name="maxlen" val="30"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="256"/>
 		<attnum name="y" val="300"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="steerminlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(steer min)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="384"/>
 		<attnum name="y" val="300"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="steermaxlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(steer max)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="512"/>
 		<attnum name="y" val="300"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="throttleaxislabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(throttle axis)"/>
+		<attnum name="maxlen" val="30"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="256"/>
 		<attnum name="y" val="250"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="throttleminlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(throttle min)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="384"/>
 		<attnum name="y" val="250"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="throttlemaxlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(throttle max)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="512"/>
 		<attnum name="y" val="250"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="brakeaxislabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(brake axis)"/>
+		<attnum name="maxlen" val="30"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="256"/>
 		<attnum name="y" val="200"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="brakeminlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(brake min)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="384"/>
 		<attnum name="y" val="200"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="brakemaxlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(brake max)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="512"/>
 		<attnum name="y" val="200"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="clutchaxislabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(clutch axis)"/>
+		<attnum name="maxlen" val="30"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="256"/>
 		<attnum name="y" val="150"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="clutchminlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(clutch min)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="384"/>
 		<attnum name="y" val="150"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="clutchmaxlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(clutch max)"/>
+		<attnum name="maxlen" val="10"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="512"/>
 		<attnum name="y" val="150"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="alignH" val="center"/>
 		<attstr name="alignV" val="center"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 </section>
 <section name="staticcontrols">
@@ -214,7 +213,7 @@
 		<attnum name="y" val="440"/>
 		<attstr name="text" val="Joystick Calibration"/>
 		<attstr name="alignH" val="left"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 	<section name="4">
 		<attstr name="type" val="label"/>
@@ -223,7 +222,7 @@
 		<attstr name="text" val="Steer"/>
 		<attstr name="alignH" val="center"/>	
 		<attstr name="alignV" val="center"/>	
-		<attstr name="textsize" val="large"/>
+		<attstr name="font" val="large"/>
 	</section>
 	<section name="5">
 		<attstr name="type" val="label"/>
@@ -232,7 +231,7 @@
 		<attstr name="text" val="Throttle"/>
 		<attstr name="alignH" val="center"/>	
 		<attstr name="alignV" val="center"/>	
-		<attstr name="textsize" val="large"/>
+		<attstr name="font" val="large"/>
 	</section>
 	<section name="6">
 		<attstr name="type" val="label"/>
@@ -241,7 +240,7 @@
 		<attstr name="text" val="Brake"/>
 		<attstr name="alignH" val="center"/>	
 		<attstr name="alignV" val="center"/>	
-		<attstr name="textsize" val="large"/>
+		<attstr name="font" val="large"/>
 	</section>
 	<section name="7">
 		<attstr name="type" val="label"/>
@@ -250,7 +249,7 @@
 		<attstr name="text" val="Clutch"/>
 		<attstr name="alignH" val="center"/>	
 		<attstr name="alignV" val="center"/>	
-		<attstr name="textsize" val="large"/>
+		<attstr name="font" val="large"/>
 	</section>
 </section>
 

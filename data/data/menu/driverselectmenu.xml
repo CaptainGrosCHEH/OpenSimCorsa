@@ -28,7 +28,7 @@
     <section name="1">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select Drivers for the Race"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="440"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -49,7 +49,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Competitors"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="365"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -58,7 +58,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Candidates"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="x" val="396"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -69,7 +69,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver type"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attnum name="x" val="220"/>
       <attnum name="y" val="165"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -78,7 +78,7 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car category"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attnum name="x" val="220"/>
       <attnum name="y" val="125"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -87,7 +87,7 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car model"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attnum name="x" val="220"/>
       <attnum name="y" val="85"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -98,7 +98,7 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Skin:"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="190"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -120,7 +120,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
       <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="width" val="150"/>
     </section>
   
@@ -136,7 +136,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
       <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="width" val="150"/>
     </section>
   
@@ -152,7 +152,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
       <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="textsize" val="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="width" val="150"/>
     </section>
       
@@ -164,7 +164,7 @@
       <attnum name="width" val="200"/>
       <attnum name="height" val="150"/>
       <attstr name="alignH" val="left"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="selectcolor" val="0xFFCC00"/>
       <attstr name="scrollbarposition" val="right"/>
@@ -176,7 +176,7 @@
       <attnum name="width" val="200"/>
       <attnum name="height" val="252"/>
       <attstr name="alignH" val="left"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="selectcolor" val="0xFFCC00"/>
       <attstr name="scrollbarposition" val="right"/>
@@ -213,13 +213,13 @@
     </section>
     <section name="skintext">
       <attstr name="type" val="label"/>                        
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="16"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="145"/>
       <attnum name="y" val="192"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
     </section>
 
     <!-- Car preview image -->
@@ -239,7 +239,6 @@
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>                  
-      <attstr name="text" val=""/>
       <attstr name="tip" val="Previous car category"/>
       <attnum name="x" val="385"/>
       <attnum name="y" val="115"/>
@@ -253,7 +252,6 @@
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>      
-      <attstr name="text" val=""/>
       <attstr name="tip" val="Next car category"/>
       <attnum name="x" val="607"/>
       <attnum name="y" val="115"/>
@@ -265,20 +263,19 @@
     </section>
     <section name="carcategorytext">
       <attstr name="type" val="label"/>                        
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="30"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="496"/>
       <attnum name="y" val="120"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
     </section>
 
     <section name="drivertypeleftarrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>                  
-      <attstr name="text" val=""/>
       <attstr name="tip" val="Previous driver type"/>
       <attnum name="x" val="385"/>
       <attnum name="y" val="85"/>
@@ -292,7 +289,6 @@
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>      
-      <attstr name="text" val=""/>
       <attstr name="tip" val="Next driver type"/>
       <attnum name="x" val="607"/>
       <attnum name="y" val="85"/>
@@ -304,13 +300,13 @@
     </section>
     <section name="drivertypetext">
       <attstr name="type" val="label"/>                        
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="30"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="496"/>
       <attnum name="y" val="90"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
     </section>
 
     <!-- Move up and down buttons -->
@@ -419,33 +415,33 @@
     <!-- Current driver info -->
     <section name="currentdrivertypelabel">
       <attstr name="type" val="label"/>                        
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="20"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="227"/>
       <attnum name="y" val="147"/>
       <attstr name="color" val="0x00CCFF"/>
       <attstr name="alignH" val="left"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
     </section>
     <section name="currentdrivercarcategorylabel">
       <attstr name="type" val="label"/>                        
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="20"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="227"/>
       <attnum name="y" val="107"/>
       <attstr name="color" val="0x00CCFF"/>
       <attstr name="alignH" val="left"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
     </section>
     <section name="currentdrivercarlabel">
       <attstr name="type" val="label"/>      
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="20"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="227"/>
       <attnum name="y" val="67"/>
       <attstr name="color" val="0x00CCFF"/>
       <attstr name="alignH" val="left"/>
-      <attstr name="textsize" val="small"/>
+      <attstr name="font" val="small"/>
     </section>
 
   </section>

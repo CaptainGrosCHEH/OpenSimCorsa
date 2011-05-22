@@ -21,19 +21,18 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="raceglscreen" version="1.0">
+<params name="raceglscreen">
 
 <section name="dynamiccontrols">
 
   <section name="message">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="64"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="420"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="large_c"/>
-    <attnum name="maxlen" val="64"/>
+    <attstr name="font" val="large_c"/>
   </section>
   <section name="pause">
     <attstr name="type" val="label"/>
@@ -42,18 +41,16 @@
     <attnum name="y" val="420"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="big_c"/>
-    <attnum name="maxlen" val="32"/>
+    <attstr name="font" val="big_c"/>
   </section>
   <section name="bigmessage">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="32"/>
     <attnum name="x" val="320"/>
     <attnum name="y" val="360"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="large_c"/>
-    <attnum name="maxlen" val="32"/>
+    <attstr name="font" val="large_c"/>
   </section>
 
 </section>

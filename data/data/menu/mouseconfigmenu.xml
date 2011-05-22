@@ -21,19 +21,18 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="mouseconfigmenu" version="1.0">	
+<params name="mouseconfigmenu">	
 
 <section name="dynamiccontrols">
 	<section name="instructionlabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(instruction)"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="320"/>
 		<attnum name="y" val="100"/>
 		<attstr name="color" val="0x00CCFF"/>
 		<attstr name="alignH" val="center"/>
-		<attstr name="textsize" val="small"/>
-		<attnum name="maxlen" val="100"/>
+		<attstr name="font" val="small"/>
+		<attnum name="maxlen" val="60"/>
 	</section>
 	<section name="nextbutton">
 		<attstr name="type" val="textbutton"/>
@@ -46,7 +45,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="150"/>
 	</section>
 	<section name="resetbutton">
@@ -60,7 +59,7 @@
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
 		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 		<attnum name="width" val="150"/>
 	</section>
 </section>
@@ -85,7 +84,7 @@
 		<attnum name="y" val="440"/>
 		<attstr name="text" val="Mouse Calibration"/>
 		<attstr name="alignH" val="left"/>	
-		<attstr name="textsize" val="medium"/>
+		<attstr name="font" val="medium"/>
 	</section>
 </section>
 

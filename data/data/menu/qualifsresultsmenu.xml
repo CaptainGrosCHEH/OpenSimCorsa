@@ -26,19 +26,18 @@
   <section name="dynamiccontrols">
     <section name="racetitle">
       <attstr name="type" val="label"/>
-      <attstr name="text" val=""/>
+      <attnum name="maxlen" val="64"/>
       <attstr name="tip" val=""/>
       <attstr name="alignH" val="center"/>
       <attnum name="x" val="320"/>
       <attnum name="y" val="420"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="textsize" val="large"/>
-      <attnum name="maxlen" val="64"/>
+      <attstr name="font" val="large"/>
     </section>
     <section name="nextpagearrow">
       <attstr name="type" val="imagebutton"/>
-    <attnum name="width" val="32"/>
-    <attnum name="height" val="32"/>                
+      <attnum name="width" val="32"/>
+      <attnum name="height" val="32"/>                
       <attstr name="text" val=""/>
       <attstr name="tip" val="Next page"/>
       <attnum name="x" val="540"/>
@@ -51,8 +50,8 @@
     </section>
     <section name="previouspagearrow">
       <attstr name="type" val="imagebutton"/>
-    <attnum name="width" val="32"/>
-    <attnum name="height" val="32"/>    
+      <attnum name="width" val="32"/>
+      <attnum name="height" val="32"/>    
       <attstr name="text" val=""/>
       <attstr name="tip" val="Previous page"/>
       <attnum name="x" val="80"/>
@@ -65,7 +64,7 @@
     </section>
     <section name="continuebutton">
       <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>            
+      <attstr name="showbox" val="no"/>            
       <attstr name="text" val="Continue"/>
       <attstr name="tip" val="Return to previous menu"/>
       <attstr name="alignH" val="center"/>
@@ -77,13 +76,13 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
       <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="textsize" val="large"/>
+      <attstr name="font" val="large"/>
       <attnum name="width" val="150"/>
     </section>
 <!-- 
     <section name="savebutton">
       <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>            
+      <attstr name="showbox" val="no"/>            
       <attstr name="text" val="Save"/>
       <attstr name="tip" val="Save race results"/>
       <attstr name="alignH" val="center"/>
@@ -92,7 +91,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focuscolor" val="0XFFCC00"/>
       <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="textsize" val="large"/>
+      <attstr name="font" val="large"/>
       <attnum name="width" val="150"/>
     </section>
 -->
@@ -106,7 +105,7 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="450"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="textsize" val="big"/>
+      <attstr name="font" val="big"/>
     </section>
 
     <section name="2">

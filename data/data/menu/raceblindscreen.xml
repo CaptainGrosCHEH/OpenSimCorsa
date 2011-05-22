@@ -21,28 +21,28 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="raceblindscreen" version="1.0">
+<params name="raceblindscreen">
 
 <section name="dynamiccontrols">
   <section name="title">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="40"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="270"/>
     <attnum name="y" val="440"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="subtitle">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="40"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="380"/>
     <attnum name="y" val="420"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="small"/>
+    <attstr name="font" val="small"/>
     <attnum name="maxlen" val="64"/>
   </section>
 </section>

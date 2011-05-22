@@ -21,29 +21,64 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="loadingscreen" version="0.0">	
+<params name="loadingscreen">	
 
-<section name="dynamiccontrols">
-	<section name="titlelabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(title)"/>
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="440"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="left"/>
-		<attstr name="textsize" val="medium"/>
-	</section>
-</section>
-<section name="staticcontrols">
-	<section name="1">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="360"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
-</section>
+  <section name="properties">
+
+    <!-- Number of lines -->
+    <attnum name="nLines" val="24"/>
+
+    <!-- Y coordinate of the top line, and number of pixels separating the lines-->
+    <attnum name="yTopLine" val="400"/>
+    <attnum name="yLineShift" val="16"/>
+
+    <!-- for each line i, from 0 (top) to nLines-1 (bottom),
+         alpha color field = alpha0 + alphaSlope * i -->
+    <attnum name="alpha0" val="0.2"/>
+    <attnum name="alphaSlope" val="0.034782"/>
+
+  </section>
+
+  <section name="templatecontrols">
+
+    <!-- Each line -->
+    <section name="line">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="100"/>
+      <attnum name="x" val="60"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="alignV" val="bottom"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+
+  </section>
+
+  <section name="dynamiccontrols">
+
+    <section name="titlelabel">
+      <attstr name="type" val="label"/>	  	  	  	  	  
+      <attnum name="maxlen" val="60"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+  </section>
+
+  <section name="staticcontrols">
+
+    <section name="1">
+      <attstr name="type" val="staticimage"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="360"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="120"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>	
+
+  </section>
 
 </params>

@@ -26,7 +26,6 @@
 
   <section name="fovedit">
     <attstr name="type" val="editbox"/>                
-    <attstr name="text" val=""/>
     <attstr name="tip" val="Factor of visibility"/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="360"/>
@@ -36,7 +35,6 @@
   </section>
   <section name="smokeedit">
     <attstr name="type" val="editbox"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="330"/>
@@ -46,7 +44,6 @@
   </section>
   <section name="skidedit">
     <attstr name="type" val="editbox"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val="Max number of skid marks"/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="300"/>
@@ -56,7 +53,6 @@
   </section>
   <section name="lodedit">
     <attstr name="type" val="editbox"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val="Level of detail"/>
     <attnum name="x" val="420"/>
     <attnum name="y" val="270"/>
@@ -68,7 +64,6 @@
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="240"/>
@@ -84,7 +79,6 @@
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="530"/>
     <attnum name="y" val="240"/>
@@ -98,19 +92,18 @@
   </section>
   <section name="skydomedistlabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="8"/>
     <attstr name="tip" val="Distance to the sky dome (meters, 0 means static sky)"/>
     <attnum name="x" val="465"/>
     <attnum name="y" val="240"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="dynamictimeleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="210"/>
@@ -126,7 +119,6 @@
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="530"/>
     <attnum name="y" val="210"/>
@@ -140,19 +132,18 @@
   </section>
   <section name="dynamictimelabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="10"/>
     <attstr name="tip" val="Dynamic time during the races (sun, moon, stars ... move)"/>
     <attnum name="x" val="465"/>
     <attnum name="y" val="210"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="precipdensityleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="400"/>
     <attnum name="y" val="180"/>
@@ -168,7 +159,6 @@
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
-    <attstr name="text" val=""/>
     <attstr name="tip" val="Density of rain streaks (%)"/>
     <attnum name="x" val="530"/>
     <attnum name="y" val="180"/>
@@ -182,13 +172,13 @@
   </section>
   <section name="precipdensitylabel">
     <attstr name="type" val="label"/>
-    <attstr name="text" val=""/>
+    <attnum name="maxlen" val="5"/>
     <attstr name="tip" val=""/>
     <attnum name="x" val="465"/>
     <attnum name="y" val="180"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
 
   <!-- Accept button -->
@@ -203,7 +193,7 @@
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
     <attnum name="width" val="150"/>
   </section>
   
@@ -219,7 +209,7 @@
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="focuscolor" val="0XFFCC00"/>
     <attstr name="pushedcolor" val="0xE61933"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
     <attnum name="width" val="150"/>
   </section>
 </section>
@@ -243,7 +233,7 @@
     <attnum name="y" val="440"/>
     <attstr name="text" val="Graphic Configuration"/>
     <attstr name="alignH" val="left"/>  
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="4">
     <attstr name="type" val="label"/>
@@ -251,7 +241,7 @@
     <attnum name="y" val="360"/>
     <attstr name="text" val="Visibility (%):"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="5">
     <attstr name="type" val="label"/>
@@ -259,7 +249,7 @@
     <attnum name="y" val="330"/>
     <attstr name="text" val="Smoke:"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="6">
     <attstr name="type" val="label"/>
@@ -267,7 +257,7 @@
     <attnum name="y" val="300"/>
     <attstr name="text" val="Skid marks:"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="7">
     <attstr name="type" val="label"/>
@@ -275,7 +265,7 @@
     <attnum name="y" val="270"/>
     <attstr name="text" val="LOD factor:"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="8">
     <attstr name="type" val="label"/>
@@ -283,7 +273,7 @@
     <attnum name="y" val="240"/>
     <attstr name="text" val="Sky dome distance (m):"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="9">
     <attstr name="type" val="label"/>
@@ -291,7 +281,7 @@
     <attnum name="y" val="210"/>
     <attstr name="text" val="Dynamic time:"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
   <section name="10">
     <attstr name="type" val="label"/>
@@ -299,7 +289,7 @@
     <attnum name="y" val="180"/>
     <attstr name="text" val="Precipitation density (%):"/>
     <attstr name="alignH" val="left"/>
-    <attstr name="textsize" val="medium"/>
+    <attstr name="font" val="medium"/>
   </section>
 
 </section>
