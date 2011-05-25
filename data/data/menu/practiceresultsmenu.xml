@@ -37,8 +37,7 @@
 
   <section name="templatecontrols">
 
-    <!-- Each column of each line of the result table -->
-    <!-- Header of the result table -->
+    <!-- Each column of each line of the results table -->
     <section name="LapNumber">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="5"/>
@@ -197,7 +196,7 @@
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>
 
-    <!-- Header of the result table -->
+    <!-- Header of the results table -->
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Lap"/>
