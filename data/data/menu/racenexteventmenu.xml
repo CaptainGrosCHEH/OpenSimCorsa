@@ -22,57 +22,60 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racenexteventmenu">
   
-<section name= "dynamiccontrols">
-  <section name="titlelabel">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="text" val="(title)"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  <section name="subtitlelabel">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="420"/>
-    <attstr name="text" val="(subtitle)"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="small"/>
-    <attnum name="maxlen" val="45"/>
-  </section>
-  <section name="startbutton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="Start Event"/>
-    <attstr name="tip" val="Start The Current Race"/>
-    <attnum name="x" val="210"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="150"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  <section name="abandonbutton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="Abandon"/>
-    <attstr name="tip" val="Abandon The Race"/>
-    <attnum name="x" val="430"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="150"/>
-    <attstr name="font" val="medium"/>
-  </section>
-</section>
+  <section name= "dynamiccontrols">
 
-<section name="staticcontrols">
-  <section name="1">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="360"/>
-    <attnum name="width" val="200"/>
-    <attnum name="height" val="120"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
+    <section name="TitleLabel">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="maxlen" val="40"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="SubTitleLabel">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="420"/>
+      <attstr name="maxlen" val="50"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="small"/>
+    </section>
+    <section name="StartButton">
+      <attstr name="type" val="textbutton"/>
+      <attstr name="showbox" val="no"/>
+      <attstr name="text" val="Start Event"/>
+      <attstr name="tip" val="Start the race"/>
+      <attnum name="x" val="210"/>
+      <attnum name="y" val="40"/>
+      <attstr name="alignH" val="center"/>
+      <attnum name="width" val="150"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="AbandonButton">
+      <attstr name="type" val="textbutton"/>
+      <attstr name="showbox" val="no"/>
+      <attstr name="text" val="Abandon"/>
+      <attstr name="tip" val="Abandon the race"/>
+      <attnum name="x" val="430"/>
+      <attnum name="y" val="40"/>
+      <attstr name="alignH" val="center"/>
+      <attnum name="width" val="150"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
   </section>
-</section>
+
+  <section name="staticcontrols">
+
+    <section name="1">
+      <attstr name="type" val="staticimage"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="360"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="120"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>
+
+  </section>
 
 </params>

@@ -23,8 +23,67 @@
 
 <params name="qualifresultsmenu">
 
+  <section name="properties">
+
+    <!-- Number of lines in the result table (header excluded) -->
+    <attnum name="nMaxResultLines" val="20"/>
+
+    <!-- Y coordinate of the top line of the table (header excluded),
+         and number of pixels separating the lines -->
+    <attnum name="yTopLine" val="380"/>
+    <attnum name="yLineShift" val="15"/>
+
+  </section>
+
+  <section name="templatecontrols">
+
+    <!-- Each column of each line of the results table -->
+    <section name="Rank">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="3"/>
+      <attnum name="x" val="80"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="center"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="DriverName">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="25"/>
+      <attnum name="x" val="110"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="DriverType">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="10"/>
+      <attnum name="x" val="290"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="CarModel">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="25"/>
+      <attnum name="x" val="370"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="BestLapTime">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="15"/>
+      <attnum name="x" val="570"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="right"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+
+  </section>
+
   <section name="dynamiccontrols">
-    <section name="racetitle">
+
+    <section name="RaceTitle">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="64"/>
       <attstr name="tip" val=""/>
@@ -34,7 +93,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="large"/>
     </section>
-    <section name="nextpagearrow">
+
+    <section name="NextPageArrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>                
@@ -48,7 +108,7 @@
       <attstr name="pushedimage" val="data/img/arrow-down-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
-    <section name="previouspagearrow">
+    <section name="PreviousPageArrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>    
@@ -62,7 +122,7 @@
       <attstr name="pushedimage" val="data/img/arrow-up-pushed.png"/>
       <attstr name="alignH" val="left"/>
     </section>
-    <section name="continuebutton">
+    <section name="ContinueButton">
       <attstr name="type" val="textbutton"/>
       <attstr name="showbox" val="no"/>            
       <attstr name="text" val="Continue"/>
@@ -80,7 +140,7 @@
       <attnum name="width" val="150"/>
     </section>
 <!-- 
-    <section name="savebutton">
+    <section name="SaveButton">
       <attstr name="type" val="textbutton"/>
       <attstr name="showbox" val="no"/>            
       <attstr name="text" val="Save"/>
@@ -98,6 +158,7 @@
   </section>
   
   <section name="staticcontrols">
+
     <section name="1">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Qualification Results"/>
@@ -121,5 +182,59 @@
       <attnum name="height" val="95"/>
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>  
+
+    <!-- Header of the results table -->
+    <section name="4">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Rk"/>
+      <attstr name="tip" val="Rank of the competitor"/>
+      <attnum name="x" val="80"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFF00FF"/>
+      <attstr name="alignH" val="center"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="5">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Driver"/>
+      <attstr name="tip" val="Name of the competitor"/>
+      <attnum name="x" val="120"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFF00FF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="6">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Type"/>
+      <attstr name="tip" val="Type of driver"/>
+      <attnum name="x" val="300"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFF00FF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="7">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Car"/>
+      <attstr name="tip" val="Car model"/>
+      <attnum name="x" val="380"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFF00FF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="8">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Time"/>
+      <attstr name="tip" val="Best lap time"/>
+      <attnum name="x" val="550"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFF00FF"/>
+      <attstr name="alignH" val="right"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+
   </section>
+
 </params>

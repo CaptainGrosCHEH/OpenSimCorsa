@@ -23,40 +23,67 @@
 
 <params name="raceblindscreen">
 
-<section name="dynamiccontrols">
-  <section name="title">
-    <attstr name="type" val="label"/>
-    <attnum name="maxlen" val="40"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  <section name="subtitle">
-    <attstr name="type" val="label"/>
-    <attnum name="maxlen" val="40"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="380"/>
-    <attnum name="y" val="420"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="small"/>
-    <attnum name="maxlen" val="64"/>
-  </section>
-</section>
-  
-<section name="staticcontrols">
-  <section name="1">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="380"/>
-    <attnum name="width" val="170"/>
-    <attnum name="height" val="95"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>	
+  <section name="properties">
 
-</section>
+    <!-- Number of lines in the results list -->
+    <attnum name="nMaxResultLines" val="21"/>
+
+    <!-- Y coordinate of the top line of the list,
+         and number of pixels separating the lines -->
+    <attnum name="yTopLine" val="400"/>
+    <attnum name="yLineShift" val="18"/>
+
+  </section>
+
+  <section name="templatecontrols">
+
+    <!-- Each column of each line of the results list -->
+    <section name="Line">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="120"/>
+      <attnum name="x" val="20"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+
+  </section>
+
+  <section name="dynamiccontrols">
+
+	<section name="Title">
+	  <attstr name="type" val="label"/>
+	  <attnum name="maxlen" val="40"/>
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="270"/>
+	  <attnum name="y" val="440"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="alignH" val="left"/>
+	  <attstr name="font" val="medium"/>
+	</section>
+	<section name="SubTitle">
+	  <attstr name="type" val="label"/>
+	  <attnum name="maxlen" val="64"/>
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="380"/>
+	  <attnum name="y" val="420"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="alignH" val="center"/>
+	  <attstr name="font" val="small"/>
+	</section>
+  </section>
+  
+  <section name="staticcontrols">
+
+	<section name="1">
+	  <attstr name="type" val="staticimage"/>
+	  <attnum name="x" val="-10"/>
+	  <attnum name="y" val="380"/>
+	  <attnum name="width" val="170"/>
+	  <attnum name="height" val="95"/>
+	  <attstr name="image" val="data/img/sd-logo.png"/>
+	</section>	
+
+  </section>
 
 </params>
