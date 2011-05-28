@@ -83,15 +83,14 @@
 
   <section name="dynamiccontrols">
 
-    <section name="RaceTitle">
+    <section name="SubTitle">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="64"/>
-      <attstr name="tip" val=""/>
-      <attstr name="alignH" val="center"/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="420"/>
+      <attstr name="alignH" val="left"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="430"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="large"/>
+      <attstr name="font" val="small"/>
     </section>
 
     <section name="NextPageArrow">
@@ -99,7 +98,7 @@
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>                
       <attstr name="text" val=""/>
-      <attstr name="tip" val="Next page"/>
+      <attstr name="tip" val="Next results page"/>
       <attnum name="x" val="540"/>
       <attnum name="y" val="40"/>
       <attstr name="disabledimage" val="data/img/arrow-down-disabled.png"/>
@@ -113,7 +112,7 @@
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>    
       <attstr name="text" val=""/>
-      <attstr name="tip" val="Previous page"/>
+      <attstr name="tip" val="Previous results page"/>
       <attnum name="x" val="80"/>
       <attnum name="y" val="40"/>
       <attstr name="disabledimage" val="data/img/arrow-up-disabled.png"/>
@@ -162,11 +161,11 @@
     <section name="1">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Qualification Results"/>
-      <attstr name="alignH" val="center"/>
-      <attnum name="x" val="320"/>
+      <attstr name="alignH" val="left"/>
+      <attnum name="x" val="270"/>
       <attnum name="y" val="450"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="big"/>
+      <attstr name="font" val="medium"/>
     </section>
 
     <section name="2">

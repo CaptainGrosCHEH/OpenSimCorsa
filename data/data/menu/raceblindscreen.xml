@@ -33,6 +33,10 @@
     <attnum name="yTopLine" val="400"/>
     <attnum name="yLineShift" val="18"/>
 
+    <!-- Color list for the result lines (Only 2 supported by the code as for now) -->
+    <attstr name="lineColorNormal" val="0xFFFFFF"/> <!-- White = normal result -->
+    <attstr name="lineColorHighlighted" val="0xFF0000"/> <!-- Red = highlighted result -->
+
   </section>
 
   <section name="templatecontrols">
@@ -56,7 +60,7 @@
 	  <attnum name="maxlen" val="40"/>
 	  <attstr name="tip" val=""/>
 	  <attnum name="x" val="270"/>
-	  <attnum name="y" val="440"/>
+	  <attnum name="y" val="450"/>
 	  <attstr name="color" val="0xFFFFFF"/>
 	  <attstr name="alignH" val="left"/>
 	  <attstr name="font" val="medium"/>
@@ -65,10 +69,10 @@
 	  <attstr name="type" val="label"/>
 	  <attnum name="maxlen" val="64"/>
 	  <attstr name="tip" val=""/>
-	  <attnum name="x" val="380"/>
-	  <attnum name="y" val="420"/>
+	  <attnum name="x" val="270"/>
+	  <attnum name="y" val="430"/>
 	  <attstr name="color" val="0xFFFFFF"/>
-	  <attstr name="alignH" val="center"/>
+	  <attstr name="alignH" val="left"/>
 	  <attstr name="font" val="small"/>
 	</section>
   </section>

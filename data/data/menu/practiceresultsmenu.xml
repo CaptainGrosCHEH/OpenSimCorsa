@@ -49,7 +49,7 @@
     </section>
     <section name="LapTime">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="10"/>
+      <attnum name="maxlen" val="15"/>
       <attstr name="tip" val="Lap time"/>
       <attnum name="x" val="140"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -58,7 +58,7 @@
     </section>
     <section name="BestTime">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="10"/>
+      <attnum name="maxlen" val="15"/>
       <attstr name="tip" val="Best lap time so far"/>
       <attnum name="x" val="210"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -106,12 +106,12 @@
       <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium"/>
     </section>
-    <section name="PlayerTitle">
+    <section name="SubTitle">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="64"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="270"/>
-      <attnum name="y" val="420"/>
+      <attnum name="y" val="430"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="Left"/>
       <attstr name="font" val="small"/>

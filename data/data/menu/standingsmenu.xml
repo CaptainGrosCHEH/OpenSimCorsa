@@ -72,7 +72,7 @@
     </section>
     <section name="Points">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="15"/>
+      <attnum name="maxlen" val="6"/>
       <attnum name="x" val="560"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="right"/>
@@ -83,15 +83,15 @@
 
   <section name="dynamiccontrols">
 
-    <section name="RaceTitle">
+    <section name="Title">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="40"/>
       <attstr name="tip" val=""/>
-      <attnum name="x" val="320"/>
-      <attnum name="y" val="420"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="430"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
-      <attstr name="font" val ="large"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium"/>
     </section>
 
     <section name="NextPageArrow">

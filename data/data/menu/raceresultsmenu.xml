@@ -135,15 +135,15 @@
 
   <section name="dynamiccontrols">
 
-    <section name="RaceTitle">
+    <section name="SubTitle">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="40"/>
       <attstr name="tip" val=""/>
       <attstr name="alignH" val="left"/>
-      <attnum name="x" val="250"/>
-      <attnum name="y" val="420"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="430"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
+      <attstr name="font" val="small"/>
     </section>
     <section name="NextPageArrow">
       <attstr name="type" val="imagebutton"/>
@@ -213,10 +213,10 @@
     <section name="1">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Race Results"/>
-      <attnum name="x" val="320"/>
+      <attnum name="x" val="270"/>
       <attnum name="y" val="450"/>
-      <attstr name="font" val="big"/>
-      <attstr name="alignH" val="center"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="alignH" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="2">
