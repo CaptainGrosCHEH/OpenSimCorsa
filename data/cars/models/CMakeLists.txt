@@ -74,8 +74,6 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 
 	ADD_SUBDIRECTORY(lancer09-wr)
 
-	ADD_SUBDIRECTORY(gtc-aichi-aidoru)
-
 	ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
 
 ENDIF()
