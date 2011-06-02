@@ -25,27 +25,27 @@
 
   <section name="properties">
 
-    <!-- Number of lines in the results list -->
-    <attnum name="nMaxResultLines" val="21"/>
+    <!-- Number of rows in the results table -->
+    <attnum name="nMaxResultRows" val="20"/>
 
-    <!-- Y coordinate of the top line of the list,
-         and number of pixels separating the lines -->
-    <attnum name="yTopLine" val="400"/>
-    <attnum name="yLineShift" val="18"/>
+    <!-- Y coordinate of the top row of the table,
+         and number of pixels separating the rows -->
+    <attnum name="yTopRow" val="380"/>
+    <attnum name="yRowShift" val="18"/>
 
-    <!-- Color list for the result lines (Only 2 supported by the code as for now) -->
-    <attstr name="lineColorNormal" val="0xFFFFFF"/> <!-- White = normal result -->
-    <attstr name="lineColorHighlighted" val="0xFF0000"/> <!-- Red = highlighted result -->
+    <!-- Color list for the result rows (Only 2 supported by the code as for now) -->
+    <attstr name="rowColorNormal" val="0xFFFFFF"/> <!-- White = normal result -->
+    <attstr name="rowColorHighlighted" val="0xFF0000"/> <!-- Red = highlighted result -->
 
   </section>
 
   <section name="templatecontrols">
 
-    <!-- Each column of each line of the results list -->
-    <section name="Line">
+    <!-- Each column of each row of the results list -->
+    <section name="Row">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="120"/>
-      <attnum name="x" val="20"/>
+      <attnum name="maxlen" val="80"/>
+      <attnum name="x" val="120"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
@@ -55,38 +55,49 @@
 
   <section name="dynamiccontrols">
 
-	<section name="Title">
-	  <attstr name="type" val="label"/>
-	  <attnum name="maxlen" val="40"/>
-	  <attstr name="tip" val=""/>
-	  <attnum name="x" val="270"/>
-	  <attnum name="y" val="450"/>
-	  <attstr name="color" val="0xFFFFFF"/>
-	  <attstr name="alignH" val="left"/>
-	  <attstr name="font" val="medium"/>
-	</section>
-	<section name="SubTitle">
-	  <attstr name="type" val="label"/>
-	  <attnum name="maxlen" val="64"/>
-	  <attstr name="tip" val=""/>
-	  <attnum name="x" val="270"/>
-	  <attnum name="y" val="430"/>
-	  <attstr name="color" val="0xFFFFFF"/>
-	  <attstr name="alignH" val="left"/>
-	  <attstr name="font" val="small"/>
-	</section>
+    <section name="Title">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Results"/>
+      <attnum name="maxlen" val="40"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="450"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="SubTitle">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="64"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="430"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="small"/>
+    </section>
+    <section name="Header">
+      <attstr name="type" val="label"/>
+      <attnum name="maxlen" val="80"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="120"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFF00FF"/>
+      <attstr name="alignH" val="left"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
   </section>
   
   <section name="staticcontrols">
 
-	<section name="1">
-	  <attstr name="type" val="staticimage"/>
-	  <attnum name="x" val="-10"/>
-	  <attnum name="y" val="380"/>
-	  <attnum name="width" val="170"/>
-	  <attnum name="height" val="95"/>
-	  <attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
+    <section name="1">
+      <attstr name="type" val="staticimage"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="380"/>
+      <attnum name="width" val="170"/>
+      <attnum name="height" val="95"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>	
 
   </section>
 

@@ -41,7 +41,6 @@
     <section name="LapNumber">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="5"/>
-      <attstr name="tip" val="Number of the lap"/>
       <attnum name="x" val="120"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
@@ -50,7 +49,6 @@
     <section name="LapTime">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="15"/>
-      <attstr name="tip" val="Lap time"/>
       <attnum name="x" val="140"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="left"/>
@@ -59,7 +57,6 @@
     <section name="BestTime">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="15"/>
-      <attstr name="tip" val="Best lap time so far"/>
       <attnum name="x" val="210"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="left"/>
@@ -68,7 +65,6 @@
     <section name="TopSpeed">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="4"/>
-      <attstr name="tip" val="Top speed in this lap"/>
       <attnum name="x" val="330"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
@@ -77,7 +73,6 @@
     <section name="MinSpeed">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="4"/>
-      <attstr name="tip" val="Minimum speed in this lap"/>
       <attnum name="x" val="400"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
@@ -86,7 +81,6 @@
     <section name="Damages">
       <attstr name="type" val="label"/>
       <attnum name="maxlen" val="15"/>
-      <attstr name="tip" val="Damages in this lap (total)"/>
       <attnum name="x" val="490"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="alignH" val="center"/>
@@ -118,7 +112,7 @@
     </section>
 
     <!-- Navigation buttons -->
-    <section name="nextpagearrow">
+    <section name="NextPageArrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>                
@@ -132,7 +126,7 @@
       <attstr name="pushedimage" val="data/img/arrow-down-pushed.png"/>
       <attstr name="alignH" val="right"/>
     </section>
-    <section name="previouspagearrow">
+    <section name="PreviousPageArrow">
       <attstr name="type" val="imagebutton"/>
       <attnum name="width" val="32"/>
       <attnum name="height" val="32"/>    
@@ -147,7 +141,7 @@
       <attstr name="alignH" val="left"/>
     </section>
 
-    <section name="continuebutton">
+    <section name="ContinueButton">
       <attstr name="type" val="textbutton"/>
       <attstr name="showbox" val="no"/>            
       <attstr name="text" val="Continue"/>
@@ -165,7 +159,7 @@
       <attnum name="width" val="150"/>
     </section>
 <!-- 
-    <section name="savebutton">
+    <section name="SaveButton">
       <attstr name="type" val="textbutton"/>
       <attstr name="showbox" val="no"/>            
       <attstr name="text" val="Save"/>
@@ -250,7 +244,7 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Damages"/>
-      <attstr name="tip" val="Total damages (Damages in this lap)"/>
+      <attstr name="tip" val="Damages in this lap (total so far)"/>
       <attnum name="x" val="490"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
