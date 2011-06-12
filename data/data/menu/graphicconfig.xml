@@ -93,14 +93,14 @@
   <section name="skydomedistlabel">
     <attstr name="type" val="label"/>
     <attnum name="maxlen" val="8"/>
-    <attstr name="tip" val="Distance to the sky dome (meters, 0 means static sky)"/>
+    <attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static textured background)"/>
     <attnum name="x" val="465"/>
     <attnum name="y" val="240"/>
     <attstr name="color" val="0xFFFFFF"/>
     <attstr name="alignH" val="center"/>
     <attstr name="font" val="medium"/>
   </section>
-  <section name="dynamictimeleftarrow">
+  <section name="dynamicskydomeleftarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
@@ -115,7 +115,7 @@
     <attnum name="width" val="24"/>
     <attnum name="height" val="24"/>
   </section>
-  <section name="dynamictimerightarrow">
+  <section name="dynamicskydomerightarrow">
     <attstr name="type" val="imagebutton"/>
     <attnum name="width" val="32"/>
     <attnum name="height" val="32"/>
@@ -130,10 +130,10 @@
     <attnum name="width" val="24"/>
     <attnum name="height" val="24"/>
   </section>
-  <section name="dynamictimelabel">
+  <section name="dynamicskydomelabel">
     <attstr name="type" val="label"/>
     <attnum name="maxlen" val="10"/>
-    <attstr name="tip" val="Dynamic time during the races (sun, moon, stars ... move)"/>
+    <attstr name="tip" val="Dynamic sky dome during the races (sun, moon, stars ... move)"/>
     <attnum name="x" val="465"/>
     <attnum name="y" val="210"/>
     <attstr name="color" val="0xFFFFFF"/>
@@ -279,7 +279,7 @@
     <attstr name="type" val="label"/>
     <attnum name="x" val="100"/>
     <attnum name="y" val="210"/>
-    <attstr name="text" val="Dynamic time:"/>
+    <attstr name="text" val="Dynamic sky dome:"/>
     <attstr name="alignH" val="left"/>
     <attstr name="font" val="medium"/>
   </section>
