@@ -528,6 +528,30 @@
     <attstr name="pushedcolor" val="0xE61933"/>
   </section>
 
+  <section name="left glance">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="164"/>
+    <attstr name="text" val="Left glance"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="font" val="medium"/>
+  </section>
+
+  <section name="left glance button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val="Click into for setup"/>
+    <attnum name="x" val="530"/>
+    <attnum name="y" val="164"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name="font" val="small"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>
+  </section>
+
   <section name="ebrake cmd">
     <attstr name="type" val="label"/>
     <attnum name="x" val="20"/>
@@ -543,6 +567,30 @@
     <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
     <attstr name="tip" val="Click into for setup"/>
     <attnum name="x" val="220"/>
+    <attnum name="y" val="137"/>
+    <attstr name="alignH" val="center"/>
+    <attnum name="width" val="140"/>
+    <attstr name="font" val="small"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focuscolor" val="0XFFCC00"/>
+    <attstr name="pushedcolor" val="0xE61933"/>
+  </section>
+
+  <section name="right glance">
+    <attstr name="type" val="label"/>
+    <attnum name="x" val="320"/>
+    <attnum name="y" val="137"/>
+    <attstr name="text" val="Right glance"/>
+    <attstr name="alignH" val="left"/>
+    <attstr name="font" val="medium"/>
+  </section>
+
+  <section name="right glance button">
+    <attstr name="type" val="textbutton"/>
+    <attstr name="showbox" val="no"/>
+    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+    <attstr name="tip" val="Click into for setup"/>
+    <attnum name="x" val="530"/>
     <attnum name="y" val="137"/>
     <attstr name="alignH" val="center"/>
     <attnum name="width" val="140"/>
