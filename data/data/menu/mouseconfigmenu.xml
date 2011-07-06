@@ -34,13 +34,41 @@
 		<attstr name="font" val="small"/>
 		<attnum name="maxlen" val="60"/>
 	</section>
+	<section name="cancelbutton">
+		<attstr name="type" val="textbutton"/>
+        	<attstr name="showbox" val="no"/>
+		<attstr name="text" val="Cancel"/>
+		<attstr name="tip" val="Cancel and return to previous page."/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="240"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
+		<attstr name="pushedcolor" val="0xE61933"/>
+		<attstr name="font" val="medium"/>
+		<attnum name="width" val="150"/>
+	</section>
 	<section name="nextbutton">
 		<attstr name="type" val="textbutton"/>
     		<attstr name="showbox" val="no"/>
 		<attstr name="text" val="Next"/>
 		<attstr name="tip" val="Calibrate next device or return to control config."/>
 		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="160"/>
+		<attnum name="x" val="360"/>
+		<attnum name="y" val="40"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focuscolor" val="0XFFCC00"/>
+		<attstr name="pushedcolor" val="0xE61933"/>
+		<attstr name="font" val="medium"/>
+		<attnum name="width" val="150"/>
+	</section>
+	<section name="donebutton">
+		<attstr name="type" val="textbutton"/>
+        	<attstr name="showbox" val="no"/>
+		<attstr name="text" val="Done"/>
+		<attstr name="tip" val="Done, return to control config."/>
+		<attstr name="alignH" val="center"/>
+		<attnum name="x" val="360"/>
 		<attnum name="y" val="40"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focuscolor" val="0XFFCC00"/>
