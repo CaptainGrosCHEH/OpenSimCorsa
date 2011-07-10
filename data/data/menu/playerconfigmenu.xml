@@ -22,369 +22,353 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
 <params name="playerconfigmenu">
-	
-	<section name="staticcontrols">
-		<!-- Background -->
-		<section name="1">
-			<attstr name="type" val="backgroundimage"/>
-			<attstr name="image" val="data/img/splash-playerconf.jpg"/>
-		</section>
-		<!-- Logo -->
-		<section name="2">
-			<attstr name="type" val="staticimage"/>
-			<attnum name="x" val="-10"/>
-			<attnum name="y" val="360"/>
-			<attnum name="width" val="200"/>
-			<attnum name="height" val="120"/>
-			<attstr name="image" val="data/img/sd-logo.png"/>
-		</section>
-		<section name="3">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Name:"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="20"/>
-			<attnum name="y" val="370"/>
-			<attstr name="color" val="0xFFFFFF"/>
-		</section>
-		<section name="4">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Level:"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="20"/>
-			<attnum name="y" val="340"/>
-			<attstr name="color" val="0xFFFFFF"/>
-		</section>
-		<section name="5">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Race number?:"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="20"/>
-			<attnum name="y" val="310"/>
-			<attstr name="color" val="0xFFFFFF"/>
-		</section>
-		<section name="6">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Pit stops?:"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="20"/>
-			<attnum name="y" val="280"/>
-			<attstr name="color" val="0xFFFFFF"/>
-		</section>
-		<section name="7">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Gear change:"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="20"/>
-			<attnum name="y" val="250"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="color" val="0xFFFFFF"/>
-		</section>
-		<section name="8">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Available players:"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="400"/>
-			<attnum name="y" val="400"/>
-			<attstr name="color" val="0xFFFFFF"/>
-		</section>
-		<section name="9">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Player Configuration"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="x" val="270"/>
-			<attnum name="y" val="440"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="alignH" val="left"/> 
-		</section>
+  
+  <section name="dynamic controls">
 
-	</section>
+    <!-- Player's name editbox -->
+    <section name="nameedit">
+      <attstr name="type" val="edit box"/>
+      <attnum name="max len" val="16"/>
+      <attnum name="x" val="180"/>
+      <attnum name="y" val="370"/>
+      <attnum name="width" val="180"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <!-- Skill level chooser left/right buttons -->
+    <section name="skillleftarrow">
+      <attstr name="type" val="image button"/>
+      <attnum name="width" val="14"/>
+      <attnum name="height" val="20"/>
+      <attnum name="x" val="170"/>
+      <attnum name="y" val="340"/>
+      <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-left.png"/>
+      <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
+    </section>
+    <section name="skillrightarrow">
+      <attstr name="type" val="image button"/>
+      <attnum name="width" val="14"/>
+      <attnum name="height" val="20"/>
+      <attnum name="x" val="355"/>
+      <attnum name="y" val="340"/>
+      <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-right.png"/>
+      <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
+    </section>
+    
+    <!-- Skill level name showing (rookie, amateur, semi-pro, pro) -->
+    <section name="skilltext">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="10"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="185"/>
+      <attnum name="y" val="340"/>
+      <attnum name="width" val="170"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <!-- Gear shifting mode chooser left/right buttons -->
+    <section name="gearleftarrow">
+      <attstr name="type" val="image button"/>
+      <attnum name="width" val="14"/>
+      <attnum name="height" val="20"/>
+      <attnum name="x" val="170"/>
+      <attnum name="y" val="310"/>
+      <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-left.png"/>
+      <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
+    </section>
+    <section name="gearrightarrow">
+      <attstr name="type" val="image button"/>
+      <attnum name="width" val="14"/>
+      <attnum name="height" val="20"/>
+      <attnum name="x" val="355"/>
+      <attnum name="y" val="310"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-right.png"/>
+      <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
+    </section>
+    
+    <!-- Gear shifting mode showing (auto, sequential, grid) -->
+    <section name="geartext">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="15"/>
+      <attnum name="x" val="185"/>
+      <attnum name="y" val="310"/>
+      <attnum name="width" val="170"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
 
-	<section name="dynamiccontrols">
+    <!-- Autoreverse label, only shown when gear type is ''auto' -->
+    <section name="autoreversetext">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Auto reverse:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="280"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
 
-		<!-- New player button -->
-		<section name="new">
-			<attstr name="type" val="textbutton"/>
-			<attstr name="showbox" val="no"/>
-			<attstr name="text" val="New"/>
-			<attstr name="tip" val="Create a new player"/>
-			<attnum name="x" val="480"/>
-			<attnum name="y" val="215"/>
-			<attnum name="width" val="80"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFCC00"/>
-			<attstr name="pushedcolor" val="0xE61933"/>
-		</section>
-		
-		<!-- Copy player button -->
-		<section name="copy">
-			<attstr name="type" val="textbutton"/>
-			<attstr name="showbox" val="no"/>
-			<attstr name="text" val="Copy"/>
-			<attstr name="tip" val="Copy the selected player"/>
-			<attnum name="x" val="480"/>
-			<attnum name="y" val="185"/>
-			<attnum name="width" val="80"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFCC00"/>
-			<attstr name="pushedcolor" val="0xE61933"/>
-		</section>
-		
-		<!-- Delete player button -->
-		<section name="delete">
-			<attstr name="type" val="textbutton"/>
-			<attstr name="showbox" val="no"/>
-			<attstr name="text" val="Delete"/>
-			<attstr name="tip" val="Delete the selected player"/>
-			<attnum name="x" val="480"/>
-			<attnum name="y" val="155"/>
-			<attnum name="width" val="80"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFCC00"/>
-			<attstr name="pushedcolor" val="0xE61933"/>
-		</section>
-		
-		<!-- Player controls button -->
-		<section name="controls">
-			<attstr name="type" val="textbutton"/>
-			<attstr name="showbox" val="no"/>
-			<attstr name="text" val="Controls"/>
-			<attstr name="tip" val="Configure the selected player controls"/>
-			<attnum name="x" val="480"/>
-			<attnum name="y" val="95"/>
-			<attnum name="width" val="80"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFCC00"/>
-			<attstr name="pushedcolor" val="0xE61933"/>
-		</section>
-		
-		<!-- Accept button -->
-		<section name="accept">
-			<attstr name="type" val="textbutton"/>
-			<attstr name="showbox" val="no"/>
-			<attstr name="text" val="Accept"/>
-			<attstr name="tip" val="Apply changes"/>
-			<attstr name="alignH" val="center"/>
-			<attnum name="x" val="210"/>
-			<attnum name="y" val="40"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFCC00"/>
-			<attstr name="pushedcolor" val="0xE61933"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="width" val="150"/>
-		</section>
-		
-		<!-- Cancel button -->
-		<section name="cancel">
-			<attstr name="type" val="textbutton"/>
-			<attstr name="showbox" val="no"/>
-			<attstr name="text" val="Cancel"/>
-			<attstr name="tip" val="Cancel changes"/>
-			<attstr name="alignH" val="center"/>
-			<attnum name="x" val="430"/>
-			<attnum name="y" val="40"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="focuscolor" val="0XFFCC00"/>
-			<attstr name="pushedcolor" val="0xE61933"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="width" val="150"/>
-		</section>
-		
-		<!-- Player's name editbox -->
-		<section name="nameedit">
-			<attstr name="type" val="editbox"/>
-			<attstr name="text" val=""/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="180"/>
-			<attnum name="y" val="370"/>
-			<attnum name="maxlen" val="16"/>
-			<attnum name="width" val="180"/>
-			<attstr name="font" val="medium"/>
-		</section>
-		
-		<!-- Race number editbox -->
-		<section name="racenumedit">
-			<attstr name="type" val="editbox"/>
-			<attstr name="text" val=""/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="180"/>
-			<attnum name="y" val="310"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="maxlen" val="2"/>
-			<attnum name="width" val="30"/>
-		</section>
-		
-		<!-- Player scrolling list -->
-		<section name="playerscrolllist">
-			<attstr name="type" val="scrolllist"/>
-			<attnum name="x" val="396"/>
-			<attnum name="y" val="250"/>
-			<attnum name="width" val="200"/>
-			<attnum name="height" val="144"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="font" val="small"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="selectcolor" val="0xFF0000"/>
-			<attstr name="scrollbarposition" val="right"/>
-		</section>
-		
-		<!-- Level chooser left/right buttons -->
-		<section name="levelleftarrow">
-			<attstr name="type" val="imagebutton"/>
-			<attnum name="width" val="32"/>
-			<attnum name="height" val="32"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="170"/>
-			<attnum name="y" val="335"/>
-			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-			<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-			<attstr name="alignH" val="left"/>
-		</section>
-		<section name="levelrightarrow">
-			<attstr name="type" val="imagebutton"/>
-			<attnum name="width" val="32"/>
-			<attnum name="height" val="32"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="370"/>
-			<attnum name="y" val="335"/>
-			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-			<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-			<attstr name="alignH" val="right"/>
-		</section>
-		
-		<!-- Level name showing (rookie, amateur, semi-pro, pro) -->
-		<section name="skillstext">
-			<attstr name="type" val="label"/>
-			<attnum name="maxlen" val="10"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="260"/>
-			<attnum name="y" val="340"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="alignH" val="center"/>
-			<attstr name="font" val="medium"/>
-		</section>
-		
-		<!-- Pit stop editbox -->
-		<section name="pitstopedit">
-			<attstr name="type" val="editbox"/>
-			<attstr name="text" val=""/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="180"/>
-			<attnum name="y" val="280"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="font" val="medium"/>
-			<attnum name="maxlen" val="2"/>
-			<attnum name="width" val="30"/>
-		</section>
-		
-		<!-- Gear type chooser left/right buttons -->
-		<section name="gearleftarrow">
-			<attstr name="type" val="imagebutton"/>
-			<attnum name="width" val="32"/>
-			<attnum name="height" val="32"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="170"/>
-			<attnum name="y" val="245"/>
-			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-			<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-			<attstr name="alignH" val="left"/>
-		</section>
-		<section name="gearrightarrow">
-			<attstr name="type" val="imagebutton"/>
-			<attnum name="width" val="32"/>
-			<attnum name="height" val="32"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="370"/>
-			<attnum name="y" val="245"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-			<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-			<attstr name="alignH" val="right"/>
-		</section>
-		
-		<!-- Gear type showing (auto, sequential, grid) -->
-		<section name="geartext">
-			<attstr name="type" val="label"/>
-			<attnum name="maxlen" val="15"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="260"/>
-			<attnum name="y" val="250"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="alignH" val="center"/>
-			<attstr name="font" val="medium"/>
-		</section>
+    <!-- Autoreverse chooser left/right buttons -->
+    <section name="autoleftarrow">
+      <attstr name="type" val="image button"/>
+      <attnum name="width" val="14"/>
+      <attnum name="height" val="20"/>
+      <attnum name="x" val="170"/>
+      <attnum name="y" val="280"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-left.png"/>
+      <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
+    </section>
+    <section name="autorightarrow">
+      <attstr name="type" val="image button"/>
+      <attnum name="width" val="14"/>
+      <attnum name="height" val="20"/>
+      <attnum name="x" val="355"/>
+      <attnum name="y" val="280"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-right.png"/>
+      <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
+    </section>
+    
+    <!-- Autoreverse on/off display -->
+    <section name="autotext">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="10"/>
+      <attnum name="x" val="185"/>
+      <attnum name="y" val="280"/>
+      <attnum name="width" val="170"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <!-- Race number editbox -->
+    <section name="racenumedit">
+      <attstr name="type" val="edit box"/>
+      <attnum name="max len" val="2"/>
+      <attnum name="x" val="180"/>
+      <attnum name="y" val="250"/>
+      <attnum name="width" val="60"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <!-- Pit stop editbox -->
+    <section name="pitstopedit">
+      <attstr name="type" val="edit box"/>
+      <attnum name="max len" val="2"/>
+      <attnum name="x" val="180"/>
+      <attnum name="y" val="220"/>
+      <attnum name="width" val="60"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <!-- Players scroll-list -->
+    <section name="playerscrolllist">
+      <attstr name="type" val="scroll list"/>
+      <attnum name="x" val="396"/>
+      <attnum name="y" val="250"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="144"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="selected color" val="0xFF0000"/>
+      <attstr name="scrollbar pos" val="right"/>
+    </section>
+    
+    <!-- New player button -->
+    <section name="new">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="New"/>
+      <attstr name="tip" val="Create a new player"/>
+      <attnum name="x" val="480"/>
+      <attnum name="y" val="215"/>
+      <attnum name="width" val="80"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+    
+    <!-- Copy player button -->
+    <section name="copy">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Copy"/>
+      <attstr name="tip" val="Copy the selected player"/>
+      <attnum name="x" val="480"/>
+      <attnum name="y" val="185"/>
+      <attnum name="width" val="80"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+    
+    <!-- Delete player button -->
+    <section name="delete">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Delete"/>
+      <attstr name="tip" val="Delete the selected player"/>
+      <attnum name="x" val="480"/>
+      <attnum name="y" val="155"/>
+      <attnum name="width" val="80"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+    
+    <!-- Player controls button -->
+    <section name="controls">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Controls"/>
+      <attstr name="tip" val="Configure the selected player controls"/>
+      <attnum name="x" val="480"/>
+      <attnum name="y" val="95"/>
+      <attnum name="width" val="80"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+    
+    <!-- Accept button -->
+    <section name="accept">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Accept"/>
+      <attstr name="tip" val="Apply changes"/>
+      <attnum name="x" val="140"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <!-- Cancel button -->
+    <section name="cancel">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Cancel"/>
+      <attstr name="tip" val="Cancel changes"/>
+      <attnum name="x" val="360"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+  </section>
 
-		<!-- Autoreverse label, only shown when gear type is ''auto' -->
-		<section name="autoreversetext">
-			<attstr name="type" val="label"/>
-			<attstr name="text" val="Auto reverse:"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="20"/>
-			<attnum name="y" val="220"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="font" val="medium"/>
-		</section>
+  <section name="static controls">
 
-		<!-- Autoreverse chooser left/right buttons -->
-		<section name="autoleftarrow">
-			<attstr name="type" val="imagebutton"/>
-			<attnum name="width" val="32"/>
-			<attnum name="height" val="32"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="170"/>
-			<attnum name="y" val="215"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="alignH" val="left"/>
-			<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-			<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-			<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-			<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-		</section>
-		<section name="autorightarrow">
-			<attstr name="type" val="imagebutton"/>
-			<attnum name="width" val="32"/>
-			<attnum name="height" val="32"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="370"/>
-			<attnum name="y" val="215"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="alignH" val="right"/>
-			<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-			<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-			<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-			<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-		</section>
-		
-		<!-- Autoreverse on/off display -->
-		<section name="autotext">
-			<attstr name="type" val="label"/>
-			<attnum name="maxlen" val="10"/>
-			<attstr name="tip" val=""/>
-			<attnum name="x" val="260"/>
-			<attnum name="y" val="220"/>
-			<attstr name="color" val="0xFFFFFF"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="alignH" val="center"/>
-		</section>
-		
-	</section>
+    <!-- Background -->
+    <section name="1">
+      <attstr name="type" val="background image"/>
+      <attstr name="image" val="data/img/splash-playerconf.jpg"/>
+    </section>
+
+    <!-- Logo -->
+    <section name="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="360"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="120"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>
+
+    <section name="3">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Name:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="370"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="4">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Skill level:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="340"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="5">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Gear change:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="310"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="6">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Races:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="250"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="7">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Pit stops:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="220"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="8">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Available players:"/>
+      <attnum name="x" val="400"/>
+      <attnum name="y" val="400"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="9">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Player Configuration"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+  </section>
 
 </params>

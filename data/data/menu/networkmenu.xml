@@ -23,80 +23,81 @@
 
 <params name="networkmenu">	
 
-<section name="dynamiccontrols">
+  <section name="dynamic controls">
 
-  <section name="TitleLabel">
-    <attstr name="type" val="label"/>                              
-    <attnum name="maxlen" val="45"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
+    <section name="TitleLabel">
+      <attstr name="type" val="label"/>                              
+      <attnum name="max len" val="45"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="HostButton">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Host on-line race"/>
+      <attstr name="tip" val="Host an on-line race (as a server)"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="340"/>
+      <attnum name="width" val="250"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="large"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="show box" val="no"/>
+    </section>
+
+    <section name="JoinButton">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Join on-line race"/>
+      <attstr name="tip" val="Join an on-line race hosted by a remote server (as a client)"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="305"/>
+      <attnum name="width" val="250"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="large"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="show box" val="no"/>
+    </section>
+
+    <section name="BackButton">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Back"/>
+      <attstr name="tip" val="Return to previous menu"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="80"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="show box" val="no"/>
+    </section>
+
   </section>
 
-  <section name="HostButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Host on-line race"/>
-    <attstr name="tip" val="Host an on-line race (as a server)"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="380"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="width" val="100"/>
-    <attstr name="font" val="large"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xFF0000"/>
-    <attstr name="showbox" val="no"/>
+  <section name="static controls">
+
+    <section name="1">
+      <attstr name="type" val="background image"/>
+      <attstr name="image" val="data/img/splash-networkrace.jpg"/>
+    </section>
+
+    <section name="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="380"/>
+      <attnum name="width" val="170"/>
+      <attnum name="height" val="100"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>	
+
   </section>
-
-  <section name="JoinButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Join on-line race"/>
-    <attstr name="tip" val="Join an on-line race hosted by a remote server (as a client)"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="350"/>
-    <attstr name="alignH" val="left"/>
-    <attnum name="width" val="100"/>
-    <attstr name="font" val="large"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xFF0000"/>
-    <attstr name="showbox" val="no"/>
-  </section>
-
-  <section name="BackButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Back"/>
-    <attstr name="tip" val="Return to previous Menu"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="80"/>
-    <attstr name="font" val="medium"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xFF0000"/>
-    <attstr name="showbox" val="no"/>
-  </section>
-
-</section>
-
-<section name="staticcontrols">
-
-  <section name="1">
-     <attstr name="type" val="backgroundimage"/>
-     <attstr name="image" val="data/img/splash-networkrace.jpg"/>
-  </section>
-  <section name="2">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="380"/>
-    <attnum name="width" val="170"/>
-    <attnum name="height" val="100"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>	
-
-</section>
 
 </params>

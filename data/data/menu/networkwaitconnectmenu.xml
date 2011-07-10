@@ -23,31 +23,32 @@
 
 <params name="networkclientconnectmenu">	
 
-  <section name="dynamiccontrols">
+  <section name="dynamic controls">
 
   </section>
 
-  <section name="staticcontrols">
+  <section name="static controls">
 
     <section name="1">
-      <attstr name="type" val="backgroundimage"/>
+      <attstr name="type" val="background image"/>
       <attstr name="image" val="data/img/splash-networkwaitconnect.jpg"/>
     </section>
+
     <section name="2">
-      <attstr name="type" val="staticimage"/>
+      <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
       <attnum name="y" val="380"/>
       <attnum name="width" val="170"/>
       <attnum name="height" val="100"/>
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>	
+
     <section name="3">
       <attstr name="type" val="label"/>                              
       <attstr name="text" val="Trying to connect to server ..."/>
       <attnum name="x" val="220"/>
       <attnum name="y" val="350"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium"/>
     </section>
 

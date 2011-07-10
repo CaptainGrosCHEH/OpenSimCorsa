@@ -20,120 +20,117 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
 <params name="fileselectmenu" version="1.0">
-	
-<section name="dynamiccontrols">
+  
+  <section name="dynamic controls">
 
 	<section name="TitleLabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="(title)"/>
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="270"/>
-		<attnum name="y" val="440"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="left"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="maxlen" val="100"/>
+	  <attstr name="type" val="label"/>	  	  	  	  	  
+	  <attnum name="max len" val="100"/>
+	  <attnum name="x" val="270"/>
+	  <attnum name="y" val="440"/>
+	  <attstr name="h align" val="left"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="FilesScrollList">
-		<attstr name="type" val="scrolllist"/>	  	  	  	  
-		<attstr name="tip" val="List of available files"/>
-		<attnum name="x" val="100"/>
-		<attnum name="y" val="110"/>
-		<attnum name="width" val="440"/>
-		<attnum name="height" val="280"/>
-		<attstr name="alignH" val="right"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="selectcolor" val="0xFF0000"/>
-		<attstr name="scrollbarposition" val="right"/>
+	  <attstr name="type" val="scroll list"/>	  	  	  	  
+	  <attstr name="tip" val="List of available files"/>
+	  <attnum name="x" val="100"/>
+	  <attnum name="y" val="110"/>
+	  <attnum name="width" val="440"/>
+	  <attnum name="height" val="280"/>
+	  <attstr name="font" val="medium"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="selected color" val="0xFF0000"/>
+	  <attstr name="scrollbar pos" val="right"/>
 	</section>  
 
 	<section name="SelectedFileNameEdit">
-		<attstr name="type" val="editbox"/>	  	  	  	  	  
-		<attstr name="text" val=""/>
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="230"/>
-		<attnum name="y" val="80"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="left"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="maxlen" val="100"/>
+	  <attstr name="type" val="edit box"/>	  	  	  	  	  
+	  <attnum name="max len" val="100"/>
+	  <attnum name="x" val="210"/>
+	  <attnum name="y" val="80"/>
+	  <attnum name="width" val="330"/>
+	  <attstr name="h align" val="left"/>
+	  <attstr name="disabled color" val="0xC0FFFFFF"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="LoadButton">
-		<attstr name="type" val="textbutton"/>
-    	<attstr name="showbox" val="no"/>
-		<attstr name="text" val="Load"/>
-		<attstr name="tip" val="Load race from selected file"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="210"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFCC00"/>
-		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="width" val="150"/>
+	  <attstr name="type" val="text button"/>
+	  <attstr name="show box" val="no"/>
+	  <attstr name="text" val="Load"/>
+	  <attstr name="tip" val="Load race from selected file"/>
+	  <attnum name="x" val="140"/>
+	  <attnum name="y" val="40"/>
+	  <attnum name="width" val="150"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focused color" val="0xFFCC00"/>
+	  <attstr name="pushed color" val="0xE61933"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="SaveButton">
-		<attstr name="type" val="textbutton"/>
-    	<attstr name="showbox" val="no"/>
-		<attstr name="text" val="Save"/>
-		<attstr name="tip" val="Save race to selected file"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="210"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFCC00"/>
-		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="width" val="150"/>
+	  <attstr name="type" val="text button"/>
+	  <attstr name="show box" val="no"/>
+	  <attstr name="text" val="Save"/>
+	  <attstr name="tip" val="Save race to selected file"/>
+	  <attnum name="x" val="140"/>
+	  <attnum name="y" val="40"/>
+	  <attnum name="width" val="150"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focused color" val="0xFFCC00"/>
+	  <attstr name="pushed color" val="0xE61933"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="CancelButton">
-		<attstr name="type" val="textbutton"/>
-    	<attstr name="showbox" val="no"/>	  	  	  
-		<attstr name="text" val="Cancel"/>
-		<attstr name="tip" val="Cancel changes"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="430"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFCC00"/>
-		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="width" val="150"/>
+	  <attstr name="type" val="text button"/>
+	  <attstr name="show box" val="no"/>	  	  	  
+	  <attstr name="text" val="Cancel"/>
+	  <attstr name="tip" val="Cancel changes"/>
+	  <attnum name="x" val="360"/>
+	  <attnum name="y" val="40"/>
+	  <attnum name="width" val="150"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focused color" val="0xFFCC00"/>
+	  <attstr name="pushed color" val="0xE61933"/>
+	  <attstr name="font" val="medium"/>
 	</section>
-</section>
 
-<section name="staticcontrols">
+  </section>
+
+  <section name="static controls">
 
 	<section name="1">
-		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-filesel.jpg"/>
-	</section>	
-	<section name="2">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="360"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+	  <attstr name="type" val="background image"/>
+	  <attstr name="image" val="data/img/splash-filesel.jpg"/>
 	</section>
-	<section name="3">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attstr name="text" val="File name:"/>
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="100"/>
-		<attnum name="y" val="80"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="left"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="maxlen" val="100"/>
+	
+	<section name="2">
+	  <attstr name="type" val="static image"/>
+	  <attnum name="x" val="-10"/>
+	  <attnum name="y" val="360"/>
+	  <attnum name="width" val="200"/>
+	  <attnum name="height" val="120"/>
+	  <attstr name="image" val="data/img/sd-logo.png"/>
 	</section>
 
-</section>
+	<section name="3">
+	  <attstr name="type" val="label"/>	  	  	  	  	  
+	  <attstr name="text" val="Selection:"/>
+	  <attnum name="x" val="100"/>
+	  <attnum name="y" val="80"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="font" val="medium"/>
+	</section>
+
+  </section>
 
 </params>

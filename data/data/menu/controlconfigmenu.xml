@@ -20,716 +20,723 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
 <params name="controlconfigmenu" version="1.0">	
   
-<section name="dynamiccontrols">
-  <section name="left steer">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="380"/>
-    <attstr name="text" val="Left steer"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
+  <section name="dynamic controls">
+
+    <section name="left steer">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="380"/>
+      <attstr name="text" val="Left steer"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="left steer button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="380"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0XFFFFFF"/>    
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>   
+    </section>
+
+    <section name="reverse gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="380"/>
+      <attstr name="text" val="Reverse gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="reverse gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="380"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0XFFFFFF"/>    
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>   
+    </section>
+
+    <section name="right steer">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="353"/>
+      <attstr name="text" val="Right steer"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <section name="right steer button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="353"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0XFFFFFF"/>    
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>   
+    </section>
+
+
+    <section name="neutral gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="353"/>
+      <attstr name="text" val="Neutral gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <section name="neutral gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="353"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="hbox x">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="380"/>
+      <attstr name="text" val="HBox X"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="hbox x button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="380"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0XFFFFFF"/>    
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>   
+    </section>
+
+    <section name="hbox y">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="353"/>
+      <attstr name="text" val="HBox Y"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <section name="hbox y button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="353"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="throttle">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="326"/>
+      <attstr name="text" val="Throttle"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <section name="throttle button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="326"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>    
+    </section>
+
+    <section name="down shift">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="326"/>
+      <attstr name="text" val="Down shift"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="down shift button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="326"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="1st gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="326"/>
+      <attstr name="text" val="1st gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="1st gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="326"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="brake">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="299"/>
+      <attstr name="text" val="Brake"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="brake button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="299"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="up shift">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="299"/>
+      <attstr name="text" val="Up shift"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <section name="up shift button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="299"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="2nd gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="299"/>
+      <attstr name="text" val="2nd gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    
+    <section name="2nd gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="299"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="clutch">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="272"/>
+      <attstr name="text" val="Clutch"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="clutch button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="272"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>    
+    </section>
+
+    <section name="3rd gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="272"/>
+      <attstr name="text" val="3rd gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="3rd gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="272"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>    
+    </section>
+
+    <section name="ABS cmd">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="245"/>
+      <attstr name="text" val="ABS"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="ABS cmd button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="245"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="4th gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="245"/>
+      <attstr name="text" val="4th gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="4th gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="245"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>  
+    </section>
+
+    <section name="ASR cmd">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="218"/>
+      <attstr name="text" val="TCS"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="ASR cmd button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="218"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="5th gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="218"/>
+      <attstr name="text" val="5th gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="5th gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="218"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>    
+    </section>
+
+    <section name="Speed Limiter">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="191"/>
+      <attstr name="text" val="Speed limiter"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Speed Limiter button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="191"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="6th gear">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="191"/>
+      <attstr name="text" val="6th gear"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="6th gear button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="191"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>   
+    </section>
+
+    <section name="Light1 cmd">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="164"/>
+      <attstr name="text" val="Light"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Light1 cmd button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="164"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="left glance">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="164"/>
+      <attstr name="text" val="Left glance"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="left glance button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="164"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="ebrake cmd">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="137"/>
+      <attstr name="text" val="E-brake"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="ebrake cmd button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="137"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="right glance">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="137"/>
+      <attstr name="text" val="Right glance"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="right glance button">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+      <attstr name="tip" val="Click to configure"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="137"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="140"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <section name="Steer Sensitivity">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Steer sens."/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="80"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Steer Sensitivity Edit">
+      <attstr name="type" val="edit box"/>
+      <attstr name="text" val=""/>
+      <attnum name="max len" val="5"/>
+      <attstr name="tip" val="Configure steer sensitivity to steer command ]0 = none, any positive["/>
+      <attnum name="x" val="145"/>
+      <attnum name="y" val="80"/>
+      <attnum name="width" val="70"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Steer Speed Sensitivity">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Sp. sens."/>
+      <attnum name="x" val="230"/>
+      <attnum name="y" val="80"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Steer Speed Sensitivity Edit">
+      <attstr name="type" val="edit box"/>
+      <attstr name="text" val=""/>
+      <attnum name="max len" val="5"/>
+      <attstr name="tip" val="Configure steer sensitivity to car speed [0 = none, any positive["/>
+      <attnum name="x" val="340"/>
+      <attnum name="y" val="80"/>
+      <attnum name="width" val="70"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Steer Dead Zone">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Dead zone"/>
+      <attnum name="x" val="430"/>
+      <attnum name="y" val="80"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="Steer Dead Zone Edit">
+      <attstr name="type" val="edit box"/>
+      <attstr name="text" val=""/>
+      <attnum name="max len" val="5"/>
+      <attstr name="tip" val="Configure steer dead zone [0 = none, 1 = all["/>
+      <attnum name="x" val="545"/>
+      <attnum name="y" val="80"/>
+      <attnum name="width" val="70"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <!-- Save button -->
+    <section name="save">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Save"/>
+      <attstr name="tip" val="Apply changes"/>
+      <attnum name="x" val="110"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="100"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <!-- Calibrate button -->
+    <section name="calibrate">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Calibrate"/>
+      <attstr name="tip" val="Calibrate input device(s)"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="100"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+    </section>
+
+    <!-- Cancel button -->
+    <section name="cancel">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>                  
+      <attstr name="text" val="Cancel"/>
+      <attstr name="tip" val="Cancel changes"/>
+      <attnum name="x" val="430"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="100"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
   </section>
 
-  <section name="left steer button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="380"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0XFFFFFF"/>    
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>   
-  </section>
+  <section name="static controls">
 
-  <section name="reverse gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="380"/>
-    <attstr name="text" val="Reverse gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="reverse gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="380"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0XFFFFFF"/>    
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>   
-  </section>
-
-  <section name="right steer">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="353"/>
-    <attstr name="text" val="Right steer"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
+    <section name="1">
+      <attstr name="type" val="background image"/>
+      <attstr name="image" val="data/img/splash-controlconf.jpg"/>
+    </section>  
   
-  <section name="right steer button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="353"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0XFFFFFF"/>    
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>   
-  </section>
+    <section name="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="380"/>
+      <attnum name="width" val="170"/>
+      <attnum name="height" val="100"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section> 
+   
+    <section name="3">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="text" val="Control Configuration"/>
+      <attstr name="h align" val="left"/>    
+      <attstr name="font" val="medium"/>
+    </section>
 
-
-  <section name="neutral gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="353"/>
-    <attstr name="text" val="Neutral gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
   </section>
-  
-  <section name="neutral gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="353"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="hbox x">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="380"/>
-    <attstr name="text" val="HBox X"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="hbox x button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="380"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0XFFFFFF"/>    
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>   
-  </section>
-
-  <section name="hbox y">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="353"/>
-    <attstr name="text" val="HBox Y"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  
-  <section name="hbox y button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="353"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="throttle">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="326"/>
-    <attstr name="text" val="Throttle"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  
-  <section name="throttle button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="326"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>    
-  </section>
-
-  <section name="down shift">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="326"/>
-    <attstr name="text" val="Down shift"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="down shift button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="326"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="1st gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="326"/>
-    <attstr name="text" val="1st gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="1st gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="326"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="brake">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="299"/>
-    <attstr name="text" val="Brake"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="brake button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="299"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="up shift">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="299"/>
-    <attstr name="text" val="Up shift"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  
-  <section name="up shift button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="299"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="2nd gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="299"/>
-    <attstr name="text" val="2nd gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  
-  <section name="2nd gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="299"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="clutch">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="272"/>
-    <attstr name="text" val="Clutch"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="clutch button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="272"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>    
-  </section>
-
-  <section name="3rd gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="272"/>
-    <attstr name="text" val="3rd gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="3rd gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="272"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>    
-  </section>
-
-  <section name="ABS cmd">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="245"/>
-    <attstr name="text" val="ABS"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="ABS cmd button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="245"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="4th gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="245"/>
-    <attstr name="text" val="4th gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="4th gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="245"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>  
-  </section>
-
-  <section name="ASR cmd">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="218"/>
-    <attstr name="text" val="TCS"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="ASR cmd button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="218"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="5th gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="218"/>
-    <attstr name="text" val="5th gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="5th gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="218"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>    
-  </section>
-
-  <section name="Speed Limiter">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="191"/>
-    <attstr name="text" val="Speed limiter"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Speed Limiter button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="191"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="6th gear">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="191"/>
-    <attstr name="text" val="6th gear"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="6th gear button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="191"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>   
-  </section>
-
-  <section name="Light1 cmd">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="164"/>
-    <attstr name="text" val="Light"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Light1 cmd button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="164"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="left glance">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="164"/>
-    <attstr name="text" val="Left glance"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="left glance button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="164"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="ebrake cmd">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="137"/>
-    <attstr name="text" val="E-brake"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="ebrake cmd button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="220"/>
-    <attnum name="y" val="137"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="right glance">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="137"/>
-    <attstr name="text" val="Right glance"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="right glance button">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-    <attstr name="tip" val="Click into for setup"/>
-    <attnum name="x" val="530"/>
-    <attnum name="y" val="137"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="140"/>
-    <attstr name="font" val="small"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <section name="Steer Sensitivity">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="80"/>
-    <attstr name="text" val="Steer sens."/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Steer Sensitivity Edit">
-    <attstr name="type" val="editbox"/>
-    <attstr name="text" val=""/>
-    <attstr name="tip" val="Configure steer sensitivity to steer command ]0 = none, any positive["/>
-    <attnum name="x" val="150"/>
-    <attnum name="y" val="80"/>
-    <attnum name="maxlen" val="6"/>
-    <attnum name="width" val="60"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Steer Speed Sensitivity">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="230"/>
-    <attnum name="y" val="80"/>
-    <attstr name="text" val="Sp. sens."/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Steer Speed Sensitivity Edit">
-    <attstr name="type" val="editbox"/>
-    <attstr name="text" val=""/>
-    <attstr name="tip" val="Configure steer sensitivity to car speed [0 = none, any positive["/>
-    <attnum name="x" val="340"/>
-    <attnum name="y" val="80"/>
-    <attnum name="maxlen" val="6"/>
-    <attnum name="width" val="60"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Steer Dead Zone">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="430"/>
-    <attnum name="y" val="80"/>
-    <attstr name="text" val="Dead zone"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <section name="Steer Dead Zone Edit">
-    <attstr name="type" val="editbox"/>
-    <attstr name="text" val=""/>
-    <attstr name="tip" val="Configure steer dead zone [0 = none, 1 = all["/>
-    <attnum name="x" val="550"/>
-    <attnum name="y" val="80"/>
-    <attnum name="maxlen" val="6"/>
-    <attnum name="width" val="60"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-  <!-- Save button -->
-  <section name="save">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="Save"/>
-    <attstr name="tip" val="Apply changes"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="160"/>
-    <attnum name="y" val="40"/>
-    <attstr name="font" val="medium"/>
-    <attnum name="width" val="85"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <!-- Calibrate button -->
-  <section name="calibrate">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>
-    <attstr name="text" val="Calibrate"/>
-    <attstr name="tip" val="Calibrate input device(s)"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="40"/>
-    <attstr name="font" val="medium"/>
-    <attnum name="width" val="100"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-  </section>
-
-  <!-- Cancel button -->
-  <section name="cancel">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>                  
-    <attstr name="text" val="Cancel"/>
-    <attstr name="tip" val="Cancel changes"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="480"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-    <attstr name="font" val="medium"/>
-    <attnum name="width" val="85"/>
-  </section>
-</section>
-
-<section name="staticcontrols">
-  <section name="1">
-    <attstr name="type" val="backgroundimage"/>
-    <attstr name="image" val="data/img/splash-controlconf.jpg"/>
-  </section>    
-  <section name="2">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="380"/>
-    <attnum name="width" val="170"/>
-    <attnum name="height" val="100"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>    
-  <section name="3">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="text" val="Control Configuration"/>
-    <attstr name="alignH" val="left"/>    
-    <attstr name="font" val="medium"/>
-  </section>
-</section>
 
 </params>

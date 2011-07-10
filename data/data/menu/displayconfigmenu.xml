@@ -15,134 +15,128 @@
 
 <!-- 
 
-	Display (game screen / window) config options menu
+	Display (game screen / window) settings menu
 	
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="displayconfigmenu" version="1.0">	
+<params name="displayconfigmenu">	
 
-<section name="dynamiccontrols">
+<section name="dynamic controls">
 
   <section name="ScreenSizeCombo">
-    <attstr name="type" val="combobox"/>	  	  	  	  	  
-    <attnum name="maxlen" val="11"/>
+    <attstr name="type" val="combo box"/>	  	  	  	  	  
+    <attnum name="max len" val="11"/>
     <attstr name="tip" val="Select your screen / window size (width x height, in pixels)"/>
-    <attnum name="x" val="380"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="360"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="220"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="font" val="medium"/>
   </section>
 
   <section name="ColorDepthCombo">
-    <attstr name="type" val="combobox"/>	  	  	  	  	  
-    <attnum name="maxlen" val="2"/>
+    <attstr name="type" val="combo box"/>	  	  	  	  	  
+    <attnum name="max len" val="2"/>
     <attstr name="tip" val="Select the overall color depth (bits per pixel), alpha channel included"/>
-    <attnum name="x" val="380"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="330"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="220"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="font" val="medium"/>
   </section>
 
   <section name="DisplayModeCombo">
-    <attstr name="type" val="combobox"/>	  	  	  	  	  
-    <attnum name="maxlen" val="15"/>
+    <attstr name="type" val="combo box"/>	  	  	  	  	  
+    <attnum name="max len" val="15"/>
     <attstr name="tip" val="Select full-screen or windowed display mode"/>
-    <attnum name="x" val="380"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="300"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="220"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="font" val="medium"/>
   </section>
 
   <section name="VideoDetectModeCombo">
-    <attstr name="type" val="combobox"/>	  	  	  	  	  
-    <attnum name="maxlen" val="15"/>
+    <attstr name="type" val="combo box"/>	  	  	  	  	  
+    <attnum name="max len" val="15"/>
     <attstr name="tip" val="Use manual detection only when you don't see expected sizes / color depths"/>
-    <attnum name="x" val="380"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="270"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="220"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="font" val="medium"/>
   </section>
 
   <section name="VideoInitModeCombo">
-    <attstr name="type" val="combobox"/>	  	  	  	  	  
-    <attnum name="maxlen" val="15"/>
+    <attstr name="type" val="combo box"/>	  	  	  	  	  
+    <attnum name="max len" val="15"/>
     <attstr name="tip" val="Compatible initialization should work most of the time ; best might not"/>
-    <attnum name="x" val="380"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="240"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="220"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="font" val="medium"/>
   </section>
 
   <!-- <section name="MaxRefreshRateCombo">
-    <attstr name="type" val="combobox"/>	  	  	  	  	  
-    <attnum name="maxlen" val="4"/>
+    <attstr name="type" val="combo box"/>	  	  	  	  	  
+    <attnum name="max len" val="4"/>
     <attstr name="tip" val="Select your max. refresh rate"/>
-    <attnum name="x" val="380"/>
+    <attnum name="x" val="270"/>
     <attnum name="y" val="210"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="220"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="font" val="medium"/>
   </section> -->
 
   <section name="ApplyButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>            
+    <attstr name="type" val="text button"/>
+    <attstr name="show box" val="no"/>            
     <attstr name="text" val="Apply"/>
-    <attstr name="tip" val="Save and apply changes ; implies restarting the game"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="210"/>
+    <attstr name="tip" val="Save and apply changes (and restart the game)"/>
+    <attstr name="h align" val="center"/>
+    <attnum name="x" val="140"/>
     <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="150"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="pushed color" val="0xE61933"/>
+    <attstr name="font" val="medium"/>
   </section>
   
   <section name="CancelButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="showbox" val="no"/>            
+    <attstr name="type" val="text button"/>
+    <attstr name="show box" val="no"/>            
     <attstr name="text" val="Cancel"/>
     <attstr name="tip" val="Cancel changes"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="430"/>
+    <attstr name="h align" val="center"/>
+    <attnum name="x" val="360"/>
     <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xE61933"/>
-    <attstr name="font" val="medium"/>
     <attnum name="width" val="150"/>
+    <attstr name="color" val="0xFFFFFF"/>
+    <attstr name="focused color" val="0XFFCC00"/>
+    <attstr name="pushed color" val="0xE61933"/>
+    <attstr name="font" val="medium"/>
   </section>
 
 </section>
   
-<section name="staticcontrols">
+<section name="static controls">
 
   <section name="1">
-    <attstr name="type" val="backgroundimage"/>
+    <attstr name="type" val="background image"/>
     <attstr name="image" val="data/img/splash-displayconf.jpg"/>
   </section>  
   <section name="2">
-    <attstr name="type" val="staticimage"/>
+    <attstr name="type" val="static image"/>
     <attnum name="x" val="-10"/>
     <attnum name="y" val="360"/>
     <attnum name="width" val="200"/>
@@ -154,7 +148,7 @@
     <attnum name="x" val="270"/>
     <attnum name="y" val="440"/>
     <attstr name="text" val="Display Configuration"/>
-    <attstr name="alignH" val="left"/>  
+    <attstr name="h align" val="left"/>  
     <attstr name="font" val="medium"/>
   </section>
   <section name="4">
@@ -162,7 +156,7 @@
     <attnum name="x" val="20"/>
     <attnum name="y" val="360"/>
     <attstr name="text" val="Screen / window size:"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="h align" val="left"/>
     <attstr name="font" val="medium"/>
   </section>
   <section name="5">
@@ -170,7 +164,7 @@
     <attnum name="x" val="20"/>
     <attnum name="y" val="330"/>
     <attstr name="text" val="Color depth:"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="h align" val="left"/>
     <attstr name="font" val="medium"/>
   </section>
   <section name="6">
@@ -178,7 +172,7 @@
     <attnum name="x" val="20"/>
     <attnum name="y" val="300"/>
     <attstr name="text" val="Display mode:"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="h align" val="left"/>
     <attstr name="font" val="medium"/>
   </section>
   <section name="7">
@@ -186,7 +180,7 @@
     <attnum name="x" val="20"/>
     <attnum name="y" val="270"/>
     <attstr name="text" val="Video modes detection:"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="h align" val="left"/>
     <attstr name="font" val="medium"/>
   </section>
   <section name="8">
@@ -194,7 +188,7 @@
     <attnum name="x" val="20"/>
     <attnum name="y" val="240"/>
     <attstr name="text" val="Video initialization:"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="h align" val="left"/>
     <attstr name="font" val="medium"/>
   </section>
   <!-- <section name="9">
@@ -202,7 +196,7 @@
     <attnum name="x" val="20"/>
     <attnum name="y" val="240"/>
     <attstr name="text" val="Max. refresh rate:"/>
-    <attstr name="alignH" val="left"/>
+    <attstr name="h align" val="left"/>
     <attstr name="font" val="medium"/>
   </section> -->
 

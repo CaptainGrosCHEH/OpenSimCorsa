@@ -23,113 +23,102 @@
 
 <params name="networkclientconnectmenu">	
 
-<section name="dynamiccontrols">
+  <section name="dynamic controls">
 
-  <section name="TitleLabel">
-    <attstr name="type" val="label"/>                              
-    <attstr name="text" val="Connect to Host"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
+    <section name="IPAddrEdit">
+      <attstr name="type" val="edit box"/>                
+      <attstr name="tip" val="IP address of the server to connect to"/>
+      <attnum name="x" val="250"/>
+      <attnum name="y" val="360"/>
+      <attnum name="max len" val="16"/>
+      <attnum name="width" val="180"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="PlayerNameEdit">
+      <attstr name="type" val="edit box"/>                
+      <attstr name="tip" val="Name of the player"/>
+      <attnum name="x" val="250"/>
+      <attnum name="y" val="330"/>
+      <attnum name="max len" val="16"/>
+      <attnum name="width" val="180"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="ConnectButton">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Connect"/>
+      <attstr name="tip" val="Connect to the specified server"/>
+      <attnum name="x" val="140"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="show box" val="no"/>
+    </section>
+
+    <section name="BackButton">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Back"/>
+      <attstr name="tip" val="Back to the previous menu"/>
+      <attnum name="x" val="360"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="show box" val="no"/>
+    </section>
+
   </section>
 
-  <section name="IPAddrEdit">
-    <attstr name="type" val="editbox"/>                
-    <attstr name="tip" val="IP address of the server to connect to"/>
-    <attnum name="x" val="250"/>
-    <attnum name="y" val="360"/>
-    <attnum name="maxlen" val="16"/>
-    <attnum name="width" val="180"/>
-    <attstr name="font" val="medium"/>
-  </section>
+  <section name="static controls">
 
-  <section name="PlayerNameEdit">
-    <attstr name="type" val="editbox"/>                
-    <attstr name="tip" val="Name of the player"/>
-    <attnum name="x" val="250"/>
-    <attnum name="y" val="330"/>
-    <attnum name="maxlen" val="16"/>
-    <attnum name="width" val="180"/>
-    <attstr name="font" val="medium"/>
-  </section>
+    <section name="1">
+      <attstr name="type" val="background image"/>
+      <attstr name="image" val="data/img/splash-networkclientconnect.jpg"/>
+    </section>
 
-  <section name="ConnectButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Connect"/>
-    <attstr name="tip" val="Connect to the specified server"/>
-    <attnum name="x" val="210"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="150"/>
-    <attstr name="font" val="large"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xFF0000"/>
-    <attstr name="showbox" val="no"/>
-  </section>
+    <section name="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="380"/>
+      <attnum name="width" val="170"/>
+      <attnum name="height" val="100"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>
+    
+    <section name="3">
+      <attstr name="type" val="label"/>                              
+      <attstr name="text" val="Connect to host"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="4">
+      <attstr name="type" val="label"/>                              
+      <attstr name="text" val="Server IP Address:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="360"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="5">
+      <attstr name="type" val="label"/>                              
+      <attstr name="text" val="Player name:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="330"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
 
-  <section name="BackButton">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Back"/>
-    <attstr name="tip" val="Back to the previous menu"/>
-    <attnum name="x" val="430"/>
-    <attnum name="y" val="40"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="width" val="150"/>
-    <attstr name="font" val="large"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="pushedcolor" val="0xFF0000"/>
-    <attstr name="showbox" val="no"/>
   </section>
-
-</section>
-
-<section name="staticcontrols">
-
-  <section name="1">
-     <attstr name="type" val="backgroundimage"/>
-     <attstr name="image" val="data/img/splash-networkclientconnect.jpg"/>
-  </section>
-  <section name="2">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="380"/>
-    <attnum name="width" val="170"/>
-    <attnum name="height" val="100"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>	
-  <section name="3">
-    <attstr name="type" val="label"/>                              
-    <attstr name="text" val="Connect to host"/>
-    <attnum name="x" val="270"/>
-    <attnum name="y" val="440"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  <section name="4">
-    <attstr name="type" val="label"/>                              
-    <attstr name="text" val="Server IP Address:"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="360"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-  <section name="5">
-    <attstr name="type" val="label"/>                              
-    <attstr name="text" val="Player name:"/>
-    <attnum name="x" val="20"/>
-    <attnum name="y" val="330"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="left"/>
-    <attstr name="font" val="medium"/>
-  </section>
-
-
-</section>
 
 </params>

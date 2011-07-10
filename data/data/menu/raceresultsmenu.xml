@@ -39,192 +39,192 @@
 
   </section>
 
-  <section name="templatecontrols">
+  <section name="template controls">
 
     <!-- Each column of each line of the results table -->
     <section name="Rank">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="3"/>
-      <attnum name="x" val="15"/>
+      <attnum name="max len" val="3"/>
+      <attnum name="x" val="0"/>
+      <attnum name="width" val="20"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="Advance">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="3"/>
-      <attnum name="x" val="40"/>
+      <attnum name="max len" val="3"/>
+      <attnum name="x" val="25"/>
+      <attnum name="width" val="25"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="DriverName">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="25"/>
+      <attnum name="max len" val="25"/>
       <attnum name="x" val="60"/>
+      <attnum name="width" val="135"/>
+      <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="DriverType">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="10"/>
+      <attnum name="max len" val="10"/>
       <attnum name="x" val="200"/>
+      <attnum name="width" val="55"/>
+      <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="CarModel">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="25"/>
+      <attnum name="max len" val="25"/>
       <attnum name="x" val="260"/>
+      <attnum name="width" val="95"/>
+      <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="TotalTime">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="15"/>
-      <attnum name="x" val="430"/>
+      <attnum name="max len" val="15"/>
+      <attnum name="x" val="370"/>
+      <attnum name="width" val="70"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="right"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="BestLapTime">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="15"/>
-      <attnum name="x" val="500"/>
+      <attnum name="max len" val="15"/>
+      <attnum name="x" val="440"/>
+      <attnum name="width" val="70"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="right"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="Laps">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="4"/>
-      <attnum name="x" val="515"/>
+      <attnum name="max len" val="4"/>
+      <attnum name="x" val="510"/>
+      <attnum name="width" val="30"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="TopSpeed">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="4"/>
-      <attnum name="x" val="550"/>
+      <attnum name="max len" val="4"/>
+      <attnum name="x" val="540"/>
+      <attnum name="width" val="30"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="Damages">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="6"/>
-      <attnum name="x" val="590"/>
+      <attnum name="max len" val="6"/>
+      <attnum name="x" val="580"/>
+      <attnum name="width" val="35"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="Pits">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="4"/>
-      <attnum name="x" val="625"/>
+      <attnum name="max len" val="4"/>
+      <attnum name="x" val="615"/>
+      <attnum name="width" val="20"/>
+      <attstr name="h align" val="right"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
 
   </section>
 
-  <section name="dynamiccontrols">
+  <section name="dynamic controls">
 
     <section name="SubTitle">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="40"/>
-      <attstr name="tip" val=""/>
-      <attstr name="alignH" val="left"/>
+      <attnum name="max len" val="40"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="430"/>
+      <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small"/>
     </section>
+
     <section name="NextPageArrow">
-      <attstr name="type" val="imagebutton"/>
-      <attnum name="width" val="32"/>
-      <attnum name="height" val="32"/>                
-      <attstr name="text" val=""/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next page"/>
       <attnum name="x" val="540"/>
       <attnum name="y" val="40"/>
-      <attstr name="disabledimage" val="data/img/arrow-down-disabled.png"/>
-      <attstr name="enabledimage" val="data/img/arrow-down.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-down-focused.png"/>
-      <attstr name="pushedimage" val="data/img/arrow-down-pushed.png"/>
-      <attstr name="alignH" val="right"/>
+      <attnum name="width" val="24"/>
+      <attnum name="height" val="24"/>                
+      <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-down.png"/>
+      <attstr name="focused image" val="data/img/arrow-down-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-down-pushed.png"/>
     </section>
     <section name="PreviousPageArrow">
-      <attstr name="type" val="imagebutton"/>
-      <attnum name="width" val="32"/>
-      <attnum name="height" val="32"/>    
-      <attstr name="text" val=""/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous page"/>
       <attnum name="x" val="80"/>
       <attnum name="y" val="40"/>
-      <attstr name="disabledimage" val="data/img/arrow-up-disabled.png"/>
-      <attstr name="enabledimage" val="data/img/arrow-up.png"/>
-      <attstr name="focusedimage" val="data/img/arrow-up-focused.png"/>
-      <attstr name="pushedimage" val="data/img/arrow-up-pushed.png"/>
-      <attstr name="alignH" val="left"/>
+      <attnum name="width" val="24"/>
+      <attnum name="height" val="24"/>                
+      <attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
+      <attstr name="enabled image" val="data/img/arrow-up.png"/>
+      <attstr name="focused image" val="data/img/arrow-up-focused.png"/>
+      <attstr name="pushed image" val="data/img/arrow-up-pushed.png"/>
     </section>
+
     <section name="ContinueButton">
-      <attstr name="type" val="textbutton"/>
-      <attstr name="showbox" val="no"/>            
+      <attstr name="type" val="text button"/>
       <attstr name="text" val="Continue"/>
       <attstr name="tip" val="Return to previous menu"/>
-      <attstr name="alignH" val="center"/>
 <!-- In case a Save button present (see below)
-      <attnum name="x" val="210"/>
+      <attnum name="x" val="140"/>
 -->
       <attnum name="x" val="250"/>
       <attnum name="y" val="40"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focuscolor" val="0XFFCC00"/>
-      <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
       <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="show box" val="no"/>            
     </section>
 <!-- 
     <section name="SaveButton">
-      <attstr name="type" val="textbutton"/>
-      <attstr name="showbox" val="no"/>            
+      <attstr name="type" val="text button"/>
       <attstr name="text" val="Save"/>
       <attstr name="tip" val="Save race results"/>
-      <attstr name="alignH" val="center"/>
-      <attnum name="x" val="430"/>
+      <attnum name="x" val="360"/>
       <attnum name="y" val="40"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focuscolor" val="0XFFCC00"/>
-      <attstr name="pushedcolor" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
       <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="show box" val="no"/>            
     </section>
 -->
   </section>
   
-  <section name="staticcontrols">
+  <section name="static controls">
 
     <section name="1">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Race Results"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="450"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="alignH" val="left"/>
-      <attstr name="color" val="0xFFFFFF"/>
-    </section>
-    <section name="2">
-      <attstr name="type" val="backgroundimage"/>
+      <attstr name="type" val="background image"/>
       <attstr name="image" val="data/img/splash-raceresults.jpg"/>
     </section>
-    <section name="3">
-      <attstr name="type" val="staticimage"/>
+
+    <section name="2">
+      <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
       <attnum name="y" val="380"/>
       <attnum name="width" val="170"/>
@@ -232,25 +232,33 @@
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>  
 
+    <section name="3">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Race Results"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="450"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="color" val="0xFFFFFF"/>
+    </section>
+
     <!-- Header of the results table -->
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
       <attstr name="tip" val="Rank of the competitor"/>
-      <attnum name="x" val="15"/>
+      <attnum name="x" val="10"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Adv"/>
       <attstr name="tip" val="Gained places from the starting grid"/>
-      <attnum name="x" val="40"/>
+      <attnum name="x" val="30"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="6">
@@ -260,7 +268,6 @@
       <attnum name="x" val="60"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="7">
@@ -270,7 +277,6 @@
       <attnum name="x" val="200"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="8">
@@ -280,67 +286,60 @@
       <attnum name="x" val="260"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Total"/>
       <attstr name="tip" val="Total race time"/>
-      <attnum name="x" val="415"/>
+      <attnum name="x" val="380"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="right"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Best"/>
       <attstr name="tip" val="Best lap time"/>
-      <attnum name="x" val="485"/>
+      <attnum name="x" val="450"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="right"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps"/>
       <attstr name="tip" val="Number of laps"/>
-      <attnum name="x" val="515"/>
+      <attnum name="x" val="510"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="T.Sp."/>
       <attstr name="tip" val="Top speed"/>
-      <attnum name="x" val="550"/>
+      <attnum name="x" val="545"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dam."/>
       <attstr name="tip" val="Amount of damages"/>
-      <attnum name="x" val="590"/>
+      <attnum name="x" val="580"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
     <section name="14">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits"/>
-      <attstr name="tip" val="Number of pits achieved"/>
-      <attnum name="x" val="625"/>
+      <attstr name="tip" val="Number of pit stops achieved"/>
+      <attnum name="x" val="615"/>
       <attnum name="y" val="400"/>
       <attstr name="color" val="0xFF00FF"/>
-      <attstr name="alignH" val="center"/>
       <attstr name="font" val="medium_c"/>
     </section>
 

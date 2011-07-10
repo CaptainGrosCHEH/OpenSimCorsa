@@ -23,39 +23,44 @@
 
 <params name="raceglscreen">
 
-<section name="dynamiccontrols">
+  <section name="dynamic controls">
 
-  <section name="message">
-    <attstr name="type" val="label"/>
-    <attnum name="maxlen" val="64"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="420"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="large_c"/>
-  </section>
-  <section name="pause">
-    <attstr name="type" val="label"/>
-    <attstr name="text" val="pause"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="420"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="big_c"/>
-  </section>
-  <section name="bigmessage">
-    <attstr name="type" val="label"/>
-    <attnum name="maxlen" val="32"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="360"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="font" val="large_c"/>
-  </section>
+	<section name="message">
+	  <attstr name="type" val="label"/>
+	  <attnum name="max len" val="64"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="420"/>
+	  <attnum name="width" val="600"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="font" val="large_c"/>
+	</section>
+	<section name="bigmessage">
+	  <attstr name="type" val="label"/>
+	  <attnum name="max len" val="32"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="360"/>
+	  <attnum name="width" val="600"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="font" val="large_c"/>
+	</section>
 
-</section>
+	<section name="pause">
+	  <attstr name="type" val="label"/>
+	  <attstr name="text" val="pause"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="420"/>
+	  <attnum name="width" val="600"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="font" val="big_c"/>
+	</section>
+
+  </section>
   
-<section name="staticcontrols">
-</section>
+  <section name="static controls">
+
+  </section>
 
 </params>

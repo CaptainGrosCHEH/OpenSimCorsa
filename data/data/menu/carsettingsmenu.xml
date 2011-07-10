@@ -20,167 +20,167 @@
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
 <params name="carsettingsmenu">
-	
-<section name ="dynamiccontrols">
-
-  <section name="carcombo">
-    <attstr name="type" val="combobox"/>
-    <attnum name="maxlen" val="30"/>
-    <attstr name="tip" val=""/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="420"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFCC00"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name ="font" val ="medium"/>
-    <attnum name="width" val="250"/>
-  </section>
-
-  <section name ="carimage">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="280"/>
-    <attnum name="width" val="160"/>
-    <attnum name="height" val="125"/>
-    <attstr name="alignH" val="center"/>
-    <attstr name="image" val="data/img/carimage.jpg"/>
-  </section>
-  <section name ="topspeedprogress">
-    <attstr name="type" val="progressbar"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="230"/>
-    <attnum name="width" val="240"/>
-    <attnum name="height" val="20"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
-    <attnum name="value" val="85"/>
-    <attstr name="alignH" val="center"/>
-  </section>
-
-  <section name ="accelerationprogress">
-    <attstr name="type" val="progressbar"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="200"/>
-    <attnum name="width" val="240"/>
-    <attnum name="height" val="20"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
-    <attnum name="value" val="45"/>
-    <attstr name="alignH" val="center"/>
-  </section>
-
-  <section name ="handlingprogress">
-    <attstr name="type" val="progressbar"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="170"/>
-    <attnum name="width" val="240"/>
-    <attnum name="height" val="20"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
-    <attnum name="value" val="50"/>
-    <attstr name="alignH" val="center"/>
-  </section>
-
-  <section name ="brakingprogress">
-    <attstr name="type" val="progressbar"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="140"/>
-    <attnum name="width" val="240"/>
-    <attnum name="height" val="20"/>
-    <attnum name="max" val="100"/>
-    <attnum name="min" val="0"/>
-    <attnum name="value" val="70"/>
-    <attstr name="alignH" val="center"/>
-  </section>
-
-  <!-- Accept button -->
-  <section name="accept">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Accept"/>
-    <attstr name="tip" val="Apply changes"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="font" val="large"/>
-    <attnum name="width" val="100"/>
-  </section>
   
-  <!-- Cancel button -->
-  <section name="cancel">
-    <attstr name="type" val="textbutton"/>
-    <attstr name="text" val="Cancel"/>
-    <attstr name="tip" val="Cancel changes"/>
-    <attstr name="alignH" val="center"/>
-    <attnum name="x" val="480"/>
-    <attnum name="y" val="40"/>
-    <attstr name="color" val="0xFFFFFF"/>
-    <attstr name="focuscolor" val="0XFFFF00"/>
-    <attstr name="pushedcolor" val="0xFFFF00"/>
-    <attstr name="font" val="large"/>
-    <attnum name="width" val="100"/>
+  <section name="dynamic controls">
+
+    <section name="carcombo">
+      <attstr name="type" val="combo box"/>
+      <attnum name="max len" val="30"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="195"/>
+      <attnum name="y" val="420"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="font" val="medium"/>
+      <attnum name="width" val="250"/>
+    </section>
+
+    <section name="carimage">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="160"/>
+      <attnum name="y" val="280"/>
+      <attnum name="width" val="160"/>
+      <attnum name="height" val="125"/>
+      <attstr name="image" val="data/img/carimage.jpg"/>
+    </section>
+
+    <section name="topspeedprogress">
+      <attstr name="type" val="progress bar"/>
+      <attnum name="x" val="200"/>
+      <attnum name="y" val="230"/>
+      <attnum name="width" val="240"/>
+      <attnum name="height" val="20"/>
+      <attnum name="min" val="0"/>
+      <attnum name="max" val="100"/>
+      <attnum name="value" val="85"/>
+    </section>
+
+    <section name="accelerationprogress">
+      <attstr name="type" val="progress bar"/>
+      <attnum name="x" val="200"/>
+      <attnum name="y" val="200"/>
+      <attnum name="width" val="240"/>
+      <attnum name="height" val="20"/>
+      <attnum name="min" val="0"/>
+      <attnum name="max" val="100"/>
+      <attnum name="value" val="45"/>
+    </section>
+
+    <section name="handlingprogress">
+      <attstr name="type" val="progress bar"/>
+      <attnum name="x" val="200"/>
+      <attnum name="y" val="170"/>
+      <attnum name="width" val="240"/>
+      <attnum name="height" val="20"/>
+      <attnum name="min" val="0"/>
+      <attnum name="max" val="100"/>
+      <attnum name="value" val="50"/>
+    </section>
+
+    <section name="brakingprogress">
+      <attstr name="type" val="progress bar"/>
+      <attnum name="x" val="200"/>
+      <attnum name="y" val="140"/>
+      <attnum name="width" val="240"/>
+      <attnum name="height" val="20"/>
+      <attnum name="min" val="0"/>
+      <attnum name="max" val="100"/>
+      <attnum name="value" val="70"/>
+    </section>
+
+    <!-- Accept button -->
+    <section name="accept">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Accept"/>
+      <attstr name="tip" val="Apply changes"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="100"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFFF00"/>
+      <attstr name="pushed color" val="0xFFFF00"/>
+      <attstr name="font" val="large"/>
+    </section>
+    
+    <!-- Cancel button -->
+    <section name="cancel">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Cancel"/>
+      <attstr name="tip" val="Cancel changes"/>
+      <attnum name="x" val="430"/>
+      <attnum name="y" val="40"/>
+      <attnum name="width" val="100"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFFF00"/>
+      <attstr name="pushed color" val="0xFFFF00"/>
+      <attstr name="font" val="large"/>
+    </section>
+
   </section>
 
-</section>
+  <section name="static controls">
 
-<section name="staticcontrols">
+    <section name="1">
+      <attstr name="type" val="background image"/>
+      <attstr name="image" val="data/img/splash-carconf.jpg"/>
+    </section>  
 
-  <section name ="1">
-    <attstr name="type" val="backgroundimage"/>
-    <attstr name="image" val="data/img/splash-carconf.jpg"/>
-  </section>  
-  <section name ="2">
-    <attstr name="type" val="staticimage"/>
-    <attnum name="x" val="-10"/>
-    <attnum name="y" val="360"/>
-    <attnum name="width" val="200"/>
-    <attnum name="height" val="120"/>
-    <attstr name="image" val="data/img/sd-logo.png"/>
-  </section>  
-  <section name ="3">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="320"/>
-    <attnum name="y" val="440"/>
-    <attstr name="text" val="Car Selection"/>
-    <attstr name="alignH" val="center"/>  
-    <attstr name ="font" val ="medium"/>
-  </section>
-  <section name ="4">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="180"/>
-    <attnum name="y" val="230"/>
-    <attstr name="text" val="Top Speed"/>
-    <attstr name="alignH" val="right"/>
-    <attstr name ="font" val ="medium"/>
-  </section>
-  <section name ="5">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="180"/>
-    <attnum name="y" val="170"/>
-    <attstr name="text" val="Handling"/>
-    <attstr name="alignH" val="right"/>
-    <attstr name ="font" val ="medium"/>
-  </section>
-  <section name ="6">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="180"/>
-    <attnum name="y" val="140"/>
-    <attstr name="text" val="Braking"/>
-    <attstr name="alignH" val="right"/>    
-    <attstr name ="font" val ="medium"/>
-  </section>
-  <section name ="7">
-    <attstr name="type" val="label"/>
-    <attnum name="x" val="180"/>
-    <attnum name="y" val="200"/>
-    <attstr name="text" val="Acceleration"/>
-    <attstr name="alignH" val="right"/>
-    <attstr name ="font" val ="medium"/>
-  </section>
+    <section name="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="360"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="120"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>  
 
-</section>
+    <section name="3">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="text" val="Car Selection"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="4">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="230"/>
+      <attnum name="width" val="160"/>
+      <attstr name="text" val="Top Speed"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="5">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="170"/>
+      <attnum name="width" val="160"/>
+      <attstr name="text" val="Handling"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="6">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="140"/>
+      <attnum name="width" val="160"/>
+      <attstr name="text" val="Braking"/>
+      <attstr name="h align" val="right"/>    
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="7">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="200"/>
+      <attnum name="width" val="160"/>
+      <attstr name="text" val="Acceleration"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+  </section>
 
 </params>

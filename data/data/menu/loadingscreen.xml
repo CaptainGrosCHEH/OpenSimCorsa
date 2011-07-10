@@ -39,39 +39,37 @@
 
   </section>
 
-  <section name="templatecontrols">
+  <section name="template controls">
 
     <!-- Each line -->
     <section name="line">
       <attstr name="type" val="label"/>
-      <attnum name="maxlen" val="100"/>
+      <attnum name="max len" val="100"/>
       <attnum name="x" val="60"/>
-      <attstr name="alignH" val="left"/>
-      <attstr name="alignV" val="bottom"/>
+      <attstr name="h align" val="left"/>
       <attstr name="font" val="medium_c"/>
     </section>
 
   </section>
 
-  <section name="dynamiccontrols">
+  <section name="dynamic controls">
 
     <section name="titlelabel">
       <attstr name="type" val="label"/>	  	  	  	  	  
-      <attnum name="maxlen" val="60"/>
-      <attstr name="tip" val=""/>
+      <attnum name="max len" val="60"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="440"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="alignH" val="left"/>
+      <attstr name="h align" val="left"/>
       <attstr name="font" val="medium"/>
     </section>
 
   </section>
 
-  <section name="staticcontrols">
+  <section name="static controls">
 
     <section name="1">
-      <attstr name="type" val="staticimage"/>
+      <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
       <attnum name="y" val="360"/>
       <attnum name="width" val="200"/>

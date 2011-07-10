@@ -23,243 +23,243 @@
 
 <params name="opengloptionsmenu">
 
-<section name="dynamiccontrols">
+  <section name="dynamic controls">
 
 	<section name="TextureCompressionLeftArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  	  	  	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="240"/>
-		<attnum name="y" val="355"/>
-		<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-		<attstr name="alignH" val="left"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  	  	  	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="240"/>
+	  <attnum name="y" val="360"/>
+	  <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left.png"/>
+	  <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
 	</section>
 	<section name="TextureCompressionRightArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="480"/>
-		<attnum name="y" val="355"/>
-		<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-		<attstr name="alignH" val="right"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="460"/>
+	  <attnum name="y" val="360"/>
+	  <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-right.png"/>
+	  <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
 	</section>
 	<section name="TextureCompressionLabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attnum name="maxlen" val="10"/>
-		<attstr name="tip" val="Enable it for faster graphics and lower GPU memory footprint"/>
-		<attnum name="x" val="360"/>
-		<attnum name="y" val="360"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="center"/>
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>	  	  	  	  	  
+	  <attnum name="max len" val="10"/>
+	  <attstr name="tip" val="Enable it for faster graphics and lower GPU memory footprint"/>
+	  <attnum name="x" val="255"/>
+	  <attnum name="y" val="360"/>
+	  <attnum name="width" val="205"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="MaxTextureSizeLeftArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  	  	  	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="240"/>
-		<attnum name="y" val="325"/>
-		<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-		<attstr name="alignH" val="left"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  	  	  	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="240"/>
+	  <attnum name="y" val="330"/>
+	  <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left.png"/>
+	  <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
 	</section>
 	<section name="MaxTextureSizeRightArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="480"/>
-		<attnum name="y" val="325"/>
-		<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-		<attstr name="alignH" val="right"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="460"/>
+	  <attnum name="y" val="330"/>
+	  <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-right.png"/>
+	  <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
 	</section>
 	<section name="MaxTextureSizeLabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attnum name="maxlen" val="5"/>
-		<attstr name="tip" val="Lower values improve the frame rates, but lower the graphics quality"/>
-		<attnum name="x" val="360"/>
-		<attnum name="y" val="330"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="center"/>
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>	  	  	  	  	  
+	  <attnum name="max len" val="5"/>
+	  <attstr name="tip" val="Lower values improve the frame rates, but lower the graphics quality"/>
+	  <attnum name="x" val="255"/>
+	  <attnum name="y" val="330"/>
+	  <attnum name="width" val="205"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="MultiTextureLeftArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  	  	  	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="240"/>
-		<attnum name="y" val="295"/>
-		<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-		<attstr name="alignH" val="left"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  	  	  	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="240"/>
+	  <attnum name="y" val="300"/>
+	  <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left.png"/>
+	  <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
 	</section>
 	<section name="MultiTextureRightArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="480"/>
-		<attnum name="y" val="295"/>
-		<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-		<attstr name="alignH" val="right"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="460"/>
+	  <attnum name="y" val="300"/>
+	  <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-right.png"/>
+	  <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
 	</section>
 	<section name="MultiTextureLabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attnum name="maxlen" val="10"/>
-		<attstr name="tip" val="Enable it to get full landscape quality, but frame rates might fall down"/>
-		<attnum name="x" val="360"/>
-		<attnum name="y" val="300"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="center"/>
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>	  	  	  	  	  
+	  <attnum name="max len" val="10"/>
+	  <attstr name="tip" val="Enable it to get full landscape quality, but frame rates might fall down"/>
+	  <attnum name="x" val="255"/>
+	  <attnum name="y" val="300"/>
+	  <attnum name="width" val="205"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<section name="MultiSampleLeftArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  	  	  	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="240"/>
-		<attnum name="y" val="265"/>
-		<attstr name="disabledimage" val="data/img/arrow-left-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-left.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-left-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-left-pushed.png"/>
-		<attstr name="alignH" val="left"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  	  	  	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="240"/>
+	  <attnum name="y" val="270"/>
+	  <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left.png"/>
+	  <attstr name="focused image" val="data/img/arrow-left-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-pushed.png"/>
+	  <attstr name="h align" val="left"/>
 	</section>
 	<section name="MultiSampleRightArrowButton">
-		<attstr name="type" val="imagebutton"/>
-		<attnum name="width" val="32"/>
-		<attnum name="height" val="32"/>	  
-		<attstr name="tip" val=""/>
-		<attnum name="x" val="480"/>
-		<attnum name="y" val="265"/>
-		<attstr name="disabledimage" val="data/img/arrow-right-disabled.png"/>
-		<attstr name="enabledimage" val="data/img/arrow-right.png"/>
-		<attstr name="focusedimage" val="data/img/arrow-right-focused.png"/>
-		<attstr name="pushedimage" val="data/img/arrow-right-pushed.png"/>
-		<attstr name="alignH" val="right"/>
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="14"/>
+	  <attnum name="height" val="20"/>	  
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="460"/>
+	  <attnum name="y" val="270"/>
+	  <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-right.png"/>
+	  <attstr name="focused image" val="data/img/arrow-right-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-right-pushed.png"/>
+	  <attstr name="h align" val="right"/>
 	</section>
 	<section name="MultiSampleLabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attnum name="maxlen" val="10"/>
-		<attstr name="tip" val="Higher values give smoother images, but may lower frame rates"/>
-		<attnum name="x" val="360"/>
-		<attnum name="y" val="270"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="alignH" val="center"/>
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>	  	  	  	  	  
+	  <attnum name="max len" val="15"/>
+	  <attstr name="tip" val="Higher values give smoother images, but may lower frame rates"/>
+	  <attnum name="x" val="255"/>
+	  <attnum name="y" val="270"/>
+	  <attnum name="width" val="205"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="h align" val="center"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 
 	<!-- Accept button -->
 	<section name="AcceptButton">
-		<attstr name="type" val="textbutton"/>
-		<attstr name="showbox" val="no"/>	  	  	  
-		<attstr name="text" val="Accept"/>
-		<attstr name="tip" val="Apply changes"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="210"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFCC00"/>
-		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="width" val="150"/>
+	  <attstr name="type" val="text button"/>
+	  <attstr name="show box" val="no"/>	  	  	  
+	  <attstr name="text" val="Accept"/>
+	  <attstr name="tip" val="Apply changes"/>
+	  <attstr name="h align" val="center"/>
+	  <attnum name="x" val="140"/>
+	  <attnum name="y" val="40"/>
+	  <attnum name="width" val="150"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focused color" val="0XFFCC00"/>
+	  <attstr name="pushed color" val="0xE61933"/>
+	  <attstr name="font" val="medium"/>
 	</section>
 	
 	<!-- Cancel button -->
 	<section name="CancelButton">
-		<attstr name="type" val="textbutton"/>
-		<attstr name="showbox" val="no"/>	  	  	  
-		<attstr name="text" val="Cancel"/>
-		<attstr name="tip" val="Cancel changes"/>
-		<attstr name="alignH" val="center"/>
-		<attnum name="x" val="430"/>
-		<attnum name="y" val="40"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focuscolor" val="0XFFCC00"/>
-		<attstr name="pushedcolor" val="0xE61933"/>
-		<attstr name="font" val="medium"/>
-		<attnum name="width" val="150"/>
+	  <attstr name="type" val="text button"/>
+	  <attstr name="show box" val="no"/>	  	  	  
+	  <attstr name="text" val="Cancel"/>
+	  <attstr name="tip" val="Cancel changes"/>
+	  <attstr name="h align" val="center"/>
+	  <attnum name="x" val="360"/>
+	  <attnum name="y" val="40"/>
+	  <attnum name="width" val="150"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="focused color" val="0XFFCC00"/>
+	  <attstr name="pushed color" val="0xE61933"/>
+	  <attstr name="font" val="medium"/>
 	</section>
+
   </section>
 
-  <section name="staticcontrols">
+  <section name="static controls">
+
 	<section name="1">
-		<attstr name="type" val="backgroundimage"/>
-		<attstr name="image" val="data/img/splash-openglconf.jpg"/>
+	  <attstr name="type" val="background image"/>
+	  <attstr name="image" val="data/img/splash-openglconf.jpg"/>
 	</section>	
 	<section name="2">
-		<attstr name="type" val="staticimage"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="360"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+	  <attstr name="type" val="static image"/>
+	  <attnum name="x" val="-10"/>
+	  <attnum name="y" val="360"/>
+	  <attnum name="width" val="200"/>
+	  <attnum name="height" val="120"/>
+	  <attstr name="image" val="data/img/sd-logo.png"/>
 	</section>	
 	<section name="3">
-		<attstr name="type" val="label"/>
-  		<attnum name="x" val="270"/>
-  		<attnum name="y" val="440"/>
-		<attstr name="text" val="OpenGL Options"/>
-		<attstr name="alignH" val="left"/>	
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>
+	  <attnum name="x" val="270"/>
+	  <attnum name="y" val="440"/>
+	  <attstr name="text" val="OpenGL Options"/>
+	  <attstr name="h align" val="left"/>	
+	  <attstr name="font" val="medium"/>
 	</section>
 	<section name="4">
-		<attstr name="type" val="label"/>
-		<attnum name="x" val="20"/>
-		<attnum name="y" val="360"/>
-		<attstr name="text" val="Texture compression:"/>
-		<attstr name="alignH" val="left"/>	
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="360"/>
+	  <attstr name="text" val="Texture compression:"/>
+	  <attstr name="h align" val="left"/>	
+	  <attstr name="font" val="medium"/>
 	</section>
 	<section name="5">
-		<attstr name="type" val="label"/>
-		<attnum name="x" val="20"/>
-		<attnum name="y" val="330"/>
-		<attstr name="text" val="Max. texture size:"/>
-		<attstr name="alignH" val="left"/>	
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="330"/>
+	  <attstr name="text" val="Max. texture size:"/>
+	  <attstr name="h align" val="left"/>	
+	  <attstr name="font" val="medium"/>
 	</section>
 	<section name="6">
-		<attstr name="type" val="label"/>
-		<attnum name="x" val="20"/>
-		<attnum name="y" val="300"/>
-		<attstr name="text" val="Multi-texturing:"/>
-		<attstr name="alignH" val="left"/>	
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="300"/>
+	  <attstr name="text" val="Multi-texturing:"/>
+	  <attstr name="h align" val="left"/>	
+	  <attstr name="font" val="medium"/>
 	</section>
 	<section name="7">
-		<attstr name="type" val="label"/>
-		<attnum name="x" val="20"/>
-		<attnum name="y" val="270"/>
-		<attstr name="text" val="Anti-aliasing:"/>
-		<attstr name="alignH" val="left"/>	
-		<attstr name="font" val="medium"/>
+	  <attstr name="type" val="label"/>
+	  <attnum name="x" val="20"/>
+	  <attnum name="y" val="270"/>
+	  <attstr name="text" val="Anti-aliasing:"/>
+	  <attstr name="h align" val="left"/>	
+	  <attstr name="font" val="medium"/>
 	</section>
 	
-</section>
+  </section>
 
 </params>

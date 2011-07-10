@@ -15,60 +15,68 @@
 
 <!-- 
 
-	New track menu, customizable
+	New track menu
 	
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
 <params name="racenexteventmenu">
   
-  <section name= "dynamiccontrols">
+  <section name= "dynamic controls">
 
     <section name="TitleLabel">
       <attstr name="type" val="label"/>
+      <attstr name="max len" val="40"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="440"/>
-      <attstr name="maxlen" val="40"/>
-      <attstr name="alignH" val="left"/>
+      <attstr name="h align" val="left"/>
       <attstr name="font" val="medium"/>
     </section>
     <section name="SubTitleLabel">
       <attstr name="type" val="label"/>
+      <attstr name="max len" val="50"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="420"/>
-      <attstr name="maxlen" val="50"/>
-      <attstr name="alignH" val="left"/>
+      <attstr name="h align" val="left"/>
       <attstr name="font" val="small"/>
     </section>
+
     <section name="StartButton">
-      <attstr name="type" val="textbutton"/>
-      <attstr name="showbox" val="no"/>
+      <attstr name="type" val="text button"/>
       <attstr name="text" val="Start Event"/>
       <attstr name="tip" val="Start the race"/>
-      <attnum name="x" val="210"/>
+      <attnum name="x" val="140"/>
       <attnum name="y" val="40"/>
-      <attstr name="alignH" val="center"/>
       <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
       <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="show box" val="no"/>
     </section>
     <section name="AbandonButton">
-      <attstr name="type" val="textbutton"/>
-      <attstr name="showbox" val="no"/>
+      <attstr name="type" val="text button"/>
       <attstr name="text" val="Abandon"/>
       <attstr name="tip" val="Abandon the race"/>
-      <attnum name="x" val="430"/>
+      <attnum name="x" val="360"/>
       <attnum name="y" val="40"/>
-      <attstr name="alignH" val="center"/>
       <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
       <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="show box" val="no"/>
     </section>
 
   </section>
 
-  <section name="staticcontrols">
+  <section name="static controls">
 
     <section name="1">
-      <attstr name="type" val="staticimage"/>
+      <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
       <attnum name="y" val="360"/>
       <attnum name="width" val="200"/>

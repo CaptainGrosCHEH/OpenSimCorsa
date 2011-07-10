@@ -23,67 +23,72 @@
 
 <params name="stopracemenu">
 
-    <section name="properties">
+  <section name="properties">
 
-	<!-- button placing constants -->
-        <attnum name="xButton" val="270"/>
-        <attnum name="yTopButton" val="380"/>
-        <attnum name="buttonShift" val="30"/>
+    <!-- button placing constants -->
+    <attnum name="xButton" val="270"/>
+    <attnum name="yTopButton" val="380"/>
+    <attnum name="buttonShift" val="30"/>
 
-	<!-- button texts and tips -->
-        <attstr name="restart.text" val="Restart Race"/>
-        <attstr name="restart.tip" val="Restart the current race"/>
-        <attstr name="abort.text" val="Abandon Race"/>
-        <attstr name="abort.tip" val="Abort the current race"/>
-        <attstr name="resume.text" val="Resume Race"/>
-        <attstr name="resume.tip" val="Return to the race"/>
-        <attstr name="skip.text" val="Skip Session"/>
-        <attstr name="skip.tip" val="Skip the current session"/>
-        <attstr name="quit.text" val="Quit Game"/>
-        <attstr name="quit.tip" val="Quit the game"/>
+    <!-- button texts and tips -->
+    <attstr name="restart.text" val="Restart Race"/>
+    <attstr name="restart.tip" val="Restart the current race"/>
+    <attstr name="abort.text" val="Abandon Race"/>
+    <attstr name="abort.tip" val="Abort the current race"/>
+    <attstr name="resume.text" val="Resume Race"/>
+    <attstr name="resume.tip" val="Return to the race"/>
+    <attstr name="skip.text" val="Skip Session"/>
+    <attstr name="skip.tip" val="Skip the current session"/>
+    <attstr name="quit.text" val="Quit Game"/>
+    <attstr name="quit.tip" val="Quit the game"/>
 
-    </section>
-g
-    <section name="templatecontrols">
+  </section>
 
-        <section name="button">
-            <attstr name="type" val="textbutton"/>
-            <attstr name="showbox" val="no"/>                  
-            <attstr name="alignH" val="left"/>
-            <attstr name="color" val="0xFFFFFF"/>
-            <attstr name="focuscolor" val="0xFFCC00"/>
-            <attstr name="pushedcolor" val="0xE61933"/>
-            <attstr name="font" val="large"/>
-            <attnum name="width" val="200"/>
-        </section>
+  <section name="template controls">
 
+    <section name="button">
+      <attstr name="type" val="text button"/>
+      <attnum name="width" val="200"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+      <attstr name="font" val="large"/>
+      <attstr name="show box" val="no"/>                  
     </section>
 
-    <section name ="dynamiccontrols">
+  </section>
 
+  <section name ="dynamic controls">
+
+  </section>
+
+  <section name="static controls">
+
+    <section name ="1">
+      <attstr name="type" val="background image"/>
+      <attstr name="image" val="data/img/splash-stoprace.jpg"/>
+    </section>    
+
+    <section name ="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="360"/>
+      <attnum name="width" val="200"/>
+      <attnum name="height" val="120"/>
+      <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>    
+
+    <section name="3">
+      <attstr name="type" val="label"/>                              
+      <attstr name="text" val="Race Stopped"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="440"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="medium"/>
     </section>
 
-    <section name="staticcontrols">
-        <section name ="1">
-            <attstr name="type" val="backgroundimage"/>
-            <attstr name="image" val="data/img/splash-stoprace.jpg"/>
-        </section>    
-        <section name ="2">
-            <attstr name="type" val="staticimage"/>
-            <attnum name="x" val="-10"/>
-            <attnum name="y" val="360"/>
-            <attnum name="width" val="200"/>
-            <attnum name="height" val="120"/>
-            <attstr name="image" val="data/img/sd-logo.png"/>
-        </section>    
-        <section name="3">
-            <attstr name="type" val="label"/>                              
-            <attstr name="text" val="Race Stopped"/>
-            <attnum name="x" val="270"/>
-            <attnum name="y" val="440"/>
-            <attstr name="color" val="0xFFFFFF"/>
-            <attstr name="alignH" val="left"/>
-            <attstr name="font" val="medium"/>
-        </section>
-    </section>
+  </section>
+
 </params>
