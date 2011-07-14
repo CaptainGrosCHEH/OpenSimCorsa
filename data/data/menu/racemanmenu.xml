@@ -28,7 +28,7 @@
 
     <section name="RaceModeTitleLabel">
       <attstr name="type" val="label"/>
-      <attnum name="max len" val="20"/>
+      <attnum name="max len" val="40"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="440"/>
       <attstr name="h align" val="left"/>
