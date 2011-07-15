@@ -92,9 +92,9 @@
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
       <attnum name="max" val="400"/>
-      <attnum name="min" val="200"/>
+      <attnum name="min" val="0"/>
       <attnum name="value" val="250"/>
-      <attstr name="tip" val="Top speed"/>
+      <attstr name="tip" val="Top speed (0 to 400 km/h)"/>
     </section>
 
     <section name="PowerMassRatioProgress">
@@ -103,10 +103,10 @@
       <attnum name="y" val="325"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
-      <attnum name="max" val="1.0"/>
-      <attnum name="min" val="0.1"/>
+      <attnum name="max" val="2.0"/>
+      <attnum name="min" val="0.0"/>
       <attnum name="value" val=".5"/>
-      <attstr name="tip" val="Acceleration power"/>
+      <attstr name="tip" val="Power to mass ratio (0 to 2 bhp/kg)"/>
     </section>
 
     <section name="LowSpeedGripProgress">
@@ -116,9 +116,9 @@
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
       <attnum name="max" val="20"/>
-      <attnum name="min" val="10"/>
+      <attnum name="min" val="0"/>
       <attnum name="value" val="15"/>
-      <attstr name="tip" val="How the tires stick to the ground"/>
+      <attstr name="tip" val="How the tires stick to the ground (0 to 20 m/s2)"/>
     </section>
 
     <section name="HighSpeedGripProgress">
@@ -127,10 +127,10 @@
       <attnum name="y" val="275"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
-      <attnum name="max" val="100"/>
+      <attnum name="max" val="50"/>
       <attnum name="min" val="0"/>
-      <attnum name="value" val="70"/>
-      <attstr name="tip" val="Aerodynamic downforce, at high speeds"/>
+      <attnum name="value" val="30"/>
+      <attstr name="tip" val="Aerodynamic downforce, at high speeds (0 to 50 m/s2)"/>
     </section>
 
     <section name="CorneringProgress">
@@ -139,10 +139,10 @@
       <attnum name="y" val="250"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
-      <attnum name="max" val="0.008"/>
-      <attnum name="min" val="0.0004"/>
-      <attnum name="value" val="0.001"/>
-      <attstr name="tip" val="Ability to turn quickly"/>
+      <attnum name="max" val="0.01"/>
+      <attnum name="min" val="0.00"/>
+      <attnum name="value" val="0.005"/>
+      <attstr name="tip" val="Ability to turn quickly = inv. of Z axis inertia (0 to 0.01 1/m.kg)"/>
     </section>
 
     <!-- Data sheet -->
