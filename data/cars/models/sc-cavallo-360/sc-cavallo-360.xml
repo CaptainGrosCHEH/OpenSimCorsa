@@ -26,9 +26,9 @@
   </section>
 
   <section name="Driver">
-    <attnum name="xpos" val="0.75" unit="m"/>
-    <attnum name="ypos" val="0.00" unit="m"/>
-    <attnum name="zpos" val="0.95" unit="m"/>
+    <attnum name="xpos" val="-0.12" unit="m"/>
+    <attnum name="ypos" val="0.36" unit="m"/>
+    <attnum name="zpos" val="0.85" unit="m"/>
   </section>
 
   <section name="Sound">
