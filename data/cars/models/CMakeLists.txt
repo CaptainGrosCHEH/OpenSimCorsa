@@ -69,7 +69,7 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	ADD_SUBDIRECTORY(lp1-sprite-p1rs)
 	ADD_SUBDIRECTORY(lp1-vieringe-vr8)
 
-	ADD_SUBDIRECTORY(lp2-bravey-brc6)
+	ADD_SUBDIRECTORY(lp2-bravery-brc6)
 	ADD_SUBDIRECTORY(lp2-lolita-exr57)
 	ADD_SUBDIRECTORY(lp2-spire-s101)
 	
