@@ -28,6 +28,7 @@ ADD_SUBDIRECTORY(sc-spirit-300)
 
 ADD_SUBDIRECTORY(ls1-archer-r9)
 ADD_SUBDIRECTORY(ls1-cavallo-570s1)
+ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
 ADD_SUBDIRECTORY(ls1-newcastle-fury)
 ADD_SUBDIRECTORY(ls1-taipan-ltsr)
 ADD_SUBDIRECTORY(ls1-toro-rgt)
@@ -61,9 +62,17 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	ADD_SUBDIRECTORY(mpa1-murasama)
 	ADD_SUBDIRECTORY(mpa1-hartbill-2002)
 
-	ADD_SUBDIRECTORY(lp1-spire)
-	#ADD_SUBDIRECTORY(lp1-pescy-p60)
+	ADD_SUBDIRECTORY(lp1-lolita-exr57)
+	ADD_SUBDIRECTORY(lp1-luxura-lp02)
+	ADD_SUBDIRECTORY(lp1-pescy-p60)
+	ADD_SUBDIRECTORY(lp1-spire-s101)
+	ADD_SUBDIRECTORY(lp1-sprite-p1rs)
+	ADD_SUBDIRECTORY(lp1-vieringe-vr8)
 
+	ADD_SUBDIRECTORY(lp2-bravey-brc6)
+	ADD_SUBDIRECTORY(lp2-lolita-exr57)
+	ADD_SUBDIRECTORY(lp2-spire-s101)
+	
 	ADD_SUBDIRECTORY(lancer09-wr)
 
 	ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
