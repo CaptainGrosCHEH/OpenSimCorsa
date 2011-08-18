@@ -87,62 +87,67 @@
     <!-- Overall ratings -->
     <section name="TopSpeedProgress">
       <attstr name="type" val="progress bar"/>
+      <attstr name="tip" val="Top speed (0 to 400 km/h)"/>
       <attnum name="x" val="480"/>
       <attnum name="y" val="350"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
+      <attstr name="color" val="0xFF0000"/>
       <attnum name="max" val="400"/>
       <attnum name="min" val="0"/>
       <attnum name="value" val="250"/>
-      <attstr name="tip" val="Top speed (0 to 400 km/h)"/>
     </section>
 
     <section name="PowerMassRatioProgress">
       <attstr name="type" val="progress bar"/>
+      <attstr name="tip" val="Power to mass ratio (0 to 2 bhp/kg)"/>
       <attnum name="x" val="480"/>
       <attnum name="y" val="325"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
+      <attstr name="color" val="0xFF0000"/>
       <attnum name="max" val="2.0"/>
       <attnum name="min" val="0.0"/>
       <attnum name="value" val=".5"/>
-      <attstr name="tip" val="Power to mass ratio (0 to 2 bhp/kg)"/>
     </section>
 
     <section name="LowSpeedGripProgress">
       <attstr name="type" val="progress bar"/>
+      <attstr name="tip" val="How the tires stick to the ground (0 to 20 m/s2)"/>
       <attnum name="x" val="480"/>
       <attnum name="y" val="300"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
+      <attstr name="color" val="0xFF0000"/>
       <attnum name="max" val="20"/>
       <attnum name="min" val="0"/>
       <attnum name="value" val="15"/>
-      <attstr name="tip" val="How the tires stick to the ground (0 to 20 m/s2)"/>
     </section>
 
     <section name="HighSpeedGripProgress">
       <attstr name="type" val="progress bar"/>
+      <attstr name="tip" val="Aerodynamic downforce, at high speeds (0 to 50 m/s2)"/>
       <attnum name="x" val="480"/>
       <attnum name="y" val="275"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
+      <attstr name="color" val="0xFF0000"/>
       <attnum name="max" val="50"/>
       <attnum name="min" val="0"/>
       <attnum name="value" val="30"/>
-      <attstr name="tip" val="Aerodynamic downforce, at high speeds (0 to 50 m/s2)"/>
     </section>
 
     <section name="CorneringProgress">
       <attstr name="type" val="progress bar"/>
+      <attstr name="tip" val="Ability to turn quickly = inv. of Z axis inertia (0 to 0.01 1/m.kg)"/>
       <attnum name="x" val="480"/>
       <attnum name="y" val="250"/>
       <attnum name="width" val="140"/>
       <attnum name="height" val="17"/>
+      <attstr name="color" val="0xFF0000"/>
       <attnum name="max" val="0.01"/>
       <attnum name="min" val="0.00"/>
       <attnum name="value" val="0.005"/>
-      <attstr name="tip" val="Ability to turn quickly = inv. of Z axis inertia (0 to 0.01 1/m.kg)"/>
     </section>
 
     <!-- Data sheet -->
