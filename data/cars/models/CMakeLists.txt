@@ -28,7 +28,6 @@ ADD_SUBDIRECTORY(sc-spirit-300)
 
 ADD_SUBDIRECTORY(ls1-archer-r9)
 ADD_SUBDIRECTORY(ls1-cavallo-570s1)
-ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
 ADD_SUBDIRECTORY(ls1-newcastle-fury)
 ADD_SUBDIRECTORY(ls1-taipan-ltsr)
 ADD_SUBDIRECTORY(ls1-toro-rgt)
@@ -54,6 +53,8 @@ ADD_SUBDIRECTORY(rs2-lion-2m)
 
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
+
+	ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
 
 	ADD_SUBDIRECTORY(mp1-diamond-d25)
 	ADD_SUBDIRECTORY(mp1-cavallo-tr06)
