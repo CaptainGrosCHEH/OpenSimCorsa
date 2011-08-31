@@ -49,7 +49,7 @@
       <attstr name="tip" val="Main contributions"/>
       <attnum name="max len" val="100"/>
       <attstr name="h align" val="left"/>
-      <attstr name="font" val="medium_c"/>
+      <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="0.role">
@@ -58,7 +58,7 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="medium_c"/>
+      <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="0.web">
@@ -66,7 +66,7 @@
       <attstr name="tip" val="Web site"/>
       <attnum name="max len" val="100"/>
       <attstr name="h align" val="left"/>
-      <attstr name="font" val="medium_c"/>
+      <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
 
