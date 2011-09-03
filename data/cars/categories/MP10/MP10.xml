@@ -16,7 +16,7 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="MP10" type="template">
+<params name="Kart" type="template">
   <section name="Car">
     <!-- APR Kart 125 -->
     <attstr name="category" val="MP10"/>
