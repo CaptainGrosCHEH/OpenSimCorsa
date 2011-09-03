@@ -126,6 +126,180 @@
       <attstr name="font" val="medium"/>
     </section>
     
+
+    <!-- Temporary font test labels -->
+    <section name="5">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="300"/>
+      <attstr name="text" val="Size"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    
+    <section name="6">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="100"/>
+      <attnum name="y" val="300"/>
+      <attstr name="text" val="Menu font"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    <section name="7">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="280"/>
+      <attnum name="y" val="300"/>
+      <attstr name="text" val="Text font"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    <section name="8">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="300"/>
+      <attstr name="text" val="Console font"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+
+    <section name="9">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="260"/>
+      <attstr name="text" val="Big"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    <section name="10">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="220"/>
+      <attstr name="text" val="Large"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    <section name="11">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="180"/>
+      <attstr name="text" val="Medium"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    <section name="12">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="140"/>
+      <attstr name="text" val="Small"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+    
+    <section name="13">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="100"/>
+      <attnum name="y" val="260"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="big"/>
+    </section>
+    <section name="14">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="100"/>
+      <attnum name="y" val="220"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="large"/>
+    </section>
+    <section name="15">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="100"/>
+      <attnum name="y" val="180"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="medium"/>
+    </section>
+    <section name="16">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="100"/>
+      <attnum name="y" val="140"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="small"/>
+    </section>
+    
+    <section name="17">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="280"/>
+      <attnum name="y" val="260"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="big_t"/>
+    </section>
+    <section name="18">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="280"/>
+      <attnum name="y" val="220"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="large_t"/>
+    </section>
+    <section name="19">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="280"/>
+      <attnum name="y" val="180"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="medium_t"/>
+    </section>
+    <section name="20">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="280"/>
+      <attnum name="y" val="140"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="small_t"/>
+    </section>
+    
+    <section name="21">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="260"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="big_c"/>
+    </section>
+    <section name="22">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="220"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="large_c"/>
+    </section>
+    <section name="23">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="180"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="medium_c"/>
+    </section>
+    <section name="24">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="140"/>
+      <attstr name="text" val="ifgw012"/>
+      <attstr name="font" val="small_c"/>
+    </section>
+    
+    <section name="25">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="80"/>
+      <attstr name="text" val="Digital font"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFCC00"/>
+    </section>
+
+    <section name="26">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="150"/>
+      <attnum name="y" val="80"/>
+      <attstr name="text" val="0123456789"/>
+      <attstr name="font" val="digit"/>
+    </section>
+
   </section>
 
 </params>
