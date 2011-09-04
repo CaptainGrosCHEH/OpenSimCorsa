@@ -1,5 +1,5 @@
 AC3Db
-MATERIAL "ac3dmat1" rgb 1.00 1.00 1.00 amb 1.00 1.00 1.00 emis 0.05 0.05 0.05 spec 0.80 0.80 0.80 shi 50 trans 0 
+MATERIAL "ac3dmat1" rgb 1 1 1 amb 0 0 0 emis 0.25 0.25 0.25 spec 0.8 0.8 0.8 shi 128 trans 0 
 OBJECT world
 kids 82
 OBJECT poly
