@@ -16,7 +16,7 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="LS-GT2" type="template">
+<params name="Long Day Series GT2" type="template">
   <section name="Car">
     <!-- LongDay Series GT1 -->
     <attstr name="category" val="LS-GT2"/>
