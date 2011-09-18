@@ -44,6 +44,8 @@ ADD_SUBDIRECTORY(ls2-vortex-gt)
 ADD_SUBDIRECTORY(ls2-lynx-xkr)
 
 ADD_SUBDIRECTORY(mp5-fmc)
+ADD_SUBDIRECTORY(mp5-fmc-drift)
+ADD_SUBDIRECTORY(mp5-fmc-speedy)
 
 ADD_SUBDIRECTORY(rs1-citrus-cs4)
 ADD_SUBDIRECTORY(rs1-fmc-centre)
