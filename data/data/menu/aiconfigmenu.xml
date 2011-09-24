@@ -128,6 +128,7 @@
     
 
     <!-- Temporary font test labels -->
+  <!-- 
     <section name="5">
       <attstr name="type" val="label"/>
       <attnum name="x" val="20"/>
@@ -299,6 +300,7 @@
       <attstr name="text" val="0123456789"/>
       <attstr name="font" val="digit"/>
     </section>
+  -->
 
   </section>
 
