@@ -22,7 +22,7 @@
     <attstr name="category" val="Supercars"/>
 
     <!-- collision bounding box -->
-    <attnum name="mass" unit="kg" min="1200.0" max="2500" val="1150.0"/>
+    <attnum name="mass" unit="kg" min="1200.0" max="2500" val="1250.0"/>
     <attnum name="GC height" unit="m" min="0.25" max="1.0" val="0.30"/>
 
     <!-- weight bias -->
@@ -254,13 +254,11 @@
   <section name="Front Axle">
     <attnum name="xpos" min="0.5" max="2.5" val="1.104"/>
     <attnum name="inertia" unit="kg.m2" val="0.0056"/>
-    <attnum name="roll center height" unit="m" min="0.3" max="0.5" val="0.012"/>
   </section>
 
   <section name="Rear Axle">
     <attnum name="xpos" min="-2.5" max="-0.5" val="-1.469"/>
     <attnum name="inertia" unit="kg.m2" val="0.0080"/>
-    <attnum name="roll center height" unit="m" min="0.3" max="0.5" val="0.04"/>
   </section>
 
   <section name="Front Differential">
