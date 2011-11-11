@@ -50,8 +50,8 @@
     <section name="graphic">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	  
-      <attstr name="text" val="Graphic"/>
-      <attstr name="tip" val="Configure graphic parameters"/>
+      <attstr name="text" val="Graphics"/>
+      <attstr name="tip" val="Configure graphics settings (quality vs frame rate)"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="270"/>
@@ -71,8 +71,8 @@
     <section name="opengl">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	  	  
-      <attstr name="text" val="OpenGL"/>
-      <attstr name="tip" val="Configure OpenGL parameters"/>
+      <attstr name="text" val="Open GL"/>
+      <attstr name="tip" val="Configure Open GL settings"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="240"/>
@@ -93,7 +93,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	      
       <attstr name="text" val="Sound"/>
-      <attstr name="tip" val="Configure sound parameters"/>
+      <attstr name="tip" val="Configure sound settings"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="210"/>
@@ -114,7 +114,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	  	  
       <attstr name="text" val="Simulation"/>
-      <attstr name="tip" val="Configure simulation parameters"/>
+      <attstr name="tip" val="Configure simulation settings"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="180"/>
@@ -135,7 +135,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	  	  
       <attstr name="text" val="AI Opponents"/>
-      <attstr name="tip" val="Configure AI parameters"/>
+      <attstr name="tip" val="Configure AI settings"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="150"/>
