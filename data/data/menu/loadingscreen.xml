@@ -26,10 +26,10 @@
   <section name="properties">
 
     <!-- Number of lines -->
-    <attnum name="nLines" val="24"/>
+    <attnum name="nLines" val="20"/>
 
     <!-- Y coordinate of the top line, and number of pixels separating the lines-->
-    <attnum name="yTopLine" val="400"/>
+    <attnum name="yTopLine" val="354"/>
     <attnum name="yLineShift" val="16"/>
 
     <!-- for each line i, from 0 (top) to nLines-1 (bottom),
@@ -39,44 +39,53 @@
 
   </section>
 
-  <section name="template controls">
+	<section name="template controls">
 
-    <!-- Each line -->
-    <section name="line">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="100"/>
-      <attnum name="x" val="60"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="font" val="medium_c"/>
-    </section>
+	<!-- Each line -->
+	<section name="line">
+		<attstr name="type" val="label"/>
+		<attnum name="max len" val="100"/>
+		<attnum name="x" val="100"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="font" val="small_t"/>
+	</section>
 
-  </section>
+	</section>
 
-  <section name="dynamic controls">
+	<section name="dynamic controls">
 
-    <section name="titlelabel">
-      <attstr name="type" val="label"/>	  	  	  	  	  
-      <attnum name="max len" val="60"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="440"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="font" val="medium"/>
-    </section>
+	<section name="titlelabel">
+		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attnum name="max len" val="60"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="415"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="font" val="medium"/>
+	</section>
 
-  </section>
+	</section>
 
-  <section name="static controls">
+	<section name="static controls">
 
-    <section name="1">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="360"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="120"/>
-      <attstr name="image" val="data/img/sd-logo.png"/>
-    </section>	
+	<section name="1">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="335"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>
 
-  </section>
+	<section name="2">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="212"/>
+		<attnum name="y" val="410"/>
+		<attnum name="width" val="450"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/head-loading.png"/>
+	</section>	
+
+	</section>
 
 </params>

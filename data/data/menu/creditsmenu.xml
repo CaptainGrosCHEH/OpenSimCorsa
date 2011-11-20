@@ -24,12 +24,12 @@
 <params name="creditsmenu">
 
   <section name="properties">
-    <attnum name="nMaxLinesPerPage" val="16"/>
-    <attnum name="yBottom1stLine" val="375"/>
-    <attnum name="xLeft1stCol" val="20"/>
+    <attnum name="nMaxLinesPerPage" val="14"/>
+    <attnum name="yBottom1stLine" val="366"/>
+    <attnum name="xLeft1stCol" val="70"/>
     <attnum name="xRecordLineShift" val="0"/>
-    <attnum name="yLineShift" val="17"/>
-    <attnum name="yRecordShift" val="20"/>
+    <attnum name="yLineShift" val="14"/>
+    <attnum name="yRecordShift" val="24"/>
   </section>
 
   <section name="template controls">
@@ -41,8 +41,8 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="medium_c"/>
-      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="0.contribs">
       <attstr name="type" val="label"/>
@@ -58,12 +58,12 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="0.web">
       <attstr name="type" val="label"/>
-      <attstr name="tip" val="Web site"/>
+      <attstr name="tip" val="Website"/>
       <attnum name="max len" val="100"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
@@ -77,8 +77,8 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="medium_c"/>
-      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xxFFFFFF"/>
     </section>
     <section name="1.contribs">
       <attstr name="type" val="label"/>
@@ -94,12 +94,12 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="1.web">
       <attstr name="type" val="label"/>
-      <attstr name="tip" val="Web site"/>
+      <attstr name="tip" val="Website"/>
       <attnum name="max len" val="100"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
@@ -113,20 +113,20 @@
       <attnum name="max len" val="20"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="80"/>
-      <attstr name="font" val="medium_c"/>
-      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="2.maintaineer">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Maintaineer"/>
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="left"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="2.web">
       <attstr name="type" val="label"/>
-      <attstr name="tip" val="Web site"/>
+      <attstr name="tip" val="Website"/>
       <attnum name="max len" val="40"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
@@ -140,8 +140,8 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="180"/>
-      <attstr name="font" val="medium_c"/>
-      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="3.use">
       <attstr name="type" val="label"/>
@@ -157,12 +157,12 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="180"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="3.web">
       <attstr name="type" val="label"/>
-      <attstr name="tip" val="Web site"/>
+      <attstr name="tip" val="Website"/>
       <attnum name="max len" val="100"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
@@ -176,8 +176,8 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="medium_c"/>
-      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="4.contribs">
       <attstr name="type" val="label"/>
@@ -193,12 +193,12 @@
       <attnum name="max len" val="30"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="4.web">
       <attstr name="type" val="label"/>
-      <attstr name="tip" val="Web site"/>
+      <attstr name="tip" val="Website"/>
       <attnum name="max len" val="100"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
@@ -209,82 +209,89 @@
 
   <section name="dynamic controls">
 
-    <section name="subtitle">
-      <attstr name="type" val="label"/>                              
-      <attnum name="x" val="240"/>
-      <attnum name="y" val="410"/>
-      <attnum name="max len" val="50"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="font" val="medium"/>
-    </section>
+	<section name="subtitle">
+		<attstr name="type" val="label"/>                              
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="415"/>
+		<attnum name="max len" val="50"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="font" val="medium"/>
+	</section>
 
-    <section name="next page arrow">
-      <attstr name="type" val="image button"/>
-      <attstr name="tip" val="Next page"/>
-      <attnum name="x" val="540"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                        
-      <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrow-down.png"/>
-      <attstr name="focused image" val="data/img/arrow-down-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrow-down-pushed.png"/>
-    </section>
-    <section name="previous page arrow">
-      <attstr name="type" val="image button"/>
-      <attstr name="tip" val="Previous page"/>
-      <attnum name="x" val="540"/>
-      <attnum name="y" val="65"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrow-up.png"/>
-      <attstr name="focused image" val="data/img/arrow-up-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrow-up-pushed.png"/>
-    </section>
+	<section name="next page arrow">
+		<attstr name="type" val="image button"/>
+		<attstr name="tip" val="Next page"/>
+		<attnum name="x" val="600"/>
+		<attnum name="y" val="118"/>
+		<attnum name="width" val="24"/>
+		<attnum name="height" val="24"/>                        
+		<attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrow-down.png"/>
+		<attstr name="focused image" val="data/img/arrow-down-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrow-down-pushed.png"/>
+	</section>
+	<section name="previous page arrow">
+		<attstr name="type" val="image button"/>
+		<attstr name="tip" val="Previous page"/>
+		<attnum name="x" val="600"/>
+		<attnum name="y" val="146"/>
+		<attnum name="width" val="24"/>
+		<attnum name="height" val="24"/>
+		<attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrow-up.png"/>
+		<attstr name="focused image" val="data/img/arrow-up-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrow-up-pushed.png"/>
+	</section>
     
-    <!-- Back button -->
-    <section name="back button">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>                  
-      <attstr name="text" val="Back"/>
-      <attstr name="tip" val="Return to previous menu"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="150"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
-    </section>
+	<!-- Back button -->
+	<section name="back button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>                  
+		<attstr name="text" val="Back"/>
+		<attstr name="tip" val="Return to previous menu"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="280"/>
+		<attnum name="y" val="50"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
 
   </section>
   
-  <section name="static controls">
+	<section name="static controls">
 
-    <section name="1">
-      <attstr name="type" val="background image"/>
-      <attstr name="image" val="data/img/splash-credits.jpg"/>
-    </section>
+	<section name="1">
+		<attstr name="type" val="background image"/>
+		<attstr name="image" val="data/img/splash-credits.jpg"/>
+	</section>
 
-    <section name="2">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="360"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="120"/>
-      <attstr name="image" val="data/img/sd-logo.png"/>
-    </section>
+	<section name="2">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="335"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
+		<attstr name="image" val="data/img/sd-logo.png"/>
+	</section>
 
-    <section name="3">
-      <attstr name="type" val="label"/>                              
-      <attstr name="text" val="Credits"/>
-      <attnum name="x" val="220"/>
-      <attnum name="y" val="440"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="font" val="medium"/>
-    </section>
+	<section name="3">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="212"/>
+		<attnum name="y" val="410"/>
+		<attnum name="width" val="450"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/head-credits.png"/>
+	</section>
 
   </section>
 
