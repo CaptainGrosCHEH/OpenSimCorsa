@@ -24,7 +24,7 @@
     <!-- collision bounding box -->
     <attnum name="overall length" unit="m" min="1.5" max="25.0" val="4.7"/>
     <attnum name="overall width" unit="m" min="0.5" max="4.0" val="1.7"/>
-    <attnum name="mass" unit="kg" min="200.0" max="15000" val="1150.0"/>
+    <attnum name="mass" unit="kg" min="200.0" max="15000" val="710.0"/>
     <attnum name="GC height" unit="m" min="0.0" max="5.0" val="0.30"/>
 
     <!-- weight bias -->
