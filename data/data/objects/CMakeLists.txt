@@ -1,6 +1,6 @@
 INCLUDE(../../../cmake/macros.cmake)
 
-FILE(GLOB objects *.ac)
-FILE(GLOB objects *.acc)
+FILE(GLOB AC_FILES *.ac)
+FILE(GLOB ACC_FILES *.acc)
 
-SD_INSTALL_FILES(DATA data/objects FILES ${objects})
+SD_INSTALL_FILES(DATA data/objects FILES ${AC_FILES} ${ACC_FILES})
