@@ -31,7 +31,7 @@
 		<attstr name="tip" val="Select your screen / window size (width x height, in pixels)"/>
 		<attnum name="x" val="270"/>
 		<attnum name="y" val="322"/>
-		<attnum name="width" val="165"/>
+		<attnum name="width" val="220"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
