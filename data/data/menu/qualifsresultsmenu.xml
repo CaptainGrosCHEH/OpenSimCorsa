@@ -88,6 +88,16 @@
 
   <section name="dynamic controls">
 
+    <section name="Title">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="32"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="450"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
     <section name="SubTitle">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="64"/>
@@ -174,18 +184,8 @@
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>  
 
-    <section name="3">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Qualification Results"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="450"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-
     <!-- Header of the results table -->
-    <section name="4">
+    <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
       <attstr name="tip" val="Rank of the competitor"/>
@@ -194,7 +194,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="5">
+    <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
       <attstr name="tip" val="Name of the competitor"/>
@@ -203,7 +203,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="6">
+    <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Type"/>
       <attstr name="tip" val="Type of driver"/>
@@ -212,7 +212,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="7">
+    <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
       <attstr name="tip" val="Car model"/>
@@ -221,7 +221,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="8">
+    <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Time"/>
       <attstr name="tip" val="Best lap time"/>

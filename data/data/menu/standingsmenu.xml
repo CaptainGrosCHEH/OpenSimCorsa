@@ -90,12 +90,20 @@
 
     <section name="Title">
       <attstr name="type" val="label"/>
-      <attnum name="max len" val="40"/>
+      <attstr name="max len" val="60"/>
       <attnum name="x" val="270"/>
-      <attnum name="y" val="430"/>
+      <attnum name="y" val="440"/>
       <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="SubTitle">
+      <attstr name="type" val="label"/>
+      <attstr name="max len" val="60"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="420"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="small"/>
     </section>
 
     <section name="NextPageArrow">

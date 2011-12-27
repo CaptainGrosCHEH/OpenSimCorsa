@@ -81,7 +81,7 @@
 
     <section name="TitleLabel">
       <attstr name="type" val="label"/>                              
-      <attnum name="max len" val="40"/>
+      <attnum name="max len" val="60"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="440"/>
       <attstr name="h align" val="left"/>    
@@ -89,7 +89,7 @@
     </section>
     <section name="SubTitleLabel">
       <attstr name="type" val="label"/>                              
-      <attstr name="text" val="Starting grid"/>
+      <attnum name="max len" val="60"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="420"/>
       <attstr name="h align" val="lef"/>    
