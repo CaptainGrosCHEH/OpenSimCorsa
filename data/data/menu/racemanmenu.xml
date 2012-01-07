@@ -110,8 +110,8 @@
     <section name="SaveRaceConfigButton">
       <attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
-      <attstr name="text" val="Save the configured race, event or career"/>
-      <attstr name="tip" val="Save the race or  to a file"/>
+      <attstr name="text" val="Save"/>
+      <attstr name="tip" val="Save the configured race, event or career"/>
       <attnum name="x" val="370"/>
       <attnum name="y" val="44"/>
 		<attnum name="width" val="100"/>
