@@ -215,7 +215,7 @@
 		<attstr name="tip" val="Setup the maximum number cloud field"/>
   		<attnum name="x" val="295"/>
 		<attnum name="y" val="144"/>
-		<attnum name="width" val="140"/>
+		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
