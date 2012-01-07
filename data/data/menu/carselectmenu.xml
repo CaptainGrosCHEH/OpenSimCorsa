@@ -45,8 +45,10 @@
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car category"/>
       <attnum name="x" val="120"/>
-      <attnum name="y" val="360"/>
+      <attnum name="y" val="356"/>
       <attnum name="width" val="220"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0XFFCC00"/>
       <attstr name="font" val="small"/>
@@ -56,8 +58,10 @@
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car model"/>
       <attnum name="x" val="120"/>
-      <attnum name="y" val="330"/>
+      <attnum name="y" val="326"/>
       <attnum name="width" val="220"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0XFFCC00"/>
       <attstr name="font" val="small"/>
@@ -67,8 +71,10 @@
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car skin"/>
       <attnum name="x" val="120"/>
-      <attnum name="y" val="300"/>
+      <attnum name="y" val="296"/>
       <attnum name="width" val="220"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0XFFCC00"/>
       <attstr name="font" val="small"/>

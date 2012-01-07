@@ -30,6 +30,8 @@
       <attnum name="x" val="200"/>
       <attnum name="y" val="330"/>
       <attnum name="width" val="230"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attnum name="max len" val="30"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0XFFCC00"/>
@@ -40,6 +42,8 @@
       <attnum name="x" val="200"/>
       <attnum name="y" val="270"/>
       <attnum name="width" val="120"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attnum name="max len" val="10"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0XFFCC00"/>
@@ -51,6 +55,8 @@
       <attnum name="x" val="200"/>
       <attnum name="y" val="210"/>
       <attnum name="width" val="120"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attnum name="max len" val="30"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0XFFCC00"/>

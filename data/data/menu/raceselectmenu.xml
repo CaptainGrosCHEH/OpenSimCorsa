@@ -104,7 +104,9 @@
 		<attnum name="max len" val="15"/>
 		<attstr name="tip" val="Select the Single Event race variant"/>
 		<attnum name="x" val="300"/>
-		<attnum name="y" val="230"/>
+		<attnum name="y" val="238"/>
+		<attnum name="arrows width" val="24"/>
+		<attnum name="arrows height" val="24"/>	  
 		<attnum name="width" val="180"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0XFFCC00"/>
@@ -137,7 +139,9 @@
 		<attnum name="max len" val="15"/>
 		<attstr name="tip" val="Select the championship variant"/>
 		<attnum name="x" val="300"/>
-		<attnum name="y" val="178"/>
+		<attnum name="y" val="186"/>
+		<attnum name="arrows width" val="24"/>
+		<attnum name="arrows height" val="24"/>	  
 		<attnum name="width" val="180"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0XFFCC00"/>
@@ -170,8 +174,10 @@
 		<attnum name="max len" val="15"/>
 		<attstr name="tip" val="Select the career mode variant"/>
 		<attnum name="x" val="300"/>
-		<attnum name="y" val="126"/>
+		<attnum name="y" val="134"/>
 		<attnum name="width" val="180"/>
+		<attnum name="arrows width" val="24"/>
+		<attnum name="arrows height" val="24"/>	  
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0XFFCC00"/>
 		<attstr name="font" val="medium"/>

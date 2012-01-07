@@ -35,6 +35,8 @@
       <attstr name="focused color" val="0XFFCC00"/>
       <attstr name="font" val="medium"/>
       <attnum name="width" val="250"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
     </section>
 
     <section name="carimage">

@@ -31,6 +31,8 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="450"/>
       <attnum name="width" val="220"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="font" val="medium"/>
@@ -41,6 +43,8 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="420"/>
       <attnum name="width" val="220"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>	  
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="font" val="medium"/>
