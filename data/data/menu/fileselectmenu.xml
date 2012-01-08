@@ -63,7 +63,7 @@
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Load"/>
-		<attstr name="tip" val="Load race from selected file"/>
+		<attstr name="tip" val="Load race, event or career from selected file"/>
 		<attnum name="x" val="280"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
@@ -84,7 +84,7 @@
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Save"/>
-		<attstr name="tip" val="Save race to selected file"/>
+		<attstr name="tip" val="Save race, event or career to selected file"/>
 		<attnum name="x" val="280"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
