@@ -51,7 +51,7 @@
 		<attstr name="tip" val="Return to Racing Mode menu"/>
 		<attnum name="x" val="50"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="100"/>
+		<attnum name="width" val="60"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
@@ -114,7 +114,7 @@
 		<attstr name="tip" val="Save the configured race, event or career"/>
 		<attnum name="x" val="370"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="100"/>
+		<attnum name="width" val="60"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
@@ -135,7 +135,7 @@
 		<attstr name="tip" val="Load a previously saved race, event or career"/>
 		<attnum name="x" val="460"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="100"/>
+		<attnum name="width" val="60"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
@@ -156,7 +156,7 @@
 		<attstr name="tip" val="Load a previously interrupted race, event or career from the results file"/>
 		<attnum name="x" val="460"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="100"/>
+		<attnum name="width" val="60"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
@@ -177,7 +177,7 @@
 		<attstr name="tip" val="Resume the loaded race for the current race, event or career"/>
 		<attnum name="x" val="550"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="100"/>
+		<attnum name="width" val="60"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
@@ -198,7 +198,7 @@
 		<attstr name="tip" val="Start a brand new race"/>
 		<attnum name="x" val="550"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="100"/>
+		<attnum name="width" val="60"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
