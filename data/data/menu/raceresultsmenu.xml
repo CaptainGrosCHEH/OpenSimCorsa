@@ -146,6 +146,16 @@
 
   <section name="dynamic controls">
 
+    <section name="Title">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="40"/>
+      <attnum name="x" val="270"/>
+      <attnum name="y" val="450"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
     <section name="SubTitle">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="40"/>
@@ -232,18 +242,8 @@
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>  
 
-    <section name="3">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Race Results"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="450"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFF"/>
-    </section>
-
     <!-- Header of the results table -->
-    <section name="4">
+    <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
       <attstr name="tip" val="Rank of the competitor"/>
@@ -252,7 +252,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="5">
+    <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Adv"/>
       <attstr name="tip" val="Gained places from the starting grid"/>
@@ -261,7 +261,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="6">
+    <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
       <attstr name="tip" val="Name of the competitor"/>
@@ -270,7 +270,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="7">
+    <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Type"/>
       <attstr name="tip" val="Type of driver"/>
@@ -279,7 +279,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="8">
+    <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
       <attstr name="tip" val="Car model"/>
@@ -288,7 +288,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="9">
+    <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Total"/>
       <attstr name="tip" val="Total race time"/>
@@ -297,7 +297,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="10">
+    <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Best"/>
       <attstr name="tip" val="Best lap time"/>
@@ -306,7 +306,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="11">
+    <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps"/>
       <attstr name="tip" val="Number of laps"/>
@@ -315,7 +315,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="12">
+    <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="T.Sp."/>
       <attstr name="tip" val="Top speed"/>
@@ -324,7 +324,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="13">
+    <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dam."/>
       <attstr name="tip" val="Amount of damages"/>
@@ -333,7 +333,7 @@
       <attstr name="color" val="0xFF00FF"/>
       <attstr name="font" val="medium_c"/>
     </section>
-    <section name="14">
+    <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits"/>
       <attstr name="tip" val="Number of pit stops achieved"/>
