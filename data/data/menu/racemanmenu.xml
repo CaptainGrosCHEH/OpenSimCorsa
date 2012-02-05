@@ -227,7 +227,7 @@
 		<attnum name="y" val="98"/>
 		<attnum name="width" val="316"/>
 		<attnum name="height" val="270"/>
-		<attstr name="font" val="small"/>
+		<attstr name="font" val="small_t"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="selected color" val="0xFFCC00"/>
 		<attstr name="scrollbar pos" val="right"/>
