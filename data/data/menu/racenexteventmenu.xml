@@ -59,7 +59,7 @@
     <section name="AbandonButton">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Abandon"/>
-      <attstr name="tip" val="Abandon the race"/>
+      <attstr name="tip" val="Quit race mode ; can be resumed later from results if Career mode or if you saved"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>
