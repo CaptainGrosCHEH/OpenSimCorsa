@@ -125,7 +125,7 @@
     <section name="StartButton">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Start"/>
-      <attstr name="tip" val="Start the race"/>
+      <attstr name="tip" val="Start the race session"/>
       <attnum name="x" val="140"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>
@@ -139,7 +139,7 @@
     <section name="AbandonButton">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Abandon"/>
-      <attstr name="tip" val="Abandon the race"/>
+      <attstr name="tip" val="Abandon the race event and quit the race mode ; you can resume it if you saved it (auto. for Career mode)"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>

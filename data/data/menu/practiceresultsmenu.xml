@@ -146,7 +146,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>            
       <attstr name="text" val="Continue"/>
-      <attstr name="tip" val="Return to previous menu"/>
+      <attstr name="tip" val="Go on with next session of this event"/>
       <!-- In case Save button present (see below)
 	   <attnum name="x" val="140"/>
 	   -->

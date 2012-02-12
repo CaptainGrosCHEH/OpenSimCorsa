@@ -134,7 +134,7 @@
     <section name="ContinueButton">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Continue"/>
-      <attstr name="tip" val="Return to previous menu"/>
+      <attstr name="tip" val="Go on with the next event if any"/>
       <attnum name="x" val="140"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>
@@ -148,7 +148,7 @@
     <section name="SaveButton">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Save"/>
-      <attstr name="tip" val="Save race results"/>
+      <attstr name="tip" val="Save race mode for resuming it later (note that Career mode is auto-saved)"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>
