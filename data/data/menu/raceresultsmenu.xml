@@ -34,8 +34,8 @@
     <attnum name="yLineShift" val="16"/>
 
     <!-- Colors for the different place gain/loss cases -->
-    <attstr name="colorGainedPlaces" val="0xFF32CD32"/> <!-- Opaque lime green -->
-    <attstr name="colorLostPlaces" val="0xFFF28500"/> <!-- Opaque tangerine -->
+    <attstr name="colorGainedPlaces" val="0xFFFFFF00"/> <!-- Opaque yellow -->
+    <attstr name="colorLostPlaces" val="0xFFAAAAAA"/> <!-- Opaque gray -->
 
   </section>
 
