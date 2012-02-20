@@ -27,48 +27,65 @@
 
     <section name="TitleLabel">
       <attstr name="type" val="label"/>
-      <attstr name="max len" val="40"/>
+      <attstr name="max len" val="64"/>
+      <attstr name="text" val="(race mode name) - (if Career, long group name)"/>
       <attnum name="x" val="270"/>
-      <attnum name="y" val="440"/>
+      <attnum name="y" val="414"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="medium"/>
     </section>
     <section name="SubTitleLabel">
       <attstr name="type" val="label"/>
-      <attstr name="max len" val="50"/>
+      <attstr name="max len" val="64"/>
+      <attstr name="text" val="Race day #i at (possibly very long track name)"/>
       <attnum name="x" val="270"/>
-      <attnum name="y" val="420"/>
+      <attnum name="y" val="394"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small"/>
     </section>
 
     <section name="StartButton">
       <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>                  
       <attstr name="text" val="Start Event"/>
       <attstr name="tip" val="Start the first race session of the event"/>
-      <attnum name="x" val="140"/>
-      <attnum name="y" val="40"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="280"/>
+      <attnum name="y" val="50"/>
       <attnum name="width" val="150"/>
-      <attstr name="h align" val="center"/>
       <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="show box" val="no"/>
+      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="focused color" val="0xFFFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="4"/>
+      <attnum name="image width" val="16"/>
+      <attnum name="image height" val="16"/>
+      <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+      <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+      <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
     </section>
+
     <section name="AbandonButton">
       <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>            
       <attstr name="text" val="Abandon"/>
       <attstr name="tip" val="Quit the race mode ; can be resumed later from results if you saved (note that Career is auto-saved)"/>
-      <attnum name="x" val="360"/>
-      <attnum name="y" val="40"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="425"/>
+      <attnum name="y" val="50"/>
       <attnum name="width" val="150"/>
-      <attstr name="h align" val="center"/>
       <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="show box" val="no"/>
+      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="focused color" val="0xFFFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="4"/>
+      <attnum name="image width" val="16"/>
+      <attnum name="image height" val="16"/>
+      <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+      <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+      <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
     </section>
 
   </section>
@@ -78,10 +95,19 @@
     <section name="1">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
-      <attnum name="y" val="360"/>
+      <attnum name="y" val="335"/>
       <attnum name="width" val="200"/>
       <attnum name="height" val="120"/>
       <attstr name="image" val="data/img/sd-logo.png"/>
+    </section>
+
+    <section name="2">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="188"/>
+      <attnum name="y" val="410"/>
+      <attnum name="width" val="450"/>
+      <attnum name="height" val="20"/>
+      <attstr name="image" val="data/img/head-nextevent.png"/>
     </section>
 
   </section>
