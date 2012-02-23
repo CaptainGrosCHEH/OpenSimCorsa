@@ -131,7 +131,7 @@
       <attstr name="text" val="Continue"/>
       <attstr name="tip" val="Start the race session"/>
       <attstr name="h align" val="left"/>
-      <attnum name="x" val="280"/>
+      <attnum name="x" val="460"/>
       <attnum name="y" val="50"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
@@ -153,7 +153,7 @@
       <attstr name="text" val="Abandon"/>
       <attstr name="tip" val="Abandon the race event and quit the race mode ; you can resume it if you saved it (auto. for Career mode)"/>
       <attstr name="h align" val="left"/>
-      <attnum name="x" val="425"/>
+      <attnum name="x" val="260"/>
       <attnum name="y" val="50"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
