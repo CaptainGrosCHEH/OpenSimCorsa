@@ -116,7 +116,7 @@
     </section>
     <section name="TopSpeed">
       <attstr name="type" val="label"/>
-      <attnum name="max len" val="4"/>
+      <attnum name="max len" val="5"/>
       <attnum name="x" val="540"/>
       <attnum name="width" val="30"/>
       <attstr name="h align" val="right"/>
