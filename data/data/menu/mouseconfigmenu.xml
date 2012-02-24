@@ -40,59 +40,15 @@
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Cancel"/>
-		<attstr name="tip" val="Cancel and return to previous page"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="460"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="120"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
-		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
-	</section>
-
-	<section name="nextbutton">
-		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>
-		<attstr name="text" val="Next"/>
-		<attstr name="tip" val="Proceed to the next calibration page"/>
+		<attstr name="tip" val="Cancel changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="130"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
-		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
-	</section>
-
-	<section name="donebutton">
-		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>
-		<attstr name="text" val="Done"/>
-		<attstr name="tip" val="Done, return to control config"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="130"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="120"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -113,8 +69,52 @@
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
+
+	<section name="nextbutton">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Next"/>
+		<attstr name="tip" val="Proceed to the next calibration page"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="460"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
+
+	<section name="donebutton">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Done"/>
+		<attstr name="tip" val="Done, return to control config"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="460"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>

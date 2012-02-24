@@ -688,19 +688,19 @@
 	</section>
 
 <!-- Buttons -->
-	<section name="save">
+	<section name="cancel">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
-		<attstr name="text" val="Save"/>
-		<attstr name="tip" val="Apply changes"/>
+		<attstr name="text" val="Cancel"/>
+		<attstr name="tip" val="Cancel changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="130"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -721,8 +721,8 @@
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -732,19 +732,19 @@
 		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
 	</section>
 
-	<section name="cancel">
+	<section name="save">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>                  
-		<attstr name="text" val="Cancel"/>
-		<attstr name="tip" val="Cancel changes"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Apply"/>
+		<attstr name="tip" val="Accept and save changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="460"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>

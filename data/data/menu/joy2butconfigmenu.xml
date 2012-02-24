@@ -25,96 +25,129 @@
 
   <section name="dynamic controls">
 
+    <section name="AtobAxisID">
+      <attstr name="type" val="label"/>	  	  	  	  	  
+      <attnum name="max len" val="30"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="185"/>
+      <attnum name="y" val="294"/>
+      <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
+    <section name="AtobCommandID">
+      <attstr name="type" val="label"/>	  	  	  	  	  
+      <attnum name="max len" val="30"/>
+      <attstr name="tip" val=""/>
+      <attnum name="x" val="185"/>
+      <attnum name="y" val="264"/>
+      <attnum name="width" val="150"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
+
     <section name="instructionlabel">
       <attstr name="type" val="label"/>	  	  	  	  	  
       <attnum name="max len" val="60"/>
-      <attnum name="x" val="170"/>
-      <attnum name="y" val="100"/>
+      <attnum name="x" val="185"/>
+      <attnum name="y" val="234"/>
       <attnum name="width" val="300"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0x00CCFF"/>
       <attstr name="font" val="small"/>
     </section>
 
-    <section name="AtobAxisID">
-      <attstr name="type" val="label"/>	  	  	  	  	  
-      <attnum name="max len" val="30"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="350"/>
-      <attnum name="y" val="300"/>
-      <attnum name="width" val="100"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="AtobCommandID">
-      <attstr name="type" val="label"/>	  	  	  	  	  
-      <attnum name="max len" val="30"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="350"/>
-      <attnum name="y" val="250"/>
-      <attnum name="width" val="100"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
+<!-- Buttons -->
+	<section name="cancel">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Cancel"/>
+		<attstr name="tip" val="Cancel changes"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="130"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
 
-    <section name="nextbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Next"/>
-      <attstr name="tip" val="Proceed to the next calibration page"/>
-      <attnum name="x" val="110"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="donebutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Done"/>
-      <attstr name="tip" val="Done, return to control config"/>
-      <attnum name="x" val="110"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="resetbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Reset"/>
-      <attstr name="tip" val="Restart calibration procedure"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="cancelbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Cancel"/>
-      <attstr name="tip" val="Cancel and return to previous page"/>
-      <attnum name="x" val="430"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xE61933"/>
-      <attstr name="font" val="medium"/>
-    </section>
+	<section name="resetbutton">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Reset"/>
+		<attstr name="tip" val="Restart calibration procedure"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="288"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
+
+	<section name="nextbutton">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Next"/>
+		<attstr name="tip" val="Proceed to the next calibration page"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="460"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
+
+	<section name="donebutton">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Done"/>
+		<attstr name="tip" val="Done, return to control config"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="460"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0XFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
 
   </section>
 
@@ -128,7 +161,7 @@
     <section name="2">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
-      <attnum name="y" val="360"/>
+      <attnum name="y" val="335"/>
       <attnum name="width" val="200"/>
       <attnum name="height" val="120"/>
       <attstr name="image" val="data/img/sd-logo.png"/>
@@ -136,25 +169,33 @@
 
     <section name="3">
       <attstr name="type" val="label"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="440"/>
-      <attstr name="text" val="Joy-to-button Calibration"/>
+      <attnum name="x" val="212"/>
+      <attnum name="y" val="400"/>
+      <attstr name="text" val="Joy-to-button calibration"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="medium"/>
     </section>
+    
     <section name="4">
       <attstr name="type" val="label"/>
-      <attnum name="x" val="90"/>
-      <attnum name="y" val="300"/>
-      <attstr name="text" val="Joystick"/>
-      <attstr name="font" val="large"/>
+      <attstr name="text" val="Joystick:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="294"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="h align" val="right"/>
+	  <attnum name="width" val="110"/>
+	  <attstr name="font" val="small_t"/>
     </section>
+
     <section name="5">
       <attstr name="type" val="label"/>
-      <attnum name="x" val="90"/>
-      <attnum name="y" val="250"/>
-      <attstr name="text" val="Command"/>
-      <attstr name="font" val="large"/>
+      <attstr name="text" val="Command:"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="234"/>
+	  <attstr name="color" val="0xFFFFFF"/>
+	  <attstr name="h align" val="right"/>
+	  <attnum name="width" val="110"/>
+	  <attstr name="font" val="small_t"/>
     </section>
 
   </section>
