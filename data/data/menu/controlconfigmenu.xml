@@ -5,7 +5,7 @@
     created              : 2009
     copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
     web                  : speed-dreams.sourceforge.net
-    version              : $Id: controlconfigmenu.xml 3712 2011-07-10 10:50:58Z pouillot $
+    version              : $Id$
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->
@@ -630,6 +630,7 @@
 	<section name="Steer Sensitivity">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Steer sens:"/>
+		<attstr name="tip" val="Configure steer sensitivity to steer command ]0 = none, any positive["/>
 		<attnum name="x" val="60"/>
 		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
@@ -650,6 +651,7 @@
 	<section name="Steer Speed Sensitivity">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Speed sens:"/>
+		<attstr name="tip" val="Configure steer sensitivity to car speed [0 = none, any positive["/>
 		<attnum name="x" val="250"/>
 		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
@@ -670,6 +672,7 @@
 	<section name="Steer Dead Zone">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Dead zone:"/>
+		<attstr name="tip" val="Configure steer dead zone [0 = none, 1 = all["/>
 		<attnum name="x" val="440"/>
 		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>

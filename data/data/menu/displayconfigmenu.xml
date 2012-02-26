@@ -92,7 +92,7 @@
 	<section name="VideoInitModeCombo">
 		<attstr name="type" val="combo box"/>	  	  	  	  	  
 		<attnum name="max len" val="15"/>
-		<attstr name="tip" val="Compatible initialization should work most of the time ; best might not"/>
+		<attstr name="tip" val="Compatible initialization should work most of the time ; best might not, but try it out !"/>
 		<attnum name="x" val="270"/>
 		<attnum name="y" val="198"/>
 		<attnum name="width" val="220"/>

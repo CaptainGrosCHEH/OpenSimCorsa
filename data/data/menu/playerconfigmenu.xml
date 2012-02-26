@@ -67,7 +67,7 @@
 	<!-- Skill level name showing (rookie, amateur, semi-pro, pro) -->
 	<section name="skilltext">
 		<attstr name="type" val="label"/>
-		<attstr name="tip" val="Setup yor driving skill level"/>
+		<attstr name="tip" val="Setup your driving skill level"/>
 		<attnum name="max len" val="15"/>
 		<attnum name="x" val="185"/>
 		<attnum name="y" val="294"/>
@@ -157,7 +157,7 @@
 	<!-- Autoreverse on/off display -->
 	<section name="autotext">
 		<attstr name="type" val="label"/>
-		<attstr name="tip" val="Enable/ Disable automatic reverse gear shifting"/>
+		<attstr name="tip" val="Toggle inverted throttle / brake and auto-reverse shifting when stopped"/>
 		<attnum name="max len" val="10"/>
 		<attnum name="x" val="185"/>
 		<attnum name="y" val="234"/>
@@ -182,7 +182,7 @@
 	<!-- Pit stop editbox -->
 	<section name="pitstopedit">
 		<attstr name="type" val="edit box"/>
-		<attstr name="tip" val="Number of planned pitstops"/>
+		<attstr name="tip" val="Number of planned pit-stops"/>
 		<attnum name="max len" val="2"/>
 		<attnum name="x" val="185"/>
 		<attnum name="y" val="172"/>
@@ -211,7 +211,7 @@
     <!-- New player button -->
 	<section name="new">
 		<attstr name="type" val="image button"/>
-     	<attstr name="tip" val="Create a new player"/>
+		<attstr name="tip" val="Create a new player"/>
 		<attnum name="x" val="410"/>
 		<attnum name="y" val="144"/>
 		<attnum name="width" val="24"/>
@@ -225,7 +225,7 @@
     <!-- Copy player button -->
 	<section name="copy">
 		<attstr name="type" val="image button"/>
-     	<attstr name="tip" val="Copy selected player"/>
+		<attstr name="tip" val="Copy selected player"/>
 		<attnum name="x" val="440"/>
 		<attnum name="y" val="144"/>
 		<attnum name="width" val="24"/>
@@ -329,6 +329,7 @@
 	<section name="3">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Name:"/>
+		<attstr name="tip" val="Enter your driver name"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="322"/>
 		<attstr name="color" val="0xFFFFFF"/>

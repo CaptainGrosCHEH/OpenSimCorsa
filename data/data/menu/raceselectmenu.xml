@@ -223,7 +223,6 @@
 		<attnum name="image width" val="320"/>
 		<attnum name="image height" val="33"/>
 		<attstr name="focused image" val="data/img/bg-button-big-focused-last.png"/>
-		<attstr name="enabled image" val="data/img/bg-button-big-last.png"/>
 		<attstr name="pushed image" val="data/img/bg-button-big-pushed-last.png"/>
 	</section>
 
