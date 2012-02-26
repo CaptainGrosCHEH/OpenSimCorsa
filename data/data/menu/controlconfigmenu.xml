@@ -278,7 +278,7 @@
 <!-- Column 2 Shifting -->
 	<section name="reverse gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="358"/>
 		<attstr name="text" val="Reverse gear:"/>
 		<attstr name="h align" val="right"/>
@@ -291,7 +291,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="352"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -303,7 +303,7 @@
 
 	<section name="neutral gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="334"/>
 		<attstr name="text" val="Neutral gear:"/>
 		<attstr name="h align" val="right"/>
@@ -316,7 +316,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="328"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -328,7 +328,7 @@
 
 	<section name="hbox x">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="310"/>
 		<attstr name="text" val="HBox X:"/>
 		<attstr name="h align" val="right"/>
@@ -339,7 +339,7 @@
 
 	<section name="down shift">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="310"/>
 		<attstr name="text" val="Down shift:"/>
 		<attstr name="h align" val="right"/>
@@ -352,7 +352,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="304"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -364,7 +364,7 @@
 
 	<section name="up shift">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="286"/>
 		<attstr name="text" val="Up shift:"/>
 		<attstr name="h align" val="right"/>
@@ -377,7 +377,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="280"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -392,7 +392,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="304"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -404,7 +404,7 @@
 
 	<section name="hbox y">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="286"/>
 		<attstr name="text" val="HBox Y:"/>
 		<attstr name="h align" val="right"/>
@@ -417,7 +417,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="280"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -428,7 +428,7 @@
 	</section>
 	<section name="1st gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="310"/>
 		<attstr name="text" val="1st gear:"/>
 		<attstr name="h align" val="right"/>
@@ -441,7 +441,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="304"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -453,7 +453,7 @@
 
 	<section name="2nd gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="286"/>
 		<attstr name="text" val="2nd gear:"/>
 		<attstr name="h align" val="right"/>
@@ -466,7 +466,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="280"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -478,7 +478,7 @@
 
 	<section name="3rd gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="262"/>
    		<attstr name="text" val="3rd gear:"/>
 		<attstr name="h align" val="right"/>
@@ -491,7 +491,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="256"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -503,7 +503,7 @@
 
 	<section name="4th gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="238"/>
 		<attstr name="text" val="4th gear:"/>
 		<attstr name="h align" val="right"/>
@@ -516,7 +516,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="232"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -528,7 +528,7 @@
 
 	<section name="5th gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="214"/>
 		<attstr name="text" val="5th gear:"/>
 		<attstr name="h align" val="right"/>
@@ -541,7 +541,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="208"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -553,7 +553,7 @@
 
 	<section name="6th gear">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="190"/>
 		<attstr name="text" val="6th gear:"/>
 		<attstr name="h align" val="right"/>
@@ -566,7 +566,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="184"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -578,7 +578,7 @@
 
 	<section name="left glance">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="166"/>
 		<attstr name="text" val="Left glance:"/>
 		<attstr name="h align" val="right"/>
@@ -591,7 +591,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -603,11 +603,11 @@
 
 	<section name="right glance">
 		<attstr name="type" val="label"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="142"/>
 		<attstr name="text" val="Right glance:"/>
 		<attstr name="h align" val="right"/>
-		<attnum name="width" val="142"/>
+		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -616,7 +616,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="400"/>
+		<attnum name="x" val="430"/>
 		<attnum name="y" val="136"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
@@ -630,8 +630,8 @@
 	<section name="Steer Sensitivity">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Steer sens:"/>
-		<attnum name="x" val="50"/>
-		<attnum name="y" val="92"/>
+		<attnum name="x" val="60"/>
+		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -641,7 +641,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Configure steer sensitivity to steer command ]0 = none, any positive["/>
 		<attnum name="x" val="125"/>
-		<attnum name="y" val="89"/>
+		<attnum name="y" val="106"/>
 		<attnum name="width" val="82"/>
 		<attstr name="h align" val="right"/>
 		<attstr name="font" val="medium"/>
@@ -650,8 +650,8 @@
 	<section name="Steer Speed Sensitivity">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Speed sens:"/>
-		<attnum name="x" val="240"/>
-		<attnum name="y" val="92"/>
+		<attnum name="x" val="250"/>
+		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -660,8 +660,8 @@
 		<attstr name="text" val=""/>
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Configure steer sensitivity to car speed [0 = none, any positive["/>
-		<attnum name="x" val="320"/>
-		<attnum name="y" val="89"/>
+		<attnum name="x" val="315"/>
+		<attnum name="y" val="106"/>
 		<attnum name="width" val="82"/>
 		<attstr name="h align" val="right"/>
 		<attstr name="font" val="medium"/>
@@ -670,8 +670,8 @@
 	<section name="Steer Dead Zone">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Dead zone:"/>
-		<attnum name="x" val="430"/>
-		<attnum name="y" val="92"/>
+		<attnum name="x" val="440"/>
+		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -681,7 +681,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Configure steer dead zone [0 = none, 1 = all["/>
 		<attnum name="x" val="505"/>
-		<attnum name="y" val="89"/>
+		<attnum name="y" val="106"/>
 		<attnum name="width" val="82"/>
 		<attstr name="h align" val="right"/>
 		<attstr name="font" val="medium"/>
