@@ -124,51 +124,75 @@
       <attnum name="value" val="70"/>
     </section>
 
+    <!-- Cancel button -->
+    <section name="cancel">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Cancel"/>
+      <attstr name="tip" val="Cancel changes"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="130"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="120"/>
+	  <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+	  <attnum name="image x" val="-10"/>
+	  <attnum name="image y" val="4"/>
+	  <attnum name="image width" val="16"/>
+	  <attnum name="image height" val="16"/>
+	  <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	</section>
+
     <!-- Garage button -->
     <section name="garage">
       <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Garage"/>
-      <attstr name="tip" val="Car Settings"/>
-      <attstr name="h align" val="center"/>
-      <attnum name="x" val="110"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
+      <attstr name="tip" val="Car settings"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="288"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="120"/>
+	  <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFF00"/>
-      <attstr name="pushed color" val="0xFFFF00"/>
-      <attstr name="font" val="large"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+	  <attnum name="image x" val="-10"/>
+	  <attnum name="image y" val="4"/>
+	  <attnum name="image width" val="16"/>
+	  <attnum name="image height" val="16"/>
+	  <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
     </section>
 
     <!-- Accept button -->
     <section name="accept">
-      <attstr name="type" val="text button"/>            
-      <attstr name="text" val="Accept"/>
-      <attstr name="tip" val="Apply changes"/>
-      <attstr name="h align" val="center"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Apply"/>
+      <attstr name="tip" val="Accept and save changes"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="120"/>
+	  <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFF00"/>
-      <attstr name="pushed color" val="0xFFFF00"/>
-      <attstr name="font" val="large"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
+	  <attnum name="image x" val="-10"/>
+	  <attnum name="image y" val="4"/>
+	  <attnum name="image width" val="16"/>
+	  <attnum name="image height" val="16"/>
+	  <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+	  <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+	  <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
     </section>
     
-    <!-- Cancel button -->
-    <section name="cancel">
-      <attstr name="type" val="text button"/>            
-      <attstr name="text" val="Cancel"/>
-      <attstr name="tip" val="Cancel changes"/>
-      <attstr name="h align" val="center"/>
-      <attnum name="x" val="430"/>
-      <attnum name="y" val="40"/>
-      <attnum name="width" val="100"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFF00"/>
-      <attstr name="pushed color" val="0xFFFF00"/>
-      <attstr name="font" val="large"/>
-    </section>
-
   </section>
 
   <section name="static controls">
