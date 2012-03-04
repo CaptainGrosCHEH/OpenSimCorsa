@@ -24,29 +24,28 @@
 <params name="helpmenu">
   
   <section name="properties">
-	<attnum name="xLeftColumn" val="30"/>
-	<attnum name="xRightColumn" val="330"/>
+	<attnum name="xLeftColumn" val="190"/>
+	<attnum name="xRightColumn" val="360"/>
 	<attnum name="nameFieldWidth" val="80"/>
 	<attnum name="yTopLine" val="380"/>
-	<attnum name="lineShift" val="12"/>
+	<attnum name="lineShift" val="13"/>
   </section>
 
   <section name="template controls">
-
 	<section name="keyName">
 	  <attstr name="type" val="label"/>
 	  <attstr name="tip" val="Key name"/>
 	  <attnum name="width" val="70"/>
 	  <attstr name="h align" val="right"/>
 	  <attstr name="font" val="small_c"/>
-	  <attstr name="color" val="0x00FF00"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="focused color" val="0xFFCC00"/>
 	</section>
 	<section name="keyDesc">
 	  <attstr name="type" val="label"/>
 	  <attstr name="tip" val="Key description"/>
 	  <attstr name="h align" val="left"/>
-	  <attstr name="font" val="small_c"/>
+	  <attstr name="font" val="small_t"/>
 	  <attstr name="color" val="0xFFFFFF"/>
 	</section>
   </section>
@@ -55,37 +54,37 @@
 
 	<!-- Back button -->
 	<section name="backbutton">
-	  <attstr name="type" val="text button"/>
-	  <attstr name="show box" val="no"/>
-	  <attstr name="text" val="Back"/>
-	  <attstr name="tip" val="Back to previous menu"/>
-	  <attstr name="h align" val="left"/>
-	  <attnum name="x" val="288"/>
-	  <attnum name="y" val="44"/>
-	  <attnum name="width" val="120"/>
-	  <attstr name="font" val="medium"/>
-	  <attstr name="color" val="0xFFFFFF"/>
-	  <attstr name="focused color" val="0XFFCC00"/>
-	  <attstr name="pushed color" val="0xE61933"/>
-	  <attnum name="image x" val="-10"/>
-	  <attnum name="image y" val="4"/>
-	  <attnum name="image width" val="16"/>
-	  <attnum name="image height" val="16"/>
-	  <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-	  <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-	  <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>                  
+		<attstr name="text" val="Back"/>
+		<attstr name="tip" val="Return to previous menu"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="280"/>
+		<attnum name="y" val="50"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>  
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="16"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
+		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
+		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
 	</section>
 
 	<!-- Version label -->
 	<section name="versionlabel">
-	  <attstr name="type" val="label"/>                              
-	  <attstr name="tip" val="Actual version of the game"/>
-	  <attnum name="x" val="532"/>
-	  <attnum name="y" val="8"/>
-	  <attnum name="width" val="100"/>
-	  <attstr name="h align" val="right"/>
-	  <attstr name="color" val="0x00CCFF"/>
-	  <attstr name="font" val="small_c"/>
+		<attstr name="type" val="label"/>                              
+		<attstr name="tip" val="Actual version of the game"/>
+		<attnum name="x" val="532"/>
+		<attnum name="y" val="25"/>
+		<attnum name="width" val="100"/>
+		<attstr name="h align" val="right"/>
+		<attstr name="color" val="0x00CCFF"/>
+		<attstr name="font" val="small_t"/>
 	</section>
 
   </section>
@@ -93,27 +92,26 @@
   <section name="static controls">
 
 	<section name="1">
-	  <attstr name="type" val="background image"/>
-	  <attstr name="image" val="data/img/splash-help.jpg"/>
-	</section>    
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="305"/>
+		<attnum name="width" val="195"/>
+		<attnum name="height" val="130"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
+	</section>	
 
 	<section name="2">
-	  <attstr name="type" val="static image"/>
-	  <attnum name="x" val="-10"/>
-	  <attnum name="y" val="360"/>
-	  <attnum name="width" val="200"/>
-	  <attnum name="height" val="120"/>
-	  <attstr name="image" val="data/img/sd-logo.png"/>
+		<attstr name="type" val="background image"/>
+		<attstr name="image" val="data/img/splash-help.jpg"/>
 	</section>    
 
 	<section name="3">
-	  <attstr name="type" val="label"/>                              
-	  <attstr name="text" val="Keys Definition"/>
-	  <attnum name="x" val="270"/>
-	  <attnum name="y" val="440"/>
-	  <attstr name="h align" val="left"/>
-	  <attstr name="color" val="0xFFFFFF"/>
-	  <attstr name="font" val="medium"/>
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="212"/>
+		<attnum name="y" val="400"/>
+		<attnum name="width" val="450"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/head-help.png"/>
 	</section>
   </section>
 </params>
