@@ -98,7 +98,7 @@
 	<section name="skydomedistlabel">
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="8"/>
-		<attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static-textured background)"/>
+		<attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static-textured background and higher frame rates)"/>
   		<attnum name="x" val="295"/>
 		<attnum name="y" val="242"/>
 		<attnum name="width" val="160"/>
