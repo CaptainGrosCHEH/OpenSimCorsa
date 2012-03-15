@@ -46,7 +46,7 @@
 
     <section name="StartButton">
       <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>                  
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Start Event"/>
       <attstr name="tip" val="Start the first race session of the event"/>
       <attstr name="h align" val="left"/>
@@ -55,8 +55,8 @@
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
       <attnum name="image x" val="-10"/>
       <attnum name="image y" val="4"/>
       <attnum name="image width" val="16"/>
@@ -68,7 +68,7 @@
 
     <section name="AbandonButton">
       <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>            
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Abandon"/>
       <attstr name="tip" val="Quit the race mode ; can be resumed later from results if you saved (note that Career is auto-saved)"/>
       <attstr name="h align" val="left"/>
@@ -77,8 +77,8 @@
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
       <attnum name="image x" val="-10"/>
       <attnum name="image y" val="4"/>
       <attnum name="image width" val="16"/>

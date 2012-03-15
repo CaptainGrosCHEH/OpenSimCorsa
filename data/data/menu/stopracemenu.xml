@@ -48,20 +48,20 @@
 
 	<section name="button">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>       
+		<attstr name="show box" val="no"/>
 		<attnum name="width" val="320"/>
 		<attstr name="h align" val="left"/>
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>      
+		<attstr name="focused color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xE61933"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
 		<attnum name="image height" val="31"/>
 		<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
 		<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-		<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>           
+		<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
 	</section>
 
 	</section>

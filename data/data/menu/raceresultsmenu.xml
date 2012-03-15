@@ -185,7 +185,7 @@
 
     <section name="ContinueButton">
       <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>                  
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Continue"/>
       <attstr name="tip" val="Go on with next session of this event, if any"/>
       <attstr name="h align" val="left"/>
@@ -194,8 +194,8 @@
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
       <attnum name="image x" val="-10"/>
       <attnum name="image y" val="4"/>
       <attnum name="image width" val="16"/>
@@ -208,7 +208,7 @@
 <!-- 
     <section name="SaveButton">
       <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>            
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
       <attstr name="tip" val="Save race results"/>
       <attstr name="h align" val="left"/>
@@ -217,8 +217,8 @@
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
       <attnum name="image x" val="-10"/>
       <attnum name="image y" val="4"/>
       <attnum name="image width" val="16"/>

@@ -115,7 +115,7 @@
       <attnum name="x" val="600"/>
       <attnum name="y" val="34"/>
       <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                        
+      <attnum name="height" val="24"/>
       <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrow-down.png"/>
       <attstr name="focused image" val="data/img/arrow-down-focused.png"/>
@@ -136,7 +136,7 @@
 
     <section name="ContinueButton">
       <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>                  
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Continue"/>
       <attstr name="tip" val="Go on with next event, if any"/>
       <attstr name="h align" val="left"/>
@@ -145,8 +145,8 @@
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
       <attnum name="image x" val="-10"/>
       <attnum name="image y" val="4"/>
       <attnum name="image width" val="16"/>
@@ -158,7 +158,7 @@
 
     <section name="SaveButton">
       <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>            
+      <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
       <attstr name="tip" val="Save race mode for resuming it later (note that Career mode is auto-saved)"/>
       <attstr name="h align" val="left"/>
@@ -167,8 +167,8 @@
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFFFF"/>  
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xE61933"/>
       <attnum name="image x" val="-10"/>
       <attnum name="image y" val="4"/>
       <attnum name="image width" val="16"/>
