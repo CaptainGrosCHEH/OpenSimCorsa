@@ -34,7 +34,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="48"/>
       <attstr name="text" val="(possibly long driver name)"/>
-      <attnum name="x" val="340"/>
+      <attnum name="x" val="360"/>
       <attnum name="y" val="404"/>
       <attstr name="h align" val="left"/>  
       <attstr name="font" val="medium"/>
@@ -232,7 +232,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	  	  	  
       <attstr name="text" val="Settings"/>
-      <attstr name="tip" val="Detailed car Settings (not yet implemented)"/>
+      <attstr name="tip" val="Detailed car settings (not yet implemented)"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="44"/>
@@ -255,7 +255,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>	  	  	  
       <attstr name="text" val="Apply"/>
-      <attstr name="tip" val="Apply changes"/>
+      <attstr name="tip" val="Accept and save changes"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="520"/>
       <attnum name="y" val="44"/>
@@ -326,10 +326,12 @@
     <!-- Overall rating labels -->
     <section name="7">
       <attstr name="type" val="label"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="360"/>
       <attnum name="y" val="330"/>
+      <attnum name="width" val="240"/>
+      <attstr name="h align" val="center"/>
       <attstr name="text" val="Overall rating"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="medium"/>
     </section>
     <section name="8">
       <attstr name="type" val="label"/>
@@ -370,10 +372,12 @@
     <!-- Data sheet labels -->
     <section name="13">
       <attstr name="type" val="label"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="360"/>
       <attnum name="y" val="190"/>
+      <attnum name="width" val="240"/>
+      <attstr name="h align" val="center"/>
       <attstr name="text" val="Data sheet"/>
-      <attstr name="font" val="small_t"/>
+      <attstr name="font" val="medium"/>
     </section>
     <section name="14">
       <attstr name="type" val="label"/>
@@ -386,7 +390,7 @@
       <attstr name="type" val="label"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="145"/>
-      <attstr name="text" val="Drive train:"/>
+      <attstr name="text" val="Drivetrain:"/>
       <attstr name="font" val="small_t"/>
     </section>
     <section name="16">
