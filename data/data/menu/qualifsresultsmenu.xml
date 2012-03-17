@@ -104,7 +104,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next results page"/>
       <attnum name="x" val="600"/>
-      <attnum name="y" val="34"/>
+      <attnum name="y" val="28"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="24"/>                        
       <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
@@ -116,7 +116,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous results page"/>
       <attnum name="x" val="600"/>
-      <attnum name="y" val="62"/>
+      <attnum name="y" val="58"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="24"/>
       <attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
@@ -131,8 +131,8 @@
       <attstr name="text" val="Continue"/>
       <attstr name="tip" val="Go on with next session of this event, if any"/>
       <attstr name="h align" val="left"/>
-      <attnum name="x" val="460"/>
-      <attnum name="y" val="50"/>
+      <attnum name="x" val="435"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
@@ -155,7 +155,7 @@
       <attstr name="tip" val="Save race results"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="260"/>
-      <attnum name="y" val="50"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>

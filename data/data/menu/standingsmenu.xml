@@ -113,7 +113,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next standings page"/>
       <attnum name="x" val="600"/>
-      <attnum name="y" val="34"/>
+      <attnum name="y" val="28"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="24"/>
       <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
@@ -125,7 +125,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous standings page"/>
       <attnum name="x" val="600"/>
-      <attnum name="y" val="62"/>
+      <attnum name="y" val="56"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="24"/>
       <attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
@@ -141,7 +141,7 @@
       <attstr name="tip" val="Go on with next event, if any"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="460"/>
-      <attnum name="y" val="50"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
@@ -163,7 +163,7 @@
       <attstr name="tip" val="Save race mode for resuming it later (note that Career mode is auto-saved)"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="260"/>
-      <attnum name="y" val="50"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>

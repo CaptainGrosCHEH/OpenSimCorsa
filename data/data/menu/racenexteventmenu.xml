@@ -51,7 +51,7 @@
       <attstr name="tip" val="Start the first race session of the event"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="460"/>
-      <attnum name="y" val="50"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>
@@ -73,7 +73,7 @@
       <attstr name="tip" val="Quit the race mode ; can be resumed later from results if you saved (note that Career is auto-saved)"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="260"/>
-      <attnum name="y" val="50"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFFFF"/>

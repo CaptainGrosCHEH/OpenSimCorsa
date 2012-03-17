@@ -266,7 +266,7 @@
 		<attstr name="tip" val="Cancel changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="278"/>
-		<attnum name="y" val="82"/>
+		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -288,7 +288,7 @@
 		<attstr name="tip" val="Accept and save changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="82"/>
+		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>

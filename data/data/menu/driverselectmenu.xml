@@ -296,7 +296,7 @@
       <attstr name="text" val="Change car"/>
       <attstr name="tip" val="Open car selection and settings menus"/>
       <attnum name="x" val="250"/>
-      <attnum name="y" val="40"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -312,7 +312,7 @@
       <attstr name="text" val="Next"/>
       <attstr name="tip" val="Apply changes and go on with race configuration menu"/>
       <attnum name="x" val="470"/>
-      <attnum name="y" val="40"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -328,7 +328,7 @@
       <attstr name="text" val="Back"/>
       <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
       <attnum name="x" val="60"/>
-      <attnum name="y" val="40"/>
+      <attnum name="y" val="44"/>
       <attnum name="width" val="150"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>

@@ -296,7 +296,7 @@
 		<attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="278"/>
-		<attnum name="y" val="82"/>
+		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -319,7 +319,7 @@
 		<attstr name="tip" val="Apply changes and prepare for the race"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="82"/>
+		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
