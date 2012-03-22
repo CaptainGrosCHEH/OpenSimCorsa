@@ -35,9 +35,9 @@
 		<attnum name="width" val="320"/>
 		<attstr name="h align" val="left"/>
 		<attstr name="font" val="big"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/> 
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -57,9 +57,9 @@
 		<attnum name="y" val="258"/>
 		<attnum name="width" val="320"/>
 		<attstr name="font" val="big"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/> 
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -79,9 +79,9 @@
 		<attnum name="y" val="226"/>
 		<attnum name="width" val="320"/>
 		<attstr name="font" val="big"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/> 
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -101,9 +101,9 @@
 		<attnum name="y" val="194"/>
 		<attnum name="width" val="320"/>
 		<attstr name="font" val="big"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/> 
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -123,9 +123,9 @@
 		<attnum name="y" val="162"/>
 		<attnum name="width" val="320"/>
 		<attstr name="font" val="big"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/> 
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>

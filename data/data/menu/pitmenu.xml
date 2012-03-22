@@ -102,12 +102,12 @@
 		<attstr name="tip" val="Set off again right now, it was a Stop-and-go penalty"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="130"/>
-		<attnum name="y" val="44"/>
+		<attnum name="y" val="82"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -124,12 +124,12 @@
 		<attstr name="tip" val="Repair or refuel your car, and then set off again"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="44"/>
+		<attnum name="y" val="82"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
