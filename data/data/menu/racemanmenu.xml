@@ -55,14 +55,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="ConfigurePlayersButton">
@@ -76,14 +76,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="ConfigureRaceButton">
@@ -97,14 +97,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="SaveRaceConfigButton">
@@ -118,14 +118,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="LoadRaceConfigButton">
@@ -139,14 +139,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="LoadRaceResultsButton">
@@ -160,14 +160,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="ResumeRaceButton">
@@ -181,14 +181,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="StartNewRaceButton">
@@ -202,14 +202,14 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="16"/>
+		<attnum name="image width" val="60"/>
 		<attnum name="image height" val="16"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
     
 	<section name="TrackOutlineImage">

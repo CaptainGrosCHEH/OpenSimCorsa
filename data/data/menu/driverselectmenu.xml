@@ -309,7 +309,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>            
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>             
     </section>
     
     <!-- Next button -->
@@ -331,7 +331,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
     
     <!-- Back button -->
@@ -353,7 +353,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
     
   </section>

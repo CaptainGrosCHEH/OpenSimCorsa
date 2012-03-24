@@ -126,47 +126,47 @@
     </section>
 
     <section name="StartButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Continue"/>
-      <attstr name="tip" val="Start the race session"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="460"/>
-      <attnum name="y" val="50"/>
-      <attnum name="width" val="150"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFCC00"/>  
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="4"/>
-      <attnum name="image width" val="16"/>
-      <attnum name="image height" val="16"/>
-      <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-      <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-      <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	<attstr name="type" val="text button"/>
+	<attstr name="show box" val="no"/>
+	<attstr name="text" val="Continue"/>
+	<attstr name="tip" val="Start the race session"/>
+	<attstr name="h align" val="left"/>
+	<attnum name="x" val="460"/>
+	<attnum name="y" val="50"/>
+	<attnum name="width" val="150"/>
+	<attstr name="font" val="medium"/>
+	<attstr name="color" val="0xFFFFFF"/>
+	<attstr name="focused color" val="0xFFFFFF"/>
+	<attstr name="pushed color" val="0xFFFFFF"/>
+	<attnum name="image x" val="-10"/>
+	<attnum name="image y" val="4"/>
+	<attnum name="image width" val="60"/>
+	<attnum name="image height" val="16"/>
+	<attstr name="focused image" val="data/img/button-left-focused.png"/>
+	<attstr name="enabled image" val="data/img/button-left.png"/>
+	<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
 
     <section name="AbandonButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Abandon"/>
-      <attstr name="tip" val="Abandon the race event and quit the race mode ; you can resume it if you saved it (auto. for Career mode)"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="260"/>
-      <attnum name="y" val="50"/>
-      <attnum name="width" val="150"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFCC00"/>  
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="4"/>
-      <attnum name="image width" val="16"/>
-      <attnum name="image height" val="16"/>
-      <attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-      <attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-      <attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+	<attstr name="type" val="text button"/>
+	<attstr name="show box" val="no"/>
+	<attstr name="text" val="Abandon"/>
+	<attstr name="tip" val="Abandon the race event and quit the race mode ; you can resume it if you saved it (auto. for Career mode)"/>
+	<attstr name="h align" val="left"/>
+	<attnum name="x" val="260"/>
+	<attnum name="y" val="50"/>
+	<attnum name="width" val="150"/>
+	<attstr name="font" val="medium"/>
+	<attstr name="color" val="0xFFFFFF"/>
+	<attstr name="focused color" val="0xFFFFFF"/>
+	<attstr name="pushed color" val="0xFFFFFF"/>
+	<attnum name="image x" val="-10"/>
+	<attnum name="image y" val="4"/>
+	<attnum name="image width" val="60"/>
+	<attnum name="image height" val="16"/>
+	<attstr name="focused image" val="data/img/button-left-focused.png"/>
+	<attstr name="enabled image" val="data/img/button-left.png"/>
+	<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
 
   </section>
