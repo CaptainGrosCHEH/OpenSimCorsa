@@ -224,7 +224,7 @@
 	  <attstr name="tip" val="Number of the lap"/>
 	  <attnum name="x" val="100"/>
 	  <attnum name="y" val="340"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
 	</section>
 	<section name="5">
@@ -233,7 +233,7 @@
 	  <attstr name="tip" val="Lap time"/>
 	  <attnum name="x" val="155"/>
 	  <attnum name="y" val="340"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
 	</section>
 	<section name="6">
@@ -242,7 +242,7 @@
 	  <attstr name="tip" val="Best lap time so far"/>
 	  <attnum name="x" val="235"/>
 	  <attnum name="y" val="340"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
 	</section>
 	<section name="7">
@@ -251,7 +251,7 @@
 	  <attstr name="tip" val="Top speed in this lap"/>
 	  <attnum name="x" val="305"/>
 	  <attnum name="y" val="340"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
 	</section>
 	<section name="8">
@@ -260,7 +260,7 @@
 	  <attstr name="tip" val="Minimum speed in this lap"/>
 	  <attnum name="x" val="380"/>
 	  <attnum name="y" val="340"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
 	</section>
 	<section name="9">
@@ -269,7 +269,7 @@
 	  <attstr name="tip" val="Damages in this lap (total so far)"/>
 	  <attnum name="x" val="480"/>
 	  <attnum name="y" val="340"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
+	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
 	</section>
 
