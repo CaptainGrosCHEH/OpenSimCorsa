@@ -55,7 +55,7 @@
 		<attnum name="y" val="98"/>
 		<attnum name="width" val="254"/>
 		<attstr name="h align" val="left"/>
-		<attstr name="disabled color" val="0xC0FFFFFF"/>
+		<attstr name="disabled color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
 	</section>
 
@@ -70,8 +70,8 @@
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFCC00"/>
-		<attstr name="pushed color" val="0xE61933"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -93,7 +93,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -115,7 +115,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>

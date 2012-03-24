@@ -303,8 +303,8 @@
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
 
@@ -318,8 +318,8 @@
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
 
@@ -333,8 +333,8 @@
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
 
@@ -348,8 +348,8 @@
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
 
@@ -363,8 +363,8 @@
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
 

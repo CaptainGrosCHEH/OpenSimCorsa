@@ -47,7 +47,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="right steer">
@@ -72,7 +72,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="throttle">
@@ -97,7 +97,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="brake">
@@ -122,7 +122,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="ebrake cmd">
@@ -147,7 +147,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="Speed Limiter">
@@ -172,7 +172,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="clutch">
@@ -197,7 +197,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="ABS cmd">
@@ -222,7 +222,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="ASR cmd">
@@ -247,7 +247,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="Light1 cmd">
@@ -272,7 +272,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 <!-- Column 2 Shifting -->
@@ -298,7 +298,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="neutral gear">
@@ -323,7 +323,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="hbox x">
@@ -359,7 +359,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="up shift">
@@ -384,7 +384,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="hbox x button">
@@ -399,7 +399,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="hbox y">
@@ -424,7 +424,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 	<section name="1st gear">
 		<attstr name="type" val="label"/>
@@ -448,7 +448,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="2nd gear">
@@ -473,7 +473,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="3rd gear">
@@ -498,7 +498,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="4th gear">
@@ -523,7 +523,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="5th gear">
@@ -548,7 +548,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="6th gear">
@@ -573,7 +573,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		</section>
 
 	<section name="left glance">
@@ -598,7 +598,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 	<section name="right glance">
@@ -623,7 +623,7 @@
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
 
 <!-- Row under -->
@@ -702,8 +702,8 @@
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -724,8 +724,8 @@
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>
@@ -746,8 +746,8 @@
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
 		<attnum name="image x" val="-10"/>
 		<attnum name="image y" val="4"/>
 		<attnum name="image width" val="16"/>

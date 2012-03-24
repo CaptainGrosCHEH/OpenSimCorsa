@@ -34,7 +34,8 @@
       <attnum name="arrows height" val="24"/>	  
       <attnum name="max len" val="30"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="font" val ="medium"/>
     </section>
     <section name="carcollidecombobox">
@@ -46,7 +47,8 @@
       <attnum name="arrows height" val="24"/>	  
       <attnum name="max len" val="10"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="font" val ="medium"/>
     </section>
 
@@ -59,7 +61,8 @@
       <attnum name="arrows height" val="24"/>	  
       <attnum name="max len" val="30"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
+      <attstr name="focused color" val="0xFFCC00"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="font" val ="medium"/>
     </section>
 
@@ -73,8 +76,8 @@
       <attstr name="h align" val="center"/>
       <attstr name="font" val ="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
     <section name="cancel">
@@ -87,8 +90,8 @@
       <attstr name="h align" val="center"/>
       <attstr name="font" val ="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0XFFCC00"/>
-      <attstr name="pushed color" val="0xFF0000"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
   </section>
