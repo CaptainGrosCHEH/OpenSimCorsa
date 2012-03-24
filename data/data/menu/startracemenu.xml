@@ -198,7 +198,7 @@
       <attstr name="tip" val="Rank of the competitor"/>
       <attnum name="x" val="40"/>
       <attnum name="y" val="340"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="medium_t"/>
     </section>
     <section name="4">
@@ -207,7 +207,7 @@
       <attstr name="tip" val="Name of the competitor"/>
       <attnum name="x" val="70"/>
       <attnum name="y" val="340"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="medium_t"/>
     </section>
     <section name="5">
@@ -216,7 +216,7 @@
       <attstr name="tip" val="Type of driver"/>
       <attnum name="x" val="250"/>
       <attnum name="y" val="340"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="medium_t"/>
     </section>
     <section name="6">
@@ -225,7 +225,7 @@
       <attstr name="tip" val="Car model"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="340"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="medium_t"/>
     </section>
 
