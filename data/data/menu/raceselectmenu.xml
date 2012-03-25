@@ -101,13 +101,13 @@
 
 	<section name="SingleEventCombo">
 		<attstr name="type" val="combo box"/>	  	  	  	  	  
-		<attnum name="max len" val="15"/>
+		<attnum name="max len" val="20"/>
 		<attstr name="tip" val="Select the Single Event race variant"/>
-		<attnum name="x" val="300"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="238"/>
 		<attnum name="arrows width" val="24"/>
 		<attnum name="arrows height" val="24"/>	  
-		<attnum name="width" val="180"/>
+		<attnum name="width" val="200"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
@@ -136,13 +136,13 @@
 
 	<section name="ChampionshipCombo">
 		<attstr name="type" val="combo box"/>	  	  	  	  	  
-		<attnum name="max len" val="15"/>
+		<attnum name="max len" val="20"/>
 		<attstr name="tip" val="Select the championship variant"/>
-		<attnum name="x" val="300"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="186"/>
 		<attnum name="arrows width" val="24"/>
 		<attnum name="arrows height" val="24"/>	  
-		<attnum name="width" val="180"/>
+		<attnum name="width" val="200"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
@@ -171,11 +171,11 @@
 
 	<section name="CareerCombo">
 		<attstr name="type" val="combo box"/>	  	  	  	  	  
-		<attnum name="max len" val="15"/>
+		<attnum name="max len" val="20"/>
 		<attstr name="tip" val="Select the career mode variant"/>
-		<attnum name="x" val="300"/>
+		<attnum name="x" val="290"/>
 		<attnum name="y" val="134"/>
-		<attnum name="width" val="180"/>
+		<attnum name="width" val="200"/>
 		<attnum name="arrows width" val="24"/>
 		<attnum name="arrows height" val="24"/>	  
 		<attstr name="color" val="0xFFFFFF"/>
