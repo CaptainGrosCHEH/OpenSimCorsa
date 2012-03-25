@@ -294,7 +294,7 @@
     <section name="carselectbutton">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
-		<attstr name="text" val="Change car"/>
+		<attstr name="text" val="Garage"/>
 		<attstr name="tip" val="Open car selection and settings menus"/>
 		<attnum name="x" val="278"/>
 		<attnum name="y" val="44"/>
@@ -318,7 +318,7 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Next"/>
 		<attstr name="tip" val="Apply changes and go on with race configuration menu"/>
-		<attnum name="x" val="460"/>
+		<attnum name="x" val="435"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
