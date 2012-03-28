@@ -177,47 +177,47 @@
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
       <attnum name="x" val="432"/>
       <attnum name="y" val="102"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>        
-      <attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
-      <attstr name="enabled image" val="data/img/icon-remove.png"/>
-      <attstr name="focused image" val="data/img/icon-remove-focused.png"/>
-      <attstr name="pushed image" val="data/img/icon-remove-pushed.png"/>
-    </section>
-    <section name="removeallbutton">
-      <attstr name="type" val="image button"/>
-      <attstr name="tip" val="Remove all the competitors from the race"/>
-      <attnum name="x" val="464"/>
-      <attnum name="y" val="102"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                   
+      <attnum name="width" val="28"/>
+      <attnum name="height" val="28"/>        
       <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
+    </section>
+    <section name="removeallbutton">
+      <attstr name="type" val="image button"/>
+      <attstr name="tip" val="Remove all the competitors from the race"/>
+      <attnum name="x" val="460"/>
+      <attnum name="y" val="102"/>
+      <attnum name="width" val="28"/>
+      <attnum name="height" val="28"/>                   
+      <attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
+      <attstr name="enabled image" val="data/img/icon-remove.png"/>
+      <attstr name="focused image" val="data/img/icon-remove-focused.png"/>
+      <attstr name="pushed image" val="data/img/icon-remove-pushed.png"/>
     </section>
 
     <!-- Shuffle competitors button -->
     <section name="shufflebutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Shuffle the current competitors"/>
-      <attnum name="x" val="512"/>
+      <attnum name="x" val="494"/>
       <attnum name="y" val="102"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                   
-      <attstr name="disabled image" val="data/img/icon-shuffle-disabled.png"/>
-      <attstr name="enabled image" val="data/img/icon-shuffle.png"/>
-      <attstr name="focused image" val="data/img/icon-shuffle-focused.png"/>
-      <attstr name="pushed image" val="data/img/icon-shuffle-pushed.png"/>
+      <attnum name="width" val="28"/>
+      <attnum name="height" val="28"/>                   
+      <attstr name="disabled image" val="data/img/icon-position-disabled.png"/>
+      <attstr name="enabled image" val="data/img/icon-position.png"/>
+      <attstr name="focused image" val="data/img/icon-position-focused.png"/>
+      <attstr name="pushed image" val="data/img/icon-position-pushed.png"/>
     </section>
     <!-- Move competitors button -->
     <section name="moveupbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver up"/>
-      <attnum name="x" val="560"/>
+      <attnum name="x" val="528"/>
       <attnum name="y" val="102"/>
       <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                   
+      <attnum name="height" val="28"/>                   
       <attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrow-up.png"/>
       <attstr name="focused image" val="data/img/arrow-up-focused.png"/>
@@ -226,24 +226,24 @@
     <section name="movedownbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver down"/>
-      <attnum name="x" val="580"/>
+      <attnum name="x" val="548"/>
       <attnum name="y" val="102"/>
       <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>      
+      <attnum name="height" val="28"/>      
       <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrow-down.png"/>
       <attstr name="focused image" val="data/img/arrow-down-focused.png"/>
       <attstr name="pushed image" val="data/img/arrow-down-pushed.png"/>
     </section>
 
-    <!-- Select/deselect buttons -->
+    <!-- Select/deselect buttons candidates -->
     <section name="selectbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
-      <attnum name="x" val="36"/>
+      <attnum name="x" val="150"/>
       <attnum name="y" val="102"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                  
+      <attnum name="width" val="28"/>
+      <attnum name="height" val="28"/>                  
       <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
@@ -254,10 +254,10 @@
     <section name="selectrandombutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Select 5 random candidates for the race"/>
-      <attnum name="x" val="68"/>
+      <attnum name="x" val="178"/>
       <attnum name="y" val="102"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                  
+      <attnum name="width" val="28"/>
+      <attnum name="height" val="28"/>                  
       <attstr name="disabled image" val="data/img/icon-shuffle-disabled.png"/>
       <attstr name="enabled image" val="data/img/icon-shuffle.png"/>
       <attstr name="focused image" val="data/img/icon-shuffle-focused.png"/>
