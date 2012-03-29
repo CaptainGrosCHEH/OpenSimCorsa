@@ -91,6 +91,7 @@
 	  <attnum name="y" val="98"/>
 	  <attnum name="width" val="288"/>
 	  <attnum name="height" val="180"/>
+      <attstr name="can deform" val="no"/>
 	  <attstr name="image" val="data/img/nocarpreview.png"/>
 	</section>
 
