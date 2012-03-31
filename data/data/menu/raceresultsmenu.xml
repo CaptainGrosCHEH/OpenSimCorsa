@@ -189,7 +189,7 @@
 		<attstr name="text" val="Continue"/>
 		<attstr name="tip" val="Go on with next session of this event, if any"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="278"/>
+		<attnum name="x" val="460"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
