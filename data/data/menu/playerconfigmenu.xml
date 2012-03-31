@@ -182,7 +182,7 @@
 	<!-- Pit stop editbox -->
 	<section name="pitstopedit">
 		<attstr name="type" val="edit box"/>
-		<attstr name="tip" val="Number of planned pit-stops"/>
+		<attstr name="tip" val="Number of scheduled pit-stops"/>
 		<attnum name="max len" val="2"/>
 		<attnum name="x" val="185"/>
 		<attnum name="y" val="172"/>
@@ -362,7 +362,8 @@
 
 	<section name="6">
 		<attstr name="type" val="label"/>
-		<attstr name="text" val="Race number:"/>
+		<attstr name="text" val="Racing number:"/>
+		<attstr name="tip" val="Your preferred racing number (for the number plate on the car ; 0 = auto)"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="204"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -374,6 +375,7 @@
 	<section name="7">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Pit stops:"/>
+		<attstr name="tip" val="Number of scheduled pit-stops (for optimized refueling ; 0 = auto)"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="176"/>
 		<attstr name="color" val="0xFFFFFF"/>
