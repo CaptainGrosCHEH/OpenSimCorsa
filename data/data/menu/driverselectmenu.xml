@@ -29,9 +29,9 @@
     <section name="competitorsscrolllist">
       <attstr name="type" val="scroll list"/>                  
       <attnum name="x" val="438"/>
-      <attnum name="y" val="205"/>
+      <attnum name="y" val="201"/>
       <attnum name="width" val="160"/>
-      <attnum name="height" val="131"/>
+      <attnum name="height" val="135"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="selected color" val="0xFFCC00"/>
@@ -40,9 +40,9 @@
     <section name="candidatesscrolllist">
       <attstr name="type" val="scroll list"/>                  
       <attnum name="x" val="40"/>
-      <attnum name="y" val="205"/>
+      <attnum name="y" val="201"/>
       <attnum name="width" val="160"/>
-      <attnum name="height" val="131"/>
+      <attnum name="height" val="135"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="selected color" val="0xFFCC00"/>
@@ -53,9 +53,9 @@
     <section name="carpreviewimage">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="210"/>
-      <attnum name="y" val="204"/>
+      <attnum name="y" val="200"/>
       <attnum name="width" val="218"/>
-      <attnum name="height" val="132"/>
+      <attnum name="height" val="136"/>
       <attstr name="can deform" val="yes"/>
       <attstr name="image" val="data/img/nocarpreview.png"/>
     </section>
@@ -65,7 +65,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous available skin"/>
       <attnum name="x" val="208"/>
-      <attnum name="y" val="180"/>
+      <attnum name="y" val="176"/>
       <attnum name="width" val="20"/>
       <attnum name="height" val="20"/>                  
       <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
@@ -77,7 +77,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next available skin"/>
       <attnum name="x" val="410"/>
-      <attnum name="y" val="180"/>
+      <attnum name="y" val="176"/>
       <attnum name="width" val="20"/>
       <attnum name="height" val="20"/>      
       <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
@@ -90,7 +90,7 @@
       <attnum name="max len" val="16"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="224"/>
-      <attnum name="y" val="184"/>
+      <attnum name="y" val="180"/>
       <attnum name="width" val="196"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -102,7 +102,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous car category"/>
       <attnum name="x" val="36"/>
-      <attnum name="y" val="180"/>
+      <attnum name="y" val="176"/>
       <attnum name="width" val="20"/>
       <attnum name="height" val="20"/>                  
       <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
@@ -114,7 +114,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next car category"/>
       <attnum name="x" val="184"/>
-      <attnum name="y" val="180"/>
+      <attnum name="y" val="176"/>
       <attnum name="width" val="20"/>
       <attnum name="height" val="20"/>      
       <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
@@ -127,7 +127,7 @@
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Car category"/>
       <attnum name="x" val="54"/>
-      <attnum name="y" val="184"/>
+      <attnum name="y" val="180"/>
       <attnum name="width" val="130"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="h align" val="center"/>
@@ -138,7 +138,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous driver type"/>
       <attnum name="x" val="36"/>
-      <attnum name="y" val="160"/>
+      <attnum name="y" val="156"/>
       <attnum name="width" val="20"/>
       <attnum name="height" val="20"/>                  
       <attstr name="disabled image" val="data/img/arrow-left-disabled.png"/>
@@ -150,7 +150,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next driver type"/>
       <attnum name="x" val="184"/>
-      <attnum name="y" val="160"/>
+      <attnum name="y" val="156"/>
       <attnum name="width" val="20"/>
       <attnum name="height" val="20"/>                  
       <attstr name="disabled image" val="data/img/arrow-right-disabled.png"/>
@@ -163,7 +163,7 @@
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Driver type"/>
       <attnum name="x" val="54"/>
-      <attnum name="y" val="164"/>
+      <attnum name="y" val="160"/>
       <attnum name="width" val="130"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -176,7 +176,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
       <attnum name="x" val="432"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="28"/>
       <attnum name="height" val="28"/>        
       <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
@@ -188,7 +188,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Remove all the competitors from the race"/>
       <attnum name="x" val="460"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="28"/>
       <attnum name="height" val="28"/>                   
       <attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
@@ -202,7 +202,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Shuffle the current competitors"/>
       <attnum name="x" val="494"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="28"/>
       <attnum name="height" val="28"/>                   
       <attstr name="disabled image" val="data/img/icon-position-disabled.png"/>
@@ -215,7 +215,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver up"/>
       <attnum name="x" val="528"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="28"/>                   
       <attstr name="disabled image" val="data/img/arrow-up-disabled.png"/>
@@ -227,7 +227,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver down"/>
       <attnum name="x" val="548"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="28"/>      
       <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
@@ -241,7 +241,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
       <attnum name="x" val="150"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="28"/>
       <attnum name="height" val="28"/>                  
       <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
@@ -255,7 +255,7 @@
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Select 5 random candidates for the race"/>
       <attnum name="x" val="178"/>
-      <attnum name="y" val="120"/>
+      <attnum name="y" val="116"/>
       <attnum name="width" val="28"/>
       <attnum name="height" val="28"/>                  
       <attstr name="disabled image" val="data/img/icon-shuffle-disabled.png"/>
@@ -269,7 +269,7 @@
       <attstr name="type" val="label"/>                        
       <attnum name="max len" val="20"/>
       <attnum name="x" val="320"/>
-      <attnum name="y" val="148"/>
+      <attnum name="y" val="144"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>
@@ -277,7 +277,7 @@
       <attstr name="type" val="label"/>                        
       <attnum name="max len" val="20"/>
       <attnum name="x" val="320"/>
-      <attnum name="y" val="128"/>
+      <attnum name="y" val="124"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>
@@ -285,7 +285,7 @@
       <attstr name="type" val="label"/>      
       <attnum name="max len" val="20"/>
       <attnum name="x" val="320"/>
-      <attnum name="y" val="108"/>
+      <attnum name="y" val="104"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>
@@ -408,7 +408,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver type:"/>
       <attnum name="x" val="256"/>
-      <attnum name="y" val="148"/>
+      <attnum name="y" val="144"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>    
@@ -416,7 +416,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Category:"/>
       <attnum name="x" val="256"/>
-      <attnum name="y" val="128"/>
+      <attnum name="y" val="124"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>    
@@ -424,7 +424,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Model:"/>
       <attnum name="x" val="256"/>
-      <attnum name="y" val="108"/>
+      <attnum name="y" val="104"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>    
