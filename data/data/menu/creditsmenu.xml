@@ -78,7 +78,7 @@
       <attstr name="h align" val="right"/>
       <attnum name="width" val="160"/>
       <attstr name="font" val="small"/>
-      <attstr name="color" val="0xxFFFFFF"/>
+      <attstr name="color" val="0xFFFFFF"/>
     </section>
     <section name="1.contribs">
       <attstr name="type" val="label"/>
