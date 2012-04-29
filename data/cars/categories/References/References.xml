@@ -69,107 +69,107 @@
     <!--torque definition-->
     <section name="data points">
       <section name="1">
-        <attnum name="rpm" unit="rpm" val="0"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="0"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="2000.0"/>
       </section>
 
       <section name="2">
-        <attnum name="rpm" unit="rpm" val="1000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="1000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="1473.0"/>
       </section>
 
       <section name="3">
-        <attnum name="rpm" unit="rpm" val="2000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="2000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="1355.0"/>
       </section>
 
       <section name="4">
-        <attnum name="rpm" unit="rpm" val="3000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="3000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="1275.0"/>
       </section>
 
       <section name="5">
-        <attnum name="rpm" unit="rpm" val="4000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="4000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="1145.0"/>
       </section>
 
       <section name="6">
-        <attnum name="rpm" unit="rpm" val="5000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="5000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="1000.0"/>
       </section>
 
       <section name="7">
-        <attnum name="rpm" unit="rpm" val="6000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="6000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="884.0"/>
       </section>
 
       <section name="8">
-        <attnum name="rpm" unit="rpm" val="7000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="7000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="799.0"/>
       </section>
 
       <section name="9">
-        <attnum name="rpm" unit="rpm" val="8000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="8000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="735.0"/>
       </section>
 
       <section name="10">
-        <attnum name="rpm" unit="rpm" val="9000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="9000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="686.0"/>
       </section>
 
       <section name="11">
-        <attnum name="rpm" unit="rpm" val="10000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="10000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="647.0"/>
       </section>
 
       <section name="12">
-        <attnum name="rpm" unit="rpm" val="11000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="11000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="971.0"/>
       </section>
 
       <section name="13">
-        <attnum name="rpm" unit="rpm" val="12000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="12000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="890.0"/>
       </section>
 
       <section name="14">
-        <attnum name="rpm" unit="rpm" val="13000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="13000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="821.0"/>
       </section>
 
       <section name="15">
-        <attnum name="rpm" unit="rpm" val="14000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="14000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="762.0"/>
       </section>
 
       <section name="16">
-        <attnum name="rpm" unit="rpm" val="15000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="15000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="712.0"/>
       </section>
 
       <section name="17">
-        <attnum name="rpm" unit="rpm" val="16000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="16000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="667.0"/>
       </section>
 
       <section name="18">
-        <attnum name="rpm" unit="rpm" val="17000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="17000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="628.0"/>
       </section>
 
       <section name="19">
-        <attnum name="rpm" unit="rpm" val="18000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="18000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="593.0"/>
       </section>
 
       <section name="20">
-        <attnum name="rpm" unit="rpm" val="19000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="19000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="562.0"/>
       </section>
 
       <section name="21">
-        <attnum name="rpm" unit="rpm" val="20000"/>
+        <attnum name="rpm" min="0.0" max="20000.0" unit="rpm" val="20000"/>
         <attnum name="Tq" unit="N.m" min="0.0" max="20000.0" val="534.0"/>
       </section>
     </section>
@@ -182,48 +182,48 @@
   </section>
 
   <section name="Gearbox">
-    <attnum name="shift time" val="0.50" unit="s"/>
+    <attnum name="shift time" min="0.001" max="2.0" val="0.50" unit="s"/>
     <section name="gears">
       <section name="r">
         <attnum name="ratio" min="-5" max="0" val="-2.0"/>
-        <attnum name="inertia" val="0.0037"/>
-        <attnum name="efficiency" val="0.957"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.0037"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.957"/>
       </section>
 
       <section name="1">
         <attnum name="ratio" min="0" max="5" val="3.82"/>
-        <attnum name="inertia" val="0.003"/>
-        <attnum name="efficiency" val="0.955"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.003"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.955"/>
       </section>
 
       <section name="2">
         <attnum name="ratio" min="0" max="5" val="2.15"/>
-        <attnum name="inertia" val="0.0037"/>
-        <attnum name="efficiency" val="0.957"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.0037"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.957"/>
       </section>
 
       <section name="3">
         <attnum name="ratio" min="0" max="5" val="1.56"/>
-        <attnum name="inertia" val="0.0048"/>
-        <attnum name="efficiency" val="0.950"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.0048"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.950"/>
       </section>
 
       <section name="4">
         <attnum name="ratio" min="0" max="5" val="1.21"/>
-        <attnum name="inertia" val="0.0064"/>
-        <attnum name="efficiency" val="0.983"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.0064"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.983"/>
       </section>
 
       <section name="5">
         <attnum name="ratio" min="0" max="5" val="0.97"/>
-        <attnum name="inertia" val="0.0107"/>
-        <attnum name="efficiency" val="0.948"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.0107"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.948"/>
       </section>
 
       <section name="6">
         <attnum name="ratio" min="0" max="5" val="0.75"/>
-        <attnum name="inertia" val="0.0150"/>
-        <attnum name="efficiency" val="0.940"/>
+        <attnum name="inertia" min="0.00001" max="1.0" val="0.0150"/>
+        <attnum name="efficiency" min="0.01" max="1.0" val="0.940"/>
       </section>
     </section>
   </section>
