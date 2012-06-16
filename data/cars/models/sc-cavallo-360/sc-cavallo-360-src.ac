@@ -7,7 +7,7 @@ name "GROUP1"
 kids 1
 OBJECT poly
 name "neck"
-texture "sc-cavallo-360-drv.png"
+texture "driver-sc-cavallo-360.png"
 numvert 12
 -0.216246 0.718469 -0.404314
 -0.307141 0.59945 -0.451236
@@ -88,7 +88,7 @@ name "GROUP2"
 kids 1
 OBJECT poly
 name "driver"
-texture "sc-cavallo-360-drv.png"
+texture "driver-sc-cavallo-360.png"
 numvert 131
 0.266548 0.575448 -0.519333
 0.277545 0.640417 -0.514702
@@ -20823,7 +20823,7 @@ refs 3
 kids 0
 OBJECT poly
 name "head"
-texture "sc-cavallo-360-drv.png"
+texture "driver-sc-cavallo-360.png"
 numvert 41
 -0.195976 0.742907 -0.299476
 -0.265713 0.761307 -0.251501

@@ -4617,10 +4617,10 @@ refs 8
 kids 0
 OBJECT poly
 name "HEAD_s_0"
-texture "sc-cavallo-360-drv.png" base
-texture "sc-cavallo-360-drv.png" tiled
-texture "sc-cavallo-360-drv.png" skids
-texture "sc-cavallo-360-drv.png" shad
+texture "driver-sc-cavallo-360.png" base
+texture "driver-sc-cavallo-360.png" tiled
+texture "driver-sc-cavallo-360.png" skids
+texture "driver-sc-cavallo-360.png" shad
 numvert 41
 -0.294381 0.844047 -0.491413 0.119144 0.200917 -0.972336
 -0.210664 0.844237 -0.448647 0.644060 0.253235 -0.721844
@@ -12204,10 +12204,10 @@ refs 7
 kids 0
 OBJECT poly
 name "DRIVER_s_7"
-texture "sc-cavallo-360-drv.png" base
-texture "sc-cavallo-360-drv.png" tiled
-texture "sc-cavallo-360-drv.png" skids
-texture "sc-cavallo-360-drv.png" shad
+texture "driver-sc-cavallo-360.png" base
+texture "driver-sc-cavallo-360.png" tiled
+texture "driver-sc-cavallo-360.png" skids
+texture "driver-sc-cavallo-360.png" shad
 numvert 165
 -0.380683 0.505265 -0.204474 -0.142626 -0.237865 0.960770
 -0.224446 0.473961 -0.208143 0.406927 -0.466422 0.785405
@@ -12802,10 +12802,10 @@ refs 5
 kids 0
 OBJECT poly
 name "NECK_s_0"
-texture "sc-cavallo-360-drv.png" base
-texture "sc-cavallo-360-drv.png" tiled
-texture "sc-cavallo-360-drv.png" skids
-texture "sc-cavallo-360-drv.png" shad
+texture "driver-sc-cavallo-360.png" base
+texture "driver-sc-cavallo-360.png" tiled
+texture "driver-sc-cavallo-360.png" skids
+texture "driver-sc-cavallo-360.png" shad
 numvert 12
 -0.307141 0.599450 -0.291258 -0.145461 0.063192 0.987344
 -0.380933 0.718468 -0.338180 -0.471670 0.054530 0.880088
