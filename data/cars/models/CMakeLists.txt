@@ -22,7 +22,6 @@ ADD_SUBDIRECTORY(trb1-zaxxon-rb)
 ADD_SUBDIRECTORY(sc-boxer-96)
 ADD_SUBDIRECTORY(sc-cavallo-360)
 ADD_SUBDIRECTORY(sc-fmc-gt4)
-ADD_SUBDIRECTORY(sc-kanagawa-z35gts)
 ADD_SUBDIRECTORY(sc-lynx-220)
 ADD_SUBDIRECTORY(sc-murasama-nsx)
 ADD_SUBDIRECTORY(sc-spirit-300)
@@ -55,6 +54,8 @@ ADD_SUBDIRECTORY(rs2-lion-2m)
 
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
+
+	ADD_SUBDIRECTORY(sc-kanagawa-z35gts)
 
 	ADD_SUBDIRECTORY(ls1-cavallo-570s1)
 	ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
