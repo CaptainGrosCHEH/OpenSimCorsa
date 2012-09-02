@@ -1,5 +1,5 @@
 AC3Db
-MATERIAL "wheelMat" rgb 1.00 1.00 1.00 amb 0.20 0.20 0.20 emis 0.00 0.00 0.00 spec 0.00 0.00 0.00 shi 10 trans 0 
+MATERIAL "wheelMat" rgb 1.00 1.00 1.00 amb 0.50 0.50 0.50 emis 0.25 0.25 0.25 spec 0.00 0.00 0.00 shi 10 trans 0 
 OBJECT world
 kids 2
 OBJECT poly
