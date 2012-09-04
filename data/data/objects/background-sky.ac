@@ -6,7 +6,6 @@ OBJECT poly
 name "cylinder"
 loc 38.4765 303.242 -149.81
 texture "background-sky.png"
-crease 45.000000
 numvert 32
 3500 -884.762 -9.15527e-005
 3233.58 -884.762 -1339.39
