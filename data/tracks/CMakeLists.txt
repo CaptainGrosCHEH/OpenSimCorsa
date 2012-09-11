@@ -1,16 +1,16 @@
 INCLUDE(../../cmake/macros.cmake)
 
 # Official track sets.
-ADD_SUBDIRECTORY(dirt)
-ADD_SUBDIRECTORY(circuit)
-ADD_SUBDIRECTORY(speedway)
-ADD_SUBDIRECTORY(road)
+SD_ADD_SUBDIRECTORY(dirt)
+SD_ADD_SUBDIRECTORY(circuit)
+SD_ADD_SUBDIRECTORY(speedway)
+SD_ADD_SUBDIRECTORY(road)
 
 # Work-in-progress track sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
 
-	ADD_SUBDIRECTORY(gprix)
-	ADD_SUBDIRECTORY(development)
-	ADD_SUBDIRECTORY(karting)
+	SD_ADD_SUBDIRECTORY(gprix)
+	SD_ADD_SUBDIRECTORY(development)
+	SD_ADD_SUBDIRECTORY(karting)
 
 ENDIF()
