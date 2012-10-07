@@ -49,7 +49,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Connect"/>
       <attstr name="tip" val="Connect to the specified server"/>
-      <attnum name="x" val="140"/>
+      <attnum name="x" val="360"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>
       <attstr name="h align" val="center"/>
@@ -64,7 +64,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Back"/>
       <attstr name="tip" val="Back to the previous menu"/>
-      <attnum name="x" val="360"/>
+      <attnum name="x" val="140"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="150"/>
       <attstr name="h align" val="center"/>

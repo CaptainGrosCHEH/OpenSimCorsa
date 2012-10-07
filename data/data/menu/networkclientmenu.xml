@@ -294,12 +294,27 @@
       <attstr name="font" val="medium"/>
       <attstr name="checked" val="no"/>
     </section>
+    
+    <section name="disconnect">
+      <attstr name="type" val="text button"/>
+      <attstr name="text" val="Disconnect"/>
+      <attstr name="tip" val="Disconnect from the race"/>
+      <attnum name="x" val="142"/>
+      <attnum name="y" val="40"/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="100"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFCC00"/>
+      <attstr name="show box" val="no"/>                  
+    </section>
 
     <section name="garage">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Garage"/>
       <attstr name="tip" val="Configure your car"/>
-      <attnum name="x" val="142"/>
+      <attnum name="x" val="398"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
@@ -314,21 +329,6 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Start"/>
       <attstr name="tip" val="Start the race"/>
-      <attnum name="x" val="398"/>
-      <attnum name="y" val="40"/>
-      <attstr name="h align" val="center"/>
-      <attnum name="width" val="100"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="show box" val="no"/>                  
-    </section>
-
-    <section name="disconnect">
-      <attstr name="type" val="text button"/>
-      <attstr name="text" val="Disconnect"/>
-      <attstr name="tip" val="Disconnect from the race"/>
       <attnum name="x" val="526"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
@@ -338,8 +338,7 @@
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
-    </section>
-
+    </section>    
   </section>
 
   <section name="static controls">

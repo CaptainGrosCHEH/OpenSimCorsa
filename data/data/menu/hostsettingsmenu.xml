@@ -66,10 +66,10 @@
       <attstr name="font" val ="medium"/>
     </section>
 
-    <section name="accept">
+      <section name="cancel">
       <attstr name="type" val="text button"/>
-      <attstr name="text" val="Accept"/>
-      <attstr name="tip" val="Accept Host Settings"/>
+      <attstr name="text" val="Cancel"/>
+      <attstr name="tip" val="Cancel Host Settings"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="80"/>
@@ -80,10 +80,11 @@
       <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="show box" val="no"/>                  
     </section>
-    <section name="cancel">
+    
+    <section name="accept">
       <attstr name="type" val="text button"/>
-      <attstr name="text" val="Cancel"/>
-      <attstr name="tip" val="Cancel Host Settings"/>
+      <attstr name="text" val="Accept"/>
+      <attstr name="tip" val="Accept Host Settings"/>
       <attnum name="x" val="460"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="80"/>
