@@ -568,7 +568,7 @@ refs 104
 137 0.21484 0.14648 0.22661 0.24619 0.88775 -0.31568 -0.35253 0.50000 
 kids 0
 OBJECT poly
-name "RIM_s_24"
+name ":WI"
 texture "wheel3d.png" base
 texture "wheel3d.png" tiled
 texture "wheel3d.png" skids

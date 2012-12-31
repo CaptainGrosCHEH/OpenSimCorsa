@@ -3,7 +3,7 @@ MATERIAL "wheelMat" rgb 1.00 1.00 1.00 amb 0.20 0.20 0.20 emis 0.00 0.00 0.00 sp
 OBJECT world
 kids 2
 OBJECT poly
-name "rim"
+name ":WI"
 texture "wheel3d.png"
 numvert 104
 -0.352532 -0.203538 -0.499999
