@@ -63,4 +63,8 @@
 
   </section>
 
+	<section name="music">
+		<attstr name="music file" val="None"/>
+	</section>
+
 </params>

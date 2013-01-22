@@ -275,4 +275,8 @@
 
   </section>
 
+	<section name="music">
+		<attstr name="music file" val="data/music/qualifications.ogg"/>
+	</section>
+
 </params>
