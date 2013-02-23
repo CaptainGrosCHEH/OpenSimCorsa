@@ -23,6 +23,8 @@ SD_ADD_SUBDIRECTORY(sc-boxer-96)
 SD_ADD_SUBDIRECTORY(sc-cavallo-360)
 SD_ADD_SUBDIRECTORY(sc-fmc-gt4)
 SD_ADD_SUBDIRECTORY(sc-lynx-220)
+SD_ADD_SUBDIRECTORY(sc-kanagawa-z35gts)
+SD_ADD_SUBDIRECTORY(sc-kongei-kk8s)
 SD_ADD_SUBDIRECTORY(sc-murasama-nsx)
 SD_ADD_SUBDIRECTORY(sc-spirit-300)
 
@@ -54,8 +56,6 @@ SD_ADD_SUBDIRECTORY(rs2-lion-2m)
 
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
-
-	SD_ADD_SUBDIRECTORY(sc-kanagawa-z35gts)
 
 	SD_ADD_SUBDIRECTORY(ls1-cavallo-570s1)
 	SD_ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
