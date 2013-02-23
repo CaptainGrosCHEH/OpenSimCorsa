@@ -71,8 +71,8 @@
 
 	<section name="configure">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>	  	  
-		<attstr name="text" val="Configure Player"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Players &amp; Controls"/>
 		<attstr name="tip" val="Create players and configure their controls"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="260"/>

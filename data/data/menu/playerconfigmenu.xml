@@ -226,7 +226,7 @@
 	<section name="copy">
 		<attstr name="type" val="image button"/>
 		<attstr name="tip" val="Copy selected player"/>
-		<attnum name="x" val="440"/>
+		<attnum name="x" val="438"/>
 		<attnum name="y" val="140"/>
 		<attnum name="width" val="28"/>
 		<attnum name="height" val="28"/>                        
@@ -240,7 +240,7 @@
 	<section name="delete">
 		<attstr name="type" val="image button"/>
 		<attstr name="tip" val="Delete selected player"/>
-		<attnum name="x" val="470"/>
+		<attnum name="x" val="466"/>
 		<attnum name="y" val="140"/>
 		<attnum name="width" val="28"/>
 		<attnum name="height" val="28"/>                        
@@ -252,16 +252,25 @@
     
 	<!-- Player controls button -->
 	<section name="controls">
-		<attstr name="type" val="image button"/>
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="Controls"/>
 		<attstr name="tip" val="Configure selected player's controls"/>
-		<attnum name="x" val="500"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="x" val="508"/>
 		<attnum name="y" val="140"/>
-		<attnum name="width" val="28"/>
-		<attnum name="height" val="28"/>                        
-		<attstr name="disabled image" val="data/img/icon-controls-disabled.png"/>
-		<attstr name="enabled image" val="data/img/icon-controls.png"/>
-		<attstr name="focused image" val="data/img/icon-controls-focused.png"/>
-		<attstr name="pushed image" val="data/img/icon-controls-pushed.png"/>
+		<attnum name="width" val="120"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFFFFF"/>
+		<attnum name="image x" val="-10"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="60"/>
+		<attnum name="image height" val="16"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/> 
 	</section>
     
 	<section name="CancelButton">
