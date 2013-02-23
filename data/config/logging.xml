@@ -14,33 +14,36 @@
 
 <!DOCTYPE params SYSTEM "../../src/libs/tgf/params.dtd">
 
-<params name="sound" type="param" mode="mw" version="1.0">
+<params name="sound" type="param" mode="mw" version="1.1">
 	<section name="Loggers">
-		<!-- One section for each logger, name = logger id / name -->
-		<!-- Each logger can have 3 string attributes :
-			 * "output stream" : the target output stream, among "cerr"|"stderr", "cout"|"stdout",
-				"<file name>" (file be re-created in <user settings> folder for each session) ;
-				default: "cerr"
+		<!-- One section for each logger, name = logger id / name (case sensitive) -->
+		<!-- Each logger can have 3 string attributes (all are insensitive to the case) :
+			 * "output stream" : the target output stream, among "stderr", "stdout",
+				"<file name>" (file being re-created in <user settings> folder for each session) ;
+				default: "stderr"
 			 * "level threshold" : the least critical level of logged traces,
                   among (decreasing criticity) : "fatal"|"0", "error"|"1", "warning"|"2",
 				  "info"|"3", "trace"|"4", "debug"|"5" ;
-                  lower criticity levels can be specified as integers greater than 5 ;
-				  traces with a (criticity) level greater than the threshold are never output
+                  lower criticity = higher levels can be specified as integers greater than 5 ;
+				  traces with a criticity lower = level higher than the threshold are never output
 				default: "debug"
 			 * "header columns" : to customize the output format of the trace lines,
                   specify the header columns you want (the message column will always be output),
-                  among "time", "level", "logger", separated by a colon (":")
-				default: "time:level:logger" (that is all existing columns)
+                  among "time", "level", "logger", separated by a colon (":") ;
+                  "all" = "time:level:logger" for all columns ; "none" = "" for no columns ;
+                you can't customize the column order ;
+				default: "time:level:logger" (that is : all existing columns)
 		 -->
-		<section name="default">
+		<!-- Note: These settings are overwritten if command line options for this are used -->
+		<section name="Default"> <!-- The "default" logger, always created, even if not there -->
 			<attstr name="output stream" val="stderr"/>
 			<attstr name="level threshold" val="debug"/>
 			<attstr name="header columns" val="time:level:logger"/>
 		</section>
-		<section name="opt">
+		<section name="Optim">
 			<attstr name="output stream" val="stderr"/>
 			<attstr name="level threshold" val="debug"/>
-			<attnum name="header columns" val=""/>
+			<attstr name="header columns" val="none"/>
 		</section>
 	</section>
 </params>
