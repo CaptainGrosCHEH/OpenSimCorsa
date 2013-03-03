@@ -68,7 +68,7 @@
     <attnum name="torque max" unit="N.m" val="2000.0"/>
     <attnum name="revs maxi min" unit="rpm" val="1000"/>
     <attnum name="revs maxi max" unit="rpm" val="20000"/>
-    <!--attnum name="power max" unit="ch" val="1500.0"/>
+    <!--attnum name="power max" unit="ch" val="1500.0"-->
 
     <!--torque definition-->
     <section name="data points">
