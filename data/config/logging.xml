@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../src/libs/tgf/params.dtd">
 
-<params name="sound" type="param" mode="mw" version="1.1">
+<params name="logging" type="param" mode="mw" version="1.2">
 	<section name="Loggers">
 		<!-- One section for each logger, name = logger id / name (case sensitive) -->
 		<!-- Each logger can have 3 string attributes (all are insensitive to the case) :
