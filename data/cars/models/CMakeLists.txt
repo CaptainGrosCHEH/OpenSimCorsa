@@ -54,11 +54,11 @@ SD_ADD_SUBDIRECTORY(rs1-kenji-08)
 SD_ADD_SUBDIRECTORY(rs2-fai-dot)
 SD_ADD_SUBDIRECTORY(rs2-lion-2m)
 
-SD_ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
-SD_ADD_SUBDIRECTORY(ref-sector-p4)
-
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
+
+	SD_ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
+	SD_ADD_SUBDIRECTORY(ref-sector-p4)
 
 	SD_ADD_SUBDIRECTORY(ls1-cavallo-570s1)
 	SD_ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
