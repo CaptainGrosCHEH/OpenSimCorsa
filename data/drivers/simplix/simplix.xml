@@ -19,6 +19,7 @@
 
       <section name="0">
         <attstr name="name" val="Simplix"></attstr>
+        <attstr name="short name" val="Simplix"></attstr>
         <attstr name="desc" val="simplix: car1"></attstr>
         <attstr name="team" val="simplix"></attstr>
         <attstr name="author" val="Wolf-Dieter Beelitz"></attstr>
