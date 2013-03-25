@@ -1,5 +1,7 @@
 INCLUDE(../../cmake/macros.cmake)
 
+SD_INSTALL_FILES(DATA data FILES credits.xml)
+
 ADD_SUBDIRECTORY(fonts)
 ADD_SUBDIRECTORY(icons)
 ADD_SUBDIRECTORY(img)
