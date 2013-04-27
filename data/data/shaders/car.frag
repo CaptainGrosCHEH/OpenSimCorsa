@@ -10,7 +10,7 @@ uniform vec4 ambientColor;
 
 void main()
 {
-	vec3 v = normalize(vec4(pv,1.0)-pos);
+        vec3 v = normalize(pv-pos);
 	vec3 l = normalize(lightvector);
 	vec3 h = normalize(l+v);
 	float cosTh = max(0.0,dot(normal,h));
