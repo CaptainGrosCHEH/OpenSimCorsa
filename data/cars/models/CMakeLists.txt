@@ -59,6 +59,7 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 
 	SD_ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
 	SD_ADD_SUBDIRECTORY(ref-sector-p4)
+	SD_ADD_SUBDIRECTORY(ref-sphere-osg)
 
 	SD_ADD_SUBDIRECTORY(ls1-cavallo-570s1)
 	SD_ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
