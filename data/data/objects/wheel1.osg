@@ -58,7 +58,7 @@ MatrixTransform {
                 wrap_r CLAMP
                 min_filter LINEAR_MIPMAP_LINEAR
                 mag_filter LINEAR
-                maxAnisotropy 1
+                maxAnisotropy 16
                 borderColor 0 0 0 0
                 borderWidth 0
                 useHardwareMipMapGeneration TRUE
@@ -1337,7 +1337,7 @@ MatrixTransform {
                 wrap_r CLAMP
                 min_filter LINEAR_MIPMAP_LINEAR
                 mag_filter LINEAR
-                maxAnisotropy 1
+                maxAnisotropy 16
                 borderColor 0 0 0 0
                 borderWidth 0
                 useHardwareMipMapGeneration TRUE
