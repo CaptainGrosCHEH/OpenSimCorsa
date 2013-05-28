@@ -236,7 +236,7 @@
 		<attstr name="font" val="small_t"/>
 	</section>
 
-	<!--<section name="6">
+	<section name="6">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="260"/>
@@ -255,7 +255,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
-	</section>-->		
+	</section>
 
 	</section>
 
