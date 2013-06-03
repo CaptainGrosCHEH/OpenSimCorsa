@@ -1,5 +1,6 @@
 INCLUDE(../../../cmake/macros.cmake)
 
-FILE(GLOB fonts *.glf)
+FILE(GLOB glf *.glf)
+FILE(GLOB ttf *.ttf)
 
-SD_INSTALL_FILES(DATA data/fonts FILES ${fonts})
+SD_INSTALL_FILES(DATA data/fonts FILES ${glf} ${ttf})
