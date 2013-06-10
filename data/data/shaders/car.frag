@@ -27,5 +27,5 @@ void main()
 
 
         //envcolor = mix(envcolor,fcolor,0.5);
-        gl_FragColor  = vec4(envcolor,1.0);//+fcolor;
+        gl_FragColor  = 0.1*vec4(envcolor,1.0)+fcolor;
 }
