@@ -26,6 +26,6 @@ void main()
         vec3 envcolor = vec3(textureCube(reflectionmap,reflectDirection));
 
 
-        vec4 final_color = mix(vec4(envcolor,1.0),fcolor,0.95);
+        vec4 final_color = mix(vec4(envcolor,1.0),fcolor,0.85);
         gl_FragColor  = final_color;
 }
