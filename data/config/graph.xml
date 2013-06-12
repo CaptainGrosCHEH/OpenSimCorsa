@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="graph" type="param" mode="mw" version="1.12">
+<params name="graph" type="param" mode="mw" version="1.13">
   <section name="Graphic">
     <attnum name="smoke value" val="300"/>
     <attnum name="smoke interval" val="0.01"/>
@@ -42,6 +42,10 @@
     <attnum name="screen distance" val="1.0"/>
     <attnum name="arc ratio" val="1.0"/>
     <attstr name="monitor type" val="none"/>
+	<attstr name="shadow type" val="none"/>
+	<attnum name="texture shadow size" val="4096"/>		
+	<attstr name="texture environment" val="full"/>		
+	<attnum name="environment size" val="256"/>
   </section>
 
   <section name="Playable Cameras Distance of Views">
