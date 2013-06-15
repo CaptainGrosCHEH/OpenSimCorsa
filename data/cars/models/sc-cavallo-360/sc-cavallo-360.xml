@@ -417,7 +417,7 @@
 		<attnum name="rebound limit velocity" unit="m/s" val="0.26"/>
 	</section>
 	<section name="Rear Right Suspension">
-		<attnum name="spring" unit="kN/m" val="40.0"/>
+		<attnum name="spring" unit="kN/m" val="31.0"/>
 		<attnum name="suspension course" unit="m" val="0.10"/>
 		<attnum name="bellcrank" min="0.7" max="1.7" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
@@ -429,7 +429,7 @@
 		<attnum name="rebound limit velocity" unit="m/s" val="0.26"/>
 	</section>
 	<section name="Rear Left Suspension">
-		<attnum name="spring" unit="kN/m" val="40.0"/>
+		<attnum name="spring" unit="kN/m" val="31.0"/>
 		<attnum name="suspension course" unit="m" val="0.10"/>
 		<attnum name="bellcrank" min="0.7" max="1.7" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
