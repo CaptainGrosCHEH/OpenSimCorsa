@@ -132,7 +132,7 @@
   </section>
 
   <section name="Race">
-    <attnum name="distance" unit="km" val="180"/>
+    <attnum name="distance" unit="km" val="305"/>
     <attstr name="type" val="race"/>
     <attstr name="starting order" val="last race"/>
     <attstr name="restart" val="no"/>
@@ -186,7 +186,7 @@
 
   <section name="Drivers">
 
-    <attnum name="maximum number" val="50"/>
+    <attnum name="maximum number" val="20"/>
     <attstr name="focused module" val="simplix_trb1"/>
     <attnum name="focused idx" val="8"/>
     <attstr name="rejected types" val="networkhuman"/>
