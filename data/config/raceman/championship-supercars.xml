@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Supercars Championship" version="1.8">
+<params name="Supercars Championship" version="1.9">
 
   <section name="Header">
     <attstr name="name" val="Supercars Championship"/>
@@ -31,7 +31,7 @@
   <section name="Tracks">
     <attnum name="maximum number" val="20"/>
     <section name="1">
-      <attstr name="name" val="allondaz"/>
+      <attstr name="name" val="street-1"/>
       <attstr name="category" val="road"/>
     </section>
 
@@ -61,7 +61,7 @@
     </section>
 		
     <section name="7">
-      <attstr name="name" val="street-1"/>
+      <attstr name="name" val="allondaz"/>
       <attstr name="category" val="road"/>
     </section>
 			
