@@ -150,7 +150,7 @@
 		<attnum name="mass" unit="kg" val="1360.0"/>
 		<attnum name="GC height" unit="m" val="0.3"/>
 		<!-- weight bias -->
-		<attnum name="front-rear weight repartition" val="0.485"/>
+		<attnum name="front-rear weight repartition" val="0.44"/>
 		<attnum name="front right-left weight repartition" val="0.5"/>
 		<attnum name="rear right-left weight repartition" val="0.5"/>
 		<!-- used for inertia, indicates the good mass centering (lower values) -->
@@ -304,8 +304,8 @@
 		<attnum name="max steer speed" unit="deg/s" val="120"/>
 	</section>
 	<section name="Brake System">
-		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.62"/>
-		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="20000"/>
+		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.61"/>
+		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="18000"/>
 		<attnum name="emergency brake pressure" unit="kPa" val="5000"/>
 	</section>
 	<section name="Front Axle">
@@ -323,6 +323,7 @@
 	<section name="Rear Differential">
 		<!-- type of differential : SPOOL (locked), FREE, LIMITED SLIP -->
 		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP" val="LIMITED SLIP"/>
+		<attnum name="locking input torque" unit="N.m" val="25"/>
 		<attnum name="max slip bias" val="0.3"/>
 		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
 		<attnum name="ratio" val="3.9"/>
@@ -338,10 +339,10 @@
 		<attnum name="ride height" unit="mm" val="100"/>
 		<attnum name="toe" unit="deg" val="-0.1"/>
 		<attnum name="camber" unit="deg" val="0"/>
-		<attnum name="pressure" unit="kPa" val="100.0"/>
-		<attnum name="stiffness" val="17.0"/>
+		<attnum name="pressure" unit="kPa" val="200.0"/>
+		<attnum name="stiffness" val="22.0"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
-		<attnum name="elasticity factor" val="0.87"/>
+		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3000"/>
 		<attnum name="mu" val="1.3"/>
 	</section>
@@ -355,10 +356,10 @@
 		<attnum name="ride height" unit="mm" val="100"/>
 		<attnum name="toe" unit="deg" val="0.1"/>
 		<attnum name="camber" unit="deg" val="0"/>
-		<attnum name="pressure" unit="kPa" val="100.0"/>
-		<attnum name="stiffness" val="17.0"/>
+		<attnum name="pressure" unit="kPa" val="200.0"/>
+		<attnum name="stiffness" val="22.0"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
-		<attnum name="elasticity factor" val="0.87"/>
+		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3000"/>
 		<attnum name="mu" val="1.3"/>
 	</section>
@@ -372,10 +373,10 @@
 		<attnum name="ride height" unit="mm" val="100"/>
 		<attnum name="toe" unit="deg" val="0"/>
 		<attnum name="camber" unit="deg" val="0"/>
-		<attnum name="pressure" unit="kPa" val="300.0"/>
-		<attnum name="stiffness" val="17.0"/>
+		<attnum name="pressure" unit="kPa" val="200.0"/>
+		<attnum name="stiffness" val="22.0"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
-		<attnum name="elasticity factor" val="0.87"/>
+		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3800"/>
 		<attnum name="mu" val="1.3"/>
 	</section>
@@ -389,10 +390,10 @@
 		<attnum name="ride height" unit="mm" val="100"/>
 		<attnum name="toe" unit="deg" val="0"/>
 		<attnum name="camber" unit="deg" val="0"/>
-		<attnum name="pressure" unit="kPa" val="300.0"/>
-		<attnum name="stiffness" val="17.0"/>
+		<attnum name="pressure" unit="kPa" val="200.0"/>
+		<attnum name="stiffness" val="22.0"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
-		<attnum name="elasticity factor" val="0.87"/>
+		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3800"/>
 		<attnum name="mu" val="1.3"/>
 	</section>
@@ -407,50 +408,50 @@
 		<attnum name="bellcrank" val="1.0"/>
 	</section>
 	<section name="Front Right Suspension">
-		<attnum name="spring" unit="kN/m" min="10" max="100" val="75.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="72.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" val="7"/>
 		<attnum name="slow rebound" unit="kN/m/s" val="14"/>
-		<attnum name="fast bump" unit="kN/m/s" val="2.5"/>
-		<attnum name="fast rebound" unit="kN/m/s" val="5"/>
+		<attnum name="fast bump" unit="kN/m/s" val="3"/>
+		<attnum name="fast rebound" unit="kN/m/s" val="6"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Front Left Suspension">
-		<attnum name="spring" unit="kN/m" min="10" max="100" val="75.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="72.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" val="7"/>
 		<attnum name="slow rebound" unit="kN/m/s" val="14"/>
-		<attnum name="fast bump" unit="kN/m/s" val="2.5"/>
-		<attnum name="fast rebound" unit="kN/m/s" val="5"/>
+		<attnum name="fast bump" unit="kN/m/s" val="3"/>
+		<attnum name="fast rebound" unit="kN/m/s" val="6"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Rear Right Suspension">
-		<attnum name="spring" unit="kN/m" min="10" max="100" val="61.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="64.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
-		<attnum name="slow bump" unit="kN/m/s" val="6.5"/>
-		<attnum name="slow rebound" unit="kN/m/s" val="12.5"/>
-		<attnum name="fast bump" unit="kN/m/s" val="2.5"/>
-		<attnum name="fast rebound" unit="kN/m/s" val="4.5"/>
+		<attnum name="slow bump" unit="kN/m/s" val="7"/>
+		<attnum name="slow rebound" unit="kN/m/s" val="14"/>
+		<attnum name="fast bump" unit="kN/m/s" val="3"/>
+		<attnum name="fast rebound" unit="kN/m/s" val="6"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Rear Left Suspension">
-		<attnum name="spring" unit="kN/m" min="10" max="100" val="61.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="64.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
-		<attnum name="slow bump" unit="kN/m/s" val="6.50"/>
-		<attnum name="slow rebound" unit="kN/m/s" val="12.5"/>
-		<attnum name="fast bump" unit="kN/m/s" val="2.5"/>
-		<attnum name="fast rebound" unit="kN/m/s" val="4.5"/>
+		<attnum name="slow bump" unit="kN/m/s" val="7"/>
+		<attnum name="slow rebound" unit="kN/m/s" val="14"/>
+		<attnum name="fast bump" unit="kN/m/s" val="3"/>
+		<attnum name="fast rebound" unit="kN/m/s" val="6"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
