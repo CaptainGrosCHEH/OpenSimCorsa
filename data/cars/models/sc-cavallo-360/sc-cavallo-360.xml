@@ -407,7 +407,7 @@
 		<attnum name="bellcrank" val="1.0"/>
 	</section>
 	<section name="Front Right Suspension">
-		<attnum name="spring" unit="kN/m" val="75.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="75.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
@@ -419,7 +419,7 @@
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Front Left Suspension">
-		<attnum name="spring" unit="kN/m" val="75.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="75.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
@@ -431,7 +431,7 @@
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Rear Right Suspension">
-		<attnum name="spring" unit="kN/m" val="61.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="61.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
@@ -443,7 +443,7 @@
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Rear Left Suspension">
-		<attnum name="spring" unit="kN/m" val="61.0"/>
+		<attnum name="spring" unit="kN/m" min="10" max="100" val="61.0"/>
 		<attnum name="suspension course" unit="m" val="0.095"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
