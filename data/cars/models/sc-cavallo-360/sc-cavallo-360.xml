@@ -175,8 +175,8 @@
 	<section name="Aerodynamics">
 		<attnum name="Cx" val="0.31"/>
 		<attnum name="front area" unit="m2" val="1.95"/>
-		<attnum name="front Clift" val="0.65"/>
-		<attnum name="rear Clift" val="0.61"/>
+		<attnum name="front Clift" val="0.63"/>
+		<attnum name="rear Clift" val="0.63"/>
 	</section>
 	<section name="Front Wing">
 		<attnum name="xpos" val="1.22"/>
