@@ -337,7 +337,7 @@
 		<attnum name="inertia" unit="kg.m2" val="1.57"/>
 		<attnum name="mass" unit="kg" val="26.35"/>
 		<attnum name="ride height" unit="mm" val="100"/>
-		<attnum name="toe" unit="deg" val="-0.1"/>
+		<attnum name="toe" unit="deg" val="0.1"/>
 		<attnum name="camber" unit="deg" val="0"/>
 		<attnum name="pressure" unit="kPa" val="200.0"/>
 		<attnum name="stiffness" val="22.0"/>
@@ -354,7 +354,7 @@
 		<attnum name="inertia" unit="kg.m2" val="1.57"/>
 		<attnum name="mass" unit="kg" val="26.35"/>
 		<attnum name="ride height" unit="mm" val="100"/>
-		<attnum name="toe" unit="deg" val="0.1"/>
+		<attnum name="toe" unit="deg" val="-0.1"/>
 		<attnum name="camber" unit="deg" val="0"/>
 		<attnum name="pressure" unit="kPa" val="200.0"/>
 		<attnum name="stiffness" val="22.0"/>
