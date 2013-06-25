@@ -173,7 +173,7 @@
 		</section>
 	</section>
 	<section name="Aerodynamics">
-		<attnum name="Cx" val="0.31"/>
+		<attnum name="Cx" val="0.32"/>
 		<attnum name="front area" unit="m2" val="1.95"/>
 		<attnum name="front Clift" val="0.56"/>
 		<attnum name="rear Clift" val="0.70"/>
@@ -326,8 +326,8 @@
 		<attnum name="locking input torque" unit="N.m" val="25"/>
 		<attnum name="max slip bias" val="0.3"/>
 		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
-		<attnum name="ratio" val="3.9"/>
-		<attnum name="efficiency" val="0.951"/>
+		<attnum name="ratio" val="4.1"/>
+		<attnum name="efficiency" val="0.949"/>
 	</section>
 	<section name="Front Right Wheel">
 		<attnum name="ypos" unit="m" val="-0.835"/>
