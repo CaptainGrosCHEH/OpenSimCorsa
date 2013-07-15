@@ -16,7 +16,7 @@
 		<!-- min: 190" - max: 199" -->
 		<attnum name="body length" unit="m" min="4.826" max="5.055" val="4.954"/>
 		<!-- min: 22.5" - max: 22.5" without side pod-->
-		<attnum name="body width" unit="m" min="0.571" max="0.571" val="0.571"/>
+		<attnum name="body width" unit="m" min="0.571" max="2.0" val="1.994"/>
 		<!-- min: 38.5" - max: 38.5" without pipe-->
 		<attnum name="body height" unit="m" min="0.978" max="0.978" val="0.978"/>
 		<!-- collision bounding box -->
@@ -24,7 +24,7 @@
 		<!-- min: 78.5" - max: 78.5" -->
 		<attnum name="overall width" unit="m" min="1.994" max="1.994" val="1.994"/>
 		<!-- 710 kg + driver 90 kg + fuel -->
-		<attnum name="mass" unit="kg" min="800" max="800" val="800"/>
+		<attnum name="mass" unit="kg" min="800" max="8000" val="8000"/>
 		<attnum name="GC height" unit="m" min="0.21" max="0.28" val="0.25"/>
 		<!-- weight bias -->
 		<!-- min: front 40% rear 60% max: front 45% rear 55% -->
