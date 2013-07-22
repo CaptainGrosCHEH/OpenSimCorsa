@@ -46,13 +46,13 @@
 		<attnum name="rear Clift" min="0.3" max="0.45" val="0.425"/>
 	</section>
 	<section name="Front Wing">
-		<attnum name="area" unit="m2" min="0.45" max="0.70" val="0.70"/>
+		<attnum name="area" unit="m2" min="0.23" max="0.7" val="0.70"/>
 		<attnum name="angle" unit="deg" min="0" max="30" val="0"/>
 		<attnum name="xpos" unit="m" min="0.0" max="12.0" val="2.41"/>
 		<attnum name="zpos" unit="m" min="0.0" max="10.0" val="0.1"/>
 	</section>
 	<section name="Rear Wing">
-		<attnum name="area" unit="m2" min="0.45" max="0.5" val="0.45"/>
+		<attnum name="area" unit="m2" min="0.27" max="0.5" val="0.45"/>
 		<attnum name="angle" unit="deg" min="0" max="30" val="0"/>
 		<attnum name="xpos" unit="m" min="-12.5" max="0.0" val="-2.11"/>
 		<attnum name="zpos" unit="m" min="0.0" max="10.0" val="0.686"/>
