@@ -2,6 +2,7 @@ INCLUDE(../../cmake/macros.cmake)
 
 # Official robots.
 SD_ADD_SUBDIRECTORY(human)
+SD_ADD_SUBDIRECTORY(networkhuman)
 
 SD_ADD_SUBDIRECTORY(kilo2008)
 
@@ -17,6 +18,7 @@ SD_ADD_SUBDIRECTORY(simplix_trb1)
 SD_ADD_SUBDIRECTORY(usr_36GP)
 SD_ADD_SUBDIRECTORY(usr_ls1)
 SD_ADD_SUBDIRECTORY(usr_ls2)
+SD_ADD_SUBDIRECTORY(usr_mpa1)
 SD_ADD_SUBDIRECTORY(usr_rs)
 SD_ADD_SUBDIRECTORY(usr_sc)
 SD_ADD_SUBDIRECTORY(usr_trb1)
@@ -24,7 +26,7 @@ SD_ADD_SUBDIRECTORY(usr_trb1)
 # Work-in-progress / unofficial robots.
 IF(NOT OPTION_OFFICIAL_ONLY)
 
-	SD_ADD_SUBDIRECTORY(networkhuman)
+
 
 	SD_ADD_SUBDIRECTORY(simplix_lp1)
 	SD_ADD_SUBDIRECTORY(simplix_ref)
