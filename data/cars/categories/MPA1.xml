@@ -24,8 +24,8 @@
 		<!-- min: 78.5" - max: 78.5" -->
 		<attnum name="overall width" unit="m" min="1.994" max="1.994" val="1.994"/>
 		<!-- 710 kg + driver 90 kg + fuel -->
-		<attnum name="mass" unit="kg" min="800" max="8000" val="8000"/>
-		<attnum name="GC height" unit="m" min="0.21" max="0.28" val="0.25"/>
+		<attnum name="mass" unit="kg" min="800" max="8000" val="800"/>
+		<attnum name="GC height" unit="m" min="0.21" max="0.28" val="0.21"/>
 		<!-- weight bias -->
 		<!-- min: front 40% rear 60% max: front 45% rear 55% -->
 		<attnum name="front-rear weight repartition" min="0.4" max="0.45" val="0.4"/>
@@ -39,23 +39,23 @@
 	</section>
 	<section name="Aerodynamics">
 		<!-- 850 PS and 240 mph -->
-		<attnum name="Cx" min="0.1" max="0.50" val="0.50"/>
+		<attnum name="Cx" min="0.4" max="0.60" val="0.50"/>
 		<attnum name="front area" unit="m2" min="1.1" max="1.2" val="1.17"/>
 		<!-- Total of Clift front and rear = 1.2! -->
-		<attnum name="front Clift" min="0.2" max="0.3" val="0.240"/>
-		<attnum name="rear Clift" min="0.3" max="0.45" val="0.425"/>
+		<attnum name="front Clift" min="0.2" max="0.3" val="0.271"/>
+		<attnum name="rear Clift" min="0.4" max="0.5" val="0.479"/>
 	</section>
 	<section name="Front Wing">
 		<attnum name="area" unit="m2" min="0.23" max="0.7" val="0.70"/>
-		<attnum name="angle" unit="deg" min="0" max="30" val="0"/>
-		<attnum name="xpos" unit="m" min="0.0" max="12.0" val="2.41"/>
-		<attnum name="zpos" unit="m" min="0.0" max="10.0" val="0.1"/>
+		<attnum name="angle" unit="deg" min="0" max="20" val="0"/>
+		<attnum name="xpos" unit="m" min="2.17" max="2.41" val="2.41"/>
+		<attnum name="zpos" unit="m" min="0.1" max="0.16" val="0.1"/>
 	</section>
 	<section name="Rear Wing">
 		<attnum name="area" unit="m2" min="0.27" max="0.5" val="0.45"/>
-		<attnum name="angle" unit="deg" min="0" max="30" val="0"/>
-		<attnum name="xpos" unit="m" min="-12.5" max="0.0" val="-2.11"/>
-		<attnum name="zpos" unit="m" min="0.0" max="10.0" val="0.686"/>
+		<attnum name="angle" unit="deg" min="0" max="20" val="0"/>
+		<attnum name="xpos" unit="m" min="-2.22" max="-2.11" val="-2.11"/>
+		<attnum name="zpos" unit="m" min="0.66" max="0.686" val="0.686"/>
 	</section>
 	<section name="Engine">
 		<attnum name="inertia" unit="kg.m2" min="0.04" max="0.5" val="0.1"/>
@@ -63,7 +63,7 @@
 		<attnum name="revs limiter" unit="rpm" min="16500" max="17000" val="16500"/>
 		<attnum name="revs maxi" unit="rpm" min="17000" max="19000" val="18500"/>
 		<attnum name="tickover" unit="rpm" min="2000" max="5000" val="5000"/>
-		<attnum name="fuel cons factor" val="3.0" min="2.9" max="3.5"/>
+		<attnum name="fuel cons factor" val="2.7" min="2.3" max="3.0"/>
 		<attnum name="brake linear coefficient" val="0.027"/>
 		<attnum name="brake coefficient" val="0.04"/>
 		<attstr name="turbo" in="true,false" val="true"/>
