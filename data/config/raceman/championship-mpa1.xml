@@ -119,7 +119,7 @@
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="morning"/>
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -141,6 +141,8 @@
     <attstr name="must complete" val="yes"/>
     <attnum name="maximum drivers" val="30"/>
     <attstr name="time of day" val="afternoon"/>
+    <attstr name="rain" val="random"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -171,6 +173,8 @@
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="morning"/>
+    <attstr name="rain" val="random"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -191,6 +195,8 @@
     <attstr name="splash menu" val="yes"/>
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="afternoon"/>
+    <attstr name="rain" val="random"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="2"/>
       <attnum name="distance to start" val="1"/>
