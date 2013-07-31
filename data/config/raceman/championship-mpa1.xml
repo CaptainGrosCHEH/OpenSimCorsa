@@ -17,75 +17,75 @@
   <section name="Tracks">
     <attnum name="maximum number" val="20"/>
     <section name="1">
-      <attstr name="name" val="espie"/>
-      <attstr name="category" val="circuit"/>
-    </section>
-
-    <section name="2">
-      <attstr name="name" val="manton"/>
-      <attstr name="category" val="speedway"/>
-    </section>
-
-    <section name="3">
-      <attstr name="name" val="pinabashi"/>
-      <attstr name="category" val="road"/>
-    </section>
-
-    <section name="4">
-      <attstr name="name" val="newton"/>
-      <attstr name="category" val="speedway"/>
-    </section>
-
-    <section name="5">
-      <attstr name="name" val="street-1"/>
-      <attstr name="category" val="road"/>
-    </section>
-
-    <section name="6">
-      <attstr name="name" val="arizona"/>
-      <attstr name="category" val="speedway"/>
-    </section>
-
-    <section name="7">
-      <attstr name="name" val="karwada"/>
-      <attstr name="category" val="circuit"/>
-    </section>
-
-    <section name="8">
-      <attstr name="name" val="sunshine"/>
-      <attstr name="category" val="speedway"/>
-    </section>
-
-    <section name="9">
-      <attstr name="name" val="corkscrew"/>
-      <attstr name="category" val="circuit"/>
-    </section>
-
-    <section name="10">
-      <attstr name="name" val="longpond"/>
-      <attstr name="category" val="speedway"/>
-    </section>
-
-    <section name="11">
       <attstr name="name" val="peters"/>
       <attstr name="category" val="road"/>
     </section>
 
-    <section name="12">
+    <section name="2">
+      <attstr name="name" val="newton"/>
+      <attstr name="category" val="speedway"/>
+    </section>
+
+    <section name="3">
+      <attstr name="name" val="brondehach"/>
+      <attstr name="category" val="circuit"/>
+    </section>
+
+    <section name="4">
+      <attstr name="name" val="longpond"/>
+      <attstr name="category" val="speedway"/>
+    </section>
+
+    <section name="5">
       <attstr name="name" val="milky-five"/>
       <attstr name="category" val="speedway"/>
     </section>
 
-    <section name="13">
-      <attstr name="name" val="brondehach"/>
+    <section name="6">
+      <attstr name="name" val="corkscrew"/>
       <attstr name="category" val="circuit"/>
+    </section>
+
+    <section name="7">
+      <attstr name="name" val="arizona"/>
+      <attstr name="category" val="speedway"/>
+    </section>
+
+    <section name="8">
+      <attstr name="name" val="pinabashi"/>
+      <attstr name="category" val="road"/>
+    </section>
+
+    <section name="9">
+      <attstr name="name" val="karwada"/>
+      <attstr name="category" val="circuit"/>
+    </section>
+
+    <section name="10">
+      <attstr name="name" val="espie"/>
+      <attstr name="category" val="circuit"/>
+    </section>
+
+    <section name="11">
+      <attstr name="name" val="manton"/>
+      <attstr name="category" val="speedway"/>
+    </section>
+
+    <section name="12">
+      <attstr name="name" val="street-1"/>
+      <attstr name="category" val="road"/>
+    </section>
+
+    <section name="13">
+      <attstr name="name" val="sunshine"/>
+      <attstr name="category" val="speedway"/>
     </section>
 
   </section>
 
   <section name="Races">
     <section name="1">
-      <attstr name="name" val="Practice"/>
+      <attstr name="name" val="Free Practice"/>
     </section>
 
     <section name="2">
@@ -107,9 +107,10 @@
     <attstr name="clouds" val="random"/>
   </section>
 
-  <section name="Practice">
+  <section name="Free Practice">
     <attnum name="sessiontime" unit="s" val="5400"/>
-    <attnum name="laps" val="100"/>
+    <attnum name="laps" val="0"/>
+    <attnum name="distance" unit="km" val="160"/>
     <attstr name="type" val="practice"/>
     <attstr name="starting order" val="drivers list"/>
     <attstr name="display mode" val="results only"/>
@@ -117,6 +118,8 @@
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="morning"/>
+    <attstr name="rain" val="random"/>
+    <attstr name="clouds" val="scarce clouds"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -139,10 +142,10 @@
     <attnum name="maximum drivers" val="30"/>
     <attstr name="time of day" val="afternoon"/>
     <section name="Starting Grid">
-      <attnum name="rows" val="2"/>
-      <attnum name="distance to start" val="1"/>
-      <attnum name="distance between columns" val="16"/>
-      <attnum name="offset within a column" val="8"/>
+      <attnum name="rows" val="1"/>
+      <attnum name="distance to start" val="100"/>
+      <attnum name="distance between columns" val="100"/>
+      <attnum name="offset within a column" val="10"/>
       <attnum name="initial speed" val="0"/>
       <attnum name="initial height" val="0.2"/>
     </section>
@@ -164,6 +167,7 @@
     <attstr name="starting order" val="Qualifying"/>
     <attstr name="display mode" val="results only"/>
     <attstr name="restart" val="no"/>
+    <attnum name="maximum drivers" val="20"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="morning"/>
@@ -189,9 +193,9 @@
     <attstr name="time of day" val="afternoon"/>
     <section name="Starting Grid">
       <attnum name="rows" val="2"/>
-      <attnum name="distance to start" val="25"/>
-      <attnum name="distance between columns" val="30"/>
-      <attnum name="offset within a column" val="10"/>
+      <attnum name="distance to start" val="1"/>
+      <attnum name="distance between columns" val="16"/>
+      <attnum name="offset within a column" val="8"/>
       <attnum name="initial speed" val="0"/>
       <attnum name="initial height" val="0.2"/>
     </section>
@@ -341,18 +345,66 @@
 
     <section name="2">
       <attstr name="type" val="race config"/>
-      <attstr name="race" val="All Sessions"/>
+      <attstr name="race" val="Free Practice"/>
       <section name="Options">
         <section name="1">
+          <attstr name="type" val="race length"/>
+        </section>
+        <section name="2">
           <attstr name="type" val="cloud cover"/>
         </section>
-
-        <section name="2">
+        <section name="3">
           <attstr name="type" val="rain fall"/>
         </section>
-
       </section>
-
+    </section>
+    
+    <section name="3">
+      <attstr name="type" val="race config"/>
+      <attstr name="race" val="Qualifying"/>
+      <section name="Options">
+        <section name="1">
+          <attstr name="type" val="race length"/>
+        </section>
+        <section name="2">
+          <attstr name="type" val="cloud cover"/>
+        </section>
+        <section name="3">
+          <attstr name="type" val="rain fall"/>
+        </section>
+      </section>
+    </section>
+    
+    <section name="4">
+      <attstr name="type" val="race config"/>
+      <attstr name="race" val="Warm-up"/>
+      <section name="Options">
+        <section name="1">
+          <attstr name="type" val="race length"/>
+        </section>
+        <section name="2">
+          <attstr name="type" val="cloud cover"/>
+        </section>
+        <section name="3">
+          <attstr name="type" val="rain fall"/>
+        </section>
+      </section>
+    </section>
+    
+    <section name="5">
+      <attstr name="type" val="race config"/>
+      <attstr name="race" val="Race"/>
+      <section name="Options">
+        <section name="1">
+          <attstr name="type" val="race length"/>
+        </section>
+        <section name="2">
+          <attstr name="type" val="cloud cover"/>
+        </section>
+        <section name="3">
+          <attstr name="type" val="rain fall"/>
+        </section>
+      </section>
     </section>
 
   </section>
