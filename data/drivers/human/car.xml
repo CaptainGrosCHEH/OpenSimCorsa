@@ -22,6 +22,8 @@
 		<attstr name="fixed low speed grip" in="yes,no" val="yes"/>
 		<attstr name="realistic gear change" in="yes,no" val="no"/>
 		<attstr name="realistic rev limiter" in="yes,no" val="yes"/>
+		<attstr name="tire temperature and degradation" in="yes,no" val="no"/>
+		<attstr name="fixed wheel force" in="yes,no" val="yes"/>
 	</section>
 
 </params>
