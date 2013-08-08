@@ -1,12 +1,21 @@
 varying vec3 normal;
 varying vec3 pos;
 uniform sampler2D diffusemap;
-uniform samplerCube reflectionmap;
 uniform vec4 specularColor;
 uniform float smoothness;
 uniform vec3 lightvector;
 uniform vec4 lightpower;
 uniform vec4 ambientColor;
+
+uniform int reflectionMappingMethod;
+uniform samplerCube reflectionMapCube;
+uniform sampler2D reflectionMap2DSampler;
+uniform vec3 reflectionMapStaticOffsetCoords;
+
+vec4 reflectionMappingContribution(vec3 reflectDirection){
+     vec3 envcolor = vec3(textureCube(reflectionMapCube,reflectDirection));
+     return vec4(envcolor,1.0);
+}
 
 void main()
 {
@@ -23,9 +32,15 @@ void main()
 
         vec4 diffuse =  texture2D(diffusemap, vec2(gl_TexCoord[0]));
         vec4 fcolor  = 	ambientColor*diffuse+(diffuse+ smoothness*specularColor*pow(cosTh,smoothness))*lightpower*cosTi;
-        vec3 envcolor = vec3(textureCube(reflectionmap,reflectDirection));
 
 
-        vec4 final_color = mix(vec4(envcolor,1.0),fcolor,0.85);
+
+        vec4 final_color;
+        if(reflectionMappingMethod!=0){
+            final_color = mix(reflectionMappingContribution(reflectDirection),fcolor,0.05);
+        }else{
+            final_color = fcolor;
+        }
         gl_FragColor  = final_color;
 }
+
