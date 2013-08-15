@@ -37,7 +37,7 @@ void main()
 
         vec4 final_color;
         if(reflectionMappingMethod!=0){
-            final_color = mix(reflectionMappingContribution(reflectDirection),fcolor,0.05);
+            final_color = mix(reflectionMappingContribution(reflectDirection),fcolor,0.95);
         }else{
             final_color = fcolor;
         }
