@@ -27,24 +27,24 @@
 
     <section name="0">
 
-      <attstr name="name" val="Development team"/>
+	  <attstr name="name" val="Development team"/>
 
       <section name="columns">
         <section name="name">
-          <attstr name="name" val="Name"/>
-          <attnum name="width" val="170"/>
+			<attstr name="name" val="Name"/>
+			<attnum name="width" val="170"/>
         </section>
         <section name="contribs">
-          <attstr name="name" val="Main contributions"/>
-          <attnum name="width" val="430"/>
+			<attstr name="name" val="Main contributions"/>
+			<attnum name="width" val="430"/>
         </section>
         <section name="role">
-          <attstr name="name" val="Role"/>
-          <attnum name="width" val="170"/>
+			<attstr name="name" val="Role"/>
+			<attnum name="width" val="170"/>
         </section>
         <section name="web">
-          <attstr name="name" val="Web"/>
-          <attnum name="width" val="430"/>
+			<attstr name="name" val="Web"/>
+			<attnum name="width" val="430"/>
         </section>
       </section>
 
@@ -85,31 +85,43 @@
           <attstr name="role" val="Developer, Moderator"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
-        <section name="6">
+		<section name="6">
+          <attstr name="name" val="Joe "/>
+          <attstr name="contribs" val="Tests"/>
+          <attstr name="role" val="Developer"/>
+          <attstr name="web" val="http://www.speed-dreams.org"/>
+        </section>
+        <section name="7">
           <attstr name="name" val="Kristof Kaly-Kullai"/>
           <attstr name="contribs" val="Simu V4, Rework of all car setups towards realism"/>
           <attstr name="role" val="Physicist, Developer"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
-        <section name="7">
+        <section name="8">
           <attstr name="name" val="Mart Kelder"/>
           <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
           <attstr name="role" val="Developer"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
-        <section name="8">
+        <section name="9">
           <attstr name="name" val="Simon Wood (aka Mungewell)"/>
           <attstr name="contribs" val="Board enhancements, Input Devices, Tests"/>
           <attstr name="role" val="Developer, Tester"/>
           <attstr name="web" val="http://speed-dreams.org"/>
         </section>
-        <section name="9">
+		<section name="10">
+          <attstr name="name" val="Tom Low-Shang"/>
+          <attstr name="contribs" val="Migrate human and networkhuman in share code, network"/>
+          <attstr name="role" val="Developer"/>
+          <attstr name="web" val=""/>
+        </section>
+        <section name="11">
           <attstr name="name" val="Wolf-Dieter Beelitz"/>
           <attstr name="contribs" val="Simplix robot, Migrants track, Robots API enhancements"/>
           <attstr name="role" val="Developer, Artist"/>
           <attstr name="web" val="http://www.simplix.wdbee-aorp.de"/>
         </section>
-        <section name="10">
+        <section name="12">
           <attstr name="name" val="Xavier Bertaux"/>
           <attstr name="contribs" val="Art work management, Weather simulation, SF.net admin"/>
           <attstr name="role" val="Moderator, Artist, Developer"/>
@@ -147,13 +159,13 @@
           <attstr name="contribs" val="Goldstone-Sand track, Tests"/>
           <attstr name="role" val="Artist, Car Tuner, Tester"/>
           <attstr name="web" val="http://apr-free.info/joomla/index.php/forsim-torcs"/>
- 	 </section>
-  	<section name="1">
-	  <attstr name="name" val="Benjamin Piller"/>
-	  <attstr name="contribs" val="Menu music tracks"/>
-	  <attstr name="role" val="Musician Artist"/>
-	  <attstr name="web" val=""/>
-  	</section>
+		</section>
+		<section name="1">
+		  <attstr name="name" val="Benjamin Piller"/>
+		  <attstr name="contribs" val="Menu music tracks"/>
+		  <attstr name="role" val="Musician Artist"/>
+		  <attstr name="web" val=""/>
+		</section>
         <section name="2">
           <attstr name="name" val="Brian Gavin"/>
           <attstr name="contribs" val="Initial OSG port, CMake build system, XML menus, Experimental online racing"/>
