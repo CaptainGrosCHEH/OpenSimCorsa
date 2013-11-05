@@ -86,7 +86,7 @@
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
 		<section name="6">
-          <attstr name="name" val="Joe "/>
+          <attstr name="name" val="Joe Thompson"/>
           <attstr name="contribs" val="Tests"/>
           <attstr name="role" val="Developer"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
