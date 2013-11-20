@@ -286,8 +286,8 @@
       <attstr name="type" val="check box"/>
       <attstr name="text" val="Ready to race"/>
       <attstr name="tip" val="Check to warn everyone you are ready for the race"/>
-      <attnum name="x" val="10"/>
-      <attnum name="y" val="120"/>
+      <attnum name="x" val="440"/>
+      <attnum name="y" val="40"/>
       <attnum name="image width" val="24"/>
       <attnum name="image height" val="24"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -299,7 +299,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Disconnect"/>
       <attstr name="tip" val="Disconnect from the race"/>
-      <attnum name="x" val="142"/>
+      <attnum name="x" val="200"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
@@ -314,7 +314,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Garage"/>
       <attstr name="tip" val="Configure your car"/>
-      <attnum name="x" val="398"/>
+      <attnum name="x" val="320"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>

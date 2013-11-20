@@ -284,8 +284,8 @@
       <attstr name="type" val="check box"/>
       <attstr name="text" val="Ready to race"/>
       <attstr name="tip" val="Check to warn everyone you are ready for the race"/>
-      <attnum name="x" val="10"/>
-      <attnum name="y" val="120"/>
+      <attnum name="x" val="440"/>
+      <attnum name="y" val="40"/>
       <attnum name="image width" val="24"/>
       <attnum name="image height" val="24"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -295,10 +295,10 @@
 
     <section name="networkhostsettings">
       <attstr name="type" val="text button"/>
-      <attstr name="text" val="Host"/>
+      <attstr name="text" val="Config Host"/>
       <attstr name="tip" val="Configure the race server"/>
-      <attnum name="x" val="14"/>
-      <attnum name="y" val="40"/>
+      <attnum name="x" val="30"/>
+      <attnum name="y" val="120"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
@@ -312,7 +312,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Garage"/>
       <attstr name="tip" val="Configure your car"/>
-      <attnum name="x" val="142"/>
+      <attnum name="x" val="320"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
@@ -325,10 +325,10 @@
 
     <section name="racesetup">
       <attstr name="type" val="text button"/>
-      <attstr name="text" val="Race"/>
+      <attstr name="text" val="Config Race"/>
       <attstr name="tip" val="Configure the race"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="40"/>
+      <attnum name="x" val="30"/>
+      <attnum name="y" val="80"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
       <attstr name="font" val="medium"/>
@@ -340,9 +340,9 @@
 
     <section name="start race">
       <attstr name="type" val="text button"/>
-      <attstr name="text" val="Start"/>
+      <attstr name="text" val="Force Start"/>
       <attstr name="tip" val="Start the race"/>
-      <attnum name="x" val="398"/>
+      <attnum name="x" val="30"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
@@ -357,7 +357,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Cancel"/>
       <attstr name="tip" val="Cancel the race"/>
-      <attnum name="x" val="526"/>
+      <attnum name="x" val="200"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
