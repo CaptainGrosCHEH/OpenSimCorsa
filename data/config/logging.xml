@@ -37,25 +37,25 @@
 		<!-- Note: These settings are overwritten if command line options for this are used -->
 		<section name="Default"> <!-- The "default" logger, always created, even if not there -->
 			<attstr name="output stream" val="stderr"/>
-			<attstr name="level threshold" val="fatal"/>
+			<attstr name="level threshold" val="info"/>
 			<attstr name="header columns" val="time:level:logger"/>
 			<!-- <attstr name="header columns" val="none"/> -->
 		</section>
 		<section name="Optim">
 			<attstr name="output stream" val="stderr"/>
-			<attstr name="level threshold" val="fatal"/>
+			<attstr name="level threshold" val="info"/>
 			<attstr name="header columns" val="time:level:logger"/>
 			<!-- <attstr name="header columns" val="none"/> -->
 		</section>
 		<section name="Simplix">
 			<attstr name="output stream" val="stderr"/>
-			<attstr name="level threshold" val="fatal"/>
+			<attstr name="level threshold" val="info"/>
 			<attstr name="header columns" val="time:level:logger"/>
 			<!-- <attstr name="header columns" val="none"/> -->
 		</section>
 		<section name="USR">
 			<attstr name="output stream" val="stderr"/>
-			<attstr name="level threshold" val="fatal"/>
+			<attstr name="level threshold" val="info"/>
 			<attstr name="header columns" val="time:level:logger"/>
 			<!-- <attstr name="header columns" val="none"/> -->
 		</section>
