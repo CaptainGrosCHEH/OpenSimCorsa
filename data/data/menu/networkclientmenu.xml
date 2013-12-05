@@ -299,7 +299,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Disconnect"/>
       <attstr name="tip" val="Disconnect from the race"/>
-      <attnum name="x" val="200"/>
+      <attnum name="x" val="50"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
@@ -314,7 +314,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Garage"/>
       <attstr name="tip" val="Configure your car"/>
-      <attnum name="x" val="320"/>
+      <attnum name="x" val="270"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
       <attnum name="width" val="100"/>
