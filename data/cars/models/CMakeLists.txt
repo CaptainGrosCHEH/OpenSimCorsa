@@ -29,6 +29,7 @@ SD_ADD_SUBDIRECTORY(sc-murasama-nsx)
 SD_ADD_SUBDIRECTORY(sc-spirit-300)
 
 SD_ADD_SUBDIRECTORY(ls1-archer-r9)
+SD_ADD_SUBDIRECTORY(ls1-cavallo-570s1)
 SD_ADD_SUBDIRECTORY(ls1-newcastle-fury)
 SD_ADD_SUBDIRECTORY(ls1-taipan-ltsr)
 SD_ADD_SUBDIRECTORY(ls1-toro-rgt)
@@ -67,7 +68,6 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	SD_ADD_SUBDIRECTORY(ref-sector-p4)
 	SD_ADD_SUBDIRECTORY(ref-sphere-osg)
 
-	SD_ADD_SUBDIRECTORY(ls1-cavallo-570s1)
 	SD_ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
 
 	SD_ADD_SUBDIRECTORY(gtc-aichi-aidoru)
