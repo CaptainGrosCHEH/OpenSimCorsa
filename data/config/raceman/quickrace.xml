@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "../params.dtd">
 
-<params name="Quick Race" type="param" mode="mw" version="1.21">
+<params name="Quick Race" type="param" mode="mw" version="1.22">
 
     <section name="Header">
       <attstr name="name" val="Quick Race"/>
@@ -30,7 +30,7 @@
       <attnum name="maximum number" val="1"/>
 
       <section name="1">
-        <attstr name="name" val="forza"/>
+        <attstr name="name" val="espie"/>
         <attstr name="category" val="circuit"/>
       </section>
     </section>
