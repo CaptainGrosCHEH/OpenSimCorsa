@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.2">
+<params mode="mw" type="template" name="Player Pref" version="1.3">
 
   <section name="Preferences">
 
@@ -26,6 +26,7 @@
       <section name="1">
         <!-- Initial parameters ; set to default if not specified (see above) -->
         <attstr name="transmission" in="auto,sequential,grid" val="auto"/>
+        <attstr name="auto reverse" in="yes,no" val="yes"/>
         <attstr name="ABS on" in="yes,no" val="yes"/>
         <attstr name="ASR on" in="yes,no" val="yes"/>        
         <attnum name="programmed pit stops" val="0"/>
