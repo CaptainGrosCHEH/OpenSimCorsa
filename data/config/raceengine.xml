@@ -34,7 +34,7 @@
     <attstr name="multi-threading" in="auto,on,off" val="off"/>
     <attstr name="thread affinity" in="on,off" val="off"/>
     <attstr name="startpaused" in="on,off" val="on"/>
-     <attstr name="cooldwon" in="on,off" val="on"/>
+    <attstr name="cooldown" in="on,off" val="on"/>
   </section>
 
 </params>
