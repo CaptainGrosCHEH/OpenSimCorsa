@@ -8,5 +8,5 @@ SD_INSTALL_FILES(DATA cars/categories
 # (we deliver all of them in case some advanced users / developers
 #  manually install cars from these categories).
 SD_INSTALL_FILES(DATA cars/categories
-                 FILES References.xml LS-P1.xml LS-P2.xml MP1.xml MP10.xml Raid-T1.xml Nascar.xml)
+                 FILES References.xml LS-P1.xml LS-P2.xml MP1.xml MP10.xml Raid-T1.xml Nascar.xml SupercarsWithRearWing.xml)
 
