@@ -19,12 +19,18 @@
 
 	<!-- Restricted Features -->
 	<section name="Features">
-		<!--
+		<!-- Mandatory Features -->
+		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
+		<attstr name="fixed low speed grip" in="yes" val="yes"/>
+		<attstr name="realistic gear change" in="yes,no" val="yes"/>
+		<attstr name="realistic rev limiter" in="yes" val="yes"/>
+		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
+		<attstr name="fixed wheel force" in="yes" val="yes"/>
+		<attstr name="enable cliftlimit" in="yes" val="yes"/>
+		<!-- Optional Features -->
 		<attstr name="enable abs" in="yes,no" val="yes"/>
 		<attstr name="enable tcl" in="yes,no" val="yes"/>
 		<attstr name="enable esp" in="yes,no" val="yes"/>
-		-->
-		<attstr name="enable cliftlimit" in="yes" val="yes"/>
 	</section>
 
 	<section name="Car">
@@ -310,18 +316,19 @@
 		<attnum name="rim diameter" unit="in" min="16" max="20" val="19.0"/>
 		<attnum name="tire width" unit="mm" min="185" max="245" val="245"/>
 		<attnum name="tire height-width ratio" min="0.30" max="0.60" val=".35"/>
-		<attnum name="inertia" unit="kg.m2" min="1.0" max="1.5" val="1.2200"/>
+		<attnum name="inertia" unit="kg.m2" min="1.4" max="1.7" val="1.57"/>
 
 		<!-- initial ride height -->
 		<attnum name="ride height" unit="mm" min="60" max="280" val="80"/>
-		<attnum name="toe" unit="deg" min="-1" max="0" val="0"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="0"/>
 		<attnum name="camber" min="-5" max="0" unit="deg" val="-2.5"/>
 
 		<!-- Adherence -->
-		<attnum name="pressure" min="20" max="55" unit="PSI" val="45.0"/>
-		<attnum name="stiffness" min="10.0" max="20.0" val="15.0"/>
-		<attnum name="dynamic friction" unit="%" min="60" max="85" val="80"/>
-		<attnum name="rolling resistance" min="0.01" max="0.03" val="0.02"/>
+		<attnum name="pressure" unit="kPa" min="180.0" max="220.0" val="200.0"/>
+		<attnum name="stiffness" min="20.0" max="25.0" val="25.0"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
+		<attnum name="rolling resistance" min="0.018" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
 	</section>
 
@@ -330,18 +337,19 @@
 		<attnum name="rim diameter" unit="in" min="16" max="20" val="19.0"/>
 		<attnum name="tire width" unit="mm" min="185" max="245" val="245"/>
 		<attnum name="tire height-width ratio" min="0.30" max="0.60" val=".35"/>
-		<attnum name="inertia" unit="kg.m2" min="1.0" max="1.5" val="1.2200"/>
+		<attnum name="inertia" unit="kg.m2" min="1.4" max="1.7" val="1.57"/>
 
 		<!-- initial ride height -->
 		<attnum name="ride height" unit="mm" min="60" max="280" val="80"/>
-		<attnum name="toe" unit="deg" min="0" max="1" val="0"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="0"/>
 		<attnum name="camber" min="-5" max="0" unit="deg" val="-2.5"/>
 
 		<!-- Adherence -->
-		<attnum name="pressure" min="20" max="55" unit="PSI" val="45.0"/>
-		<attnum name="stiffness" min="10.0" max="20.0" val="15.0"/>
-		<attnum name="dynamic friction" unit="%" min="60" max="85" val="80"/>
-		<attnum name="rolling resistance" min="0.01" max="0.03" val="0.02"/>
+		<attnum name="pressure" unit="kPa" min="180.0" max="220.0" val="200.0"/>
+		<attnum name="stiffness" min="20.0" max="25.0" val="25.0"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
+		<attnum name="rolling resistance" min="0.018" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
 	</section>
 
@@ -350,18 +358,19 @@
 		<attnum name="rim diameter" unit="in" min="16" max="20" val="19.0"/>
 		<attnum name="tire width" unit="mm" min="245" max="330" val="300"/>
 		<attnum name="tire height-width ratio" min="0.30" max="0.60" val="0.3"/>
-		<attnum name="inertia" unit="kg.m2" min="1.0" max="1.5" val="1.2200"/>
+		<attnum name="inertia" unit="kg.m2" min="2.0" max="2.5" val="2.19"/>
 
 		<!-- initial ride height -->
 		<attnum name="ride height" unit="mm" min="60" max="280" val="100"/>
-		<attnum name="toe" unit="deg" min="-1" max="0" val="0"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="0"/>
 		<attnum name="camber" min="-2.5" max="0" unit="deg" val="-2.5"/>
 
 		<!-- Adherence -->
-		<attnum name="pressure" min="20" max="55" unit="PSI" val="45.0"/>
-		<attnum name="stiffness" min="10.0" max="20.0" val="15.0"/>
-		<attnum name="dynamic friction" unit="%" min="60" max="85" val="80"/>
-		<attnum name="rolling resistance" min="0.01" max="0.03" val="0.02"/>
+		<attnum name="pressure" unit="kPa" min="180.0" max="220.0" val="200.0"/>
+		<attnum name="stiffness" min="20.0" max="25.0" val="25.0"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
+		<attnum name="rolling resistance" min="0.018" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
 	</section>
 
@@ -370,18 +379,19 @@
 		<attnum name="rim diameter" unit="in" min="16" max="20" val="19.0"/>
 		<attnum name="tire width" unit="mm" min="245" max="330" val="300"/>
 		<attnum name="tire height-width ratio" min="0.30" max="0.60" val="0.3"/>
-		<attnum name="inertia" unit="kg.m2" min="1.0" max="1.5" val="1.2200"/>
+		<attnum name="inertia" unit="kg.m2" min="2.0" max="2.5" val="2.19"/>
 
 		<!-- initial ride height -->
 		<attnum name="ride height" unit="mm" min="60" max="280" val="100"/>
-		<attnum name="toe" unit="deg" min="-1" max="0" val="0"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="0"/>
 		<attnum name="camber" min="-2.5" max="0" unit="deg" val="-2.5"/>
 
 		<!-- Adherence -->
-		<attnum name="pressure" min="20" max="55" unit="PSI" val="45.0"/>
-		<attnum name="stiffness" min="10.0" max="20.0" val="15.0"/>
-		<attnum name="dynamic friction" unit="%" min="60" max="85" val="80"/>
-		<attnum name="rolling resistance" min="0.01" max="0.03" val="0.02"/>
+		<attnum name="pressure" unit="kPa" min="180.0" max="220.0" val="200.0"/>
+		<attnum name="stiffness" min="20.0" max="25.0" val="25.0"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
+		<attnum name="rolling resistance" min="0.018" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
 	</section>
 
