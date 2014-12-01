@@ -29,6 +29,7 @@ SD_ADD_SUBDIRECTORY(sc-murasama-nsx)
 SD_ADD_SUBDIRECTORY(sc-spirit-300)
 
 SD_ADD_SUBDIRECTORY(srw-sector-p4)
+SD_ADD_SUBDIRECTORY(srw-kongei-kk8s)
 
 SD_ADD_SUBDIRECTORY(ls1-archer-r9)
 SD_ADD_SUBDIRECTORY(ls1-cavallo-570s1)
