@@ -280,7 +280,7 @@
 	</section>
 
 	<section name="Brake System">
-		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.55"/>
+		<attnum name="front-rear brake repartition" min="0.3" max="0.7" val="0.55"/>
 		<attnum name="max pressure" unit="kPa" min="100" max="40000" val="20000"/>
 		<attnum name="emergency brake pressure" unit="kPa" min="0" max="10000" val="5000"/>
 	</section>
@@ -331,6 +331,10 @@
 		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
 		<attnum name="rolling resistance" min="0.010" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
+
+		<!-- tire degradation -->
+		<attnum name="cold mu factor" val="0.90"/>
+		<attnum name="falloff grip multiplier" val="0.95"/>
 	</section>
 
 	<section name="Front Left Wheel">
@@ -352,6 +356,10 @@
 		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
 		<attnum name="rolling resistance" min="0.010" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
+
+		<!-- tire degradation -->
+		<attnum name="cold mu factor" val="0.90"/>
+		<attnum name="falloff grip multiplier" val="0.95"/>
 	</section>
 
 	<section name="Rear Right Wheel">
@@ -373,6 +381,10 @@
 		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
 		<attnum name="rolling resistance" min="0.010" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
+
+		<!-- tire degradation -->
+		<attnum name="cold mu factor" val="0.90"/>
+		<attnum name="falloff grip multiplier" val="0.95"/>
 	</section>
 
 	<section name="Rear Left Wheel">
@@ -394,6 +406,10 @@
 		<attnum name="dynamic friction" unit="%" min="25" max="60" val="60"/>
 		<attnum name="rolling resistance" min="0.010" max="0.022" val="0.02"/>
 		<attnum name="mu" min="1.0" max="1.3" val="1.3"/>
+
+		<!-- tire degradation -->
+		<attnum name="cold mu factor" val="0.90"/>
+		<attnum name="falloff grip multiplier" val="0.95"/>
 	</section>
 
 	<section name="Front Anti-Roll Bar">
