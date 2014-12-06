@@ -24,6 +24,8 @@ SD_ADD_SUBDIRECTORY(usr_rs)
 SD_ADD_SUBDIRECTORY(usr_sc)
 SD_ADD_SUBDIRECTORY(usr_trb1)
 
+SD_ADD_SUBDIRECTORY(dandroid_36GP)
+
 # Work-in-progress / unofficial robots.
 IF(NOT OPTION_OFFICIAL_ONLY)
 
