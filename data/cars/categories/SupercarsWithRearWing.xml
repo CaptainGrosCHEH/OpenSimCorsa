@@ -51,7 +51,7 @@
 		<attnum name="GC height" unit="m" min="0.20" max="0.5" val="0.30"/>
 
 		<!-- weight bias -->
-		<attnum name="front-rear weight repartition" min="0.4" max="0.6" val="0.5"/>
+		<attnum name="front-rear weight repartition" min="0.3" max="0.7" val="0.5"/>
 		<attnum name="front right-left weight repartition" min="0.5" max="0.5" val="0.5"/>
 		<attnum name="rear right-left weight repartition" min="0.5" max="0.5" val="0.5"/>
 
@@ -267,8 +267,8 @@
 
 	<section name="Drivetrain">
 
-		<!-- allowed value RWD -->
-		<attstr name="type" in="RWD" val="RWD"/>
+		<!-- allowed value RWD,4WD -->
+		<attstr name="type" in="RWD,4WD" val="RWD"/>
 
 		<!-- drive shaft inertia -->
 		<attnum name="inertia" unit="kg.m2" val="0.0091"/>
@@ -296,17 +296,17 @@
 	</section>
 
 	<section name="Front Differential">
-		<!-- type of differential: NONE -->
-		<attstr name="type" in="NONE" val="NONE"/>
+		<!-- type of differential: NONE, FREE, LIMITED SLIP -->
+		<attstr name="type" in="NONE,FREE,LIMITED SLIP" val="NONE"/>
 	</section>
 
 	<section name="Central Differential">
-		<attstr name="type" in="NONE" val="NONE"/>
+		<attstr name="type" in="NONE,FREE,LIMITED SLIP,VISCOUS COUPLER" val="NONE"/>
 	</section>
 
 	<section name="Rear Differential">
-		<!-- type of differential : SPOOL (locked), LIMITED SLIP -->
-		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP" val="FREE"/>
+		<!-- type of differential : FREE, LIMITED SLIP, SPOOL (locked) -->
+		<attstr name="type" in="FREE,LIMITED SLIP,SPOOL" val="LIMITED SLIP"/>
 		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
 		<attnum name="ratio" min="1.0" max="10.0" val="3.5"/>
 		<attnum name="efficiency" min="0.95" max="0.96" val="0.957"/>
@@ -469,7 +469,7 @@
 	</section>
 
 	<section name="Front Right Brake">
-		<attnum name="disk diameter" unit="mm" min="300" max="400" val="380"/>
+		<attnum name="disk diameter" unit="mm" min="300" max="410" val="380"/>
 		<attnum name="piston area" unit="cm2" min="50" max="100" val="50"/>
 		<attnum name="mu" min="0.4" max="0.5" val="0.45"/>
 		<attnum name="inertia" unit="kg.m2" min="0.10" max="0.40" val="0.34"/>
@@ -477,7 +477,7 @@
 	</section>
 
 	<section name="Front Left Brake">
-		<attnum name="disk diameter" unit="mm" min="300" max="400" val="380"/>
+		<attnum name="disk diameter" unit="mm" min="300" max="410" val="380"/>
 		<attnum name="piston area" unit="cm2" min="50" max="100" val="50"/>
 		<attnum name="mu" min="0.4" max="0.5" val="0.45"/>
 		<attnum name="inertia" unit="kg.m2" min="0.10" max="0.40" val="0.34"/>
@@ -485,7 +485,7 @@
 	</section>
 
 	<section name="Rear Right Brake">
-		<attnum name="disk diameter" unit="mm" min="300" max="400" val="380"/>
+		<attnum name="disk diameter" unit="mm" min="300" max="410" val="380"/>
 		<attnum name="piston area" unit="cm2" min="20" max="50" val="30"/>
 		<attnum name="mu" min="0.4" max="0.5" val="0.45"/>
 		<attnum name="inertia" unit="kg.m2" min="0.10" max="0.30" val="0.27"/>
@@ -493,7 +493,7 @@
 	</section>
 
 	<section name="Rear Left Brake">
-		<attnum name="disk diameter" unit="mm" min="300" max="400" val="380"/>
+		<attnum name="disk diameter" unit="mm" min="300" max="410" val="380"/>
 		<attnum name="piston area" unit="cm2" min="20" max="50" val="30"/>
 		<attnum name="mu" min="0.4" max="0.5" val="0.45"/>
 		<attnum name="inertia" unit="kg.m2" min="0.10" max="0.30" val="0.27"/>
