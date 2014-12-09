@@ -296,18 +296,22 @@
 	</section>
 
 	<section name="Front Differential">
-		<!-- type of differential: NONE, FREE, LIMITED SLIP -->
+		<!-- type of differential: NONE, FREE, LIMITED SLIP, SPOOL -->
 		<attstr name="type" in="NONE,FREE,LIMITED SLIP" val="NONE"/>
+		<attnum name="inertia" unit="kg.m2" min="0.01" max="0.1" val="0.0488"/>
+		<attnum name="efficiency" min="0.95" max="0.96" val="0.957"/>
 	</section>
 
 	<section name="Central Differential">
-		<attstr name="type" in="NONE,FREE,LIMITED SLIP,VISCOUS COUPLER" val="NONE"/>
+		<attstr name="type" in="NONE,LIMITED SLIP" val="NONE"/>
+		<attnum name="inertia" unit="kg.m2" min="0.01" max="0.1" val="0.1"/>
+		<attnum name="efficiency" min="0.95" max="1.0" val="0.987"/>
 	</section>
 
 	<section name="Rear Differential">
-		<!-- type of differential : FREE, LIMITED SLIP, SPOOL (locked) -->
-		<attstr name="type" in="FREE,LIMITED SLIP,SPOOL" val="LIMITED SLIP"/>
-		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
+		<!-- type of differential : FREE, LIMITED SLIP -->
+		<attstr name="type" in="FREE,LIMITED SLIP" val="LIMITED SLIP"/>
+		<attnum name="inertia" unit="kg.m2" min="0.01" max="0.1" val="0.0488"/>
 		<attnum name="ratio" min="1.0" max="10.0" val="3.5"/>
 		<attnum name="efficiency" min="0.95" max="0.96" val="0.957"/>
 	</section>
