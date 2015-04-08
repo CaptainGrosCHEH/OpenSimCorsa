@@ -379,7 +379,7 @@
 		<attnum name="dynamic friction" unit="%" val="32"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="mu" val="1.725"/>
+		<attnum name="mu" val="1.675"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
 	</section>
@@ -401,7 +401,7 @@
 		<attnum name="dynamic friction" unit="%" val="32"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="mu" val="1.725"/>
+		<attnum name="mu" val="1.675"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
 	</section>
@@ -423,7 +423,7 @@
 		<attnum name="dynamic friction" unit="%" val="32"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="mu" val="1.725"/>
+		<attnum name="mu" val="1.675"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
 	</section>
@@ -445,7 +445,7 @@
 		<attnum name="dynamic friction" unit="%" val="32"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="mu" val="1.725"/>
+		<attnum name="mu" val="1.675"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
 	</section>
