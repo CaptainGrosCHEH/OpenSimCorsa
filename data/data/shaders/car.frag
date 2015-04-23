@@ -1,7 +1,8 @@
 varying vec3 normal;
 varying vec3 pos;
+
 uniform sampler2D diffusemap;
-//uniform sampler2DShadow shadowmap;
+
 uniform vec4 specularColor;
 uniform float smoothness;
 uniform vec3 lightvector;
@@ -25,7 +26,7 @@ void main()
     //vec3 norma = normalize(normal+delta_normal);
     vec3 norma = normal;
     vec3 v = normalize(-pos);
-	vec3 l = normalize(lightvector);
+    vec3 l = normalize(lightvector);
     vec3 h = normalize(l+v);
     vec3 reflectDirection = reflect(v, normal);
 
@@ -33,13 +34,12 @@ void main()
     float cosTi = max(0.0, dot(norma, l));
 
     vec4 diffuse =  texture2D(diffusemap, vec2(gl_TexCoord[0]));
-	//vec4 shadow = texture2D(shadowmap, vec2(gl_TexCoord[1]));
-    vec4 fcolor  = 	ambientColor*diffuse+(diffuse+ smoothness*specularColor*pow(cosTh,smoothness))*lightpower*cosTi;
-
+    vec4 fcolor  =  ambientColor*diffuse+(diffuse+ smoothness*specularColor*pow(cosTh,smoothness))*lightpower*cosTi;
     vec4 final_color;
+
     if(reflectionMappingMethod!=0)
 	{
-        final_color = mix(reflectionMappingContribution(reflectDirection), fcolor ,0.70);
+        final_color = mix(reflectionMappingContribution(reflectDirection), fcolor , 0.70);
     }else
 	{
         final_color = fcolor;
