@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="controlconfigmenu" version="1.0">	
+<params name="controlconfigmenu" version="1.1">	
   
 	<section name="dynamic controls">
 
@@ -630,7 +630,7 @@
 	<section name="Steer Sensitivity">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Steer sens:"/>
-		<attstr name="tip" val="Configure steer sensitivity to steer command ]0 = none, any positive["/>
+		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
 		<attnum name="x" val="60"/>
 		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
@@ -640,7 +640,7 @@
 		<attstr name="type" val="edit box"/>
 		<attstr name="text" val=""/>
 		<attnum name="max len" val="5"/>
-		<attstr name="tip" val="Configure steer sensitivity to steer command ]0 = none, any positive["/>
+		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
 		<attnum name="x" val="125"/>
 		<attnum name="y" val="106"/>
 		<attnum name="width" val="82"/>
@@ -651,7 +651,7 @@
 	<section name="Steer Speed Sensitivity">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Speed sens:"/>
-		<attstr name="tip" val="Configure steer sensitivity to car speed [0 = none, any positive["/>
+		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
 		<attnum name="x" val="250"/>
 		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
@@ -661,7 +661,7 @@
 		<attstr name="type" val="edit box"/>
 		<attstr name="text" val=""/>
 		<attnum name="max len" val="5"/>
-		<attstr name="tip" val="Configure steer sensitivity to car speed [0 = none, any positive["/>
+		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
 		<attnum name="x" val="315"/>
 		<attnum name="y" val="106"/>
 		<attnum name="width" val="82"/>
@@ -672,7 +672,7 @@
 	<section name="Steer Dead Zone">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Dead zone:"/>
-		<attstr name="tip" val="Configure steer dead zone [0 = none, 1 = all["/>
+		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
 		<attnum name="x" val="440"/>
 		<attnum name="y" val="109"/>
 		<attstr name="font" val="small_t"/>
@@ -682,7 +682,7 @@
 		<attstr name="type" val="edit box"/>
 		<attstr name="text" val=""/>
 		<attnum name="max len" val="5"/>
-		<attstr name="tip" val="Configure steer dead zone [0 = none, 1 = all["/>
+		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
 		<attnum name="x" val="505"/>
 		<attnum name="y" val="106"/>
 		<attnum name="width" val="82"/>
