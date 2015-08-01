@@ -235,7 +235,7 @@
 	</section>
 	<section name="Rear Differential">
 		<!-- type of differential : SPOOL (locked), FREE, LIMITED SLIP -->
-		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP" val="LIMITED SLIP"/>
+		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD,ELECTRONIC LSD" val="LIMITED SLIP"/>
 		<attnum name="inertia" unit="kg.m2" min="0.001" max="0.1" val="0.0488"/>
 		<attnum name="ratio" min="0" max="10" val="5.595"/>
 		<attnum name="efficiency" min="0.5" max="1.0" val="0.934"/>
