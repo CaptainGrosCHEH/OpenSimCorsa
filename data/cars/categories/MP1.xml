@@ -15,11 +15,6 @@
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
 <params name="Monoposto 1" type="template">
-  <section name="Features">
-    <attstr name="tire temperature and degradation" val="yes"/>
-    <attstr name="fixed low speed grip" val="yes"/>
-  </section>
-  
   <section name="Car">
     <attstr name="category" val="MP1"/>
     <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>
@@ -135,7 +130,7 @@
       <section name="r">
         <attnum name="ratio" min="-5" max="0" val="-2.0"/>
         <attnum name="inertia" val="0.0037" min="0.001" max="0.1"/>
-        <attnum name="EFficiency" val="0.957" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.957" min="0.5" max="1.0"/>
       </section>
 
       <section name="1">
@@ -172,12 +167,6 @@
         <attnum name="ratio" min="0" max="10" val="0.75"/>
         <attnum name="inertia" val="0.0150" min="0.001" max="0.1"/>
         <attnum name="efficiency" val="0.940" min="0.5" max="1.0"/>
-      </section>
-
-      <section name="7">
-        <attnum name="ratio" min="0" max="10" val="0.60"/>
-        <attnum name="inertia" val="0.0170" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.930" min="0.5" max="1.0"/>
       </section>
     </section>
   </section>
@@ -248,14 +237,6 @@
     <attnum name="dynamic friction" unit="%" min="50" max="100" val="80"/>
     <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
     <attnum name="mu" min="0.05" max="5.0" val="1.5"/>
-    
-    <!-- tire -->
-    <attnum name="mu"                        min="1" max="2" val="1.78"/>	 
-    <attnum name="initial tread depth"       min="0.1" max="1" val="1"/>
-    <attnum name="wear rate multiplier"      min="1.0e-08" max="9.9e-08" val="5.0e-08"/>
-    <attnum name="falloff tread depth"       val="0.03"/>
-    <attnum name="falloff grip multiplier"   val="0.75"/>
-    <attnum name="remaining grip multiplier" val="0.5"/>
   </section>
 
   <section name="Front Left Wheel">
@@ -274,14 +255,6 @@
     <attnum name="dynamic friction" unit="%" min="50" max="100" val="80"/>
     <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
     <attnum name="mu" min="0.05" max="5.0" val="1.5"/>
-
-    <!-- tire -->
-    <attnum name="mu"                        min="1" max="2" val="1.78"/>	 
-    <attnum name="initial tread depth"       min="0.1" max="1" val="1"/>
-    <attnum name="wear rate multiplier"      min="1.0e-08" max="9.9e-08" val="5.0e-08"/>
-    <attnum name="falloff tread depth"       val="0.03"/>
-    <attnum name="falloff grip multiplier"   val="0.75"/>
-    <attnum name="remaining grip multiplier" val="0.5"/>
   </section>
 
   <section name="Rear Right Wheel">
@@ -300,14 +273,6 @@
     <attnum name="dynamic friction" unit="%" min="50" max="100" val="80"/>
     <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
     <attnum name="mu" min="0.05" max="5.0" val="1.5"/>
-
-    <!-- tire -->
-    <attnum name="mu"                        min="1" max="2" val="1.78"/>	 
-    <attnum name="initial tread depth"       min="0.1" max="1" val="1"/>
-    <attnum name="wear rate multiplier"      min="1.0e-08" max="9.9e-08" val="5.0e-08"/>
-    <attnum name="falloff tread depth"       val="0.03"/>
-    <attnum name="falloff grip multiplier"   val="0.75"/>
-    <attnum name="remaining grip multiplier" val="0.5"/>
   </section>
 
   <section name="Rear Left Wheel">
@@ -326,14 +291,6 @@
     <attnum name="dynamic friction" unit="%" min="50" max="100" val="80"/>
     <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
     <attnum name="mu" min="0.05" max="5.0" val="1.5"/>
-
-    <!-- tire -->
-    <attnum name="mu"                        min="1" max="2" val="1.78"/>	 
-    <attnum name="initial tread depth"       min="0.1" max="1" val="1"/>
-    <attnum name="wear rate multiplier"      min="1.0e-08" max="9.9e-08" val="5.0e-08"/>
-    <attnum name="falloff tread depth"       val="0.03"/>
-    <attnum name="falloff grip multiplier"   val="0.75"/>
-    <attnum name="remaining grip multiplier" val="0.5"/>
   </section>
 
   <section name="Front Anti-Roll Bar">
@@ -349,7 +306,7 @@
   </section>
 
   <section name="Front Right Suspension">
-    <attnum name="spring" unit="kN/m" min="0" max="178" val="89"/>
+    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
     <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
     <attnum name="bellcrank" min="0.1" max="5" val="2"/>
     <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
@@ -360,7 +317,7 @@
   </section>
 
   <section name="Front Left Suspension">
-    <attnum name="spring" unit="kN/m" min="0" max="178" val="89"/>
+    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
     <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
     <attnum name="bellcrank" min="0.1" max="5" val="2"/>
     <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
@@ -371,7 +328,7 @@
   </section>
 
   <section name="Rear Right Suspension">
-    <attnum name="spring" unit="kN/m" min="0" max="178" val="89"/>
+    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
     <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
     <attnum name="bellcrank" min="0.1" max="5" val="2"/>
     <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
@@ -382,7 +339,7 @@
   </section>
 
   <section name="Rear Left Suspension">
-    <attnum name="spring" unit="kN/m" min="0" max="178" val="89"/>
+    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
     <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
     <attnum name="bellcrank" min="0.1" max="5" val="2"/>
     <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
