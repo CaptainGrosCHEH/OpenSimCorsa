@@ -254,7 +254,7 @@
 		<!-- Adherence -->
 		<attnum name="stiffness" val="21.5"/>
 		<attnum name="pressure" unit="PSI" min="21" max="48" val="23.5"/>
-		<attnum name="operating load" unit="kg" min="3000" max="3350" val="3265"/>
+		<attnum name="operating load" unit="N" min="3000" max="3350" val="3265"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.895"/>
 		<attnum name="rolling resistance" val="0.015"/>
@@ -276,7 +276,7 @@
 		<!-- Adherence -->
 		<attnum name="stiffness" val="21.5"/>
 		<attnum name="pressure" unit="PSI" min="21" max="36" val="23.5"/>
-		<attnum name="operating load" unit="kg" min="3000" max="3350" val="3265"/>
+		<attnum name="operating load" unit="N" min="3000" max="3350" val="3265"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.895"/>
 		<attnum name="rolling resistance" val="0.015"/>
@@ -298,7 +298,7 @@
 		<!-- Adherence -->
 		<attnum name="stiffness" val="21.5"/>
 		<attnum name="pressure" unit="PSI" min="19" max="46" val="21.5"/>
-		<attnum name="operating load" unit="kg" min="4500" max="4750" val="4735"/>
+		<attnum name="operating load" unit="N" min="4500" max="4750" val="4735"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.895"/>
 		<attnum name="rolling resistance" val="0.015"/>
@@ -320,7 +320,7 @@
 		<!-- Adherence -->
 		<attnum name="stiffness" val="21.5"/>
 		<attnum name="pressure" unit="PSI" min="19" max="36" val="21.5"/>
-		<attnum name="operating load" unit="kg" min="4500" max="4750" val="4735"/>
+		<attnum name="operating load" unit="N" min="4500" max="4750" val="4735"/>
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.895"/>
 		<attnum name="rolling resistance" val="0.015"/>
