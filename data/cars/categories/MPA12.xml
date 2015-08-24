@@ -126,7 +126,7 @@
 	<section name="Rear Wing">
 		<attstr name="wing type" in="FLAT,PROFILE" val="THIN"/>
 		<attnum name="area" unit="m2" min="0.3" max="0.65" val="0.5836"/>
-		<attnum name="angle" unit="deg" min="1" max="30" val="16"/>
+		<attnum name="angle" unit="deg" min="1" max="40" val="16"/>
 		<attnum name="xpos" unit="m" min="-2.1" max="-1.8" val="-1.958"/>
 		<attnum name="zpos" unit="m" min="0.6" max="0.8" val="0.723"/>
 		<attnum name="aoa at max" unit="deg" min="0.0" max="30.0" val="25"/>
@@ -536,7 +536,7 @@
 		<attnum name="load factor max" val="1.34"/>
 	</section>
 	<section name="Front Anti-Roll Bar">
-		<attnum name="spring" unit="kN/m" min="0" max="200" val="40.0"/>
+		<attnum name="spring" unit="kN/m" min="0" max="200" val="10.0"/>
 		<attnum name="suspension course" unit="m" min="0" max="0.2" val="0.1"/>
 		<attnum name="bellcrank" min="1" max="5" val="2.5"/>
 	</section>
