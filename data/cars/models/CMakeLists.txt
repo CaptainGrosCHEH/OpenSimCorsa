@@ -69,6 +69,8 @@ SD_ADD_SUBDIRECTORY(rs2-lion-2m)
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
 
+	SD_ADD_SUBDIRECTORY(67gp-upping-ut19)
+
 	SD_ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
 	SD_ADD_SUBDIRECTORY(ref-sector-p4)
 	SD_ADD_SUBDIRECTORY(ref-sphere-osg)
