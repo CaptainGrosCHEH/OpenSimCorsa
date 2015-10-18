@@ -20,14 +20,14 @@
 <params name="1967 Grand Prix" type="template">
   <section name="Car">
     <attstr name="category" val="67GP"/>
-    <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>
-    <attnum name="body width" unit="m" min="0.5" max="4.0" val="1.4"/>
-    <attnum name="body height" unit="m" min="0.5" max="10.0" val="1.173"/>
+    <attnum name="body length" unit="m" min="3.0" max="5.5" val="4.0"/>
+    <attnum name="body width" unit="m" min="1.2" max="2.2" val="1.4"/>
+    <attnum name="body height" unit="m" min="0.5" max="2.0" val="1.2"/>
 
     <!-- collision bounding box -->
-    <attnum name="overall length" unit="m" min="1.5" max="25.0" val="4.7"/>
-    <attnum name="overall width" unit="m" min="0.5" max="4.0" val="1.7"/>
-    <attnum name="mass" unit="kg" min="200.0" max="15000" val="1150.0"/>
+    <attnum name="overall length" unit="m" min="3.0" max="5.5" val="4.7"/>
+    <attnum name="overall width" unit="m" min="1.6" max="2.2" val="1.7"/>
+    <attnum name="mass" unit="kg" min="470.0" max="800" val="650.0"/>
     <attnum name="GC height" unit="m" min="0.0" max="5.0" val="0.30"/>
 
     <!-- weight bias -->
@@ -37,86 +37,113 @@
 
     <!-- used for inertia, indicates the good mass centering (lower values) -->
     <attnum name="mass repartition coefficient" min="0.1" max="10.0" val="0.7"/>
-    <attnum name="fuel tank" unit="l" min="20.0" max="1000.0" val="100.0"/>
+    <attnum name="fuel tank" unit="l" min="80.0" max="120.0" val="90.0"/>
     <attnum name="initial fuel" unit="l" min="1.0" max="1000.0" val="5.0"/>
   </section>
 
   <section name="Aerodynamics">
-    <attnum name="Cx" min="0.20" max="5.0" val="0.38"/>
-    <attnum name="front area" unit="m2" min="0.75" max="40.0" val="1.1"/>
-    <attnum name="front Clift" min="0.0" max="0.5" val="0.09"/>
-    <attnum name="rear Clift" min="0.0" max="0.5" val="0.09"/>
+    <attnum name="Cx" min="0.20" max="1.3" val="0.38"/>
+    <attnum name="front area" unit="m2" min="0.75" max="4.4" val="1.1"/>
+    <attnum name="front Clift" min="0.0" max="0.25" val="0.1"/>
+    <attnum name="rear Clift" min="0.0" max="0.25" val="0.1"/>
   </section>
-
-  <section name="Front Wing">
-    <attnum name="area" unit="m2" min="0" max="0.0" val="0.0"/>
-    <attnum name="angle" unit="deg" min="0" max="0" val="0"/>
-    <attnum name="xpos" unit="m" min="0.0" max="12.0" val="2"/>
-    <attnum name="zpos" unit="m" min="0.0" max="10.0" val="0.1"/>
-  </section>
-
-  <section name="Rear Wing">
-    <attnum name="area" unit="m2" min="0" max="0.0" val="0.0"/>
-    <attnum name="angle" unit="deg" min="0" max="0" val="0"/>
-    <attnum name="xpos" unit="m" min="-12.5" max="0.0" val="-2.3"/>
-    <attnum name="zpos" unit="m" min="0.0" max="10.0" val=".6"/>
-  </section>
+  
+  	<section name="Front Wing">
+		<attstr name="wing type" in="FLAT,PROFILE,THIN" val="THIN"/>
+		<attnum name="area" unit="m2" min="0.0" max="0.5" val="0.0"/>
+		<attnum name="angle" unit="deg" min="-5" max="30" val="0.0"/>
+		<attnum name="xpos" unit="m" min="1.8" max="2.75" val="2"/>
+		<attnum name="zpos" unit="m" min="0.08" max="2.0" val="0.2"/>
+		<attnum name="aoa at max" unit="deg" min="-5.0" max="30.0" val="0"/>
+		<attnum name="aoa at zero" unit="deg" min="-5.0" max="30.0" val="0"/>
+		<attnum name="aoa offset" unit="deg" min="0.0" max="15.0" val="0"/>
+		<attnum name="clift max" min="0.0" max="0.5" val="0.0"/>
+		<attnum name="clift at zero" min="0.0" max="0.3" val="0.0"/>
+		<attnum name="clift asymptotic" min="0.0" max="2.0" val="1.35"/>
+		<attnum name="clift delay" min="1.0" max="100.0" val="17"/>
+		<attnum name="clift curve" min="1.0" max="10.0" val="1.9"/>
+		<attnum name="angle of stall" unit="deg" min="-5.0" max="45.0" val="30"/>
+		<attnum name="stall width" unit="deg" min="1.0" max="45.0" val="2"/>
+		<attnum name="aspect ratio" min="2.8" max="7.0" val="5"/>
+	</section>
+	<section name="Rear Wing">
+		<attstr name="wing type" in="FLAT,PROFILE,THIN" val="THIN"/>
+		<attnum name="area" unit="m2" min="0.0" max="0.5" val="0.0"/>
+		<attnum name="angle" unit="deg" min="-5" max="30" val="0.0"/>
+		<attnum name="xpos" unit="m" min="-1.8" max="-2.75" val="-2"/>
+		<attnum name="zpos" unit="m" min="0.08" max="2.0" val="0.2"/>
+		<attnum name="aoa at max" unit="deg" min="-5.0" max="30.0" val="0"/>
+		<attnum name="aoa at zero" unit="deg" min="-5.0" max="30.0" val="0"/>
+		<attnum name="aoa offset" unit="deg" min="0.0" max="15.0" val="0"/>
+		<attnum name="clift max" min="0.0" max="0.5" val="0.0"/>
+		<attnum name="clift at zero" min="0.0" max="0.3" val="0.0"/>
+		<attnum name="clift asymptotic" min="0.0" max="2.0" val="1.35"/>
+		<attnum name="clift delay" min="1.0" max="100.0" val="17"/>
+		<attnum name="clift curve" min="1.0" max="10.0" val="1.9"/>
+		<attnum name="angle of stall" unit="deg" min="-5.0" max="45.0" val="30"/>
+		<attnum name="stall width" unit="deg" min="1.0" max="45.0" val="2"/>
+		<attnum name="aspect ratio" min="2.8" max="7.0" val="5"/>
+	</section>
 
   <section name="Engine">
-    <attnum name="inertia" val="0.2423" unit="kg.m2" min="0.1" max="0.5"/>
-    <attnum name="revs limiter" val="8500" unit="rpm" min="3000" max="20000"/>
-    <attnum name="revs maxi" val="10000" unit="rpm" min="3000" max="20000"/>
-    <attnum name="tickover" val="1000" unit="rpm" min="500" max="5000"/>
-    <attnum name="fuel cons factor" val="1.2" min="0.5" max="5.0"/>
+    <attnum name="inertia" val="0.12" unit="kg.m2" min="0.1" max="0.5"/>
+    <attnum name="revs limiter" val="8500" unit="rpm" min="3000" max="11000"/>
+    <attnum name="revs maxi" val="11000" unit="rpm" min="3000" max="11000"/>
+    <attnum name="tickover" val="1000" unit="rpm" min="500" max="3000"/>
+    <attnum name="fuel cons factor" val="1.2" min="1.0" max="5.0"/>
     <section name="data points">
       <section name="1">
-        <attnum name="rpm" min="0" max="20000" val="1000" unit="rpm"/>
-        <attnum name="Tq" val="357" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="1000" unit="rpm"/>
+        <attnum name="Tq" val="70" unit="N.m" min="10" max="70"/>
       </section>
 
       <section name="2">
-        <attnum name="rpm" min="0" max="20000" val="2000" unit="rpm"/>
-        <attnum name="Tq" val="744" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="2000" unit="rpm"/>
+        <attnum name="Tq" val="165" unit="N.m" min="70" max="170"/>
       </section>
 
       <section name="3">
-        <attnum name="rpm" min="0" max="20000" val="3000" unit="rpm"/>
-        <attnum name="Tq" val="663" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="3000" unit="rpm"/>
+        <attnum name="Tq" val="210" unit="N.m" min="125" max="265"/>
       </section>
 
       <section name="4">
-        <attnum name="rpm" min="0" max="20000" val="4000" unit="rpm"/>
-        <attnum name="Tq" val="619" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="4000" unit="rpm"/>
+        <attnum name="Tq" val="240" unit="N.m" min="180" max="300"/>
       </section>
 
       <section name="5">
-        <attnum name="rpm" min="0" max="20000" val="6000" unit="rpm"/>
-        <attnum name="Tq" val="558" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="5000" unit="rpm"/>
+        <attnum name="Tq" val="330" unit="N.m" min="200" max="500"/>
       </section>
 
       <section name="6">
-        <attnum name="rpm" min="0" max="20000" val="8000" unit="rpm"/>
-        <attnum name="Tq" val="357" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="6000" unit="rpm"/>
+        <attnum name="Tq" val="360" unit="N.m" min="200" max="500"/>
       </section>
 
       <section name="7">
-        <attnum name="rpm" min="0" max="20000" val="9000" unit="rpm"/>
-        <attnum name="Tq" val="357" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="7000" unit="rpm"/>
+        <attnum name="Tq" val="360" unit="N.m" min="200" max="470"/>
       </section>
 
       <section name="8">
-        <attnum name="rpm" min="0" max="20000" val="10000" unit="rpm"/>
-        <attnum name="Tq" val="357" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="8000" unit="rpm"/>
+        <attnum name="Tq" val="320" unit="N.m" min="200" max="415"/>
       </section>
 
       <section name="9">
-        <attnum name="rpm" min="0" max="20000" val="15000" unit="rpm"/>
-        <attnum name="Tq" val="357" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="9000" unit="rpm"/>
+        <attnum name="Tq" val="315" unit="N.m" min="200" max="370"/>
       </section>
 
       <section name="10">
-        <attnum name="rpm" min="0" max="20000" val="20000" unit="rpm"/>
-        <attnum name="Tq" val="357" unit="N.m" min="10" max="2000"/>
+        <attnum name="rpm" min="0" max="11000" val="10000" unit="rpm"/>
+        <attnum name="Tq" val="300" unit="N.m" min="200" max="330"/>
+      </section>
+	  <section name="11">
+        <attnum name="rpm" min="0" max="11000" val="11000" unit="rpm"/>
+        <attnum name="Tq" val="250" unit="N.m" min="170" max="290"/>
       </section>
     </section>
   </section>
@@ -133,43 +160,37 @@
       <section name="r">
         <attnum name="ratio" min="-5" max="0" val="-2.0"/>
         <attnum name="inertia" val="0.0037" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.957" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.957" min="0.5" max="0.98"/>
       </section>
 
       <section name="1">
-        <attnum name="ratio" min="0" max="10" val="3.82"/>
+        <attnum name="ratio" min="2.2" max="3.2" val="2.66"/>
         <attnum name="inertia" val="0.003" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.955" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.955" min="0.5" max="0.98"/>
       </section>
 
       <section name="2">
-        <attnum name="ratio" min="0" max="10" val="2.15"/>
+        <attnum name="ratio" min="1.6" max="2.1" val="1.8"/>
         <attnum name="inertia" val="0.0037" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.957" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.957" min="0.5" max="0.98"/>
       </section>
 
       <section name="3">
-        <attnum name="ratio" min="0" max="10" val="1.56"/>
+        <attnum name="ratio" min="1.15" max="1.55" val="1.35"/>
         <attnum name="inertia" val="0.0048" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.950" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.950" min="0.5" max="0.98"/>
       </section>
 
       <section name="4">
-        <attnum name="ratio" min="0" max="10" val="1.21"/>
+        <attnum name="ratio" min="0.5" max="1.5" val="1.05"/>
         <attnum name="inertia" val="0.0064" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.983" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.973" min="0.5" max="0.98"/>
       </section>
 
       <section name="5">
-        <attnum name="ratio" min="0" max="10" val="0.97"/>
+        <attnum name="ratio" min="0.5" max="1.2" val="0.9"/>
         <attnum name="inertia" val="0.0107" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.948" min="0.5" max="1.0"/>
-      </section>
-
-      <section name="6">
-        <attnum name="ratio" min="0" max="10" val="0.75"/>
-        <attnum name="inertia" val="0.0150" min="0.001" max="0.1"/>
-        <attnum name="efficiency" val="0.940" min="0.5" max="1.0"/>
+        <attnum name="efficiency" val="0.948" min="0.5" max="0.98"/>
       </section>
     </section>
   </section>
@@ -184,24 +205,24 @@
   </section>
 
   <section name="Steer">
-    <attnum name="steer lock" unit="deg" min="1" max="60" val="30"/>
-    <attnum name="max steer speed" unit="deg/s" min="1" max="360" val="120"/>
+    <attnum name="steer lock" unit="deg" min="12" max="60" val="30"/>
+    <attnum name="max steer speed" unit="deg/s" min="1" max="540" val="360"/>
   </section>
 
   <section name="Brake System">
-    <attnum name="front-rear brake repartition" min="0.0" max="1.0" val="0.65"/>
-    <attnum name="max pressure" unit="kPa" min="100" max="1500000" val="10000"/>
-    <attnum name="emergency brake pressure" unit="kPa" min="0" max="1500000" val="0"/>
+    <attnum name="front-rear brake repartition" min="0.2" max="0.8" val="0.7"/>
+    <attnum name="max pressure" unit="kPa" min="8000" max="18000" val="13000"/>
+    <attnum name="emergency brake pressure" unit="kPa" min="0" max="18000" val="0"/>
   </section>
 
   <section name="Front Axle">
-    <attnum name="xpos" min="0.0" max="12.5" val="1.104"/>
+    <attnum name="xpos" min="0.0" max="2.5" val="1.1"/>
     <attnum name="inertia" unit="kg.m2" val="0.0056" min="0.001" max="0.1"/>
     <attnum name="roll center height" unit="m" min="-1.0" max="5.0" val="0.012"/>
   </section>
 
   <section name="Rear Axle">
-    <attnum name="xpos" min="-12.5" max="0.0" val="-1.469"/>
+    <attnum name="xpos" min="-2.5" max="-0.5" val="-1.5"/>
     <attnum name="inertia" unit="kg.m2" val="0.0080" min="0.001" max="0.1"/>
     <attnum name="roll center height" unit="m" min="-1.0" max="5.0" val="0.04"/>
   </section>
@@ -210,173 +231,218 @@
 
     <!-- type of differential : SPOOL (locked), FREE, LIMITED SLIP -->
     <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP,LOCKING" val="NONE"/>
-    <attnum name="inertia" unit="kg.m2" val="0.0488" min="0.001" max="0.1"/>
-    <attnum name="ratio" min="0" max="10" val="3.444"/>
-    <attnum name="efficiency" val="0.9625" min="0.5" max="1.0"/>
+    <attnum name="inertia" unit="kg.m2" val="0.0" min="0.0" max="0.06"/>
+    <attnum name="ratio" min="0" max="10" val="0"/>
+    <attnum name="efficiency" val="0.9625" min="0.5" max="0.97"/>
   </section>
 
   <section name="Rear Differential">
-
     <!-- type of differential : SPOOL (locked), FREE, LIMITED SLIP -->
     <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP,LOCKING" val="FREE"/>
-    <attnum name="inertia" unit="kg.m2" val="0.0488" min="0.001" max="0.1"/>
+    <attnum name="locking input torque" unit="N.m" min="0" max="500" val="300"/>
+	<attnum name="max slip bias" min="0.0" max="1.0" val="0.3"/>
+	<attnum name="inertia" unit="kg.m2" val="0.0488" min="0.001" max="0.1"/>
     <attnum name="ratio" min="0" max="10" val="3.444"/>
     <attnum name="efficiency" val="0.9625" min="0.5" max="1.0"/>
   </section>
 
   <section name="Front Right Wheel">
-    <attnum name="ypos" unit="m" max="-0.1" min="-2.0" val="-0.81"/>
-    <attnum name="rim diameter" unit="in" min="5" max="30" val="18.0"/>
-    <attnum name="tire width" unit="mm" min="125" max="500" val="155"/>
+    <attnum name="ypos" unit="m" max="-0.5" min="-1.1" val="-0.81"/>
+    <attnum name="rim diameter" unit="in" min="12" max="22" val="18.0"/>
+    <attnum name="tire width" unit="mm" min="125" max="300" val="155"/>
     <attnum name="tire height-width ratio" min="0.1" max="1.5" val=".9"/>
     <attnum name="inertia" val="1.2200" unit="kg.m2" min="0.5" max="4.0"/>
-
+    <attnum name="mass" unit="kg" val="23.8"/>
     <!-- initial ride height -->
-    <attnum name="ride height" unit="mm" min="50" max="2000" val="100"/>
+    <attnum name="ride height" unit="mm" min="50" max="200" val="100"/>
     <attnum name="toe" unit="deg" min="-5" max="5" val="0"/>
 
     <!-- Adherence -->
-    <attnum name="stiffness" min="1.0" max="30.0" val="30.0"/>
-    <attnum name="dynamic friction" unit="%" min="50" max="160" val="80"/>
-    <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
-    <attnum name="mu" min="0.05" max="5.0" val="1.1"/>
+    <attnum name="stiffness" min="14.0" max="45.0" val="24.1"/>
+	<attnum name="pressure" unit="PSI" min="19" max="48" val="22.5"/>
+    <attnum name="dynamic friction" unit="%" val="93"/>
+	<attnum name="elasticity factor" val="0.711"/>
+	<attnum name="rolling resistance" val="0.02"/>
+	<attnum name="mu" val="1.35"/>
+	<attnum name="operating load" unit="kg" val="5000"/>
+	<attnum name="load factor min" val="0.6"/>
+	<attnum name="load factor max" val="1.6"/>
+	<!-- tire degradation -->
+	<attnum name="cold mu factor" val="1.05"/>
+	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
   <section name="Front Left Wheel">
-    <attnum name="ypos" unit="m" min="0.1" max="2.0" val="0.81"/>
-    <attnum name="rim diameter" unit="in" min="5" max="30" val="18.0"/>
-    <attnum name="tire width" unit="mm" min="125" max="500" val="155"/>
+    <attnum name="ypos" unit="m" max="0.5" min="1.1" val="0.81"/>
+    <attnum name="rim diameter" unit="in" min="12" max="22" val="18.0"/>
+    <attnum name="tire width" unit="mm" min="125" max="300" val="155"/>
     <attnum name="tire height-width ratio" min="0.1" max="1.5" val=".9"/>
     <attnum name="inertia" val="1.2200" unit="kg.m2" min="0.5" max="4.0"/>
-
+    <attnum name="mass" unit="kg" val="23.8"/>
     <!-- initial ride height -->
-    <attnum name="ride height" unit="mm" min="50" max="2000" val="100"/>
+    <attnum name="ride height" unit="mm" min="50" max="200" val="100"/>
     <attnum name="toe" unit="deg" min="-5" max="5" val="0"/>
 
     <!-- Adherence -->
-    <attnum name="stiffness" min="1.0" max="30.0" val="30.0"/>
-    <attnum name="dynamic friction" unit="%" min="50" max="160" val="80"/>
-    <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
-    <attnum name="mu" min="0.05" max="5.0" val="1.1"/>
+    <attnum name="stiffness" min="14.0" max="45.0" val="24.1"/>
+	<attnum name="pressure" unit="PSI" min="19" max="48" val="22.5"/>
+    <attnum name="dynamic friction" unit="%" val="93"/>
+	<attnum name="elasticity factor" val="0.711"/>
+	<attnum name="rolling resistance" val="0.02"/>
+	<attnum name="mu" val="1.35"/>
+	<attnum name="operating load" unit="kg" val="5000"/>
+	<attnum name="load factor min" val="0.6"/>
+	<attnum name="load factor max" val="1.6"/>
+	<!-- tire degradation -->
+	<attnum name="cold mu factor" val="1.05"/>
+	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
   <section name="Rear Right Wheel">
-    <attnum name="ypos" unit="m" max="-0.1" min="-2.0" val="-0.81"/>
+    <attnum name="ypos" unit="m" max="-0.5" min="-1.1" val="-0.81"/>
     <attnum name="rim diameter" unit="in" min="5" max="30" val="18.0"/>
     <attnum name="tire width" unit="mm" min="125" max="500" val="200"/>
     <attnum name="tire height-width ratio" min="0.1" max="1.5" val="1.0"/>
     <attnum name="inertia" val="1.2200" unit="kg.m2" min="0.5" max="4.0"/>
 
     <!-- initial ride height -->
-    <attnum name="ride height" unit="mm" min="50" max="2000" val="100"/>
+    <attnum name="ride height" unit="mm" min="50" max="200" val="100"/>
     <attnum name="toe" unit="deg" min="-5" max="5" val="0"/>
 
     <!-- Adherence -->
-    <attnum name="stiffness" min="1.0" max="30.0" val="30.0"/>
-    <attnum name="dynamic friction" unit="%" min="50" max="160" val="80"/>
-    <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
-    <attnum name="mu" min="0.05" max="5.0" val="1.1"/>
+    <attnum name="stiffness" min="14.0" max="45.0" val="24.1"/>
+	<attnum name="pressure" unit="PSI" min="19" max="48" val="22.5"/>
+    <attnum name="dynamic friction" unit="%" val="93"/>
+	<attnum name="elasticity factor" val="0.711"/>
+	<attnum name="rolling resistance" val="0.02"/>
+	<attnum name="mu" val="1.37"/>
+	<attnum name="operating load" unit="kg" val="5000"/>
+	<attnum name="load factor min" val="0.6"/>
+	<attnum name="load factor max" val="1.6"/>
+	<!-- tire degradation -->
+	<attnum name="cold mu factor" val="1.09"/>
+	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
   <section name="Rear Left Wheel">
-    <attnum name="ypos" unit="m" min="0.1" max="2.0" val="0.81"/>
+    <attnum name="ypos" unit="m" min="0.5" max="1.1" val="0.81"/>
     <attnum name="rim diameter" unit="in" min="5" max="30" val="18.0"/>
     <attnum name="tire width" unit="mm" min="125" max="500" val="200"/>
     <attnum name="tire height-width ratio" min="0.1" max="1.5" val="1.0"/>
     <attnum name="inertia" val="1.2200" unit="kg.m2" min="0.5" max="4.0"/>
 
     <!-- initial ride height -->
-    <attnum name="ride height" unit="mm" min="50" max="2000" val="100"/>
+    <attnum name="ride height" unit="mm" min="50" max="200" val="100"/>
     <attnum name="toe" unit="deg" min="-5" max="5" val="0"/>
 
     <!-- Adherence -->
-    <attnum name="stiffness" min="1.0" max="30.0" val="30.0"/>
-    <attnum name="dynamic friction" unit="%" min="50" max="160" val="80"/>
-    <attnum name="rolling resistance" val="0.02" min="0.01" max="0.1"/>
-    <attnum name="mu" min="0.05" max="5.0" val="1.1"/>
+    <attnum name="stiffness" min="14.0" max="45.0" val="24.1"/>
+	<attnum name="pressure" unit="PSI" min="19" max="48" val="22.5"/>
+    <attnum name="dynamic friction" unit="%" val="93"/>
+	<attnum name="elasticity factor" val="0.711"/>
+	<attnum name="rolling resistance" val="0.02"/>
+	<attnum name="mu" val="1.37"/>
+	<attnum name="operating load" unit="kg" val="5000"/>
+	<attnum name="load factor min" val="0.6"/>
+	<attnum name="load factor max" val="1.6"/>
+	<!-- tire degradation -->
+	<attnum name="cold mu factor" val="1.09"/>
+	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
   <section name="Front Anti-Roll Bar">
-    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="2000"/>
+    <attnum name="spring" unit="kN/m" min="0" max="20" val="10"/>
     <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
     <attnum name="bellcrank" min="0.5" max="5" val="1.0"/>
   </section>
 
   <section name="Rear Anti-Roll Bar">
-    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="2000"/>
+    <attnum name="spring" unit="kN/m" min="0" max="14" val="7"/>
     <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
     <attnum name="bellcrank" min="0.5" max="5" val="1.0"/>
   </section>
 
   <section name="Front Right Suspension">
-    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
-    <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
-    <attnum name="bellcrank" min="0.1" max="5" val="1"/>
-    <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
-    <attnum name="slow bump" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="slow rebound" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="fast bump" unit="lbs/in/s" min="0" max="1000" val="100"/>
-    <attnum name="fast rebound" unit="lbs/in/s" min="0" max="1000" val="100"/>
+    <attstr name="suspension type" val="Wishbone"/>
+    <attnum name="spring" min="8" max="40" unit="kN/m" val="24"/>
+    <attnum name="suspension course" unit="m" min="0" max="0.28" val="0.2"/>
+    <attnum name="bellcrank" val="1.0"/>
+    <attnum name="packers" unit="mm" min="0" max="10" val="0"/>
+    <attnum name="slow bump" unit="kN/m/s" min="1.9" max="4.2" val="2.8"/>
+    <attnum name="slow rebound" unit="kN/m/s" min="3.8" max="8.4" val="5.6"/>
+    <attnum name="fast bump" unit="kN/m/s" min="0.95" max="2.1" val="1.55"/>
+    <attnum name="fast rebound" unit="kN/m/s" min="1.9" max="4.2" val="2.8"/>
+    <attnum name="bump limit velocity" unit="m/s" min="0.1" max="0.3" val="0.2"/>
+    <attnum name="rebound limit velocity" unit="m/s" min="0.1" max="0.3" val="0.2"/>
   </section>
 
   <section name="Front Left Suspension">
-    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
-    <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
-    <attnum name="bellcrank" min="0.1" max="5" val="1"/>
-    <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
-    <attnum name="slow bump" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="slow rebound" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="fast bump" unit="lbs/in/s" min="0" max="1000" val="100"/>
-    <attnum name="fast rebound" unit="lbs/in/s" min="0" max="1000" val="100"/>
+    <attstr name="suspension type" val="Wishbone"/>
+    <attnum name="spring" min="8" max="40" unit="kN/m" val="24"/>
+    <attnum name="suspension course" unit="m" min="0" max="0.28" val="0.2"/>
+    <attnum name="bellcrank" val="1.0"/>
+    <attnum name="packers" unit="mm" min="0" max="10" val="0"/>
+    <attnum name="slow bump" unit="kN/m/s" min="1.9" max="4.2" val="2.8"/>
+    <attnum name="slow rebound" unit="kN/m/s" min="3.8" max="8.4" val="5.6"/>
+    <attnum name="fast bump" unit="kN/m/s" min="0.95" max="2.1" val="1.55"/>
+    <attnum name="fast rebound" unit="kN/m/s" min="1.9" max="4.2" val="2.8"/>
+    <attnum name="bump limit velocity" unit="m/s" min="0.1" max="0.3" val="0.2"/>
+    <attnum name="rebound limit velocity" unit="m/s" min="0.1" max="0.3" val="0.2"/>
   </section>
 
   <section name="Rear Right Suspension">
-    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
-    <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
-    <attnum name="bellcrank" min="0.1" max="5" val="1"/>
-    <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
-    <attnum name="slow bump" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="slow rebound" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="fast bump" unit="lbs/in/s" min="0" max="1000" val="100"/>
-    <attnum name="fast rebound" unit="lbs/in/s" min="0" max="1000" val="100"/>
+    <attstr name="suspension type" val="Wishbone"/>
+    <attnum name="spring" min="5" max="36" unit="kN/m" val="19"/>
+    <attnum name="suspension course" unit="m" min="0" max="0.28" val="0.2"/>
+    <attnum name="bellcrank" val="1.0"/>
+    <attnum name="packers" unit="mm" min="0" max="10" val="0"/>
+    <attnum name="slow bump" unit="kN/m/s" min="1.8" max="4.2" val="2.9"/>
+    <attnum name="slow rebound" unit="kN/m/s" min="3.6" max="8.4" val="5.6"/>
+    <attnum name="fast bump" unit="kN/m/s" min="0.9" max="2.1" val="1.5"/>
+    <attnum name="fast rebound" unit="kN/m/s"  min="1.8" max="4.2" val="2.8"/>
+    <attnum name="bump limit velocity" unit="m/s" min="0.1" max="0.3" val="0.2"/>
+    <attnum name="rebound limit velocity" unit="m/s" min="0.1" max="0.3" val="0.3"/>
   </section>
 
   <section name="Rear Left Suspension">
-    <attnum name="spring" unit="lbs/in" min="0" max="10000" val="5500"/>
-    <attnum name="suspension course" unit="m" min="0" max="1.0" val="0.2"/>
-    <attnum name="bellcrank" min="0.1" max="5" val="1"/>
-    <attnum name="packers" unit="mm" min="0" max="100" val="0"/>
-    <attnum name="slow bump" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="slow rebound" unit="lbs/in/s" min="0" max="1000" val="80"/>
-    <attnum name="fast bump" unit="lbs/in/s" min="0" max="1000" val="100"/>
-    <attnum name="fast rebound" unit="lbs/in/s" min="0" max="1000" val="100"/>
+    <attstr name="suspension type" val="Wishbone"/>
+    <attnum name="spring" min="5" max="36" unit="kN/m" val="19"/>
+    <attnum name="suspension course" unit="m" min="0" max="0.28" val="0.2"/>
+    <attnum name="bellcrank" val="1.0"/>
+    <attnum name="packers" unit="mm" min="0" max="10" val="0"/>
+    <attnum name="slow bump" unit="kN/m/s" min="1.8" max="4.2" val="2.9"/>
+    <attnum name="slow rebound" unit="kN/m/s" min="3.6" max="8.4" val="5.6"/>
+    <attnum name="fast bump" unit="kN/m/s" min="0.9" max="2.1" val="1.5"/>
+    <attnum name="fast rebound" unit="kN/m/s"  min="1.8" max="4.2" val="2.8"/>
+    <attnum name="bump limit velocity" unit="m/s" min="0.1" max="0.3" val="0.2"/>
+    <attnum name="rebound limit velocity" unit="m/s" min="0.1" max="0.3" val="0.3"/>
   </section>
 
   <section name="Front Right Brake">
-    <attnum name="disk diameter" unit="mm" min="100" max="500" val="380"/>
-    <attnum name="piston area" val="50" unit="cm2" min="25" max="200"/>
-    <attnum name="mu" val="0.45" min="0.15" max="0.5"/>
+    <attnum name="disk diameter" unit="mm" min="225" max="315" val="290"/>
+    <attnum name="piston area" val="50" unit="cm2" min="30" max="70"/>
+    <attnum name="mu" val="0.22" min="0.18" max="0.3"/>
     <attnum name="inertia" val="0.1241" unit="kg.m2" min="0.05" max="0.3"/>
   </section>
 
   <section name="Front Left Brake">
-    <attnum name="disk diameter" unit="mm" min="100" max="500" val="380"/>
-    <attnum name="piston area" val="50" unit="cm2" min="25" max="200"/>
-    <attnum name="mu" val="0.45" min="0.15" max="0.5"/>
+    <attnum name="disk diameter" unit="mm" min="225" max="315" val="290"/>
+    <attnum name="piston area" val="50" unit="cm2" min="30" max="70"/>
+    <attnum name="mu" val="0.22" min="0.18" max="0.3"/>
     <attnum name="inertia" val="0.1241" unit="kg.m2" min="0.05" max="0.3"/>
   </section>
 
   <section name="Rear Right Brake">
-    <attnum name="disk diameter" unit="mm" min="100" max="500" val="380"/>
-    <attnum name="piston area" val="50" unit="cm2" min="25" max="200"/>
-    <attnum name="mu" val="0.45" min="0.15" max="0.5"/>
-    <attnum name="inertia" val="0.1241" unit="kg.m2" min="0.05" max="0.3"/>
+    <attnum name="disk diameter" unit="mm" min="215" max="300" val="270"/>
+    <attnum name="piston area" val="50" unit="cm2" min="20" max="60"/>
+    <attnum name="mu" val="0.22" min="0.18" max="0.3"/>
+    <attnum name="inertia" val="0.1211" unit="kg.m2" min="0.05" max="0.3"/>
   </section>
 
   <section name="Rear Left Brake">
-    <attnum name="disk diameter" unit="mm" min="100" max="500" val="380"/>
-    <attnum name="piston area" val="50" unit="cm2" min="25" max="200"/>
-    <attnum name="mu" val="0.45" min="0.15" max="0.5"/>
-    <attnum name="inertia" val="0.1241" unit="kg.m2" min="0.05" max="0.3"/>
+    <attnum name="disk diameter" unit="mm" min="215" max="300" val="270"/>
+    <attnum name="piston area" val="50" unit="cm2" min="20" max="60"/>
+    <attnum name="mu" val="0.22" min="0.18" max="0.3"/>
+    <attnum name="inertia" val="0.1211" unit="kg.m2" min="0.05" max="0.3"/>
   </section>
 </params>
