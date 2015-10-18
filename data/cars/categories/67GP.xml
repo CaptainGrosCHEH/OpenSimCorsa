@@ -268,7 +268,7 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="1.05"/>
+	<attnum name="cold mu factor" val="0.92"/>
 	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
@@ -294,7 +294,7 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="1.05"/>
+	<attnum name="cold mu factor" val="0.92"/>
 	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
@@ -320,7 +320,7 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="1.09"/>
+	<attnum name="cold mu factor" val="0.92"/>
 	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
@@ -346,7 +346,7 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="1.09"/>
+	<attnum name="cold mu factor" val="0.92"/>
 	<attnum name="falloff grip multiplier" val="0.95"/>
   </section>
 
