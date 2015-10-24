@@ -53,7 +53,7 @@
 		<attnum name="area" unit="m2" min="0.0" max="0.5" val="0.0"/>
 		<attnum name="angle" unit="deg" min="-5" max="30" val="0.0"/>
 		<attnum name="xpos" unit="m" min="1.8" max="2.75" val="2"/>
-		<attnum name="zpos" unit="m" min="0.08" max="2.0" val="0.2"/>
+		<attnum name="zpos" unit="m" min="0.0" max="2.0" val="0.2"/>
 		<attnum name="aoa at max" unit="deg" min="-5.0" max="30.0" val="0"/>
 		<attnum name="aoa at zero" unit="deg" min="-5.0" max="30.0" val="0"/>
 		<attnum name="aoa offset" unit="deg" min="0.0" max="15.0" val="0"/>
@@ -71,7 +71,7 @@
 		<attnum name="area" unit="m2" min="0.0" max="0.5" val="0.0"/>
 		<attnum name="angle" unit="deg" min="-5" max="30" val="0.0"/>
 		<attnum name="xpos" unit="m" min="-1.8" max="-2.75" val="-2"/>
-		<attnum name="zpos" unit="m" min="0.08" max="2.0" val="0.2"/>
+		<attnum name="zpos" unit="m" min="0.0" max="2.0" val="0.2"/>
 		<attnum name="aoa at max" unit="deg" min="-5.0" max="30.0" val="0"/>
 		<attnum name="aoa at zero" unit="deg" min="-5.0" max="30.0" val="0"/>
 		<attnum name="aoa offset" unit="deg" min="0.0" max="15.0" val="0"/>
@@ -94,56 +94,163 @@
     <section name="data points">
       <section name="1">
         <attnum name="rpm" min="0" max="11000" val="1000" unit="rpm"/>
-        <attnum name="Tq" val="70" unit="N.m" min="10" max="70"/>
+        <attnum name="Tq" val="70" unit="N.m" min="0" max="70"/>
       </section>
-
       <section name="2">
-        <attnum name="rpm" min="0" max="11000" val="2000" unit="rpm"/>
-        <attnum name="Tq" val="165" unit="N.m" min="70" max="170"/>
+        <attnum name="rpm" unit="rpm" min="10" max="500" val="250"/>
+        <attnum name="Tq" unit="N.m" val="20.296"/>
       </section>
 
       <section name="3">
-        <attnum name="rpm" min="0" max="11000" val="3000" unit="rpm"/>
-        <attnum name="Tq" val="210" unit="N.m" min="125" max="265"/>
+        <attnum name="rpm" unit="rpm" min="250" max="750" val="500"/>
+        <attnum name="Tq" unit="N.m" val="33.475"/>
       </section>
 
       <section name="4">
-        <attnum name="rpm" min="0" max="11000" val="4000" unit="rpm"/>
-        <attnum name="Tq" val="240" unit="N.m" min="180" max="300"/>
+        <attnum name="rpm" unit="rpm" min="500" max="900" val="750"/>
+        <attnum name="Tq" unit="N.m" val="54.921"/>
       </section>
 
       <section name="5">
-        <attnum name="rpm" min="0" max="11000" val="5000" unit="rpm"/>
-        <attnum name="Tq" val="330" unit="N.m" min="200" max="500"/>
+        <attnum name="rpm" unit="rpm" min="750" max="1200" val="1000"/>
+        <attnum name="Tq" unit="N.m" val="86.345"/>
       </section>
 
       <section name="6">
-        <attnum name="rpm" min="0" max="11000" val="6000" unit="rpm"/>
-        <attnum name="Tq" val="360" unit="N.m" min="200" max="500"/>
+        <attnum name="rpm" unit="rpm" min="1000" max="1500" val="1250"/>
+        <attnum name="Tq" unit="N.m" val="101.335"/>
       </section>
 
       <section name="7">
-        <attnum name="rpm" min="0" max="11000" val="7000" unit="rpm"/>
-        <attnum name="Tq" val="360" unit="N.m" min="200" max="470"/>
+        <attnum name="rpm" unit="rpm" min="1250" max="1750" val="1500"/>
+        <attnum name="Tq" unit="N.m" val="117.459"/>
       </section>
 
       <section name="8">
-        <attnum name="rpm" min="0" max="11000" val="8000" unit="rpm"/>
-        <attnum name="Tq" val="320" unit="N.m" min="200" max="415"/>
+        <attnum name="rpm" unit="rpm" min="1500" max="2000" val="1750"/>
+        <attnum name="Tq" unit="N.m" val="136.778"/>
       </section>
 
       <section name="9">
-        <attnum name="rpm" min="0" max="11000" val="9000" unit="rpm"/>
-        <attnum name="Tq" val="315" unit="N.m" min="200" max="370"/>
+        <attnum name="rpm" unit="rpm" min="1750" max="2200" val="2000"/>
+        <attnum name="Tq" unit="N.m" val="154.322"/>
       </section>
 
       <section name="10">
-        <attnum name="rpm" min="0" max="11000" val="10000" unit="rpm"/>
-        <attnum name="Tq" val="300" unit="N.m" min="200" max="330"/>
+        <attnum name="rpm" unit="rpm" min="2000" max="2500" val="2250"/>
+        <attnum name="Tq" unit="N.m" val="162.346"/>
       </section>
-	  <section name="11">
-        <attnum name="rpm" min="0" max="11000" val="11000" unit="rpm"/>
-        <attnum name="Tq" val="250" unit="N.m" min="170" max="290"/>
+
+      <section name="11">
+        <attnum name="rpm" unit="rpm" min="2250" max="2750" val="2500"/>
+        <attnum name="Tq" unit="N.m" val="181.664"/>
+      </section>
+
+      <section name="12">
+        <attnum name="rpm" unit="rpm" min="2500" max="3000" val="2750"/>
+        <attnum name="Tq" unit="N.m" val="195.975"/>
+      </section>
+
+      <section name="13">
+        <attnum name="rpm" unit="rpm" min="2750" max="3250" val="3000"/>
+        <attnum name="Tq" unit="N.m" val="204.953"/>
+      </section>
+
+      <section name="14">
+        <attnum name="rpm" unit="rpm" min="3000" max="3500" val="3250"/>
+        <attnum name="Tq" unit="N.m" val="214.396"/>
+      </section>
+	  <section name="15">
+        <attnum name="rpm" unit="rpm" min="3250" max="3750" val="3500"/>
+        <attnum name="Tq" unit="N.m" val="225.973"/>
+      </section>
+	  <section name="16">
+        <attnum name="rpm" unit="rpm" min="3500" max="4000" val="3750"/>
+        <attnum name="Tq" unit="N.m" val="232.754"/>
+      </section>
+	  <section name="17">
+        <attnum name="rpm" unit="rpm" min="3750" max="4250" val="4000"/>
+        <attnum name="Tq" unit="N.m" val="239.656"/>
+      </section>
+	  <section name="18">
+        <attnum name="rpm" unit="rpm" min="4000" max="4500" val="4250"/>
+        <attnum name="Tq" unit="N.m" val="258.495"/>
+      </section>
+	  <section name="19">
+        <attnum name="rpm" unit="rpm" min="4250" max="4750" val="4500"/>
+        <attnum name="Tq" unit="N.m" val="278.472"/>
+      </section>
+	  <section name="20">
+        <attnum name="rpm" unit="rpm" min="4500" max="5000" val="4750"/>
+        <attnum name="Tq" unit="N.m" val="304.551"/>
+      </section>
+	  <section name="21">
+        <attnum name="rpm" unit="rpm" min="4750" max="5500" val="5000"/>
+        <attnum name="Tq" unit="N.m" val="329.447"/>
+      </section>
+	  <section name="22">
+        <attnum name="rpm" unit="rpm" min="5000" max="5500" val="5250"/>
+        <attnum name="Tq" unit="N.m" val="339.445"/>
+      </section>
+	  <section name="23">
+        <attnum name="rpm" unit="rpm" min="5250" max="6000" val="5500"/>
+        <attnum name="Tq" unit="N.m" val="356.174"/>
+      </section>
+	  <section name="24">
+        <attnum name="rpm" unit="rpm" min="5500" max="6000" val="5750"/>
+        <attnum name="Tq" unit="N.m" val="362.457"/>
+      </section>
+	  <section name="25">
+        <attnum name="rpm" unit="rpm" min="5750" max="6500" val="6000"/>
+        <attnum name="Tq" unit="N.m" val="354.765"/>
+      </section>
+	  <section name="26">
+        <attnum name="rpm" unit="rpm" min="6000" max="6500" val="6250"/>
+        <attnum name="Tq" unit="N.m" val="348.420"/>
+      </section>
+	  <section name="27">
+        <attnum name="rpm" unit="rpm" min="6250" max="7000" val="6500"/>
+        <attnum name="Tq" unit="N.m" val="343.176"/>
+      </section>
+	  <section name="28">
+        <attnum name="rpm" unit="rpm" min="6500" max="7000" val="6750"/>
+        <attnum name="Tq" unit="N.m" val="342.576"/>
+      </section>
+	  <section name="29">
+        <attnum name="rpm" unit="rpm" min="6750" max="7500" val="7000"/>
+        <attnum name="Tq" unit="N.m" val="341.197"/>
+      </section>
+	  <section name="30">
+        <attnum name="rpm" unit="rpm" min="7000" max="7500" val="7250"/>
+        <attnum name="Tq" unit="N.m" val="338.943"/>
+      </section>
+	  <section name="31">
+        <attnum name="rpm" unit="rpm" min="7250" max="8000" val="7500"/>
+        <attnum name="Tq" unit="N.m" val="336.476"/>
+      </section>
+	  <section name="32">
+        <attnum name="rpm" unit="rpm" min="7500" max="8500" val="7750"/>
+        <attnum name="Tq" unit="N.m" val="333.987"/>
+      </section>
+	  <section name="33">
+        <attnum name="rpm" unit="rpm" min="7750" max="8500" val="8000"/>
+        <attnum name="Tq" unit="N.m" val="326.746"/>
+      </section>
+	  <section name="34">
+        <attnum name="rpm" unit="rpm" min="8000" max="8500" val="8250"/>
+        <attnum name="Tq" unit="N.m" val="321.764"/>
+      </section>
+	  <section name="35">
+        <attnum name="rpm" unit="rpm" min="8250" max="9000" val="8500"/>
+        <attnum name="Tq" unit="N.m" val="313.498"/>
+      </section>
+	  <section name="36">
+        <attnum name="rpm" unit="rpm" min="8500" max="9000" val="8700"/>
+        <attnum name="Tq" unit="N.m" val="304.760"/>
+      </section>
+	  <section name="37">
+        <attnum name="rpm" unit="rpm" min="8700" max="9500" val="9000"/>
+        <attnum name="Tq" unit="N.m" val="286.473"/>
       </section>
     </section>
   </section>
@@ -268,8 +375,8 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="0.92"/>
-	<attnum name="falloff grip multiplier" val="0.95"/>
+	<attnum name="cold mu factor" min="0.80" max="100" val="0.92"/>
+	<attnum name="falloff grip multiplier" min="0.80" max="1.0" val="0.95"/>
   </section>
 
   <section name="Front Left Wheel">
@@ -294,8 +401,8 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="0.92"/>
-	<attnum name="falloff grip multiplier" val="0.95"/>
+	<attnum name="cold mu factor" min="0.80" max="100" val="0.92"/>
+	<attnum name="falloff grip multiplier" min="0.80" max="1.0" val="0.95"/>
   </section>
 
   <section name="Rear Right Wheel">
@@ -320,8 +427,8 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="0.92"/>
-	<attnum name="falloff grip multiplier" val="0.95"/>
+	<attnum name="cold mu factor" min="0.80" max="100" val="0.92"/>
+	<attnum name="falloff grip multiplier" min="0.80" max="1.0" val="0.95"/>
   </section>
 
   <section name="Rear Left Wheel">
@@ -346,8 +453,8 @@
 	<attnum name="load factor min" val="0.6"/>
 	<attnum name="load factor max" val="1.6"/>
 	<!-- tire degradation -->
-	<attnum name="cold mu factor" val="0.92"/>
-	<attnum name="falloff grip multiplier" val="0.95"/>
+	<attnum name="cold mu factor" min="0.80" max="100" val="0.92"/>
+	<attnum name="falloff grip multiplier" min="0.80" max="1.0" val="0.95"/>
   </section>
 
   <section name="Front Anti-Roll Bar">
