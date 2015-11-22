@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.3">
+<params mode="mw" type="template" name="Player Pref" version="1.4">
 
   <section name="Preferences">
 
@@ -53,6 +53,10 @@
         <attstr name="ABS cmd" val="a"/>
         <attstr name="Light1 cmd" val="l"/>
         <attstr name="Speed Limiter" val="s"/>
+        <attstr name="dashboard next item" val="u"/>
+        <attstr name="dashboard previous item" val="j"/>
+        <attstr name="dashboard increase" val="k"/>
+        <attstr name="dashboard decrease" val="h"/>
       </section>
 
     </section>
