@@ -119,9 +119,9 @@
 	<section name="3">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="380"/>
-		<attnum name="width" val="170"/>
-		<attnum name="height" val="100"/>
+		<attnum name="y" val="335"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="120"/>
 		<attstr name="image" val="data/img/sd-logo.png"/>
 	</section>
 	
