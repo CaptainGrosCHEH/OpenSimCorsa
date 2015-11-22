@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="controlconfigmenu" version="1.1">	
+<params name="controlconfigmenu" version="1.2">	
   
 	<section name="dynamic controls">
 
@@ -267,6 +267,56 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="170"/>
 		<attnum name="y" val="136"/>
+		<attstr name="h align" val="center"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+	</section>
+	
+	<section name="dashboard next item">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="40"/>
+		<attnum name="y" val="118"/>
+		<attstr name="text" val="Next item:"/>
+		<attstr name="h align" val="right"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="small_t"/>
+	</section>
+
+	<section name="dashboard next item button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+		<attstr name="tip" val="Click to configure"/>
+		<attnum name="x" val="170"/>
+		<attnum name="y" val="112"/>
+		<attstr name="h align" val="center"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+	</section>
+	
+	<section name="dashboard previous item">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="40"/>
+		<attnum name="y" val="94"/>
+		<attstr name="text" val="Previous item:"/>
+		<attstr name="h align" val="right"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="small_t"/>
+	</section>
+
+	<section name="dashboard previous item button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+		<attstr name="tip" val="Click to configure"/>
+		<attnum name="x" val="170"/>
+		<attnum name="y" val="88"/>
 		<attstr name="h align" val="center"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
@@ -625,6 +675,56 @@
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
 	</section>
+	
+	<section name="dashboard increase">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="290"/>
+		<attnum name="y" val="118"/>
+		<attstr name="text" val="Increase item:"/>
+		<attstr name="h align" val="right"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="small_t"/>
+	</section>
+
+	<section name="dashboard increase button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+		<attstr name="tip" val="Click to configure"/>
+		<attnum name="x" val="430"/>
+		<attnum name="y" val="112"/>
+		<attstr name="h align" val="center"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+	</section>
+	
+	<section name="dashboard decrease">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="290"/>
+		<attnum name="y" val="94"/>
+		<attstr name="text" val="Decrease item:"/>
+		<attstr name="h align" val="right"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="small_t"/>
+	</section>
+
+	<section name="dashboard decrease button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+		<attstr name="tip" val="Click to configure"/>
+		<attnum name="x" val="430"/>
+		<attnum name="y" val="88"/>
+		<attstr name="h align" val="center"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+	</section>
 
 <!-- Row under -->
 	<section name="Steer Sensitivity">
@@ -632,7 +732,7 @@
 		<attstr name="text" val="Steer sens:"/>
 		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
 		<attnum name="x" val="60"/>
-		<attnum name="y" val="109"/>
+		<attnum name="y" val="66"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -642,7 +742,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
 		<attnum name="x" val="125"/>
-		<attnum name="y" val="106"/>
+		<attnum name="y" val="63"/>
 		<attnum name="width" val="82"/>
 		<attstr name="h align" val="right"/>
 		<attstr name="font" val="medium"/>
@@ -653,7 +753,7 @@
 		<attstr name="text" val="Speed sens:"/>
 		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
 		<attnum name="x" val="250"/>
-		<attnum name="y" val="109"/>
+		<attnum name="y" val="66"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -663,7 +763,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
 		<attnum name="x" val="315"/>
-		<attnum name="y" val="106"/>
+		<attnum name="y" val="63"/>
 		<attnum name="width" val="82"/>
 		<attstr name="h align" val="right"/>
 		<attstr name="font" val="medium"/>
@@ -674,7 +774,7 @@
 		<attstr name="text" val="Dead zone:"/>
 		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
 		<attnum name="x" val="440"/>
-		<attnum name="y" val="109"/>
+		<attnum name="y" val="66"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 
@@ -684,7 +784,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
 		<attnum name="x" val="505"/>
-		<attnum name="y" val="106"/>
+		<attnum name="y" val="63"/>
 		<attnum name="width" val="82"/>
 		<attstr name="h align" val="right"/>
 		<attstr name="font" val="medium"/>
@@ -698,7 +798,7 @@
 		<attstr name="tip" val="Cancel changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="130"/>
-		<attnum name="y" val="44"/>
+		<attnum name="y" val="34"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -720,7 +820,7 @@
 		<attstr name="tip" val="Calibrate input device(s)"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="288"/>
-		<attnum name="y" val="44"/>
+		<attnum name="y" val="34"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -742,7 +842,7 @@
 		<attstr name="tip" val="Accept and save changes"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="460"/>
-		<attnum name="y" val="44"/>
+		<attnum name="y" val="34"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
