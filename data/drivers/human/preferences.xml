@@ -57,6 +57,9 @@
         <attstr name="dashboard previous item" val="j"/>
         <attstr name="dashboard increase" val="k"/>
         <attstr name="dashboard decrease" val="h"/>
+        <attnum name="WebServerId" val="none"/>
+        <attstr name="WebServerUsername" val="none"/>            
+        <attstr name="WebServerPassword" val="none"/>            
       </section>
 
     </section>
