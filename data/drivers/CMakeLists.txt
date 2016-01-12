@@ -22,20 +22,22 @@ SD_ADD_SUBDIRECTORY(usr_sc)
 SD_ADD_SUBDIRECTORY(usr_trb1)
 
 SD_ADD_SUBDIRECTORY(dandroid_36GP)
+SD_ADD_SUBDIRECTORY(dandroid_ls1)
+SD_ADD_SUBDIRECTORY(dandroid_ls2)
+SD_ADD_SUBDIRECTORY(dandroid_mpa1)
+SD_ADD_SUBDIRECTORY(dandroid_rs)
+SD_ADD_SUBDIRECTORY(dandroid_sc)
+SD_ADD_SUBDIRECTORY(dandroid_srw)
+SD_ADD_SUBDIRECTORY(dandroid_trb1)
+
 
 # Work-in-progress / unofficial robots.
 IF(NOT OPTION_OFFICIAL_ONLY)
 	SD_ADD_SUBDIRECTORY(dandroid_67GP)
 	SD_ADD_SUBDIRECTORY(dandroid_lp1)
-	SD_ADD_SUBDIRECTORY(dandroid_ls1)
-	SD_ADD_SUBDIRECTORY(dandroid_ls2)
-	SD_ADD_SUBDIRECTORY(dandroid_mpa1)
 	SD_ADD_SUBDIRECTORY(dandroid_mpa11)
 	SD_ADD_SUBDIRECTORY(dandroid_mpa12)
-	SD_ADD_SUBDIRECTORY(dandroid_rs)
-	SD_ADD_SUBDIRECTORY(dandroid_sc)
-	SD_ADD_SUBDIRECTORY(dandroid_srw)
-	SD_ADD_SUBDIRECTORY(dandroid_trb1)
+
 
 	SD_ADD_SUBDIRECTORY(simplix_lp1)
 	SD_ADD_SUBDIRECTORY(simplix_ref)
