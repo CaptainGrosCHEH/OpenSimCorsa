@@ -79,16 +79,16 @@
           <attstr name="role" val="Artist, Car tuner"/>
           <attstr name="web" val="http://gtratomixsearch.deviantart.com"/>
         </section>
-        <section name="5">
-          <attstr name="name" val="Jean-Philippe Meuret"/>
-          <attstr name="contribs" val="Code architecture, Multi-threading, Release management, SF.net admin"/>
+		<section name="5">
+          <attstr name="name" val="Joe Thompson"/>
+          <attstr name="contribs" val="Tests, Release management, SF.net admin"/>
           <attstr name="role" val="Developer, Moderator"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
 		<section name="6">
-          <attstr name="name" val="Joe Thompson"/>
-          <attstr name="contribs" val="Tests"/>
-          <attstr name="role" val="Developer"/>
+          <attstr name="name" val="Julien Schaffo"/>
+          <attstr name="contribs" val="3D Modeler, cars setups"/>
+          <attstr name="role" val="Developer, Moderator"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
         <section name="7">
@@ -97,11 +97,11 @@
           <attstr name="role" val="Physicist, Developer"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
-        <section name="8">
-          <attstr name="name" val="Mart Kelder"/>
-          <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
-          <attstr name="role" val="Developer"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+		<section name="8">
+          <attstr name="name" val="MadBad"/>
+          <attstr name="contribs" val="WebServer, gradual time acceleration on race resume"/>
+          <attstr name="role" val="Tester, Developer"/>
+          <attstr name="web" val=""/>
         </section>
         <section name="9">
           <attstr name="name" val="Simon Wood (aka Mungewell)"/>
@@ -202,49 +202,55 @@
           <attstr name="contribs" val="HQ lighting expertise, Showroom track for car previews"/>
           <attstr name="web" val="http://www.ignorancia.org"/>
         </section>
-        <section name="8">
+		<section name="8">
+          <attstr name="name" val="Jean-Philippe Meuret"/>
+          <attstr name="contribs" val="Code architecture, Multi-threading"/>
+          <attstr name="role" val="Developer, Moderator"/>
+          <attstr name="web" val="http://www.speed-dreams.org"/>
+        </section>
+        <section name="9">
           <attstr name="name" val="Jan Ullmann"/>
           <attstr name="role" val="Sound expert"/>
           <attstr name="contribs" val="HQ rework of most sound samples (except most car specific ones)"/>
           <attstr name="web" val="http://www.audioberlin.com"/>
         </section>
-        <section name="9">
+        <section name="10">
           <attstr name="name" val="Jurgen Schuessler"/>
           <attstr name="role" val="Tester"/>
           <attstr name="contribs" val="Testing cars and tracks"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="10">
+        <section name="11">
           <attstr name="name" val="Kennet Eriksson"/>
           <attstr name="contribs" val="Test drive, Car setups analysis"/>
           <attstr name="role" val="Test driver"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="11">
+		<section name="12">
+          <attstr name="name" val="Mart Kelder"/>
+          <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
+          <attstr name="role" val="Developer"/>
+          <attstr name="web" val="http://www.speed-dreams.org"/>
+        </section>
+        <section name="13">
           <attstr name="name" val="Sebastian Heni"/>
           <attstr name="contribs" val="Tests"/>
           <attstr name="role" val="Artist, Tester"/>
           <attstr name="web" val="http://seba.yolasite.com"/>
         </section>
-        <section name="12">
-          <attstr name="name" val="MadBad"/>
-          <attstr name="contribs" val="Tests, gradual time acceleration on race resume"/>
-          <attstr name="role" val="Tester, Developer"/>
-          <attstr name="web" val=""/>
-        </section>
-        <section name="13">
+        <section name="14">
           <attstr name="name" val="Uwe Kadritzke"/>
           <attstr name="contribs" val="36 GP board meters, Tests"/>
           <attstr name="role" val="Artist, Tester"/>
           <attstr name="web" val="http://uwe.kadritzke.de"/>
         </section>
-        <section name="14">
+        <section name="15">
           <attstr name="name" val="Vicente Marti"/>
           <attstr name="contribs" val="Tests, WIP MP1 cars, TCSE updates for SD"/>
           <attstr name="role" val="Artist, Tester"/>
           <attstr name="web" val="http://www.vmarti.es"/>
         </section>
-        <section name="15">
+        <section name="16">
           <attstr name="name" val="W-E-C"/>
           <attstr name="contribs" val="Car 3D models updates / fixes"/>
           <attstr name="role" val="Artist"/>
