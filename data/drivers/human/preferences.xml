@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.4">
+<params mode="mw" type="template" name="Player Pref" version="1.5">
 
   <section name="Preferences">
 
@@ -258,6 +258,39 @@
     <attnum name="brake sensitivity" val="0.5"/>
     <attnum name="brake power" val="1.2"/>
     <attstr name="ebrake cmd" val=""/>
+  </section>
+  
+  <!-- The Force Feedback configurations -->
+  <section name="forceFeedback">
+    <section name="default">
+      <section name="effectsConfig">
+        <section name="globalEffect">
+          <attnum name="multiplier" val="1000"/>
+          <attnum name="reverse" val="0"/>
+        </section>
+
+        <section name="autocenterEffect">
+          <attnum name="frontwheelsmultiplier" val="70000"/>
+          <attnum name="smoothing" val="1000"/>
+          <attnum name="rearwheelsmultiplier" val="0"/>
+        </section>
+
+        <section name="bumpsEffect">
+          <attnum name="multiplier" val="1000"/>
+        </section>
+
+        <section name="crashEffect">
+          <attnum name="multiplier" val="1000"/>
+        </section>
+
+        <section name="engineRevvingEffect">
+          <attnum name="multiplier" val="1000"/>
+        </section>
+
+      </section>
+
+    </section>
+
   </section>
 
 </params>
