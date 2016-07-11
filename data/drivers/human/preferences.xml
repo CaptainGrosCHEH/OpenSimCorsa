@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.5">
+<params mode="mw" type="template" name="Player Pref" version="1.6">
 
   <section name="Preferences">
 
@@ -265,26 +265,28 @@
     <section name="default">
       <section name="effectsConfig">
         <section name="globalEffect">
-          <attnum name="multiplier" val="1000"/>
-          <attnum name="reverse" val="0"/>
+          <attnum name="enabled" unit="" val="1"/>
+          <attnum name="multiplier" unit="" val="100"/>
+          <attnum name="reverse" unit="" val="0"/>
         </section>
 
         <section name="autocenterEffect">
-          <attnum name="frontwheelsmultiplier" val="70000"/>
-          <attnum name="smoothing" val="1000"/>
+          <attnum name="enabled" unit="" val="1"/>
+          <attnum name="frontwheelsmultiplier" val="7000"/>
+          <attnum name="smoothing" val="100"/>
           <attnum name="rearwheelsmultiplier" val="0"/>
         </section>
 
-        <section name="bumpsEffect">
-          <attnum name="multiplier" val="1000"/>
-        </section>
-
-        <section name="crashEffect">
-          <attnum name="multiplier" val="1000"/>
-        </section>
-
         <section name="engineRevvingEffect">
-          <attnum name="multiplier" val="1000"/>
+          <attnum name="enabled" unit="" val="0"/>
+          <attnum name="multiplier" val="100"/>
+        </section>
+
+        <section name="lowSpeedCostantForceEffect">
+          <attnum name="enabled" unit="" val="0"/>
+          <attnum name="multiplier" val="100"/>
+          <attnum name="maxSpeedAtWithcForceIsApplied" val="40"/>
+          <attnum name="maxForce" val="10000"/>
         </section>
 
       </section>
@@ -292,7 +294,7 @@
     </section>
 
   </section>
-
+  
 </params>
 
 
