@@ -308,7 +308,7 @@
 		<attnum name="max steer speed" unit="deg/s" val="120"/>
 	</section>
 	<section name="Brake System">
-		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.60"/>
+		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.54"/>
 		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="18000"/>
 		<attnum name="emergency brake pressure" unit="kPa" val="5000"/>
 	</section>
@@ -413,7 +413,7 @@
 	</section>
 	<section name="Front Right Suspension">
 		<attnum name="spring" unit="kN/m" val="67.0"/>
-		<attnum name="suspension course" unit="m" val="0.120"/>
+		<attnum name="suspension course" unit="m" val="0.160"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" val="7"/>
@@ -425,7 +425,7 @@
 	</section>
 	<section name="Front Left Suspension">
 		<attnum name="spring" unit="kN/m" val="67.0"/>
-		<attnum name="suspension course" unit="m" val="0.120"/>
+		<attnum name="suspension course" unit="m" val="0.160"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" val="7"/>
@@ -437,7 +437,7 @@
 	</section>
 	<section name="Rear Right Suspension">
 		<attnum name="spring" unit="kN/m" val="69.0"/>
-		<attnum name="suspension course" unit="m" val="0.120"/>
+		<attnum name="suspension course" unit="m" val="0.160"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" val="7"/>
@@ -449,7 +449,7 @@
 	</section>
 	<section name="Rear Left Suspension">
 		<attnum name="spring" unit="kN/m" val="69.0"/>
-		<attnum name="suspension course" unit="m" val="0.120"/>
+		<attnum name="suspension course" unit="m" val="0.160"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" val="7"/>
