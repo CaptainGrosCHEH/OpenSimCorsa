@@ -90,7 +90,7 @@
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Configure"/>
-		<attstr name="tip" val="Configure the race: opponents, labs, weather and cars"/>
+		<attstr name="tip" val="Configure the race: opponents, laps, weather and cars"/>
 		<attnum name="x" val="250"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="100"/>
