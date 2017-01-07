@@ -15,7 +15,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="Online Client" version="1.0">
+<params name="Online Client" version="1.1">
   <section name="Header">
     <attstr name="name" val="Online Client"/>
     <attstr name="type" val="Network"/>
@@ -75,9 +75,12 @@
   </section>
 
   <section name="Configuration">
-    <attnum name="current configuration" val="2"/>
+    <attnum name="current configuration" val="1"/>
     <section name="1">
       <attstr name="type" val="drivers select"/>
+    </section>
+    <section name="2">
+      <attstr name="type" val="client config"/>
     </section>
 
   </section>
