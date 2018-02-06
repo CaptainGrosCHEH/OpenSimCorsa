@@ -5,7 +5,7 @@
 <params name="Fun Racer Gen 2" type="template">
 
 <section name="Car">
-     <attstr name="category" val="Fun-racer"/>
+     <attstr name="category" val="Fun-Racer"/>
      <attnum name="body length" unit="m" val="3.427"/>
      <attnum name="body width" unit="m" val="1.576"/>
      <attnum name="body height" unit="m" val="0.9"/>
