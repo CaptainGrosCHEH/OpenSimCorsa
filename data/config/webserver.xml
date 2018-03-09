@@ -16,7 +16,7 @@
 
 <params name="webserver" type="param" mode="mw" version="1">
 	<section name="WebServer Settings">
-		<attstr name="url" val="http://www.madbad.altervista.org/speed-dreams/webserver.php"/>
+		<attstr name="url" val=""/>
 	</section>
 </params>
 
