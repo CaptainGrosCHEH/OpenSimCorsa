@@ -85,13 +85,13 @@
           <attstr name="role" val="Artist, Car tuner"/>
           <attstr name="web" val="http://gtratomixsearch.deviantart.com"/>
         </section>
-		<section name="6">
+	<section name="6">
           <attstr name="name" val="Joe Thompson"/>
           <attstr name="contribs" val="Tests, Release management, SF.net admin"/>
           <attstr name="role" val="Developer, Moderator"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
-		<section name="7">
+	<section name="7">
           <attstr name="name" val="Julien Schaffo"/>
           <attstr name="contribs" val="3D Modeler, cars setups"/>
           <attstr name="role" val="Developer, Moderator"/>
@@ -103,31 +103,37 @@
           <attstr name="role" val="Physicist, Developer"/>
           <attstr name="web" val="http://www.speed-dreams.org"/>
         </section>
-		<section name="9">
+	<section name="9">
           <attstr name="name" val="MadBad"/>
           <attstr name="contribs" val="WebServer, gradual time acceleration on race resume"/>
           <attstr name="role" val="Tester, Developer"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="10">
+	<section name="10">
+          <attstr name="name" val="Ney Candido da Silva Ribeiro (aka Auradrummer)"/>
+          <attstr name="contribs" val="LS2 Skins"/>
+          <attstr name="role" val="Artist, Tester"/>
+          <attstr name="web" val="http://speed-dreams.org"/>
+        </section>
+        <section name="11">
           <attstr name="name" val="Simon Wood (aka Mungewell)"/>
           <attstr name="contribs" val="Board enhancements, Input Devices, Tests"/>
           <attstr name="role" val="Developer, Tester"/>
           <attstr name="web" val="http://speed-dreams.org"/>
         </section>
-		<section name="11">
+	<section name="12">
           <attstr name="name" val="Tom Low-Shang"/>
           <attstr name="contribs" val="Migrate human and networkhuman in share code, network"/>
           <attstr name="role" val="Developer"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="12">
+        <section name="13">
           <attstr name="name" val="Wolf-Dieter Beelitz"/>
           <attstr name="contribs" val="Simplix robot, Migrants track, Robots API enhancements"/>
           <attstr name="role" val="Developer, Artist"/>
           <attstr name="web" val="http://www.simplix.wdbee-aorp.de"/>
         </section>
-        <section name="13">
+        <section name="14">
           <attstr name="name" val="Xavier Bertaux"/>
           <attstr name="contribs" val="Art work management, Weather simulation, SF.net admin"/>
           <attstr name="role" val="Moderator, Artist, Developer"/>
@@ -238,7 +244,7 @@
           <attstr name="role" val="Test driver"/>
           <attstr name="web" val=""/>
         </section>
-		<section name="13">
+	<section name="13">
           <attstr name="name" val="Mart Kelder"/>
           <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
           <attstr name="role" val="Developer"/>
