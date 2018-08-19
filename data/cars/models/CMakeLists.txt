@@ -10,6 +10,9 @@ SD_ADD_SUBDIRECTORY(36gp-silber-w25b)
 SD_ADD_SUBDIRECTORY(36gp-tridenti-6c34)
 SD_ADD_SUBDIRECTORY(36gp-tridenti-v8ri)
 
+SD_ADD_SUBDIRECTORY(67gp-upping-ut19)
+SD_ADD_SUBDIRECTORY(67gp-guthrie-eagle)
+
 SD_ADD_SUBDIRECTORY(trb1-boxer-trbrs)
 SD_ADD_SUBDIRECTORY(trb1-cavallo-360rb)
 SD_ADD_SUBDIRECTORY(trb1-sector-rb1)
@@ -56,6 +59,9 @@ SD_ADD_SUBDIRECTORY(mpa1-ffr)
 SD_ADD_SUBDIRECTORY(mpa1-furia)
 SD_ADD_SUBDIRECTORY(mpa1-team-lynx)
 
+SD_ADD_SUBDIRECTORY(mpa11-murasama)
+SD_ADD_SUBDIRECTORY(mpa12-murasama)
+
 SD_ADD_SUBDIRECTORY(mp5-fmc)
 SD_ADD_SUBDIRECTORY(mp5-fmc-drift)
 SD_ADD_SUBDIRECTORY(mp5-fmc-speedy)
@@ -68,9 +74,6 @@ SD_ADD_SUBDIRECTORY(rs2-lion-2m)
 
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
-
-	SD_ADD_SUBDIRECTORY(67gp-upping-ut19)
-	SD_ADD_SUBDIRECTORY(67gp-guthrie-eagle)
 
 	SD_ADD_SUBDIRECTORY(fun-racer)
 
@@ -86,9 +89,6 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	SD_ADD_SUBDIRECTORY(mp1-cavallo-tr06)
 	SD_ADD_SUBDIRECTORY(mp1-vicente)
 	
-	SD_ADD_SUBDIRECTORY(mpa11-murasama)
-	SD_ADD_SUBDIRECTORY(mpa12-murasama)
-
 	SD_ADD_SUBDIRECTORY(lp1-lolita-exr57)
 	SD_ADD_SUBDIRECTORY(lp1-luxura-lp02)
 	SD_ADD_SUBDIRECTORY(lp1-pescy-p60)
