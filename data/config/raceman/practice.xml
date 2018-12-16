@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Practice" version="1.6">
+<params name="Practice" version="1.62">
 
   <section name="Header">
     <attstr name="name" val="Practice"/>
@@ -54,6 +54,7 @@
     <attstr name="rain" val="none"/>
     <attstr name="clouds" val="scarce clouds"/>
     <attstr name="time of day" val="morning"/>
+    <attstr name="month" val="real"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -107,6 +108,9 @@
         </section>
         <section name="5">
           <attstr name="type" val="rain fall"/>
+        </section>
+        <section name="6">
+          <attstr name="type" val="month"/>
         </section>
       </section>
 

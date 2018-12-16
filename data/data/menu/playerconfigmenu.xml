@@ -341,6 +341,7 @@
 			<attstr name="h align" val="center"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="font" val="medium"/>
+			<attstr name="mask text" val="true"/>
 		</section>
 
 		<!-- Webserver test login button -->	
@@ -348,7 +349,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Test Login"/>
-			<attstr name="tip" val="Test he login with current username and password"/>
+			<attstr name="tip" val="Test the login with current username and password"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="195"/>
 			<attnum name="y" val="60"/>
