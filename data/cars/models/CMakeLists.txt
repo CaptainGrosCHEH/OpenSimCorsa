@@ -12,6 +12,7 @@ SD_ADD_SUBDIRECTORY(36gp-tridenti-v8ri)
 
 SD_ADD_SUBDIRECTORY(67gp-upping-ut19)
 SD_ADD_SUBDIRECTORY(67gp-guthrie-eagle)
+SD_ADD_SUBDIRECTORY(67gp-cavallo-123)
 
 SD_ADD_SUBDIRECTORY(trb1-boxer-trbrs)
 SD_ADD_SUBDIRECTORY(trb1-cavallo-360rb)
