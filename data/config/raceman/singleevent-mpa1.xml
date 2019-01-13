@@ -11,12 +11,12 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="MPA1 Endurance" version="1.0">
+<params name="MPA1 Endurance" version="1.1">
 
   <section name="Header">
     <attstr name="name" val="MPA1 Endurance"/>
     <attstr name="type" val="Single Event"/>
-    <attstr name="subtype" val="MPA1 Endirance"/>
+    <attstr name="subtype" val="MPA1 Endurance"/>
     <attstr name="description" val="MPA1 Endurance race"/>
     <attnum name="priority" val="69"/>
     <attstr name="menu image" val="data/img/splash-chall.jpg"/>
