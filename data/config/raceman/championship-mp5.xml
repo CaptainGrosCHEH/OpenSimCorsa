@@ -80,7 +80,8 @@
        which are common to all the normal races (= sessions)  -->
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Qualifying">

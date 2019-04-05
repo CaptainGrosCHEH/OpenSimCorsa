@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="OptimizationMT" version="1.0">
+<params name="OptimizationMT" version="1.1">
   <section name="Header">
     <attstr name="name" val="OptimizationMT"/>
     <attstr name="type" val="OptimizationMT"/>
@@ -164,6 +164,7 @@
     <attstr name="rain" val="none"/>
     <attstr name="clouds" val="scarce clouds"/>
     <attstr name="time of day" val="afternoon"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Practice">

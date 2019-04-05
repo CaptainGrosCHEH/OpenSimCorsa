@@ -11,7 +11,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="36GP Race" version="1.0">
+<params name="36GP Race" version="1.01">
 
   <section name="Header">
     <attstr name="name" val="36GP Grand Prix"/>
@@ -48,6 +48,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Qualifying">

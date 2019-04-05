@@ -113,6 +113,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Free Practice">
@@ -125,9 +126,9 @@
     <attstr name="restart" val="no"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
-    <attstr name="time of day" val="noon"/>
+    <attstr name="time of day" val="dawn"/>
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -150,7 +151,7 @@
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="morning"/>
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -196,9 +197,9 @@
     <attnum name="maximum drivers" val="8"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
-    <attstr name="time of day" val="morning"/>
+    <attstr name="time of day" val="noon"/>
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -270,7 +271,7 @@
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="morning"/>
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -292,7 +293,7 @@
     <attstr name="splash menu" val="yes"/>
     <attstr name="time of day" val="afternoon"/>
     <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="scarce clouds"/>
+    <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
       <attnum name="rows" val="2"/>
       <attnum name="distance to start" val="1"/>

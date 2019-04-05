@@ -105,6 +105,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Free Practice">
@@ -117,7 +118,7 @@
     <attstr name="restart" val="no"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
-    <attstr name="time of day" val="morning"/>
+    <attstr name="time of day" val="dawn"/>
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
     <section name="Starting Grid">
@@ -140,7 +141,7 @@
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="yes"/>
     <attnum name="maximum drivers" val="30"/>
-    <attstr name="time of day" val="afternoon"/>
+    <attstr name="time of day" val="morning"/>
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
     <section name="Starting Grid">

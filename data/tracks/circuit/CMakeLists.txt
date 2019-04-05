@@ -14,7 +14,6 @@ SD_ADD_SUBDIRECTORY(ruudskogen)
 
 # Work-in-progress track sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
-
 	SD_ADD_SUBDIRECTORY(bueno)
-
+	SD_ADD_SUBDIRECTORY(dijon)
 ENDIF()

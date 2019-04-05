@@ -15,7 +15,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="Online Race" version="1.0">
+<params name="Online Race" version="1.1">
   <section name="Header">
     <attstr name="name" val="Online Race"/>
     <attstr name="type" val="Network"/>
@@ -91,6 +91,10 @@
 
         <section name="4">
           <attstr name="type" val="rain fall"/>
+        </section>
+        
+        <section name="5">
+          <attstr name="type" val="weather"/>
         </section>
 
       </section>

@@ -93,6 +93,7 @@
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
     <attstr name="time of day" val="afternoon"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Qualifications">
@@ -316,7 +317,6 @@
   </section>
 
   <section name="Configuration">
-
     <section name="1">
       <attstr name="type" val="drivers select"/>
     </section>

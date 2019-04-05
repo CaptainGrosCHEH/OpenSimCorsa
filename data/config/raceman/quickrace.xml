@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "../params.dtd">
 
-<params name="Quick Race" type="param" mode="mw" version="1.22">
+<params name="Quick Race" type="param" mode="mw" version="1.23">
 
     <section name="Header">
       <attstr name="name" val="Quick Race"/>
@@ -126,6 +126,9 @@
         </section>
         <section name="5">
           <attstr name="type" val="rain fall"/>
+        </section>
+        <section name="6">
+          <attstr name="type" val="weather"/>
         </section>
       </section>
     </section>

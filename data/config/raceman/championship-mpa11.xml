@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="MPA11 Championship" version="1.0">
+<params name="MPA11 Championship" version="1.1">
   <section name="Header">
     <attstr name="name" val="MPA11 Championship"/>
     <attstr name="type" val="Championship"/>
@@ -105,6 +105,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Free Practice">

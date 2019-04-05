@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="TRB1 Championship" version="1.1">
+<params name="TRB1 Championship" version="1.11">
   <section name="Header">
     <attstr name="name" val="TRB1 Championship"/>
     <attstr name="type" val="Championship"/>
@@ -90,6 +90,7 @@
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
     <attstr name="time of day" val="from track"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Qualifications Q1">
@@ -349,6 +350,9 @@
         </section>
         <section name="3">
           <attstr name="type" val="rain fall"/>
+        </section>
+        <section name="4">
+          <attstr name="type" val="weather"/>
         </section>
       </section>
     </section>

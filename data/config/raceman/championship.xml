@@ -109,7 +109,6 @@
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="scarce clouds"/>
     <attstr name="time of day" val="afternoon"/>
-
   </section>
 
   <section name="Qualifications">

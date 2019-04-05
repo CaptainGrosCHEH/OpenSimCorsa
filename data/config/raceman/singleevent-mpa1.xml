@@ -11,7 +11,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="MPA1 Endurance" version="1.1">
+<params name="MPA1 Endurance" version="1.11">
 
   <section name="Header">
     <attstr name="name" val="MPA1 Endurance"/>
@@ -52,6 +52,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="none"/>
     <attstr name="clouds" val="random"/>
+    <attstr name="weather" val="config"/>   
   </section>
 
   <section name="Qualifying">
