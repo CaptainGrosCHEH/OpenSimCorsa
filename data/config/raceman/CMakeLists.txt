@@ -4,7 +4,7 @@ SET(_RACE_FILES practice.xml quickrace.xml
            singleevent-36gp.xml
            singleevent-challenge.xml singleevent-endurance.xml
            singleevent-ls-gt1.xml singleevent-mp5.xml singleevent-mpa1.xml
-           championship.xml championship-supercars.xml championship-trb1.xml
+           championship.xml championship-24h.xml championship-supercars.xml championship-trb1.xml
            championship-36gp.xml championship-ls-gt1.xml championship-mp5.xml
            networkrace.xml championship-mpa1.xml championship-mpa11.xml career-36GP.xml career-supercars.xml
 		   career_36GP.xmls career_MPA1.xmls
