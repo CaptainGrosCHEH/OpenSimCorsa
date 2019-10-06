@@ -110,5 +110,12 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 
 	SD_ADD_SUBDIRECTORY(nascar-car1)
 	SD_ADD_SUBDIRECTORY(nascar-car2)
+	
+	SD_ADD_SUBDIRECTORY(stock-deckard-72montecristo)
+	SD_ADD_SUBDIRECTORY(stock-fmc-71tortilla)
+	SD_ADD_SUBDIRECTORY(stock-mercurial-71coldfront)
+	SD_ADD_SUBDIRECTORY(stock-patriot-72bullfighter)
+	SD_ADD_SUBDIRECTORY(stock-plethora-71rumrunner)
+	SD_ADD_SUBDIRECTORY(stock-taipan-71chaparral)
 
 ENDIF()
