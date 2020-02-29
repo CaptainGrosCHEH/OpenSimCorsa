@@ -1,4 +1,4 @@
-<?xml version="1.1" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 
 <!--
     file                 : helpmenu.xml
@@ -13,7 +13,7 @@
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
 
-<!-- 
+<!--
 
 	Main / welcome menu
 
@@ -21,13 +21,13 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="mainmenu">	
+<params name="mainmenu">
 
 	<section name="dynamic controls">
 
 	<section name="race">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>	  
+		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Race"/>
 		<attstr name="tip" val="Setup and start a race, championship or career"/>
 		<attnum name="x" val="260"/>
@@ -37,7 +37,7 @@
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/> 
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -46,10 +46,10 @@
 		<attstr name="enabled image" val="data/img/bg-button-big.png"/>
 		<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
 	</section>
-	
+
 	<section name="weekend">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>	  
+		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Race Weekend"/>
 		<attstr name="tip" val="Race Weekend mode Career"/>
 		<attnum name="x" val="260"/>
@@ -59,7 +59,7 @@
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/> 
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -81,7 +81,7 @@
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/> 
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -93,7 +93,7 @@
 
 	<section name="options">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>	  	  
+		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Options"/>
 		<attstr name="tip" val="Options for graphics, sound and opponents"/>
 		<attstr name="h align" val="left"/>
@@ -103,7 +103,7 @@
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/> 
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -115,7 +115,7 @@
 
 	<section name="credits">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>	      
+		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Credits"/>
 		<attstr name="h align" val="left"/>
 		<attstr name="tip" val="All people behind Speed Dreams"/>
@@ -125,7 +125,7 @@
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/> 
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -137,7 +137,7 @@
 
 	<section name="quit">
 		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>	  	  
+		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Quit"/>
 		<attstr name="tip" val="Quit Speed Dreams"/>
 		<attstr name="h align" val="left"/>
@@ -147,7 +147,7 @@
 		<attstr name="font" val="big"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/> 
+		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-48"/>
 		<attnum name="image y" val="0"/>
 		<attnum name="image width" val="320"/>
@@ -157,7 +157,7 @@
 	</section>
 
 	</section>
-  
+
 	<section name="static controls">
 
 	<section name="1">
@@ -167,12 +167,12 @@
 		<attnum name="width" val="195"/>
 		<attnum name="height" val="130"/>
 		<attstr name="image" val="data/img/sd-logo-big.png"/>
-	</section>	
+	</section>
 
 	<section name="2">
 		<attstr name="type" val="background image"/>
 		<attstr name="image" val="data/img/splash-main.jpg"/>
-	</section>	
+	</section>
 
 	<section name="3">
 		<attstr name="type" val="static image"/>
