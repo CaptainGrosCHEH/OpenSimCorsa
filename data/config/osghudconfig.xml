@@ -2,7 +2,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="OSGHUDconfiguration" version="1.0">
+<params name="OSGHUDconfiguration" version="1.1">
 
 	<section name="board">
 
@@ -676,7 +676,7 @@
 			<attnum name="position-horizontalModifier" val="70"/>
 			<attstr name="text" val="0"/>
 		</section>
-		
+
 <!-- plots -->
 		<section name="graph-FPS">
 			<attstr name="type" val="graph"/>
@@ -685,7 +685,7 @@
 			<attstr name="position-myPoint" val="bl"/>
 			<attnum name="position-verticalModifier" val="60"/>
 			<attnum name="position-horizontalModifier" val="0"/>
-						
+
 			<attnum name="width" val="300"/>
 			<attnum name="height" val="50"/>
 			<attnum name="maxValue" val="200"/>
@@ -695,9 +695,9 @@
 
 			<attstr name="Xdata" val="time"/>
 			<attstr name="Ydata" val="fps"/>
-				
+
 		</section>
-		
+
 
 		<section name="graph-speed">
 			<attstr name="type" val="graph"/>
@@ -706,7 +706,7 @@
 			<attstr name="position-myPoint" val="bl"/>
 			<attnum name="position-verticalModifier" val="190"/>
 			<attnum name="position-horizontalModifier" val="0"/>
-						
+
 			<attnum name="width" val="300"/>
 			<attnum name="height" val="50"/>
 			<attnum name="maxValue" val="200"/>
@@ -716,9 +716,53 @@
 
 			<attstr name="Xdata" val="time"/>
 			<attstr name="Ydata" val="carspeed"/>
-				
+
 		</section>
-		
-		
+
+
+<!-- dash items -->
+		<section name="dash-items-container">
+			<attstr name="type" val="image"/>
+			<attstr name="url" val="data/img/osg-hud/dash-items.png"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bc"/>
+			<attnum name="position-verticalModifier" val="120"/>
+			<attnum name="position-horizontalModifier" val="0"/>
+		</section>
+		<section name="dash-items-type">
+			<attstr name="type" val="text"/>
+			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
+			<attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+			<attnum name="fontSize" val="15"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bc"/>
+			<attnum name="position-verticalModifier" val="126"/>
+			<attnum name="position-horizontalModifier" val="-120"/>
+		</section>
+		<section name="dash-items-value1">
+			<attstr name="type" val="text"/>
+			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
+			<attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+			<attnum name="fontSize" val="15"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bc"/>
+			<attnum name="position-verticalModifier" val="126"/>
+			<attnum name="position-horizontalModifier" val="0"/>
+		</section>
+		<section name="dash-items-value2">
+			<attstr name="type" val="text"/>
+			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
+			<attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+			<attnum name="fontSize" val="15"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bc"/>
+			<attnum name="position-verticalModifier" val="126"/>
+			<attnum name="position-horizontalModifier" val="60"/>
+		</section>
+
 	</section>
 </params>
