@@ -231,14 +231,14 @@
 		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
-	<!-- Car Settings button
-	<section name="CarSettingsButton">
+	<!-- Car Setup button -->
+	<section name="CarSetupButton">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>	  	  	  
-		<attstr name="text" val="Settings"/>
-		<attstr name="tip" val="Detailed car settings (not yet implemented)"/>
+		<attstr name="text" val="Setup"/>
+		<attstr name="tip" val="Car setup"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="360"/>
+		<attnum name="x" val="295"/>
 		<attnum name="y" val="44"/>
 		<attnum name="width" val="120"/>
 		<attstr name="font" val="medium"/>
@@ -252,7 +252,7 @@
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
 		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
-	</section -->
+	</section>
 
 	<!-- Accept button -->
 	<section name="AcceptButton">
