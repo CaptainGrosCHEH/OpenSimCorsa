@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    file                 : carsetupmenuitems.xml
+    created              : March 2020
+    copyright            : (C) 2020 by Robert Reif
+    web                  : speed-dreams.sourceforge.net
+    version              : $Id: $
+-->
+
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
+<!-- 
+
+	Car settup menu items
+
+	page and index are zero based (first one is 0)
+	
+-->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+
+<params name="carsetupmenuitems">
+  
+    <!-- Brake bias -->
+    <section name="BrakeBias">
+        <attstr name="section" val="Brake System"/>
+        <attstr name="param" val="front-rear brake repartition"/>
+		<attstr name="unit" val="%"/>
+        <attnum name="page" val="0"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Brake Bias"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="BrakeMaxPressure">
+        <attstr name="section" val="Brake System"/>
+        <attstr name="param" val="max pressure"/>
+		<attstr name="unit" val="kPa"/>
+        <attnum name="page" val="0"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Brake Max Pressure"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Front Anti-Roll Bar -->
+    <section name="FrontARB">
+        <attstr name="section" val="Front Anti-Roll Bar"/>
+        <attstr name="param" val="spring"/>
+		<attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="1"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Front Anti-Roll Bar"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Anti-Roll Bar -->
+    <section name="RearARB">
+        <attstr name="section" val="Rear Anti-Roll Bar"/>
+        <attstr name="param" val="spring"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="1"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Rear Anti-Roll Bar"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Front Wing angle -->
+    <section name="FrontWing">
+        <attstr name="section" val="Front Wing"/>
+        <attstr name="param" val="angle"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="2"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Front Wing Angle"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Wing angle -->
+    <section name="RearWing">
+        <attstr name="section" val="Rear Wing"/>
+        <attstr name="param" val="angle"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="2"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Rear Wing Angle"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Differential max slip bias -->
+    <section name="RearDiffSlip">
+        <attstr name="section" val="Rear Differential"/>
+        <attstr name="param" val="max slip bias"/>
+        <attstr name="unit" val="%"/>
+        <attnum name="page" val="3"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Rear Diff Max Slip Bias"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Differential coast max slip bias -->
+    <section name="RearDiffCoastSlip">
+        <attstr name="section" val="Rear Differential"/>
+        <attstr name="param" val="coast max slip bias"/>
+        <attstr name="unit" val="%"/>
+        <attnum name="page" val="3"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Rear Diff Coast Max Slip Bias"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Differential ratio -->
+    <section name="RearDiffRatio">
+        <attstr name="section" val="Rear Differential"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="3"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Rear Diff Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+</params>
