@@ -123,4 +123,95 @@
         <attnum name="precision" val="3"/>
     </section>
 
+    <!-- Gearbox gear ratios -->
+    <section name="ReverseGearRatio">
+        <attstr name="section" val="Gearbox/gears/r"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Reverse Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="FirstGearRatio">
+        <attstr name="section" val="Gearbox/gears/1"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="First Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="SecondGearRatio">
+        <attstr name="section" val="Gearbox/gears/2"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Second Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="ThirdGearRatio">
+        <attstr name="section" val="Gearbox/gears/3"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Third Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="ForthGearRatio">
+        <attstr name="section" val="Gearbox/gears/4"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="4"/>
+        <attstr name="label" val="Forth Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="FifthGearRatio">
+        <attstr name="section" val="Gearbox/gears/5"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="5"/>
+        <attstr name="label" val="Fifth Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="SixthGearRatio">
+        <attstr name="section" val="Gearbox/gears/6"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Sixth Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="SeventhGearRatio">
+        <attstr name="section" val="Gearbox/gears/7"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Seventh Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="EighthGearRatio">
+        <attstr name="section" val="Gearbox/gears/8"/>
+        <attstr name="param" val="ratio"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="4"/>
+        <attnum name="index" val="8"/>
+        <attstr name="label" val="Eighth Gear Ratio"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
 </params>
