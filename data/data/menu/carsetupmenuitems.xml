@@ -54,7 +54,7 @@
         <attnum name="page" val="1"/>
         <attnum name="index" val="0"/>
         <attstr name="label" val="Front Anti-Roll Bar"/>
-        <attnum name="precision" val="1"/>
+        <attnum name="precision" val="2"/>
     </section>
 
     <!-- Rear Anti-Roll Bar -->
@@ -65,7 +65,7 @@
         <attnum name="page" val="1"/>
         <attnum name="index" val="1"/>
         <attstr name="label" val="Rear Anti-Roll Bar"/>
-        <attnum name="precision" val="1"/>
+        <attnum name="precision" val="2"/>
     </section>
 
     <!-- Front Wing angle -->
@@ -212,6 +212,130 @@
         <attnum name="index" val="8"/>
         <attstr name="label" val="Eighth Gear Ratio"/>
         <attnum name="precision" val="3"/>
+    </section>
+
+    <!-- Front Right Wheel-->
+    <section name="RightFrontRideHeight">
+        <attstr name="section" val="Front Right Wheel"/>
+        <attstr name="param" val="ride height"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="5"/>
+        <attstr name="label" val="Right Front Ride Height"/>
+        <attnum name="precision" val="0"/>
+    </section>
+
+    <section name="RightFrontToe">
+        <attstr name="section" val="Front Right Wheel"/>
+        <attstr name="param" val="toe"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Right Front Toe"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontCamber">
+        <attstr name="section" val="Front Right Wheel"/>
+        <attstr name="param" val="camber"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Right Front Camber"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Front Left Wheel-->
+    <section name="LeftFrontRideHeight">
+        <attstr name="section" val="Front Left Wheel"/>
+        <attstr name="param" val="ride height"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Left Front Ride Height"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontToe">
+        <attstr name="section" val="Front Left Wheel"/>
+        <attstr name="param" val="toe"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Left Front Toe"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontCamber">
+        <attstr name="section" val="Front Left Wheel"/>
+        <attstr name="param" val="camber"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Left Front Camber"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Right Wheel-->
+    <section name="RightRearRideHeight">
+        <attstr name="section" val="Rear Right Wheel"/>
+        <attstr name="param" val="ride height"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="5"/>
+        <attstr name="label" val="Right Rear Ride Height"/>
+        <attnum name="precision" val="0"/>
+    </section>
+
+    <section name="RightRearToe">
+        <attstr name="section" val="Rear Right Wheel"/>
+        <attstr name="param" val="toe"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Right Rear Toe"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearCamber">
+        <attstr name="section" val="Rear Right Wheel"/>
+        <attstr name="param" val="camber"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Right Rear Camber"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <!-- Rear Left Wheel-->
+    <section name="LeftRearRideHeight">
+        <attstr name="section" val="Rear Left Wheel"/>
+        <attstr name="param" val="ride height"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Left Rear Ride Height"/>
+        <attnum name="precision" val="0"/>
+    </section>
+
+    <section name="LeftRearToe">
+        <attstr name="section" val="Rear Left Wheel"/>
+        <attstr name="param" val="toe"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Left Rear Toe"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearCamber">
+        <attstr name="section" val="Rear Left Wheel"/>
+        <attstr name="param" val="camber"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Left Rear Camber"/>
+        <attnum name="precision" val="1"/>
     </section>
 
 </params>
