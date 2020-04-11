@@ -253,7 +253,7 @@
         <attnum name="page" val="5"/>
         <attnum name="index" val="0"/>
         <attstr name="label" val="Left Front Ride Height"/>
-        <attnum name="precision" val="1"/>
+        <attnum name="precision" val="0"/>
     </section>
 
     <section name="LeftFrontToe">
