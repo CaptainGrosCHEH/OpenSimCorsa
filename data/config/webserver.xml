@@ -14,9 +14,9 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="webserver" type="param" mode="mw" version="1">
+<params name="webserver" type="param" mode="mw" version="2">
 	<section name="WebServer Settings">
-		<attstr name="url" val=""/>
+		<attstr name="url" val="http://www.madbad.altervista.org/speed-dreams/webserver.php"/>
 	</section>
 </params>
 
