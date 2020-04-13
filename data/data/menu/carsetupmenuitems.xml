@@ -63,7 +63,7 @@
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/m"/>
         <attnum name="page" val="1"/>
-        <attnum name="index" val="1"/>
+        <attnum name="index" val="6"/>
         <attstr name="label" val="Rear Anti-Roll Bar"/>
         <attnum name="precision" val="2"/>
     </section>
@@ -85,7 +85,7 @@
         <attstr name="param" val="angle"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="2"/>
-        <attnum name="index" val="1"/>
+        <attnum name="index" val="6"/>
         <attstr name="label" val="Rear Wing Angle"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -220,7 +220,7 @@
         <attstr name="param" val="ride height"/>
         <attstr name="unit" val="mm"/>
         <attnum name="page" val="5"/>
-        <attnum name="index" val="5"/>
+        <attnum name="index" val="6"/>
         <attstr name="label" val="Right Front Ride Height"/>
         <attnum name="precision" val="0"/>
     </section>
@@ -230,7 +230,7 @@
         <attstr name="param" val="toe"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="5"/>
-        <attnum name="index" val="6"/>
+        <attnum name="index" val="7"/>
         <attstr name="label" val="Right Front Toe"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -240,7 +240,7 @@
         <attstr name="param" val="camber"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="5"/>
-        <attnum name="index" val="7"/>
+        <attnum name="index" val="8"/>
         <attstr name="label" val="Right Front Camber"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -282,7 +282,7 @@
         <attstr name="param" val="ride height"/>
         <attstr name="unit" val="mm"/>
         <attnum name="page" val="6"/>
-        <attnum name="index" val="5"/>
+        <attnum name="index" val="6"/>
         <attstr name="label" val="Right Rear Ride Height"/>
         <attnum name="precision" val="0"/>
     </section>
@@ -292,7 +292,7 @@
         <attstr name="param" val="toe"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="6"/>
-        <attnum name="index" val="6"/>
+        <attnum name="index" val="7"/>
         <attstr name="label" val="Right Rear Toe"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -302,7 +302,7 @@
         <attstr name="param" val="camber"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="6"/>
-        <attnum name="index" val="7"/>
+        <attnum name="index" val="8"/>
         <attstr name="label" val="Right Rear Camber"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -338,4 +338,413 @@
         <attnum name="precision" val="1"/>
     </section>
 
+    <!-- Front Left Suspension -->
+    <section name="LeftFrontSuspensionSpring">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="spring"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Left Front Spring"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontSuspensionCourse">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="suspension course"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Left Front Suspension Course"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontSuspensionBellcrank">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="bellcrank"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Left Front Bellcrank"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <section name="LeftFrontSuspensionPackers">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="packers"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Left Front Packers"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <!-- Front Right Suspension -->
+    <section name="RightFrontSuspensionSpring">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="spring"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Right Front Spring"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontSuspensionCourse">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="suspension course"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Right Front Suspension Course"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontSuspensionBellcrank">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="bellcrank"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="8"/>
+        <attstr name="label" val="Right Front Bellcrank"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <section name="RightFrontSuspensionPackers">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="packers"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="7"/>
+        <attnum name="index" val="9"/>
+        <attstr name="label" val="Right Front Packers"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <!-- Rear Left Suspension -->
+    <section name="LeftRearSuspensionSpring">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="spring"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Left Rear Spring"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearSuspensionCourse">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="suspension course"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Left Rear Suspension Course"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearSuspensionBellcrank">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="bellcrank"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Left Rear Bellcrank"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <section name="LeftRearSuspensionPackers">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="packers"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Left Rear Packers"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <!-- Rear Right Suspension -->
+    <section name="RightRearSuspensionSpring">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="spring"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Right Rear Spring"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearSuspensionCourse">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="suspension course"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Right Rear Suspension Course"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearSuspensionBellcrank">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="bellcrank"/>
+        <attstr name="unit" val=""/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="8"/>
+        <attstr name="label" val="Right Rear Bellcrank"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <section name="RightRearSuspensionPackers">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="packers"/>
+        <attstr name="unit" val="mm"/>
+        <attnum name="page" val="8"/>
+        <attnum name="index" val="9"/>
+        <attstr name="label" val="Right Rear Packers"/>
+        <attnum name="precision" val="2"/>
+    </section>
+
+    <!-- Front Left Damper-->
+    <section name="LeftFrontDamperSlowBump">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="slow bump"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Left Front Slow Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontDamperSlowRebound">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="slow rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Left Front Slow Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontDamperFastBump">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="fast bump"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Left Front Fast Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontDamperFastRebound">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="fast rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Left Front Fast Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontDamperBumpLimitVelocity">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="bump limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="4"/>
+        <attstr name="label" val="Left Front Bump Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="LeftFrontDamperReboundLimitVelocity">
+        <attstr name="section" val="Front Left Suspension"/>
+        <attstr name="param" val="rebound limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="5"/>
+        <attstr name="label" val="Left Front Rebound Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <!-- Front Right Damper-->
+    <section name="RightFrontDamperSlowBump">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="slow bump"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Right Front Slow Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontDamperSlowRebound">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="slow rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Right Front Slow Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontDamperFastBump">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="fast bump"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="8"/>
+        <attstr name="label" val="Right Front Fast Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontDamperFastRebound">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="fast rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="9"/>
+        <attstr name="label" val="Right Front Fast Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightFrontDamperBumpLimitVelocity">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="bump limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="10"/>
+        <attstr name="label" val="Right Front Bump Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="RightFrontDamperReboundLimitVelocity">
+        <attstr name="section" val="Front Right Suspension"/>
+        <attstr name="param" val="rebound limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="9"/>
+        <attnum name="index" val="11"/>
+        <attstr name="label" val="Right Front Rebound Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <!-- Rear Left Damper-->
+    <section name="LeftRearDamperSlowBump">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="slow bump"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Left Rear Slow Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearDamperSlowRebound">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="slow rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="1"/>
+        <attstr name="label" val="Left Rear Slow Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearDamperFastBump">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="fast bump"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="2"/>
+        <attstr name="label" val="Left Rear Fast Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearDamperFastRebound">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="fast rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Left Rear Fast Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearDamperBumpLimitVelocity">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="bump limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="4"/>
+        <attstr name="label" val="Left Rear Bump Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="LeftRearDamperReboundLimitVelocity">
+        <attstr name="section" val="Rear Left Suspension"/>
+        <attstr name="param" val="rebound limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="5"/>
+        <attstr name="label" val="Left Rear Rebound Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <!-- Rear Right Damper-->
+    <section name="RightRearDamperSlowBump">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="slow bump"/>
+        <attstr name="unit" val="kN/M"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="6"/>
+        <attstr name="label" val="Right Rear Slow Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearDamperSlowRebound">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="slow rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="7"/>
+        <attstr name="label" val="Right Rear Slow Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearDamperFastBump">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="fast bump"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="8"/>
+        <attstr name="label" val="Right Rear Fast Bump"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearDamperFastRebound">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="fast rebound"/>
+        <attstr name="unit" val="kN/m"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="9"/>
+        <attstr name="label" val="Right Rear Fast Rebound"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="RightRearDamperBumpLimitVelocity">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="bump limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="10"/>
+        <attstr name="label" val="Right Rear Bump Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="RightRearDamperReboundLimitVelocity">
+        <attstr name="section" val="Rear Right Suspension"/>
+        <attstr name="param" val="rebound limit velocity"/>
+        <attstr name="unit" val="m/s"/>
+        <attnum name="page" val="10"/>
+        <attnum name="index" val="11"/>
+        <attstr name="label" val="Right Rear Rebound Limit Velocity"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
 </params>
+

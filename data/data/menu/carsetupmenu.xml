@@ -40,18 +40,18 @@
     <section name="Edit0">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
+        <attnum name="x" val="240"/>
         <attnum name="y" val="338"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label0">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
+        <attnum name="x" val="60"/>
         <attnum name="y" val="341"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -60,8 +60,8 @@
 
     <section name="DefaultLabel0">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="341"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="342"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -73,18 +73,18 @@
     <section name="Edit1">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="308"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="315"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label1">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="311"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="318"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -93,8 +93,8 @@
 
     <section name="DefaultLabel1">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="311"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="318"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -106,18 +106,18 @@
     <section name="Edit2">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="278"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="292"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label2">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="281"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="295"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -126,8 +126,8 @@
 
     <section name="DefaultLabel2">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="281"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="295"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -139,18 +139,18 @@
     <section name="Edit3">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="248"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="269"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label3">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="251"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="272"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -159,8 +159,8 @@
 
     <section name="DefaultLabel3">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="251"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="272"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -172,18 +172,18 @@
     <section name="Edit4">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="218"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="246"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label4">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="221"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="249"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -192,8 +192,8 @@
 
     <section name="DefaultLabel4">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="221"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="249"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -205,18 +205,18 @@
     <section name="Edit5">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="188"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="223"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label5">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="191"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="226"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -225,8 +225,8 @@
 
     <section name="DefaultLabel5">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="191"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="226"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -238,18 +238,18 @@
     <section name="Edit6">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="158"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="200"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label6">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="161"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="203"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -258,8 +258,8 @@
 
     <section name="DefaultLabel6">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="161"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="203"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -271,18 +271,18 @@
     <section name="Edit7">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="128"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="177"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label7">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="131"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="180"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -291,8 +291,8 @@
 
     <section name="DefaultLabel7">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="131"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="180"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -304,18 +304,18 @@
     <section name="Edit8">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="98"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="154"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label8">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="101"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="157"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -324,8 +324,8 @@
 
     <section name="DefaultLabel8">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="101"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="157"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
@@ -337,18 +337,18 @@
     <section name="Edit9">
         <attstr name="type" val="edit box"/>
         <attnum name="max len" val="10"/>
-        <attnum name="x" val="200"/>
-        <attnum name="y" val="68"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="131"/>
         <attnum name="width" val="165"/>
         <attstr name="h align" val="center"/>
-        <attstr name="font" val="medium"/>
+        <attstr name="font" val="small"/>
     </section>
 
     <section name="Label9">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="20"/>
-        <attnum name="y" val="71"/>
-        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="134"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
         <attstr name="h align" val="right"/>
         <attnum name="width" val="170"/>
         <attstr name="font" val="small_t"/>
@@ -357,8 +357,74 @@
 
     <section name="DefaultLabel9">
         <attstr name="type" val="label"/>
-        <attnum name="x" val="375"/>
-        <attnum name="y" val="71"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="134"/>
+        <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+        <attstr name="h align" val="left"/>
+        <attnum name="width" val="275"/>
+        <attstr name="font" val="small_t"/>
+        <attstr name="color" val="0xFFFFFF"/>
+    </section>
+
+    <!-- Item 10 -->
+    <section name="Edit10">
+        <attstr name="type" val="edit box"/>
+        <attnum name="max len" val="10"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="108"/>
+        <attnum name="width" val="165"/>
+        <attstr name="h align" val="center"/>
+        <attstr name="font" val="small"/>
+    </section>
+
+    <section name="Label10">
+        <attstr name="type" val="label"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="111"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attstr name="h align" val="right"/>
+        <attnum name="width" val="170"/>
+        <attstr name="font" val="small_t"/>
+        <attstr name="color" val="0xFFFFFF"/>
+    </section>
+
+    <section name="DefaultLabel10">
+        <attstr name="type" val="label"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="111"/>
+        <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+        <attstr name="h align" val="left"/>
+        <attnum name="width" val="275"/>
+        <attstr name="font" val="small_t"/>
+        <attstr name="color" val="0xFFFFFF"/>
+    </section>
+
+    <!-- Item 11 -->
+    <section name="Edit11">
+        <attstr name="type" val="edit box"/>
+        <attnum name="max len" val="10"/>
+        <attnum name="x" val="240"/>
+        <attnum name="y" val="85"/>
+        <attnum name="width" val="165"/>
+        <attstr name="h align" val="center"/>
+        <attstr name="font" val="small"/>
+    </section>
+
+    <section name="Label11">
+        <attstr name="type" val="label"/>
+        <attnum name="x" val="60"/>
+        <attnum name="y" val="88"/>
+        <attstr name="text" val="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"/>
+        <attstr name="h align" val="right"/>
+        <attnum name="width" val="170"/>
+        <attstr name="font" val="small_t"/>
+        <attstr name="color" val="0xFFFFFF"/>
+    </section>
+
+    <section name="DefaultLabel11">
+        <attstr name="type" val="label"/>
+        <attnum name="x" val="415"/>
+        <attnum name="y" val="88"/>
         <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
         <attstr name="h align" val="left"/>
         <attnum name="width" val="275"/>
