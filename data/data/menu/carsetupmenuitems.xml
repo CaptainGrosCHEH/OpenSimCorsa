@@ -27,6 +27,7 @@
   
     <!-- Brake bias -->
     <section name="BrakeBias">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Brake System"/>
         <attstr name="param" val="front-rear brake repartition"/>
 		<attstr name="unit" val="%"/>
@@ -37,6 +38,7 @@
     </section>
 
     <section name="BrakeMaxPressure">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Brake System"/>
         <attstr name="param" val="max pressure"/>
 		<attstr name="unit" val="kPa"/>
@@ -48,6 +50,7 @@
 
     <!-- Front Anti-Roll Bar -->
     <section name="FrontARB">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Anti-Roll Bar"/>
         <attstr name="param" val="spring"/>
 		<attstr name="unit" val="kN/m"/>
@@ -59,6 +62,7 @@
 
     <!-- Rear Anti-Roll Bar -->
     <section name="RearARB">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Anti-Roll Bar"/>
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/m"/>
@@ -70,6 +74,7 @@
 
     <!-- Front Wing angle -->
     <section name="FrontWing">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Wing"/>
         <attstr name="param" val="angle"/>
         <attstr name="unit" val="deg"/>
@@ -81,6 +86,7 @@
 
     <!-- Rear Wing angle -->
     <section name="RearWing">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Wing"/>
         <attstr name="param" val="angle"/>
         <attstr name="unit" val="deg"/>
@@ -90,30 +96,43 @@
         <attnum name="precision" val="1"/>
     </section>
 
+    <!-- Rear Differential type -->
+    <section name="RearDiffType">
+        <attstr name="type" val="combo"/>
+        <attstr name="section" val="Rear Differential"/>
+        <attstr name="param" val="type"/>
+        <attnum name="page" val="3"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Rear Diff Type"/>
+    </section>
+
     <!-- Rear Differential max slip bias -->
     <section name="RearDiffSlip">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Differential"/>
         <attstr name="param" val="max slip bias"/>
         <attstr name="unit" val="%"/>
         <attnum name="page" val="3"/>
-        <attnum name="index" val="0"/>
+        <attnum name="index" val="1"/>
         <attstr name="label" val="Rear Diff Max Slip Bias"/>
         <attnum name="precision" val="1"/>
     </section>
 
     <!-- Rear Differential coast max slip bias -->
     <section name="RearDiffCoastSlip">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Differential"/>
         <attstr name="param" val="coast max slip bias"/>
         <attstr name="unit" val="%"/>
         <attnum name="page" val="3"/>
-        <attnum name="index" val="1"/>
+        <attnum name="index" val="2"/>
         <attstr name="label" val="Rear Diff Coast Max Slip Bias"/>
         <attnum name="precision" val="1"/>
     </section>
 
     <!-- Rear Differential ratio -->
     <section name="RearDiffRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Differential"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -125,6 +144,7 @@
 
     <!-- Gearbox gear ratios -->
     <section name="ReverseGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/r"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -135,6 +155,7 @@
     </section>
 
     <section name="FirstGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/1"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -145,6 +166,7 @@
     </section>
 
     <section name="SecondGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/2"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -155,6 +177,7 @@
     </section>
 
     <section name="ThirdGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/3"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -165,6 +188,7 @@
     </section>
 
     <section name="ForthGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/4"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -175,6 +199,7 @@
     </section>
 
     <section name="FifthGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/5"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -185,6 +210,7 @@
     </section>
 
     <section name="SixthGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/6"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -195,6 +221,7 @@
     </section>
 
     <section name="SeventhGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/7"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -205,6 +232,7 @@
     </section>
 
     <section name="EighthGearRatio">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Gearbox/gears/8"/>
         <attstr name="param" val="ratio"/>
         <attstr name="unit" val=""/>
@@ -216,6 +244,7 @@
 
     <!-- Front Right Wheel-->
     <section name="RightFrontRideHeight">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Wheel"/>
         <attstr name="param" val="ride height"/>
         <attstr name="unit" val="mm"/>
@@ -226,6 +255,7 @@
     </section>
 
     <section name="RightFrontToe">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Wheel"/>
         <attstr name="param" val="toe"/>
         <attstr name="unit" val="deg"/>
@@ -236,6 +266,7 @@
     </section>
 
     <section name="RightFrontCamber">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Wheel"/>
         <attstr name="param" val="camber"/>
         <attstr name="unit" val="deg"/>
@@ -247,6 +278,7 @@
 
     <!-- Front Left Wheel-->
     <section name="LeftFrontRideHeight">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Wheel"/>
         <attstr name="param" val="ride height"/>
         <attstr name="unit" val="mm"/>
@@ -257,6 +289,7 @@
     </section>
 
     <section name="LeftFrontToe">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Wheel"/>
         <attstr name="param" val="toe"/>
         <attstr name="unit" val="deg"/>
@@ -267,6 +300,7 @@
     </section>
 
     <section name="LeftFrontCamber">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Wheel"/>
         <attstr name="param" val="camber"/>
         <attstr name="unit" val="deg"/>
@@ -278,6 +312,7 @@
 
     <!-- Rear Right Wheel-->
     <section name="RightRearRideHeight">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Wheel"/>
         <attstr name="param" val="ride height"/>
         <attstr name="unit" val="mm"/>
@@ -288,6 +323,7 @@
     </section>
 
     <section name="RightRearToe">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Wheel"/>
         <attstr name="param" val="toe"/>
         <attstr name="unit" val="deg"/>
@@ -298,6 +334,7 @@
     </section>
 
     <section name="RightRearCamber">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Wheel"/>
         <attstr name="param" val="camber"/>
         <attstr name="unit" val="deg"/>
@@ -309,6 +346,7 @@
 
     <!-- Rear Left Wheel-->
     <section name="LeftRearRideHeight">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Wheel"/>
         <attstr name="param" val="ride height"/>
         <attstr name="unit" val="mm"/>
@@ -319,6 +357,7 @@
     </section>
 
     <section name="LeftRearToe">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Wheel"/>
         <attstr name="param" val="toe"/>
         <attstr name="unit" val="deg"/>
@@ -329,6 +368,7 @@
     </section>
 
     <section name="LeftRearCamber">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Wheel"/>
         <attstr name="param" val="camber"/>
         <attstr name="unit" val="deg"/>
@@ -340,6 +380,7 @@
 
     <!-- Front Left Suspension -->
     <section name="LeftFrontSuspensionSpring">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/M"/>
@@ -350,6 +391,7 @@
     </section>
 
     <section name="LeftFrontSuspensionCourse">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="suspension course"/>
         <attstr name="unit" val="mm"/>
@@ -360,6 +402,7 @@
     </section>
 
     <section name="LeftFrontSuspensionBellcrank">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="bellcrank"/>
         <attstr name="unit" val=""/>
@@ -370,6 +413,7 @@
     </section>
 
     <section name="LeftFrontSuspensionPackers">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="packers"/>
         <attstr name="unit" val="mm"/>
@@ -381,6 +425,7 @@
 
     <!-- Front Right Suspension -->
     <section name="RightFrontSuspensionSpring">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/M"/>
@@ -391,6 +436,7 @@
     </section>
 
     <section name="RightFrontSuspensionCourse">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="suspension course"/>
         <attstr name="unit" val="mm"/>
@@ -401,6 +447,7 @@
     </section>
 
     <section name="RightFrontSuspensionBellcrank">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="bellcrank"/>
         <attstr name="unit" val=""/>
@@ -411,6 +458,7 @@
     </section>
 
     <section name="RightFrontSuspensionPackers">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="packers"/>
         <attstr name="unit" val="mm"/>
@@ -422,6 +470,7 @@
 
     <!-- Rear Left Suspension -->
     <section name="LeftRearSuspensionSpring">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/M"/>
@@ -432,6 +481,7 @@
     </section>
 
     <section name="LeftRearSuspensionCourse">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="suspension course"/>
         <attstr name="unit" val="mm"/>
@@ -442,6 +492,7 @@
     </section>
 
     <section name="LeftRearSuspensionBellcrank">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="bellcrank"/>
         <attstr name="unit" val=""/>
@@ -452,6 +503,7 @@
     </section>
 
     <section name="LeftRearSuspensionPackers">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="packers"/>
         <attstr name="unit" val="mm"/>
@@ -463,6 +515,7 @@
 
     <!-- Rear Right Suspension -->
     <section name="RightRearSuspensionSpring">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/M"/>
@@ -473,6 +526,7 @@
     </section>
 
     <section name="RightRearSuspensionCourse">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="suspension course"/>
         <attstr name="unit" val="mm"/>
@@ -483,6 +537,7 @@
     </section>
 
     <section name="RightRearSuspensionBellcrank">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="bellcrank"/>
         <attstr name="unit" val=""/>
@@ -493,6 +548,7 @@
     </section>
 
     <section name="RightRearSuspensionPackers">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="packers"/>
         <attstr name="unit" val="mm"/>
@@ -504,6 +560,7 @@
 
     <!-- Front Left Damper-->
     <section name="LeftFrontDamperSlowBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="slow bump"/>
         <attstr name="unit" val="kN/M"/>
@@ -514,6 +571,7 @@
     </section>
 
     <section name="LeftFrontDamperSlowRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="slow rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -524,6 +582,7 @@
     </section>
 
     <section name="LeftFrontDamperFastBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="fast bump"/>
         <attstr name="unit" val="kN/m"/>
@@ -534,6 +593,7 @@
     </section>
 
     <section name="LeftFrontDamperFastRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="fast rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -544,6 +604,7 @@
     </section>
 
     <section name="LeftFrontDamperBumpLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="bump limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -554,6 +615,7 @@
     </section>
 
     <section name="LeftFrontDamperReboundLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Left Suspension"/>
         <attstr name="param" val="rebound limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -565,6 +627,7 @@
 
     <!-- Front Right Damper-->
     <section name="RightFrontDamperSlowBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="slow bump"/>
         <attstr name="unit" val="kN/M"/>
@@ -575,6 +638,7 @@
     </section>
 
     <section name="RightFrontDamperSlowRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="slow rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -585,6 +649,7 @@
     </section>
 
     <section name="RightFrontDamperFastBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="fast bump"/>
         <attstr name="unit" val="kN/m"/>
@@ -595,6 +660,7 @@
     </section>
 
     <section name="RightFrontDamperFastRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="fast rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -605,6 +671,7 @@
     </section>
 
     <section name="RightFrontDamperBumpLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="bump limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -615,6 +682,7 @@
     </section>
 
     <section name="RightFrontDamperReboundLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Right Suspension"/>
         <attstr name="param" val="rebound limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -626,6 +694,7 @@
 
     <!-- Rear Left Damper-->
     <section name="LeftRearDamperSlowBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="slow bump"/>
         <attstr name="unit" val="kN/M"/>
@@ -636,6 +705,7 @@
     </section>
 
     <section name="LeftRearDamperSlowRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="slow rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -646,6 +716,7 @@
     </section>
 
     <section name="LeftRearDamperFastBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="fast bump"/>
         <attstr name="unit" val="kN/m"/>
@@ -656,6 +727,7 @@
     </section>
 
     <section name="LeftRearDamperFastRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="fast rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -666,6 +738,7 @@
     </section>
 
     <section name="LeftRearDamperBumpLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="bump limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -676,6 +749,7 @@
     </section>
 
     <section name="LeftRearDamperReboundLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Left Suspension"/>
         <attstr name="param" val="rebound limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -687,6 +761,7 @@
 
     <!-- Rear Right Damper-->
     <section name="RightRearDamperSlowBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="slow bump"/>
         <attstr name="unit" val="kN/M"/>
@@ -697,6 +772,7 @@
     </section>
 
     <section name="RightRearDamperSlowRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="slow rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -707,6 +783,7 @@
     </section>
 
     <section name="RightRearDamperFastBump">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="fast bump"/>
         <attstr name="unit" val="kN/m"/>
@@ -717,6 +794,7 @@
     </section>
 
     <section name="RightRearDamperFastRebound">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="fast rebound"/>
         <attstr name="unit" val="kN/m"/>
@@ -727,6 +805,7 @@
     </section>
 
     <section name="RightRearDamperBumpLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="bump limit velocity"/>
         <attstr name="unit" val="m/s"/>
@@ -737,6 +816,7 @@
     </section>
 
     <section name="RightRearDamperReboundLimitVelocity">
+        <attstr name="type" val="edit"/>
         <attstr name="section" val="Rear Right Suspension"/>
         <attstr name="param" val="rebound limit velocity"/>
         <attstr name="unit" val="m/s"/>
