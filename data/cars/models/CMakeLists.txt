@@ -91,7 +91,7 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	SD_ADD_SUBDIRECTORY(mp1-diamond-d25)
 	SD_ADD_SUBDIRECTORY(mp1-cavallo-tr06)
 	SD_ADD_SUBDIRECTORY(mp1-vicente)
-	
+
 	SD_ADD_SUBDIRECTORY(lp1-lolita-exr57)
 	SD_ADD_SUBDIRECTORY(lp1-luxura-lp02)
 	SD_ADD_SUBDIRECTORY(lp1-pescy-p60)
@@ -106,12 +106,14 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	SD_ADD_SUBDIRECTORY(mp10-agl-kart)
 	SD_ADD_SUBDIRECTORY(mp10-sdr-kart125)
 	SD_ADD_SUBDIRECTORY(mp10-tuxkart)
-	
+
 	SD_ADD_SUBDIRECTORY(lancer09-wr)
 
 	SD_ADD_SUBDIRECTORY(nascar-car1)
 	SD_ADD_SUBDIRECTORY(nascar-car2)
-	
+
+	SD_ADD_SUBDIRECTORY(sc-deckard-conejo)
+
 	SD_ADD_SUBDIRECTORY(stock-deckard-72montecristo)
 	SD_ADD_SUBDIRECTORY(stock-fmc-71tortilla)
 	SD_ADD_SUBDIRECTORY(stock-mercurial-71coldfront)
