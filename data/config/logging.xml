@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file                 : logging.xml
     created              : Sun Feb 17 15:11:55 CET 2013
     copyright            : (C) 2013 Jean-Philippe Meuret
@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../src/libs/tgf/params.dtd">
 
-<params name="logging" type="param" mode="mw" version="1.7">
+<params name="logging" type="param" mode="mw" version="1.8">
 	<section name="Loggers">
 		<!-- One section for each logger, name = logger id / name (case sensitive) -->
 		<!-- Each logger can have 3 string attributes (all are insensitive to the case) :
