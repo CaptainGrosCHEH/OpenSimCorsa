@@ -2,11 +2,9 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="OSGHUDconfiguration" version="1.1">
-
+<params name="OSGHUDconfiguration" version="1.11">
 	<section name="board">
-
-<!-- board backgrounds -->
+		<!-- board backgrounds -->
 		<section name="board-player1-background">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-normal.png"/>
@@ -14,17 +12,18 @@
 			<attnum name="position-verticalModifier" val="-120"/>
 			<attnum name="position-horizontalModifier" val="5"/>
 		</section>
+
 		<section name="board-player1-background-current">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-current.png"/>
 			<attstr name="position-refObj" val="board-player1-background"/>
 		</section>
+
 		<section name="board-player1-background-first">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-first.png"/>
 			<attstr name="position-refObj" val="board-player1-background"/>
 		</section>
-
 
 		<section name="board-player2-background">
 			<attstr name="type" val="image"/>
@@ -32,17 +31,18 @@
 			<attstr name="position-refObj" val="board-player1-background"/>
 			<attnum name="position-verticalModifier" val="-30"/>
 		</section>
+
 		<section name="board-player2-background-current">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-current.png"/>
 			<attstr name="position-refObj" val="board-player2-background"/>
 		</section>
+
 		<section name="board-player2-background-first">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-first.png"/>
 			<attstr name="position-refObj" val="board-player2-background"/>
 		</section>
-
 
 		<section name="board-player3-background">
 			<attstr name="type" val="image"/>
@@ -50,17 +50,18 @@
 			<attstr name="position-refObj" val="board-player2-background"/>
 			<attnum name="position-verticalModifier" val="-30"/>
 		</section>
+
 		<section name="board-player3-background-current">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-current.png"/>
 			<attstr name="position-refObj" val="board-player3-background"/>
 		</section>
+
 		<section name="board-player3-background-first">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-first.png"/>
 			<attstr name="position-refObj" val="board-player3-background"/>
 		</section>
-
 
 		<section name="board-player4-background">
 			<attstr name="type" val="image"/>
@@ -68,17 +69,18 @@
 			<attstr name="position-refObj" val="board-player3-background"/>
 			<attnum name="position-verticalModifier" val="-30"/>
 		</section>
+
 		<section name="board-player4-background-current">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-current.png"/>
 			<attstr name="position-refObj" val="board-player4-background"/>
 		</section>
+
 		<section name="board-player4-background-first">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-first.png"/>
 			<attstr name="position-refObj" val="board-player4-background"/>
 		</section>
-
 
 		<section name="board-player5-background">
 			<attstr name="type" val="image"/>
@@ -86,18 +88,20 @@
 			<attstr name="position-refObj" val="board-player4-background"/>
 			<attnum name="position-verticalModifier" val="-30"/>
 		</section>
+
 		<section name="board-player5-background-current">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-current.png"/>
 			<attstr name="position-refObj" val="board-player5-background"/>
 		</section>
+
 		<section name="board-player5-background-first">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/board-first.png"/>
 			<attstr name="position-refObj" val="board-player5-background"/>
 		</section>
 
-<!-- board player numbers-->
+		<!-- board player numbers-->
 		<section name="board-player1-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -107,6 +111,7 @@
 			<attnum name="position-horizontalModifier" val="10"/>
 			<attstr name="text" val="{{position}}"/>
 		</section>
+
 		<section name="board-player2-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -116,6 +121,7 @@
 			<attnum name="position-horizontalModifier" val="10"/>
 			<attstr name="text" val="{{position}}"/>
 		</section>
+
 		<section name="board-player3-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -125,6 +131,7 @@
 			<attnum name="position-horizontalModifier" val="10"/>
 			<attstr name="text" val="{{position}}"/>
 		</section>
+
 		<section name="board-player4-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -144,7 +151,7 @@
 			<attstr name="text" val="{{position}}"/>
 		</section>
 
-<!-- board player names-->
+		<!-- board player names-->
 		<section name="board-player1-name">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -195,7 +202,7 @@
 			<attstr name="text" val="{{playerName}}"/>
 		</section>
 
-<!-- board player diffs-->
+		<!-- board player diffs-->
 		<section name="board-player1-timediff">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="1.0#1.0#1.0#1.0"/><!-- as rgba-->
@@ -246,7 +253,7 @@
 			<attstr name="text" val="{{timediff}}"/>
 		</section>
 
-<!-- race positions info -->
+		<!-- race positions info -->
 		<section name="position-container">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/position-container.png"/>
@@ -254,6 +261,7 @@
 			<attnum name="position-verticalModifier" val="-5"/>
 			<attnum name="position-horizontalModifier" val="5"/>
 		</section>
+
 		<section name="position-container-descr">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -264,6 +272,7 @@
 			<attnum name="position-horizontalModifier" val="35"/>
 			<attstr name="text" val="POS"/>
 		</section>
+
 		<section name="position-container-totalplayers">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -274,6 +283,7 @@
 			<attnum name="position-horizontalModifier" val="35"/>
 			<attstr name="text" val="59"/>
 		</section>
+
 		<section name="position-container-separator">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -284,6 +294,7 @@
 			<attnum name="position-horizontalModifier" val="90"/>
 			<attstr name="text" val="/"/>
 		</section>
+
 		<section name="position-container-currentposition">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -295,7 +306,7 @@
 			<attstr name="text" val="59"/>
 		</section>
 
-<!-- race laps info -->
+		<!-- race laps info -->
 		<section name="lap-container">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/lap-container.png"/>
@@ -305,6 +316,7 @@
 			<attnum name="position-verticalModifier" val="-5"/>
 			<attnum name="position-horizontalModifier" val="-5"/>
 		</section>
+
 		<section name="lap-container-descr">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -317,6 +329,7 @@
 			<attnum name="position-horizontalModifier" val="-35"/>
 			<attstr name="text" val="LAP"/>
 		</section>
+
 		<section name="lap-container-totallaps">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -329,6 +342,7 @@
 			<attnum name="position-horizontalModifier" val="-35"/>
 			<attstr name="text" val="59"/>
 		</section>
+
 		<section name="lap-container-separator">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -341,6 +355,7 @@
 			<attnum name="position-horizontalModifier" val="-90"/>
 			<attstr name="text" val="\"/>
 		</section>
+
 		<section name="lap-container-currentlap">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -354,7 +369,7 @@
 			<attstr name="text" val="59"/>
 		</section>
 
-<!-- laptime -->
+		<!-- laptime -->
 		<section name="laptime-best">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/laptime-container.png"/>
@@ -472,7 +487,7 @@
 			<attstr name="text" val="00.00:000"/>
 		</section>
 
-<!-- car status icons and info -->
+		<!-- car status icons and info -->
 		<section name="fuel-icon-full">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/fuel-icon-full.png"/>
@@ -502,6 +517,7 @@
 			<attnum name="position-verticalModifier" val="5"/>
 			<attnum name="position-horizontalModifier" val="60"/>
 		</section>
+
 		<section name="fuel-info-quantity-description">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -515,6 +531,7 @@
 			<attstr name="textAlign" val="RIGHT_BOTTOM"/>
 			<attstr name="text" val="Lt."/>
 		</section>
+
 		<section name="fuel-info-laps-description">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -541,6 +558,7 @@
 			<attnum name="position-horizontalModifier" val="75"/>
 			<attstr name="text" val="100.6"/>
 		</section>
+
 		<section name="fuel-info-laps-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -592,7 +610,7 @@
 			<attnum name="position-horizontalModifier" val="-4"/>
 		</section>
 
-<!-- rpm -->
+		<!-- rpm -->
 		<section name="rpm-off">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/rpm-off.png"/>
@@ -601,13 +619,14 @@
 			<attstr name="position-myPoint" val="bc"/>
 			<attnum name="position-verticalModifier" val="5"/>
 		</section>
+
 		<section name="rpm-on">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/rpm-on.png"/>
 			<attstr name="position-refObj" val="rpm-off"/>
 		</section>
 
-<!-- gear -->
+		<!-- gear -->
 		<section name="gear-container">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/gear-container.png"/>
@@ -617,6 +636,7 @@
 			<attnum name="position-verticalModifier" val="40"/>
 			<attnum name="position-horizontalModifier" val="-90"/>
 		</section>
+
 		<section name="gear-description">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -629,6 +649,7 @@
 			<attnum name="position-horizontalModifier" val="-60"/>
 			<attstr name="text" val="GEAR"/>
 		</section>
+
 		<section name="gear-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -642,7 +663,7 @@
 			<attstr name="text" val="0"/>
 		</section>
 
-<!-- speed -->
+		<!-- speed -->
 		<section name="speed-container">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/speed-container.png"/>
@@ -652,6 +673,7 @@
 			<attnum name="position-verticalModifier" val="40"/>
 			<attnum name="position-horizontalModifier" val="90"/>
 		</section>
+
 		<section name="speed-description">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -664,6 +686,7 @@
 			<attnum name="position-horizontalModifier" val="60"/>
 			<attstr name="text" val="SPEED"/>
 		</section>
+
 		<section name="speed-number">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -677,7 +700,7 @@
 			<attstr name="text" val="0"/>
 		</section>
 
-<!-- plots -->
+		<!-- plots -->
 		<section name="graph-FPS">
 			<attstr name="type" val="graph"/>
 			<attstr name="position-refObj" val="screen"/>
@@ -695,9 +718,7 @@
 
 			<attstr name="Xdata" val="time"/>
 			<attstr name="Ydata" val="fps"/>
-
 		</section>
-
 
 		<section name="graph-speed">
 			<attstr name="type" val="graph"/>
@@ -716,11 +737,9 @@
 
 			<attstr name="Xdata" val="time"/>
 			<attstr name="Ydata" val="carspeed"/>
-
 		</section>
 
-
-<!-- dash items -->
+		<!-- dash items -->
 		<section name="dash-items-container">
 			<attstr name="type" val="image"/>
 			<attstr name="url" val="data/img/osg-hud/dash-items.png"/>
@@ -730,6 +749,7 @@
 			<attnum name="position-verticalModifier" val="120"/>
 			<attnum name="position-horizontalModifier" val="0"/>
 		</section>
+
 		<section name="dash-items-type">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -741,6 +761,7 @@
 			<attnum name="position-verticalModifier" val="126"/>
 			<attnum name="position-horizontalModifier" val="-120"/>
 		</section>
+
 		<section name="dash-items-value1">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -752,6 +773,7 @@
 			<attnum name="position-verticalModifier" val="126"/>
 			<attnum name="position-horizontalModifier" val="0"/>
 		</section>
+
 		<section name="dash-items-value2">
 			<attstr name="type" val="text"/>
 			<attstr name="color" val="0.0#0.0#0.0#1.0"/>

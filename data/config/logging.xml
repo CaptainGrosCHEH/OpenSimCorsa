@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../src/libs/tgf/params.dtd">
 
-<params name="logging" type="param" mode="mw" version="1.8">
+<params name="logging" type="param" mode="mw" version="1.82">
 	<section name="Loggers">
 		<!-- One section for each logger, name = logger id / name (case sensitive) -->
 		<!-- Each logger can have 3 string attributes (all are insensitive to the case) :
@@ -47,6 +47,18 @@
 			<attstr name="header columns" val="time:level:logger"/>
 			<!-- <attstr name="header columns" val="none"/> -->
 		</section>
+		<section name="DANDROID">
+			<attstr name="output stream" val="stderr"/>
+			<attstr name="level threshold" val="info"/>
+			<attstr name="header columns" val="time:level:logger"/>
+			<!-- <attstr name="header columns" val="none"/> -->
+		</section>
+		<section name="SHADOW">
+			<attstr name="output stream" val="stderr"/>
+			<attstr name="level threshold" val="info"/>
+			<attstr name="header columns" val="time:level:logger"/>
+			<!-- <attstr name="header columns" val="none"/> -->
+		</section>
 		<section name="Simplix">
 			<attstr name="output stream" val="stderr"/>
 			<attstr name="level threshold" val="info"/>
@@ -54,12 +66,6 @@
 			<!-- <attstr name="header columns" val="none"/> -->
 		</section>
 		<section name="USR">
-			<attstr name="output stream" val="stderr"/>
-			<attstr name="level threshold" val="info"/>
-			<attstr name="header columns" val="time:level:logger"/>
-			<!-- <attstr name="header columns" val="none"/> -->
-		</section>
-		<section name="SHADOW">
 			<attstr name="output stream" val="stderr"/>
 			<attstr name="level threshold" val="info"/>
 			<attstr name="header columns" val="time:level:logger"/>
