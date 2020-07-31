@@ -85,6 +85,7 @@ IF(NOT OPTION_OFFICIAL_ONLY)
 	SD_ADD_SUBDIRECTORY(ref-sphere-osg)
 
 	SD_ADD_SUBDIRECTORY(ls1-marisatech-gt4r)
+	SD_ADD_SUBDIRECTORY(ls1-vulture-v5r)
 
 	SD_ADD_SUBDIRECTORY(gtc-aichi-aidoru)
 
