@@ -513,6 +513,17 @@
         <attnum name="precision" val="1"/>
     </section>
 
+    <section name="RightFrontTirePressure">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Front Right Wheel"/>
+        <attstr name="param" val="pressure"/>
+        <attstr name="unit" val="PSI"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="9"/>
+        <attstr name="label" val="Right Front Tire Pressure"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
     <!-- Front Left Wheel-->
     <section name="LeftFrontRideHeight">
         <attstr name="type" val="edit"/>
@@ -545,6 +556,17 @@
         <attnum name="index" val="2"/>
         <attstr name="label" val="Left Front Camber"/>
         <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftFrontTirePressure">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Front Left Wheel"/>
+        <attstr name="param" val="pressure"/>
+        <attstr name="unit" val="PSI"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Left Front Tire Pressure"/>
+        <attnum name="precision" val="3"/>
     </section>
 
     <!-- Rear Right Wheel-->
@@ -581,6 +603,17 @@
         <attnum name="precision" val="1"/>
     </section>
 
+    <section name="RightRearTirePressure">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Rear Right Wheel"/>
+        <attstr name="param" val="pressure"/>
+        <attstr name="unit" val="PSI"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="9"/>
+        <attstr name="label" val="Right Rear Tire Pressure"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
     <!-- Rear Left Wheel-->
     <section name="LeftRearRideHeight">
         <attstr name="type" val="edit"/>
@@ -613,6 +646,17 @@
         <attnum name="index" val="2"/>
         <attstr name="label" val="Left Rear Camber"/>
         <attnum name="precision" val="1"/>
+    </section>
+
+    <section name="LeftRearTirePressure">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Rear Left Wheel"/>
+        <attstr name="param" val="pressure"/>
+        <attstr name="unit" val="PSI"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="3"/>
+        <attstr name="label" val="Left Rear Tire Pressure"/>
+        <attnum name="precision" val="3"/>
     </section>
 
     <!-- Front Left Suspension -->
