@@ -34,8 +34,8 @@
 
     <!-- used for inertia, indicates the good mass centering (lower values) -->
     <attnum name="mass repartition coefficient" min="0.1" max="10.0" val="0.9"/>
-    <attnum name="fuel tank" unit="l" min="20.0" max="1000.0" val="100.0"/>
-    <attnum name="initial fuel" unit="l" min="1.0" max="1000.0" val="5.0"/>
+    <attnum name="fuel tank" unit="l" min="20.0" max="250.0" val="150.0"/>
+    <attnum name="initial fuel" unit="l" min="1.0" max="250.0" val="5.0"/>
   </section>
 
   <section name="Aerodynamics">
