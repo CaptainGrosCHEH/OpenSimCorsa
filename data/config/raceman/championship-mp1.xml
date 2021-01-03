@@ -95,6 +95,11 @@
       <attstr name="name" val="newton"/>
       <attstr name="category" val="speedway"/>
     </section>
+	
+	<section name="17">
+      <attstr name="name" val="sao-paulo"/>
+      <attstr name="category" val="circuit"/>
+    </section>
 
   </section>
 
@@ -173,9 +178,7 @@
       <section name="1">
         <attnum name="points" val="1"/>
       </section>
-
     </section>
-
   </section>
 
   <section name="Warm-up">
