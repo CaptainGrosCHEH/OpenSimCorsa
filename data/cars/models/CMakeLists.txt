@@ -14,7 +14,6 @@ SD_ADD_SUBDIRECTORY(67gp-cavallo-123)
 SD_ADD_SUBDIRECTORY(67gp-guthrie-eagle)
 SD_ADD_SUBDIRECTORY(67gp-kuiper-t81)
 SD_ADD_SUBDIRECTORY(67gp-upping-ut19)
-SD_ADD_SUBDIRECTORY(67gp-mango-ms7)
 
 SD_ADD_SUBDIRECTORY(trb1-boxer-trbrs)
 SD_ADD_SUBDIRECTORY(trb1-cavallo-360rb)
@@ -89,6 +88,7 @@ SD_ADD_SUBDIRECTORY(mp1-vicente)
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
 
+	SD_ADD_SUBDIRECTORY(67gp-mango-ms7)
 	SD_ADD_SUBDIRECTORY(fun-racer)
 
 	SD_ADD_SUBDIRECTORY(ref-boxer-gt3-rs-2010)
