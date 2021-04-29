@@ -15,6 +15,18 @@
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
 <params name="Monoposto 1" type="template">
+	<!-- Restricted Features -->
+	<section name="Features">
+		<!-- Mandatory Features -->
+		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
+		<!--attstr name="fixed low speed grip" in="yes" val="yes"/-->
+		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
+		<!-- Optional Features -->
+		<attstr name="enable abs" in="yes,no" val="yes"/>
+		<attstr name="enable tcl" in="yes,no" val="yes"/>
+		<attstr name="enable esp" in="yes,no" val="yes"/>
+	</section>
+
   <section name="Car">
     <attstr name="category" val="MP1"/>
     <attnum name="body length" unit="m" min="1.5" max="25.0" val="4.683"/>
