@@ -339,7 +339,7 @@
 			<attstr name="position-refObjPoint" val="tr"/>
 			<attstr name="position-myPoint" val="tr"/>
 			<attnum name="position-verticalModifier" val="-50"/>
-			<attnum name="position-horizontalModifier" val="-35"/>
+			<attnum name="position-horizontalModifier" val="-50"/>
 			<attstr name="text" val="59"/>
 		</section>
 
@@ -365,7 +365,7 @@
 			<attstr name="position-refObjPoint" val="tr"/>
 			<attstr name="position-myPoint" val="tr"/>
 			<attnum name="position-verticalModifier" val="-20"/>
-			<attnum name="position-horizontalModifier" val="-120"/>
+			<attnum name="position-horizontalModifier" val="-150"/>
 			<attstr name="text" val="59"/>
 		</section>
 
