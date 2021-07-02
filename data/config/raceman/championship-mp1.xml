@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="MP1 Championship" version="1.0">
+<params name="MP1 Championship" version="1.01">
   <section name="Header">
     <attstr name="name" val="MP1 Championship"/>
     <attstr name="type" val="Championship"/>
@@ -95,7 +95,7 @@
       <attstr name="name" val="newton"/>
       <attstr name="category" val="speedway"/>
     </section>
-	
+
 	<section name="17">
       <attstr name="name" val="sao-paulo"/>
       <attstr name="category" val="circuit"/>
@@ -363,6 +363,48 @@
 
     <section name="14">
       <attnum name="idx" val="13"/>
+      <attstr name="module" val="shadow_mp1"/>
+      <attnum name="extended" val="0"/>
+      <attnum name="skin targets" val="1"/>
+    </section>
+
+    <section name="15">
+      <attnum name="idx" val="14"/>
+      <attstr name="module" val="shadow_mp1"/>
+      <attnum name="extended" val="0"/>
+      <attnum name="skin targets" val="1"/>
+    </section>
+
+    <section name="16">
+      <attnum name="idx" val="15"/>
+      <attstr name="module" val="shadow_mp1"/>
+      <attnum name="extended" val="0"/>
+      <attnum name="skin targets" val="0"/>
+    </section>
+
+    <section name="17">
+      <attnum name="idx" val="16"/>
+      <attstr name="module" val="shadow_mp1"/>
+      <attnum name="extended" val="0"/>
+      <attnum name="skin targets" val="0"/>
+    </section>
+
+    <section name="18">
+      <attnum name="idx" val="17"/>
+      <attstr name="module" val="shadow_mp1"/>
+      <attnum name="extended" val="0"/>
+      <attnum name="skin targets" val="1"/>
+    </section>
+
+    <section name="19">
+      <attnum name="idx" val="18"/>
+      <attstr name="module" val="shadow_mp1"/>
+      <attnum name="extended" val="0"/>
+      <attnum name="skin targets" val="1"/>
+    </section>
+
+    <section name="20">
+      <attnum name="idx" val="19"/>
       <attstr name="module" val="shadow_mp1"/>
       <attnum name="extended" val="0"/>
       <attnum name="skin targets" val="1"/>
