@@ -13,10 +13,10 @@
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
 
-<!-- 
+<!--
 
 	Credits : Project team, contributors, used libs and tools ; pre-fork (TORCS) credits
-	
+
 -->
 
 <!DOCTYPE params SYSTEM "src/libs/tgf/params.dtd">
@@ -89,19 +89,19 @@
           <attstr name="name" val="Joe Thompson"/>
           <attstr name="contribs" val="Tests, Release management, SF.net admin"/>
           <attstr name="role" val="Developer, Moderator"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
 	<section name="7">
           <attstr name="name" val="Julien Schaffo"/>
           <attstr name="contribs" val="3D Modeler, cars setups"/>
           <attstr name="role" val="Developer, Moderator"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="8">
           <attstr name="name" val="Kristof Kaly-Kullai"/>
           <attstr name="contribs" val="Simu V4, Rework of all car setups towards realism"/>
           <attstr name="role" val="Physicist, Developer"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
 	<section name="9">
           <attstr name="name" val="MadBad"/>
@@ -113,13 +113,13 @@
           <attstr name="name" val="Ney Candido da Silva Ribeiro (aka Auradrummer)"/>
           <attstr name="contribs" val="LS2 Skins"/>
           <attstr name="role" val="Artist, Tester"/>
-          <attstr name="web" val="http://speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="11">
           <attstr name="name" val="Simon Wood (aka Mungewell)"/>
           <attstr name="contribs" val="Board enhancements, Input Devices, Tests"/>
           <attstr name="role" val="Developer, Tester"/>
-          <attstr name="web" val="http://speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
 	<section name="12">
           <attstr name="name" val="Tom Low-Shang"/>
@@ -137,7 +137,7 @@
           <attstr name="name" val="Xavier Bertaux"/>
           <attstr name="contribs" val="Art work management, Weather simulation, SF.net admin"/>
           <attstr name="role" val="Moderator, Artist, Developer"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
       </section>
     </section>
@@ -182,7 +182,7 @@
           <attstr name="name" val="Brian Gavin"/>
           <attstr name="contribs" val="Initial OSG port, CMake build system, XML menus, Experimental online racing"/>
           <attstr name="role" val="Developer"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="3">
           <attstr name="name" val="Chad3000"/>
@@ -224,7 +224,7 @@
           <attstr name="name" val="Jean-Philippe Meuret"/>
           <attstr name="contribs" val="Code architecture, Multi-threading"/>
           <attstr name="role" val="Developer, Moderator"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="10">
           <attstr name="name" val="Jan Ullmann"/>
@@ -248,7 +248,7 @@
           <attstr name="name" val="Mart Kelder"/>
           <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
           <attstr name="role" val="Developer"/>
-          <attstr name="web" val="http://www.speed-dreams.org"/>
+          <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="14">
           <attstr name="name" val="Sebastian Heni"/>
