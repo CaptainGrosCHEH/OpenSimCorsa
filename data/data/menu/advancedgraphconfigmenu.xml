@@ -314,7 +314,7 @@
 	<section name="monitorlabel">
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="10"/>
-		<attstr name="tip" val="Activate / desactivate background landscape with sky dome"/>
+		<attstr name="tip" val="Select your monitor aspect ratio, used for camera FOV"/>
   		<attnum name="x" val="295"/>
 		<attnum name="y" val="80"/>
 		<attnum name="width" val="160"/>
