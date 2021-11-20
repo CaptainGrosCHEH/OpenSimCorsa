@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file                 : graph.xml
     created              : Sun Dec  2 11:58:59 CET 2001
-    copyright            : (C) 2001 by Eric Espi�                         
-    email                : Eric.Espie@torcs.org   
-    version              : $Id$                                  
+    copyright            : (C) 2001 by Eric Espi�
+    email                : Eric.Espie@torcs.org
+    version              : $Id$
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->
@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="graph" type="param" mode="mw" version="1.17">
+<params name="graph" type="param" mode="mw" version="1.18">
 	<section name="Graphic">
     	<attnum name="smoke value" val="300"/>
     	<attnum name="smoke interval" val="0.01"/>
@@ -31,7 +31,6 @@
     	<attnum name="precipitation density" unit="%" val="100"/>
     	<attnum name="cloudlayer" val="1"/>
     	<attstr name="background skydome" val="enabled"/>
-		<attstr name="background type" val="background"/>
 		<attnum name="visibility" val="10000"/>
 		<attstr name="scene lod" val="full"/>
 		<attstr name="cockpit 3d" val="no"/>
@@ -44,7 +43,7 @@
 		<attnum name="texture shadow size" val="1024"/>
 		<attstr name="shadow quality" val="little"/>
 		<attstr name="shaders" val="none"/>
-		<attstr name="texture environment" val="full"/>		
+		<attstr name="texture environment" val="full"/>
 		<attnum name="environment size" val="256"/>
   	</section>
 
