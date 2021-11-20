@@ -2,21 +2,21 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    width="361.24445mm"
    height="288.99554mm"
    viewBox="0 0 1280 1024"
    id="svg2"
    version="1.1"
-   inkscape:version="0.92.0 r"
-   sodipodi:docname="hudtest.svg">
+   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
+   sodipodi:docname="hudtest.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <defs
      id="defs4">
     <linearGradient
@@ -1285,6 +1285,16 @@
        y1="-79.775719"
        x2="736.18439"
        y2="144.30702" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4228"
+       id="linearGradient13995"
+       x1="-466.49673"
+       y1="526.66748"
+       x2="-374.65674"
+       y2="834.99585"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.53654944,0,0,0.53654944,368.52167,561.09862)" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -1293,23 +1303,30 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.1186774"
-     inkscape:cx="-28.357911"
-     inkscape:cy="135.9428"
+     inkscape:zoom="3.1640975"
+     inkscape:cx="341.17153"
+     inkscape:cy="1068.8672"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="layer2"
      showgrid="false"
-     inkscape:window-width="1280"
-     inkscape:window-height="960"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
      inkscape:window-x="0"
-     inkscape:window-y="27"
+     inkscape:window-y="32"
      inkscape:window-maximized="1"
-     showguides="false"
+     showguides="true"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:snap-global="false" />
+     inkscape:snap-global="false"
+     inkscape:pagecheckerboard="0"
+     inkscape:guide-bbox="true">
+    <sodipodi:guide
+       position="-515.54984,333.04466"
+       orientation="1,0"
+       id="guide13746" />
+  </sodipodi:namedview>
   <metadata
      id="metadata7">
     <rdf:RDF>
@@ -1593,17 +1610,17 @@
        id="text4654-1"
        y="-199.28319"
        x="-58.940788"
-       style="font-style:normal;font-weight:normal;font-size:18.40276146px;line-height:125%;font-family:sans-serif;letter-spacing:4.90740252px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;letter-spacing:4.9074px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="-199.28319"
          x="-58.940788"
          id="tspan4656-0"
          sodipodi:role="line"><tspan
            id="tspan4658-6"
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.69796205px;word-spacing:0px">Luhis Hamilton</tspan></tspan></text>
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.69796px;word-spacing:0px">Luhis Hamilton</tspan></tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.40276146px;line-height:125%;font-family:sans-serif;letter-spacing:4.90740252px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;letter-spacing:4.9074px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-43.476921"
        y="-154.51227"
        id="text4738-4"
@@ -1612,11 +1629,11 @@
          id="tspan4740-9"
          x="-43.476921"
          y="-154.51227"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.69796205px;word-spacing:0px"
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.69796px;word-spacing:0px"
            id="tspan4742-0">Luhis Hamilton</tspan></tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.40276146px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="155.59207"
        y="-199.28319"
        id="text4662-1"
@@ -1630,7 +1647,7 @@
        id="text4746-9"
        y="-154.51227"
        x="171.05594"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.40276146px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="-154.51227"
          x="171.05594"
@@ -1638,7 +1655,7 @@
          sodipodi:role="line">+10.555</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:66.0407486px;line-height:144.00000572%;font-family:Carlito;-inkscape-font-specification:'Carlito Bold Italic';letter-spacing:48.27577591px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:66.0407px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito Bold Italic';letter-spacing:48.2758px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-84.357086"
        y="-166.07483"
        id="text4734-9"
@@ -1647,10 +1664,10 @@
          id="tspan4736-4"
          x="-84.357086"
          y="-166.07483"
-         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.01641846px;line-height:144.00000572%;font-family:Carlito;-inkscape-font-specification:'Carlito, Bold';text-align:start;letter-spacing:11.00679207px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff">v</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.0164px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito, Bold';text-align:start;letter-spacing:11.0068px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff">v</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:66.0407486px;line-height:144.00000572%;font-family:Carlito;-inkscape-font-specification:'Carlito Bold Italic';letter-spacing:48.27577591px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:66.0407px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito Bold Italic';letter-spacing:48.2758px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-97.166946"
        y="245.76643"
        id="text4734-9-6"
@@ -1659,7 +1676,7 @@
          id="tspan4736-4-5"
          x="-97.166946"
          y="245.76643"
-         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.01641846px;line-height:144.00000572%;font-family:Carlito;-inkscape-font-specification:'Carlito, Bold';text-align:start;letter-spacing:11.00679207px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff">v</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.0164px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito, Bold';text-align:start;letter-spacing:11.0068px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff">v</tspan></text>
     <rect
        style="display:inline;opacity:1;fill:url(#linearGradient4860-50);fill-opacity:1;stroke:#000000;stroke-width:1.19816768;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="position-container"
@@ -1749,14 +1766,10 @@
     </g>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-314.47803"
        y="824.09454"
-       id="text5586"><tspan
-         sodipodi:role="line"
-         id="tspan5588"
-         x="-314.47803"
-         y="824.09454" /></text>
+       id="text5586" />
     <g
        id="tractioncontrol-icon-normal"
        inkscape:label="#g4617"
@@ -1885,7 +1898,7 @@
              x="-321.4437"
              style="font-style:normal;font-weight:normal;font-size:10px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
              xml:space="preserve"><tspan
-               style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.80000001px"
+               style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.8px"
                y="875.36792"
                x="-321.4437"
                id="tspan5082"
@@ -1923,7 +1936,7 @@
            id="tspan5646"
            x="-321.4437"
            y="875.36792"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.80000001px">ABS</tspan></text>
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.8px">ABS</tspan></text>
     </g>
     <g
        id="fuel-icon-alert"
@@ -2086,7 +2099,7 @@
        rx="30" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="214.13162"
        y="844.02789"
        id="text4908"><tspan
@@ -2097,7 +2110,7 @@
          style="letter-spacing:0px">Gear</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="324.37112"
        y="844.00916"
        id="text4908-7"><tspan
@@ -2108,7 +2121,7 @@
          style="letter-spacing:0px">Speed</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="231.12408"
        y="872.96094"
        id="text4930"><tspan
@@ -2116,10 +2129,10 @@
          id="tspan4932"
          x="231.12408"
          y="872.96094"
-         style="letter-spacing:0px;font-size:37.50000335px">R</tspan></text>
+         style="font-size:37.5px;letter-spacing:0px">R</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="309.565"
        y="875.87427"
        id="text4930-1"><tspan
@@ -2127,7 +2140,7 @@
          id="tspan4932-3"
          x="309.565"
          y="875.87427"
-         style="font-size:37.50000381px;letter-spacing:0px">145</tspan></text>
+         style="font-size:37.5px;letter-spacing:0px">145</tspan></text>
     <g
        transform="matrix(0.1165248,0,0,0.1165248,-279.58456,1030.1398)"
        id="g5050">
@@ -2211,7 +2224,7 @@
            id="tspan5031"
            x="-321.4437"
            y="875.36792"
-           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.80000001px">ABS</tspan></text>
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.8px">ABS</tspan></text>
     </g>
     <circle
        style="opacity:1;fill:none;fill-opacity:1;stroke:#8d8d8d;stroke-width:1.79999995;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
@@ -2233,7 +2246,7 @@
        sodipodi:nodetypes="csc" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:10px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#8d8d8d;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;"
+       style="font-style:normal;font-weight:normal;font-size:10px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#8d8d8d;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-405.8187"
        y="875.36792"
        id="text5049"><tspan
@@ -2241,7 +2254,7 @@
          id="tspan5047"
          x="-405.8187"
          y="875.36792"
-         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.80000001px;fill:#8d8d8d;fill-opacity:1;">ABS</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.625px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold';letter-spacing:-0.8px;fill:#8d8d8d;fill-opacity:1">ABS</tspan></text>
     <rect
        transform="matrix(-1,0,0.12420861,0.99225613,0,0)"
        ry="6.9980149"
@@ -2329,9 +2342,144 @@
      inkscape:label="Testi"
      style="display:inline"
      transform="translate(348.91473,61.943626)">
+    <g
+       id="g16681"
+       inkscape:export-filename="/home/madbad/driverinput-box.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <rect
+         transform="matrix(1,0,-0.15111519,0.98851616,0,0)"
+         ry="10.444811"
+         rx="10.022979"
+         y="882.37817"
+         x="48.073902"
+         height="81.732681"
+         width="150.38145"
+         id="gear-container-2"
+         style="display:inline;fill:url(#linearGradient13995);fill-opacity:1;stroke:#000000;stroke-width:1.68078;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         inkscape:label="#rect5079"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/driverinput-box.png" />
+      <g
+         id="g15330-0"
+         style="display:inline;fill:#202020;fill-opacity:1"
+         transform="translate(8.8953885e-7,-1.0515376e-5)">
+        <rect
+           style="fill:#202020;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           id="rect1546-2"
+           width="11.807078"
+           height="58.318615"
+           x="-73.931786"
+           y="880.63544" />
+        <rect
+           style="display:inline;fill:#202020;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           id="rect1546-6-3"
+           width="11.807078"
+           height="58.318615"
+           x="-53.811176"
+           y="880.63544" />
+        <rect
+           style="display:inline;fill:#202020;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           id="rect1546-6-7-7"
+           width="11.807078"
+           height="58.318615"
+           x="-33.690575"
+           y="880.63544" />
+      </g>
+      <rect
+         style="display:inline;fill:#205dff;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         id="rect1546-8"
+         width="11.807068"
+         height="6.036181"
+         x="-73.931786"
+         y="939.96008" />
+      <rect
+         style="display:inline;fill:#fe0000;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         id="rect1546-6-79"
+         width="11.807068"
+         height="6.036181"
+         x="-53.811176"
+         y="939.96008" />
+      <rect
+         style="display:inline;fill:#00fe36;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         id="rect1546-6-7-2"
+         width="11.807068"
+         height="6.036181"
+         x="-33.690575"
+         y="939.96008" />
+    </g>
+    <rect
+       style="fill:#205dff;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1546"
+       width="11.807078"
+       height="58.318615"
+       x="-73.931786"
+       y="880.63544"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/driverinput-clutch.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <rect
+       style="display:inline;fill:#fe0000;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1546-6"
+       width="11.807078"
+       height="58.318615"
+       x="-53.811176"
+       y="880.63544"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/driverinput-brake.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <rect
+       style="display:inline;fill:#00fe36;fill-opacity:1;stroke:#000000;stroke-width:1.64857;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1546-6-7"
+       width="11.807078"
+       height="58.318615"
+       x="-33.690575"
+       y="880.63544"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/driverinput-throttle.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <g
+       id="g16689"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/driverinput-wheel.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <circle
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:5.03015;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         id="path3919"
+         cx="17.089128"
+         cy="909.85229"
+         r="28.896059" />
+      <path
+         id="rect4930"
+         style="stroke-width:1.97589"
+         d="m -10.05797,906.07989 13.0705372,1.00603 14.0765628,-2.01206 14.076567,2.01206 13.070538,-1.00603 v 4.9568 l -9.55336,2.51507 -12.57145,-0.50301 -1.255574,16.851 -1.255574,6.79071 -2.511147,1.50904 -2.008128,-1.50904 -1.004066,-6.79071 -1.004067,-16.851 -13.0744649,0.50301 -10.0563741,-2.51507 z"
+         sodipodi:nodetypes="ccccccccccccccccc" />
+      <circle
+         style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:2.51508;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         id="path7346"
+         cx="17.089128"
+         cy="909.85229"
+         r="2.2388" />
+      <path
+         id="rect10856"
+         style="fill:#d4aa00;stroke-width:1.97166"
+         d="m 15.516696,878.3972 3.144861,0.002 v 5.15026 l -3.144861,-0.009 z"
+         sodipodi:nodetypes="ccccc" />
+      <path
+         id="rect10856-5"
+         style="display:inline;fill:#d4aa00;stroke-width:1.07686"
+         d="m 13.603592,878.61677 0.934889,-0.0873 v 5.07562 l -0.934889,0.0811 z"
+         sodipodi:nodetypes="ccccc" />
+      <path
+         style="display:inline;fill:#d4aa00;stroke-width:1.06107"
+         d="m 19.639773,878.5203 0.934894,0.0783 v 5.10714 l -0.934894,-0.11598 z"
+         id="rect10856-5-3"
+         sodipodi:nodetypes="ccccc" />
+    </g>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-284.2016"
        y="71.214653"
        id="text4272"
@@ -2340,37 +2488,37 @@
          id="tspan4274"
          x="-284.2016"
          y="71.214653"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px"
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px"
            id="tspan4276">Vettel S.</tspan></tspan></text>
     <text
        transform="scale(1.03467,0.96649173)"
        id="text4654"
        y="102.47143"
        x="-284.2016"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="102.47143"
          x="-284.2016"
          id="tspan4656"
          sodipodi:role="line"><tspan
            id="tspan4658"
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px">Hamilton L.</tspan></tspan></text>
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px">Hamilton L.</tspan></tspan></text>
     <text
        transform="scale(1.03467,0.96649173)"
        id="text4690"
        y="133.72821"
        x="-284.2016"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="133.72821"
          x="-284.2016"
          id="tspan4692"
          sodipodi:role="line"><tspan
            id="tspan4694"
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px">Player 1</tspan></tspan></text>
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px">Player 1</tspan></tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-284.2016"
        y="164.98497"
        id="text4738"
@@ -2379,27 +2527,27 @@
          id="tspan4740"
          x="-284.2016"
          y="164.98497"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px"
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px"
            id="tspan4742">Hamilton B.</tspan></tspan></text>
     <text
        transform="scale(1.03467,0.96649173)"
        id="text4778"
        y="196.2417"
        x="-284.2016"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="196.2417"
          x="-284.2016"
          id="tspan4780"
          sodipodi:role="line"><tspan
            id="tspan4782"
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px">Ricciardo B.</tspan></tspan></text>
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px">Ricciardo B.</tspan></tspan></text>
     <text
        transform="scale(1.03467,0.96649173)"
        id="text4607"
        y="71.214653"
        x="-135.67703"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="71.214653"
          x="-135.67703"
@@ -2407,7 +2555,7 @@
          sodipodi:role="line">-60.555</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-135.67703"
        y="102.47143"
        id="text4662"
@@ -2421,7 +2569,7 @@
        id="text4746"
        y="164.98497"
        x="-135.67703"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="164.98497"
          x="-135.67703"
@@ -2429,7 +2577,7 @@
          sodipodi:role="line">+10.555</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-135.67703"
        y="196.2417"
        id="text4786"
@@ -2440,7 +2588,7 @@
          y="196.2417">+10.555</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:39.40356445px;line-height:144.00000572%;font-family:sans-serif;letter-spacing:28.80399895px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:39.4036px;line-height:144%;font-family:sans-serif;letter-spacing:28.804px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-327.84305"
        y="73.125992"
        id="text4236"><tspan
@@ -2448,14 +2596,14 @@
          id="tspan4238"
          x="-327.84305"
          y="73.125992"
-         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.62722969px;line-height:144.00000572%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726122px;fill:#ffffff">1</tspan></text>
+         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.6272px;line-height:144%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726px;fill:#ffffff">1</tspan></text>
     <text
        id="text4650"
        y="103.3354"
        x="-327.84305"
-       style="font-style:normal;font-weight:normal;font-size:39.40356445px;line-height:144.00000572%;font-family:sans-serif;letter-spacing:28.80399895px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:39.4036px;line-height:144%;font-family:sans-serif;letter-spacing:28.804px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.62722969px;line-height:144.00000572%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726122px;fill:#ffffff"
+         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.6272px;line-height:144%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726px;fill:#ffffff"
          y="103.3354"
          x="-327.84305"
          id="tspan4652"
@@ -2464,16 +2612,16 @@
        id="text4686"
        y="133.5448"
        x="-327.84305"
-       style="font-style:normal;font-weight:normal;font-size:39.40356445px;line-height:144.00000572%;font-family:sans-serif;letter-spacing:28.80399895px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:39.4036px;line-height:144%;font-family:sans-serif;letter-spacing:28.804px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.62722969px;line-height:144.00000572%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726122px;fill:#ffffff"
+         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.6272px;line-height:144%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726px;fill:#ffffff"
          y="133.5448"
          x="-327.84305"
          id="tspan4688"
          sodipodi:role="line">3</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:39.40356445px;line-height:144.00000572%;font-family:sans-serif;letter-spacing:28.80399895px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:39.4036px;line-height:144%;font-family:sans-serif;letter-spacing:28.804px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-327.84305"
        y="163.75421"
        id="text4734"><tspan
@@ -2481,14 +2629,14 @@
          id="tspan4736"
          x="-327.84305"
          y="163.75421"
-         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.62722969px;line-height:144.00000572%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726122px;fill:#ffffff">4</tspan></text>
+         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.6272px;line-height:144%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726px;fill:#ffffff">4</tspan></text>
     <text
        id="text4774"
        y="193.96359"
        x="-327.84305"
-       style="font-style:normal;font-weight:normal;font-size:39.40356445px;line-height:144.00000572%;font-family:sans-serif;letter-spacing:28.80399895px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:39.4036px;line-height:144%;font-family:sans-serif;letter-spacing:28.804px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.62722969px;line-height:144.00000572%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726122px;fill:#ffffff"
+         style="font-style:italic;font-variant:normal;font-weight:600;font-stretch:normal;font-size:24.6272px;line-height:144%;font-family:FreeSans;-inkscape-font-specification:'FreeSans Semi-Bold Italic';letter-spacing:6.56726px;fill:#ffffff"
          y="193.96359"
          x="-327.84305"
          id="tspan4776"
@@ -2528,7 +2676,7 @@
     </g>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="670.6922"
        y="77.254646"
        id="text5733"
@@ -2537,14 +2685,14 @@
          id="tspan5735"
          x="670.6922"
          y="77.254646"><tspan
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px"
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px"
            id="tspan5737">BEST</tspan></tspan></text>
     <text
        transform="scale(1.03467,0.96649173)"
        id="text5739"
        y="79.32399"
        x="753.49536"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="79.32399"
          x="753.49536"
@@ -2626,14 +2774,14 @@
        id="text6019"
        y="110.36409"
        x="670.6922"
-       style="font-style:normal;font-weight:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747381px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;letter-spacing:3.39747px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          y="110.36409"
          x="670.6922"
          id="tspan6021"
          sodipodi:role="line"><tspan
            id="tspan6023"
-           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.1755265px;word-spacing:0px">LAST</tspan></tspan></text>
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.17553px;word-spacing:0px">LAST</tspan></tspan></text>
     <rect
        ry="2.7876987"
        rx="2.5013337"
@@ -2669,7 +2817,7 @@
     </g>
     <text
        xml:space="preserve"
-       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.74052811px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7405px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="753.49536"
        y="112.43343"
        id="text6025"
@@ -3354,7 +3502,7 @@
        sodipodi:nodetypes="ccccc" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:1000%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:1000%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="180.07811"
        y="1077.776"
        id="text4755"><tspan
@@ -3362,10 +3510,10 @@
          id="tspan4757"
          x="180.07811"
          y="1077.776"
-         style="font-size:62.50000381px;line-height:1000%;letter-spacing:0px">4</tspan></text>
+         style="font-size:62.5px;line-height:1000%;letter-spacing:0px">4</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="265.56815"
        y="1066.7665"
        id="text4759"><tspan
@@ -3373,10 +3521,10 @@
          id="tspan4761"
          x="265.56815"
          y="1066.7665"
-         style="font-size:50.00000381px;letter-spacing:0px">160</tspan></text>
+         style="font-size:50px;letter-spacing:0px">160</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="170.96167"
        y="1094.3218"
        id="text4763"><tspan
@@ -3389,7 +3537,7 @@
        id="text4785"
        y="1094.3218"
        x="293.8208"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
          style="letter-spacing:0px"
          y="1094.3218"
@@ -3432,9 +3580,9 @@
        id="text4998"
        y="872.53088"
        x="236.25174"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:1000%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:1000%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         style="font-size:50.00000381px;line-height:1000%;letter-spacing:0px"
+         style="font-size:50px;line-height:1000%;letter-spacing:0px"
          y="872.53088"
          x="236.25174"
          id="tspan5000"
@@ -3443,9 +3591,9 @@
        id="text5002"
        y="872.08838"
        x="315.629"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         style="font-size:31.25000191px;letter-spacing:0px"
+         style="font-size:31.25px;letter-spacing:0px"
          y="872.08838"
          x="315.629"
          id="tspan5004"
@@ -3454,16 +3602,16 @@
        id="text5006"
        y="828.02533"
        x="231.38336"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:15.00000095px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:15px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px"
          y="828.02533"
          x="231.38336"
          id="tspan5008"
          sodipodi:role="line">GEAR</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45000076px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-weight:normal;font-size:18.75px;line-height:125%;font-family:sans-serif;letter-spacing:43.45px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="308.39713"
        y="828.02533"
        id="text5010"><tspan
@@ -3471,7 +3619,7 @@
          id="tspan5012"
          x="308.39713"
          y="828.02533"
-         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:15.00000095px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px">SPEED</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:15px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';letter-spacing:0px">SPEED</tspan></text>
     <g
        id="laptime-container-grey"
        inkscape:label="#g4690"

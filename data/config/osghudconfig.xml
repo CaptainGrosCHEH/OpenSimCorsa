@@ -2,7 +2,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="OSGHUDconfiguration" version="1.11">
+<params name="OSGHUDconfiguration" version="1.12">
 	<section name="board">
 		<!-- board backgrounds -->
 		<section name="board-player1-background">
@@ -784,6 +784,57 @@
 			<attstr name="position-myPoint" val="bc"/>
 			<attnum name="position-verticalModifier" val="126"/>
 			<attnum name="position-horizontalModifier" val="60"/>
+		</section>
+
+		<!-- driver inputs -->
+		<section name="driverinput-container">
+			<attstr name="type" val="image"/>
+			<attstr name="url" val="data/img/osg-hud/driverinput-container.png"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bl"/>
+			<attnum name="position-verticalModifier" val="20"/>
+			<attnum name="position-horizontalModifier" val="200"/>
+		</section>
+
+		<section name="driverinput-clutch">
+			<attstr name="type" val="image"/>
+			<attstr name="url" val="data/img/osg-hud/driverinput-clutch.png"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bl"/>
+			<attnum name="position-verticalModifier" val="34"/>
+			<attnum name="position-horizontalModifier" val="222.5"/>
+		</section>
+
+		<section name="driverinput-brake">
+			<attstr name="type" val="image"/>
+			<attstr name="url" val="data/img/osg-hud/driverinput-brake.png"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bl"/>
+			<attnum name="position-verticalModifier" val="34"/>
+			<attnum name="position-horizontalModifier" val="242.5"/>
+		</section>
+
+		<section name="driverinput-throttle">
+			<attstr name="type" val="image"/>
+			<attstr name="url" val="data/img/osg-hud/driverinput-throttle.png"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bl"/>
+			<attnum name="position-verticalModifier" val="34"/>
+			<attnum name="position-horizontalModifier" val="263"/>
+		</section>
+
+		<section name="driverinput-wheel">
+			<attstr name="type" val="imagerotable"/>
+			<attstr name="url" val="data/img/osg-hud/driverinput-wheel.png"/>
+			<attstr name="position-refObj" val="screen"/>
+			<attstr name="position-refObjPoint" val="bc"/>
+			<attstr name="position-myPoint" val="bl"/>
+			<attnum name="position-verticalModifier" val="30"/>
+			<attnum name="position-horizontalModifier" val="285"/>
 		</section>
 
 	</section>
