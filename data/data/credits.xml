@@ -50,22 +50,22 @@
 
       <section name="records">
         <section name="0">
+       	  <attstr name="name" val="Alfonso Saavedra" />
+          <attstr name="contribs" val="New web site" />
+          <attstr name="role" val="Developer Web" />
+          <attstr name="web" val="" />
+        </section>
+        <section name="1">
           <attstr name="name" val="Andrew Sumner"/>
           <attstr name="contribs" val="SC, 36GP, LS1 and LS2 cars sets, USR robot, Corkscrew track, 3D graphics"/>
           <attstr name="role" val="Artist, Developer"/>
           <attstr name="web" val="http://sites.google.com/site/torcscreations"/>
         </section>
-        <section name="1">
+        <section name="2">
           <attstr name="name" val="Daniel Schellhammer"/>
           <attstr name="contribs" val="DanDroid robot"/>
           <attstr name="role" val="Developer"/>
           <attstr name="web" val="http://sites.google.com/site/torcscreations"/>
-        </section>
-        <section name="2">
-          <attstr name="name" val="Eckhard M. Jaeger"/>
-          <attstr name="contribs" val="Game house-style, Web site, HQ reworks of many tracks and cars"/>
-          <attstr name="role" val="Artist"/>
-          <attstr name="web" val="http://my.opera.com/area42"/>
         </section>
         <section name="3">
           <attstr name="name" val="Enrico Mattea (aka Ocirne)"/>
@@ -185,7 +185,7 @@
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="3">
-          <attstr name="name" val="Chad3000"/>
+          <attstr name="name" val="Chad Phillips (aka chad3006)"/>
           <attstr name="contribs" val="3D graphics"/>
           <attstr name="role" val="Artist"/>
           <attstr name="web" val=""/>
@@ -203,72 +203,78 @@
           <attstr name="web" val=""/>
         </section>
         <section name="6">
+          <attstr name="name" val="Eckhard M. Jaeger"/>
+          <attstr name="contribs" val="Game house-style, older Web site, HQ reworks of many tracks and cars"/>
+          <attstr name="role" val="Artist"/>
+          <attstr name="web" val="http://my.opera.com/area42"/>
+        </section>
+        <section name="7">
           <attstr name="name" val="Eugen Treise"/>
           <attstr name="role" val="Tester"/>
           <attstr name="contribs" val="XSLT for result formatting, testing"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="7">
+        <section name="8">
           <attstr name="name" val="Filipe Lopes"/>
           <attstr name="contribs" val="Ubuntu packages"/>
           <attstr name="role" val="Packager"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="8">
+        <section name="9">
           <attstr name="name" val="Jaime Vives Piqueres"/>
           <attstr name="role" val="Artist"/>
           <attstr name="contribs" val="HQ lighting expertise, Showroom track for car previews"/>
           <attstr name="web" val="http://www.ignorancia.org"/>
         </section>
-		<section name="9">
+		<section name="10">
           <attstr name="name" val="Jean-Philippe Meuret"/>
           <attstr name="contribs" val="Code architecture, Multi-threading"/>
           <attstr name="role" val="Developer, Moderator"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
-        <section name="10">
+        <section name="11">
           <attstr name="name" val="Jan Ullmann"/>
           <attstr name="role" val="Sound expert"/>
           <attstr name="contribs" val="HQ rework of most sound samples (except most car specific ones)"/>
           <attstr name="web" val="http://www.audioberlin.com"/>
         </section>
-        <section name="11">
+        <section name="12">
           <attstr name="name" val="Jurgen Schuessler"/>
           <attstr name="role" val="Tester"/>
           <attstr name="contribs" val="Testing cars and tracks"/>
           <attstr name="web" val=""/>
         </section>
-        <section name="12">
+        <section name="13">
           <attstr name="name" val="Kennet Eriksson"/>
           <attstr name="contribs" val="Test drive, Car setups analysis"/>
           <attstr name="role" val="Test driver"/>
           <attstr name="web" val=""/>
         </section>
-	<section name="13">
+		<section name="14">
           <attstr name="name" val="Mart Kelder"/>
           <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
           <attstr name="role" val="Developer"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
-        <section name="14">
+        <section name="15">
           <attstr name="name" val="Sebastian Heni"/>
           <attstr name="contribs" val="Tests"/>
           <attstr name="role" val="Artist, Tester"/>
           <attstr name="web" val="http://seba.yolasite.com"/>
         </section>
-        <section name="15">
+        <section name="16">
           <attstr name="name" val="Uwe Kadritzke"/>
           <attstr name="contribs" val="36 GP board meters, Tests"/>
           <attstr name="role" val="Artist, Tester"/>
           <attstr name="web" val="http://uwe.kadritzke.de"/>
         </section>
-        <section name="16">
+        <section name="17">
           <attstr name="name" val="Vicente Marti"/>
           <attstr name="contribs" val="Tests, WIP MP1 cars, TCSE updates for SD"/>
           <attstr name="role" val="Artist, Tester"/>
           <attstr name="web" val="http://www.vmarti.es"/>
         </section>
-        <section name="17">
+        <section name="18">
           <attstr name="name" val="W-E-C"/>
           <attstr name="contribs" val="Car 3D models updates / fixes"/>
           <attstr name="role" val="Artist"/>
