@@ -7,6 +7,7 @@ New driver & setup altered for production class, Andrew Sumner 2007.
 Reworked texture and various optimizations Eckhard M. Jäger 2008/ 2010
 Copyright 2011 W.E.C (Reworked 3D model)
 Copyright 2012 Eckhard M. Jäger (texture and mesh improvements)
+copyright 2021 Chad Phillips (interior updates)
 
 Copyleft: this work of art is free, you can redistribute
 it and/or modify it according to terms of the Free Art license.
