@@ -7,7 +7,7 @@
    viewBox="0 0 1280 1024"
    id="svg2"
    version="1.1"
-   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
    sodipodi:docname="hudtest.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -1295,6 +1295,16 @@
        y2="834.99585"
        gradientUnits="userSpaceOnUse"
        gradientTransform="matrix(0.53654944,0,0,0.53654944,368.52167,561.09862)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4228"
+       id="linearGradient1459"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.59023992,0,0,0.65781353,324.35791,714.52248)"
+       x1="-139.03743"
+       y1="76.716484"
+       x2="-139.03743"
+       y2="155.89397" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -1303,11 +1313,11 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="3.1640975"
-     inkscape:cx="341.17153"
-     inkscape:cy="1068.8672"
+     inkscape:zoom="0.5593387"
+     inkscape:cx="295.88512"
+     inkscape:cy="659.70761"
      inkscape:document-units="px"
-     inkscape:current-layer="layer2"
+     inkscape:current-layer="layer1"
      showgrid="false"
      inkscape:window-width="1920"
      inkscape:window-height="1011"
@@ -1419,6 +1429,19 @@
          rx="2.869338"
          ry="2.9025254" />
     </g>
+    <rect
+       inkscape:export-ydpi="97.120865"
+       inkscape:export-xdpi="97.120865"
+       inkscape:label="#rect4646"
+       style="fill:url(#linearGradient1459);fill-opacity:1;stroke:#000000;stroke-width:0.809743;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="board-player-normal-5"
+       width="295.75537"
+       height="20.503922"
+       x="152.7205"
+       y="771.63"
+       rx="2.5013337"
+       ry="2.7876987"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/dash-items.png.png" />
     <rect
        style="opacity:1;fill:url(#linearGradient4668);fill-opacity:1;stroke:#000000;stroke-width:0.87541592;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect4660"
