@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.6">
+<params mode="mw" type="template" name="Player Pref" version="1.7">
 
   <section name="Preferences">
 
@@ -282,10 +282,10 @@
           <attnum name="multiplier" val="100"/>
         </section>
 
-        <section name="lowSpeedCostantForceEffect">
+        <section name="lowSpeedConstantForceEffect">
           <attnum name="enabled" unit="" val="0"/>
           <attnum name="multiplier" val="100"/>
-          <attnum name="maxSpeedAtWithcForceIsApplied" val="40"/>
+          <attnum name="maxSpeedAtWhichForceIsApplied" val="40"/>
           <attnum name="maxForce" val="10000"/>
         </section>
 

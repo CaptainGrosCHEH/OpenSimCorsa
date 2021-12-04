@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="forcefeedbackconfigmenu" version="1.0">
+<params name="forcefeedbackconfigmenu" version="1.1">
 
 	<section name="dynamic controls">
 <!-- global effect -->
@@ -143,7 +143,7 @@
 			<attstr name="font" val="medium"/>
 		</section>
 
-<!-- lowSpeedCostantForce effect -->
+<!-- lowSpeedConstantForce effect -->
 
 		<!-- checkbox -->
 		<section name="lowSpeedConstantForceEffectenabled">
@@ -172,7 +172,7 @@
 		</section>
 
 		<!-- input fields -->
-		<section name="lowSpeedConstantForceEffectmaxSpeedAtWithcForceIsApplied">
+		<section name="lowSpeedConstantForceEffectmaxSpeedAtWhichForceIsApplied">
 			<attstr name="type" val="edit box"/>
 			<attnum name="max len" val="6"/>
 			<attnum name="x" val="500"/>
@@ -338,7 +338,7 @@
 			<attstr name="tip" val="Mutiplier for the vibration forces"/>
 		</section>
 
-		<!-- lowSpeedCostantForce effect -->
+		<!-- lowSpeedConstantForce effect -->
 		<section name="9">
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="350"/>
