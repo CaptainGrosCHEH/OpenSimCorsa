@@ -1313,9 +1313,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.5593387"
-     inkscape:cx="295.88512"
-     inkscape:cy="659.70761"
+     inkscape:zoom="6.328195"
+     inkscape:cx="1288.7561"
+     inkscape:cy="1328.1828"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -2352,6 +2352,132 @@
          d="m -300.88825,837.50787 c -0.005,-1.79403 -2.30511,-1.57635 -2.70917,-4.34491 -0.53821,-2.53496 1.97122,-2.87158 2.08252,-5.70631 0.42088,-1.74356 -3.31675,-2.94121 -3.25719,-4.01211 l -0.004,-0.52634"
          style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.329;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
     </g>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420"
+       width="29.355396"
+       height="50.323536"
+       x="827.99054"
+       y="1084.6184"
+       rx="4.1936278"
+       ry="4.1936278"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-optimal.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#00ff00;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-35"
+       width="29.355396"
+       height="50.323536"
+       x="827.99054"
+       y="1084.6184"
+       rx="4.1936278"
+       ry="4.1936278"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-optimal.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#00ff00;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-6"
+       width="10.5"
+       height="50.323536"
+       x="838.16492"
+       y="1159.6184"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-left-optimal.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <path
+       id="rect1420-36"
+       style="display:inline;fill:#00ff00;stroke:#000100;stroke-width:2.09681"
+       d="m 832.18417,1159.6184 h 5.96814 v 50.3235 h -5.96814 c -2.32327,0 -4.19363,-1.8703 -4.19363,-4.1936 v -41.9363 c 0,-2.3232 1.87036,-4.1936 4.19363,-4.1936 z"
+       sodipodi:nodetypes="sccssss"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-optimal-left.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <path
+       id="rect1420-36-7"
+       style="display:inline;fill:#00ff00;stroke:#000100;stroke-width:2.09681"
+       d="m 854.58368,1159.6184 h -5.96814 v 50.3235 h 5.96814 c 2.32327,0 4.19363,-1.8703 4.19363,-4.1936 v -41.9363 c 0,-2.3232 -1.87036,-4.1936 -4.19363,-4.1936 z"
+       sodipodi:nodetypes="sccssss"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-optimal-right.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#004dff;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-6-9"
+       width="10.5"
+       height="50.323536"
+       x="875.66492"
+       y="1159.6184"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold-middle.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <path
+       id="rect1420-36-1"
+       style="display:inline;fill:#004dff;fill-opacity:1;stroke:#000100;stroke-width:2.09681"
+       d="m 869.68417,1159.6184 h 5.96814 v 50.3235 h -5.96814 c -2.32327,0 -4.19363,-1.8703 -4.19363,-4.1936 v -41.9363 c 0,-2.3232 1.87036,-4.1936 4.19363,-4.1936 z"
+       sodipodi:nodetypes="sccssss"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold-left.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <path
+       id="rect1420-36-7-2"
+       style="display:inline;fill:#004dff;fill-opacity:1;stroke:#000100;stroke-width:2.09681"
+       d="m 892.08368,1159.6184 h -5.96814 v 50.3235 h 5.96814 c 2.32327,0 4.19363,-1.8703 4.19363,-4.1936 v -41.9363 c 0,-2.3232 -1.87036,-4.1936 -4.19363,-4.1936 z"
+       sodipodi:nodetypes="sccssss"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold-right.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#ff0000;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-6-9-0"
+       width="10.5"
+       height="50.323536"
+       x="913.16492"
+       y="1159.6184"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-hot-middle.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <path
+       id="rect1420-36-1-9"
+       style="display:inline;fill:#ff0000;fill-opacity:1;stroke:#000100;stroke-width:2.09681"
+       d="m 907.18417,1159.6184 h 5.96814 v 50.3235 h -5.96814 c -2.32327,0 -4.19363,-1.8703 -4.19363,-4.1936 v -41.9363 c 0,-2.3232 1.87036,-4.1936 4.19363,-4.1936 z"
+       sodipodi:nodetypes="sccssss"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-hot-left.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <path
+       id="rect1420-36-7-2-3"
+       style="display:inline;fill:#ff0000;fill-opacity:1;stroke:#000100;stroke-width:2.09681"
+       d="m 929.58368,1159.6184 h -5.96814 v 50.3235 h 5.96814 c 2.32327,0 4.19363,-1.8703 4.19363,-4.1936 v -41.9363 c 0,-2.3232 -1.87036,-4.1936 -4.19363,-4.1936 z"
+       sodipodi:nodetypes="sccssss"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-hot-right.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#0000ff;fill-opacity:1;stroke:#000001;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-3"
+       width="29.355396"
+       height="50.323536"
+       x="869.92682"
+       y="1084.6184"
+       rx="4.1936278"
+       ry="4.1936278"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#ff0000;fill-opacity:1;stroke:#000001;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-3-6"
+       width="29.355396"
+       height="50.323536"
+       x="911.8631"
+       y="1084.6184"
+       rx="4.1936278"
+       ry="4.1936278"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-hot.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
   </g>
   <g
      inkscape:groupmode="layer"
