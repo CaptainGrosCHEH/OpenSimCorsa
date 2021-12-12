@@ -1313,9 +1313,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="6.328195"
-     inkscape:cx="1288.7561"
-     inkscape:cy="1328.1828"
+     inkscape:zoom="3.1640975"
+     inkscape:cx="1128.4418"
+     inkscape:cy="1324.2323"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -2384,6 +2384,26 @@
        x="838.16492"
        y="1159.6184"
        inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-left-optimal.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#00ff00;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-6-7"
+       width="5.625"
+       height="50.323536"
+       x="809.01642"
+       y="1159.7838"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tiredegradation-on.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;fill:#525252;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
+       id="rect1420-6-7-5"
+       width="5.625"
+       height="50.323536"
+       x="790.26636"
+       y="1159.7838"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tiredegradation-off.png"
        inkscape:export-xdpi="135"
        inkscape:export-ydpi="135" />
     <path

@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.14">
+<params name="osghudconfig" version="1.15">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="0"/>
@@ -1269,9 +1269,82 @@
         <attstr name="text" val="{{temp}}"/>
       </section>
 
+<!-- tire degradation -->
+      <section name="tire-degradation-fl-off">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
+		  <attstr name="position-refObj" val="tire-fl-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tl"/>
+		  <attstr name="position-myPoint" val="tl"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="-15"/>
+      </section>
+      <section name="tire-degradation-fr-off">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
+		  <attstr name="position-refObj" val="tire-fr-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tr"/>
+		  <attstr name="position-myPoint" val="tr"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="15"/>
+      </section>
+      <section name="tire-degradation-rl-off">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
+		  <attstr name="position-refObj" val="tire-rl-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tl"/>
+		  <attstr name="position-myPoint" val="tl"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="-15"/>
+      </section>
+      <section name="tire-degradation-rr-off">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
+		  <attstr name="position-refObj" val="tire-rr-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tr"/>
+		  <attstr name="position-myPoint" val="tr"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="15"/>
+      </section>
 
 
 
+      <section name="tire-degradation-fl-on">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
+		  <attstr name="position-refObj" val="tire-fl-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tl"/>
+		  <attstr name="position-myPoint" val="tl"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="-15"/>
+      </section>
+      <section name="tire-degradation-fr-on">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
+		  <attstr name="position-refObj" val="tire-fr-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tr"/>
+		  <attstr name="position-myPoint" val="tr"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="15"/>
+      </section>
+      <section name="tire-degradation-rl-on">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
+		  <attstr name="position-refObj" val="tire-rl-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tl"/>
+		  <attstr name="position-myPoint" val="tl"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="-15"/>
+      </section>
+      <section name="tire-degradation-rr-on">
+		  <attstr name="type" val="image"/>
+		  <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
+		  <attstr name="position-refObj" val="tire-rr-out-cold"/>
+		  <attstr name="position-refObjPoint" val="tr"/>
+		  <attstr name="position-myPoint" val="tr"/>
+		  <attnum name="position-verticalModifier" val="0"/>
+		  <attnum name="position-horizontalModifier" val="15"/>
+      </section>
 
     </section>
 
