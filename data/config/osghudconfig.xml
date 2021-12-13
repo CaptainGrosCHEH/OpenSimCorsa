@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.17">
+<params name="osghudconfig" version="1.18">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="0"/>
@@ -867,7 +867,7 @@
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="10"/>
-        <attnum name="position-horizontalModifier" val="-200"/>
+        <attnum name="position-horizontalModifier" val="-150"/>
         <attstr name="text" val="{{debuginfo}}"/>
       </section>
       
@@ -880,7 +880,7 @@
           <attstr name="position-refObjPoint" val="bc"/>
           <attstr name="position-myPoint" val="bc"/>
           <attnum name="position-verticalModifier" val="100"/>
-          <attnum name="position-horizontalModifier" val="540"/>
+          <attnum name="position-horizontalModifier" val="500"/>
       </section>
       <section name="tire-fl-out-optimal">
           <attstr name="type" val="image"/>
@@ -996,7 +996,7 @@
           <attstr name="position-refObjPoint" val="bc"/>
           <attstr name="position-myPoint" val="bc"/>
           <attnum name="position-verticalModifier" val="10"/>
-          <attnum name="position-horizontalModifier" val="540"/>
+          <attnum name="position-horizontalModifier" val="500"/>
       </section>
       <section name="tire-rl-out-optimal">
           <attstr name="type" val="image"/>
@@ -1112,7 +1112,7 @@
           <attstr name="position-refObjPoint" val="bc"/>
           <attstr name="position-myPoint" val="bc"/>
           <attnum name="position-verticalModifier" val="100"/>
-          <attnum name="position-horizontalModifier" val="640"/>
+          <attnum name="position-horizontalModifier" val="580"/>
       </section>
       <section name="tire-fr-in-optimal">
           <attstr name="type" val="image"/>
@@ -1228,7 +1228,7 @@
           <attstr name="position-refObjPoint" val="bc"/>
           <attstr name="position-myPoint" val="bc"/>
           <attnum name="position-verticalModifier" val="10"/>
-          <attnum name="position-horizontalModifier" val="640"/>
+          <attnum name="position-horizontalModifier" val="580"/>
       </section>
       <section name="tire-rr-in-optimal">
           <attstr name="type" val="image"/>
@@ -1410,6 +1410,28 @@
           <attstr name="position-myPoint" val="tr"/>
           <attnum name="position-verticalModifier" val="0"/>
           <attnum name="position-horizontalModifier" val="15"/>
+      </section>
+
+<!-- gforces -->
+      <section name="gforces-graph">
+          <attstr name="type" val="image"/>
+          <attstr name="url" val="data/img/osg-hud/gforces-graph.png"/>
+          <attstr name="position-refObj" val="screen"/>
+          <attstr name="position-refObjPoint" val="bc"/>
+          <attstr name="position-myPoint" val="bl"/>
+          <attnum name="position-verticalModifier" val="20"/>
+          <attnum name="position-horizontalModifier" val="660"/>
+
+      </section>
+
+      <section name="gforces-dot">
+          <attstr name="type" val="image"/>
+          <attstr name="url" val="data/img/osg-hud/gforces-dot.png"/>
+          <attstr name="position-refObj" val="gforces-graph"/>
+          <attstr name="position-refObjPoint" val="mc"/>
+          <attstr name="position-myPoint" val="mc"/>
+          <attnum name="position-verticalModifier" val="0"/>
+          <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
     </section>
