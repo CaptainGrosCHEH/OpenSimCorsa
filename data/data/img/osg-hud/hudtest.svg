@@ -1313,9 +1313,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="3.1640975"
-     inkscape:cx="1128.4418"
-     inkscape:cy="1324.2323"
+     inkscape:zoom="5.0123545"
+     inkscape:cx="1255.398"
+     inkscape:cy="1371.8104"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -2422,6 +2422,18 @@
        inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-optimal-right.png"
        inkscape:export-xdpi="135"
        inkscape:export-ydpi="135" />
+    <rect
+       style="display:inline;opacity:1;fill:#000000;fill-opacity:1;stroke:#000100;stroke-width:0.46875;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1420-6-7-5-3"
+       width="23.4375"
+       height="13.125"
+       x="831.84729"
+       y="1179.5336"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-temps-background.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135"
+       rx="2.8125"
+       ry="2.8125" />
     <rect
        style="display:inline;fill:#004dff;fill-opacity:1;stroke:#000100;stroke-width:2.09681;stroke-opacity:1"
        id="rect1420-6-9"
