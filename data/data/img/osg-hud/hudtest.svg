@@ -1313,9 +1313,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="5.0123545"
-     inkscape:cx="1255.398"
-     inkscape:cy="1371.8104"
+     inkscape:zoom="3.5442698"
+     inkscape:cx="1285.8784"
+     inkscape:cy="1379.1275"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -2510,6 +2510,38 @@
        inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-hot.png"
        inkscape:export-xdpi="135"
        inkscape:export-ydpi="135" />
+    <g
+       id="g4327"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-slip-indicator.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135">
+      <rect
+         style="display:inline;fill:none;fill-opacity:1;stroke:#ff0000;stroke-width:2.09681;stroke-opacity:1"
+         id="rect1420-6-9-6"
+         width="10.5"
+         height="50.323536"
+         x="873.95868"
+         y="1233.8362"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold-middle.png"
+         inkscape:export-xdpi="135"
+         inkscape:export-ydpi="135" />
+      <path
+         id="rect1420-36-1-7"
+         style="display:inline;fill:none;fill-opacity:1;stroke:#ff0000;stroke-width:2.09681;stroke-opacity:1"
+         d="m 865.89595,1233.8362 h 5.96814 v 50.3235 h -5.96814 c -2.32327,0 -4.19363,-1.8703 -4.19363,-4.1936 v -41.9363 c 0,-2.3232 1.87036,-4.1936 4.19363,-4.1936 z"
+         sodipodi:nodetypes="sccssss"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold-left.png"
+         inkscape:export-xdpi="135"
+         inkscape:export-ydpi="135" />
+      <path
+         id="rect1420-36-7-2-5"
+         style="display:inline;fill:none;fill-opacity:1;stroke:#ff0000;stroke-width:2.09681;stroke-opacity:1"
+         d="m 892.52683,1233.8362 h -5.96814 v 50.3235 h 5.96814 c 2.32327,0 4.19363,-1.8703 4.19363,-4.1936 v -41.9363 c 0,-2.3232 -1.87036,-4.1936 -4.19363,-4.1936 z"
+         sodipodi:nodetypes="sccssss"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/tire-cold-right.png"
+         inkscape:export-xdpi="135"
+         inkscape:export-ydpi="135" />
+    </g>
   </g>
   <g
      inkscape:groupmode="layer"

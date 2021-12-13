@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.16">
+<params name="osghudconfig" version="1.17">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="0"/>
@@ -957,6 +957,15 @@
           <attnum name="position-horizontalModifier" val="0"/>
       </section>
       
+      <section name="tire-fl-slip">
+          <attstr name="type" val="image"/>
+          <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
+          <attstr name="position-refObj" val="tire-fl-out-cold"/>
+          <attstr name="position-refObjPoint" val="tl"/>
+          <attstr name="position-myPoint" val="tl"/>
+          <attnum name="position-verticalModifier" val="0"/>
+          <attnum name="position-horizontalModifier" val="0"/>
+      </section>
       <section name="tire-fl-temps-background">
           <attstr name="type" val="image"/>
           <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
@@ -1064,6 +1073,15 @@
           <attnum name="position-horizontalModifier" val="0"/>
       </section>
       
+      <section name="tire-rl-slip">
+          <attstr name="type" val="image"/>
+          <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
+          <attstr name="position-refObj" val="tire-rl-out-cold"/>
+          <attstr name="position-refObjPoint" val="tl"/>
+          <attstr name="position-myPoint" val="tl"/>
+          <attnum name="position-verticalModifier" val="0"/>
+          <attnum name="position-horizontalModifier" val="0"/>
+      </section>
       <section name="tire-rl-temps-background">
           <attstr name="type" val="image"/>
           <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
@@ -1170,7 +1188,16 @@
           <attnum name="position-verticalModifier" val="0"/>
           <attnum name="position-horizontalModifier" val="0"/>
       </section>
-      
+
+      <section name="tire-fr-slip">
+          <attstr name="type" val="image"/>
+          <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
+          <attstr name="position-refObj" val="tire-fr-in-cold"/>
+          <attstr name="position-refObjPoint" val="tl"/>
+          <attstr name="position-myPoint" val="tl"/>
+          <attnum name="position-verticalModifier" val="0"/>
+          <attnum name="position-horizontalModifier" val="0"/>
+      </section>
       <section name="tire-fr-temps-background">
           <attstr name="type" val="image"/>
           <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
@@ -1272,6 +1299,16 @@
           <attstr name="type" val="image"/>
           <attstr name="url" val="data/img/osg-hud/tire-hot-right.png"/>
           <attstr name="position-refObj" val="tire-rr-out-cold"/>
+          <attstr name="position-refObjPoint" val="tl"/>
+          <attstr name="position-myPoint" val="tl"/>
+          <attnum name="position-verticalModifier" val="0"/>
+          <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="tire-rr-slip">
+          <attstr name="type" val="image"/>
+          <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
+          <attstr name="position-refObj" val="tire-rr-in-cold"/>
           <attstr name="position-refObjPoint" val="tl"/>
           <attstr name="position-myPoint" val="tl"/>
           <attnum name="position-verticalModifier" val="0"/>
