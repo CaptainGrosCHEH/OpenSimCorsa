@@ -496,7 +496,9 @@
 		<!-- tire degradation -->
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
+		<attnum name="optimal temperature" val="353.15"/>
 	</section>
+
 	<section name="Front Left Wheel">
 		<attnum name="ypos" unit="m" val="0.835"/>
 		<attnum name="rim diameter" unit="in" val="19.0"/>
@@ -516,7 +518,9 @@
 		<!-- tire degradation -->
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
+		<attnum name="optimal temperature" val="353.15"/>
 	</section>
+
 	<section name="Rear Right Wheel">
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="19.0"/>
@@ -536,7 +540,9 @@
 		<!-- tire degradation -->
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
+		<attnum name="optimal temperature" val="353.15"/>
 	</section>
+
 	<section name="Rear Left Wheel">
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="19.0"/>
@@ -556,12 +562,15 @@
 		<!-- tire degradation -->
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
+		<attnum name="optimal temperature" val="353.15"/>
 	</section>
+
 	<section name="Front Anti-Roll Bar">
 		<attnum name="spring" unit="N/m" val="0"/>
 		<attnum name="suspension course" unit="m" val="0.0"/>
 		<attnum name="bellcrank" val="1.0"/>
 	</section>
+
 	<section name="Rear Anti-Roll Bar">
 		<attnum name="spring" unit="N/m" val="0"/>
 		<attnum name="suspension course" unit="m" val="0.0"/>
