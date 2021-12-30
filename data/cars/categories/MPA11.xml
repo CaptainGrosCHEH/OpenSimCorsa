@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
-<!-- 
+<!--
     file                 : MPA11.xml
     created              : Wed JAN 14 00:30:00 CET 2013
 	version              : 1
 	Based on             : MPA1.xml delivered with SD 2.1
-	
+
 -->
 <!--    This program is free software; you can redistribute it and/or modify  -->
 <!--    it under the terms of the GNU General Public License as published by  -->
@@ -12,6 +12,17 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 <params name="Monoposto America 2011" type="template">
+	<section name="Features">
+		<!-- Mandatory Features -->
+		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
+		<attstr name="fixed low speed grip" in="yes" val="yes"/>
+		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
+		<!-- Optional Features -->
+		<attstr name="enable abs" in="yes,no" val="yes"/>
+		<attstr name="enable tcl" in="yes,no" val="yes"/>
+		<attstr name="enable esp" in="yes,no" val="yes"/>
+	</section>
+
 	<section name="Car">
 		<attstr name="category" val="MPA11"/>
 		<!-- min: 190" - max: 199" -->
@@ -39,24 +50,24 @@
 		<attnum name="initial fuel" unit="l" min="1.0" max="83.279" val="50"/>
 	</section>
 	<section name="Aerodynamics">
-		<!-- Formula used to compute values: 
-		
-		power = 1/2*p*S*(v^3)*cx 
-		
+		<!-- Formula used to compute values:
+
+		power = 1/2*p*S*(v^3)*cx
+
 		For road courses:
 		- vmax                                       =~ 340 kph (94.4444 m/s)
 		- max power                                  =~ 680HP   (507076 W)
 		- Frontal surface for road kit               =~ 1.5522796 m2
 		- Volumic mass of the air (p)                =~ 1.2 kg/m3
-		
+
 		Value for Cx for road kit computed this way: 0.646283
-		
+
 		For ovals:
 		- vmax                                       =~ 400 kph (111.111 m/s)
 		- max power                                  =~ 680HP   (507076 W)
 		- Frontal surface for oval kit               =~ 1.417414 m2
 		- Volumic mass of the air (p)                =~ 1.2 kg/m3
-		
+
 		Value for Cx for oval kit computed this way: 0.434663
 		-->
 		<attnum name="Cx" min="0.15" max="0.95" val="0.415"/>
@@ -65,12 +76,12 @@
 		<attnum name="front Clift" min="0.1" max="0.7" val="0.52"/>
 		<attnum name="rear Clift" min="0.1" max="1.1" val="0.86"/>
 	</section>
-	<!-- 
+	<!--
 	Areas of the wings from the top view were measured on the blender model:
 	=== Front wing:
 	- Road kit: 0.6116 m2
 	- Oval kit: 0.4918 m2
-	
+
 	=== Rear Wing:
 	- Road kit: 0.6059 m2
 	- Oval kit; 0.4928 m2
@@ -97,7 +108,7 @@
 		<attnum name="xpos" unit="m" min="-2.3" max="-2.1" val="-2.20187"/>
 		<attnum name="zpos" unit="m" min="0.66" max="0.7" val="0.69254"/>
 	</section>
-	
+
 	<section name="Engine">
 		<attnum name="inertia" unit="kg.m2" min="0.04" max="0.5" val="0.08"/>
 		<attnum name="revs limiter" unit="rpm" min="9000" max="10500" val="10300"/>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
-<!-- 
+<!--
     file                 : MPA12.xml
     created              : Wed JAN 14 00:30:00 CET 2013
 	version              : 1
 	Based on             : MPA1.xml delivered with SD 2.1
-	
+
 -->
 <!--    This program is free software; you can redistribute it and/or modify  -->
 <!--    it under the terms of the GNU General Public License as published by  -->
@@ -12,6 +12,17 @@
 <!--    (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 <params name="Monoposto America 2012" type="template">
+	<section name="Features">
+		<!-- Mandatory Features -->
+		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
+		<attstr name="fixed low speed grip" in="yes" val="yes"/>
+		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
+		<!-- Optional Features -->
+		<attstr name="enable abs" in="yes,no" val="yes"/>
+		<attstr name="enable tcl" in="yes,no" val="yes"/>
+		<attstr name="enable esp" in="yes,no" val="yes"/>
+	</section>
+
 	<section name="Car">
 		<attstr name="category" val="MPA12"/>
 		<attnum name="body length" unit="m" min="4.8" max="5.1" val="5.066"/>
@@ -20,7 +31,7 @@
 		<!-- collision bounding box -->
 		<attnum name="overall length" unit="m" min="4.9" max="5.1" val="5.066"/>
 		<attnum name="overall width" unit="m" min="1.9" max="2.0" val="1.984"/>
-		
+
 		<!-- 726 kg + driver 70 kg = 796 or 692+ driver 70 kg = 762kg -->
 		<attnum name="mass" unit="kg" min="760" max="850" val="796"/>
 		<attnum name="GC height" unit="m" min="0.15" max="0.36" val="0.20"/>
@@ -36,24 +47,24 @@
 		<attnum name="initial fuel" unit="l" min="1.0" max="83.279" val="80.0"/>
 	</section>
 	<section name="Aerodynamics">
-		<!-- Formula used to compute values: 
-		
-		power = 1/2*p*S*(v^3)*cx 
-		
+		<!-- Formula used to compute values:
+
+		power = 1/2*p*S*(v^3)*cx
+
 		For road courses:
 		- vmax                                       =~ 340 kph (94.4444 m/s)
 		- max power                                  =~ 680HP   (507076 W)
 		- Frontal surface for road kit               =~ 1.5522796 m2
 		- Volumic mass of the air (p)                =~ 1.2 kg/m3
-		
+
 		Value for Cx for road kit computed this way: 0.646283
-		
+
 		For ovals:
 		- vmax                                       =~ 400 kph (111.111 m/s)
 		- max power                                  =~ 680HP   (507076 W)
 		- Frontal surface for road kit               =~ 1.417414 m2
 		- Volumic mass of the air (p)                =~ 1.2 kg/m3
-		
+
 		Value for Cx for oval kit computed this way: 0.434663
 		-->
 		<attnum name="Cx" min="0.35" max="0.6" val="0.54"/>
@@ -61,49 +72,49 @@
 		<attnum name="front Clift" min="0.2" max="0.55" val="0.49"/>
 		<attnum name="rear Clift" min="0.15" max="0.7" val="0.625"/>
 	</section>
-	<!-- 
+	<!--
 	Areas of the wings from the top view were measured on the blender model:
 	=== Front wing:
 	- Road kit: 0.6116 m2
 	- Oval kit: 0.4918 m2
-	
+
 	position Road kit:     xpos = 2.02102       zpos = 0.18599
 	position Oval kit:     xpos = 2.03158       zpos = 0.19147
-	
+
 	=== Rear Wing:
 	- Road kit: 0.6059 m2
 	- Oval kit; 0.4928 m2
-	
+
 	position Road kit:     xpos = -2.20187      zpos = 0.69254
 	position Oval kit:     xpos = -2.20189      zpos = 0.67987
-	
-	
+
+
 	============================================ Aerodynamic data: =================================================
 	Road front area: 1,45607938 m2
 	Oval front area: 1,31247938 m2
-	
+
 	Oval wings:
-	front: 
-	2 plates of 0.1857 m2 
+	front:
+	2 plates of 0.1857 m2
 	xpos: 2.47489
 	zpos: 0.14965
-	
-	rear: 
-	1 plate of 0.3961 m2 
+
+	rear:
+	1 plate of 0.3961 m2
 	xpos: -1.87011
 	zpos: 0.63367
-	
+
 	Road wings:
-	front: 
-	2 plates of 0.3874 m2 
+	front:
+	2 plates of 0.3874 m2
 	xpos: 2.39774
 	zpos: 0.17564
-	
-	rear: 
-	1 plate of 0.5836 m2 
+
+	rear:
+	1 plate of 0.5836 m2
 	xpos: -1.95783
 	zpos: 0.72263
-	
+
 	-->
 	<section name="Front Wing">
 		<attstr name="wing type" in="FLAT,PROFILE,THIN" val="THIN"/>
@@ -141,7 +152,7 @@
 		<attnum name="stall width" unit="deg" min="1.0" max="45.0" val="2"/>
 		<attnum name="aspect ratio" min="1.5" max="6" val="2.3"/>
 	</section>
-	
+
 	<section name="Engine">
 		<attnum name="inertia" unit="kg.m2" min="0.04" max="0.5" val="0.08"/>
 		<attnum name="revs limiter" unit="rpm" min="9000" max="13000" val="12000"/>
