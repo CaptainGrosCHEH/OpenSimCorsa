@@ -19,7 +19,7 @@
 	<section name="Features">
 		<!-- Mandatory Features -->
 		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
-		<!--attstr name="fixed low speed grip" in="yes" val="yes"/-->
+		<attstr name="fixed low speed grip" in="yes" val="yes"/>
 		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
 		<!-- Optional Features -->
 		<attstr name="enable abs" in="yes,no" val="yes"/>
