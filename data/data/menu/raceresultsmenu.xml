@@ -13,10 +13,10 @@
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
 
-<!-- 
+<!--
 
 	Race results screen
-	
+
 -->
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
@@ -83,6 +83,15 @@
       <attnum name="max len" val="25"/>
       <attnum name="x" val="260"/>
       <attnum name="width" val="95"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="font" val="small_t"/>
+    </section>
+    <section name="Nation">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="5"/>
+      <attnum name="x" val="350"/>
+      <attnum name="width" val="30"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFFFF"/>
       <attstr name="font" val="small_t"/>
@@ -164,7 +173,7 @@
       <attnum name="x" val="600"/>
       <attnum name="y" val="28"/>
       <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>                        
+      <attnum name="height" val="24"/>
       <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrow-down.png"/>
       <attstr name="focused image" val="data/img/arrow-down-focused.png"/>
@@ -202,7 +211,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
 
     <section name="ReplayButton">
@@ -224,10 +233,10 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
 
-<!-- 
+<!--
     <section name="SaveButton">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
@@ -247,12 +256,12 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
 -->
 
   </section>
-  
+
   <section name="static controls">
 
     <section name="1">
@@ -324,7 +333,16 @@
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="9">
+   <section name="9">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Nation"/>
+      <attstr name="tip" val="Nation"/>
+      <attnum name="x" val="340"/>
+      <attnum name="y" val="346"/>
+      <attstr name="color" val="0xFFCC00"/>
+      <attstr name="font" val="small_t"/>
+    </section>
+    <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Total"/>
       <attstr name="tip" val="Total race time"/>
@@ -333,7 +351,7 @@
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="10">
+    <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Best"/>
       <attstr name="tip" val="Best lap time"/>
@@ -342,7 +360,7 @@
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="11">
+    <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps"/>
       <attstr name="tip" val="Number of laps"/>
@@ -351,7 +369,7 @@
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="medium_t"/>
     </section>
-    <section name="12">
+    <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="T.Sp."/>
       <attstr name="tip" val="Top speed"/>
@@ -360,7 +378,7 @@
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="13">
+    <section name="14">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dam."/>
       <attstr name="tip" val="Amount of damages"/>
@@ -369,7 +387,7 @@
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="14">
+    <section name="15">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits"/>
       <attstr name="tip" val="Number of pit stops achieved"/>
@@ -384,5 +402,5 @@
    <section name="music">
       <attstr name="music file" val="data/music/qualifications.ogg"/>
    </section>
-   
+
 </params>
