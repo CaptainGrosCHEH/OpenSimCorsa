@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.18">
+<params name="osghudconfig" version="1.19">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -766,7 +766,7 @@
         <attnum name="width" val="600"/>
         <attnum name="height" val="200"/>
         <attnum name="maxValue" val="32760"/>
-        <attnum name="minValue" val="-32760"/>
+        <attnum name="minValue" val="0"/>
         <attnum name="timeFrame" val="5"/>
         <attnum name="referenceLineAtValue" val="0"/>
         <attstr name="Xdata" val="time"/>
