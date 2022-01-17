@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.7">
+<params mode="mw" type="template" name="Player Pref" version="1.8">
 
   <section name="Preferences">
 
@@ -267,6 +267,7 @@
         <section name="globalEffect">
           <attnum name="enabled" unit="" val="1"/>
           <attnum name="multiplier" unit="" val="100"/>
+          <attnum name="minimum" unit="" val="5"/>
           <attnum name="reverse" unit="" val="0"/>
         </section>
 
