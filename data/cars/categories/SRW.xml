@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- 
+<!--
     file                 : SupercarsWithRearWing.xml
     created              : Sun Nov 16 17:45:00 CET 2014
     copyright            : (C) 2000 by Eric Espie, 2014 by Wolf-Dieter Beelitz
-    email                : torcs@free.fr   
-    version              : $Id: SupercarsWithRearWings.xml 5520 2013-06-16 20:39:09Z kakukri $                                  
+    email                : torcs@free.fr
+    version              : $Id: SupercarsWithRearWings.xml 5520 2013-06-16 20:39:09Z kakukri $
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->
@@ -15,8 +15,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="SupercarsWithRearWing" type="template">
-
+<params name="Supercars Rear Wing" type="template">
 	<!-- Restricted Features -->
 	<section name="Features">
 		<!-- Mandatory Features -->
@@ -34,10 +33,8 @@
 	</section>
 
 	<section name="Car">
-
 		<!-- category -->
-		<attstr name="category" val="SupercarsWithRearWing"/>
-
+		<attstr name="category" val="SRW"/>
 		<!-- Body dimensions -->
 		<attnum name="body length" unit="m" min="4.00" max="5.00" val="4.5"/>
 		<attnum name="body width" unit="m" min="1.80" max="2.20" val="2.0"/>
@@ -199,16 +196,16 @@
 			</section>
 		</section>
 	</section>
-    </section>
+  </section>
 
   <section name="Clutch">
-		<!-- Pressure plate -->
-		<attnum name="inertia" unit="kg.m2" min="0.1" max="0.2" val="0.10"/>
-	</section>
+	<!-- Pressure plate -->
+	<attnum name="inertia" unit="kg.m2" min="0.1" max="0.2" val="0.10"/>
+  </section>
 
-	<!-- To allow the car types to use different numbers of gears 
-		the default ration of the gears has to be 0 -->
-	<section name="Gearbox">
+  <!-- To allow the car types to use different numbers of gears
+	   the default ration of the gears has to be 0 -->
+  <section name="Gearbox">
 		<attnum name="shift time" min="0.015" max="0.5" val="0.1" unit="s"/>
 		<section name="gears">
 			<section name="r">
@@ -268,7 +265,6 @@
 	</section>
 
 	<section name="Drivetrain">
-
 		<!-- allowed value RWD,4WD -->
 		<attstr name="type" in="RWD,4WD" val="RWD"/>
 
