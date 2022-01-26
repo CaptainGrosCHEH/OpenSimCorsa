@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.19">
+<params name="osghudconfig" version="1.20">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -715,7 +715,7 @@
     </section>
 
     <section name="graphWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
 <!--
 		<section name="graph-FPS">
 			<attstr name="type" val="graph"/>
