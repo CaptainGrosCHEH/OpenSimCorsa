@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.21">
+<params name="osghudconfig" version="1.22">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -717,43 +717,43 @@
     <section name="graphWidget">
       <attnum name="enabled" val="0"/>
 <!--
-		<section name="graph-FPS">
-			<attstr name="type" val="graph"/>
-			<attstr name="position-refObj" val="screen"/>
-			<attstr name="position-refObjPoint" val="bl"/>
-			<attstr name="position-myPoint" val="bl"/>
-			<attnum name="position-verticalModifier" val="60"/>
-			<attnum name="position-horizontalModifier" val="0"/>
+      <section name="graph-FPS">
+        <attstr name="type" val="graph"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="60"/>
+        <attnum name="position-horizontalModifier" val="0"/>
 
-			<attnum name="width" val="600"/>
-			<attnum name="height" val="200"/>
-			<attnum name="maxValue" val="150"/>
-			<attnum name="minValue" val="0"/>
-			<attnum name="timeFrame" val="5"/>
-			<attnum name="referenceLineAtValue" val="30"/>
+        <attnum name="width" val="600"/>
+        <attnum name="height" val="200"/>
+        <attnum name="maxValue" val="150"/>
+        <attnum name="minValue" val="0"/>
+        <attnum name="timeFrame" val="5"/>
+        <attnum name="referenceLineAtValue" val="30"/>
 
-			<attstr name="Xdata" val="time"/>
-			<attstr name="Ydata" val="fps"/>
-		</section>
+        <attstr name="Xdata" val="time"/>
+        <attstr name="Ydata" val="fps"/>
+      </section>
 
-		<section name="graph-speed">
-			<attstr name="type" val="graph"/>
-			<attstr name="position-refObj" val="screen"/>
-			<attstr name="position-refObjPoint" val="bl"/>
-			<attstr name="position-myPoint" val="bl"/>
-			<attnum name="position-verticalModifier" val="190"/>
-			<attnum name="position-horizontalModifier" val="0"/>
+      <section name="graph-speed">
+        <attstr name="type" val="graph"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="190"/>
+        <attnum name="position-horizontalModifier" val="0"/>
 
-			<attnum name="width" val="300"/>
-			<attnum name="height" val="50"/>
-			<attnum name="maxValue" val="200"/>
-			<attnum name="minValue" val="0"/>
-			<attnum name="timeFrame" val="5"/>
-			<attnum name="referenceLineAtValue" val="60"/>
+        <attnum name="width" val="300"/>
+        <attnum name="height" val="50"/>
+        <attnum name="maxValue" val="200"/>
+        <attnum name="minValue" val="0"/>
+        <attnum name="timeFrame" val="5"/>
+        <attnum name="referenceLineAtValue" val="60"/>
 
-			<attstr name="Xdata" val="time"/>
-			<attstr name="Ydata" val="carspeed"/>
-		</section>
+        <attstr name="Xdata" val="time"/>
+        <attstr name="Ydata" val="carspeed"/>
+      </section>
 -->
 
       <section name="graph-forcefeedback">
@@ -765,13 +765,76 @@
         <attnum name="position-horizontalModifier" val="0"/>
         <attnum name="width" val="600"/>
         <attnum name="height" val="200"/>
-        <attnum name="maxValue" val="32760"/>
-        <attnum name="minValue" val="0"/>
-        <attnum name="timeFrame" val="5"/>
-        <attnum name="referenceLineAtValue" val="0"/>
-        <attstr name="Xdata" val="time"/>
-        <attstr name="Ydata" val="forcefeedback"/>
         <attstr name="title" val="ForceFeedback"/>
+        <section name="lines">
+          <section name="1">
+            <attnum name="reference" val="1"/>
+            <attnum name="maxValue" val="32760"/>
+            <attnum name="minValue" val="0"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="1.0#0.0#0.0#1.0"/>
+            <attnum name="referenceLineAtValue" val="0"/>
+          </section>
+          <section name="2">
+            <attnum name="reference" val="0"/>
+            <attnum name="maxValue" val="32760"/>
+            <attnum name="minValue" val="0"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="0.0#0.0#0.0#0.5"/>
+            <attstr name="Xdata" val="time"/>
+            <attstr name="Ydata" val="forcefeedback"/>
+          </section>
+        </section>
+      </section>
+
+      <section name="graph-inputs">
+        <attstr name="type" val="graph"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="220"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+        <attnum name="width" val="600"/>
+        <attnum name="height" val="200"/>
+        <attstr name="title" val="Inputs"/>
+        <section name="lines">
+          <section name="1">
+            <attnum name="reference" val="0"/>
+            <attnum name="maxValue" val="1"/>
+            <attnum name="minValue" val="0"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="1.0#0.0#0.0#1.0"/>
+            <attstr name="Xdata" val="time"/>
+            <attstr name="Ydata" val="brake"/>
+          </section>
+          <section name="2">
+            <attnum name="reference" val="0"/>
+            <attnum name="maxValue" val="1"/>
+            <attnum name="minValue" val="0"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="0.0#1.0#0.0#1.0"/>
+            <attstr name="Xdata" val="time"/>
+            <attstr name="Ydata" val="accel"/>
+          </section>
+          <section name="3">
+            <attnum name="reference" val="0"/>
+            <attnum name="maxValue" val="1"/>
+            <attnum name="minValue" val="0"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="0.0#0.0#1.0#1.0"/>
+            <attstr name="Xdata" val="time"/>
+            <attstr name="Ydata" val="clutch"/>
+          </section>
+          <section name="4">
+            <attnum name="reference" val="0"/>
+            <attnum name="maxValue" val="1"/>
+            <attnum name="minValue" val="-1"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+            <attstr name="Xdata" val="time"/>
+            <attstr name="Ydata" val="steering"/>
+          </section>
+        </section>
       </section>
 
     </section>
