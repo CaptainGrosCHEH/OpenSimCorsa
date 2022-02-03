@@ -58,8 +58,8 @@
         <attstr name="dashboard increase" val="k"/>
         <attstr name="dashboard decrease" val="h"/>
         <attnum name="WebServerId" val="none"/>
-        <attstr name="WebServerUsername" val="none"/>            
-        <attstr name="WebServerPassword" val="none"/>            
+        <attstr name="WebServerUsername" val="username"/>
+        <attstr name="WebServerPassword" val="password"/>
       </section>
 
     </section>
