@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.22">
+<params name="osghudconfig" version="1.23">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -730,7 +730,7 @@
         <section name="lines">
           <section name="1">
             <attnum name="reference" val="1"/>
-            <attnum name="maxValue" val="150"/>
+            <attnum name="maxValue" val="300"/>
             <attnum name="minValue" val="0"/>
             <attnum name="timeFrame" val="5"/>
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
@@ -738,7 +738,7 @@
           </section>
           <section name="2">
             <attnum name="reference" val="1"/>
-            <attnum name="maxValue" val="150"/>
+            <attnum name="maxValue" val="300"/>
             <attnum name="minValue" val="0"/>
             <attnum name="timeFrame" val="5"/>
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
@@ -746,15 +746,23 @@
           </section>
           <section name="3">
             <attnum name="reference" val="1"/>
-            <attnum name="maxValue" val="150"/>
+            <attnum name="maxValue" val="300"/>
             <attnum name="minValue" val="0"/>
             <attnum name="timeFrame" val="5"/>
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
             <attnum name="referenceLineAtValue" val="120"/>
           </section>
           <section name="4">
+            <attnum name="reference" val="1"/>
+            <attnum name="maxValue" val="300"/>
+            <attnum name="minValue" val="0"/>
+            <attnum name="timeFrame" val="5"/>
+            <attstr name="color" val="1.0#0.0#0.0#1.0"/>
+            <attnum name="referenceLineAtValue" val="240"/>
+          </section>
+          <section name="5">
             <attnum name="reference" val="0"/>
-            <attnum name="maxValue" val="150"/>
+            <attnum name="maxValue" val="300"/>
             <attnum name="minValue" val="0"/>
             <attnum name="timeFrame" val="5"/>
             <attstr name="color" val="0.0#0.0#0.0#0.5"/>
@@ -777,7 +785,7 @@
         <section name="lines">
           <section name="1">
            <attnum name="reference" val="0"/>
-            <attnum name="maxValue" val="250"/>
+            <attnum name="maxValue" val="350"/>
             <attnum name="minValue" val="0"/>
             <attnum name="timeFrame" val="5"/>
             <attstr name="color" val="0.0#0.0#0.0#0.5"/>
