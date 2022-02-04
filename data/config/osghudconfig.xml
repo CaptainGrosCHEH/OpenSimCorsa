@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.23">
+<params name="osghudconfig" version="1.24">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -714,9 +714,8 @@
 
     </section>
 
-    <section name="graphWidget">
-      <attnum name="enabled" val="0"/>
-		
+    <section name="graphFPSWidget">
+      <attnum name="enabled" val="0"/>		
       <section name="graph-FPS">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -771,7 +770,11 @@
           </section>
         </section>		
       </section>
-	  
+		
+	</section>
+
+    <section name="graphSpeedWidget">
+      <attnum name="enabled" val="0"/>			  
       <section name="graph-speed">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -784,7 +787,7 @@
         <attstr name="title" val="Speed"/>
         <section name="lines">
           <section name="1">
-           <attnum name="reference" val="0"/>
+            <attnum name="reference" val="0"/>
             <attnum name="maxValue" val="350"/>
             <attnum name="minValue" val="0"/>
             <attnum name="timeFrame" val="5"/>
@@ -795,6 +798,10 @@
         </section>		
       </section>
 
+	</section>
+
+    <section name="graphFFBWidget">
+      <attnum name="enabled" val="0"/>		
       <section name="graph-forcefeedback">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -826,6 +833,10 @@
         </section>
       </section>
 
+	</section>
+
+    <section name="graphInputsWidget">
+      <attnum name="enabled" val="0"/>		
       <section name="graph-inputs">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
