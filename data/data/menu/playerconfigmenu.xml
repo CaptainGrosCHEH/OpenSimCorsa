@@ -366,7 +366,19 @@
 			<attstr name="enabled image" val="data/img/button-left.png"/>
 			<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 		</section>
-
+		
+		<section name="webservercheckbox">
+		  <attstr name="type" val="check box"/>
+		  <attstr name="text" val="Enable Webserver"/>
+		  <attstr name="tip" val="Check to enable webServer features"/>
+		  <attnum name="x" val="182"/>
+		  <attnum name="y" val="145"/>
+		  <attnum name="image width" val="24"/>
+		  <attnum name="image height" val="24"/>
+		  <attstr name="color" val="0xFFFFFF"/>
+		  <attstr name="font" val="medium"/>
+		  <attstr name="checked" val="no"/>
+		</section>
 		
 		</section>
 
@@ -476,6 +488,15 @@
 			<attstr name="text" val="WebServer Password:"/>
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="90"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="font" val="small_t"/>
+		</section>
+		
+		<section name="12">
+			<attstr name="type" val="label"/>
+			<attstr name="text" val="WebServer Enable:"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="150"/>
 			<attstr name="color" val="0xFFFFFF"/>
 			<attstr name="font" val="small_t"/>
 		</section>
