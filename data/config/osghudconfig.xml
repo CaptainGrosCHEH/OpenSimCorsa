@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.25">
+<params name="osghudconfig" version="1.26">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -208,7 +208,9 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player1-background"/>
-        <attnum name="position-horizontalModifier" val="200"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
@@ -218,7 +220,9 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player2-background"/>
-        <attnum name="position-horizontalModifier" val="200"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
@@ -228,7 +232,9 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player3-background"/>
-        <attnum name="position-horizontalModifier" val="200"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
@@ -238,7 +244,9 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player4-background"/>
-        <attnum name="position-horizontalModifier" val="200"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
@@ -248,7 +256,9 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player5-background"/>
-        <attnum name="position-horizontalModifier" val="200"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
