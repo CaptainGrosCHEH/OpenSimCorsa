@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.26">
+<params name="osghudconfig" version="1.27">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -1616,6 +1616,61 @@
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
+    </section>
+
+    <section name="deltaWidget">
+      <attnum name="enabled" val="1"/>
+      <section name="delta-normal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/delta-normal.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="tc"/>
+        <attstr name="position-myPoint" val="tc"/>
+        <attnum name="position-verticalModifier" val="-50"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="delta-gaining">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/delta-gaining.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="tc"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-50"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="delta-losing">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/delta-losing.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="tc"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-50"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="delta-title">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="tc"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="-45"/>
+        <attnum name="position-horizontalModifier" val="-5"/>
+        <attstr name="text" val="Delta best:"/>
+      </section>
+      <section name="delta-time">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="tc"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="-45"/>
+        <attnum name="position-horizontalModifier" val="5"/>
+        <attstr name="text" val="waiting valid lap"/>
+      </section>
     </section>
 
   </section>

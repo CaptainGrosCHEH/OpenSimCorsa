@@ -315,7 +315,7 @@
        xlink:href="#linearGradient4760"
        id="linearGradient4752-8"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.30425646,0,0,0.95344215,264.92938,-257.98716)"
+       gradientTransform="matrix(0.30425646,0,0,0.95344215,264.92938,-370.48716)"
        x1="-139.03743"
        y1="89.031418"
        x2="-141.02368"
@@ -325,7 +325,7 @@
        xlink:href="#linearGradient4228"
        id="linearGradient4750-1"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.8525584,0,0,0.95016353,144.32078,-257.63664)"
+       gradientTransform="matrix(0.8525584,0,0,0.95016353,144.32078,-370.13664)"
        x1="-139.03743"
        y1="89.031418"
        x2="-141.02368"
@@ -335,7 +335,7 @@
        xlink:href="#linearGradient4760"
        id="linearGradient4668-9"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.30425646,0,0,0.95344215,248.92938,-301.2577)"
+       gradientTransform="matrix(0.30425646,0,0,0.95344215,248.92938,-413.7577)"
        x1="-139.03743"
        y1="89.031418"
        x2="-141.02368"
@@ -345,7 +345,7 @@
        xlink:href="#linearGradient4228"
        id="linearGradient4666-2"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(0.8525584,0,0,0.95016353,128.32078,-300.90719)"
+       gradientTransform="matrix(0.8525584,0,0,0.95016353,128.32078,-413.40719)"
        x1="-139.03743"
        y1="89.031418"
        x2="-141.02368"
@@ -1305,6 +1305,36 @@
        y1="76.716484"
        x2="-139.03743"
        y2="155.89397" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4228"
+       id="linearGradient7630"
+       x1="348.19086"
+       y1="51.66544"
+       x2="348.19086"
+       y2="66.618057"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.96745753,0,0,1.000702,1.9335164,-187.54565)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4228"
+       id="linearGradient8689"
+       gradientUnits="userSpaceOnUse"
+       x1="348.19086"
+       y1="51.66544"
+       x2="348.19086"
+       y2="66.618057"
+       gradientTransform="matrix(0.96745753,0,0,1.000702,1.9335164,-0.04564923)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4228"
+       id="linearGradient8803"
+       gradientUnits="userSpaceOnUse"
+       x1="348.19086"
+       y1="51.66544"
+       x2="348.19086"
+       y2="66.618057"
+       gradientTransform="matrix(0.96745753,0,0,1.000702,1.9335164,74.954354)" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -1313,11 +1343,11 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.7721349"
-     inkscape:cx="163.08014"
-     inkscape:cy="266.34541"
+     inkscape:zoom="0.88606745"
+     inkscape:cx="814.2721"
+     inkscape:cy="301.33146"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="layer3"
      showgrid="false"
      inkscape:window-width="1920"
      inkscape:window-height="1011"
@@ -1581,7 +1611,7 @@
     <rect
        ry="4.0266271"
        rx="3.6129937"
-       y="-218.41953"
+       y="-330.91953"
        x="-119.59694"
        height="38.184219"
        width="277.38763"
@@ -1590,7 +1620,7 @@
     <rect
        ry="4.1924858"
        rx="4.1445489"
-       y="-218.49036"
+       y="-330.99036"
        x="-119.42976"
        height="38.138058"
        width="45.955456"
@@ -1602,7 +1632,7 @@
        width="98.992607"
        height="38.315983"
        x="160.45383"
-       y="-218.48541"
+       y="-330.98541"
        rx="4.2182651"
        ry="4.8823609" />
     <rect
@@ -1611,7 +1641,7 @@
        width="277.38763"
        height="38.184219"
        x="-103.59694"
-       y="-175.14899"
+       y="-287.64899"
        rx="3.6129937"
        ry="4.0266271" />
     <rect
@@ -1620,13 +1650,13 @@
        width="45.955456"
        height="38.138058"
        x="-103.42976"
-       y="-175.21982"
+       y="-287.71982"
        rx="4.1445489"
        ry="4.1924858" />
     <rect
        ry="4.8823609"
        rx="4.2182651"
-       y="-175.21487"
+       y="-287.71487"
        x="176.45383"
        height="38.315983"
        width="98.992607"
@@ -1635,11 +1665,11 @@
     <text
        transform="scale(1.03467,0.96649173)"
        id="text4654-1"
-       y="-199.28319"
+       y="-315.68356"
        x="-58.940788"
        style="font-style:normal;font-weight:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;letter-spacing:4.9074px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         y="-199.28319"
+         y="-315.68356"
          x="-58.940788"
          id="tspan4656-0"
          sodipodi:role="line"><tspan
@@ -1649,34 +1679,34 @@
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;letter-spacing:4.9074px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-43.476921"
-       y="-154.51227"
+       y="-270.91269"
        id="text4738-4"
        transform="scale(1.03467,0.96649173)"><tspan
          sodipodi:role="line"
          id="tspan4740-9"
          x="-43.476921"
-         y="-154.51227"><tspan
+         y="-270.91269"><tspan
            style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:1.69796px;word-spacing:0px"
            id="tspan4742-0">Luhis Hamilton</tspan></tspan></text>
     <text
        xml:space="preserve"
        style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="155.59207"
-       y="-199.28319"
+       y="-315.68356"
        id="text4662-1"
        transform="scale(1.03467,0.96649173)"><tspan
          sodipodi:role="line"
          id="tspan4664-5"
          x="155.59207"
-         y="-199.28319">-10.555</tspan></text>
+         y="-315.68356">-10.555</tspan></text>
     <text
        transform="scale(1.03467,0.96649173)"
        id="text4746-9"
-       y="-154.51227"
+       y="-270.91269"
        x="171.05594"
        style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:18.4028px;line-height:125%;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold Italic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        xml:space="preserve"><tspan
-         y="-154.51227"
+         y="-270.91269"
          x="171.05594"
          id="tspan4748-7"
          sodipodi:role="line">+10.555</tspan></text>
@@ -1684,25 +1714,25 @@
        xml:space="preserve"
        style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:66.0407px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito Bold Italic';letter-spacing:48.2758px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-84.357086"
-       y="-166.07483"
+       y="-296.61182"
        id="text4734-9"
        transform="scale(1.1603284,0.86182498)"><tspan
          sodipodi:role="line"
          id="tspan4736-4"
          x="-84.357086"
-         y="-166.07483"
+         y="-296.61182"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.0164px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito, Bold';text-align:start;letter-spacing:11.0068px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff">v</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:66.0407px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito Bold Italic';letter-spacing:48.2758px;word-spacing:0px;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="-97.166946"
-       y="245.76643"
+       y="376.30341"
        id="text4734-9-6"
        transform="scale(1.1603284,-0.86182498)"><tspan
          sodipodi:role="line"
          id="tspan4736-4-5"
          x="-97.166946"
-         y="245.76643"
+         y="376.30341"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.0164px;line-height:144%;font-family:Carlito;-inkscape-font-specification:'Carlito, Bold';text-align:start;letter-spacing:11.0068px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff">v</tspan></text>
     <rect
        style="display:inline;opacity:1;fill:url(#linearGradient4860-50);fill-opacity:1;stroke:#000000;stroke-width:1.19817;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
@@ -2618,7 +2648,110 @@
      id="layer3"
      inkscape:label="Sfondo"
      style="display:inline"
-     transform="translate(348.91473,61.943626)" />
+     transform="translate(348.91473,61.943626)">
+    <g
+       id="g1457"
+       transform="translate(0,-225)"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/delta-gaining.png"
+       inkscape:export-xdpi="97.120865"
+       inkscape:export-ydpi="97.120865">
+      <rect
+         inkscape:export-ydpi="97.120865"
+         inkscape:export-xdpi="97.120865"
+         inkscape:label="#rect4646"
+         style="display:inline;opacity:1;mix-blend-mode:normal;fill:#00dc00;fill-opacity:1;stroke:#000000;stroke-width:0.922443;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="board-player-normal-5-7-7-3"
+         width="561.57758"
+         height="21.464811"
+         x="59.638985"
+         y="54.298744"
+         rx="2.419934"
+         ry="2.7896557"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/dash-items.png.png" />
+      <rect
+         inkscape:export-ydpi="97.120865"
+         inkscape:export-xdpi="97.120865"
+         inkscape:label="#rect4646"
+         style="display:inline;mix-blend-mode:normal;fill:url(#linearGradient8689);fill-opacity:1;stroke:#000000;stroke-width:0.922443;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="board-player-normal-5-7-7-3-0-6"
+         width="561.57758"
+         height="21.464811"
+         x="59.638985"
+         y="54.298744"
+         rx="2.419934"
+         ry="2.7896557"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/dash-items.png.png" />
+    </g>
+    <g
+       id="g2197"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/delta-losing.png"
+       inkscape:export-xdpi="97.120865"
+       inkscape:export-ydpi="97.120865">
+      <rect
+         inkscape:export-ydpi="97.120865"
+         inkscape:export-xdpi="97.120865"
+         inkscape:label="#rect4646"
+         style="display:inline;mix-blend-mode:normal;fill:#ce0d00;fill-opacity:1;stroke:#000000;stroke-width:0.922443;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="board-player-normal-5-7-7-3-6"
+         width="561.57758"
+         height="21.464811"
+         x="59.638985"
+         y="-133.20126"
+         rx="2.419934"
+         ry="2.7896557"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/dash-items.png.png" />
+      <rect
+         inkscape:export-ydpi="97.120865"
+         inkscape:export-xdpi="97.120865"
+         inkscape:label="#rect4646"
+         style="display:inline;mix-blend-mode:normal;fill:url(#linearGradient7630);fill-opacity:1;stroke:#000000;stroke-width:0.922443;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="board-player-normal-5-7-7-3-0"
+         width="561.57758"
+         height="21.464811"
+         x="59.638985"
+         y="-133.20126"
+         rx="2.419934"
+         ry="2.7896557"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/delta-losing.png" />
+    </g>
+    <g
+       id="g1571"
+       inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/delta-normal.png"
+       inkscape:export-xdpi="97.120865"
+       inkscape:export-ydpi="97.120865">
+      <path
+         style="display:inline;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.419272px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="m 340.42777,129.94267 v 21.24291"
+         id="path8966"
+         transform="translate(3.3242346e-6)" />
+      <rect
+         inkscape:export-ydpi="97.120865"
+         inkscape:export-xdpi="97.120865"
+         inkscape:label="#rect4646"
+         style="display:inline;opacity:0.5;mix-blend-mode:normal;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.922443;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="board-player-normal-5-7-7-3-02"
+         width="561.57758"
+         height="21.464811"
+         x="59.638985"
+         y="129.29875"
+         rx="2.419934"
+         ry="2.7896557"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/dash-items.png.png" />
+      <rect
+         inkscape:export-ydpi="97.120865"
+         inkscape:export-xdpi="97.120865"
+         inkscape:label="#rect4646"
+         style="display:inline;mix-blend-mode:normal;fill:url(#linearGradient8803);fill-opacity:1;stroke:#000000;stroke-width:0.922443;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="board-player-normal-5-7-7-3-0-6-3"
+         width="561.57758"
+         height="21.464811"
+         x="59.638985"
+         y="129.29875"
+         rx="2.419934"
+         ry="2.7896557"
+         inkscape:export-filename="/home/madbad/Development/gitsvn/code/data/data/img/osg-hud/dash-items.png.png" />
+    </g>
+  </g>
   <g
      inkscape:groupmode="layer"
      id="layer2"
