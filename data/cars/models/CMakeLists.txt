@@ -91,7 +91,7 @@ SD_ADD_SUBDIRECTORY(trb1-zaxxon-rb)
 
 # Work-in-progress car sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
-	SD_ADD_SUBDIRECTORY(22mp-sector-mcl36)
+	SD_ADD_SUBDIRECTORY(22mp1-sector-mcl36)
 
 	SD_ADD_SUBDIRECTORY(mp1-vicente)
 	SD_ADD_SUBDIRECTORY(fun-racer)
