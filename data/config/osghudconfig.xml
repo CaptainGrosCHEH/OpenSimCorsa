@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.27">
+<params name="osghudconfig" version="1.28">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -102,6 +102,44 @@
         <attstr name="position-refObj" val="board-player5-background"/>
       </section>
 
+      <section name="board-player6-background">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
+        <attstr name="position-refObj" val="board-player5-background"/>
+        <attnum name="position-verticalModifier" val="-30"/>
+      </section>
+
+      <section name="board-player6-background-current">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/board-current.png"/>
+        <attstr name="position-refObj" val="board-player6-background"/>
+      </section>
+
+      <section name="board-player6-background-first">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/board-first.png"/>
+        <attstr name="position-refObj" val="board-player6-background"/>
+      </section>
+
+      <section name="board-player7-background">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
+        <attstr name="position-refObj" val="board-player6-background"/>
+        <attnum name="position-verticalModifier" val="-30"/>
+      </section>
+
+      <section name="board-player7-background-current">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/board-current.png"/>
+        <attstr name="position-refObj" val="board-player7-background"/>
+      </section>
+
+      <section name="board-player7-background-first">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/board-first.png"/>
+        <attstr name="position-refObj" val="board-player7-background"/>
+      </section>
+
       <section name="board-player1-number">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -152,6 +190,26 @@
         <attstr name="text" val="{{position}}"/>
       </section>
 
+      <section name="board-player6-number">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="18"/>
+        <attstr name="position-refObj" val="board-player6-background"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+        <attstr name="text" val="{{position}}"/>
+      </section>
+
+      <section name="board-player7-number">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="18"/>
+        <attstr name="position-refObj" val="board-player7-background"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+        <attstr name="text" val="{{position}}"/>
+      </section>
+
       <section name="board-player1-name">
         <attstr name="type" val="text"/>
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -198,6 +256,26 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player5-background"/>
+        <attnum name="position-horizontalModifier" val="45"/>
+        <attstr name="text" val="{{playerName}}"/>
+      </section>
+
+      <section name="board-player6-name">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="board-player6-background"/>
+        <attnum name="position-horizontalModifier" val="45"/>
+        <attstr name="text" val="{{playerName}}"/>
+      </section>
+
+      <section name="board-player7-name">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="board-player7-background"/>
         <attnum name="position-horizontalModifier" val="45"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
@@ -256,6 +334,30 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player5-background"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+        <attstr name="text" val="{{timediff}}"/>
+      </section>
+
+      <section name="board-player6-timediff">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="board-player6-background"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+        <attstr name="text" val="{{timediff}}"/>
+      </section>
+
+      <section name="board-player7-timediff">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="board-player7-background"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-horizontalModifier" val="10"/>
