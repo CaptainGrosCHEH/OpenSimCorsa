@@ -79,7 +79,6 @@
 	        <attnum name="ypos" val="0.37"/>
 	        <attnum name="zpos" val="0.54"/>
 	        <attnum name="angle" val="12.0"/>
-	        <attnum name="movt" val="02"/>
         </section>
 
 		<section name="Driver">
@@ -443,6 +442,7 @@
 
 	<section name="Steer">
 		<attnum name="steer lock" unit="deg" min="1" max="45" val="45"/>
+		<attnum name="steering wheel rotation" unit="deg" min="5.092958" max="229.183121" val="229.183121"/>
 		<attnum name="max steer speed" unit="deg/s" val="120"/>
 	</section>
 

@@ -108,6 +108,18 @@
         <attnum name="precision" val="1"/>
     </section>
 
+    <!-- Steering wheel rotation angle -->
+    <section name="SteerRotation">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Steer"/>
+        <attstr name="param" val="steering wheel rotation"/>
+        <attstr name="unit" val="deg"/>
+        <attnum name="page" val="0"/>
+        <attnum name="index" val="10"/>
+        <attstr name="label" val="Steering Wheel Rotation"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
     <!-- Front Differential ratio -->
     <section name="FrontDiffRatio">
         <attstr name="type" val="edit"/>
