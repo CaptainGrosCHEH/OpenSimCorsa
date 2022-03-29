@@ -21,14 +21,14 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="soundoptionsmenu">	
+<params name="soundoptionsmenu">
 
 	<section name="dynamic controls">
 
 	<section name="soundleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
 		<attnum name="y" val="318"/>
@@ -41,7 +41,7 @@
 	<section name="soundrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
 		<attnum name="y" val="318"/>
@@ -52,7 +52,7 @@
 	</section>
 
 	<section name="soundlabel">
-		<attstr name="type" val="label"/>                    
+		<attstr name="type" val="label"/>
 		<attnum name="max len" val="10"/>
 		<attstr name="tip" val="Choose your in-race sound FX system"/>
   		<attnum name="x" val="295"/>
