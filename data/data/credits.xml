@@ -338,6 +338,51 @@
           <attstr name="web" val="http://www.jclark.com/xml/expat.html"/>
         </section>
         <section name="7">
+          <attstr name="name" val="curl"/>
+          <attstr name="maintaineer" val="curl community"/>
+          <attstr name="web" val="https://curl.se"/>
+        </section>
+         <section name="8">
+            <attstr name="name" val="FreeType"/>
+            <attstr name="maintaineer" val="FreeType community"/>
+            <attstr name="web" val="https://freetype.org"/>
+         </section>
+         <section name="9">
+            <attstr name="name" val="jpeg"/>
+            <attstr name="maintaineer" val="Independent JPEG Group"/>
+            <attstr name="web" val="https://ijg.org"/>
+         </section>
+         <section name="10">
+            <attstr name="name" val="Ogg"/>
+            <attstr name="maintaineer" val="Xiph.Org Foundation"/>
+            <attstr name="web" val="https://xiph.org/ogg"/>
+         </section>
+         <section name="11">
+            <attstr name="name" val="Vorbis"/>
+            <attstr name="maintaineer" val="Xiph.Org Foundation"/>
+            <attstr name="web" val="https://xiph.org/vorbis"/>
+         </section>
+         <section name="12">
+            <attstr name="name" val="libpng"/>
+            <attstr name="maintaineer" val="Greg Roelofs"/>
+            <attstr name="web" val="http://www.libpng.org"/>
+         </section>
+         <section name="13">
+            <attstr name="name" val="OpenSceneGraph"/>
+            <attstr name="maintaineer" val="Robert Osfield"/>
+            <attstr name="web" val="http://www.openscenegraph.org"/>
+         </section>
+         <section name="14">
+            <attstr name="name" val="SDL Mixer"/>
+            <attstr name="maintaineer" val="SDL community"/>
+            <attstr name="web" val="https://www.libsdl.org/projects/SDL_mixer"/>
+         </section>
+         <section name="15">
+            <attstr name="name" val="zlib"/>
+            <attstr name="maintaineer" val="Mark Adler"/>
+            <attstr name="web" val="https://zlib.net"/>
+         </section>
+         <section name="16">
           <attstr name="name" val="EasyMesh"/>
           <attstr name="maintaineer" val="Bojan Niceno"/>
           <attstr name="web" val="http://www-dinma.univ.trieste.it/nirftc/research/easymesh"/>
