@@ -22,10 +22,10 @@
 	<section name="Music Settings">
 		<attstr name="music state" val="enabled"/>
 		<attstr name="default music" val="data/music/main.ogg"/>
-		<attnum name="music volume" unit="%" val="100"/>
+		<attnum name="music volume" unit="%" val="40"/>
 	</section>
    <section name="Menu SFX Settings">
       <attstr name="state" val="enabled"/>
-      <attnum name="volume" unit="%" val="100"/>
+      <attnum name="volume" unit="%" val="50"/>
    </section>
 </params>
