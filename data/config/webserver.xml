@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file                 : webserver.xml
     created              : 08/03/2015
     copyright            : (C) 2015 MadBad
     email                : madbad82@gmail.com
-    version              : $Id: webserver.xml                                  
+    version              : $Id: webserver.xml
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->
@@ -16,7 +16,7 @@
 
 <params name="webserver" type="param" mode="mw" version="2">
 	<section name="WebServer Settings">
-		<attstr name="url" val="http://www.madbad.altervista.org/speed-dreams/webserver.php"/>
+		<attstr name="url" val="https://www.speed-dreams.net/masterserver/webserver.php"/>
 	</section>
 </params>
 
