@@ -1,5 +1,6 @@
 varying vec3 normal;
 varying vec3 pos;
+varying float depth;
 
 uniform sampler2D diffusemap;
 //uniform sampler2D shadowmap;
@@ -49,5 +50,8 @@ void main()
     }
 
     //final_color = (diffuse * shadow);
+    float fogValue = clamp( exp(-pow((gl_Fog.density * gl_FogFragCoord), 2.0)), 0.0, 1.0);
     gl_FragColor  = final_color;
+    mix(gl_FragColor.xyz, gl_Fog.color.xyz, fogValue);
+    //gl_FragColor  = final_color;
 }
