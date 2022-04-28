@@ -128,7 +128,7 @@
 	<section name="MultiTextureLabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
 		<attnum name="max len" val="10"/>
-		<attstr name="tip" val="Enable it to get full landscape quality, but frame rates might fall down"/>
+		<attstr name="tip" val="Enable it to get full landscape quality, but may lower frame rates"/>
 		<attnum name="x" val="295"/>
 		<attnum name="y" val="262"/>
 		<attnum name="width" val="160"/>

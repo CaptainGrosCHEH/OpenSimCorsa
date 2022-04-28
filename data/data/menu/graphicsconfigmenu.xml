@@ -174,7 +174,7 @@
 	<section name="bgskydomelabel">
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="10"/>
-		<attstr name="tip" val="Activate / desactivate background landscape with sky dome"/>
+		<attstr name="tip" val="Activate / deactivate background landscape with sky dome"/>
   		<attnum name="x" val="295"/>
 		<attnum name="y" val="182"/>
 		<attnum name="width" val="160"/>
