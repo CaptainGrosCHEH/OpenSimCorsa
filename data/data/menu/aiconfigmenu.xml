@@ -53,7 +53,7 @@
 
 	<section name="skilllabel">
 		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attnum name="max len" val="10"/>
+		<attnum name="max len" val="11"/>
 		<attstr name="tip" val="AI driver skill, from Rookie (slowest) to Pro (fastest)"/>
 		<attnum name="x" val="295"/>
 		<attnum name="y" val="322"/>
