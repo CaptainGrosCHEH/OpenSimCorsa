@@ -24,7 +24,19 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
 <params name="carsetupmenuitems">
-  
+
+    <!-- Initial fuel -->
+    <section name="InitialFuel">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Car"/>
+        <attstr name="param" val="initial fuel"/>
+        <attstr name="unit" val="l"/>
+        <attnum name="page" val="0"/>
+        <attnum name="index" val="0"/>
+        <attstr name="label" val="Initial Fuel"/>
+        <attnum name="precision" val="1"/>
+    </section>
+
     <!-- Brake bias -->
     <section name="BrakeBias">
         <attstr name="type" val="edit"/>
@@ -32,7 +44,7 @@
         <attstr name="param" val="front-rear brake repartition"/>
 		<attstr name="unit" val="%"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="0"/>
+        <attnum name="index" val="2"/>
         <attstr name="label" val="Brake Bias"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -43,19 +55,19 @@
         <attstr name="param" val="max pressure"/>
 		<attstr name="unit" val="kPa"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="1"/>
+        <attnum name="index" val="3"/>
         <attstr name="label" val="Brake Max Pressure"/>
         <attnum name="precision" val="1"/>
     </section>
 
-    <!-- Front Anti-Roll Bar -->
+	<!-- Front Anti-Roll Bar -->
     <section name="FrontARB">
         <attstr name="type" val="edit"/>
         <attstr name="section" val="Front Anti-Roll Bar"/>
         <attstr name="param" val="spring"/>
 		<attstr name="unit" val="kN/m"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="3"/>
+        <attnum name="index" val="5"/>
         <attstr name="label" val="Front Anti-Roll Bar"/>
         <attnum name="precision" val="2"/>
     </section>
@@ -67,7 +79,7 @@
         <attstr name="param" val="spring"/>
         <attstr name="unit" val="kN/m"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="4"/>
+        <attnum name="index" val="6"/>
         <attstr name="label" val="Rear Anti-Roll Bar"/>
         <attnum name="precision" val="2"/>
     </section>
@@ -79,7 +91,7 @@
         <attstr name="param" val="angle"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="6"/>
+        <attnum name="index" val="8"/>
         <attstr name="label" val="Front Wing Angle"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -91,7 +103,7 @@
         <attstr name="param" val="angle"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="7"/>
+        <attnum name="index" val="9"/>
         <attstr name="label" val="Rear Wing Angle"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -103,7 +115,7 @@
         <attstr name="param" val="steer lock"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="9"/>
+        <attnum name="index" val="11"/>
         <attstr name="label" val="Steering Lock"/>
         <attnum name="precision" val="1"/>
     </section>
@@ -115,7 +127,7 @@
         <attstr name="param" val="steering wheel rotation"/>
         <attstr name="unit" val="deg"/>
         <attnum name="page" val="0"/>
-        <attnum name="index" val="10"/>
+        <attnum name="index" val="12"/>
         <attstr name="label" val="Steering Wheel Rotation"/>
         <attnum name="precision" val="1"/>
     </section>
