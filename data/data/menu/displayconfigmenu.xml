@@ -28,7 +28,7 @@
 	<section name="DisplayModeCombo">
 		<attstr name="type" val="combo box"/>
 		<attnum name="max len" val="15"/>
-		<attstr name="tip" val="Select full-screen or windowed display mode"/>
+		<attstr name="tip" val="Select full-screen, windowed or resizable display mode"/>
 		<attnum name="x" val="270"/>
 		<attnum name="y" val="348"/>
 		<attnum name="width" val="220"/>
