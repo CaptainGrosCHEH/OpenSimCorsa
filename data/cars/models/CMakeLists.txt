@@ -57,7 +57,10 @@ SD_ADD_SUBDIRECTORY(mpa1-furia)
 SD_ADD_SUBDIRECTORY(mpa1-team-lynx)
 
 SD_ADD_SUBDIRECTORY(mpa11-murasama)
+
+SD_ADD_SUBDIRECTORY(mpa12-deckard)
 SD_ADD_SUBDIRECTORY(mpa12-murasama)
+SD_ADD_SUBDIRECTORY(mpa12-spirit)
 
 SD_ADD_SUBDIRECTORY(rs1-citrus-cs4)
 SD_ADD_SUBDIRECTORY(rs1-fmc-centre)
