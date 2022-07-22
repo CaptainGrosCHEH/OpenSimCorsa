@@ -8,8 +8,12 @@ SET(_RACE_FILES practice.xml quickrace.xml
            championship.xml championship-24h.xml championship-supercars.xml championship-trb1.xml
            championship-36gp.xml championship-67gp.xml championship-ls-gt1.xml championship-mp1.xml championship-mp5.xml
            championship-mpa1.xml championship-mpa11.xml career-36GP.xml career-supercars.xml
-		   career_36GP.xmls career_MPA1.xmls
+           career_36GP.xmls career_MPA1.xmls
            career_supercars.xmls career_ls1.xmls)
+
+IF(OPTION_PARTIAL_BUILD OR OPTION_ALL_IN_ONE_PACKAGING)
+   FILE(GLOB _RACE_FILES *.xm*)
+ENDIF(OPTION_PARTIAL_BUILD OR OPTION_ALL_IN_ONE_PACKAGING)
 
 SD_INSTALL_FILES(DATA config/raceman USER config/raceman FILES ${_RACE_FILES})
 
