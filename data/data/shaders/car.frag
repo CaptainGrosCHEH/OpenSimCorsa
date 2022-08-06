@@ -1,3 +1,5 @@
+#version 330 compatibility
+
 varying vec3 normal;
 varying vec3 pos;
 
@@ -19,6 +21,18 @@ vec4 reflectionMappingContribution(vec3 reflectDirection)
 {
      vec3 envcolor = vec3(textureCube(reflectionMapCube, reflectDirection));
      return vec4(envcolor, 1.0);
+}
+
+vec3 fog_Func(vec3 color)
+{
+	const float LOG2 = 1.442695;
+	float fogCoord = gl_ProjectionMatrix[3].z/(gl_FragCoord.z * -2.0 + 1.0 - gl_ProjectionMatrix[2].z);
+	float fogFactor = exp2(-gl_Fog.density * gl_Fog.density * fogCoord * fogCoord * LOG2);
+
+	if(gl_Fog.density == 1.0)
+		fogFactor=1.0;
+
+	return mix(gl_Fog.color.rgb, color, fogFactor);
 }
 
 void main()
@@ -47,6 +61,9 @@ void main()
 	{
         final_color = fcolor;
     }
+
+	vec3 colorfog = vec3(final_color[0], final_color[1], final_color[2]);
+    final_color = vec4(fog_Func(colorfog), final_color[3]);
 
     //final_color = (diffuse * shadow);
     gl_FragColor  = final_color;
