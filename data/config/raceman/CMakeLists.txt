@@ -11,9 +11,9 @@ SET(_RACE_FILES practice.xml quickrace.xml
            career_36GP.xmls career_MPA1.xmls
            career_supercars.xmls career_ls1.xmls)
 
-IF(OPTION_PARTIAL_BUILD OR OPTION_ALL_IN_ONE_PACKAGING)
-   FILE(GLOB _RACE_FILES *.xm*)
-ENDIF(OPTION_PARTIAL_BUILD OR OPTION_ALL_IN_ONE_PACKAGING)
+# Using GLOB here because when building from less than the complete set of source tars,
+# the build would fail because some of the files listed above will be missing.
+FILE(GLOB _RACE_FILES *.xm*)
 
 SD_INSTALL_FILES(DATA config/raceman USER config/raceman FILES ${_RACE_FILES})
 
