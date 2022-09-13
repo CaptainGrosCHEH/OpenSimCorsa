@@ -3,9 +3,9 @@ MATERIAL "ac3dmat1" rgb 1 1 1  amb 0.2 0.2 0.2  emis 0 0 0  spec 0.5 0.5 0.5  sh
 OBJECT world
 kids 1
 OBJECT poly
-name "rect"
+name "tree3"
 loc 0 10.5 0
-texture "tree3.rgb"
+texture "tree3.png"
 numvert 8
 -8.5 10.5 0
 8.5 10.5 0

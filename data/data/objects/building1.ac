@@ -125,7 +125,7 @@ kids 0
 OBJECT poly
 name "poly"
 loc -0.0017831 1.995 -0.9985
-texture "building1.rgb"
+texture "building1.png"
 numvert 5
 -3.99872 18.005 -3.98149
 3.99728 18.005 -4.0015
@@ -155,7 +155,7 @@ kids 0
 OBJECT poly
 name "poly"
 loc -0.998783 1.995 -0.00450027
-texture "building1.rgb"
+texture "building1.png"
 numvert 6
 -3.99622 18.005 -4
 -3.99622 18.005 -4.005
@@ -192,7 +192,7 @@ kids 0
 OBJECT poly
 name "poly"
 loc -0.00278324 1.995 0.998
-texture "building1.rgb"
+texture "building1.png"
 numvert 5
 3.98328 -1.995 4.002
 -3.99772 18.005 4.002
@@ -222,7 +222,7 @@ kids 0
 OBJECT poly
 name "poly"
 loc 0.999217 1.995 0.00149983
-texture "building1.rgb"
+texture "building1.png"
 numvert 4
 4.00078 18.005 -3.97599
 3.99578 -1.995 4.003

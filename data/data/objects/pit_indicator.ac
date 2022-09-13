@@ -2224,7 +2224,7 @@ kids 0
 OBJECT poly
 name "Panel"
 loc -1e-007 -2e-007 0
-texture "logo.rgb"
+texture "logo.png"
 crease 20.000000
 numvert 8
 0.74 1.62267 0.00025

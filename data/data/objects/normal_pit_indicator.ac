@@ -407,7 +407,7 @@ refs 3
 kids 0
 OBJECT poly
 name "Panel.001"
-texture "Sources/speed-dreams/data/drivers/human/logo.png"
+texture "logo.png"
 crease 20.000000
 numvert 8
 1.93996 1.98243 0.00025

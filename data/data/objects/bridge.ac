@@ -5,7 +5,7 @@ kids 13
 OBJECT poly
 name "Pile"
 loc 6.93591 38.2781 -698.29
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 16
 -6.9359 -20.7024 -5
 -3.99999 16.8025 -3.74445
@@ -98,7 +98,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc 6.97937 62.3483 -760.74
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 7 -1.7878 -55.3193
 -7 -1.788 -55.3199
@@ -303,7 +303,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc -0.0103144 64.4758 -761.092
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 -0.0103144 -5.47644 -58.3752
 0.0103144 5.56122 -58.376
@@ -508,7 +508,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc 13.9781 64.4758 -761.123
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 0.010314 5.56122 -58.376
 -0.0103149 -5.47644 -58.3752
@@ -713,7 +713,7 @@ kids 0
 OBJECT poly
 name "box"
 loc 6.97913 64.4805 -698.278
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 8
 -6.98944 -5.49055 -3.73315
 -6.97913 5.48586 -3.74841
@@ -742,7 +742,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc 6.96798 62.3316 -642.613
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 7 -1.7878 -48.894
 -7 -1.788 -48.8945
@@ -947,7 +947,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc -0.021706 64.4592 -642.924
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 0.00569838 -5.47758 -51.6013
 0.0160103 5.54124 -51.6096
@@ -1152,7 +1152,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc 13.9668 64.4592 -642.952
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 0.000885963 5.54124 -51.5956
 -0.0414314 -5.47755 -51.5802
@@ -1357,7 +1357,7 @@ kids 0
 OBJECT poly
 name "Pile"
 loc 6.92452 38.2499 -586.964
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 16
 -6.9359 -20.7024 -5
 -3.99999 16.8025 -3.74445
@@ -1450,7 +1450,7 @@ kids 0
 OBJECT poly
 name "box"
 loc 6.96774 64.4523 -586.953
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 8
 -6.98944 -5.48478 -3.74255
 -6.97913 5.49165 -3.7561
@@ -1479,7 +1479,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc 6.95659 62.2517 -522.497
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 7 -1.7878 -57.1312
 -7 -1.788 -57.1318
@@ -1684,7 +1684,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc -0.0330975 64.3792 -522.861
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 0.00569959 -5.45165 -60.316
 0.0160111 5.56715 -60.3247
@@ -1889,7 +1889,7 @@ kids 0
 OBJECT poly
 name "mesh"
 loc 13.9554 64.3792 -522.893
-texture "concrete.rgb"
+texture "concrete.png"
 numvert 30
 0.000890732 5.56715 -60.3087
 -0.0414238 -5.45163 -60.2919

@@ -5,7 +5,7 @@ kids 8
 OBJECT poly
 name "rect"
 loc 0 2.5 -5
-texture "people1.rgb"
+texture "people1.png"
 texrep 5 2
 numvert 4
 -14.9221 -2.5 4.96603
@@ -16,7 +16,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc 0 2.5 -5
-texture "people1.rgb"
+texture "people1.png"
 texrep 5 2
 numvert 3
 15 -2.5 4.966
@@ -26,7 +26,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc 0 2.5 -5
-texture "people1.rgb"
+texture "people1.png"
 texrep 5 2
 numvert 3
 -14.922 -2.5 4.966
@@ -36,7 +36,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc -0.039 3.3255 -5
-texture "people1.rgb"
+texture "people1.png"
 texrep 5 2
 numvert 4
 -14.961 -1.6745 5
@@ -60,7 +60,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc -14.961 2.5 -5
-texture "concrete.rgb"
+texture "concrete.png"
 texrep 5 2
 numvert 4
 -0.0389996 -0.849 5
@@ -84,7 +84,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc 14.961 2.5 -5
-texture "concrete.rgb"
+texture "concrete.png"
 texrep 5 2
 numvert 4
 -0.0390005 2.5 -5
@@ -108,7 +108,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc 0 2.5 -9.9995
-texture "concrete.rgb"
+texture "concrete.png"
 texrep 5 2
 numvert 4
 -14.922 -2.5 0.000500679
@@ -132,7 +132,7 @@ kids 0
 OBJECT poly
 name "rect"
 loc 0 0.8255 -0.0170002
-texture "concrete.rgb"
+texture "concrete.png"
 texrep 5 2
 numvert 4
 14.922 0.8255 0.0170002
