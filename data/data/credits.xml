@@ -144,7 +144,13 @@
             <attstr name="contribs" val="Trackeditor, Development"/>
             <attstr name="role" val="Developer"/>
             <attstr name="web" val="https://www.speed-dreams.net"/>
-         </section>         
+         </section>
+         <section name="16">
+            <attstr name="name" val="Leandro Vergara (leillo1975)"/>
+            <attstr name="contribs" val="Promotions, Social Media"/>
+            <attstr name="role" val="Tester"/>
+            <attstr name="web" val="https://www.speed-dreams.net"/>
+         </section>
       </section>
     </section>
 
