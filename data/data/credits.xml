@@ -139,6 +139,12 @@
           <attstr name="role" val="Moderator, Artist, Developer"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
+         <section name="15">
+            <attstr name="name" val="Robert Reif"/>
+            <attstr name="contribs" val="Trackeditor, Development"/>
+            <attstr name="role" val="Developer"/>
+            <attstr name="web" val="https://www.speed-dreams.net"/>
+         </section>         
       </section>
     </section>
 
