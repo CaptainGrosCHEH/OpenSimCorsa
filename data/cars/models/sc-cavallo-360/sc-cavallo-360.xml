@@ -497,6 +497,9 @@
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
 		<attnum name="optimal temperature" val="353.15"/>
+		<attnum name="heating multiplier" val="0.000025"/>
+		<attnum name="air cooling multiplier" val="0.0028"/>
+		<attnum name="wear rate multiplier" val="0.00000005"/>
 	</section>
 
 	<section name="Front Left Wheel">
@@ -519,6 +522,9 @@
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
 		<attnum name="optimal temperature" val="353.15"/>
+		<attnum name="heating multiplier" val="0.000025"/>
+		<attnum name="air cooling multiplier" val="0.0028"/>
+		<attnum name="wear rate multiplier" val="0.00000005"/>
 	</section>
 
 	<section name="Rear Right Wheel">
@@ -541,6 +547,9 @@
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
 		<attnum name="optimal temperature" val="353.15"/>
+		<attnum name="heating multiplier" val="0.000025"/>
+		<attnum name="air cooling multiplier" val="0.0028"/>
+		<attnum name="wear rate multiplier" val="0.00000005"/>
 	</section>
 
 	<section name="Rear Left Wheel">
@@ -563,6 +572,9 @@
 		<attnum name="cold mu factor" val="0.90"/>
 		<attnum name="falloff grip multiplier" val="0.95"/>
 		<attnum name="optimal temperature" val="353.15"/>
+		<attnum name="heating multiplier" val="0.000025"/>
+		<attnum name="air cooling multiplier" val="0.0028"/>
+		<attnum name="wear rate multiplier" val="0.00000005"/>
 	</section>
 
 	<section name="Front Anti-Roll Bar">
