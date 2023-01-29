@@ -560,6 +560,17 @@
         <attnum name="precision" val="3"/>
     </section>
 
+    <section name="RightFrontTireInitialTemperature">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Front Right Wheel"/>
+        <attstr name="param" val="initial temperature"/>
+        <attstr name="unit" val="C"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="10"/>
+        <attstr name="label" val="Right Front Tire Initial Temperature"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
     <!-- Front Left Wheel-->
     <section name="LeftFrontRideHeight">
         <attstr name="type" val="edit"/>
@@ -602,6 +613,17 @@
         <attnum name="page" val="5"/>
         <attnum name="index" val="3"/>
         <attstr name="label" val="Left Front Tire Pressure"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="LeftFrontTireInitialTemperature">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Front Left Wheel"/>
+        <attstr name="param" val="initial temperature"/>
+        <attstr name="unit" val="C"/>
+        <attnum name="page" val="5"/>
+        <attnum name="index" val="4"/>
+        <attstr name="label" val="Left Front Tire Initial Temperature"/>
         <attnum name="precision" val="3"/>
     </section>
 
@@ -650,6 +672,17 @@
         <attnum name="precision" val="3"/>
     </section>
 
+    <section name="RightRearTireInitialTemperature">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Rear Right Wheel"/>
+        <attstr name="param" val="initial temperature"/>
+        <attstr name="unit" val="C"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="10"/>
+        <attstr name="label" val="Right Rear Tire Initial Temperature"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
     <!-- Rear Left Wheel-->
     <section name="LeftRearRideHeight">
         <attstr name="type" val="edit"/>
@@ -692,6 +725,17 @@
         <attnum name="page" val="6"/>
         <attnum name="index" val="3"/>
         <attstr name="label" val="Left Rear Tire Pressure"/>
+        <attnum name="precision" val="3"/>
+    </section>
+
+    <section name="LeftRearTireInitialTemperature">
+        <attstr name="type" val="edit"/>
+        <attstr name="section" val="Rear Left Wheel"/>
+        <attstr name="param" val="initial temperature"/>
+        <attstr name="unit" val="C"/>
+        <attnum name="page" val="6"/>
+        <attnum name="index" val="4"/>
+        <attstr name="label" val="Left Rear Tire Initial Temperature"/>
         <attnum name="precision" val="3"/>
     </section>
 
