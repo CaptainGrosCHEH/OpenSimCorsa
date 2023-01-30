@@ -23,8 +23,8 @@
     <!-- Restricted Features -->
 	<section name="Features">
 		<!-- Mandatory Features -->
-		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
-		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
+		<attstr name="shifting aero coordinate" in="yes,no" val="yes"/>
+		<attstr name="tire temperature and degradation" in="yes,no" val="yes"/>
 		<!-- Optional Features -->
 		<attstr name="enable abs" in="yes,no" val="yes"/>
 		<attstr name="enable tcl" in="yes,no" val="yes"/>
