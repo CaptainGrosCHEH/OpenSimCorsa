@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file        : car.xml
     created     : Sun Aug 17 22:09:03 CEST 2003
-    copyright   : (C) 2003 by Eric Espié                         
-    email       : Eric.Espie@torcs.org   
-    version     : $Id$                                  
+    copyright   : (C) 2003 by Eric Espié
+    email       : Eric.Espie@torcs.org
+    version     : $Id$
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->
@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="default car" version="1.3">
+<params name="default car" version="1.31">
 
 <!-- Enabling new simuv4 features -->
 	<section name="Features">
@@ -22,22 +22,22 @@
 		<!-- setting this feature here can cause a change in the aero balance for certain cars. -->
 		<!-- Cars set up for this feature enable it in their xml files. -->
 		<!--attstr name="shifting aero coordinates" in="yes,no" val="no"/-->
-		
+
 		<!-- Fixes tires bouncing back and forth after stopping the car. -->
 		<attstr name="fixed low speed grip" in="yes,no" val="yes"/>
-		
+
 		<!-- Use neutral between the old and new gears. -->
 		<!-- Works poorly with H-Box mode. -->
 		<attstr name="realistic gear change" in="yes,no" val="no"/>
-		
+
 		<!-- Rev limiter momentarily cuts the engine when it hits the limit. -->
 		<attstr name="realistic rev limiter" in="yes,no" val="yes"/>
-		
+
 		<!-- Experimental, qualitative simulation of tire temperature and degradation. -->
 		<!-- Default values were set for Supercars. -->
 		<!-- No official car has these parameters set up. -->
-		<attstr name="tire temperature and degradation" in="yes,no" val="no"/>
-		
+		<attstr name="tire temperature and degradation" in="yes,no" val="yes"/>
+
 		<!-- Experimental code, use only for development or testing -->
 		<attstr name="fixed wheel force" in="yes,no" val="no"/>
 
