@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- 
+<!--
     file        : quickrace.xml
     created     : Sat Jan 25 08:58:03 CET 2003
-    copyright   : (C) 2003 by Eric Espie                         
-    email       : Eric.Espie@torcs.org   
+    copyright   : (C) 2003 by Eric Espie
+    email       : Eric.Espie@torcs.org
     version     : $Id$
 -->
 
@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "../params.dtd">
 
-<params name="Quick Race" type="param" mode="mw" version="1.23">
+<params name="Quick Race" type="param" mode="mw" version="1.24">
 
     <section name="Header">
       <attstr name="name" val="Quick Race"/>
@@ -81,17 +81,17 @@
     </section>
 
     <section name="3">
-      <attnum name="idx" val="5"/>
-      <attstr name="module" val="usr_sc"/>
-    </section>
-
-    <section name="4">
       <attnum name="idx" val="7"/>
       <attstr name="module" val="usr_sc"/>
     </section>
 
-    <section name="5">
+    <section name="4">
       <attnum name="idx" val="9"/>
+      <attstr name="module" val="usr_sc"/>
+    </section>
+
+    <section name="5">
+      <attnum name="idx" val="11"/>
       <attstr name="module" val="usr_sc"/>
     </section>
 
@@ -100,6 +100,7 @@
       <attstr name="module" val="human"/>
     </section>
   </section>
+
 
   <section name="Configuration">
     <section name="1">
