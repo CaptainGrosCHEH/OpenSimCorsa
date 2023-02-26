@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="default car" version="1.31">
+<params name="default car" version="1.32">
 
 <!-- Enabling new simuv4 features -->
 	<section name="Features">
@@ -32,11 +32,6 @@
 
 		<!-- Rev limiter momentarily cuts the engine when it hits the limit. -->
 		<attstr name="realistic rev limiter" in="yes,no" val="yes"/>
-
-		<!-- Experimental, qualitative simulation of tire temperature and degradation. -->
-		<!-- Default values were set for Supercars. -->
-		<!-- No official car has these parameters set up. -->
-		<attstr name="tire temperature and degradation" in="yes,no" val="yes"/>
 
 		<!-- Experimental code, use only for development or testing -->
 		<attstr name="fixed wheel force" in="yes,no" val="no"/>
