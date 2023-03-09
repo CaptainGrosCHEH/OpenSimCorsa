@@ -2,9 +2,11 @@ INCLUDE(../../../cmake/macros.cmake)
 
 # Official track sets.
 SD_ADD_SUBDIRECTORY(aalborg)
+SD_ADD_SUBDIRECTORY(braga)
 SD_ADD_SUBDIRECTORY(brondehach)
 SD_ADD_SUBDIRECTORY(chemisay)
 SD_ADD_SUBDIRECTORY(corkscrew)
+SD_ADD_SUBDIRECTORY(dijon)
 SD_ADD_SUBDIRECTORY(espie)
 SD_ADD_SUBDIRECTORY(forza)
 SD_ADD_SUBDIRECTORY(goldstone-sand)
@@ -18,8 +20,6 @@ SD_ADD_SUBDIRECTORY(tuna)
 
 # Work-in-progress track sets.
 IF(NOT OPTION_OFFICIAL_ONLY)
-	SD_ADD_SUBDIRECTORY(braga)
 	SD_ADD_SUBDIRECTORY(brno)
 	SD_ADD_SUBDIRECTORY(bueno)
-	SD_ADD_SUBDIRECTORY(dijon)
 ENDIF()
