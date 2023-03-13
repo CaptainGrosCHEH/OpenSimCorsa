@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- 
+<!--
     file        : practice.xml
     created     : Sat Jan 25 08:58:03 CET 2003
-    copyright   : (C) 2003 by Eric Espie                         
-    email       : Eric.Espie@torcs.org   
+    copyright   : (C) 2003 by Eric Espie
+    email       : Eric.Espie@torcs.org
     version     : $Id$
 -->
 
@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Practice" version="1.63">
+<params name="Practice" version="1.64">
 
   <section name="Header">
     <attstr name="name" val="Practice"/>
@@ -54,8 +54,9 @@
     <attstr name="rain" val="none"/>
     <attstr name="clouds" val="scarce clouds"/>
     <attstr name="time of day" val="morning"/>
+    <attstr name="season" val="summer" />
     <attstr name="weather" val="config"/>
-    
+
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -73,7 +74,7 @@
     <attstr name="focused module" val="human"/>
     <attnum name="focused idx" val="1"/>
     <attstr name="rejected types" val="networkhuman"/>
-    
+
     <section name="1">
       <attnum name="idx" val="1"/>
       <attstr name="module" val="human"/>
@@ -111,6 +112,9 @@
           <attstr name="type" val="rain fall"/>
         </section>
         <section name="6">
+          <attstr name="type" val="season"/>
+        </section>
+        <section name="7">
           <attstr name="type" val="weather"/>
         </section>
       </section>
