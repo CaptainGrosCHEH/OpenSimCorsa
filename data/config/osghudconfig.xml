@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.0">
+<params name="osghudconfig" version="2.1">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -511,7 +511,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/laptime-container.png"/>
         <attstr name="position-refObj" val="laptime-best"/>
-        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-20"/>
         <attnum name="position-horizontalModifier" val="-20"/>
@@ -1165,10 +1165,10 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="140"/>
-        <attnum name="position-horizontalModifier" val="520"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="150"/>
+        <attnum name="position-horizontalModifier" val="-380"/>
       </section>
 
       <section name="tire-fl-out-optimal">
@@ -1287,11 +1287,11 @@
       <section name="tire-rl-out-cold">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="75"/>
-        <attnum name="position-horizontalModifier" val="520"/>
+        <attstr name="position-refObj" val="tire-fl-out-cold"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-60"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="tire-rl-out-optimal">
@@ -1411,10 +1411,10 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="140"/>
-        <attnum name="position-horizontalModifier" val="570"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="150"/>
+        <attnum name="position-horizontalModifier" val="-330"/>
       </section>
 
       <section name="tire-fr-in-optimal">
@@ -1532,12 +1532,12 @@
 
       <section name="tire-rr-in-cold">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="75"/>
-        <attnum name="position-horizontalModifier" val="570"/>
+        <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>      
+        <attstr name="position-refObj" val="tire-fr-in-cold"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-60"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="tire-rr-in-optimal">
