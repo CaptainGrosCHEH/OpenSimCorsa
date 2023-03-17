@@ -1814,7 +1814,69 @@
       </section>
 
     </section>
+    
+    <section name="edithudWidget">
+      <attnum name="enabled" val="1"/>
+      <section name="edithud-background">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/edithud-selectedwidget.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="mc"/>
+        <attstr name="position-myPoint" val="mc"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="20"/>
+      </section>
+      <section name="edithud-titlebar">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/edithud-titlebar.png"/>
+        <attstr name="position-refObj" val="edithud-background"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="edithud-dragicon">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/edithud-dragicon.png"/>
+        <attstr name="position-refObj" val="edithud-titlebar"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-3"/>
+        <attnum name="position-horizontalModifier" val="3"/>
+      </section>
+      <section name="edithud-resizeicon">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/edithud-resizeicon.png"/>
+        <attstr name="position-refObj" val="edithud-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="edithud-toggleoff">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/edithud-toggleoff.png"/>
+        <attstr name="position-refObj" val="edithud-titlebar"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="5"/>
+        <attnum name="position-horizontalModifier" val="-5"/>
+      </section>
+    </section>
 
+
+    <section name="mouseWidget">
+      <attnum name="enabled" val="1"/>
+      <section name="mouse-normal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/mouse_blue.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="mc"/>
+        <attstr name="position-myPoint" val="mc"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+    </section>
   </section>
 
 </params>
