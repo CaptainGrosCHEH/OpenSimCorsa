@@ -510,8 +510,8 @@
       <section name="laptime-last-background-normal">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/laptime-container.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-refObj" val="laptime-best"/>
+        <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-20"/>
         <attnum name="position-horizontalModifier" val="-20"/>
@@ -771,6 +771,10 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/rpm-on.png"/>
         <attstr name="position-refObj" val="rpm-off"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="tachometer">
@@ -1021,11 +1025,11 @@
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="126"/>
-        <attnum name="position-horizontalModifier" val="-120"/>
+        <attstr name="position-refObj" val="dash-items-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-15"/>
+        <attnum name="position-horizontalModifier" val="15"/>
       </section>
 
       <section name="dash-items-value1">
@@ -1033,11 +1037,11 @@
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="126"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+        <attstr name="position-refObj" val="dash-items-container"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-15"/>
+        <attnum name="position-horizontalModifier" val="-150"/>
       </section>
 
       <section name="dash-items-value2">
@@ -1045,11 +1049,11 @@
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="126"/>
-        <attnum name="position-horizontalModifier" val="60"/>
+        <attstr name="position-refObj" val="dash-items-container"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-15"/>
+        <attnum name="position-horizontalModifier" val="-40"/>
       </section>
 
     </section>
@@ -1814,9 +1818,9 @@
       </section>
 
     </section>
-    
+
     <section name="edithudWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="edithud-background">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/edithud-selectedwidget.png"/>
@@ -1826,6 +1830,7 @@
         <attnum name="position-verticalModifier" val="20"/>
         <attnum name="position-horizontalModifier" val="20"/>
       </section>
+
       <section name="edithud-titlebar">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/edithud-titlebar.png"/>
@@ -1835,6 +1840,7 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+
       <section name="edithud-dragicon">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/edithud-dragicon.png"/>
@@ -1844,6 +1850,7 @@
         <attnum name="position-verticalModifier" val="-3"/>
         <attnum name="position-horizontalModifier" val="3"/>
       </section>
+
       <section name="edithud-resizeicon">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/edithud-resizeicon.png"/>
@@ -1853,6 +1860,7 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+
       <section name="edithud-toggleoff">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/edithud-toggleoff.png"/>
@@ -1862,11 +1870,34 @@
         <attnum name="position-verticalModifier" val="5"/>
         <attnum name="position-horizontalModifier" val="-5"/>
       </section>
+
+      <section name="edithud-toggleon">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/edithud-toggleon.png"/>
+        <attstr name="position-refObj" val="edithud-titlebar"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="5"/>
+        <attnum name="position-horizontalModifier" val="-5"/>
+      </section>
+
+      <section name="edithud-titletext">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="edithud-dragicon"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+        <attstr name="text" val="{{title}}"/>
+      </section>
+
     </section>
 
-
     <section name="mouseWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="mouse-normal">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/mouse_blue.png"/>
@@ -1876,7 +1907,9 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+
     </section>
+
   </section>
 
 </params>
