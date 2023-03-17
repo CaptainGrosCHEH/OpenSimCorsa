@@ -30,7 +30,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
         <attstr name="position-refObj" val="board-player1-background"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attnum name="position-verticalModifier" val="-40"/>
       </section>
 
       <section name="board-player2-background-current">
@@ -49,7 +49,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
         <attstr name="position-refObj" val="board-player2-background"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attnum name="position-verticalModifier" val="-40"/>
       </section>
 
       <section name="board-player3-background-current">
@@ -68,7 +68,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
         <attstr name="position-refObj" val="board-player3-background"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attnum name="position-verticalModifier" val="-40"/>
       </section>
 
       <section name="board-player4-background-current">
@@ -87,7 +87,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
         <attstr name="position-refObj" val="board-player4-background"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attnum name="position-verticalModifier" val="-40"/>
       </section>
 
       <section name="board-player5-background-current">
@@ -106,7 +106,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
         <attstr name="position-refObj" val="board-player5-background"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attnum name="position-verticalModifier" val="-40"/>
       </section>
 
       <section name="board-player6-background-current">
@@ -125,7 +125,7 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/board-normal.png"/>
         <attstr name="position-refObj" val="board-player6-background"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attnum name="position-verticalModifier" val="-40"/>
       </section>
 
       <section name="board-player7-background-current">
@@ -142,225 +142,232 @@
 
       <section name="board-player1-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player1-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player2-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player2-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player3-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player3-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player4-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player4-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player5-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player5-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player6-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player6-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player7-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="18"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player7-background"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="25"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{position}}"/>
       </section>
 
       <section name="board-player1-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player1-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player2-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player2-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player3-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player3-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player4-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player4-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player5-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player5-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player6-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player6-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player7-name">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
+        <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="board-player7-background"/>
-        <attnum name="position-horizontalModifier" val="45"/>
+        <attnum name="position-horizontalModifier" val="75"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{playerName}}"/>
       </section>
 
       <section name="board-player1-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player1-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
       <section name="board-player2-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player2-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
       <section name="board-player3-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player3-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
       <section name="board-player4-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player4-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
       <section name="board-player5-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player5-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
       <section name="board-player6-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player6-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
       <section name="board-player7-timediff">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player7-background"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-horizontalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="250"/>
+        <attnum name="position-verticalModifier" val="-8"/>
         <attstr name="text" val="{{timediff}}"/>
       </section>
 
@@ -372,51 +379,61 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/position-container.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attnum name="position-verticalModifier" val="-5"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-20"/>
         <attnum name="position-horizontalModifier" val="5"/>
       </section>
 
       <section name="position-container-descr">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="30"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attnum name="position-verticalModifier" val="-20"/>
-        <attnum name="position-horizontalModifier" val="35"/>
+        <attstr name="position-refObj" val="position-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="text" val="POS"/>
       </section>
 
       <section name="position-container-totalplayers">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="30"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attnum name="position-verticalModifier" val="-50"/>
-        <attnum name="position-horizontalModifier" val="35"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="position-container"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-20"/>
+        <attnum name="position-horizontalModifier" val="-15"/>
         <attstr name="text" val="59"/>
       </section>
 
       <section name="position-container-separator">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
-        <attstr name="fontFileUrl" val="/vera/VeraBd.ttf"/>
-        <attnum name="fontSize" val="80"/>
-        <attstr name="position-refObj" val="screen"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="30"/>
+        <attstr name="position-refObj" val="position-container"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-5"/>
-        <attnum name="position-horizontalModifier" val="90"/>
+        <attnum name="position-horizontalModifier" val="-50"/>
         <attstr name="text" val="/"/>
       </section>
 
       <section name="position-container-currentposition">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="70"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attnum name="position-verticalModifier" val="-20"/>
-        <attnum name="position-horizontalModifier" val="120"/>
+        <attnum name="fontSize" val="45"/>
+        <attstr name="position-refObj" val="position-container"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-5"/>
+        <attnum name="position-horizontalModifier" val="-50"/>
         <attstr name="text" val="59"/>
       </section>
 
@@ -428,61 +445,61 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/lap-container.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-5"/>
-        <attnum name="position-horizontalModifier" val="-5"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-70"/>
+        <attnum name="position-horizontalModifier" val="5"/>
       </section>
 
       <section name="lap-container-descr">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="30"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-20"/>
-        <attnum name="position-horizontalModifier" val="-35"/>
+        <attstr name="position-refObj" val="lap-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="text" val="LAP"/>
       </section>
 
       <section name="lap-container-totallaps">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="30"/>
-        <attstr name="position-refObj" val="screen"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="lap-container"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-50"/>
-        <attnum name="position-horizontalModifier" val="-50"/>
+        <attnum name="position-verticalModifier" val="-20"/>
+        <attnum name="position-horizontalModifier" val="-15"/>
         <attstr name="text" val="59"/>
       </section>
 
       <section name="lap-container-separator">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
-        <attstr name="fontFileUrl" val="/vera/VeraBd.ttf"/>
-        <attnum name="fontSize" val="80"/>
-        <attstr name="position-refObj" val="screen"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="30"/>
+        <attstr name="position-refObj" val="lap-container"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-5"/>
-        <attnum name="position-horizontalModifier" val="-90"/>
-        <attstr name="text" val="\"/>
+        <attnum name="position-horizontalModifier" val="-50"/>
+        <attstr name="text" val="/"/>
       </section>
 
       <section name="lap-container-currentlap">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="70"/>
-        <attstr name="position-refObj" val="screen"/>
+        <attnum name="fontSize" val="45"/>
+        <attstr name="position-refObj" val="lap-container"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-20"/>
-        <attnum name="position-horizontalModifier" val="-150"/>
+        <attnum name="position-verticalModifier" val="-5"/>
+        <attnum name="position-horizontalModifier" val="-50"/>
         <attstr name="text" val="59"/>
       </section>
 
@@ -490,24 +507,14 @@
 
     <section name="laptimeWidget">
       <attnum name="enabled" val="1"/>
-      <section name="laptime-best">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/laptime-container.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-130"/>
-        <attnum name="position-horizontalModifier" val="-5"/>
-      </section>
-
       <section name="laptime-last-background-normal">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/laptime-container.png"/>
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-165"/>
-        <attnum name="position-horizontalModifier" val="-5"/>
+        <attnum name="position-verticalModifier" val="-20"/>
+        <attnum name="position-horizontalModifier" val="-20"/>
       </section>
 
       <section name="laptime-last-background-red">
@@ -516,6 +523,8 @@
         <attstr name="position-refObj" val="laptime-last-background-normal"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="laptime-last-background-violet">
@@ -524,6 +533,8 @@
         <attstr name="position-refObj" val="laptime-last-background-normal"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="laptime-last-background-grey">
@@ -532,6 +543,8 @@
         <attstr name="position-refObj" val="laptime-last-background-normal"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="laptime-last-background-green">
@@ -540,32 +553,62 @@
         <attstr name="position-refObj" val="laptime-last-background-normal"/>
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="laptime-best-description">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-140"/>
-        <attnum name="position-horizontalModifier" val="-190"/>
-        <attstr name="text" val="BEST"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="17"/>
+        <attstr name="position-refObj" val="laptime-last-background-normal"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="20"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="BEST:"/>
       </section>
 
       <section name="laptime-last-description">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="17"/>
+        <attstr name="position-refObj" val="laptime-last-background-normal"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-38"/>
+        <attnum name="position-horizontalModifier" val="20"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="LAST:"/>
+      </section>
+
+      <section name="laptime-best-time">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-175"/>
-        <attnum name="position-horizontalModifier" val="-190"/>
-        <attstr name="text" val="LAST"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="laptime-best-description"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+        <attstr name="text" val="00.00:000"/>
+      </section>
+
+      <section name="laptime-last-time">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="laptime-last-description"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+        <attstr name="text" val="00.00:000"/>
       </section>
 
       <section name="laptime-sector-description">
@@ -573,164 +616,142 @@
         <attstr name="color" val="0.5#0.5#0.5#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="20"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-137"/>
-        <attnum name="position-horizontalModifier" val="-160"/>
+        <attstr name="position-refObj" val="laptime-last-time"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="15"/>
         <attstr name="text" val="S"/>
-      </section>
-
-      <section name="laptime-best-time">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="20"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-137"/>
-        <attnum name="position-horizontalModifier" val="-40"/>
-        <attstr name="text" val="00.00:000"/>
-      </section>
-
-      <section name="laptime-last-time">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="20"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="-172"/>
-        <attnum name="position-horizontalModifier" val="-40"/>
-        <attstr name="text" val="00.00:000"/>
       </section>
 
     </section>
 
     <section name="carstatusWidget">
       <attnum name="enabled" val="1"/>
-      <section name="fuel-icon-full">
+      <section name="tcs-icon">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/fuel-icon-full.png"/>
+        <attstr name="url" val="data/img/osg-hud/tractioncontrol-icon-normal.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="5"/>
-        <attnum name="position-horizontalModifier" val="5"/>
-      </section>
-
-      <section name="fuel-icon-empty">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/fuel-icon-empty.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="5"/>
-        <attnum name="position-horizontalModifier" val="5"/>
-      </section>
-
-      <section name="fuel-info">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/fuel-info-container.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="5"/>
-        <attnum name="position-horizontalModifier" val="60"/>
-      </section>
-
-      <section name="fuel-info-quantity-description">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="35"/>
-        <attnum name="position-horizontalModifier" val="130"/>
-        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
-        <attstr name="text" val="Lt."/>
-      </section>
-
-      <section name="fuel-info-laps-description">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#0.5"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="15"/>
-        <attnum name="position-horizontalModifier" val="130"/>
-        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
-        <attstr name="text" val="Laps"/>
-      </section>
-
-      <section name="fuel-info-quantity-number">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="35"/>
-        <attnum name="position-horizontalModifier" val="75"/>
-        <attstr name="text" val="100.6"/>
-      </section>
-
-      <section name="fuel-info-laps-number">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="15"/>
-        <attnum name="position-horizontalModifier" val="75"/>
-        <attstr name="text" val="100"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="-350"/>
       </section>
 
       <section name="abs-icon">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/abs-icon-normal.png"/>
-        <attstr name="position-refObj" val="fuel-icon"/>
-        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-refObj" val="tcs-icon"/>
+        <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="60"/>
-      </section>
-
-      <section name="tcs-icon">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tractioncontrol-icon-normal.png"/>
-        <attstr name="position-refObj" val="abs-icon"/>
-        <attstr name="position-refObjPoint" val="bl"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="60"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="engine-icon">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/engine-icon.png"/>
-        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObj" val="abs-icon"/>
         <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="5"/>
-        <attnum name="position-horizontalModifier" val="-4"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
       <section name="engine-icon-damaged">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/engine-icon-damaged.png"/>
-        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObj" val="abs-icon"/>
         <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="5"/>
-        <attnum name="position-horizontalModifier" val="-4"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="fuel-icon-full">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/fuel-icon-full.png"/>
+        <attstr name="position-refObj" val="engine-icon"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="fuel-icon-empty">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/fuel-icon-empty.png"/>
+        <attstr name="position-refObj" val="engine-icon"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="fuel-info">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/fuel-info-container.png"/>
+        <attstr name="position-refObj" val="fuel-icon-full"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="fuel-info-quantity-description">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="fuel-info"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-20"/>
+        <attnum name="position-horizontalModifier" val="80"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="Lt."/>
+      </section>
+
+      <section name="fuel-info-laps-description">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="fuel-info"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-40"/>
+        <attnum name="position-horizontalModifier" val="80"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="Laps"/>
+      </section>
+
+      <section name="fuel-info-quantity-number">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="fuel-info-quantity-description"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="-30"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="100.6"/>
+      </section>
+
+      <section name="fuel-info-laps-number">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="fuel-info-laps-description"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="-30"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="100"/>
       </section>
 
     </section>
@@ -752,82 +773,48 @@
         <attstr name="position-refObj" val="rpm-off"/>
       </section>
 
-      <section name="gear-container">
+      <section name="tachometer">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/gear-container.png"/>
+        <attstr name="url" val="data/img/osg-hud/tachometer.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="40"/>
-        <attnum name="position-horizontalModifier" val="-90"/>
-      </section>
-
-      <section name="gear-description">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="90"/>
-        <attnum name="position-horizontalModifier" val="-60"/>
-        <attstr name="text" val="GEAR"/>
+        <attnum name="position-horizontalModifier" val="-30"/>
       </section>
 
       <section name="gear-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="30"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="60"/>
-        <attnum name="position-horizontalModifier" val="-70"/>
+        <attnum name="fontSize" val="60"/>
+        <attstr name="position-refObj" val="tachometer"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-60"/>
+        <attnum name="position-horizontalModifier" val="100"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="0"/>
-      </section>
-
-      <section name="speed-container">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/speed-container.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="40"/>
-        <attnum name="position-horizontalModifier" val="90"/>
-      </section>
-
-      <section name="speed-description">
-        <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="90"/>
-        <attnum name="position-horizontalModifier" val="60"/>
-        <attstr name="text" val="SPEED"/>
       </section>
 
       <section name="speed-number">
         <attstr name="type" val="text"/>
-        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="30"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="60"/>
-        <attnum name="position-horizontalModifier" val="70"/>
+        <attnum name="fontSize" val="50"/>
+        <attstr name="position-refObj" val="tachometer"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-130"/>
+        <attnum name="position-horizontalModifier" val="100"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="0"/>
       </section>
 
     </section>
 
     <section name="graphFPSWidget">
-      <attnum name="enabled" val="0"/>		
+      <attnum name="enabled" val="0"/>
       <section name="graph-FPS">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -847,6 +834,7 @@
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
             <attnum name="referenceLineAtValue" val="30"/>
           </section>
+
           <section name="2">
             <attnum name="reference" val="1"/>
             <attnum name="maxValue" val="300"/>
@@ -855,6 +843,7 @@
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
             <attnum name="referenceLineAtValue" val="60"/>
           </section>
+
           <section name="3">
             <attnum name="reference" val="1"/>
             <attnum name="maxValue" val="300"/>
@@ -863,6 +852,7 @@
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
             <attnum name="referenceLineAtValue" val="120"/>
           </section>
+
           <section name="4">
             <attnum name="reference" val="1"/>
             <attnum name="maxValue" val="300"/>
@@ -871,6 +861,7 @@
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
             <attnum name="referenceLineAtValue" val="240"/>
           </section>
+
           <section name="5">
             <attnum name="reference" val="0"/>
             <attnum name="maxValue" val="300"/>
@@ -880,13 +871,15 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="fps"/>
           </section>
-        </section>		
+
+        </section>
+
       </section>
-		
-	</section>
+
+    </section>
 
     <section name="graphSpeedWidget">
-      <attnum name="enabled" val="0"/>			  
+      <attnum name="enabled" val="0"/>
       <section name="graph-speed">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -907,13 +900,15 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="carspeed"/>
           </section>
-        </section>		
+
+        </section>
+
       </section>
 
-	</section>
+    </section>
 
     <section name="graphFFBWidget">
-      <attnum name="enabled" val="0"/>		
+      <attnum name="enabled" val="0"/>
       <section name="graph-forcefeedback">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -933,6 +928,7 @@
             <attstr name="color" val="1.0#0.0#0.0#1.0"/>
             <attnum name="referenceLineAtValue" val="0"/>
           </section>
+
           <section name="2">
             <attnum name="reference" val="0"/>
             <attnum name="maxValue" val="32760"/>
@@ -942,13 +938,15 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="forcefeedback"/>
           </section>
+
         </section>
+
       </section>
 
-	</section>
+    </section>
 
     <section name="graphInputsWidget">
-      <attnum name="enabled" val="0"/>		
+      <attnum name="enabled" val="0"/>
       <section name="graph-inputs">
         <attstr name="type" val="graph"/>
         <attstr name="position-refObj" val="screen"/>
@@ -969,6 +967,7 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="brake"/>
           </section>
+
           <section name="2">
             <attnum name="reference" val="0"/>
             <attnum name="maxValue" val="1"/>
@@ -978,6 +977,7 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="accel"/>
           </section>
+
           <section name="3">
             <attnum name="reference" val="0"/>
             <attnum name="maxValue" val="1"/>
@@ -987,6 +987,7 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="clutch"/>
           </section>
+
           <section name="4">
             <attnum name="reference" val="0"/>
             <attnum name="maxValue" val="1"/>
@@ -996,13 +997,15 @@
             <attstr name="Xdata" val="time"/>
             <attstr name="Ydata" val="steering"/>
           </section>
+
         </section>
+
       </section>
 
     </section>
 
     <section name="dashitemsWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="dash-items-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/dash-items.png"/>
@@ -1057,50 +1060,80 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/driverinput-container.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="10"/>
+        <attnum name="position-horizontalModifier" val="-420"/>
+      </section>
+
+      <section name="driverinput-clutch-placeholder">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/driverinput-empty.png"/>
+        <attstr name="position-refObj" val="driverinput-container"/>
+        <attstr name="position-refObjPoint" val="bl"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="20"/>
-        <attnum name="position-horizontalModifier" val="200"/>
+        <attnum name="position-verticalModifier" val="4"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+      </section>
+
+      <section name="driverinput-brake-placeholder">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/driverinput-empty.png"/>
+        <attstr name="position-refObj" val="driverinput-clutch-placeholder"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="5"/>
+      </section>
+
+      <section name="driverinput-throttle-placeholder">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/driverinput-empty.png"/>
+        <attstr name="position-refObj" val="driverinput-brake-placeholder"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="5"/>
       </section>
 
       <section name="driverinput-clutch">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/driverinput-clutch.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObj" val="driverinput-container"/>
+        <attstr name="position-refObjPoint" val="bl"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="34"/>
-        <attnum name="position-horizontalModifier" val="222.5"/>
+        <attnum name="position-verticalModifier" val="4"/>
+        <attnum name="position-horizontalModifier" val="10"/>
       </section>
 
       <section name="driverinput-brake">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/driverinput-brake.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObj" val="driverinput-clutch"/>
+        <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="34"/>
-        <attnum name="position-horizontalModifier" val="242.5"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="5"/>
       </section>
 
       <section name="driverinput-throttle">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/driverinput-throttle.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObj" val="driverinput-brake"/>
+        <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="34"/>
-        <attnum name="position-horizontalModifier" val="263"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="5"/>
       </section>
 
       <section name="driverinput-wheel">
         <attstr name="type" val="imagerotable"/>
         <attstr name="url" val="data/img/osg-hud/driverinput-wheel.png"/>
-        <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObj" val="driverinput-throttle"/>
+        <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="30"/>
-        <attnum name="position-horizontalModifier" val="285"/>
+        <attnum name="position-verticalModifier" val="-3"/>
+        <attnum name="position-horizontalModifier" val="5"/>
       </section>
 
     </section>
@@ -1113,12 +1146,13 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="br"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
         <attnum name="position-verticalModifier" val="10"/>
-        <attnum name="position-horizontalModifier" val="-150"/>
+        <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="{{debuginfo}}"/>
       </section>
+
     </section>
 
     <section name="tiresWidget">
@@ -1129,8 +1163,8 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="bc"/>
         <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="100"/>
-        <attnum name="position-horizontalModifier" val="500"/>
+        <attnum name="position-verticalModifier" val="140"/>
+        <attnum name="position-horizontalModifier" val="520"/>
       </section>
 
       <section name="tire-fl-out-optimal">
@@ -1252,8 +1286,8 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="bc"/>
         <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="10"/>
-        <attnum name="position-horizontalModifier" val="500"/>
+        <attnum name="position-verticalModifier" val="75"/>
+        <attnum name="position-horizontalModifier" val="520"/>
       </section>
 
       <section name="tire-rl-out-optimal">
@@ -1375,8 +1409,8 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="bc"/>
         <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="100"/>
-        <attnum name="position-horizontalModifier" val="580"/>
+        <attnum name="position-verticalModifier" val="140"/>
+        <attnum name="position-horizontalModifier" val="570"/>
       </section>
 
       <section name="tire-fr-in-optimal">
@@ -1498,8 +1532,8 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="bc"/>
         <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="10"/>
-        <attnum name="position-horizontalModifier" val="580"/>
+        <attnum name="position-verticalModifier" val="75"/>
+        <attnum name="position-horizontalModifier" val="570"/>
       </section>
 
       <section name="tire-rr-in-optimal">
@@ -1694,6 +1728,7 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="15"/>
       </section>
+
     </section>
 
     <section name="gforceWidget">
@@ -1702,10 +1737,10 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/gforces-graph.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-refObjPoint" val="bl"/>
         <attstr name="position-myPoint" val="bl"/>
         <attnum name="position-verticalModifier" val="20"/>
-        <attnum name="position-horizontalModifier" val="660"/>
+        <attnum name="position-horizontalModifier" val="20"/>
       </section>
 
       <section name="gforces-dot">
@@ -1731,6 +1766,7 @@
         <attnum name="position-verticalModifier" val="-50"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+
       <section name="delta-gaining">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/delta-gaining.png"/>
@@ -1740,6 +1776,7 @@
         <attnum name="position-verticalModifier" val="-50"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+
       <section name="delta-losing">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/delta-losing.png"/>
@@ -1749,6 +1786,7 @@
         <attnum name="position-verticalModifier" val="-50"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+
       <section name="delta-title">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1761,6 +1799,7 @@
         <attnum name="position-horizontalModifier" val="-5"/>
         <attstr name="text" val="Delta best:"/>
       </section>
+
       <section name="delta-time">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1773,6 +1812,7 @@
         <attnum name="position-horizontalModifier" val="5"/>
         <attstr name="text" val="waiting valid lap"/>
       </section>
+
     </section>
 
   </section>
