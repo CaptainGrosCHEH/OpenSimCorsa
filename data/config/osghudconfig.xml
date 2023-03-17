@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="1.28">
+<params name="osghudconfig" version="2.0">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
