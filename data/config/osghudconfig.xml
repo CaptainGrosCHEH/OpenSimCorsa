@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.1">
+<params name="osghudconfig" version="2.2">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -755,8 +755,8 @@
       </section>
 
     </section>
-
-    <section name="carinfoWidget">
+    
+    <section name="rpmWidget">
       <attnum name="enabled" val="1"/>
       <section name="rpm-off">
         <attstr name="type" val="image"/>
@@ -776,7 +776,10 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
+    </section>
 
+    <section name="carinfoWidget">
+      <attnum name="enabled" val="1"/>
       <section name="tachometer">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tachometer.png"/>
