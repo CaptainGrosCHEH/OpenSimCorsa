@@ -7,7 +7,7 @@
    viewBox="0 0 1280 1024"
    id="svg2"
    version="1.1"
-   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
    sodipodi:docname="hudtest.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -974,7 +974,8 @@
        y1="1093.5082"
        x2="-184.24192"
        y2="1093.5082"
-       gradientUnits="userSpaceOnUse" />
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(0.97929721,1.8507557)" />
     <linearGradient
        inkscape:collect="always"
        xlink:href="#linearGradient1938"
@@ -993,9 +994,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="2"
-     inkscape:cx="-64"
-     inkscape:cy="1215"
+     inkscape:zoom="4"
+     inkscape:cx="487.75"
+     inkscape:cy="1639"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -1282,6 +1283,34 @@
    id="tspan18595">12 </tspan>/ <tspan
    style="font-size:16.25px"
    id="tspan20009">15</tspan></tspan></text>
+    <g
+       id="g1032"
+       inkscape:export-filename="dash-items.png"
+       inkscape:export-xdpi="135"
+       inkscape:export-ydpi="135">
+      <rect
+         inkscape:label="#rect4203-3"
+         inkscape:export-ydpi="135"
+         inkscape:export-xdpi="135"
+         y="1503.6945"
+         x="520.02545"
+         height="18.75"
+         width="121.875"
+         id="board-player-first-9-9-3"
+         style="display:inline;opacity:0.5;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.827592;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         transform="matrix(1,0,-0.28899653,0.95733014,0,0)" />
+      <rect
+         inkscape:label="#rect4203-3"
+         inkscape:export-ydpi="135"
+         inkscape:export-xdpi="135"
+         y="1503.6945"
+         x="398.15045"
+         height="18.75"
+         width="121.875"
+         id="board-player-first-6-3-0-6"
+         style="display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.305497;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         transform="matrix(1,0,-0.28899653,0.95733014,0,0)" />
+    </g>
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:25px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
@@ -2454,8 +2483,8 @@
        sodipodi:arc-type="arc"
        d="m 338.9387,731.09642 a 75.199753,75.199753 0 0 1 35.31388,63.75044" />
     <path
-       style="fill:none;stroke:url(#linearGradient1940);stroke-width:3.46874996;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-dasharray:10.40625, 3.46875;stroke-dashoffset:0"
-       d="m -417.886,1093.5082 h 233.64408"
+       style="fill:none;stroke:url(#linearGradient1940);stroke-width:3.46875;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:10.4062, 3.46875;stroke-dashoffset:0;stroke-opacity:1"
+       d="m -416.9067,1095.3589 h 233.64408"
        id="path1909"
        inkscape:export-filename="rpm-on.png"
        inkscape:export-xdpi="125"
