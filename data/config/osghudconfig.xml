@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.2">
+<params name="osghudconfig" version="2.3">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -433,8 +433,9 @@
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-5"/>
-        <attnum name="position-horizontalModifier" val="-50"/>
-        <attstr name="text" val="59"/>
+        <attnum name="position-horizontalModifier" val="17"/>
+        <attstr name="text" val="999"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
       </section>
 
     </section>
@@ -474,7 +475,7 @@
         <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-20"/>
         <attnum name="position-horizontalModifier" val="-15"/>
-        <attstr name="text" val="59"/>
+        <attstr name="text" val="999"/>
       </section>
 
       <section name="lap-container-separator">
@@ -499,8 +500,9 @@
         <attstr name="position-refObjPoint" val="tr"/>
         <attstr name="position-myPoint" val="tr"/>
         <attnum name="position-verticalModifier" val="-5"/>
-        <attnum name="position-horizontalModifier" val="-50"/>
-        <attstr name="text" val="59"/>
+        <attnum name="position-horizontalModifier" val="17"/>
+        <attstr name="text" val="999"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
       </section>
 
     </section>
@@ -732,12 +734,12 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="fuel-info-quantity-description"/>
-        <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="bl"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="-30"/>
+        <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
-        <attstr name="text" val="100.6"/>
+        <attstr name="text" val="999.9"/>
       </section>
 
       <section name="fuel-info-laps-number">
@@ -746,12 +748,12 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="fuel-info-laps-description"/>
-        <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="bl"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="-30"/>
+        <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
-        <attstr name="text" val="100"/>
+        <attstr name="text" val="999.9"/>
       </section>
 
     </section>
