@@ -660,6 +660,16 @@
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
+      <section name="fuel-icon-empty">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/fuel-icon-empty.png"/>
+        <attstr name="position-refObj" val="engine-icon"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
       <section name="engine-icon-damaged">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/engine-icon-damaged.png"/>
@@ -673,16 +683,6 @@
       <section name="fuel-icon-full">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/fuel-icon-full.png"/>
-        <attstr name="position-refObj" val="engine-icon"/>
-        <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="fuel-icon-empty">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/fuel-icon-empty.png"/>
         <attstr name="position-refObj" val="engine-icon"/>
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="bl"/>
@@ -1186,9 +1186,10 @@
 
     <section name="tiresWidget">
       <attnum name="enabled" val="1"/>
-      <section name="tire-fl-out-cold">
+
+      <section name="tires-background">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
@@ -1196,349 +1197,182 @@
         <attnum name="position-horizontalModifier" val="-380"/>
       </section>
 
-      <section name="tire-fl-out-optimal">
+
+
+
+      <section name="tire-fl-normal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-left.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
+        <attstr name="url" val="data/img/osg-hud/tire-normal.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="110"/>
       </section>
-
-      <section name="tire-fl-out-hot">
+      <section name="tire-fl-cold">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-left.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-fl-mid-cold">
+      <section name="tire-fl-optimal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-middle.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-optimal.png"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-fl-mid-optimal">
+      <section name="tire-fl-hot">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-middle.png"/>
-        <attstr name="position-refObj" val="tire-fl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-hot.png"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-fl-mid-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-middle.png"/>
-        <attstr name="position-refObj" val="tire-fl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-fl-in-cold">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-right.png"/>
-        <attstr name="position-refObj" val="tire-fl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-fl-in-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-right.png"/>
-        <attstr name="position-refObj" val="tire-fl-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-fl-in-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-right.png"/>
-        <attstr name="position-refObj" val="tire-fl-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
       <section name="tire-fl-slip">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
-      <section name="tire-fl-temps-background">
+      <section name="tire-fl-data-container">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
-        <attstr name="position-refObj" val="tire-fl-mid-cold"/>
+        <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
-        <attnum name="position-horizontalModifier" val="-10"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+        <attnum name="position-horizontalModifier" val="10"/>
       </section>
 
       <section name="tire-fl-temps">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="14"/>
-        <attstr name="position-refObj" val="tire-fl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
-        <attnum name="position-horizontalModifier" val="-10"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="-35"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-rl-out-cold">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-60"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-out-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-left.png"/>
-        <attstr name="position-refObj" val="tire-rl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-out-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-left.png"/>
-        <attstr name="position-refObj" val="tire-rl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-mid-cold">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-middle.png"/>
-        <attstr name="position-refObj" val="tire-rl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-mid-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-middle.png"/>
-        <attstr name="position-refObj" val="tire-rl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-mid-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-middle.png"/>
-        <attstr name="position-refObj" val="tire-rl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-in-cold">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-right.png"/>
-        <attstr name="position-refObj" val="tire-rl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-in-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-right.png"/>
-        <attstr name="position-refObj" val="tire-rl-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-in-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-right.png"/>
-        <attstr name="position-refObj" val="tire-rl-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-slip">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
-        <attstr name="position-refObj" val="tire-rl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rl-temps-background">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
-        <attstr name="position-refObj" val="tire-rl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
-        <attnum name="position-horizontalModifier" val="-10"/>
-      </section>
-
-      <section name="tire-rl-temps">
+      <section name="tire-fl-temps-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="14"/>
-        <attstr name="position-refObj" val="tire-rl-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
-        <attnum name="position-horizontalModifier" val="-10"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="5"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-fr-in-cold">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>
-        <attstr name="position-refObj" val="screen"/>
+      <section name="tire-fl-pressures">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="150"/>
-        <attnum name="position-horizontalModifier" val="-330"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="-35"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-fr-in-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-left.png"/>
-        <attstr name="position-refObj" val="tire-fr-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+      <section name="tire-fl-pressures-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="5"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-fr-in-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-left.png"/>
-        <attstr name="position-refObj" val="tire-fr-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
 
-      <section name="tire-fr-mid-cold">
+
+
+
+
+
+
+
+      <section name="tire-fr-normal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-middle.png"/>
-        <attstr name="position-refObj" val="tire-fr-in-cold"/>
+        <attstr name="url" val="data/img/osg-hud/tire-normal.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
         <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="-110"/>
       </section>
-
-      <section name="tire-fr-mid-optimal">
+      <section name="tire-fr-cold">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-middle.png"/>
-        <attstr name="position-refObj" val="tire-fr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-fr-mid-hot">
+      <section name="tire-fr-optimal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-middle.png"/>
-        <attstr name="position-refObj" val="tire-fr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-optimal.png"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-fr-out-cold">
+      <section name="tire-fr-hot">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-right.png"/>
-        <attstr name="position-refObj" val="tire-fr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-hot.png"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-fr-out-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-right.png"/>
-        <attstr name="position-refObj" val="tire-fr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-fr-out-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-right.png"/>
-        <attstr name="position-refObj" val="tire-fr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
       <section name="tire-fr-slip">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
-        <attstr name="position-refObj" val="tire-fr-in-cold"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
-      <section name="tire-fr-temps-background">
+      <section name="tire-fr-data-container">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
-        <attstr name="position-refObj" val="tire-fr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-25"/>
         <attnum name="position-horizontalModifier" val="-10"/>
       </section>
 
@@ -1546,122 +1380,233 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="15"/>
-        <attstr name="position-refObj" val="tire-fr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
-        <attnum name="position-horizontalModifier" val="-10"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="115"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-rr-in-cold">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-left.png"/>      
-        <attstr name="position-refObj" val="tire-fr-in-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-60"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+      <section name="tire-fr-temps-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="155"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+      <section name="tire-fr-pressures">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="120"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-rr-in-optimal">
+      <section name="tire-fr-pressures-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="160"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+
+
+
+
+
+
+
+
+      <section name="tire-rl-normal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-left.png"/>
-        <attstr name="position-refObj" val="tire-rr-in-cold"/>
+        <attstr name="url" val="data/img/osg-hud/tire-normal.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-100"/>
+        <attnum name="position-horizontalModifier" val="110"/>
+      </section>
+      <section name="tire-rl-cold">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="tire-rl-optimal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-optimal.png"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="tire-rl-hot">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-hot.png"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="tire-rl-slip">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
-      <section name="tire-rr-in-hot">
+      <section name="tire-rl-data-container">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-left.png"/>
-        <attstr name="position-refObj" val="tire-rr-in-cold"/>
+        <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+        <attnum name="position-verticalModifier" val="-115"/>
+        <attnum name="position-horizontalModifier" val="10"/>
       </section>
 
-      <section name="tire-rr-mid-cold">
+      <section name="tire-rl-temps">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="-35"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+
+      <section name="tire-rl-temps-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="5"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+      <section name="tire-rl-pressures">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="-35"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+
+      <section name="tire-rl-pressures-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="5"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+
+
+
+
+
+
+      <section name="tire-rr-normal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-middle.png"/>
-        <attstr name="position-refObj" val="tire-rr-in-cold"/>
+        <attstr name="url" val="data/img/osg-hud/tire-normal.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
         <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-100"/>
+        <attnum name="position-horizontalModifier" val="-110"/>
       </section>
-
-      <section name="tire-rr-mid-optimal">
+      <section name="tire-rr-cold">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-middle.png"/>
-        <attstr name="position-refObj" val="tire-rr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-rr-mid-hot">
+      <section name="tire-rr-optimal">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-middle.png"/>
-        <attstr name="position-refObj" val="tire-rr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-optimal.png"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-rr-out-cold">
+      <section name="tire-rr-hot">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-cold-right.png"/>
-        <attstr name="position-refObj" val="tire-rr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tl"/>
+        <attstr name="url" val="data/img/osg-hud/tire-temp-hot.png"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
-      <section name="tire-rr-out-optimal">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-optimal-right.png"/>
-        <attstr name="position-refObj" val="tire-rr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
-      <section name="tire-rr-out-hot">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-hot-right.png"/>
-        <attstr name="position-refObj" val="tire-rr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="0"/>
-      </section>
-
       <section name="tire-rr-slip">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-slip-indicator.png"/>
-        <attstr name="position-refObj" val="tire-rr-in-cold"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
-      <section name="tire-rr-temps-background">
+      <section name="tire-rr-data-container">
         <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
-        <attstr name="position-refObj" val="tire-rr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
+        <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
+        <attstr name="position-refObj" val="tires-background"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tr"/>
+        <attnum name="position-verticalModifier" val="-115"/>
         <attnum name="position-horizontalModifier" val="-10"/>
       </section>
 
@@ -1669,94 +1614,64 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
-        <attnum name="fontSize" val="14"/>
-        <attstr name="position-refObj" val="tire-rr-mid-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-30"/>
-        <attnum name="position-horizontalModifier" val="-10"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="115"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-degradation-fl-off">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="-15"/>
+      <section name="tire-rr-temps-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="50"/>
+        <attnum name="position-horizontalModifier" val="155"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
+      </section>
+      <section name="tire-rr-pressures">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="120"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-degradation-fr-off">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
-        <attstr name="position-refObj" val="tire-fr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="15"/>
+      <section name="tire-rr-pressures-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="16"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="160"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="{{temp}}"/>
       </section>
 
-      <section name="tire-degradation-rl-off">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
-        <attstr name="position-refObj" val="tire-rl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="-15"/>
-      </section>
 
-      <section name="tire-degradation-rr-off">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-off.png"/>
-        <attstr name="position-refObj" val="tire-rr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="15"/>
-      </section>
 
-      <section name="tire-degradation-fl-on">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
-        <attstr name="position-refObj" val="tire-fl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="-15"/>
-      </section>
 
-      <section name="tire-degradation-fr-on">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
-        <attstr name="position-refObj" val="tire-fr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="15"/>
-      </section>
 
-      <section name="tire-degradation-rl-on">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
-        <attstr name="position-refObj" val="tire-rl-out-cold"/>
-        <attstr name="position-refObjPoint" val="tl"/>
-        <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="-15"/>
-      </section>
 
-      <section name="tire-degradation-rr-on">
-        <attstr name="type" val="image"/>
-        <attstr name="url" val="data/img/osg-hud/tire-degradation-on.png"/>
-        <attstr name="position-refObj" val="tire-rr-out-cold"/>
-        <attstr name="position-refObjPoint" val="tr"/>
-        <attstr name="position-myPoint" val="tr"/>
-        <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="15"/>
-      </section>
+
+
 
     </section>
 
