@@ -814,11 +814,54 @@
         <attstr name="position-refObj" val="tachometer"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-130"/>
+        <attnum name="position-verticalModifier" val="-135"/>
         <attnum name="position-horizontalModifier" val="100"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="0"/>
       </section>
+
+      <section name="speed-number-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#0.4"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="tachometer"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-118"/>
+        <attnum name="position-horizontalModifier" val="100"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="0"/>
+      </section>
+
+      <section name="rpm-number">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="tachometer"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-180"/>
+        <attnum name="position-horizontalModifier" val="98"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="100000"/>
+      </section>
+
+      <section name="rpm-number-unit">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#0.4"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat.ttf"/>
+        <attnum name="fontSize" val="15"/>
+        <attstr name="position-refObj" val="tachometer"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="98"/>
+        <attstr name="textAlign" val="LEFT_BOTTOM"/>
+        <attstr name="text" val="RPM"/>
+      </section>
+
 
       <section name="newtacho-rpmon">
         <attstr name="type" val="imagevertex"/>
@@ -1193,12 +1236,9 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="150"/>
-        <attnum name="position-horizontalModifier" val="-380"/>
+        <attnum name="position-verticalModifier" val="100"/>
+        <attnum name="position-horizontalModifier" val="-280"/>
       </section>
-
-
-
 
       <section name="tire-fl-normal">
         <attstr name="type" val="image"/>
@@ -1245,7 +1285,6 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
       <section name="tire-fl-data-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
@@ -1255,7 +1294,6 @@
         <attnum name="position-verticalModifier" val="-25"/>
         <attnum name="position-horizontalModifier" val="10"/>
       </section>
-
       <section name="tire-fl-temps">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1269,7 +1307,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-fl-temps-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1283,7 +1320,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-fl-pressures">
         <attstr name="type" val="text"/>
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -1297,7 +1333,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-fl-pressures-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -1311,14 +1346,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
-
-
-
-
-
-
-
 
       <section name="tire-fr-normal">
         <attstr name="type" val="image"/>
@@ -1365,7 +1392,6 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
       <section name="tire-fr-data-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
@@ -1375,7 +1401,6 @@
         <attnum name="position-verticalModifier" val="-25"/>
         <attnum name="position-horizontalModifier" val="-10"/>
       </section>
-
       <section name="tire-fr-temps">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1389,7 +1414,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-fr-temps-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1416,7 +1440,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-fr-pressures-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -1430,13 +1453,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
-
-
-
-
-
-
 
       <section name="tire-rl-normal">
         <attstr name="type" val="image"/>
@@ -1483,7 +1499,6 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
       <section name="tire-rl-data-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
@@ -1493,7 +1508,6 @@
         <attnum name="position-verticalModifier" val="-115"/>
         <attnum name="position-horizontalModifier" val="10"/>
       </section>
-
       <section name="tire-rl-temps">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1507,7 +1521,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-rl-temps-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1534,7 +1547,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-rl-pressures-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -1548,11 +1560,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
-
-
-
-
 
       <section name="tire-rr-normal">
         <attstr name="type" val="image"/>
@@ -1599,7 +1606,6 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
       <section name="tire-rr-data-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-data-container.png"/>
@@ -1609,7 +1615,6 @@
         <attnum name="position-verticalModifier" val="-115"/>
         <attnum name="position-horizontalModifier" val="-10"/>
       </section>
-
       <section name="tire-rr-temps">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1623,7 +1628,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-rr-temps-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1650,7 +1654,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
       <section name="tire-rr-pressures-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="0.0#0.0#0.0#1.0"/>
@@ -1664,14 +1667,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
-
-
-
-
-
-
-
-
 
     </section>
 
