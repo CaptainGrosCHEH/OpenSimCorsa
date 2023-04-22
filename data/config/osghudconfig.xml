@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.5">
+<params name="osghudconfig" version="2.6">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -1666,6 +1666,119 @@
         <attnum name="position-horizontalModifier" val="160"/>
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
+      </section>
+      
+      <!-- brakes -->
+      <section name="brake-fl-cold">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+      </section>
+      <section name="brake-fl-optimal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-optimal.png"/>
+        <attstr name="position-refObj" val="brake-fl-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="brake-fl-hot">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-hot.png"/>
+        <attstr name="position-refObj" val="brake-fl-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="brake-fr-cold">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="-10"/>
+      </section>
+      <section name="brake-fr-optimal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-optimal.png"/>
+        <attstr name="position-refObj" val="brake-fr-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="brake-fr-hot">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-hot.png"/>
+        <attstr name="position-refObj" val="brake-fr-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="brake-rl-cold">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="10"/>
+      </section>
+      <section name="brake-rl-optimal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-optimal.png"/>
+        <attstr name="position-refObj" val="brake-rl-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="brake-rl-hot">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-hot.png"/>
+        <attstr name="position-refObj" val="brake-rl-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+
+      <section name="brake-rr-cold">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-cold.png"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="-10"/>
+      </section>
+      <section name="brake-rr-optimal">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-optimal.png"/>
+        <attstr name="position-refObj" val="brake-rr-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="brake-rr-hot">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/brake-temp-hot.png"/>
+        <attstr name="position-refObj" val="brake-rr-cold"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
       </section>
 
     </section>
