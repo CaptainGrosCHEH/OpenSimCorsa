@@ -1789,7 +1789,10 @@
         <attstr name="text" val="{{temp}}"/>
       </section>
       
+      <!-- the brakes section has been commented out both here and in the code since the current phisics implementation is too unrealistic for this part of the hud to be useful-->
+      <!-- but please leave this here for when it will be made better in the future-->
       <!-- brakes -->
+      <!--
       <section name="brake-fl-cold">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/brake-temp-cold.png"/>
@@ -1901,7 +1904,7 @@
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
-
+      -->
     </section>
 
     <section name="gforceWidget">
