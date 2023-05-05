@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.7">
+<params name="osghudconfig" version="2.8">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -766,7 +766,7 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="bc"/>
         <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="5"/>
+        <attnum name="position-verticalModifier" val="45"/>
       </section>
 
       <section name="rpm-on">
@@ -779,6 +779,216 @@
         <attnum name="position-horizontalModifier" val="0"/>
       </section>
     </section>
+
+    <section name="shiftlightsWidget">
+      <attnum name="enabled" val="1"/>
+      <section name="led-background">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-background.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="bc"/>
+        <attstr name="position-myPoint" val="bc"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="0"/>
+      </section>
+      <section name="light1-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-horizontalModifier" val="20"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light2-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-horizontalModifier" val="80"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light3-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-horizontalModifier" val="140"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light4-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-horizontalModifier" val="200"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      
+      <section name="light5-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-horizontalModifier" val="260"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light6-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-horizontalModifier" val="320"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light7-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-horizontalModifier" val="-320"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light8-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-horizontalModifier" val="-260"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      
+      <section name="light9-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-horizontalModifier" val="-200"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light10-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-horizontalModifier" val="-140"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light11-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-horizontalModifier" val="-80"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+      <section name="light12-off">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
+        <attstr name="position-refObj" val="led-background"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-horizontalModifier" val="-20"/>
+        <attnum name="position-verticalModifier" val="-25"/>
+      </section>
+	<!-- on -->
+      <section name="light1-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-green.png"/>
+        <attstr name="position-refObj" val="light1-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light2-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-green.png"/>
+        <attstr name="position-refObj" val="light2-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light3-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-green.png"/>
+        <attstr name="position-refObj" val="light3-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light4-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-green.png"/>
+        <attstr name="position-refObj" val="light4-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+
+      <section name="light5-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-red.png"/>
+        <attstr name="position-refObj" val="light5-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light6-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-red.png"/>
+        <attstr name="position-refObj" val="light6-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light7-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-red.png"/>
+        <attstr name="position-refObj" val="light7-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light8-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-red.png"/>
+        <attstr name="position-refObj" val="light8-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+
+      <section name="light9-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-purple.png"/>
+        <attstr name="position-refObj" val="light9-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light10-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-purple.png"/>
+        <attstr name="position-refObj" val="light10-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light11-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-purple.png"/>
+        <attstr name="position-refObj" val="light11-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+      <section name="light12-on">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/led-purple.png"/>
+        <attstr name="position-refObj" val="light12-off"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+      </section>
+   </section>
 
     <section name="carinfoWidget">
       <attnum name="enabled" val="1"/>
