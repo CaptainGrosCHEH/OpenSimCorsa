@@ -2125,7 +2125,7 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="bl"/>
         <attstr name="position-myPoint" val="bl"/>
-        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-verticalModifier" val="170"/>
         <attnum name="position-horizontalModifier" val="20"/>
       </section>
 
@@ -2199,6 +2199,197 @@
         <attstr name="text" val="waiting valid lap"/>
       </section>
 
+    </section>
+
+
+    <section name="driverinfoWidget">
+      <attnum name="enabled" val="1"/>
+      <section name="driverinfo-container">
+        <attstr name="type" val="image"/>
+        <attstr name="url" val="data/img/osg-hud/driverinfo-container.png"/>
+        <attstr name="position-refObj" val="screen"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="30"/>
+        <attnum name="position-horizontalModifier" val="20"/>
+      </section>
+
+      <section name="driverinfo-position">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="60"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="30"/>
+        <attnum name="position-horizontalModifier" val="45"/>
+        <attstr name="text" val="99"/>
+        <attstr name="textAlign" val="CENTER_BOTTOM"/>
+      </section>
+
+      <section name="driverinfo-name">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="19"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="60"/>
+        <attstr name="text" val="TZUNOTA"/>
+      </section>
+
+      <section name="driverinfo-flag">
+        <attstr name="type" val="image"/>
+        <attnum name="width" val="40"/>
+        <attnum name="height" val="30"/>
+        <attstr name="url" val="data/img/flags/4x3/gb.svg"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-2"/>
+        <attnum name="position-horizontalModifier" val="13"/>
+      </section>
+
+      <section name="driverinfo-team">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.3#0.3#0.3#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="17"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-10"/>
+        <attnum name="position-horizontalModifier" val="270"/>
+        <attstr name="text" val="SYMPLIX"/>
+      </section>
+
+      <section name="driverinfo-carclass">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-40"/>
+        <attnum name="position-horizontalModifier" val="100"/>
+        <attstr name="text" val="LS-GT2"/>
+      </section>
+      <section name="driverinfo-carmodel">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-40"/>
+        <attnum name="position-horizontalModifier" val="270"/>
+        <attstr name="text" val="Zentec 180 V12"/>
+      </section>
+
+      <section name="driverinfo-bestlaptxt">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-77"/>
+        <attnum name="position-horizontalModifier" val="100"/>
+        <attstr name="text" val="BEST"/>
+      </section>
+      <section name="driverinfo-lastlaptxt">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-103"/>
+        <attnum name="position-horizontalModifier" val="100"/>
+        <attstr name="text" val="LAST"/>
+      </section>
+
+      <section name="driverinfo-bestlap">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-77"/>
+        <attnum name="position-horizontalModifier" val="165"/>
+        <attstr name="text" val="-00:01.105"/>
+      </section>
+      <section name="driverinfo-lastlap">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-103"/>
+        <attnum name="position-horizontalModifier" val="165"/>
+        <attstr name="text" val="+00:10.105"/>
+      </section>
+
+      <section name="driverinfo-posahead">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-77"/>
+        <attnum name="position-horizontalModifier" val="298"/>
+        <attstr name="text" val="P99"/>
+      </section>
+      <section name="driverinfo-posbehind">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-103"/>
+        <attnum name="position-horizontalModifier" val="298"/>
+        <attstr name="text" val="P99"/>
+      </section>
+
+      <section name="driverinfo-gapahead">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#0.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-77"/>
+        <attnum name="position-horizontalModifier" val="340"/>
+        <attstr name="text" val="-00:01.105"/>
+      </section>
+      <section name="driverinfo-gapbehind">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="0.0#1.0#0.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="driverinfo-container"/>
+        <attstr name="position-refObjPoint" val="tl"/>
+        <attstr name="position-myPoint" val="tl"/>
+        <attnum name="position-verticalModifier" val="-103"/>
+        <attnum name="position-horizontalModifier" val="340"/>
+        <attstr name="text" val="+00:10.105"/>
+      </section>
     </section>
 
     <section name="edithudWidget">
