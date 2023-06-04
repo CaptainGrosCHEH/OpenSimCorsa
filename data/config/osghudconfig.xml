@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.8">
+<params name="osghudconfig" version="2.9">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -1677,6 +1677,20 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
+      <section name="tire-fl-compound">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="tire-fl-normal"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="40"/>
+        <attnum name="position-horizontalModifier" val="30"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="S"/>
+      </section>
+
 
       <section name="tire-fr-normal">
         <attstr name="type" val="image"/>
@@ -1784,6 +1798,20 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
+      <section name="tire-fr-compound">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="tire-fr-normal"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="40"/>
+        <attnum name="position-horizontalModifier" val="30"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="S"/>
+      </section>
+
 
       <section name="tire-rl-normal">
         <attstr name="type" val="image"/>
@@ -1891,6 +1919,20 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
+      <section name="tire-rl-compound">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="tire-rl-normal"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="40"/>
+        <attnum name="position-horizontalModifier" val="30"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="S"/>
+      </section>
+
 
       <section name="tire-rr-normal">
         <attstr name="type" val="image"/>
@@ -1998,6 +2040,20 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="{{temp}}"/>
       </section>
+      <section name="tire-rr-compound">
+        <attstr name="type" val="text"/>
+        <attstr name="color" val="1.0#1.0#1.0#1.0"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
+        <attnum name="fontSize" val="20"/>
+        <attstr name="position-refObj" val="tire-rr-normal"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="40"/>
+        <attnum name="position-horizontalModifier" val="30"/>
+        <attstr name="textAlign" val="RIGHT_BOTTOM"/>
+        <attstr name="text" val="S"/>
+      </section>
+
       
       <!-- the brakes section has been commented out both here and in the code since the current phisics implementation is too unrealistic for this part of the hud to be useful-->
       <!-- but please leave this here for when it will be made better in the future-->
