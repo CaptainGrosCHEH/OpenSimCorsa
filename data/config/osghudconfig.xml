@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="2.9">
+<params name="osghudconfig" version="3">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -1033,7 +1033,7 @@
       <section name="speed-number-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#0.4"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="tachometer"/>
         <attstr name="position-refObjPoint" val="tl"/>
@@ -2299,9 +2299,7 @@
 
       <section name="driverinfo-flag">
         <attstr name="type" val="image"/>
-        <attnum name="width" val="40"/>
-        <attnum name="height" val="30"/>
-        <attstr name="url" val="data/img/flags/4x3/gb.svg"/>
+        <attstr name="url" val="data/img/flags/4x3png/gb.png"/>
         <attstr name="position-refObj" val="driverinfo-container"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
