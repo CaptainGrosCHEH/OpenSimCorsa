@@ -1047,7 +1047,7 @@
       <section name="rpm-number">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="tachometer"/>
         <attstr name="position-refObjPoint" val="tl"/>
@@ -1061,7 +1061,7 @@
       <section name="rpm-number-unit">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#0.4"/>
-        <attstr name="fontFileUrl" val="/Montserrant/Montserrat.ttf"/>
+        <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="tachometer"/>
         <attstr name="position-refObjPoint" val="bl"/>
