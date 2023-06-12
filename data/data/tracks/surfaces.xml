@@ -574,6 +574,50 @@
 	<attnum name="roughness wavelength" val="1.0"/>
       </section>
 
+      <section name="curb-r">
+	<attnum name="color R1" val="0.1"/>
+	<attnum name="color G1" val="0.1"/>
+	<attnum name="color B1" val="0.1"/>
+	<attnum name="color R2" val="0.2"/>
+	<attnum name="color G2" val="0.2"/>
+	<attnum name="color B2" val="0.2"/>
+	<attstr name="texture name" val="tr-curb-r.png"/>
+	<attstr name="texture type" in="discrete, continuous" val="continuous"/>
+	<attnum name="texture size" val="2.0" unit="m"/>
+	<attnum name="texture mipmap" val="0.0" unit="m"/>
+
+	<attstr name="bump name" val=""/>
+	<attnum name="bump size" val="2.0" unit="m"/>
+
+	<attnum name="friction"           val="1.1"/>
+	<attnum name="rolling resistance" val="0.02"/>
+
+	<attnum name="roughness" val="0.005"/>
+	<attnum name="roughness wavelength" val="0.3"/>
+      </section>
+
+      <section name="curb-l">
+	<attnum name="color R1" val="0.1"/>
+	<attnum name="color G1" val="0.1"/>
+	<attnum name="color B1" val="0.1"/>
+	<attnum name="color R2" val="0.2"/>
+	<attnum name="color G2" val="0.2"/>
+	<attnum name="color B2" val="0.2"/>
+	<attstr name="texture name" val="tr-curb-l.png"/>
+	<attstr name="texture type" in="discrete, continuous" val="continuous"/>
+	<attnum name="texture size" val="2.0" unit="m"/>
+	<attnum name="texture mipmap" val="0.0" unit="m"/>
+
+	<attstr name="bump name" val=""/>
+	<attnum name="bump size" val="2.0" unit="m"/>
+
+	<attnum name="friction"           val="1.1"/>
+	<attnum name="rolling resistance" val="0.02"/>
+
+	<attnum name="roughness" val="0.005"/>
+	<attnum name="roughness wavelength" val="0.3"/>
+      </section>
+
       <section name="curb-5cm-r">
 	<attnum name="color R1" val="0.1"/>
 	<attnum name="color G1" val="0.1"/>
@@ -618,7 +662,29 @@
 	<attnum name="roughness wavelength" val="0.3"/>
       </section>
 
-      <section name="curb-l">
+      <section name="curb-10cm-r">
+	<attnum name="color R1" val="0.1"/>
+	<attnum name="color G1" val="0.1"/>
+	<attnum name="color B1" val="0.1"/>
+	<attnum name="color R2" val="0.2"/>
+	<attnum name="color G2" val="0.2"/>
+	<attnum name="color B2" val="0.2"/>
+	<attstr name="texture name" val="tr-curb-r.png"/>
+	<attstr name="texture type" in="discrete, continuous" val="continuous"/>
+	<attnum name="texture size" val="2.0" unit="m"/>
+	<attnum name="texture mipmap" val="0.0" unit="m"/>
+
+	<attstr name="bump name" val=""/>
+	<attnum name="bump size" val="2.0" unit="m"/>
+
+	<attnum name="friction"           val="1.1"/>
+	<attnum name="rolling resistance" val="0.02"/>
+
+	<attnum name="roughness" val="0.10"/>
+	<attnum name="roughness wavelength" val="0.3"/>
+      </section>
+
+      <section name="curb-10cm-l">
 	<attnum name="color R1" val="0.1"/>
 	<attnum name="color G1" val="0.1"/>
 	<attnum name="color B1" val="0.1"/>
@@ -636,7 +702,7 @@
 	<attnum name="friction"           val="1.1"/>
 	<attnum name="rolling resistance" val="0.02"/>
 
-	<attnum name="roughness" val="0.005"/>
+	<attnum name="roughness" val="0.10"/>
 	<attnum name="roughness wavelength" val="0.3"/>
       </section>
 
