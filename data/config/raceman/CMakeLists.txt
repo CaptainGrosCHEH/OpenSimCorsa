@@ -8,8 +8,7 @@ SET(_RACE_FILES practice.xml quickrace.xml
            championship.xml championship-24h.xml championship-online.xml championship-supercars.xml championship-trb1.xml
            championship-36gp.xml championship-67gp.xml championship-ls-gt1.xml championship-mp1.xml championship-mp5.xml
            championship-mpa1.xml championship-mpa11.xml career-36GP.xml career-supercars.xml
-           career_36GP.xmls career_MPA1.xmls
-           career_supercars.xmls career_ls1.xmls)
+           career_36GP.xmls career_MPA1.xmls career_supercars.xmls career_ls1.xmls)
 
 # Using GLOB here because when building from less than the complete set of source tars,
 # the build would fail because some of the files listed above will be missing.
