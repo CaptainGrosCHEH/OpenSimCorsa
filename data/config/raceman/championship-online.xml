@@ -91,7 +91,6 @@
     <attstr name="time of day" val="morning"/>
     <attstr name="starting order" val="drivers list"/>
     <attstr name="display mode" val="results only"/>
-    <attnum name="cars per pit" val="2" />
     <attstr name="restart" val="no"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="yes"/>
@@ -143,6 +142,7 @@
     <attnum name="distance" unit="km" val="160"/>
     <attstr name="type" val="race"/>
     <attstr name="time of day" val="afternoon"/>
+    <attnum name="cars per pit" val="2"/>
     <attstr name="starting order" val="last race"/>
     <attstr name="restart" val="no"/>
     <attnum name="maximum drivers" val="25"/>
