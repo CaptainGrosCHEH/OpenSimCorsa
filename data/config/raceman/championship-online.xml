@@ -81,7 +81,6 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
-    <attstr name="time of day" val="afternoon"/>
     <attstr name="weather" val="config"/>
     <attstr name="season" val="now"/>
   </section>
@@ -92,6 +91,7 @@
     <attstr name="time of day" val="morning"/>
     <attstr name="starting order" val="drivers list"/>
     <attstr name="display mode" val="results only"/>
+    <attnum name="cars per pit" val="2" />
     <attstr name="restart" val="no"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="yes"/>
