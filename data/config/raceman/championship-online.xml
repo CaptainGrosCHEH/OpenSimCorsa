@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Online Championship" version="1.2">
+<params name="Online Championship" version="1.21">
   <section name="Header">
     <attstr name="name" val="Online Championship"/>
     <attstr name="type" val="Championship"/>
@@ -82,7 +82,7 @@
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
     <attstr name="weather" val="config"/>
-    <attstr name="season" val="now"/>
+    <attstr name="season" val="summer"/>
   </section>
 
   <section name="Qualifications">
@@ -324,7 +324,7 @@
     </section>
 
   <section name="Configuration">
-    <attnum name="current configuration" val="4"/>
+    <attnum name="current configuration" val="2"/>
     <section name="1">
       <attstr name="type" val="drivers select"/>
     </section>
