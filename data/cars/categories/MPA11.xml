@@ -375,6 +375,11 @@
 		<attnum name="ratio" min="0" max="10" val="5.595"/>
 		<attnum name="efficiency" min="0.5" max="1.0" val="0.934"/>
 	</section>
+
+	<section name="Tires Set">
+		<attnum name="compound set" min="1" max="5" val="2" />
+	</section>
+
 	<section name="Front Right Wheel">
 		<attnum name="ypos" unit="m" max="-0.8" min="-0.85" val="-0.8158"/>
 		<attnum name="rim diameter" unit="in" val="17.0"/>
@@ -393,7 +398,6 @@
 		<attnum name="dynamic friction" unit="%" val="93.5"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="tire compounds" min="0" max="4" val="2"/>
 		<attnum name="mu" min="1.497" max="1.625" val="1.615"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
@@ -416,7 +420,6 @@
 		<attnum name="dynamic friction" unit="%" val="93.5"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="tire compounds" min="0" max="4" val="2"/>
 		<attnum name="mu" min="1.497" max="1.625" val="1.615"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
@@ -439,7 +442,6 @@
 		<attnum name="dynamic friction" unit="%" val="93.5"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="tire compounds" min="0" max="4" val="2"/>
 		<attnum name="mu" min="1.497" max="1.625" val="1.615"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
@@ -462,7 +464,6 @@
 		<attnum name="dynamic friction" unit="%" val="93.5"/>
 		<attnum name="elasticity factor" val="0.325"/>
 		<attnum name="rolling resistance" val="0.015"/>
-		<attnum name="tire compounds" min="0" max="4" val="2"/>
 		<attnum name="mu" min="1.497" max="1.625" val="1.615"/>
 		<attnum name="load factor min" val="0.2"/>
 		<attnum name="load factor max" val="1.34"/>
