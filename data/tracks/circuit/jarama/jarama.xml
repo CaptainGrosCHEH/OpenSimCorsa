@@ -2,7 +2,7 @@
 <!--
 file                : jarama.xml
 auto generated      : by sd2-trackeditor
-version             : 1.2.57
+version             : 1.3.12
 copyright           : (C) 2005 by Charalampos Alexopoulos
 -->
 <!--
@@ -248,7 +248,7 @@ the Free Software Foundation; either version 2 of the License, or
   <section name="Objects">
     &default-objects;
     <section name="Tree3">
-      <attstr name="object" val="pc-tree3.ac" />
+      <attstr name="object" val="pc-tree3-src.ac" />
       <attnum name="color" val="0x0015FF" />
       <attstr name="orientation type" val="random" />
       <attnum name="delta height" val="4.0" />
@@ -258,7 +258,7 @@ the Free Software Foundation; either version 2 of the License, or
       <attnum name="scale max" val="1.0" />
     </section>
     <section name="Tree2">
-      <attstr name="object" val="pc-tree2.ac" />
+      <attstr name="object" val="pc-tree2-src.ac" />
       <attnum name="color" val="0xB36519" />
       <attstr name="orientation type" val="random" />
       <attnum name="delta height" val="4.0" />
@@ -268,7 +268,7 @@ the Free Software Foundation; either version 2 of the License, or
       <attnum name="scale max" val="0.8" />
     </section>
     <section name="Tree5">
-      <attstr name="object" val="pc-tree5.ac" />
+      <attstr name="object" val="pc-tree5-src.ac" />
       <attnum name="color" val="0xFFF000" />
       <attstr name="orientation type" val="random" />
       <attnum name="delta height" val="4.0" />
@@ -278,7 +278,7 @@ the Free Software Foundation; either version 2 of the License, or
       <attnum name="scale max" val="0.6" />
     </section>
     <section name="Tree7">
-      <attstr name="object" val="pc-tree7.ac" />
+      <attstr name="object" val="pc-tree7-src.ac" />
       <attnum name="color" val="0xFF00FF" />
       <attstr name="orientation type" val="random" />
       <attnum name="delta height" val="4.0" />
@@ -288,57 +288,57 @@ the Free Software Foundation; either version 2 of the License, or
       <attnum name="scale max" val="3.0" />
     </section>
     <section name="Arc1">
-      <attstr name="object" val="arc1.ac" />
+      <attstr name="object" val="arc1-src.ac" />
       <attnum name="color" val="0x424242" />
       <attstr name="orientation type" val="track" />
       <attstr name="scale type" val="fixed" />
       <attnum name="scale" val="1.2" />
     </section>
     <section name="Arc2">
-      <attstr name="object" val="arc2.ac" />
+      <attstr name="object" val="arc2-src.ac" />
       <attnum name="color" val="0xF30000" />
       <attstr name="orientation type" val="track" />
       <attstr name="scale type" val="fixed" />
       <attnum name="scale" val="0.8" />
     </section>
     <section name="Arc3">
-      <attstr name="object" val="arc3.ac" />
+      <attstr name="object" val="arc3-src.ac" />
       <attnum name="color" val="0xB7B7B7" />
       <attstr name="orientation type" val="track" />
       <attstr name="scale type" val="fixed" />
       <attnum name="scale" val="0.7" />
     </section>
     <section name="tribune02">
-      <attstr name="object" val="tribune02.ac" />
+      <attstr name="object" val="tribune02-src.ac" />
       <attnum name="color" val="0x06D100" />
       <attstr name="orientation type" val="track" />
       <attstr name="scale type" val="fixed" />
       <attnum name="scale" val="0.6" />
     </section>
     <section name="marshallboth">
-      <attstr name="object" val="marshallboth.ac" />
+      <attstr name="object" val="marshallboth-src.ac" />
       <attnum name="color" val="0x535353" />
       <attstr name="orientation type" val="track" />
       <attstr name="scale type" val="fixed" />
       <attnum name="scale" val="0.7" />
     </section>
     <section name="PoleWall_Vieringe">
-      <attstr name="object" val="PoleWall_Vieringe.ac" />
+      <attstr name="object" val="PoleWall_Vieringe-src.ac" />
       <attnum name="color" val="0xFFC29B" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="PoleWall_Furia">
-      <attstr name="object" val="PoleWall_Furia.ac" />
+      <attstr name="object" val="PoleWall_Vieringe-src.ac" />
       <attnum name="color" val="0x5C62C2" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="PoleWall_Bull-NRJ">
-      <attstr name="object" val="PoleWall_Bull-NRJ.ac" />
+      <attstr name="object" val="PoleWall_Bull-NRJ-src.ac" />
       <attnum name="color" val="0xFFCC00" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="PoleWall_OlisOil">
-      <attstr name="object" val="PoleWall_OlisOil.ac" />
+      <attstr name="object" val="PoleWall_OlisOil-src.ac" />
       <attnum name="color" val="0x39B44A" />
       <attstr name="orientation type" val="track" />
     </section>
@@ -348,47 +348,47 @@ the Free Software Foundation; either version 2 of the License, or
       <attstr name="orientation type" val="track" />
     </section>
     <section name="Wall_Tohno">
-      <attstr name="object" val="Wall_Tohno.ac" />
+      <attstr name="object" val="Wall_Tohno-src.ac" />
       <attnum name="color" val="0x0072BC" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="Wall_Kupo">
-      <attstr name="object" val="Wall_Kupo.ac" />
+      <attstr name="object" val="Wall_Kupo-src.ac" />
       <attnum name="color" val="0x8100BC" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="Wall_Tsubashi">
-      <attstr name="object" val="Wall_Tsubashi.ac" />
+      <attstr name="object" val="Wall_Tsubashi-src.ac" />
       <attnum name="color" val="0x06380C" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="Wall_Torreon">
-      <attstr name="object" val="Wall_Torreon.ac" />
+      <attstr name="object" val="Wall_Torreon-src.ac" />
       <attnum name="color" val="0xE105CA" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="PoleWall3_Casero">
-      <attstr name="object" val="PoleWall3_Casero.ac" />
+      <attstr name="object" val="PoleWall3_Casero-src.ac" />
       <attnum name="color" val="0x1C6C26" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="ja-tower">
-      <attstr name="object" val="ja-tower.ac" />
+      <attstr name="object" val="ja-tower-src.ac" />
       <attnum name="color" val="0x19C5D9" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="Wall_Reles">
-      <attstr name="object" val="Wall_Reles.ac" />
+      <attstr name="object" val="Wall_Reles-src.ac" />
       <attnum name="color" val="0x077D65" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="PoleWall-Reles">
-      <attstr name="object" val="PoleWall-Reles.ac" />
+      <attstr name="object" val="PoleWall-Reles-src.ac" />
       <attnum name="color" val="0xE2DD00" />
       <attstr name="orientation type" val="track" />
     </section>
     <section name="Tent">
-      <attstr name="object" val="tent.ac" />
+      <attstr name="object" val="tent-src.ac" />
       <attnum name="color" val="0x383837" />
       <attstr name="orientation type" val="track" />
       <attstr name="scale type" val="fixed" />
@@ -461,7 +461,6 @@ the Free Software Foundation; either version 2 of the License, or
       <attnum name="scale" val="1.1" />
     </section>
   </section>
-
   <section name="Header">
     <attstr name="name" val="Jarama" />
     <attstr name="category" val="circuit" />
@@ -470,42 +469,34 @@ the Free Software Foundation; either version 2 of the License, or
     <attstr name="copyright" val="Copyleft: this work of art is free, you can redistribute it and/or modify it according to terms of the Free Art license." />
     <attstr name="description" val="A historic and well-known circuit in the heart of Spain." />
   </section>
-
   <section name="Local Info">
     <attstr name="station" val="LEMD" />
     <attnum name="time of day" unit="hour" val="14.0" />
-    <attnum name="sun ascension" unit="deg" val="80"/>
-	<attnum name="latitude" val="40.47222222222222" />
-	<attnum name="longitude" val="-3.560833333333333" />
+    <attnum name="sun ascension" unit="deg" val="80.0" />
     <attnum name="altitude" unit="m" val="610.0" />
-	<attnum name="climat" val="6" />
-	<attnum name="precipitation" val="415.0" />
+    <attnum name="latitude" unit="deg" val="40.47222222222222" />
+    <attnum name="longitude" unit="deg" val="-3.560833333333333" />
+    <attnum name="climat" val="6" />
+    <attnum name="precipitation" val="415.0" />
   </section>
-
   <section name="Graphic">
-    <attstr name="3d description" val="jarama.acc" />
+    <attstr name="3d description" val="jarama.ac" />
     <attstr name="background image" val="background.png" />
-
-    <attnum name="background color R" val="0.5"/>
-    <attnum name="background color G" val="0.5"/>
-    <attnum name="background color B" val="0.55"/>
-
-	<attnum name="ambient color R" val="0.2"/>
-	<attnum name="ambient color G" val="0.2"/>
-	<attnum name="ambient color B" val="0.2"/>
-
-	<attnum name="diffuse color R" val="1"/>
-	<attnum name="diffuse color G" val="1"/>
-	<attnum name="diffuse color B" val="1"/>
-
-	<attnum name="specular color R" val="0.1"/>
-	<attnum name="specular color G" val="0.1"/>
-	<attnum name="specular color B" val="0.1"/>
-
-	<attnum name="light position x" val="4400"/>
-    <attnum name="light position y" val="-9000"/>
-    <attnum name="light position z" val="3000"/>
-
+    <attnum name="background color R" val="0.5" />
+    <attnum name="background color G" val="0.5" />
+    <attnum name="background color B" val="0.55" />
+    <attnum name="ambient color R" val="0.2" />
+    <attnum name="ambient color G" val="0.2" />
+    <attnum name="ambient color B" val="0.2" />
+    <attnum name="diffuse color R" val="1.0" />
+    <attnum name="diffuse color G" val="1.0" />
+    <attnum name="diffuse color B" val="1.0" />
+    <attnum name="specular color R" val="0.1" />
+    <attnum name="specular color G" val="0.1" />
+    <attnum name="specular color B" val="0.1" />
+    <attnum name="light position x" unit="m" val="4400.0" />
+    <attnum name="light position y" unit="m" val="-9000.0" />
+    <attnum name="light position z" unit="m" val="3000.0" />
     <section name="Turn Marks">
       <attnum name="width" unit="m" val="2.0" />
       <attnum name="height" unit="m" val="1.0" />
@@ -525,6 +516,7 @@ the Free Software Foundation; either version 2 of the License, or
           <attstr name="object map" val="object-map1.png" />
         </section>
       </section>
+      <section name="Objects" />
     </section>
     <section name="Environment Mapping">
       <section name="map 1">
@@ -532,7 +524,6 @@ the Free Software Foundation; either version 2 of the License, or
       </section>
     </section>
   </section>
-
   <section name="Starting Grid">
     <attnum name="rows" val="2" />
     <attstr name="pole position side" val="right" />
@@ -541,7 +532,6 @@ the Free Software Foundation; either version 2 of the License, or
     <attnum name="offset within a column" unit="m" val="7.0" />
     <attnum name="initial height" unit="m" val="0.2" />
   </section>
-
   <section name="Main Track">
     <attnum name="width" unit="m" val="12.0" />
     <attnum name="profil steps length" unit="m" val="4.0" />
@@ -594,7 +584,6 @@ the Free Software Foundation; either version 2 of the License, or
       <attstr name="exit" val="salida" />
       <attnum name="speed limit" unit="m" val="60.0" />
     </section>
-
     <section name="Track Segments">
       <!--******************************-->
       <!--     Segment 1                -->
