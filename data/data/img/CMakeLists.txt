@@ -6,6 +6,7 @@ FILE(GLOB bmp *.bmp)
 
 IF(OPTION_OSGGRAPH)
   ADD_SUBDIRECTORY(osg-hud)
+  ADD_SUBDIRECTORY(flags)
 ENDIF(OPTION_OSGGRAPH)
 
 SD_INSTALL_FILES(DATA data/img FILES ${png} ${jpg} ${bmp})
