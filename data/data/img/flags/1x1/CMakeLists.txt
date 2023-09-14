@@ -4,4 +4,4 @@ FILE(GLOB png *.png)
 FILE(GLOB svg *.svg)
 
 
-SD_INSTALL_FILES(DATA data/img/flags/1x1 FILES ${png} ${svg})
+SD_INSTALL_FILES(DATA data/img/flags/1x1 FILES ${png})
