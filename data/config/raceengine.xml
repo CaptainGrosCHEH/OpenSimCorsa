@@ -14,12 +14,12 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="2.0">
+<params name="" type="template" mode="mw" version="2.1">
 
   <section name="Modules">
     <attstr name="racing" val="standardgame"/>
     <attstr name="track" val="trackv1"/>
-    <attstr name="simu" val="simuv4"/>
+    <attstr name="simu" val="simuv5"/>
     <attstr name="graphic" val="ssggraph"/>
     <attstr name="sound" val="snddefault"/>
   </section>
