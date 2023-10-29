@@ -36,6 +36,9 @@
 		<!-- Experimental code, use only for development or testing -->
 		<attstr name="fixed wheel force" in="yes,no" val="no"/>
 
+		<!-- Experimental code, use only for development or testing -->
+		<attstr name="tire compounds" in="yes,no" val="no"/>
+
     <!-- Experimental code, use only for development or testing -->
     <!-- Cars set up for this feature enable it in their xml files. -->
     <!--attstr name="enable tcl" in="yes,no" val="yes"/-->
