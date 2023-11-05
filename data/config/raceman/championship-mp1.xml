@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="MP1 Championship" version="1.01">
+<params name="MP1 Championship" version="1.03">
   <section name="Header">
     <attstr name="name" val="MP1 Championship"/>
     <attstr name="type" val="Championship"/>
@@ -101,6 +101,11 @@
       <attstr name="category" val="circuit"/>
     </section>
 
+	<section name="18">
+      <attstr name="name" val="torino"/>
+      <attstr name="category" val="circuit"/>
+    </section>
+
   </section>
 
   <section name="Races">
@@ -125,13 +130,12 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
+    <attstr name="season" val="now" />
     <attstr name="weather" val="real"/>
   </section>
 
   <section name="Free Practice">
-    <attnum name="sessiontime" unit="s" val="3600"/>
-    <attnum name="laps" val="0"/>
-    <attnum name="distance" unit="km" val="160"/>
+    <attnum name="laps" val="20"/>
     <attstr name="type" val="practice"/>
     <attstr name="starting order" val="drivers list"/>
     <attstr name="display mode" val="results only"/>
@@ -149,7 +153,6 @@
       <attnum name="initial speed" val="0"/>
       <attnum name="initial height" val="0.2"/>
     </section>
-
   </section>
 
   <section name="Qualifying">
@@ -160,11 +163,10 @@
     <attstr name="restart" val="no"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="yes"/>
-    <attnum name="maximum drivers" val="24"/>
+    <attnum name="maximum drivers" val="40"/>
     <attstr name="time of day" val="morning"/>
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
-    <attnum name="distance" unit="km" val="0"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -182,14 +184,12 @@
   </section>
 
   <section name="Warm-up">
-    <attnum name="sessiontime" unit="s" val="1800"/>
-    <attnum name="laps" val="0"/>
-    <attnum name="distance" unit="km" val="50"/>
+    <attnum name="laps" val="10"/>
     <attstr name="type" val="practice"/>
     <attstr name="starting order" val="Qualifying"/>
     <attstr name="display mode" val="results only"/>
     <attstr name="restart" val="no"/>
-    <attnum name="maximum drivers" val="24"/>
+    <attnum name="maximum drivers" val="30"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="no"/>
     <attstr name="time of day" val="afternoon"/>
@@ -203,11 +203,10 @@
       <attnum name="initial speed" val="0"/>
       <attnum name="initial height" val="0.2"/>
     </section>
-
   </section>
 
   <section name="Race">
-    <attnum name="distance" unit="km" val="306"/>
+    <attnum name="distance" unit="km" val="320"/>
     <attstr name="type" val="race"/>
     <attstr name="starting order" val="Qualifying"/>
     <attstr name="restart" val="no"/>
@@ -259,9 +258,7 @@
       <section name="8">
         <attnum name="points" val="5"/>
       </section>
-
     </section>
-
   </section>
 
   <section name="Drivers">
@@ -270,32 +267,29 @@
     <attstr name="focused module" val="shadow_mp1"/>
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="MP1"/>
+
     <section name="1">
       <attnum name="idx" val="0"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="2">
       <attnum name="idx" val="1"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="3">
       <attnum name="idx" val="2"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="4">
       <attnum name="idx" val="3"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="5">
@@ -308,22 +302,19 @@
     <section name="6">
       <attnum name="idx" val="5"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="7">
       <attnum name="idx" val="6"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="8">
       <attnum name="idx" val="7"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="9">
@@ -336,8 +327,7 @@
     <section name="10">
       <attnum name="idx" val="9"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="11">
@@ -350,64 +340,69 @@
     <section name="12">
       <attnum name="idx" val="11"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="13">
       <attnum name="idx" val="12"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="14">
       <attnum name="idx" val="13"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="15">
       <attnum name="idx" val="14"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="16">
       <attnum name="idx" val="15"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="17">
       <attnum name="idx" val="16"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="18">
       <attnum name="idx" val="17"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="19">
       <attnum name="idx" val="18"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
     </section>
 
     <section name="20">
       <attnum name="idx" val="19"/>
       <attstr name="module" val="shadow_mp1"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="1"/>
+      <attnum name="extended" val="1"/>
+    </section>
+    
+    <section name="30">
+      <attnum name="idx" val="1"/>
+      <attstr name="module" val="human"/>
+      <attnum name="extended" val="1"/>
+    </section>
+
+  	<section name="Driver Info">
+    	<section name="human">
+      		<section name="1">
+          		<attstr name="car name" val="mp1-cavallo"/>
+        	</section>
+      	</section>
     </section>
 
   </section>
@@ -419,85 +414,26 @@
     </section>
 
     <section name="2">
-      <attstr name="type" val="race config"/>
-      <attstr name="race" val="Free Practice"/>
-      <section name="Options">
-        <section name="1">
-          <attstr name="type" val="race length"/>
-        </section>
-
-        <section name="2">
-          <attstr name="type" val="cloud cover"/>
-        </section>
-
-        <section name="3">
-          <attstr name="type" val="rain fall"/>
-        </section>
-
-      </section>
-
+      	<attstr name="type" val="race config"/>
+      	<attstr name="race" val="All Sessions"/>
+     	 <section name="Options">
+        	<section name="1">
+          		<attstr name="type" val="time of day"/>
+        	</section>
+        	<section name="2">
+          		<attstr name="type" val="cloud cover"/>
+        	</section>
+        	<section name="3">
+          		<attstr name="type" val="rain fall"/>
+        	</section>
+			<section name="4">
+          		<attstr name="type" val="season"/>
+        	</section>
+ 			<section name="5">
+          		<attstr name="type" val="weather"/>
+        	</section>
+      	</section>
     </section>
-
-    <section name="3">
-      <attstr name="type" val="race config"/>
-      <attstr name="race" val="Qualifying"/>
-      <section name="Options">
-        <section name="1">
-          <attstr name="type" val="race length"/>
-        </section>
-
-        <section name="2">
-          <attstr name="type" val="cloud cover"/>
-        </section>
-
-        <section name="3">
-          <attstr name="type" val="rain fall"/>
-        </section>
-
-      </section>
-
-    </section>
-
-    <section name="4">
-      <attstr name="type" val="race config"/>
-      <attstr name="race" val="Warm-up"/>
-      <section name="Options">
-        <section name="1">
-          <attstr name="type" val="race length"/>
-        </section>
-
-        <section name="2">
-          <attstr name="type" val="cloud cover"/>
-        </section>
-
-        <section name="3">
-          <attstr name="type" val="rain fall"/>
-        </section>
-
-      </section>
-
-    </section>
-
-    <section name="5">
-      <attstr name="type" val="race config"/>
-      <attstr name="race" val="Race"/>
-      <section name="Options">
-        <section name="1">
-          <attstr name="type" val="race length"/>
-        </section>
-
-        <section name="2">
-          <attstr name="type" val="cloud cover"/>
-        </section>
-
-        <section name="3">
-          <attstr name="type" val="rain fall"/>
-        </section>
-
-      </section>
-
-    </section>
-
   </section>
 
 </params>
