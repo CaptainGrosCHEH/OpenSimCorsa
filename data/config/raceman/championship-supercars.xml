@@ -15,7 +15,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Supercars Championship" version="1.93">
+<params name="Supercars Championship" version="1.98">
 
   <section name="Header">
     <attstr name="name" val="Supercars Championship"/>
@@ -104,21 +104,22 @@
   <!-- A fictive race (= session) where to put default parameters values
        which are common to all the normal races (= sessions)  -->
   <section name="All Sessions">
-    <attstr name="rain" val="random"/>
-    <attstr name="clouds" val="random"/>
-    <attstr name="time of day" val="afternoon"/>
+    <attstr name="clouds" val="random" />
+    <attstr name="rain" val="random" />
     <attstr name="season" val="now" />
-    <attstr name="weather" val="config"/>
+    <attstr name="weather" val="config" />
   </section>
 
   <section name="Qualifications">
     <attnum name="laps" val="3"/>
+    <attnum name="distance" unit="km" val=""/>
     <attstr name="type" val="qualifications"/>
     <attstr name="starting order" val="drivers list"/>
     <attstr name="display mode" val="results only"/>
     <attstr name="restart" val="no"/>
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="yes"/>
+	<attstr name="time of day" val="morning" />
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -164,6 +165,7 @@
     <attstr name="restart" val="no"/>
     <attnum name="maximum drivers" val="30"/>
     <attstr name="splash menu" val="yes"/>
+	<attstr name="time of day" val="afternoon" />
     <section name="Starting Grid">
 		<attnum name="rows" val="2"/>
 		<attnum name="distance to start" val="25"/>
@@ -210,8 +212,8 @@
 
 	<section name="Drivers">
 		<attnum name="maximum number" val="50"/>
-		<attnum name="focused idx" val="1"/>
-		<attstr name="focused module" val="usr_sc"/>
+		<attnum name="focused idx" val="25"/>
+		<attstr name="focused module" val="human"/>
 		<attstr name="rejected types" val="networkhuman"/>
 		<attstr name="accepted categories" val="Supercars"/>
 
@@ -338,17 +340,16 @@
     	<section name="25">
       		<attnum name="idx" val="1"/>
       		<attstr name="module" val="human"/>
-      		<attnum name="extended" val="1"/>
     	</section>
   	</section>
 
-  	<section name="Driver Info">
+  	<!--section name="Driver Info">
     	<section name="human">
       		<section name="1">
           		<attstr name="car name" val="sc-cavallo-360"/>
         	</section>
       	</section>
-    </section>
+    </section-->
 
   <section name="Configuration">
     <section name="1">
@@ -359,23 +360,46 @@
       	<attstr name="type" val="race config"/>
       	<attstr name="race" val="All Sessions"/>
      	 <section name="Options">
-        	<section name="1">
-          		<attstr name="type" val="time of day"/>
-        	</section>
-        	<section name="2">
-          		<attstr name="type" val="cloud cover"/>
-        	</section>
-        	<section name="3">
-          		<attstr name="type" val="rain fall"/>
-        	</section>
-			<section name="4">
+			<section name="1">
+    			<attstr name="type" val="cloud cover"/>
+			</section>
+			<section name="2">
+    			<attstr name="type" val="rain fall"/>
+			</section>
+			<section name="3">
           		<attstr name="type" val="season"/>
         	</section>
- 			<section name="5">
+ 			<section name="4">
           		<attstr name="type" val="weather"/>
         	</section>
       	</section>
     </section>
+
+	<section name="3">
+      <attstr name="type" val="race config"/>
+      <attstr name="race" val="Qualifications"/>
+      <section name="Options">
+        <section name="1">
+          <attstr name="type" val="race length"/>
+        </section>
+		<section name="2">
+          <attstr name="type" val="time of day"/>
+        </section>
+      </section>
+    </section>
+
+    <section name="4">
+      <attstr name="type" val="race config"/>
+      <attstr name="race" val="Race"/>
+      <section name="Options">
+        <section name="1">
+          <attstr name="type" val="race length"/>
+        </section>
+		<section name="2">
+          <attstr name="type" val="time of day"/>
+        </section>
+      </section>
+    </section>    
   </section>
 
 </params>
