@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="controlconfigmenu" version="1.3">	
+<params name="controlconfigmenu" version="1.4">
   
 	<section name="dynamic controls">
 
@@ -624,6 +624,31 @@
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
 		</section>
+
+	<section name="camera look back">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="290"/>
+		<attnum name="y" val="204"/>
+		<attstr name="text" val="Look back camera:"/>
+		<attstr name="h align" val="right"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="small_t"/>
+	</section>
+
+	<section name="camera look back button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+		<attstr name="tip" val="Click to configure"/>
+		<attnum name="x" val="435"/>
+		<attnum name="y" val="204"/>
+		<attstr name="h align" val="center"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+	</section>
 
 	<section name="dashboard next item">
 		<attstr name="type" val="label"/>
