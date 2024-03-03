@@ -33,6 +33,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="left steer button">
@@ -40,14 +41,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="352"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="right steer">
@@ -58,6 +66,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="right steer button">
@@ -65,14 +74,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="330"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="throttle">
@@ -83,6 +99,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="throttle button">
@@ -90,14 +107,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="308"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="brake">
@@ -108,6 +132,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="brake button">
@@ -115,14 +140,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="286"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="ebrake cmd">
@@ -133,6 +165,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="ebrake cmd button">
@@ -140,14 +173,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="264"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="Speed Limiter">
@@ -158,6 +198,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="Speed Limiter button">
@@ -165,14 +206,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="242"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="clutch">
@@ -183,6 +231,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="clutch button">
@@ -190,14 +239,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="220"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="ABS cmd">
@@ -208,6 +264,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="ABS cmd button">
@@ -215,14 +272,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="198"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="ASR cmd">
@@ -233,6 +297,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="ASR cmd button">
@@ -240,14 +305,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="176"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="Light1 cmd">
@@ -258,6 +330,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="Light1 cmd button">
@@ -265,14 +338,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="154"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 	
 	<section name="left glance">
@@ -283,6 +363,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="left glance button">
@@ -290,14 +371,21 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="132"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="right glance">
@@ -308,6 +396,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="right glance button">
@@ -315,25 +404,169 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="170"/>
+		<attnum name="x" val="185"/>
 		<attnum name="y" val="110"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+	</section>
+	
+	<section name="camera look back">
+		<attstr name="type" val="label"/>
+		<attnum name="x" val="30"/>
+		<attnum name="y" val="94"/>
+		<attstr name="text" val="Look behind:"/>
+		<attstr name="h align" val="right"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-<!-- Column 2 Shifting -->
+	<section name="camera look back button">
+		<attstr name="type" val="text button"/>
+		<attstr name="show box" val="no"/>
+		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
+		<attstr name="tip" val="Click to configure"/>
+		<attnum name="x" val="185"/>
+		<attnum name="y" val="88"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="width" val="140"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+	</section>
+
+<!-- second Column -->
+	<section name="Steer Sensitivity">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Steer sens:"/>
+		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
+		<attnum name="x" val="290"/>
+		<attnum name="y" val="358"/>
+		<attstr name="font" val="small_t"/>
+		<attnum name="width" val="140"/>
+		<attstr name="h align" val="right"/>
+		<attstr name="color" val="0xa6a6a6"/>
+	</section>
+
+	<section name="Steer Sensitivity Edit">
+		<attstr name="type" val="edit box"/>
+		<attstr name="text" val=""/>
+		<attnum name="max len" val="5"/>
+		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
+		<attnum name="x" val="442"/>
+		<attnum name="y" val="356"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="width" val="60"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+	</section>
+
+	<section name="Steer Speed Sensitivity">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Speed sens:"/>
+		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
+		<attnum name="x" val="290"/>
+		<attnum name="y" val="336"/>
+		<attstr name="font" val="small_t"/>
+		<attnum name="width" val="140"/>
+		<attstr name="h align" val="right"/>
+		<attstr name="color" val="0xa6a6a6"/>
+	</section>
+
+	<section name="Steer Speed Sensitivity Edit">
+		<attstr name="type" val="edit box"/>
+		<attstr name="text" val=""/>
+		<attnum name="max len" val="5"/>
+		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
+		<attnum name="x" val="442"/>
+		<attnum name="y" val="334"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="width" val="60"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+	</section>
+
+	<section name="Steer Dead Zone">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Dead zone:"/>
+		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
+		<attnum name="x" val="290"/>
+		<attnum name="y" val="314"/>
+		<attstr name="font" val="small_t"/>
+		<attnum name="width" val="140"/>
+		<attstr name="h align" val="right"/>
+		<attstr name="color" val="0xa6a6a6"/>
+	</section>
+
+	<section name="Steer Dead Zone Edit">
+		<attstr name="type" val="edit box"/>
+		<attstr name="text" val=""/>
+		<attnum name="max len" val="5"/>
+		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
+		<attnum name="x" val="442"/>
+		<attnum name="y" val="312"/>
+		<attstr name="h align" val="left"/>
+		<attnum name="width" val="60"/>
+		<attstr name="font" val="medium"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="focused color" val="0xFFFFFF"/>
+		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+	</section>
+<!--copy -->
+
 	<section name="reverse gear">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
-		<attnum name="y" val="358"/>
+		<attnum name="y" val="292"/>
 		<attstr name="text" val="Reverse gear:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="reverse gear button">
@@ -342,23 +575,31 @@
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="352"/>
-		<attstr name="h align" val="center"/>
+		<attnum name="y" val="286"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="neutral gear">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
-		<attnum name="y" val="336"/>
+		<attnum name="y" val="270"/>
 		<attstr name="text" val="Neutral gear:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
     
 	<section name="neutral gear button">
@@ -367,23 +608,31 @@
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="330"/>
-		<attstr name="h align" val="center"/>
+		<attnum name="y" val="264"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="down shift">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
-		<attnum name="y" val="314"/>
+		<attnum name="y" val="248"/>
 		<attstr name="text" val="Down shift:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="down shift button">
@@ -392,23 +641,31 @@
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="308"/>
-		<attstr name="h align" val="center"/>
+		<attnum name="y" val="242"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="up shift">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
-		<attnum name="y" val="292"/>
+		<attnum name="y" val="226"/>
 		<attstr name="text" val="Up shift:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
     
 	<section name="up shift button">
@@ -417,13 +674,20 @@
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="286"/>
-		<attstr name="h align" val="center"/>
+		<attnum name="y" val="220"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="hbox x">
@@ -434,6 +698,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="hbox x button">
@@ -442,13 +707,20 @@
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="308"/>
-		<attstr name="h align" val="center"/>
+		<attnum name="y" val="198"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="hbox y">
@@ -459,6 +731,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
     
 	<section name="hbox y button">
@@ -467,13 +740,20 @@
 		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
-		<attnum name="y" val="286"/>
-		<attstr name="h align" val="center"/>
+		<attnum name="y" val="176"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 	<section name="1st gear">
 		<attstr name="type" val="label"/>
@@ -483,6 +763,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="1st gear button">
@@ -492,12 +773,19 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="308"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="2nd gear">
@@ -508,6 +796,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
     
 	<section name="2nd gear button">
@@ -517,12 +806,19 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="286"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="3rd gear">
@@ -533,6 +829,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="3rd gear button">
@@ -542,12 +839,19 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="264"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="4th gear">
@@ -558,6 +862,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="4th gear button">
@@ -567,12 +872,19 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="242"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="5th gear">
@@ -583,6 +895,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="5th gear button">
@@ -592,12 +905,19 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="220"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="6th gear">
@@ -608,6 +928,7 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="6th gear button">
@@ -617,47 +938,30 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="198"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 		</section>
-
-	<section name="camera look back">
-		<attstr name="type" val="label"/>
-		<attnum name="x" val="290"/>
-		<attnum name="y" val="204"/>
-		<attstr name="text" val="Look back camera:"/>
-		<attstr name="h align" val="right"/>
-		<attnum name="width" val="140"/>
-		<attstr name="font" val="small_t"/>
-	</section>
-
-	<section name="camera look back button">
-		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>
-		<attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
-		<attstr name="tip" val="Click to configure"/>
-		<attnum name="x" val="435"/>
-		<attnum name="y" val="204"/>
-		<attstr name="h align" val="center"/>
-		<attnum name="width" val="140"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFCC00"/>
-	</section>
 
 	<section name="dashboard next item">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
 		<attnum name="y" val="182"/>
-		<attstr name="text" val="Next dash item:"/>
+		<attstr name="text" val="Dash next:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="dashboard next item button">
@@ -667,22 +971,30 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="176"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 	
 	<section name="dashboard previous item">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
 		<attnum name="y" val="160"/>
-		<attstr name="text" val="Previous dash item:"/>
+		<attstr name="text" val="Dash prev:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="dashboard previous item button">
@@ -692,22 +1004,30 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="154"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 	
 	<section name="dashboard increase">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
 		<attnum name="y" val="138"/>
-		<attstr name="text" val="Increase dash items:"/>
+		<attstr name="text" val="Dash increase:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="dashboard increase button">
@@ -717,22 +1037,30 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="132"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 	
 	<section name="dashboard decrease">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="290"/>
 		<attnum name="y" val="116"/>
-		<attstr name="text" val="Decrease dash items:"/>
+		<attstr name="text" val="Dash decrease:"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
 	<section name="dashboard decrease button">
@@ -742,82 +1070,19 @@
 		<attstr name="tip" val="Click to configure"/>
 		<attnum name="x" val="435"/>
 		<attnum name="y" val="110"/>
-		<attstr name="h align" val="center"/>
+		<attstr name="h align" val="left"/>
 		<attnum name="width" val="140"/>
 		<attstr name="font" val="medium"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFCC00"/>
-	</section>
-
-<!-- Row under -->
-	<section name="Steer Sensitivity">
-		<attstr name="type" val="label"/>
-		<attstr name="text" val="Steer sens:"/>
-		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
-		<attnum name="x" val="60"/>
-		<attnum name="y" val="76"/>
-		<attstr name="font" val="small_t"/>
-		<attnum name="width" val="55"/>
-		<attstr name="h align" val="right"/>
-	</section>
-
-	<section name="Steer Sensitivity Edit">
-		<attstr name="type" val="edit box"/>
-		<attstr name="text" val=""/>
-		<attnum name="max len" val="5"/>
-		<attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
-		<attnum name="x" val="125"/>
-		<attnum name="y" val="73"/>
-		<attnum name="width" val="82"/>
-		<attstr name="h align" val="right"/>
-		<attstr name="font" val="medium"/>
-	</section>
-
-	<section name="Steer Speed Sensitivity">
-		<attstr name="type" val="label"/>
-		<attstr name="text" val="Speed sens:"/>
-		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
-		<attnum name="x" val="250"/>
-		<attnum name="y" val="76"/>
-		<attstr name="font" val="small_t"/>
-		<attnum name="width" val="55"/>
-		<attstr name="h align" val="right"/>
-	</section>
-
-	<section name="Steer Speed Sensitivity Edit">
-		<attstr name="type" val="edit box"/>
-		<attstr name="text" val=""/>
-		<attnum name="max len" val="5"/>
-		<attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
-		<attnum name="x" val="315"/>
-		<attnum name="y" val="73"/>
-		<attnum name="width" val="82"/>
-		<attstr name="h align" val="right"/>
-		<attstr name="font" val="medium"/>
-	</section>
-
-	<section name="Steer Dead Zone">
-		<attstr name="type" val="label"/>
-		<attstr name="text" val="Dead zone:"/>
-		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
-		<attnum name="x" val="440"/>
-		<attnum name="y" val="76"/>
-		<attstr name="font" val="small_t"/>
-		<attnum name="width" val="55"/>
-		<attstr name="h align" val="right"/>
-	</section>
-
-	<section name="Steer Dead Zone Edit">
-		<attstr name="type" val="edit box"/>
-		<attstr name="text" val=""/>
-		<attnum name="max len" val="5"/>
-		<attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
-		<attnum name="x" val="505"/>
-		<attnum name="y" val="73"/>
-		<attnum name="width" val="82"/>
-		<attstr name="h align" val="right"/>
-		<attstr name="font" val="medium"/>
+		<attnum name="image x" val="3"/>
+		<attnum name="image y" val="4"/>
+		<attnum name="image width" val="66"/>
+		<attnum name="image height" val="20"/>
+		<attstr name="focused image" val="data/img/button-left-focused.png"/>
+		<attstr name="enabled image" val="data/img/button-left.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 <!-- Buttons -->
@@ -827,20 +1092,20 @@
 		<attstr name="text" val="Cancel"/>
 		<attstr name="tip" val="Cancel changes"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="130"/>
-		<attnum name="y" val="34"/>
-		<attnum name="width" val="120"/>
+		<attnum name="x" val="400"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
 	<section name="calibrate">
@@ -850,19 +1115,19 @@
 		<attstr name="tip" val="Calibrate input device(s)"/>
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="288"/>
-		<attnum name="y" val="34"/>
-		<attnum name="width" val="120"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/> 
 	</section>
 
 	<section name="save">
@@ -870,21 +1135,20 @@
 		<attstr name="show box" val="no"/>
 		<attstr name="text" val="Apply"/>
 		<attstr name="tip" val="Accept and save changes"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="460"/>
-		<attnum name="y" val="34"/>
-		<attnum name="width" val="120"/>
+		<attnum name="x" val="500"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>     
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>       
 	</section>
 
 	</section>
@@ -899,19 +1163,239 @@
 	<section name="2">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>
 
 	<section name="3">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Controls configuration"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
+	</section>
+	<!-- labels backgrounds -->
+	<!-- first column -->
+	<section name="4">
 		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="400"/>
-		<attnum name="width" val="450"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="356"/>
+		<attnum name="width" val="100"/>
 		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-controlconfig.png"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="5">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="334"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="6">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="312"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="7">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="290"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="8">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="268"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="9">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="246"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="10">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="224"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="11">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="202"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="12">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="180"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="13">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="158"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="14">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="136"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="15">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="114"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="16">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="90"/>
+		<attnum name="y" val="92"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+
+
+	<!-- second column -->
+	<section name="17">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="356"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="18">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="334"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="19">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="312"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="20">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="290"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="21">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="268"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="22">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="246"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="23">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="224"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="24">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="202"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="25">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="180"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="26">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="158"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="27">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="136"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="28">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="114"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="29">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="340"/>
+		<attnum name="y" val="92"/>
+		<attnum name="width" val="100"/>
+		<attnum name="height" val="20"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
 	</section>
 
 	</section>

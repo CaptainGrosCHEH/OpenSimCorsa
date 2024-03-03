@@ -333,7 +333,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>				
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
 	</section>
 
 	<section name="racesetup">
@@ -354,7 +354,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>				
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
 	</section>
 
 	<section name="start race">
@@ -375,7 +375,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>					
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
 	</section>
 
   </section>
@@ -409,7 +409,7 @@
 		<attstr name="text" val="Laps:"/>
 		<attnum name="x" val="271"/>
 		<attnum name="y" val="420"/>
-		<attstr name="color" val="0xFFFFFF"/>	
+		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="font" val="small_t"/>
 	</section>
 	<section name="5">

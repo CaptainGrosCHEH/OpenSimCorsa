@@ -30,7 +30,7 @@
 	  <attnum name="max len" val="45"/>
 	  <attnum name="x" val="270"/>
 	  <attnum name="y" val="404"/>
-	  <attstr name="h align" val="left"/>	
+	  <attstr name="h align" val="left"/>
 	  <attstr name="font" val="medium"/>
 	</section>
 
@@ -53,7 +53,7 @@
 		<attstr name="font" val="small_t"/>
 	</section>
 	<section name="remaininglapstimelabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="type" val="label"/>
 		<attnum name="max len" val="20"/>
 		<attstr name="tip" val="Remaining number of laps / time to race"/>
 		<attnum name="x" val="280"/>
@@ -64,7 +64,7 @@
 		<attstr name="font" val="medium"/>
 	</section>
 	<section name="remainingfuellabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
+		<attstr name="type" val="label"/>
 		<attnum name="max len" val="10"/>
 		<attstr name="tip" val="Remaining fuel in the tank"/>
 		<attnum name="x" val="350"/>
@@ -75,7 +75,7 @@
 		<attstr name="font" val="medium"/>
 	</section>
 	<section name="fuelamountedit">
-		<attstr name="type" val="edit box"/>	  	  	  	  	  
+		<attstr name="type" val="edit box"/>
 		<attnum name="max len" val="10"/>
 		<attstr name="tip" val="Number of fuel litres to add to the tank"/>
 		<attnum name="x" val="340"/>
@@ -85,7 +85,7 @@
 		<attstr name="font" val="medium"/>
 	</section>
 	<section name="repairamountedit">
-		<attstr name="type" val="edit box"/>	  	  	  	  	  
+		<attstr name="type" val="edit box"/>
 		<attnum name="max len" val="10"/>
 		<attstr name="tip" val="Number of repair units to spend"/>
 		<attnum name="x" val="340"/>
@@ -145,15 +145,24 @@
 	<section name="1">
 		<attstr name="type" val="background image"/>
 		<attstr name="image" val="data/img/splash-pit.jpg"/>
-	</section>	
-	<section name="2">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="400"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-raceman.png"/>
 	</section>
+
+	<section name="2">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val=""/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
+	</section>
+
 	<section name="3">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>

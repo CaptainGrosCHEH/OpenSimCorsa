@@ -41,7 +41,7 @@
 		<attnum name="max len" val="16"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="295"/>
-		<attnum name="y" val="323"/>
+		<attnum name="y" val="321"/>
 		<attnum name="width" val="165"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="font" val="medium"/>
@@ -52,7 +52,7 @@
 		<attnum name="max len" val="16"/>
 		<attstr name="tip" val="Max number of skid marks"/>
 		<attnum name="x" val="295"/>
-		<attnum name="y" val="295"/>
+		<attnum name="y" val="291"/>
 		<attnum name="width" val="165"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="font" val="medium"/>
@@ -63,7 +63,7 @@
 		<attnum name="max len" val="16"/>
 		<attstr name="tip" val="Level of detail"/>
 		<attnum name="x" val="295"/>
-		<attnum name="y" val="267"/>
+		<attnum name="y" val="261"/>
 		<attnum name="width" val="165"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="font" val="medium"/>
@@ -72,27 +72,27 @@
 	<section name="skydomedistleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
-		<attnum name="y" val="238"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="y" val="231"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 
 	<section name="skydomedistrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
-		<attnum name="y" val="238"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="y" val="231"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 
 	<section name="skydomedistlabel">
@@ -100,7 +100,7 @@
 		<attnum name="max len" val="8"/>
 		<attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static-textured background and higher frame rates)"/>
   		<attnum name="x" val="295"/>
-		<attnum name="y" val="242"/>
+		<attnum name="y" val="231"/>
 		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -110,27 +110,27 @@
 	<section name="dynamicskydomeleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
-		<attnum name="y" val="208"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="y" val="201"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 
 	<section name="dynamicskydomerightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
-		<attnum name="y" val="208"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="y" val="201"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 
 	<section name="dynamicskydomelabel">
@@ -138,7 +138,7 @@
 		<attnum name="max len" val="10"/>
 		<attstr name="tip" val="Dynamic sky dome during the races (moving sun, moon, stars ...)"/>
   		<attnum name="x" val="295"/>
-		<attnum name="y" val="212"/>
+		<attnum name="y" val="201"/>
 		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -148,27 +148,27 @@
 	<section name="bgskyleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
-		<attnum name="y" val="178"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="y" val="171"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 
 	<section name="bgskyrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
-		<attnum name="y" val="178"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="y" val="171"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 
 	<section name="bgskydomelabel">
@@ -176,7 +176,7 @@
 		<attnum name="max len" val="10"/>
 		<attstr name="tip" val="Activate / deactivate background landscape with sky dome"/>
   		<attnum name="x" val="295"/>
-		<attnum name="y" val="182"/>
+		<attnum name="y" val="171"/>
 		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -186,27 +186,27 @@
 	<section name="cloudlayernbleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
-		<attnum name="y" val="148"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="y" val="141"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 
 	<section name="cloudlayernbrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
-		<attnum name="y" val="148"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="y" val="141"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 
 	<section name="cloudlayerlabel">
@@ -214,7 +214,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Setup the number of cloud layers with sky dome"/>
   		<attnum name="x" val="295"/>
-		<attnum name="y" val="152"/>
+		<attnum name="y" val="141"/>
 		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -224,27 +224,27 @@
 	<section name="precipdensityleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
-		<attnum name="y" val="118"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="y" val="111"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 
 	<section name="precipdensityrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
-		<attnum name="y" val="118"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="y" val="111"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 
 	<section name="precipdensitylabel">
@@ -252,7 +252,7 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Setup the maximum density of rain"/>
   		<attnum name="x" val="295"/>
-		<attnum name="y" val="122"/>
+		<attnum name="y" val="111"/>
 		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
@@ -262,27 +262,27 @@
 		<section name="visibilityleftarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  	  	  	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="265"/>
-		<attnum name="y" val="88"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="y" val="81"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 
 	<section name="visibilityrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>	  
+		<attnum name="height" val="24"/>
 		<attstr name="tip" val=""/>
 		<attnum name="x" val="465"/>
-		<attnum name="y" val="88"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="y" val="81"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 
 	<section name="visibilitylabel">
@@ -290,30 +290,31 @@
 		<attnum name="max len" val="5"/>
 		<attstr name="tip" val="Setup the maximum density of rain"/>
   		<attnum name="x" val="295"/>
-		<attnum name="y" val="92"/>
+		<attnum name="y" val="81"/>
 		<attnum name="width" val="160"/>
 		<attstr name="h align" val="center"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
 	</section>
 	
+	<!-- cancel and confirm buttons -->
 	<section name="CancelButton">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>            
 		<attstr name="text" val="Cancel"/>
 		<attstr name="tip" val="Cancel changes"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="278"/>
-		<attnum name="y" val="62"/>
-		<attnum name="width" val="120"/>
+		<attnum name="x" val="400"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
 		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
@@ -325,20 +326,20 @@
 		<attstr name="text" val="Apply"/>
 		<attstr name="tip" val="Accept and save changes"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="435"/>
-		<attnum name="y" val="62"/>
-		<attnum name="width" val="120"/>
+		<attnum name="x" val="500"/>
+		<attnum name="y" val="44"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>   
 	</section>
 
 </section>
@@ -353,22 +354,112 @@
 	<section name="2">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
-	</section>	
-
-	<section name="3">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="400"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-graphicconfig.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>
 
+	<section name="3">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Graphics configuration"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
+	</section>
+
+	<!-- labels backgrounds -->
 	<section name="4">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="349"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="5">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="319"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="6">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="289"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="7">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="259"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="8">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="229"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="9">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="199"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="10">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="169"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="11">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="139"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="12">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="109"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	
+	<section name="13">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="70"/>
+		<attnum name="y" val="79"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<!-- labels description -->
+	<section name="14">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="354"/>
@@ -377,105 +468,164 @@
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="5">
+	<section name="15">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="326"/>
+		<attnum name="y" val="324"/>
 		<attstr name="text" val="Smoke:"/>
 		<attstr name="tip" val="Maximum number of simultaneous clouds of smoke / dust (use 0 to disable)"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="6">
+	<section name="16">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="298"/>
+		<attnum name="y" val="296"/>
 		<attstr name="text" val="Skid marks:"/>
 		<attstr name="tip" val="Maximum number of visible skid marks for each wheel of each car (use 0 to disable)"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="7">
+	<section name="17">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="270"/>
+		<attnum name="y" val="266"/>
 		<attstr name="text" val="LOD factor:"/>
 		<attstr name="tip" val="Use less than 1 for better frame rates when rendering far cars with lower details 3D models"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="8">
+	<section name="18">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="242"/>
+		<attnum name="y" val="236"/>
 		<attstr name="text" val="Sky dome distance:"/>
 		<attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static-textured background)"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="9">
+	<section name="19">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="212"/>
+		<attnum name="y" val="206"/>
 		<attstr name="text" val="Dynamic sky dome:"/>
 		<attstr name="tip" val="Dynamic sky dome during the races (moving sun, moon, stars ...)"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="10">
+	<section name="20">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="182"/>
+		<attnum name="y" val="176"/>
 		<attstr name="text" val="Background landscape:"/>
 		<attstr name="tip" val="Activate / desactivate background landscape with sky dome"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 
-	<section name="11">
+	<section name="21">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="152"/>
+		<attnum name="y" val="146"/>
 		<attstr name="text" val="Number of cloud layers:"/>
 		<attstr name="tip" val="Setup the number of cloud layers with sky dome"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 	
-	<section name="12">
+	<section name="22">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="122"/>
+		<attnum name="y" val="116"/>
 		<attstr name="text" val="Precipitation density:"/>
 		<attstr name="tip" val="Setup the maximum density of rain (%)"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
 	
-	<section name="13">
+	<section name="23">
 		<attstr name="type" val="label"/>
 		<attnum name="x" val="20"/>
-		<attnum name="y" val="92"/>
+		<attnum name="y" val="86"/>
 		<attstr name="text" val="Visibility:"/>
 		<attstr name="tip" val="Setup the maximum scene visibility in meters"/>
 		<attstr name="h align" val="right"/>
 		<attnum name="width" val="220"/>
 		<attstr name="font" val="small_t"/>
+		<attstr name="color" val="0xa6a6a6"/>
+	</section>
+	<!-- combobox backgrounds-->
+	<section name="24">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="289"/>
+		<attnum name="y" val="231"/>
+		<attnum name="width" val="176"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+	</section>
+	<section name="25">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="289"/>
+		<attnum name="y" val="201"/>
+		<attnum name="width" val="176"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+	</section>
+	<section name="26">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="289"/>
+		<attnum name="y" val="171"/>
+		<attnum name="width" val="176"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+	</section>
+	<section name="27">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="289"/>
+		<attnum name="y" val="141"/>
+		<attnum name="width" val="176"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+	</section>
+	<section name="28">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="289"/>
+		<attnum name="y" val="111"/>
+		<attnum name="width" val="176"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+	</section>
+	<section name="29">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="289"/>
+		<attnum name="y" val="81"/>
+		<attnum name="width" val="176"/>
+		<attnum name="height" val="24"/>
+		<attstr name="image" val="data/img/label-background.png"/>
 	</section>
 	
 </section>

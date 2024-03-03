@@ -58,7 +58,7 @@
       <attnum name="y" val="210"/>
       <attnum name="width" val="120"/>
       <attnum name="arrows width" val="24"/>
-      <attnum name="arrows height" val="24"/>	  
+      <attnum name="arrows height" val="24"/>
       <attnum name="max len" val="30"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>

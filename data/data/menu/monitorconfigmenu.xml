@@ -21,12 +21,12 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="monitorconfigmenu">	
+<params name="monitorconfigmenu">
 
 	<section name="dynamic controls">
 
 	<section name="MonitorTypeCombo">
-		<attstr name="type" val="combo box"/>	  	  	  	  	  
+		<attstr name="type" val="combo box"/>
 		<attnum name="max len" val="11"/>
 		<attstr name="tip" val="Select Monitor Aspect Ratio"/>
 		<attnum name="x" val="270"/>
@@ -43,7 +43,7 @@
 	</section>
 
 	<section name="SpanSplitCombo">
-		<attstr name="type" val="combo box"/>	  	  	  	  	  
+		<attstr name="type" val="combo box"/>
 		<attnum name="max len" val="11"/>
 		<attstr name="tip" val="Enable wide views to span vertical split screens"/>
 		<attnum name="x" val="270"/>
@@ -60,7 +60,7 @@
 	</section>
 
 	<section name="BezelCompEdit">
-		<attstr name="type" val="edit box"/>	  	  	  	  	  
+		<attstr name="type" val="edit box"/>
 		<attnum name="max len" val="15"/>
 		<attstr name="tip" val="Width of monitor wrt visible screen (ie 120%)"/>
 		<attnum name="x" val="300"/>
@@ -133,12 +133,19 @@
 	</section> 
 
 	<section name="3">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="400"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-displayconf.png"/>
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Dsiplay configuration"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
 	</section>
 
 	<section name="4">

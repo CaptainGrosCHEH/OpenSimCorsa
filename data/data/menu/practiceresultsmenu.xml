@@ -46,6 +46,11 @@
 	  <attstr name="h align" val="right"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
 	  <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="LapTime">
 	  <attstr name="type" val="label"/>
@@ -55,6 +60,11 @@
 	  <attstr name="h align" val="right"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
 	  <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="BestTime">
 	  <attstr name="type" val="label"/>
@@ -64,6 +74,11 @@
 	  <attstr name="h align" val="right"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
 	  <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="TopSpeed">
 	  <attstr name="type" val="label"/>
@@ -73,6 +88,11 @@
 	  <attstr name="h align" val="right"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
 	  <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="MinSpeed">
 	  <attstr name="type" val="label"/>
@@ -82,6 +102,11 @@
 	  <attstr name="h align" val="right"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
 	  <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="Damages">
 	  <attstr name="type" val="label"/>
@@ -91,6 +116,11 @@
 	  <attstr name="h align" val="right"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
 	  <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 
   </section>
@@ -101,21 +131,21 @@
 	  <attstr name="type" val="label"/>
 	  <attnum name="max len" val="64"/>
 	  <attstr name="text" val="Practice at (possibly very long track name)"/>
-	  <attnum name="x" val="280"/>
-	  <attnum name="y" val="414"/>
-	  <attstr name="h align" val="left"/>
-	  <attstr name="color" val="0xFFFFFFFF"/>
-	  <attstr name="font" val="medium"/>
+	<attstr name="color" val="0xFFFFFFFF"/>
+		<attnum name="x" val="400"/>
+		<attnum name="y" val="430"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="small"/>
 	</section>
 	<section name="SubTitle">
 	  <attstr name="type" val="label"/>
 	  <attnum name="max len" val="64"/>
 	  <attstr name="text" val="(possibly very long driver name (possibly very long car name))"/>
-	  <attnum name="x" val="282"/>
-	  <attnum name="y" val="394"/>
-	  <attstr name="h align" val="left"/>
 	  <attstr name="color" val="0xFFFFFFFF"/>
-	  <attstr name="font" val="small"/>
+		<attnum name="x" val="400"/>
+		<attnum name="y" val="420"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="small"/>
 	</section>
 
 	<!-- Navigation buttons -->
@@ -125,7 +155,7 @@
 	  <attnum name="x" val="600"/>
 	  <attnum name="y" val="28"/>
 	  <attnum name="width" val="24"/>
-	  <attnum name="height" val="24"/>						
+	  <attnum name="height" val="24"/>
 	  <attstr name="disabled image" val="data/img/arrow-down-disabled.png"/>
 	  <attstr name="enabled image" val="data/img/arrow-down.png"/>
 	  <attstr name="focused image" val="data/img/arrow-down-focused.png"/>
@@ -150,20 +180,20 @@
 		<attstr name="text" val="Continue"/>
 		<attstr name="tip" val="Go on with next session of this event, if any"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="435"/>
+		<attnum name="x" val="500"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="150"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>   
 	</section>
 
 	<section name="ReplayButton">
@@ -174,18 +204,18 @@
 		<attstr name="h align" val="left"/>
 		<attnum name="x" val="160"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="150"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>     
 	</section>
 <!-- 
 	<section name="SaveButton">
@@ -230,12 +260,19 @@
 	</section>
 
 	<section name="3">
-	  <attstr name="type" val="static image"/>
-	  <attnum name="x" val="192"/>
-	  <attnum name="y" val="410"/>
-	  <attnum name="width" val="450"/>
-	  <attnum name="height" val="20"/>
-	  <attstr name="image" val="data/img/head-results.png"/>
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Results"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
 	</section>
 
 	<!-- Header of the results table -->
@@ -243,55 +280,91 @@
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Lap"/>
 	  <attstr name="tip" val="Number of the lap"/>
-	  <attnum name="x" val="100"/>
+	  <attnum name="x" val="80"/>
 	  <attnum name="y" val="340"/>
+	  <attnum name="width" val="40"/>
 	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="5">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Time"/>
 	  <attstr name="tip" val="Lap time"/>
-	  <attnum name="x" val="155"/>
+	  <attnum name="x" val="130"/>
 	  <attnum name="y" val="340"/>
+	  <attnum name="width" val="70"/>
 	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="6">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Best"/>
 	  <attstr name="tip" val="Best lap time so far"/>
-	  <attnum name="x" val="235"/>
+	  <attnum name="x" val="210"/>
 	  <attnum name="y" val="340"/>
+	  <attnum name="width" val="70"/>
 	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="7">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Top Speed"/>
 	  <attstr name="tip" val="Top speed in this lap"/>
-	  <attnum name="x" val="305"/>
+	  <attnum name="x" val="290"/>
 	  <attnum name="y" val="340"/>
+	  <attnum name="width" val="70"/>
 	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="8">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Min Speed"/>
 	  <attstr name="tip" val="Minimum speed in this lap"/>
-	  <attnum name="x" val="380"/>
+	  <attnum name="x" val="370"/>
 	  <attnum name="y" val="340"/>
+	  <attnum name="width" val="70"/>
 	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 	<section name="9">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Damages"/>
 	  <attstr name="tip" val="Damages in this lap (total so far)"/>
-	  <attnum name="x" val="480"/>
+	  <attnum name="x" val="460"/>
 	  <attnum name="y" val="340"/>
+	  <attnum name="width" val="70"/>
 	  <attstr name="color" val="0xFFCC00"/>
 	  <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="1"/>
+      <attnum name="bg image padding left" val="5"/>
+      <attnum name="bg image padding right" val="5"/>
 	</section>
 
   </section>

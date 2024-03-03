@@ -108,13 +108,21 @@
 	</section>
 
 	<section name="2">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="400"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-raceman.png"/>
+		<attstr name="type" val="label"/>
+		<attstr name="text" val=""/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
 	</section>
+
 	<section name="3">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>

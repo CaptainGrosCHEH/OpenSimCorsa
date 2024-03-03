@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="loadingscreen">	
+<params name="loadingscreen">
 
   <section name="properties">
 
@@ -55,13 +55,19 @@
 	<section name="dynamic controls">
 
 	<section name="titlelabel">
-		<attstr name="type" val="label"/>	  	  	  	  	  
-		<attnum name="max len" val="60"/>
-		<attnum name="x" val="340"/>
-		<attnum name="y" val="415"/>
+		<attstr name="type" val="label"/>
+		<attstr name="text" val=""/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
 		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
 		<attstr name="h align" val="left"/>
-		<attstr name="font" val="medium"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
 	</section>
 
 	</section>
@@ -71,20 +77,27 @@
 	<section name="1">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>
 
-	<section name="2">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="410"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-loading.png"/>
-	</section>	
+	<section name="9">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Loading..."/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
+	</section>
 
 	</section>
 

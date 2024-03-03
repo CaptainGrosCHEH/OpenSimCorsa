@@ -211,11 +211,13 @@
 
 	<section name="subtitle">
 		<attstr name="type" val="label"/>                              
-		<attnum name="x" val="340"/>
-		<attnum name="y" val="415"/>
 		<attnum name="max len" val="50"/>
+		<attnum name="x" val="342"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
 		<attstr name="h align" val="left"/>
-		<attstr name="font" val="medium"/>
 	</section>
 
 	<section name="next page arrow">
@@ -250,20 +252,20 @@
 		<attstr name="text" val="Back"/>
 		<attstr name="tip" val="Return to previous menu"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="280"/>
+		<attnum name="x" val="500"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="120"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
 	</section>
 
   </section>
@@ -278,19 +280,26 @@
 	<section name="2">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>
 
 	<section name="3">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="410"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-credits.png"/>
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Credits"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
 	</section>
 
   </section>

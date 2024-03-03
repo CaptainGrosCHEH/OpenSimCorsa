@@ -39,22 +39,22 @@
 		<attnum name="x" val="265"/>
 		<attnum name="y" val="318"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>
+		<attnum name="height" val="25"/>
 		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 	<section name="trackcatrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="x" val="525"/>
 		<attnum name="y" val="318"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>
+		<attnum name="height" val="25"/>
 		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 	<section name="trackcatlabel">
 		<attstr name="type" val="label"/>
@@ -74,22 +74,22 @@
 		<attnum name="x" val="265"/>
 		<attnum name="y" val="288"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>
-		<attstr name="disabled image" val="data/img/arrow-left-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-left-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-left-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-left-top-pushed.png"/>
+		<attnum name="height" val="25"/>
+		<attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
 	</section>
 	<section name="trackrightarrow">
 		<attstr name="type" val="image button"/>
 		<attnum name="x" val="525"/>
 		<attnum name="y" val="288"/>
 		<attnum name="width" val="24"/>
-		<attnum name="height" val="24"/>
-		<attstr name="disabled image" val="data/img/arrow-right-top-disabled.png"/>
-		<attstr name="enabled image" val="data/img/arrow-right-top.png"/>
-		<attstr name="focused image" val="data/img/arrow-right-top-focused.png"/>
-		<attstr name="pushed image" val="data/img/arrow-right-top-pushed.png"/>
+		<attnum name="height" val="25"/>
+		<attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+		<attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+		<attstr name="focused image" val="data/img/arrowright-focused.png"/>
+		<attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
 	<section name="tracklabel">
 		<attstr name="type" val="label"/>
@@ -107,18 +107,18 @@
 	<section name="description1label">
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="50"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="280"/>
 		<attnum name="y" val="258"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="font" val="medium"/>
+		<attstr name="font" val="small"/>
 	</section>
 	<section name="description2label">
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="50"/>
-		<attnum name="x" val="270"/>
+		<attnum name="x" val="280"/>
 		<attnum name="y" val="238"/>
 		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="font" val="medium"/>
+		<attstr name="font" val="small"/>
 	</section>
 
 <!-- Track parameters display -->
@@ -134,7 +134,7 @@
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="10"/>
 		<attnum name="x" val="340"/>
-		<attnum name="y" val="188"/>
+		<attnum name="y" val="178"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="font" val="small_t"/>
 	</section>
@@ -142,7 +142,7 @@
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="10"/>
 		<attnum name="x" val="340"/>
-		<attnum name="y" val="168"/>
+		<attnum name="y" val="148"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="font" val="small_t"/>
 	</section>
@@ -150,7 +150,7 @@
 		<attstr name="type" val="label"/>
 		<attnum name="max len" val="40"/>
 		<attnum name="x" val="340"/>
-		<attnum name="y" val="148"/>
+		<attnum name="y" val="118"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="font" val="small_t"/>
 	</section>
@@ -172,20 +172,20 @@
 		<attstr name="text" val="Back"/>
 		<attstr name="tip" val="Cancel changes and get back to the race type choice menu"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="278"/>
+		<attnum name="x" val="400"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="120"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
 
 	<section name="nextbutton">
@@ -194,73 +194,158 @@
 		<attstr name="text" val="Next"/>
 		<attstr name="tip" val="Apply changes and jump to the competitors selection menu"/>
 		<attstr name="h align" val="left"/>
-		<attnum name="x" val="435"/>
+		<attnum name="x" val="500"/>
 		<attnum name="y" val="44"/>
-		<attnum name="width" val="120"/>
+		<attnum name="width" val="80"/>
 		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="pushed color" val="0xFFFFFF"/>
 		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="4"/>
-		<attnum name="image width" val="60"/>
-		<attnum name="image height" val="16"/>
+		<attnum name="image y" val="-2"/>
+		<attnum name="image width" val="100"/>
+		<attnum name="image height" val="30"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
 	</section>
   </section>
 
   <section name="static controls">
 	<section name="1">
 		<attstr name="type" val="static image"/>
-		<attnum name="x" val="212"/>
-		<attnum name="y" val="400"/>
-		<attnum name="width" val="450"/>
-		<attnum name="height" val="20"/>
-		<attstr name="image" val="data/img/head-trackselect.png"/>
-	</section>
-	<section name="2">
-		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>
 
+	<section name="2">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Select a track"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
+	</section>
+
+	<!--backgroud for track descriptions -->
 	<section name="3">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="260"/>
+		<attnum name="y" val="205"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+
+	<section name="4">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="260"/>
+		<attnum name="y" val="175"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	
+	<section name="5">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="260"/>
+		<attnum name="y" val="145"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	
+	<section name="6">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="260"/>
+		<attnum name="y" val="115"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+	<section name="12">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="448"/>
+		<attnum name="y" val="115"/>
+		<attnum name="width" val="200"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+
+	<section name="7">
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="260"/>
+		<attnum name="y" val="238"/>
+		<attnum name="width" val="300"/>
+		<attnum name="height" val="40"/>
+		<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+	</section>
+
+
+	<!--labels for track descriptions -->
+	<section name="8">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Length:"/>
 		<attstr name="font" val="small_t"/>
 		<attnum name="x" val="270"/>
 		<attnum name="y" val="208"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
-	<section name="4">
+	<section name="9">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Width:"/>
 		<attstr name="font" val="small_t"/>
 		<attnum name="x" val="270"/>
-		<attnum name="y" val="188"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attnum name="y" val="178"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
-	<section name="5">
+	<section name="10">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Pits:"/>
 		<attstr name="font" val="small_t"/>
 		<attnum name="x" val="270"/>
-		<attnum name="y" val="168"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attnum name="y" val="148"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
-	<section name="6">
+	<section name="11">
 		<attstr name="type" val="label"/>
 		<attstr name="text" val="Authors:"/>
 		<attstr name="font" val="small_t"/>
 		<attnum name="x" val="270"/>
-		<attnum name="y" val="148"/>
-		<attstr name="color" val="0xFFFFFF"/>
+		<attnum name="y" val="118"/>
+		<attstr name="color" val="0xa6a6a6"/>
 	</section>
+	
+
+	<!-- track selection labels background-->
+	<section name="13">
+		<attstr name="type" val="static image"/>
+  		<attnum name="x" val="289"/>
+		<attnum name="y" val="318"/>
+		<attnum name="width" val="236"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+	</section>
+	<section name="14">
+		<attstr name="type" val="static image"/>
+  		<attnum name="x" val="289"/>
+		<attnum name="y" val="288"/>
+		<attnum name="width" val="236"/>
+		<attnum name="height" val="25"/>
+		<attstr name="image" val="data/img/label-background.png"/>
+
+	</section>
+
 
   </section>
 

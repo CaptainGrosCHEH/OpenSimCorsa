@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+l<?xml version="1.0" encoding="UTF-8"?>
 
 <!--
     file                 : joystickconfigmenu.xml
@@ -21,12 +21,12 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="joy2butconfigmenu">	
+<params name="joy2butconfigmenu">
 
   <section name="dynamic controls">
 
     <section name="AtobAxisID">
-      <attstr name="type" val="label"/>	  	  	  	  	  
+      <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="185"/>
@@ -38,7 +38,7 @@
     </section>
 
     <section name="AtobCommandID">
-      <attstr name="type" val="label"/>	  	  	  	  	  
+      <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="185"/>
@@ -50,7 +50,7 @@
     </section>
 
     <section name="instructionlabel">
-      <attstr name="type" val="label"/>	  	  	  	  	  
+      <attstr name="type" val="label"/>
       <attnum name="max len" val="60"/>
       <attnum name="x" val="185"/>
       <attnum name="y" val="234"/>
@@ -159,12 +159,12 @@
     </section>	
 
     <section name="2">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="335"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="120"/>
-      <attstr name="image" val="data/img/sd-logo.png"/>
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>	
 
     <section name="3">

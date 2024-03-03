@@ -26,26 +26,26 @@
   <section name="dynamic controls">
 
     <section name="modelcombo">
-	<attstr name="type" val="combo box"/>	  	  	  	  	  
+	<attstr name="type" val="combo box"/>
 	<attstr name="tip" val=""/>
 	<attnum name="x" val="320"/>
 	<attnum name="y" val="450"/>
 	<attnum name="width" val="220"/>
 	<attnum name="arrows width" val="24"/>
-	<attnum name="arrows height" val="24"/>	  
+	<attnum name="arrows height" val="24"/>
 	<attstr name="color" val="0xFFFFFF"/>
 	<attstr name="focused color" val="0xFFFFFF"/>
 	<attstr name="pushed color" val="00xFFCC00"/>
 	<attstr name="font" val="medium"/>
     </section>
     <section name="skincombo">
-	<attstr name="type" val="combo box"/>	  	  	  	  	  
+	<attstr name="type" val="combo box"/>
 	<attstr name="tip" val=""/>
 	<attnum name="x" val="320"/>
 	<attnum name="y" val="420"/>
 	<attnum name="width" val="220"/>
 	<attnum name="arrows width" val="24"/>
-	<attnum name="arrows height" val="24"/>	  
+	<attnum name="arrows height" val="24"/>
 	<attstr name="color" val="0xFFFFFF"/>
 	<attstr name="focused color" val="0xFFFFFF"/>
 	<attstr name="pushed color" val="00xFFCC00"/>
@@ -205,12 +205,12 @@
     </section>
 
     <section name="2">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="360"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="120"/>
-      <attstr name="image" val="data/img/sd-logo.png"/>
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>
 
     <section name="3">

@@ -21,7 +21,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="networkclientconnectmenu">	
+<params name="networkclientconnectmenu">
 
   <section name="dynamic controls">
 
@@ -37,14 +37,14 @@
 	<section name="2">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>	
 
 	<section name="3">
-		<attstr name="type" val="label"/>								
+		<attstr name="type" val="label"/>
 		<attstr name="text" val="Trying to connect to server ..."/>
 		<attnum name="x" val="220"/>
 		<attnum name="y" val="289"/>

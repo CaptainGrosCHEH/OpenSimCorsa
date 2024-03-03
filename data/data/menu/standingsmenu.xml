@@ -140,20 +140,20 @@
 	<attstr name="text" val="Continue"/>
 	<attstr name="tip" val="Go on with next event, if any"/>
 	<attstr name="h align" val="left"/>
-	<attnum name="x" val="460"/>
+	<attnum name="x" val="500"/>
 	<attnum name="y" val="44"/>
-	<attnum name="width" val="150"/>
+	<attnum name="width" val="80"/>
 	<attstr name="font" val="medium"/>
-	<attstr name="color" val="0xFFFFFF"/>
+	<attstr name="color" val="0xa6a6a6"/>
 	<attstr name="focused color" val="0xFFFFFF"/>
 	<attstr name="pushed color" val="0xFFFFFF"/>
 	<attnum name="image x" val="-10"/>
-	<attnum name="image y" val="4"/>
-	<attnum name="image width" val="60"/>
-	<attnum name="image height" val="16"/>
+	<attnum name="image y" val="-2"/>
+	<attnum name="image width" val="100"/>
+	<attnum name="image height" val="30"/>
 	<attstr name="focused image" val="data/img/button-left-focused.png"/>
 	<attstr name="enabled image" val="data/img/button-left.png"/>
-	<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+	<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
     </section>
 
     <section name="SaveButton">
@@ -162,20 +162,20 @@
 	<attstr name="text" val="Save"/>
 	<attstr name="tip" val="Save race mode for resuming it later (note that Career mode is auto-saved)"/>
 	<attstr name="h align" val="left"/>
-	<attnum name="x" val="260"/>
+	<attnum name="x" val="400"/>
 	<attnum name="y" val="44"/>
-	<attnum name="width" val="150"/>
+	<attnum name="width" val="80"/>
 	<attstr name="font" val="medium"/>
-	<attstr name="color" val="0xFFFFFF"/>
+	<attstr name="color" val="0xa6a6a6"/>
 	<attstr name="focused color" val="0xFFFFFF"/>
 	<attstr name="pushed color" val="0xFFFFFF"/>
 	<attnum name="image x" val="-10"/>
-	<attnum name="image y" val="4"/>
-	<attnum name="image width" val="60"/>
-	<attnum name="image height" val="16"/>
+	<attnum name="image y" val="-2"/>
+	<attnum name="image width" val="100"/>
+	<attnum name="image height" val="30"/>
 	<attstr name="focused image" val="data/img/button-left-focused.png"/>
 	<attstr name="enabled image" val="data/img/button-left.png"/>
-	<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+	<attstr name="pushed image" val="data/img/button-left-pushed.png"/> 
     </section>
 
   </section>
@@ -188,23 +188,30 @@
     </section>
     
     <section name="2">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="335"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="120"/>
-      <attstr name="image" val="data/img/sd-logo.png"/>
+		<attstr name="type" val="static image"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>
 
-    <section name="3">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="188"/>
-      <attnum name="y" val="410"/>
-      <attnum name="width" val="450"/>
-      <attnum name="height" val="20"/>
-      <attstr name="image" val="data/img/head-standings.png"/>
-    </section>
-
+	<section name="3">
+		<attstr name="type" val="label"/>
+		<attstr name="text" val="Standings"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
+	</section>
+    
     <!-- Header of the results table -->
     <section name="4">
       <attstr name="type" val="label"/>
@@ -214,6 +221,11 @@
       <attnum name="y" val="340"/>
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="medium_t"/>
+      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="2"/>
+      <attnum name="bg image padding left" val="8"/>
+      <attnum name="bg image padding right" val="2"/>
     </section>
     <section name="5">
       <attstr name="type" val="label"/>

@@ -49,6 +49,11 @@
       <attstr name="color" val="0xFFFFFFFF"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
+      <attstr name="bg image" val="data/img/label-background.png"/>
+      <attnum name="bg image padding top" val="1"/>
+      <attnum name="bg image padding bottom" val="2"/>
+      <attnum name="bg image padding left" val="8"/>
+      <attnum name="bg image padding right" val="400"/>
     </section>
 
   </section>
@@ -59,21 +64,27 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Results"/>
       <attnum name="max len" val="40"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="414"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="font" val="medium"/>
+		<attnum name="x" val="300"/>
+		<attnum name="y" val="430"/>
+		<attnum name="width" val="400"/>
+		<attstr name="color" val="0xFFFFFF"/>
+		<attstr name="font" val="medium_t"/>
+		<attstr name="h align" val="left"/>
+		<attstr name="bg image" val="data/img/header-background.png"/>
+		<attnum name="bg image padding top" val="15"/>
+		<attnum name="bg image padding bottom" val="15"/>
+		<attnum name="bg image padding left" val="30"/>
+		<attnum name="bg image padding right" val="15"/>
     </section>
 
     <section name="SubTitle">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="64"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="394"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
+      <attnum name="x" val="300"/>
+      <attnum name="y" val="420"/>
+      <attstr name="h align" val="lef"/>
       <attstr name="font" val="small"/>
+      <attstr name="color" val="0xFFFFFFFF"/>
     </section>
 
     <section name="Header">
@@ -90,20 +101,11 @@
 
     <section name="1">
       <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="335"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="120"/>
-      <attstr name="image" val="data/img/sd-logo.png"/>
-    </section>
-
-    <section name="2">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="192"/>
-      <attnum name="y" val="410"/>
-      <attnum name="width" val="450"/>
-      <attnum name="height" val="20"/>
-      <attstr name="image" val="data/img/head-blindrace.png"/>
+		<attnum name="x" val="-10"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>
 
   </section>

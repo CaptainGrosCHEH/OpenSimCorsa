@@ -35,7 +35,7 @@
 </section>
 
 	<section name="IPAddrEdit">
-		<attstr name="type" val="edit box"/>				
+		<attstr name="type" val="edit box"/>
 		<attstr name="tip" val="IP address of the server to connect to"/>
 		<attnum name="x" val="271"/>
 		<attnum name="y" val="319"/>
@@ -45,7 +45,7 @@
 	</section>
 
 	<section name="PortEdit">
-		<attstr name="type" val="edit box"/>				
+		<attstr name="type" val="edit box"/>
 		<attstr name="tip" val="Server port to connect to"/>
 		<attnum name="x" val="271"/>
 		<attnum name="y" val="289"/>
@@ -144,14 +144,14 @@
 	<section name="3">
 		<attstr name="type" val="static image"/>
 		<attnum name="x" val="-10"/>
-		<attnum name="y" val="335"/>
-		<attnum name="width" val="200"/>
-		<attnum name="height" val="120"/>
-		<attstr name="image" val="data/img/sd-logo.png"/>
+		<attnum name="y" val="375"/>
+		<attnum name="width" val="130"/>
+		<attnum name="height" val="95"/>
+		<attstr name="image" val="data/img/sd-logo-big.png"/>
 	</section>
 	
 	<section name="4">
-		<attstr name="type" val="label"/>								
+		<attstr name="type" val="label"/>
 		<attstr name="text" val="Connect to host"/>
 		<attnum name="x" val="271"/>
 		<attnum name="y" val="404"/>
@@ -161,7 +161,7 @@
 	</section>
 
 	<section name="5">
-		<attstr name="type" val="label"/>								
+		<attstr name="type" val="label"/>
 		<attstr name="text" val="Server IP Address:"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="319"/>
@@ -171,7 +171,7 @@
 		<attstr name="font" val="small_t"/>
 	</section>
 	<section name="6">
-		<attstr name="type" val="label"/>								
+		<attstr name="type" val="label"/>
 		<attstr name="text" val="Server Port:"/>
 		<attnum name="x" val="20"/>
 		<attnum name="y" val="289"/>
