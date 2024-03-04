@@ -98,7 +98,7 @@
 		<attnum name="width" val="195"/>
 		<attnum name="height" val="130"/>
 		<attstr name="image" val="data/img/sd-logo-big.png"/>
-	</section>	
+	</section>
 
 	<section name="2">
 		<attstr name="type" val="background image"/>
@@ -120,6 +120,7 @@
 		<attnum name="bg image padding left" val="30"/>
 		<attnum name="bg image padding right" val="15"/>
 	</section>
+  </section>
 	<section name="music">
 		<attstr name="music file" val="data/music/qualifications.ogg"/>
 	</section>
