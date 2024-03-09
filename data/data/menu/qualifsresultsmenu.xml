@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!--
     file                 : qualifresultsmenu.xml
     created              : 2009
@@ -7,36 +6,26 @@
     web                  : speed-dreams.sourceforge.net
     version              : $Id$
 -->
-
 <!--    This program is free software; you can redistribute it and/or modify  -->
 <!--    it under the terms of the GNU General Public License as published by  -->
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
-
 <!--
 
 	Qualifications results menu
 
 -->
-
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-
 <params name="qualifresultsmenu">
-
   <section name="properties">
-
     <!-- Number of lines in the result table (header excluded) -->
     <attnum name="nMaxResultLines" val="15"/>
-
     <!-- Y coordinate of the top line of the table (header excluded),
          and number of pixels separating the lines -->
     <attnum name="yTopLine" val="320"/>
     <attnum name="yLineShift" val="16"/>
-
   </section>
-
   <section name="template controls">
-
     <!-- Each column of each line of the results table -->
     <section name="Rank">
       <attstr name="type" val="label"/>
@@ -122,11 +111,8 @@
       <attnum name="bg image padding left" val="-5"/>
       <attnum name="bg image padding right" val="9"/>
     </section>
-
   </section>
-
   <section name="dynamic controls">
-
     <section name="Title">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="64"/>
@@ -137,7 +123,6 @@
       <attstr name="color" val="0xFFFFFFFF"/>
       <attstr name="font" val="medium_t"/>
     </section>
-
     <!-- Navigation buttons -->
     <section name="NextPageArrow">
       <attstr name="type" val="image button"/>
@@ -163,30 +148,28 @@
       <attstr name="focused image" val="data/img/arrow-up-focused.png"/>
       <attstr name="pushed image" val="data/img/arrow-up-pushed.png"/>
     </section>
-
     <section name="ContinueButton">
-		<attstr name="type" val="text button"/>
-		<attstr name="show box" val="no"/>
-		<attstr name="text" val="Continue"/>
-		<attstr name="tip" val="Go on with next session of this event, if any"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="500"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="80"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xa6a6a6"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="-2"/>
-		<attnum name="image width" val="100"/>
-		<attnum name="image height" val="30"/>
-		<attstr name="focused image" val="data/img/button-left-focused.png"/>
-		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Continue"/>
+      <attstr name="tip" val="Go on with next session of this event, if any"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="500"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-
-<!--
+    <!--
     <section name="SaveButton">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
@@ -209,40 +192,35 @@
 		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
 -->
-
   </section>
-
   <section name="static controls">
-
     <section name="1">
       <attstr name="type" val="background image"/>
       <attstr name="image" val="data/img/splash-qualifresults.jpg"/>
     </section>
-
     <section name="2">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="375"/>
-		<attnum name="width" val="130"/>
-		<attnum name="height" val="95"/>
-		<attstr name="image" val="data/img/sd-logo-big.png"/>
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="375"/>
+      <attnum name="width" val="130"/>
+      <attnum name="height" val="95"/>
+      <attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>
-
-	<section name="3">
-		<attstr name="type" val="label"/>
-		<attstr name="text" val="Results"/>
-		<attnum name="x" val="300"/>
-		<attnum name="y" val="430"/>
-		<attnum name="width" val="400"/>
-		<attstr name="color" val="0xFFFFFF"/>
-		<attstr name="font" val="medium_t"/>
-		<attstr name="h align" val="left"/>
-		<attstr name="bg image" val="data/img/header-background.png"/>
-		<attnum name="bg image padding top" val="15"/>
-		<attnum name="bg image padding bottom" val="15"/>
-		<attnum name="bg image padding left" val="30"/>
-		<attnum name="bg image padding right" val="15"/>
-	</section>
+    <section name="3">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Results"/>
+      <attnum name="x" val="300"/>
+      <attnum name="y" val="430"/>
+      <attnum name="width" val="400"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium_t"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="bg image" val="data/img/header-background.png"/>
+      <attnum name="bg image padding top" val="15"/>
+      <attnum name="bg image padding bottom" val="15"/>
+      <attnum name="bg image padding left" val="30"/>
+      <attnum name="bg image padding right" val="15"/>
+    </section>
     <!-- Header of the results table -->
     <section name="4">
       <attstr name="type" val="label"/>
@@ -334,11 +312,8 @@
       <attnum name="bg image padding left" val="7"/>
       <attnum name="bg image padding right" val="-3"/>
     </section>
-
   </section>
-
-   <section name="music">
-      <attstr name="music file" val="data/music/qualifications.ogg"/>
-   </section>
-
+  <section name="music">
+    <attstr name="music file" val="data/music/qualifications.ogg"/>
+  </section>
 </params>

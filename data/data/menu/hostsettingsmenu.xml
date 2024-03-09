@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!--
     file                 : hostsettingsmenu.xml
     created              : 2009
@@ -7,36 +6,30 @@
     web                  : speed-dreams.sourceforge.net
     version              : $Id$
 -->
-
 <!--    This program is free software; you can redistribute it and/or modify  -->
 <!--    it under the terms of the GNU General Public License as published by  -->
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
-
 <!-- 
 
 	Host (network server) settings menu
 	
 -->
-
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-
-<params name="hostsettingsmenu">	
-
+<params name="hostsettingsmenu">
   <section name="dynamic controls">
-
     <section name="carcatcombobox">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="330"/>
       <attnum name="width" val="230"/>
       <attnum name="arrows width" val="24"/>
-      <attnum name="arrows height" val="24"/>	  
+      <attnum name="arrows height" val="24"/>
       <attnum name="max len" val="30"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
     </section>
     <section name="carcollidecombobox">
       <attstr name="type" val="combo box"/>
@@ -44,14 +37,13 @@
       <attnum name="y" val="270"/>
       <attnum name="width" val="120"/>
       <attnum name="arrows width" val="24"/>
-      <attnum name="arrows height" val="24"/>	  
+      <attnum name="arrows height" val="24"/>
       <attnum name="max len" val="10"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
     </section>
-
     <section name="hosthumanplayercombobox">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="200"/>
@@ -63,10 +55,9 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
     </section>
-
-      <section name="cancel">
+    <section name="cancel">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Cancel"/>
       <attstr name="tip" val="Cancel Host Settings"/>
@@ -74,13 +65,12 @@
       <attnum name="y" val="40"/>
       <attnum name="width" val="80"/>
       <attstr name="h align" val="center"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="show box" val="no"/>                  
+      <attstr name="show box" val="no"/>
     </section>
-    
     <section name="accept">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Accept"/>
@@ -89,16 +79,14 @@
       <attnum name="y" val="40"/>
       <attnum name="width" val="80"/>
       <attstr name="h align" val="center"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="show box" val="no"/>                  
+      <attstr name="show box" val="no"/>
     </section>
   </section>
-  
   <section name="static controls">
-
     <section name="1">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
@@ -106,17 +94,15 @@
       <attnum name="width" val="200"/>
       <attnum name="height" val="120"/>
       <attstr name="image" val="data/img/sd-logo.png"/>
-    </section>	
-
+    </section>
     <section name="2">
       <attstr name="type" val="background image"/>
       <attstr name="image" val="data/img/splash-networkhostsettings.jpg"/>
     </section>
-
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Class"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="360"/>
       <attstr name="h align" val="left"/>
@@ -125,7 +111,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Collisions"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="300"/>
       <attstr name="h align" val="left"/>
@@ -134,7 +120,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Network Host Settings"/>
-      <attstr name="font" val ="big"/>
+      <attstr name="font" val="big"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="440"/>
       <attstr name="h align" val="left"/>
@@ -143,12 +129,11 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Host Human Player"/>
-      <attstr name="font" val ="medium"/>
+      <attstr name="font" val="medium"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="240"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
   </section>
-
 </params>

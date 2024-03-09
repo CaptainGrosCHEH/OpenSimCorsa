@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <!--
     file                 : carsetupmenu.xml
     created              : March 2020
@@ -7,24 +6,18 @@
     web                  : speed-dreams.sourceforge.net
     version              : $Id: $
 -->
-
 <!--    This program is free software; you can redistribute it and/or modify  -->
 <!--    it under the terms of the GNU General Public License as published by  -->
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
-
 <!-- 
 
     Car setup menu
     
 -->
-
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-
 <params name="carsetupmenu">
-  
   <section name="dynamic controls">
-
     <section name="CarNameLabel">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="48"/>
@@ -35,7 +28,6 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium_t"/>
     </section>
-
     <!-- Item 0 -->
     <section name="Edit0">
       <attstr name="type" val="edit box"/>
@@ -47,7 +39,6 @@
       <attstr name="h align" val="center"/>
       <attstr name="font" val="small"/>
     </section>
-
     <section name="EditButtonMinus0">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
@@ -68,7 +59,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus0">
       <attstr name="type" val="text button"/>
@@ -90,10 +81,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
-
     <section name="Combo0">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -106,9 +95,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label0">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -119,7 +107,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel0">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -130,7 +117,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 1 -->
     <section name="Edit1">
       <attstr name="type" val="edit box"/>
@@ -141,7 +127,6 @@
       <attstr name="h align" val="center"/>
       <attstr name="font" val="small"/>
     </section>
-
     <section name="EditButtonMinus1">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
@@ -162,7 +147,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus1">
       <attstr name="type" val="text button"/>
@@ -184,9 +169,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo1">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -199,9 +183,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label1">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -212,7 +195,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel1">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -223,7 +205,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 2 -->
     <section name="Edit2">
       <attstr name="type" val="edit box"/>
@@ -254,7 +235,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus2">
       <attstr name="type" val="text button"/>
@@ -276,9 +257,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo2">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -291,9 +271,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label2">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -304,7 +283,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel2">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -315,7 +293,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 3 -->
     <section name="Edit3">
       <attstr name="type" val="edit box"/>
@@ -346,7 +323,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus3">
       <attstr name="type" val="text button"/>
@@ -368,9 +345,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo3">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -383,9 +359,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label3">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -396,7 +371,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel3">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -407,7 +381,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 4 -->
     <section name="Edit4">
       <attstr name="type" val="edit box"/>
@@ -438,7 +411,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus4">
       <attstr name="type" val="text button"/>
@@ -460,9 +433,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo4">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -475,9 +447,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label4">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -488,7 +459,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel4">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -499,7 +469,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 5 -->
     <section name="Edit5">
       <attstr name="type" val="edit box"/>
@@ -530,7 +499,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus5">
       <attstr name="type" val="text button"/>
@@ -552,9 +521,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo5">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -567,9 +535,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label5">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -580,7 +547,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel5">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -591,7 +557,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 6 -->
     <section name="Edit6">
       <attstr name="type" val="edit box"/>
@@ -622,7 +587,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus6">
       <attstr name="type" val="text button"/>
@@ -644,9 +609,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo6">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -659,9 +623,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label6">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -672,7 +635,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel6">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -683,7 +645,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 7 -->
     <section name="Edit7">
       <attstr name="type" val="edit box"/>
@@ -714,7 +675,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus7">
       <attstr name="type" val="text button"/>
@@ -736,9 +697,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo7">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -751,9 +711,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label7">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -764,7 +723,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel7">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -775,7 +733,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 8 -->
     <section name="Edit8">
       <attstr name="type" val="edit box"/>
@@ -806,7 +763,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus8">
       <attstr name="type" val="text button"/>
@@ -828,9 +785,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo8">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -843,9 +799,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label8">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -856,7 +811,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel8">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -867,7 +821,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 9 -->
     <section name="Edit9">
       <attstr name="type" val="edit box"/>
@@ -898,7 +851,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus9">
       <attstr name="type" val="text button"/>
@@ -920,9 +873,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo9">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -935,9 +887,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label9">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -948,7 +899,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel9">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -959,7 +909,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 10 -->
     <section name="Edit10">
       <attstr name="type" val="edit box"/>
@@ -990,7 +939,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus10">
       <attstr name="type" val="text button"/>
@@ -1012,9 +961,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo10">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -1027,9 +975,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label10">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -1040,7 +987,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel10">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -1051,7 +997,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Item 11 -->
     <section name="Edit11">
       <attstr name="type" val="edit box"/>
@@ -1082,7 +1027,7 @@
       <attstr name="focused image" val="data/img/icon-delete-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-delete.png"/>
       <attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
     </section>
     <section name="EditButtonPlus11">
       <attstr name="type" val="text button"/>
@@ -1104,9 +1049,8 @@
       <attstr name="focused image" val="data/img/icon-new-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-new.png"/>
       <attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
-      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/> 
+      <attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
     </section>
-
     <section name="Combo11">
       <attstr name="type" val="combo box"/>
       <attnum name="x" val="236"/>
@@ -1119,9 +1063,8 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="focused color" val="0xFFCC00"/>
       <attstr name="pushed color" val="0xFFCC00"/>
-      <attstr name="font" val ="small"/>
+      <attstr name="font" val="small"/>
     </section>
-
     <section name="Label11">
       <attstr name="type" val="label"/>
       <attnum name="x" val="60"/>
@@ -1132,7 +1075,6 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <section name="DefaultLabel11">
       <attstr name="type" val="label"/>
       <attnum name="x" val="415"/>
@@ -1143,153 +1085,140 @@
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
     </section>
-
     <!-- Buttons -->
     <section name="PreviousButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Previous"/>
       <attstr name="tip" val="Previous setup page"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="100"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="80"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xa6a6a6"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="-2"/>
-		<attnum name="image width" val="100"/>
-		<attnum name="image height" val="30"/>
-		<attstr name="focused image" val="data/img/button-left-focused.png"/>
-		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="100"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-
     <section name="CancelButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
       <attstr name="tip" val="Cancel changes"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="400"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="80"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xa6a6a6"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="-2"/>
-		<attnum name="image width" val="100"/>
-		<attnum name="image height" val="30"/>
-		<attstr name="focused image" val="data/img/button-left-focused.png"/>
-		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>   
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="400"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-
     <section name="ResetButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Reset"/>
       <attstr name="tip" val="Reset to default"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="300"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="80"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xa6a6a6"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="-2"/>
-		<attnum name="image width" val="100"/>
-		<attnum name="image height" val="30"/>
-		<attstr name="focused image" val="data/img/button-left-focused.png"/>
-		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="300"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-
     <section name="ApplyButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
       <attstr name="tip" val="Accept and save changes"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="500"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="80"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xa6a6a6"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="-2"/>
-		<attnum name="image width" val="100"/>
-		<attnum name="image height" val="30"/>
-		<attstr name="focused image" val="data/img/button-left-focused.png"/>
-		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>   
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="500"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-
     <section name="NextButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
       <attstr name="tip" val="Next setup page"/>
-		<attstr name="h align" val="left"/>
-		<attnum name="x" val="200"/>
-		<attnum name="y" val="44"/>
-		<attnum name="width" val="80"/>
-		<attstr name="font" val="medium"/>
-		<attstr name="color" val="0xa6a6a6"/>
-		<attstr name="focused color" val="0xFFFFFF"/>
-		<attstr name="pushed color" val="0xFFFFFF"/>
-		<attnum name="image x" val="-10"/>
-		<attnum name="image y" val="-2"/>
-		<attnum name="image width" val="100"/>
-		<attnum name="image height" val="30"/>
-		<attstr name="focused image" val="data/img/button-left-focused.png"/>
-		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>  
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="200"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-
-
   </section>
-
   <section name="static controls">
-
     <section name="1">
       <attstr name="type" val="background image"/>
       <attstr name="image" val="data/img/splash-setup.jpg"/>
-    </section>  
-
-      <section name="2">
-            <attstr name="type" val="label"/>
-            <attstr name="text" val="Car setup"/>
-            <attnum name="x" val="300"/>
-            <attnum name="y" val="430"/>
-            <attnum name="width" val="400"/>
-            <attstr name="color" val="0xFFFFFF"/>
-            <attstr name="font" val="medium_t"/>
-            <attstr name="h align" val="left"/>
-            <attstr name="bg image" val="data/img/header-background.png"/>
-            <attnum name="bg image padding top" val="15"/>
-            <attnum name="bg image padding bottom" val="15"/>
-            <attnum name="bg image padding left" val="30"/>
-            <attnum name="bg image padding right" val="15"/>
-      </section>
-
-    <section name="3">
-		<attstr name="type" val="static image"/>
-		<attnum name="x" val="-10"/>
-		<attnum name="y" val="375"/>
-		<attnum name="width" val="130"/>
-		<attnum name="height" val="95"/>
-		<attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>
-
+    <section name="2">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="Car setup"/>
+      <attnum name="x" val="300"/>
+      <attnum name="y" val="430"/>
+      <attnum name="width" val="400"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium_t"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="bg image" val="data/img/header-background.png"/>
+      <attnum name="bg image padding top" val="15"/>
+      <attnum name="bg image padding bottom" val="15"/>
+      <attnum name="bg image padding left" val="30"/>
+      <attnum name="bg image padding right" val="15"/>
+    </section>
+    <section name="3">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="375"/>
+      <attnum name="width" val="130"/>
+      <attnum name="height" val="95"/>
+      <attstr name="image" val="data/img/sd-logo-big.png"/>
+    </section>
   </section>
-
 </params>
