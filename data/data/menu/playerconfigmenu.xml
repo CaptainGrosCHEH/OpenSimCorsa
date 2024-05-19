@@ -24,12 +24,54 @@
       <attstr name="tip" val="Enter your driver name"/>
       <attnum name="max len" val="16"/>
       <attnum name="x" val="270"/>
-      <attnum name="y" val="349"/>
+      <attnum name="y" val="379"/>
       <attnum name="width" val="130"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
     </section>
+	<!-- nationality chooser left/right buttons -->
+	<section name="nationleftarrow">
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="24"/>
+	  <attnum name="height" val="24"/>
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="265"/>
+	  <attnum name="y" val="346"/>
+	  <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
+	  <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
+	</section>
+	<section name="nationrightarrow">
+	  <attstr name="type" val="image button"/>
+	  <attnum name="width" val="24"/>
+	  <attnum name="height" val="24"/>
+	  <attstr name="tip" val=""/>
+	  <attnum name="x" val="380"/>
+	  <attnum name="y" val="346"/>
+	  <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
+	  <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
+	  <attstr name="focused image" val="data/img/arrowright-focused.png"/>
+	  <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
+	</section>
+	<!-- nationality showing ( XX ) -->
+	<section name="nationtext">
+	  <attstr name="type" val="label"/>
+	  <attstr name="tip" val="Choose your nationality"/>
+	  <attnum name="max len" val="15"/>
+	  <attnum name="x" val="290"/>
+	  <attnum name="y" val="350"/>
+      <attnum name="width" val="90"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="bg image" val="data/img/label-background.png"/>
+      <attnum name="bg image padding top" val="4"/>
+      <attnum name="bg image padding bottom" val="4"/>
+      <attnum name="bg image padding left" val="1"/>
+      <attnum name="bg image padding right" val="0"/>
+	</section>
     <!-- Skill level chooser left/right buttons -->
     <section name="skillleftarrow">
       <attstr name="type" val="image button"/>
@@ -37,7 +79,7 @@
       <attnum name="height" val="24"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="320"/>
+      <attnum name="y" val="316"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
       <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
@@ -49,7 +91,7 @@
       <attnum name="height" val="24"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="320"/>
+      <attnum name="y" val="316"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
       <attstr name="focused image" val="data/img/arrowright-focused.png"/>
@@ -61,7 +103,7 @@
       <attstr name="tip" val="Setup your driving skill level"/>
       <attnum name="max len" val="12"/>
       <attnum name="x" val="290"/>
-      <attnum name="y" val="324"/>
+      <attnum name="y" val="320"/>
       <attnum name="width" val="90"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -72,14 +114,14 @@
       <attnum name="bg image padding left" val="1"/>
       <attnum name="bg image padding right" val="0"/>
     </section>
-    <!-- Gear shifting mode chooser left/right buttons -->
+	<!-- Gear shifting mode chooser left/right buttons -->
     <section name="gearleftarrow">
       <attstr name="type" val="image button"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="24"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="290"/>
+      <attnum name="y" val="286"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
       <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
@@ -91,7 +133,7 @@
       <attnum name="height" val="24"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="290"/>
+      <attnum name="y" val="286"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
       <attstr name="focused image" val="data/img/arrowright-focused.png"/>
@@ -103,7 +145,7 @@
       <attstr name="tip" val="Choose your gear shifting mode"/>
       <attnum name="max len" val="12"/>
       <attnum name="x" val="290"/>
-      <attnum name="y" val="294"/>
+      <attnum name="y" val="290"/>
       <attnum name="width" val="90"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -119,7 +161,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Auto reverse:"/>
       <attnum name="x" val="60"/>
-      <attnum name="y" val="264"/>
+      <attnum name="y" val="262"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="175"/>
@@ -137,7 +179,7 @@
       <attnum name="height" val="24"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="260"/>
+      <attnum name="y" val="256"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
       <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
@@ -149,7 +191,7 @@
       <attnum name="height" val="24"/>
       <attstr name="tip" val=""/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="260"/>
+      <attnum name="y" val="256"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
       <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
       <attstr name="focused image" val="data/img/arrowright-focused.png"/>
@@ -161,7 +203,7 @@
       <attstr name="tip" val="Toggle inverted throttle / brake and auto-reverse shifting when stopped"/>
       <attnum name="max len" val="12"/>
       <attnum name="x" val="290"/>
-      <attnum name="y" val="264"/>
+      <attnum name="y" val="260"/>
       <attnum name="width" val="90"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -365,8 +407,8 @@
       <attstr name="type" val="check box"/>
       <attstr name="text" val=""/>
       <attstr name="tip" val="Check to enable webServer features"/>
-      <attnum name="x" val="270"/>
-      <attnum name="y" val="170"/>
+      <attnum name="x" val="267"/>
+      <attnum name="y" val="168"/>
       <attnum name="image width" val="24"/>
       <attnum name="image height" val="24"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -393,7 +435,7 @@
       <attstr name="text" val="Name:"/>
       <attstr name="tip" val="Enter your driver name"/>
       <attnum name="x" val="60"/>
-      <attnum name="y" val="352"/>
+      <attnum name="y" val="382"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="175"/>
@@ -404,7 +446,22 @@
       <attnum name="bg image padding left" val="0"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="4">
+	<section name="4">
+	  <attstr name="type" val="label"/>
+	  <attstr name="text" val="Nationality:"/>
+	  <attnum name="x" val="60"/>
+	  <attnum name="y" val="352"/>
+	  <attstr name="color" val="0xa6a6a6"/>
+	  <attstr name="h align" val="right"/>
+	  <attnum name="width" val="175"/>
+	  <attstr name="font" val="small_t"/>
+	  <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
+	  <attnum name="bg image padding top" val="6"/>
+	  <attnum name="bg image padding bottom" val="6"/>
+	  <attnum name="bg image padding left" val="0"/>
+	  <attnum name="bg image padding right" val="30"/>
+	</section>
+	<section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Skill level:"/>
       <attnum name="x" val="60"/>
@@ -419,7 +476,7 @@
       <attnum name="bg image padding left" val="0"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="5">
+    <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Gear change:"/>
       <attnum name="x" val="60"/>
@@ -434,7 +491,7 @@
       <attnum name="bg image padding left" val="0"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="6">
+    <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Racing number:"/>
       <attstr name="tip" val="Your preferred racing number (for the number plate on the car ; 0 = auto)"/>
@@ -450,7 +507,7 @@
       <attnum name="bg image padding left" val="0"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="7">
+    <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pit stops:"/>
       <attstr name="tip" val="Number of scheduled pit-stops (for optimized refueling ; 0 = auto)"/>
@@ -467,7 +524,7 @@
       <attnum name="bg image padding right" val="30"/>
     </section>
     <!-- player selection start -->
-    <section name="8">
+    <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Available players:"/>
       <attnum name="x" val="450"/>
@@ -488,7 +545,7 @@
 		</section>
 -->
     <!-- screen header label -->
-    <section name="9">
+    <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Player configuration"/>
       <attnum name="x" val="300"/>
@@ -503,7 +560,7 @@
       <attnum name="bg image padding left" val="30"/>
       <attnum name="bg image padding right" val="15"/>
     </section>
-    <section name="10">
+    <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer Enable:"/>
       <attnum name="x" val="60"/>
@@ -518,7 +575,7 @@
       <attnum name="bg image padding left" val="0"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="11">
+    <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer Username:"/>
       <attnum name="x" val="60"/>
@@ -533,7 +590,7 @@
       <attnum name="bg image padding left" val="0"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="12">
+    <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer password:"/>
       <attnum name="x" val="60"/>
