@@ -128,13 +128,13 @@
       <attstr name="h align" val="center"/>
       <attstr name="font" val="medium"/>
     </section>
-    <!--
+
 	<section name="MaxRefreshRateCombo">
 		<attstr name="type" val="combo box"/>
 		<attnum name="max len" val="4"/>
 		<attstr name="tip" val="Select your max. refresh rate"/>
-		<attnum name="x" val="320"/>
-		<attnum name="y" val="158"/>
+		<attnum name="x" val="270"/>
+		<attnum name="y" val="228"/>
 		<attnum name="width" val="220"/>
 		<attnum name="arrows width" val="24"/>
 		<attnum name="arrows height" val="24"/>	  
@@ -142,7 +142,7 @@
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>
 	</section>
--->
+
     <section name="CancelButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
