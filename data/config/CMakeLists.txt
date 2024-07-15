@@ -1,7 +1,7 @@
 INCLUDE(../../cmake/macros.cmake)
 
 # User settings.
-SET(_CONFIG_USER_FILES logging.xml raceengine.xml screen.xml graph.xml sound.xml osghudconfig.xml)
+SET(_CONFIG_USER_FILES logging.xml raceengine.xml screen.xml graph.xml sound.xml osghudconfig.xml downloadservers.xml)
 
 IF(OPTION_WEBSERVER)
    SET(_CONFIG_USER_FILES ${_CONFIG_USER_FILES} webserver.xml)
@@ -12,7 +12,7 @@ ENDIF(OPTION_WEBSERVER)
 #ENDIF(OPTION_CLIENT_SERVER)
 
 # User settings.
-   SD_INSTALL_FILES(DATA config USER config FILES ${_CONFIG_USER_FILES}) 
+   SD_INSTALL_FILES(DATA config USER config FILES ${_CONFIG_USER_FILES})
 
 
 # Other config files.
