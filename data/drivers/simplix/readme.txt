@@ -22,5 +22,3 @@ The parameter skill in "simplix private" can be set to
  values up to 10.0 (make car drive slower).
 
 The individual skilling isn't needed here, the trb1 carset is balanced!
-
-

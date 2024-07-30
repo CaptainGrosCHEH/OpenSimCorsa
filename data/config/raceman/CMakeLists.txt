@@ -23,4 +23,3 @@ SD_INSTALL_FILES(DATA config/raceman/extra USER config/raceman/extra
 
 # Fictive = no-output target, for having source files available in IDEs.
 ADD_CUSTOM_TARGET(raceman SOURCES ${_RACE_FILES} ${_EXTRA_FILES})
-

@@ -11,4 +11,3 @@ SD_INSTALL_FILES(DATA cars/categories
 #  manually install cars from these categories).
 SD_INSTALL_FILES(DATA cars/categories
                  FILES 22MP1.xml 86MP1.xml Fun-Racer.xml LS-GT1v41.xml LS-P1.xml LS-P2.xml MP10.xml Nascar.xml Raid-T1.xml References.xml Stock.xml TA50.xml)
-

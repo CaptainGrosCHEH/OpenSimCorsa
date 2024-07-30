@@ -238,5 +238,3 @@ If you want to release your fonts under the OFL, you only need to do the followi
 7.6  If you wish, you can use the OFL Graphics on your web page.
 
 That's all. If you have any more questions please get in touch with us.
-
-

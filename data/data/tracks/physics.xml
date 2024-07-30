@@ -20,4 +20,3 @@
     <attnum name="friction wet dry ratio" min="0" max="1" val="0.65"/>
   </section>
 </params>
-
