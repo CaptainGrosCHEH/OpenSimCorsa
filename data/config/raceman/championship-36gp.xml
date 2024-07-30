@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file        : championship-36gp.xml
     version     : $Id$
 -->
@@ -177,10 +177,10 @@
       <section name="15">
         <attnum name="points" val="1"/>
       </section>
-      
+
       <section name="16">
         <attnum name="points" val="1"/>
-      </section>  
+      </section>
     </section>
 
   </section>

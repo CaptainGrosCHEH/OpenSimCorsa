@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file        : singleevent-ls-gt1.xml
     version     : $Id: singleevent-mp5.xml 3931 2011-09-24 19:17:11Z pouillot $
 -->
@@ -68,7 +68,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="scarce clouds"/>
-    <attstr name="weather" val="config"/>   
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Free Practice">
@@ -209,7 +209,7 @@
 
       <section name="6">
         <attnum name="points" val="1"/>
-      </section>   
+      </section>
     </section>
 
   </section>
@@ -297,7 +297,7 @@
 
       <section name="10">
         <attnum name="points" val="1"/>
-      </section>    
+      </section>
     </section>
 
   </section>

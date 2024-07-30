@@ -757,7 +757,7 @@
       </section>
 
     </section>
-    
+
     <section name="rpmWidget">
       <attnum name="enabled" val="1"/>
       <section name="rpm-off">
@@ -827,7 +827,7 @@
         <attnum name="position-horizontalModifier" val="200"/>
         <attnum name="position-verticalModifier" val="-25"/>
       </section>
-      
+
       <section name="light5-off">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
@@ -864,7 +864,7 @@
         <attnum name="position-horizontalModifier" val="-260"/>
         <attnum name="position-verticalModifier" val="-25"/>
       </section>
-      
+
       <section name="light9-off">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/led-grey.png"/>
@@ -1347,7 +1347,7 @@
         <attnum name="position-verticalModifier" val="-20"/>
         <attnum name="position-horizontalModifier" val="-320"/>
       </section>
-      
+
       <section name="trackdata-weathericon-sunny">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/weather-sunny.png"/>
@@ -1413,7 +1413,7 @@
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Time"/>
       </section>
-      
+
       <section name="trackdata-airtemp-data">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -2054,7 +2054,7 @@
         <attstr name="text" val="S"/>
       </section>
 
-      
+
       <!-- the brakes section has been commented out both here and in the code since the current phisics implementation is too unrealistic for this part of the hud to be useful-->
       <!-- but please leave this here for when it will be made better in the future-->
       <!-- brakes -->

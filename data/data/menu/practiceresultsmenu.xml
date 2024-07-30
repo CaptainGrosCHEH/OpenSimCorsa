@@ -10,10 +10,10 @@
 <!--	it under the terms of the GNU General Public License as published by  -->
 <!--	the Free Software Foundation; either version 2 of the License, or	 -->
 <!--	(at your option) any later version.								   -->
-<!-- 
+<!--
 
 	Practice results menu
-	
+
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="practiceresultsmenu">
@@ -200,7 +200,7 @@
       <attstr name="enabled image" val="data/img/button-left.png"/>
       <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
-    <!-- 
+    <!--
 	<section name="SaveButton">
 		<attstr name="type" val="text button"/>
 		<attstr name="show box" val="no"/>
@@ -220,7 +220,7 @@
 		<attnum name="image height" val="16"/>
 		<attstr name="focused image" val="data/img/button-left-focused.png"/>
 		<attstr name="enabled image" val="data/img/button-left.png"/>
-		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>    
+		<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
 	</section>
 -->
   </section>

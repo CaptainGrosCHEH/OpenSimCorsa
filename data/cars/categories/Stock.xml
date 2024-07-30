@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- 
+<!--
     file                 : stock.xml
     created              : Sat Mar 18 22:59:09 CET 2000
-    copyright            : (C) 2000 by Eric Espie                         
-    email                : torcs@free.fr   
-    version              : $Id: Nascar.xml 5284 2013-03-10 10:49:04Z pouillot $                                  
+    copyright            : (C) 2000 by Eric Espie
+    email                : torcs@free.fr
+    version              : $Id: Nascar.xml 5284 2013-03-10 10:49:04Z pouillot $
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->

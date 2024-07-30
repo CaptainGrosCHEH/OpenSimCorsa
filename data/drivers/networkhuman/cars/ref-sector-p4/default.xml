@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
-<!-- 
+<!--
 	 file                 : default.xml
 	 created              : Sun Jan 24 10:30:00 CET 2013
 	 copyright            : (C) 2013 Wolf-Dieter Beelitz
 	 email                : wdbee@users.sourceforge.net
 	 version              : 1.00.003
 
-	This is the default setup for a human driver 
+	This is the default setup for a human driver
 	of the reference car ref-sector-p4.xml.
 
 	It is allowed to use the parameters here to fit individual needs
@@ -16,7 +16,7 @@
 	Suspension settings done to be used as default setup
 		for robots and human drivers
 	Brake correction factor set for use with simuV4
-	Parameter range increased for 
+	Parameter range increased for
 		"steer lock" and "max steer speed"
 		to allow use of different controls for human players
 

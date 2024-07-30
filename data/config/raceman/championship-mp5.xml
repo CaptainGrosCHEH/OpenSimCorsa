@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file        : championship-mp5.xml
     version     : $Id$
 -->
@@ -187,7 +187,7 @@
 
       <section name="15">
         <attnum name="points" val="2"/>
-      </section>      
+      </section>
     </section>
 
   </section>
@@ -271,7 +271,7 @@
 
       <section name="15">
         <attnum name="points" val="2"/>
-      </section>      
+      </section>
     </section>
 
   </section>
@@ -355,7 +355,7 @@
 
       <section name="15">
         <attnum name="points" val="2"/>
-      </section>      
+      </section>
     </section>
 
   </section>

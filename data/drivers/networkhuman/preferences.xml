@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file                 : preferences.xml
     created              : Mon Apr 10 18:04:38 CEST 2000
-    copyright            : (C) 2000 by Eric Espie                         
-    email                : torcs@free.fr   
+    copyright            : (C) 2000 by Eric Espie
+    email                : torcs@free.fr
     version              : $Id$
 -->
 
@@ -28,7 +28,7 @@
         <attstr name="transmission" in="auto,sequential,grid" val="auto"/>
         <attstr name="auto reverse" in="yes,no" val="yes"/>
         <attstr name="ABS on" in="yes,no" val="yes"/>
-        <attstr name="ASR on" in="yes,no" val="yes"/>        
+        <attstr name="ASR on" in="yes,no" val="yes"/>
         <attnum name="programmed pit stops" val="0"/>
         <attnum name="steer sensitivity" val="0.6"/>
         <attnum name="steer dead zone" val="0.0"/>
@@ -151,7 +151,7 @@
     <attstr name="ebrake cmd" val="Space"/>
     <attnum name="ebrake min" val="0"/>
     <attnum name="ebrake max" val="0"/>
- 
+
     <attstr name="ASR cmd" val="t"/>
     <attstr name="ABS cmd" val="a"/>
     <attstr name="Light1 cmd" val="l"/>
@@ -163,7 +163,7 @@
     <attstr name="right glance" val="MOUSE_RIGHT_BTN"/>
     <attnum name="right glance min" val="0.1"/>
     <attnum name="right glance max" val="1"/>
-    
+
    </section>
 
   <!-- The default values for an 'analog joystick' profile -->

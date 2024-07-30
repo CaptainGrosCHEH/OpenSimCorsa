@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file        : singleevent-36gp.xml
     version     : $Id: singleevent-mp5.xml 3931 2011-09-24 19:17:11Z pouillot $
 -->
@@ -157,10 +157,10 @@
       <section name="15">
         <attnum name="points" val="1"/>
       </section>
-      
+
       <section name="16">
         <attnum name="points" val="1"/>
-      </section>  
+      </section>
     </section>
 
   </section>

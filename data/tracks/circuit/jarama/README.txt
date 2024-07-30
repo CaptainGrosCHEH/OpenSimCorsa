@@ -4,7 +4,7 @@ Copyright © 2023 L. Vergara (leillo1975)
 
 Created using sd2-trackeditor, by Robert Reif (IOBYTE)
 
-Some textures have been taken and modified from other Speed Dreams tracks under Free Art license. 
+Some textures have been taken and modified from other Speed Dreams tracks under Free Art license.
 You are completely free to copy, modify and improve this track, as long as you mention the original source.
 
 Copyleft: this work of art is free, you can redistribute

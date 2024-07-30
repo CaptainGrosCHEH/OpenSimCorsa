@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file                 : viper-gts-r.xml
     created              : Sat Mar  3 18:46:37 CET 2001
-    copyright            : (C) 2001 by Eric Espié                         
-    email                : Eric.Espie@torcs.org   
-    version              : $Id$                                  
+    copyright            : (C) 2001 by Eric Espié
+    email                : Eric.Espie@torcs.org
+    version              : $Id$
 -->
 
 <!--    This program is free software; you can redistribute it and/or modify  -->
@@ -19,7 +19,7 @@
 	<section name="Front Wing">
 		<attnum name="angle" unit="deg" min="0" max="12" val="12"/>
 	</section>
-	
+
 	<section name="Rear Wing">
 		<attnum name="angle" unit="deg" min="0" max="18" val="16"/>
 	</section>
@@ -31,7 +31,7 @@
 	<section name="Rear Right Suspension">
 		<attnum name="bellcrank" min="0.1" max="5" val="1.25"/>
 	</section>
-	
+
 </params>
 
 

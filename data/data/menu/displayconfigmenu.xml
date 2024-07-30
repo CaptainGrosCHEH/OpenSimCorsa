@@ -10,10 +10,10 @@
 <!--    it under the terms of the GNU General Public License as published by  -->
 <!--    the Free Software Foundation; either version 2 of the License, or     -->
 <!--    (at your option) any later version.                                   -->
-<!-- 
+<!--
 
 	Display (game screen / window) settings menu
-	
+
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="displayconfigmenu">
@@ -137,7 +137,7 @@
 		<attnum name="y" val="228"/>
 		<attnum name="width" val="220"/>
 		<attnum name="arrows width" val="24"/>
-		<attnum name="arrows height" val="24"/>	  
+		<attnum name="arrows height" val="24"/>
 		<attstr name="color" val="0xFFFFFF"/>
 		<attstr name="focused color" val="0xFFFFFF"/>
 		<attstr name="font" val="medium"/>

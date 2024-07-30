@@ -232,12 +232,12 @@
 
 <section name="Front Differential">
     <attstr name="type" in="NONE,SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD,ELECTRONIC LSD" val="NONE" />
-                         
+
 </section>
 
 <section name="Central Differential" >
     <attstr name="type" in="NONE, SPOOL; VISCOUS COUPLER" val="NONE" />
-                    
+
 </section>
 
 <section name="Rear Differential">
@@ -245,7 +245,7 @@
     <attnum name="inertia" unit="kg.m2" val="0.0488" />
     <attnum name="ratio" val="3.62" min="3.62" max="3.62" />
     <attnum name="efficiency" val="0.933" />
-             
+
 </section>
 
 <section name="Front Right Wheel">

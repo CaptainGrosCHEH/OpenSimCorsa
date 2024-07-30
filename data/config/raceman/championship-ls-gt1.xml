@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
+<!--
     file        : championship-ls-gt1.xml
     version     : $Id$
 -->
@@ -254,7 +254,7 @@
 
       <section name="6">
         <attnum name="points" val="1"/>
-      </section>   
+      </section>
     </section>
 
   </section>
@@ -342,7 +342,7 @@
 
       <section name="10">
         <attnum name="points" val="1"/>
-      </section>    
+      </section>
     </section>
 
   </section>

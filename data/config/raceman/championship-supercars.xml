@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- 
+<!--
     file        : championship-supercars.xml
     created     : 2008
     copyright   : (C) 2008 by Xavier Bertaux
-    web         : www.speed-dreams.org   
+    web         : www.speed-dreams.org
     version     : $Id$
 -->
 
@@ -59,32 +59,32 @@
       <attstr name="name" val="charmey"/>
       <attstr name="category" val="road"/>
     </section>
-		
+
     <section name="7">
       <attstr name="name" val="allondaz"/>
       <attstr name="category" val="road"/>
     </section>
-			
+
     <section name="8">
       <attstr name="name" val="alicante"/>
       <attstr name="category" val="road"/>
     </section>
-					
+
     <section name="9">
       <attstr name="name" val="spring"/>
       <attstr name="category" val="road"/>
     </section>
-					
+
     <section name="10">
       <attstr name="name" val="ruudskogen"/>
       <attstr name="category" val="circuit"/>
     </section>
-					
+
     <section name="11">
       <attstr name="name" val="auriac"/>
       <attstr name="category" val="road"/>
     </section>
-					
+
     <section name="12">
       <attstr name="name" val="inuksuk"/>
       <attstr name="category" val="road"/>
@@ -399,7 +399,7 @@
           <attstr name="type" val="time of day"/>
         </section>
       </section>
-    </section>    
+    </section>
   </section>
 
 </params>
