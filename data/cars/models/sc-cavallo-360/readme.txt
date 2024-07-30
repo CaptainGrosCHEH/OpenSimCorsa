@@ -1,4 +1,4 @@
-﻿Supercar Cavallo 360 model
+Supercar Cavallo 360 model
 --
 Copyright © 2002 Eric Espie, Jean-Christophe Durieu
 Copyright © 2006 Bernhard Wymann
