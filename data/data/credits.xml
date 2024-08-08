@@ -85,13 +85,7 @@
           <attstr name="role" val="Artist, Car tuner"/>
           <attstr name="web" val="https://twitter.com/racingheartgt"/>
         </section>
-	<section name="6">
-          <attstr name="name" val="Joe Thompson"/>
-          <attstr name="contribs" val="Tests, Release management, SF.net admin"/>
-          <attstr name="role" val="Developer, Moderator"/>
-          <attstr name="web" val="https://www.speed-dreams.net"/>
-        </section>
-	<section name="7">
+        <section name="7">
           <attstr name="name" val="Julien Schaffo"/>
           <attstr name="contribs" val="3D Modeler, cars setups"/>
           <attstr name="role" val="Developer, Moderator"/>
