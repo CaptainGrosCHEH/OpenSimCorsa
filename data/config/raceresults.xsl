@@ -5,7 +5,6 @@
     created              : Thu Mar 19 22:00:00 CEST 2009
     copyright            : (C) 2009 by Eugen Treise
     web                  : speed-dreams.sourceforge.net
-    version              : $Id$
 -->
 
 <!-- This xsl file was made to format results-*.xml files, -->
