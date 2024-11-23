@@ -29,7 +29,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Practice"/>
-      <attstr name="tip" val="A free practice session for one player on one track333"/>
+      <attstr name="tip" val="A free practice session for one player on one track"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="355"/>
       <attnum name="width" val="320"/>
