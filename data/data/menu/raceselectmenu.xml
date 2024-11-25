@@ -156,39 +156,6 @@
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
     </section>
-    <section name="CareerButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Career"/>
-      <attstr name="tip" val="The whole life-time career of a racer"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="260"/>
-      <attnum name="y" val="154"/>
-      <attnum name="width" val="320"/>
-      <attstr name="font" val="big"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-48"/>
-      <attnum name="image y" val="0"/>
-      <attnum name="image width" val="320"/>
-      <attnum name="image height" val="33"/>
-      <attstr name="focused image" val="data/img/bg-button-big-focused-last.png"/>
-      <attstr name="pushed image" val="data/img/bg-button-big-pushed-last.png"/>
-    </section>
-    <section name="CareerCombo">
-      <attstr name="type" val="combo box"/>
-      <attnum name="max len" val="20"/>
-      <attstr name="tip" val="Select the career mode variant"/>
-      <attnum name="x" val="290"/>
-      <attnum name="y" val="134"/>
-      <attnum name="width" val="200"/>
-      <attnum name="arrows width" val="24"/>
-      <attnum name="arrows height" val="24"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
     <section name="OnlineButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
