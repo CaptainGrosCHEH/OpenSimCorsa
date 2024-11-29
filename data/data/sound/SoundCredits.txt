@@ -1,0 +1,27 @@
+v8_formula/v8_formula2.wav:
+CC0, based on a fly-by of a Japanese GT V8 race car
+https://freesound.org/people/Heigh-hoo/sounds/128611/
+
+v10_raw.wav:
+CC0, based on a distant fly-by of a German V10-powered sports car
+https://freesound.org/people/kevp888/sounds/649889/
+
+v8-ears68.wav:
+CC0, based on a sampling from Australian muscle cars
+https://freesound.org/people/Ears68/sounds/260445/
+
+v8-cr4sht3st.wav:
+CC0, based on a sample of a old American V8 engine revving
+https://freesound.org/people/cr4sht3st/sounds/157144/
+
+v12-raw/v12-smooth/v12-smooth2.wav:
+CC0, based on a capture from various V12 Italian supercars
+https://freesound.org/people/cheesepuff/sounds/112075/
+
+v6-raw:
+CC-BY, sampled and edited from Buildinup6's channel
+https://www.youtube.com/watch?v=XhSwlhMB6os
+
+rotary2.wav:
+CC-BY, sampled and edited from video of rotary rally car by Vitmin
+https://www.youtube.com/watch?v=1U7KhRiMTQM
