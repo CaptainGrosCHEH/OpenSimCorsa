@@ -34,7 +34,7 @@
       <attnum name="x" val="40"/>
       <attnum name="y" val="85"/>
       <attnum name="width" val="160"/>
-      <attnum name="height" val="220"/>
+      <attnum name="height" val="180"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="selected color" val="0xFFCC00"/>
@@ -155,6 +155,19 @@
       <attnum name="width" val="130"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="small"/>
+    </section>
+    <section name="cartypecb">
+      <attstr name="type" val="combo box"/>
+      <attnum name="max len" val="20"/>
+      <attstr name="tip" val="Select car model"/>
+      <attnum name="x" val="35"/>
+      <attnum name="y" val="280"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>
+      <attnum name="width" val="170"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="font" val="small"/>
     </section>
     <!-- Comp buttons -->
@@ -336,6 +349,64 @@
       <attstr name="focused image" val="data/img/button-left-focused.png"/>
       <attstr name="enabled image" val="data/img/button-left.png"/>
       <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+    </section>
+    <!-- Generate button -->
+    <section name="generatebutton">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Generate"/>
+      <attstr name="tip" val="Generate a random driver using the selected driver type, car category and car model"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="120"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="90"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="100"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+    </section>
+    <!-- Delete button -->
+    <section name="deletebutton">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Delete"/>
+      <attstr name="tip" val="Delete the selected driver"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="80"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="90"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+    </section>
+    <!-- Number of drivers to generate -->
+    <section name="numdrivergen">
+      <attstr name="type" val="combo box"/>
+      <attnum name="max len" val="2"/>
+      <attstr name="tip" val="Select number of drivers to be generated"/>
+      <attnum name="x" val="210"/>
+      <attnum name="y" val="44"/>
+      <attnum name="arrows width" val="24"/>
+      <attnum name="arrows height" val="24"/>
+      <attnum name="width" val="80"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="font" val="small"/>
     </section>
   </section>
   <section name="static controls">
