@@ -33,6 +33,8 @@ config/raceman/singleevent-mp5.xml
 config/raceman/singleevent-mpa1.xml
 config/raceman/extra/skill.xml
 drivers/human/car.xml
+drivers/human/human.xml
 drivers/human/preferences.xml
 drivers/networkhuman/car.xml
+drivers/networkhuman/networkhuman.xml
 drivers/networkhuman/preferences.xml
