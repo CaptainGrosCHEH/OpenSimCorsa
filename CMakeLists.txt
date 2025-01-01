@@ -34,4 +34,3 @@ install(FILES
 )
 
 add_subdirectory(data)
-install(FILES user-files DESTINATION ${datadir})
