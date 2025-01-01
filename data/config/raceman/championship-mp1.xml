@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="MP1 Championship" version="1.03">
+<params name="MP1 Championship" version="1.04">
   <section name="Header">
     <attstr name="name" val="MP1 Championship"/>
     <attstr name="type" val="Championship"/>
@@ -131,7 +131,7 @@
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
     <attstr name="season" val="now" />
-    <attstr name="weather" val="real"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Free Practice">

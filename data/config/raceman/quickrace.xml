@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../params.dtd">
 
-<params name="Quick Race" version="1.25">
+<params name="Quick Race" version="1.26">
 
     <section name="Header">
       <attstr name="name" val="Quick Race"/>
@@ -52,7 +52,7 @@
       <attstr name="clouds" val="scarce clouds"/>
       <attstr name="time of day" val="afternoon"/>
       <attstr name="season" val="now" />
-      <attstr name="weather" val="real"/>
+      <attstr name="weather" val="config"/>
 
       <section name="Starting Grid">
         <attnum name="rows" val="2"/>

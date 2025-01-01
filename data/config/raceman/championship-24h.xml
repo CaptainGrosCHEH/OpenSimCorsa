@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="24H Championship" version="1.06">
+<params name="24H Championship" version="1.07">
 
   <section name="Header">
     <attstr name="name" val="24H Championship"/>
@@ -71,7 +71,7 @@
   <section name="All Sessions">
     <attstr name="rain" val="random"/>
     <attstr name="clouds" val="random"/>
-    <attstr name="weather" val="real"/>
+    <attstr name="weather" val="config"/>
   </section>
 
   <section name="Qualifications">
@@ -83,7 +83,7 @@
     <attstr name="display results" val="yes"/>
     <attstr name="must complete" val="yes"/>
     <attstr name="time of day" val="morning"/>
-   <attstr name="weather" val="real"/>
+   <attstr name="weather" val="config"/>
     <section name="Starting Grid">
       <attnum name="rows" val="1"/>
       <attnum name="distance to start" val="100"/>
@@ -103,7 +103,7 @@
     <attnum name="maximum drivers" val="40"/>
     <attstr name="splash menu" val="yes"/>
     <attstr name="time of day" val="24 hour"/>
-    <attstr name="weather" val="real"/>
+    <attstr name="weather" val="config"/>
     <section name="Starting Grid">
       <attnum name="rows" val="2"/>
       <attnum name="distance to start" val="25"/>
