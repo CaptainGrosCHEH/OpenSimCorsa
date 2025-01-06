@@ -34,3 +34,6 @@ install(FILES
 )
 
 add_subdirectory(data)
+
+include(cmake/packaging-config.cmake)
+include(CPack)
