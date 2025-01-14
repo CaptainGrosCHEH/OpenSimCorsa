@@ -1,7 +1,4 @@
-INCLUDE(../../../../cmake/macros.cmake)
-
-ADD_SUBDIRECTORY(1x1)
-ADD_SUBDIRECTORY(4x3)
-ADD_SUBDIRECTORY(4x3png)
-
-SD_INSTALL_FILES(DATA data/img/flags/ FILES readme.txt)
+install(FILES readme.txt DESTINATION ${datadir}/data/img/flags)
+add_subdirectory(1x1)
+add_subdirectory(4x3)
+add_subdirectory(4x3png)

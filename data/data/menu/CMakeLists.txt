@@ -1,11 +1,58 @@
-INCLUDE(../../../cmake/macros.cmake)
-
-FILE(GLOB _MENU_FILES *.xml)
-FILE(GLOB _MENU_SFX_FILES *.ogg)
-
-
-SD_INSTALL_FILES(DATA data/menu FILES ${_MENU_FILES})
-SD_INSTALL_FILES(DATA data/menu FILES ${_MENU_SFX_FILES})
-
-# Fictive = no-output target, for having source files available in IDEs.
-ADD_CUSTOM_TARGET(legacymenu_xml SOURCES ${_MENU_FILES})
+install(FILES
+    advancedgraphconfigmenu.xml
+    aiconfigmenu.xml
+    carselectionmenu.xml
+    carsetupmenuitems.xml
+    carsetupmenu.xml
+    controlconfigmenu.xml
+    creditsmenu.xml
+    csnetworkclientmenu.xml
+    csnetworkservermenu.xml
+    csraceselectmenu.xml
+    displayconfigmenu.xml
+    downloadsmenu.xml
+    driverselectmenu.xml
+    exitmenu.xml
+    fileselectmenu.xml
+    forcefeedbackconfigmenu.xml
+    garagemenu.xml
+    graphicsconfigmenu.xml
+    helpmenu.xml
+    hostsettingsmenu.xml
+    joy2butconfigmenu.xml
+    joystickconfigmenu.xml
+    loadingscreen.xml
+    mainmenu.xml
+    menu-click.ogg
+    menu-rollover.ogg
+    monitorconfigmenu.xml
+    mouseconfigmenu.xml
+    networkclientconnectmenu.xml
+    networkclientmenu.xml
+    networkhostmenu.xml
+    networkmenu.xml
+    networkwaitconnectmenu.xml
+    notifications.xml
+    opengloptionsmenu.xml
+    optimizationscreen.xml
+    optionsmenu.xml
+    pitmenu.xml
+    playerconfigmenu.xml
+    practiceresultsmenu.xml
+    qualifsresultsmenu.xml
+    raceblindscreen.xml
+    raceglscreen.xml
+    racemanmenu.xml
+    racenexteventmenu.xml
+    raceparamsmenu.xml
+    raceresultsmenu.xml
+    raceselectmenu.xml
+    repomenu.xml
+    simuconfigmenu.xml
+    soundconfigmenu.xml
+    standingsmenu.xml
+    startracemenu.xml
+    stopracemenu.xml
+    trackselectmenu.xml
+    DESTINATION ${datadir}/data/menu
+)

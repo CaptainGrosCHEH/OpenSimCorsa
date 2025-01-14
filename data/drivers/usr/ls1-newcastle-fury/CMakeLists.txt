@@ -1,0 +1,9 @@
+install(FILES
+ardennen-spa.xml
+braga.xml
+chemisay.xml
+default.xml
+karwada.xml
+peters.xml
+    DESTINATION ${datadir}/drivers/usr/ls1-newcastle-fury
+)

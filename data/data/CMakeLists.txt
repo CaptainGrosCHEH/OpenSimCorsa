@@ -1,18 +1,16 @@
-INCLUDE(../../cmake/macros.cmake)
+install(FILES
+    credits.xml
+    DESTINATION ${datadir}/data
+)
 
-SD_INSTALL_FILES(DATA data FILES credits.xml)
-
-ADD_SUBDIRECTORY(fonts)
-ADD_SUBDIRECTORY(icons)
-ADD_SUBDIRECTORY(img)
-ADD_SUBDIRECTORY(menu)
-ADD_SUBDIRECTORY(objects)
-ADD_SUBDIRECTORY(sound)
-ADD_SUBDIRECTORY(sky)
-ADD_SUBDIRECTORY(textures)
-ADD_SUBDIRECTORY(tracks)
-ADD_SUBDIRECTORY(music)
-
-IF(OPTION_OSGGRAPH)
-  ADD_SUBDIRECTORY(shaders)
-ENDIF(OPTION_OSGGRAPH)
+add_subdirectory(fonts)
+add_subdirectory(icons)
+add_subdirectory(img)
+add_subdirectory(menu)
+add_subdirectory(objects)
+add_subdirectory(sound)
+add_subdirectory(sky)
+add_subdirectory(textures)
+add_subdirectory(tracks)
+add_subdirectory(music)
+add_subdirectory(shaders)

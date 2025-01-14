@@ -1,10 +1,7 @@
-INCLUDE(../../cmake/macros.cmake)
-
-# Official robots.
-SD_ADD_SUBDIRECTORY(human)
-SD_ADD_SUBDIRECTORY(networkhuman)
-SD_ADD_SUBDIRECTORY(usr)
-SD_ADD_SUBDIRECTORY(dandroid)
-SD_ADD_SUBDIRECTORY(shadow)
-SD_ADD_SUBDIRECTORY(simplix)
-SD_ADD_SUBDIRECTORY(urbanski)
+add_subdirectory(human)
+add_subdirectory(networkhuman)
+add_subdirectory(usr)
+add_subdirectory(dandroid)
+add_subdirectory(shadow)
+add_subdirectory(simplix)
+add_subdirectory(urbanski)

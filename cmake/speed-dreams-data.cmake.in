@@ -1,0 +1,3 @@
+@PACKAGE_INIT@
+set_and_check(SD_DATADIR "@PACKAGE_datadir@")
+check_required_components(speed-dreams-data)

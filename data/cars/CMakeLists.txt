@@ -1,4 +1,2 @@
-INCLUDE(../../cmake/macros.cmake)
-
-ADD_SUBDIRECTORY(categories)
-ADD_SUBDIRECTORY(models)
+add_subdirectory(categories)
+add_subdirectory(models)

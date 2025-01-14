@@ -1,16 +1,21 @@
-INCLUDE(../../../cmake/macros.cmake)
+install(FILES
+    b5.glf
+    b6.glf
+    b7.glf
+    DejaVuLGCSans.ttf
+    digital.glf
+    droid-sans-bold.glf
+    droid-sans-normal.glf
+    fragile.glf
+    jura-normal.glf
+    liberation-sans-bold.glf
+    liberation-sans-normal.glf
+    VeraMono.ttf
+    Vera.ttf
+    DESTINATION ${datadir}/data/fonts
+)
 
-FILE(GLOB glf LIST_DIRECTORIES false *.glf)
-FILE(GLOB ttf LIST_DIRECTORIES false *.ttf)
-
-SD_INSTALL_FILES(DATA data/fonts FILES ${glf} ${ttf})
-
-FILE(GLOB 5by7 LIST_DIRECTORIES false 5by7/*.*)
-FILE(GLOB ArmataHL LIST_DIRECTORIES false ArmataHL/*.*)
-FILE(GLOB Montserrant LIST_DIRECTORIES false Montserrant/*.*)
-FILE(GLOB vera LIST_DIRECTORIES false vera/*.*)
-
-SD_INSTALL_FILES(DATA data/fonts/5by7 FILES ${5by7})
-SD_INSTALL_FILES(DATA data/fonts/ArmataHL FILES ${ArmataHL})
-SD_INSTALL_FILES(DATA data/fonts/Montserrant FILES ${Montserrant})
-SD_INSTALL_FILES(DATA data/fonts/vera FILES ${vera})
+add_subdirectory(5by7)
+add_subdirectory(ArmataHL)
+add_subdirectory(Montserrant)
+add_subdirectory(vera)

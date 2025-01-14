@@ -1,9 +1,6 @@
-INCLUDE(../../../cmake/macros.cmake)
-
-
-
-FILE(GLOB OGG_FILES *.ogg)
-
-
-
-SD_INSTALL_FILES(DATA data/music FILES ${OGG_FILES})
+install(FILES
+    credits.ogg
+    main.ogg
+    qualifications.ogg
+    DESTINATION ${datadir}/data/music
+)
