@@ -12,6 +12,24 @@ include(GNUInstallDirs)
 set(datadir ${CMAKE_INSTALL_DATADIR}/games/speed-dreams-2 CACHE PATH
     "Place where all the static data files should go")
 
+execute_process(
+    COMMAND git describe --tags --dirty
+    RESULT_VARIABLE result
+    OUTPUT_VARIABLE version
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+
+if(result EQUAL 0)
+    # CMAKE_PROJECT_VERSION_TWEAK is used by NSIS packagers
+    # its what comes after the '-' sign (if anything)
+    # ie: in tag '2.2.2-rc1' CMAKE_PROJECT_VERSION_TWEAK should be '-rc1'
+    string(FIND "${version}" "-" index)
+
+    if(NOT ${index} EQUAL -1)
+        string(SUBSTRING ${version} ${index} -1 CMAKE_PROJECT_VERSION_TWEAK)
+    endif()
+endif()
+
 include(CMakePackageConfigHelpers)
 
 configure_package_config_file(
