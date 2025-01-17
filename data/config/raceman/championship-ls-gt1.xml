@@ -10,7 +10,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="LS-GT1 Race" version="1.0">
+<params name="LS-GT1 Race" version="1.1">
 
   <section name="Header">
     <attstr name="name" val="LS-GT1 Championship"/>
@@ -353,41 +353,6 @@
     <attnum name="focused idx" val="3"/>
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="LS-GT1"/>
-
-    <section name="1">
-      <attnum name="idx" val="1"/>
-      <attstr name="module" val="human"/>
-    </section>
-
-    <section name="2">
-      <attnum name="idx" val="1"/>
-      <attstr name="module" val="simplix_ls1"/>
-    </section>
-
-    <section name="3">
-      <attnum name="idx" val="4"/>
-      <attstr name="module" val="usr_ls1"/>
-    </section>
-
-    <section name="4">
-      <attnum name="idx" val="4"/>
-      <attstr name="module" val="simplix_ls1"/>
-    </section>
-
-    <section name="5">
-      <attnum name="idx" val="11"/>
-      <attstr name="module" val="usr_ls1"/>
-    </section>
-
-    <section name="6">
-      <attnum name="idx" val="8"/>
-      <attstr name="module" val="simplix_ls1"/>
-    </section>
-
-    <section name="7">
-      <attnum name="idx" val="13"/>
-      <attstr name="module" val="usr_ls1"/>
-    </section>
 
   </section>
 
