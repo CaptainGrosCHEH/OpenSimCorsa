@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Championship" version="1.6">
+<params name="Championship" version="1.7">
 
   <section name="Header">
     <attstr name="name" val="Championship"/>
@@ -188,22 +188,6 @@
     <attstr name="focused module" val="simplix_trb1"/>
     <attnum name="focused idx" val="8"/>
     <attstr name="rejected types" val="networkhuman"/>
-
-    <section name="1">
-      <attnum name="idx" val="8"/>
-      <attstr name="module" val="simplix_trb1"/>
-    </section>
-
-    <section name="2">
-      <attnum name="idx" val="9"/>
-      <attstr name="module" val="usr_trb1"/>
-    </section>
-
-    <section name="3">
-      <attnum name="idx" val="1"/>
-      <attstr name="module" val="human"/>
-    </section>
-
   </section>
 
   <section name="Configuration">
