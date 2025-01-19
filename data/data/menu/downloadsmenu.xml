@@ -213,6 +213,18 @@
 			<attnum name="max" val="100"/>
 			<attnum name="value" val="0"/>
 		</section>
+		<section name="thumbnail0delete">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Delete the selected asset"/>
+			<attnum name="x" val="285"/>
+			<attnum name="y" val="298"/>
+			<attnum name="width" val="24"/>
+			<attnum name="height" val="24"/>
+			<attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-remove.png"/>
+			<attstr name="focused image" val="data/img/icon-remove-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-remove-pushed.png"/>
+		</section>
 		<!-- Thumbnail #1 -->
 		<section name="thumbnail1img">
 			<attstr name="type" val="static image"/>
@@ -305,6 +317,18 @@
 			<attnum name="min" val="0"/>
 			<attnum name="max" val="100"/>
 			<attnum name="value" val="0"/>
+		</section>
+		<section name="thumbnail1delete">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Delete the selected asset"/>
+			<attnum name="x" val="285"/>
+			<attnum name="y" val="223"/>
+			<attnum name="width" val="24"/>
+			<attnum name="height" val="24"/>
+			<attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-remove.png"/>
+			<attstr name="focused image" val="data/img/icon-remove-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-remove-pushed.png"/>
 		</section>
 		<!-- Thumbnail #2 -->
 		<section name="thumbnail2img">
@@ -399,6 +423,18 @@
 			<attnum name="max" val="100"/>
 			<attnum name="value" val="0"/>
 		</section>
+		<section name="thumbnail2delete">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Delete the selected asset"/>
+			<attnum name="x" val="285"/>
+			<attnum name="y" val="148"/>
+			<attnum name="width" val="24"/>
+			<attnum name="height" val="24"/>
+			<attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-remove.png"/>
+			<attstr name="focused image" val="data/img/icon-remove-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-remove-pushed.png"/>
+		</section>
 		<!-- Thumbnail #3 -->
 		<section name="thumbnail3img">
 			<attstr name="type" val="static image"/>
@@ -491,6 +527,18 @@
 			<attnum name="min" val="0"/>
 			<attnum name="max" val="100"/>
 			<attnum name="value" val="0"/>
+		</section>
+		<section name="thumbnail3delete">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Delete the selected asset"/>
+			<attnum name="x" val="285"/>
+			<attnum name="y" val="72"/>
+			<attnum name="width" val="24"/>
+			<attnum name="height" val="24"/>
+			<attstr name="disabled image" val="data/img/icon-remove-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-remove.png"/>
+			<attstr name="focused image" val="data/img/icon-remove-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-remove-pushed.png"/>
 		</section>
 	</section>
 	<section name="static controls">
