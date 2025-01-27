@@ -158,39 +158,6 @@
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
     </section>
-    <section name="NetworkButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Online Race"/>
-      <attstr name="tip" val="A race on one track against on-line players, with no qualifying session"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="200"/>
-      <attnum name="y" val="135"/>
-      <attnum name="width" val="320"/>
-      <attstr name="font" val="big"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-48"/>
-      <attnum name="image y" val="0"/>
-      <attnum name="image width" val="320"/>
-      <attnum name="image height" val="34"/>
-      <attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-      <attstr name="enabled image" val="data/img/bg-button-big.png"/>
-      <attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
-    </section>
-    <section name="NetworkCombo">
-      <attstr name="type" val="combo box"/>
-      <attnum name="max len" val="20"/>
-      <attstr name="tip" val="Select the online variant"/>
-      <attnum name="x" val="285"/>
-      <attnum name="y" val="111"/>
-      <attnum name="arrows width" val="24"/>
-      <attnum name="arrows height" val="24"/>
-      <attnum name="width" val="170"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
     <section name="BackButton">
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
