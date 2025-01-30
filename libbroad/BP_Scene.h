@@ -27,7 +27,7 @@ public:
 
     ~BP_Scene();
 
-    BP_Proxy *createProxy(void *object, 
+    BP_Proxy *createProxy(void *object,
 						  const MT_Point3& min,
 						  const MT_Point3& max);
 
@@ -47,17 +47,10 @@ private:
     typedef std::vector<BP_Proxy *> T_ProxyList;
 
 	void        *m_client_data;
-	BP_Callback  m_beginOverlap; 
-	BP_Callback  m_endOverlap; 
+	BP_Callback  m_beginOverlap;
+	BP_Callback  m_endOverlap;
     T_ProxyList  m_proxyList;
     GEN_List     m_endpointList[3];
 };
 
 #endif
-
-
-
-
-
-
-

@@ -1,7 +1,7 @@
 /*<html><pre>  -<a                             href="qh-poly.htm"
   >-------------------------------</a><a name="TOP">-</a>
 
-   poly.h 
+   poly.h
    header file for poly.c and poly2.c
 
    see qh-poly.htm, qhull.h and poly.c
@@ -16,26 +16,26 @@
 
 /*-<a                             href="qh-geom.htm#TOC"
   >--------------------------------</a><a name="ALGORITHMfault">-</a>
-  
-  ALGORITHMfault   
+
+  ALGORITHMfault
     use as argument to checkconvex() to report errors during buildhull
 */
 #define qh_ALGORITHMfault 0
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="DATAfault">-</a>
-  
-  DATAfault        
+
+  DATAfault
     use as argument to checkconvex() to report errors during initialhull
 */
 #define qh_DATAfault 1
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="DUPLICATEridge">-</a>
-  
+
   DUPLICATEridge
     special value for facet->neighbor to indicate a duplicate ridge
-  
+
   notes:
     set by matchneighbor, used by matchmatch and mark_dupridge
 */
@@ -43,10 +43,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="MERGEridge">-</a>
-  
+
   MERGEridge       flag in facet
     special value for facet->neighbor to indicate a merged ridge
-  
+
   notes:
     set by matchneighbor, used by matchmatch and mark_dupridge
 */
@@ -59,14 +59,14 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FORALLfacet_">-</a>
-  
+
   FORALLfacet_( facetlist ) { ... }
     assign 'facet' to each facet in facetlist
-    
+
   notes:
     uses 'facetT *facet;'
     assumes last facet is a sentinel
-    
+
   see:
     FORALLfacets
 */
@@ -74,10 +74,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FORALLnew_facets">-</a>
-  
-  FORALLnew_facets { ... } 
+
+  FORALLnew_facets { ... }
     assign 'newfacet' to each facet in qh.newfacet_list
-    
+
   notes:
     uses 'facetT *newfacet;'
     at exit, newfacet==NULL
@@ -86,10 +86,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FORALLvertex_">-</a>
-  
+
   FORALLvertex_( vertexlist ) { ... }
     assign 'vertex' to each vertex in vertexlist
-    
+
   notes:
     uses 'vertexT *vertex;'
     at exit, vertex==NULL
@@ -98,10 +98,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FORALLvisible_facets">-</a>
-  
+
   FORALLvisible_facets { ... }
     assign 'visible' to each visible facet in qh.visible_list
-    
+
   notes:
     uses 'vacetT *visible;'
     at exit, visible==NULL
@@ -110,10 +110,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FORALLsame_">-</a>
-  
-  FORALLsame_( newfacet ) { ... } 
+
+  FORALLsame_( newfacet ) { ... }
     assign 'same' to each facet in newfacet->f.samecycle
-    
+
   notes:
     uses 'facetT *same;'
     stops when it returns to newfacet
@@ -122,10 +122,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FORALLsame_cycle_">-</a>
-  
-  FORALLsame_cycle_( newfacet ) { ... } 
+
+  FORALLsame_cycle_( newfacet ) { ... }
     assign 'same' to each facet in newfacet->f.samecycle
-    
+
   notes:
     uses 'facetT *same;'
     at exit, same == NULL
@@ -136,13 +136,13 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FOREACHneighborA_">-</a>
-  
+
   FOREACHneighborA_( facet ) { ... }
     assign 'neighborA' to each neighbor in facet->neighbors
-  
+
   FOREACHneighborA_( vertex ) { ... }
     assign 'neighborA' to each neighbor in vertex->neighbors
-  
+
   declare:
     facetT *neighborA, **neighborAp;
 
@@ -153,10 +153,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FOREACHvisible_">-</a>
-  
-  FOREACHvisible_( facets ) { ... } 
+
+  FOREACHvisible_( facets ) { ... }
     assign 'visible' to each facet in facets
-    
+
   notes:
     uses 'facetT *facet, *facetp;'
     see <a href="qset.h#FOREACHsetelement_">FOREACHsetelement_</a>
@@ -165,10 +165,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FOREACHnewfacet_">-</a>
-  
-  FOREACHnewfacet_( facets ) { ... } 
+
+  FOREACHnewfacet_( facets ) { ... }
     assign 'newfacet' to each facet in facets
-    
+
   notes:
     uses 'facetT *newfacet, *newfacetp;'
     see <a href="qset.h#FOREACHsetelement_">FOREACHsetelement_</a>
@@ -177,10 +177,10 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FOREACHvertexA_">-</a>
-  
-  FOREACHvertexA_( vertices ) { ... } 
+
+  FOREACHvertexA_( vertices ) { ... }
     assign 'vertexA' to each vertex in vertices
-    
+
   notes:
     uses 'vertexT *vertexA, *vertexAp;'
     see <a href="qset.h#FOREACHsetelement_">FOREACHsetelement_</a>
@@ -189,11 +189,11 @@
 
 /*-<a                             href="qh-poly.htm#TOC"
   >--------------------------------</a><a name="FOREACHvertexreverse12_">-</a>
-  
-  FOREACHvertexreverse12_( vertices ) { ... } 
+
+  FOREACHvertexreverse12_( vertices ) { ... }
     assign 'vertex' to each vertex in vertices
     reverse order of first two vertices
-    
+
   notes:
     uses 'vertexT *vertex, *vertexp;'
     see <a href="qset.h#FOREACHsetelement_">FOREACHsetelement_</a>
@@ -218,7 +218,7 @@ facetT *qh_makenew_simplicial (facetT *visible, vertexT *apex, int *numnew);
 void    qh_matchneighbor (facetT *newfacet, int newskip, int hashsize,
 			  int *hashcount);
 void	qh_matchnewfacets (void);
-boolT   qh_matchvertices (int firstindex, setT *verticesA, int skipA, 
+boolT   qh_matchvertices (int firstindex, setT *verticesA, int skipA,
 			  setT *verticesB, int *skipB, boolT *same);
 facetT *qh_newfacet(void);
 ridgeT *qh_newridge(void);

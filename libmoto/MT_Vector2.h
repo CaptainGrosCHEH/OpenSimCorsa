@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -20,16 +20,15 @@ class MT_Vector2 : public MT_Tuple2 {
 public:
     MT_Vector2() {}
     explicit MT_Vector2(const float *v) : MT_Tuple2(v) {}
-  // Saved for later
-  //    explicit MT_Vector2(const double *v) : MT_Tuple2(v) {}
+    explicit MT_Vector2(const double *v) : MT_Tuple2(v) {}
     MT_Vector2(MT_Scalar x, MT_Scalar y) : MT_Tuple2(x, y) {}
-  
+
     MT_Vector2& operator+=(const MT_Vector2& v);
     MT_Vector2& operator-=(const MT_Vector2& v);
     MT_Vector2& operator*=(MT_Scalar s);
     MT_Vector2& operator/=(MT_Scalar s);
-  
-    MT_Scalar   dot(const MT_Vector2& v) const; 
+
+    MT_Scalar   dot(const MT_Vector2& v) const;
 
     MT_Scalar   length2() const;
     MT_Scalar   length() const;
@@ -39,9 +38,9 @@ public:
     void        normalize();
     MT_Vector2  normalized() const;
 
-    void        scale(MT_Scalar x, MT_Scalar y); 
-    MT_Vector2  scaled(MT_Scalar x, MT_Scalar y) const; 
-    
+    void        scale(MT_Scalar x, MT_Scalar y);
+    MT_Vector2  scaled(MT_Scalar x, MT_Scalar y) const;
+
     MT_Scalar   angle(const MT_Vector2& v) const;
 };
 

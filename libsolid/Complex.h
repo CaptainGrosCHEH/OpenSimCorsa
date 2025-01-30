@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -42,54 +42,46 @@ class BBox;
 
 class Complex : public Shape {
 public:
-  Complex() 
-  {
-	  // Lets not asume the compiler sets these for us, 
-	  // VC++ in debug mode doesn't, this may give us a bit of overhead
-	  // when creating Complex shapes, but we won't be creating them as often
-	  // as vectors
-	  root = NULL;
-	  leaves = NULL;
-  }
+  Complex() {}
   ~Complex();
 
-  ShapeType getType() const { return COMPLEX; } 
+  ShapeType getType() const { return COMPLEX; }
   BBox bbox(const Transform& t) const;
 
-  const VertexBase& getBase() const { return base; } 
-  void setBase(const void *ptr, bool free_it = false) { 
+  const VertexBase& getBase() const { return base; }
+  void setBase(const void *ptr, bool free_it = false) {
     base = ptr; free_base = free_it;
-  } 
+  }
   void changeBase(const void *ptr);
   void proceed() { prev_base = base; }
-  void swapBase() { swap(base, prev_base); } 
+  void swapBase() { swap(base, prev_base); }
 
   void finish(int n, const Polytope **p);
 
   friend bool intersect(const Complex& a, const Convex& b,
 			const Transform& a2w, const Transform& b2w,
 			Vector& v);
-  
+
   friend bool intersect(const Complex& a, const Complex& b,
 			const Transform& a2w, const Transform& b2w,
 			Vector& v);
-  
-  friend bool find_prim(const Complex& a, const Convex& b, 
+
+  friend bool find_prim(const Complex& a, const Convex& b,
 			const Transform& a2w, const Transform& b2w,
 			Vector& v, ShapePtr& p);
-  
+
   friend bool find_prim(const Complex& a, const Complex& b,
 			const Transform& a2w, const Transform& b2w,
 			Vector& v, ShapePtr& pa, ShapePtr& pb);
-  
+
   friend  bool common_point(const Complex& a, const Convex& b,
 			    const Transform& a2w, const Transform& b2w,
 			    Vector& v, Point& pa, Point& pb);
-  
+
   friend bool common_point(const Complex& a, const Complex& b,
 			   const Transform& a2w, const Transform& b2w,
 			   Vector& v, Point& pa, Point& pb);
-			
+
 private:
   VertexBase base;
   VertexBase prev_base;

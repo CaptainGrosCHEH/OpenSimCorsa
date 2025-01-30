@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -31,14 +31,14 @@
 
 class BBox {
 public:
-	BBox() {} 
+	BBox() {}
 	BBox(const Point& mini, const Point& maxi) { setValue(mini,maxi); }
 
 	const Point& getCenter() const { return center; }
-	const Vector& getExtent() const { return extent; }  
+	const Vector& getExtent() const { return extent; }
 	void setCenter(const Point& p)  { center = p; }
 	void setExtent(const Vector& v) { extent = v; }
-	void setValue(const Point& mini,const Point& maxi) { 
+	void setValue(const Point& mini,const Point& maxi) {
 		extent = (maxi-mini)/2;
 		center = mini+extent;
 	}
@@ -53,8 +53,8 @@ public:
 		setValue(lower, upper);
 	}
 
-	void setEmpty() { 
-		center.setValue(0, 0, 0); 
+	void setEmpty() {
+		center.setValue(0, 0, 0);
 		extent.setValue(-SOLID_INFINITY,-SOLID_INFINITY,-SOLID_INFINITY);
 	}
 
@@ -86,13 +86,10 @@ private:
 	Vector extent;
 };
 
-inline bool intersect(const BBox& a,const BBox& b) 
-{
-  return fabs(a.center[X] - b.center[X]) <= a.extent[X] + b.extent[X] &&
-    fabs(a.center[Y] - b.center[Y]) <= a.extent[Y] + b.extent[Y] &&
-    fabs(a.center[Z] - b.center[Z]) <= a.extent[Z] + b.extent[Z];
+inline bool intersect(const BBox& a, const BBox& b) {
+	return abs(a.center[X] - b.center[X]) <= a.extent[X] + b.extent[X] &&
+		abs(a.center[Y] - b.center[Y]) <= a.extent[Y] + b.extent[Y] &&
+		abs(a.center[Z] - b.center[Z]) <= a.extent[Z] + b.extent[Z];
 }
 
 #endif
-
-

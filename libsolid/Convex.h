@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -34,19 +34,9 @@
 
 class Convex : public Shape {
 public:
-  ShapeType getType() const { return CONVEX; } 
+  ShapeType getType() const { return CONVEX; }
 
   virtual ~Convex() {}
-  /*! \brief Returns the support point for the convex shape
-
-	The support point is the point that results from projecting a vector "v" 
-	onto the surface of the shape.
-	In order to add new predefined convex shapes to FreeSOLID one mush create a class
-	derived from Convex and implement it's support function as well as add the apropiate
-	functions in C-api .cpp and .h
-	\param v vector to project
-	\return the support point
-  */
   virtual Point support(const Vector& v) const = 0;
   virtual BBox bbox(const Transform& t) const;
 };
@@ -56,20 +46,18 @@ bool intersect(const Convex& a, const Convex& b,
 	       const Transform& a2w, const Transform& b2w,
 	       Vector& v);
 
-bool intersect(const Convex& a, const Convex& b, const Transform& b2a, 
+bool intersect(const Convex& a, const Convex& b, const Transform& b2a,
 	       Vector& v);
-			
-bool common_point(const Convex& a, const Convex& b, 
+
+bool common_point(const Convex& a, const Convex& b,
 		  const Transform& a2w, const Transform& b2w,
 		  Vector& v, Point& pa, Point& pb);
 
 bool common_point(const Convex& a, const Convex& b, const Transform& b2a,
 		  Vector& v, Point& pa, Point& pb);
 
-void closest_points(const Convex&, const Convex&, 
+void closest_points(const Convex&, const Convex&,
 		    const Transform&, const Transform&,
 		    Point&, Point&);
-
-
 
 #endif

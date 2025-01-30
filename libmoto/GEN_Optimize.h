@@ -5,6 +5,6 @@
 #define GEN_INLINE inline
 #else
 #define GEN_INLINE
-#endif 
+#endif
 
 #endif

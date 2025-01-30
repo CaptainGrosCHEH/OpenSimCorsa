@@ -27,26 +27,21 @@
 #include "Polygon.h"
 
 Point Polygon::support(const Vector& v) const {
-  Scalar h = dot((*this)[ci], v), d;
-  int ni = ci < numVerts()-1 ? ci+1 : 0;
-  if ((d = dot((*this)[ni], v)) > h) { 
-    do { 
-      h = d; ci = ni;
-      if (++ni == numVerts()) ni = 0;
-    }
-    while ((d = dot((*this)[ni], v)) > h);
-  }
-  else {
-    ni = ci ? ci-1 : numVerts()-1;
-    while ((d = dot((*this)[ni], v)) > h) {
-      h = d; ci = ni;
-      if (ni) --ni; else ni = numVerts()-1;
-    }
-  }  
+   Scalar h = dot((*this)[ci], v), d;
+   int oi = ci, ni = ci < numVerts()-1 ? ci+1 : 0;
+   if ((d = dot((*this)[ni], v)) > h) {
+     do {
+       h = d; ci = ni;
+       if (++ni == numVerts()) ni = 0;
+     }
+     while (ni != oi && (d = dot((*this)[ni], v)) > h);
+   }
+   else {
+     ni = ci ? ci-1 : numVerts()-1;
+     while (ni != oi && (d = dot((*this)[ni], v)) > h) {
+       h = d; ci = ni;
+       if (ni) --ni; else ni = numVerts()-1;
+     }
+   }
   return (*this)[ci];
 }
-
-
-
-
-

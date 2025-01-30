@@ -29,20 +29,19 @@
 
 #include "Ellipsoid.h"
 
-Point Ellipsoid::support(const Vector& v) const 
+Point Ellipsoid::support(const Vector& v) const
 {
   Vector vt;
   vt[X] = v[X]/radii[X];
   vt[Y] = v[Y]/radii[Y];
   vt[Z] = v[Z]/radii[Z];
   Scalar s = vt.length();
-  if (s > EPSILON) 
+  if (s > EPSILON)
     {
       Scalar r = 1/s;
-      return Point((vt[X] * r)*radii[X], 
-		   (vt[Y] * r)*radii[Y], 
+      return Point((vt[X] * r)*radii[X],
+		   (vt[Y] * r)*radii[Y],
 		   (vt[Z] * r)*radii[Z]);
     }
   else return Point(0, 0, 0);
 }
-

@@ -21,7 +21,7 @@ public:
     enum Type { MINIMUM, MAXIMUM };
 
     BP_Endpoint() : m_proxy(0) {}
-    BP_Endpoint(MT_Scalar pos, Type type, BP_Proxy *proxy, 
+    BP_Endpoint(MT_Scalar pos, Type type, BP_Proxy *proxy,
 				   GEN_List& endpointList);
     ~BP_Endpoint();
 
@@ -34,8 +34,8 @@ public:
 						   BP_Scene& scene, T_Overlap overlap);
 
     friend bool operator<(const BP_Endpoint& a, const BP_Endpoint& b);
-    
-private:  
+
+private:
     MT_Scalar    m_pos;
     Type         m_type;
     BP_Proxy *m_proxy;
@@ -46,13 +46,3 @@ inline bool operator<(const BP_Endpoint& a, const BP_Endpoint& b) {
 }
 
 #endif
-
-
-
-
-
-
-
-
-
-

@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -20,52 +20,49 @@ class MT_Tuple2 {
 public:
     MT_Tuple2() {}
     explicit MT_Tuple2(const float *v) { setValue(v); }
-  // Saved for later
-  //    explicit MT_Tuple2(const double *v) { setValue(v); }
+    explicit MT_Tuple2(const double *v) { setValue(v); }
     MT_Tuple2(MT_Scalar x, MT_Scalar y) { setValue(x, y); }
-    
+
     MT_Scalar&       operator[](int i)       { return m_co[i]; }
     const MT_Scalar& operator[](int i) const { return m_co[i]; }
-    
-    MT_Scalar&       x()       { return m_co[0]; } 
-    const MT_Scalar& x() const { return m_co[0]; } 
+
+    MT_Scalar&       x()       { return m_co[0]; }
+    const MT_Scalar& x() const { return m_co[0]; }
 
     MT_Scalar&       y()       { return m_co[1]; }
-    const MT_Scalar& y() const { return m_co[1]; } 
+    const MT_Scalar& y() const { return m_co[1]; }
 
-	MT_Scalar&       u()       { return m_co[0]; } 
-    const MT_Scalar& u() const { return m_co[0]; } 
+	MT_Scalar&       u()       { return m_co[0]; }
+    const MT_Scalar& u() const { return m_co[0]; }
 
     MT_Scalar&       v()       { return m_co[1]; }
-    const MT_Scalar& v() const { return m_co[1]; } 
+    const MT_Scalar& v() const { return m_co[1]; }
 
     operator MT_Scalar       *()       { return m_co; }
     operator const MT_Scalar *() const { return m_co; }
 
-    void getValue(float *v) const { 
+    void getValue(float *v) const {
         v[0] = m_co[0]; v[1] = m_co[1];
     }
-    
-    void getValue(double *v) const { 
+
+    void getValue(double *v) const {
         v[0] = m_co[0]; v[1] = m_co[1];
     }
-    
+
     void setValue(const float *v) {
         m_co[0] = v[0]; m_co[1] = v[1];
     }
-    
-  // Saved for later
-  /*
+
     void setValue(const double *v) {
         m_co[0] = v[0]; m_co[1] = v[1];
     }
-  */
+
     void setValue(MT_Scalar x, MT_Scalar y) {
-        m_co[0] = x; m_co[1] = y; 
+        m_co[0] = x; m_co[1] = y;
     }
-    
+
 protected:
-    MT_Scalar m_co[2];                            
+    MT_Scalar m_co[2];
 };
 
 inline bool operator==(const MT_Tuple2& t1, const MT_Tuple2& t2) {

@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -23,13 +23,13 @@ public:
     explicit MT_Vector4(const float *v) : MT_Tuple4(v) {}
     explicit MT_Vector4(const double *v) : MT_Tuple4(v) {}
     MT_Vector4(MT_Scalar x, MT_Scalar y, MT_Scalar z, MT_Scalar w) : MT_Tuple4(x, y, z, w) {}
-  
+
     MT_Vector4& operator+=(const MT_Vector4& v);
     MT_Vector4& operator-=(const MT_Vector4& v);
     MT_Vector4& operator*=(MT_Scalar s);
     MT_Vector4& operator/=(MT_Scalar s);
 
-    MT_Scalar   dot(const MT_Vector4& v) const; 
+    MT_Scalar   dot(const MT_Vector4& v) const;
 
     MT_Scalar   length2() const;
     MT_Scalar   length() const;
@@ -41,8 +41,8 @@ public:
 
    	MT_Vector4  absolute() const;
 
-	void        scale(MT_Scalar x, MT_Scalar y, MT_Scalar z, MT_Scalar w); 
-    MT_Vector4  scaled(MT_Scalar x, MT_Scalar y, MT_Scalar z, MT_Scalar w) const; 
+	void        scale(MT_Scalar x, MT_Scalar y, MT_Scalar z, MT_Scalar w);
+    MT_Vector4  scaled(MT_Scalar x, MT_Scalar y, MT_Scalar z, MT_Scalar w) const;
 };
 
 MT_Vector4 operator+(const MT_Vector4& v1, const MT_Vector4& v2);
@@ -64,4 +64,3 @@ MT_Scalar  MT_angle(const MT_Vector4& v1, const MT_Vector4& v2);
 #endif
 
 #endif
-

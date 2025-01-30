@@ -26,83 +26,70 @@
 
 #include "Transform.h"
 
-void Transform::setValue(const float m[16]) 
-{
+void Transform::setValue(const float m[16]) {
   basis.setValue(m);
   origin.setValue(&m[12]);
   type = AFFINE;
 }
-// Saved for later
-/*
+
 void Transform::setValue(const double m[16]) {
   basis.setValue(m);
   origin.setValue(&m[12]);
   type = AFFINE;
 }
-*/
 
-Transform& Transform::operator*=(const Transform& t) 
-{
+Transform& Transform::operator*=(const Transform& t) {
   origin += basis * t.origin;
   basis *= t.basis;
-  type |= t.type; 
+  type |= t.type;
   return *this;
 }
 
-void Transform::translate(const Vector& v) 
-{
-  origin += basis * v; 
+void Transform::translate(const Vector& v) {
+  origin += basis * v;
   type |= TRANSLATION;
 }
 
-void Transform::rotate(const Quaternion& q) 
-{
-  basis *= Matrix(q); 
-  type |= ROTATION; 
+void Transform::rotate(const Quaternion& q) {
+  basis *= Matrix(q);
+  type |= ROTATION;
 }
 
-void Transform::scale(Scalar x, Scalar y, Scalar z) 
-{
-  basis *= Matrix(x, y, z);  
+void Transform::scale(Scalar x, Scalar y, Scalar z) {
+  basis *= Matrix(x, y, z);
   type |= SCALING;
 }
 
-void Transform::setIdentity() 
-{
+void Transform::setIdentity() {
   basis.setIdentity();
   origin.setValue(0, 0, 0);
   type = IDENTITY;
 }
 
-void Transform::invert(const Transform& t) 
-{
+void Transform::invert(const Transform& t) {
   basis = t.type & SCALING ? inverse(t.basis) : transpose(t.basis);
-  origin.setValue(-dot(basis[X], t.origin), 
-		  -dot(basis[Y], t.origin), 
-		  -dot(basis[Z], t.origin));  
+  origin.setValue(-dot(basis[X], t.origin),
+		  -dot(basis[Y], t.origin),
+		  -dot(basis[Z], t.origin));
   type = t.type;
 }
 
-void Transform::mult(const Transform& t1, const Transform& t2) 
-{
+void Transform::mult(const Transform& t1, const Transform& t2) {
   basis = t1.basis * t2.basis;
   origin = t1(t2.origin);
   type = t1.type | t2.type;
 }
 
-void Transform::multInverseLeft(const Transform& t1, const Transform& t2) 
-{
+void Transform::multInverseLeft(const Transform& t1, const Transform& t2) {
   Vector v = t2.origin - t1.origin;
-  if (t1.type & SCALING) 
-    {
-      Matrix inv = inverse(t1.basis);
-      basis = inv * t2.basis;
-      origin = inv * v;
-    }
-  else 
-    {
-      basis = multTransposeLeft(t1.basis, t2.basis);
-      origin = v * t1.basis;
-    }
+  if (t1.type & SCALING) {
+    Matrix inv = inverse(t1.basis);
+    basis = inv * t2.basis;
+    origin = inv * v;
+  }
+  else {
+    basis = multTransposeLeft(t1.basis, t2.basis);
+    origin = v * t1.basis;
+  }
   type = t1.type | t2.type;
 }

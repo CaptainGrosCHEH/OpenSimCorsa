@@ -32,7 +32,7 @@
 
 #include "Convex.h"
 
-class Ellipsoid : public Convex 
+class Ellipsoid : public Convex
 {
  public:
   Ellipsoid(Scalar rx,Scalar ry, Scalar rz)
@@ -40,8 +40,8 @@ class Ellipsoid : public Convex
       radii[X] = (rx);
       radii[Y] = (ry);
       radii[Z] = (rz);
-    };  
-  Point support(const Vector&) const;  
+    };
+  Point support(const Vector&) const;
  protected:
   Vector radii;
 };

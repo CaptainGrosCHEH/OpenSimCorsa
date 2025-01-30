@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -35,7 +35,7 @@ inline void GEN_set_max(T& a, const T& b) {
 
 template <class T>
 inline void GEN_clamp(T& a, const T& b, const T& c) {
-	if (a < b) a = b; 
+	if (a < b) a = b;
 	else if (a > c) a = c;
 }
 

@@ -1,15 +1,15 @@
 /*<html><pre>  -<a                             href="qh-qhull.htm"
   >-------------------------------</a><a name="TOP">-</a>
 
-   qhull_a.h 
+   qhull_a.h
    all header files for compiling qhull
 
    see qh-qhull.htm
 
    see qhull.h for user-level definitions
-   
+
    see user.h for user-defineable constants
-   
+
    defines internal functions for qhull.c global.c
 
    copyright (c) 1993-2003, The Geometry Center
@@ -61,10 +61,10 @@
 
 /*-<a                             href="qh-qhull.htm#TOC"
   >--------------------------------</a><a name="traceN">-</a>
-  
-  traceN((fp.ferr, "format\n", vars));  
+
+  traceN((fp.ferr, "format\n", vars));
     calls fprintf if qh.IStracing >= N
-  
+
   notes:
     removing tracing reduces code size but doesn't change execution speed
 */

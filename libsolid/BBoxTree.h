@@ -48,9 +48,9 @@ public:
   const Polytope *poly;
 
   BBoxLeaf() {}
-  BBoxLeaf(const Polytope *p) : poly(p) { 
+  BBoxLeaf(const Polytope *p) : poly(p) {
     tag = LEAF;
-    fitBBox(); 
+    fitBBox();
   }
 
   void fitBBox();
@@ -93,9 +93,3 @@ bool common_point(const BBoxNode *a, const BBoxNode *b,
 		  Vector& v, Point& pa, Point& pb);
 
 #endif
-
-
-
-
-
-

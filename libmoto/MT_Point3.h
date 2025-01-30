@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -18,9 +18,9 @@
 class MT_Point3 : public MT_Vector3 {
 public:
 	static const MT_Point3 ORIGIN;
-	
+
     MT_Point3() {}
-    explicit MT_Point3(const float *v) : MT_Vector3(v) {} 
+    explicit MT_Point3(const float *v) : MT_Vector3(v) {}
     explicit MT_Point3(const double *v) : MT_Vector3(v) {}
     MT_Point3(MT_Scalar x, MT_Scalar y, MT_Scalar z) : MT_Vector3(x, y, z) {}
 

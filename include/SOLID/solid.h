@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -31,7 +31,7 @@
 extern "C" {
 #endif
 
-#include "types.h"
+#include "SOLID/types.h"
 
 typedef void *DtObjectRef;
 DT_DECLARE_HANDLE(DtShapeRef);
@@ -42,11 +42,11 @@ typedef enum DtPolyType {
   DT_POLYHEDRON
 } DtPolyType;
 
-typedef enum DtResponseType { 
+typedef enum DtResponseType {
   DT_NO_RESPONSE,
   DT_SIMPLE_RESPONSE,
   DT_SMART_RESPONSE,
-  DT_WITNESSED_RESPONSE,
+  DT_WITNESSED_RESPONSE
 } DtResponseType;
 
 typedef struct DtCollData {
@@ -65,78 +65,77 @@ typedef void (*DtResponse)(
 
 /* Shape definition */
 
-extern FREESOLID_DLL DtShapeRef dtBox(DT_Scalar x, DT_Scalar y, DT_Scalar z);
-extern FREESOLID_DLL DtShapeRef dtCone(DT_Scalar radius, DT_Scalar height);
-extern FREESOLID_DLL DtShapeRef dtCylinder(DT_Scalar radius, DT_Scalar height);
-extern FREESOLID_DLL DtShapeRef dtSphere(DT_Scalar radius);
-extern FREESOLID_DLL DtShapeRef dtEllipsoid(DT_Scalar radiusx,DT_Scalar radiusy,DT_Scalar radiusz);
+ DECLSPEC DtShapeRef dtBox(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+ DECLSPEC DtShapeRef dtCone(DT_Scalar radius, DT_Scalar height);
+ DECLSPEC DtShapeRef dtCylinder(DT_Scalar radius, DT_Scalar height);
+ DECLSPEC DtShapeRef dtSphere(DT_Scalar radius);
 
-extern FREESOLID_DLL DtShapeRef dtNewComplexShape();
-extern FREESOLID_DLL void dtEndComplexShape();
+ DECLSPEC DtShapeRef dtNewComplexShape();
+ DECLSPEC void dtEndComplexShape();
 
-extern FREESOLID_DLL void dtBegin(DtPolyType type);
-extern FREESOLID_DLL void dtEnd();
+ DECLSPEC void dtBegin(DtPolyType type);
+ DECLSPEC void dtEnd();
 
-extern FREESOLID_DLL void dtVertex(DT_Scalar x, DT_Scalar y, DT_Scalar z);
-extern FREESOLID_DLL void dtVertexBase(const void *base);
-extern FREESOLID_DLL void dtVertexIndex(DT_Index index);
-extern FREESOLID_DLL void dtVertexIndices(DtPolyType type, DT_Count count, 
+ DECLSPEC void dtVertex(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+ DECLSPEC void dtVertexBase(const void *base);
+ DECLSPEC void dtVertexIndex(DT_Index index);
+ DECLSPEC void dtVertexIndices(DtPolyType type, DT_Count count,
 			    const DT_Index *indices);
-extern FREESOLID_DLL void dtVertexRange(DtPolyType type, DT_Index first, DT_Count count); 
+ DECLSPEC void dtVertexRange(DtPolyType type, DT_Index first, DT_Count count);
 
-extern FREESOLID_DLL void dtChangeVertexBase(DtShapeRef shape, const void *base);
+ DECLSPEC void dtChangeVertexBase(DtShapeRef shape, const void *base);
 
-extern FREESOLID_DLL void dtDeleteShape(DtShapeRef shape);
+ DECLSPEC void dtDeleteShape(DtShapeRef shape);
 
 
 /* Object  */
 
-extern FREESOLID_DLL void dtCreateObject(DtObjectRef object, DtShapeRef shape); 
-extern FREESOLID_DLL void dtDeleteObject(DtObjectRef object);
-extern FREESOLID_DLL void dtSelectObject(DtObjectRef object);
+ DECLSPEC void dtCreateObject(DtObjectRef object, DtShapeRef shape);
+ DECLSPEC void dtDeleteObject(DtObjectRef object);
+ DECLSPEC void dtSelectObject(DtObjectRef object);
 
-extern FREESOLID_DLL void dtLoadIdentity();
+ DECLSPEC void dtLoadIdentity();
 
-extern FREESOLID_DLL void dtLoadMatrixf(const float *m);
-extern FREESOLID_DLL void dtLoadMatrixd(const double *m);
+ DECLSPEC void dtLoadMatrixf(const float *m);
+ DECLSPEC void dtLoadMatrixd(const double *m);
 
-extern FREESOLID_DLL void dtMultMatrixf(const float *m);
-extern FREESOLID_DLL void dtMultMatrixd(const double *m);
+ DECLSPEC void dtMultMatrixf(const float *m);
+ DECLSPEC void dtMultMatrixd(const double *m);
 
-extern FREESOLID_DLL void dtTranslate(DT_Scalar x, DT_Scalar y, DT_Scalar z);
-extern FREESOLID_DLL void dtRotate(DT_Scalar x, DT_Scalar y, DT_Scalar z, DT_Scalar w);
-extern FREESOLID_DLL void dtScale(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+ DECLSPEC void dtTranslate(DT_Scalar x, DT_Scalar y, DT_Scalar z);
+ DECLSPEC void dtRotate(DT_Scalar x, DT_Scalar y, DT_Scalar z, DT_Scalar w);
+ DECLSPEC void dtScale(DT_Scalar x, DT_Scalar y, DT_Scalar z);
 
 
 /* Response */
 
-extern FREESOLID_DLL void dtSetDefaultResponse(DtResponse response, DtResponseType type, 
+ DECLSPEC void dtSetDefaultResponse(DtResponse response, DtResponseType type,
 				 void *client_data);
 
-extern FREESOLID_DLL void dtClearDefaultResponse();
+ DECLSPEC void dtClearDefaultResponse();
 
-extern FREESOLID_DLL void dtSetObjectResponse(DtObjectRef object, DtResponse response, 
+ DECLSPEC void dtSetObjectResponse(DtObjectRef object, DtResponse response,
 				DtResponseType type, void *client_data);
-extern FREESOLID_DLL void dtClearObjectResponse(DtObjectRef object);
-extern FREESOLID_DLL void dtResetObjectResponse(DtObjectRef object);
+ DECLSPEC void dtClearObjectResponse(DtObjectRef object);
+ DECLSPEC void dtResetObjectResponse(DtObjectRef object);
 
-extern FREESOLID_DLL void dtSetPairResponse(DtObjectRef object1, DtObjectRef object2, 
-			      DtResponse response, DtResponseType type, 
+ DECLSPEC void dtSetPairResponse(DtObjectRef object1, DtObjectRef object2,
+			      DtResponse response, DtResponseType type,
 			      void *client_data);
-extern FREESOLID_DLL void dtClearPairResponse(DtObjectRef object1, DtObjectRef object2);
-extern FREESOLID_DLL void dtResetPairResponse(DtObjectRef object1, DtObjectRef object2);
+ DECLSPEC void dtClearPairResponse(DtObjectRef object1, DtObjectRef object2);
+ DECLSPEC void dtResetPairResponse(DtObjectRef object1, DtObjectRef object2);
 
 
 /* Global */
 
-extern FREESOLID_DLL DT_Count dtTest();
-extern FREESOLID_DLL void dtTestObjects(DtObjectRef object1, DtObjectRef object2);
-extern FREESOLID_DLL void dtProceed();
+ DECLSPEC DT_Count dtTest();
+ DECLSPEC void dtTestObjects(DtObjectRef object1, DtObjectRef object2);
+ DECLSPEC void dtProceed();
 
-extern FREESOLID_DLL void dtEnableCaching();
-extern FREESOLID_DLL void dtDisableCaching();
+ DECLSPEC void dtEnableCaching();
+ DECLSPEC void dtDisableCaching();
 
-extern FREESOLID_DLL void dtSetTolerance(DT_Scalar tol);
+ DECLSPEC void dtSetTolerance(DT_Scalar tol);
 
 #ifdef __cplusplus
 }

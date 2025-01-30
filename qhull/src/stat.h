@@ -1,7 +1,7 @@
   /*<html><pre>  -<a                             href="qh-stat.htm"
   >-------------------------------</a><a name="TOP">-</a>
 
-   stat.h 
+   stat.h
      contains all statistics that are collected for qhull
 
    see qh-stat.htm and stat.c
@@ -10,7 +10,7 @@
 
    recompile qhull if you change this file
 
-   Integer statistics are Z* while real statistics are W*.  
+   Integer statistics are Z* while real statistics are W*.
 
    define maydebugx to call a routine at every statistic event
 
@@ -90,7 +90,7 @@ enum statistics {     /* alphabetical after Z/W */
     Wdegenmax,
     Wdegentot,
     Zdegenvertex,
-    Zdelfacetdup, 
+    Zdelfacetdup,
     Zdelridge,
     Zdelvertextot,
     Zdelvertexmax,
@@ -123,9 +123,9 @@ enum statistics {     /* alphabetical after Z/W */
     Wduplicatetot,
     Zdupridge,
     Zdupsame,
-    Zflipped, 
-    Wflippedmax, 
-    Wflippedtot, 
+    Zflipped,
+    Wflippedmax,
+    Wflippedtot,
     Zflippedfacets,
     Zfindbest,
     Zfindbestmax,
@@ -209,13 +209,13 @@ enum statistics {     /* alphabetical after Z/W */
     Zpartflip,
     Zparthorizon,
     Zpartinside,
-    Zpartition, 
+    Zpartition,
     Zpartitionall,
     Zpartnear,
     Zpbalance,
     Wpbalance,
-    Wpbalance2, 
-    Zpostfacets, 
+    Wpbalance2,
+    Zpostfacets,
     Zpremergetot,
     Zprocessed,
     Zremvertex,
@@ -327,9 +327,9 @@ enum statistics {     /* for zzdef etc. macros */
 
 /*-<a                             href="qh-stat.htm#TOC"
   >-------------------------------</a><a name="ztype">-</a>
-  
+
   ztype
-    the type of a statistic sets its initial value.  
+    the type of a statistic sets its initial value.
 
   notes:
     The type should be the same as the macro for collecting the statistic
@@ -340,15 +340,15 @@ enum ztypes {zdoc,zinc,zadd,zmax,zmin,ZTYPEreal,wadd,wmax,wmin,ZTYPEend};
 
 /*-<a                             href="qh-stat.htm#TOC"
   >--------------------------------</a><a name="MAYdebugx">-</a>
-  
+
   MAYdebugx
     define as maydebug() to be called frequently for error trapping
 */
-#define MAYdebugx 
+#define MAYdebugx
 
 /*-<a                             href="qh-stat.htm#TOC"
   >--------------------------------</a><a name="zdef_">-</a>
-  
+
   zzdef_, zdef_( type, name, doc, -1)
     define a statistic (assumes 'qhstat.next= 0;')
 
@@ -367,7 +367,7 @@ enum ztypes {zdoc,zinc,zadd,zmax,zmin,ZTYPEreal,wadd,wmax,wmin,ZTYPEend};
 
 /*-<a                             href="qh-stat.htm#TOC"
   >--------------------------------</a><a name="zinc_">-</a>
-  
+
   zzinc_( name ), zinc_( name)
     increment an integer statistic
 */
@@ -380,7 +380,7 @@ enum ztypes {zdoc,zinc,zadd,zmax,zmin,ZTYPEreal,wadd,wmax,wmin,ZTYPEend};
 
 /*-<a                             href="qh-stat.htm#TOC"
   >--------------------------------</a><a name="zadd_">-</a>
-  
+
   zzadd_( name, value ), zadd_( name, value ), wadd_( name, value )
     add value to an integer or real statistic
 */
@@ -444,7 +444,7 @@ enum ztypes {zdoc,zinc,zadd,zmax,zmin,ZTYPEreal,wadd,wmax,wmin,ZTYPEend};
 
 /*-<a                             href="qh-stat.htm#TOC"
   >--------------------------------</a><a name="intrealT">-</a>
- 
+
   intrealT
     union of integer and real, used for statistics
 */
@@ -456,10 +456,10 @@ union intrealT {
 
 /*-<a                             href="qh-stat.htm#TOC"
   >--------------------------------</a><a name="qhstat">-</a>
-  
+
   qhstat
     global data structure for statistics
-  
+
   notes:
    access to qh_qhstat is via the "qhstat" macro.  There are two choices
    qh_QHpointer = 1     access globals via a pointer
@@ -471,15 +471,15 @@ union intrealT {
 
    allocated in stat.c
 */
-typedef struct qhstatT qhstatT; 
+typedef struct qhstatT qhstatT;
 #if qh_QHpointer
 #define qhstat qh_qhstat->
 extern qhstatT *qh_qhstat;
 #else
 #define qhstat qh_qhstat.
-extern qhstatT qh_qhstat; 
+extern qhstatT qh_qhstat;
 #endif
-struct qhstatT {  
+struct qhstatT {
   intrealT   stats[ZEND];     /* integer and real statistics */
   unsigned   char id[ZEND+10]; /* id's in print order */
   char      *doc[ZEND];       /* array of documentation strings */

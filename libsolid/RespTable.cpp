@@ -30,8 +30,7 @@
 
 
 
-const Response& RespTable::find(DtObjectRef obj1, DtObjectRef obj2) const 
-{
+const Response& RespTable::find(DtObjectRef obj1, DtObjectRef obj2) const {
   PairList::const_iterator i = pairList.find(make_ObjPair(obj1, obj2));
   if (i != pairList.end()) return (*i).second;
   SingleList::const_iterator j = singleList.find(obj1);
@@ -44,25 +43,19 @@ const Response& RespTable::find(DtObjectRef obj1, DtObjectRef obj2) const
 typedef vector<DtObjectRef> PartnerList;
 PartnerList partnerList;
 
-void RespTable::cleanObject(DtObjectRef obj) 
-{
+void RespTable::cleanObject(DtObjectRef obj) {
   resetSingle(obj);
-  for (PairList::const_iterator i = pairList.begin(); 
-       i != pairList.end(); ++i) 
-    {
-      if ((*i).first.first == obj) 
-	{ 
-	  partnerList.push_back((*i).first.second);
-	}
-      else if ((*i).first.second == obj) 
-	{
-	  partnerList.push_back((*i).first.first);
-	}
+  for (PairList::const_iterator i = pairList.begin();
+       i != pairList.end(); ++i) {
+    if ((*i).first.first == obj) {
+      partnerList.push_back((*i).first.second);
     }
-  while (!partnerList.empty()) 
-    {
-      resetPair(obj, partnerList.back());
-      partnerList.pop_back();
+    else if ((*i).first.second == obj) {
+      partnerList.push_back((*i).first.first);
     }
+  }
+  while (!partnerList.empty()) {
+    resetPair(obj, partnerList.back());
+    partnerList.pop_back();
+  }
 }
-

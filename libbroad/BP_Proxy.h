@@ -15,13 +15,13 @@ class MT_Point3;
 
 class BP_Proxy {
 public:
-    BP_Proxy(void *object, 
-				BP_Scene& scene, 
+    BP_Proxy(void *object,
+				BP_Scene& scene,
 				const MT_Point3& min,
 				const MT_Point3& max);
-	
+
     void setBBox(const MT_Point3& min, const MT_Point3& max);
-    
+
     void *getObject() { return m_object; }
 
 	MT_Scalar getMin(int i) const { return m_min[i].getPos(); }
@@ -36,13 +36,9 @@ private:
 
 inline bool BP_overlap(const BP_Proxy& a, const BP_Proxy& b)
 {
-	return a.getMin(0) <= b.getMax(0) && b.getMin(0) <= a.getMax(0) && 
+	return a.getMin(0) <= b.getMax(0) && b.getMin(0) <= a.getMax(0) &&
 		   a.getMin(1) <= b.getMax(1) && b.getMin(1) <= a.getMax(1) &&
 		   a.getMin(2) <= b.getMax(2) && b.getMin(2) <= a.getMax(2);
 }
 
 #endif
-
-
-
-

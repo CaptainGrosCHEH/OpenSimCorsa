@@ -8,8 +8,8 @@
 #define USE_QUADS
 
 typedef struct MyObject {
-  int id;  
-} MyObject; 
+  int id;
+} MyObject;
 
 float radii[3] = {8.0f,16.0f,8.0f};
 double torusradii[2] = {12.0,2.0};
@@ -21,7 +21,7 @@ GLUquadricObj *sphereqobj;
 
 /* ARGSUSED */
 void collide1(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
-	      const DtCollData *coll_data) 
+	      const DtCollData *coll_data)
 {
   glColor3f(0.125f,1.0f,0.125f);
 }
@@ -30,7 +30,7 @@ void collide1(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 void collide2(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 	      const DtCollData *coll_data) {
   FILE *stream = (FILE *)client_data;
-  fprintf(stream, "Object %d interferes with object %d\n", 
+  fprintf(stream, "Object %d interferes with object %d\n",
 	  (*(MyObject *)obj1).id, (*(MyObject *)obj2).id);
 }
 
@@ -61,7 +61,7 @@ int main(int argc, char *argv[])
   SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 5 ); // Set blue frame buffer size
   SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 ); // Set depth frame buffer size
   SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER,1); // Tell SDL we want Double buffering
-  
+
   if(SDL_SetVideoMode(800,600,0,SDL_OPENGL) == 0 )
     {
       fprintf(stderr, "Video mode set failed: %s\n",SDL_GetError()); // why did it failed?
@@ -87,7 +87,7 @@ int main(int argc, char *argv[])
   //glLightfv(GL_LIGHT1, GL_POSITION,LightPosition);
   //glEnable(GL_LIGHT1);
   //glEnable(GL_LIGHTING);
-  
+
   bool bRunning = true;
   SDL_Event event;
   CreateObjects();
@@ -111,14 +111,14 @@ int main(int argc, char *argv[])
 
       offset+=speed;
       dtSelectObject(&object1);
-      dtLoadIdentity();      
+      dtLoadIdentity();
       dtTranslate(offset,0.0f,-80.0f);
       q1.setRotation(Vector(1.0f,0.0f,0.0f),90);
       dtRotate(q1[X], q1[Y], q1[Z], q1[W]);
 
       dtSelectObject(&object2);
       dtLoadIdentity();
-      dtTranslate(0.0f,0.0f,-80.0f);      
+      dtTranslate(0.0f,0.0f,-80.0f);
       //q2.setRotation(Vector(0.0f,1.0f,-80.0f),fTorus2Rotation);
       //dtRotate(q2[X], q2[Y], q2[Z], q2[W]);
 
@@ -130,10 +130,10 @@ int main(int argc, char *argv[])
       glPushMatrix();
       glTranslatef(offset,0.0f,0.0f);
       glRotatef(90,1.0f,0.0f,0.0f);
-      
+
       DrawTorus();
       glPopMatrix();
-      glPushMatrix(); 
+      glPushMatrix();
       //glTranslatef(0.0f,0.0f,0.0f);
       //glRotatef(fTorus2Rotation,0.0f,1.0f,0.0f);
       glColor3f(1.0f,0.0f,0.0f);
@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
       glColor3f(1.0f,1.0f,1.0f);
 
       SDL_GL_SwapBuffers();
-    } 
+    }
   dtDeleteObject(&object1);
   dtDeleteObject(&object2);
   dtDeleteShape(torus);
@@ -161,20 +161,20 @@ void DrawTorus()
 {
   // Taken from sample.cpp
   double a = torusradii[0];
-  double b = torusradii[1]; 
+  double b = torusradii[1];
 
   const int n1 = 50;
   const int n2 = 50;
 
   for (int uc = 0; uc < n1; uc++)
     for (int vc = 0; vc < n2; vc++) {
-      double u1 = (TWO_PI*uc) / n1; 
-      double u2 = (TWO_PI*(uc+1)) / n1; 
-      double v1 = (TWO_PI*vc) / n2; 
-      double v2 = (TWO_PI*(vc+1)) / n2; 
-      
+      double u1 = (TWO_PI*uc) / n1;
+      double u2 = (TWO_PI*(uc+1)) / n1;
+      double v1 = (TWO_PI*vc) / n2;
+      double v2 = (TWO_PI*(vc+1)) / n2;
+
       double p1[3], p2[3], p3[3], p4[3];
-      
+
       p1[0] = (a - b * cos(v1)) * cos(u1);
       p2[0] = (a - b * cos(v1)) * cos(u2);
       p3[0] = (a - b * cos(v2)) * cos(u1);
@@ -187,7 +187,7 @@ void DrawTorus()
       p2[2] = b * sin(v1);
       p3[2] = b * sin(v2);
       p4[2] = b * sin(v2);
-      
+
 #ifdef USE_QUADS
       glBegin(GL_QUADS);
       {
@@ -196,8 +196,8 @@ void DrawTorus()
 	glVertex3f(p4[0], p4[1], p4[2]);
 	glVertex3f(p3[0], p3[1], p3[2]);
       }
-      glEnd();    
-#else      
+      glEnd();
+#else
       glBegin(GL_TRIANGLES);
       {
 	glVertex3f(p4[0], p4[1], p4[2]);
@@ -209,37 +209,37 @@ void DrawTorus()
     }
 }
 
-void CreateObjects() 
+void CreateObjects()
 {
   object1.id = 1;
   object2.id = 2;
-  
+
   torus = dtNewComplexShape();
   ellipsoid = dtEllipsoid(radii[0],radii[1],radii[2]);
   //ellipsoid = dtBox(1.0f,1.0f,1.0f);
-  
-  double a = torusradii[0];
-  double b = torusradii[1]; 
 
-  fprintf(stdout, "Loading a torus with a major radius of %d and a minor radius of %d%,\n", (int)a, (int)b); 
-  
+  double a = torusradii[0];
+  double b = torusradii[1];
+
+  fprintf(stdout, "Loading a torus with a major radius of %d and a minor radius of %d%,\n", (int)a, (int)b);
+
   const int n1 = 50;
   const int n2 = 50;
 
 #ifdef USE_QUADS
-  fprintf(stdout, "composed of %d quads...",n1 * n2); fflush(stdout); 
+  fprintf(stdout, "composed of %d quads...",n1 * n2); fflush(stdout);
 #else
-  fprintf(stdout, "composed of %d triangles...", 2 * n1 * n2); fflush(stdout); 
+  fprintf(stdout, "composed of %d triangles...", 2 * n1 * n2); fflush(stdout);
 #endif
   for (int uc = 0; uc < n1; uc++)
     for (int vc = 0; vc < n2; vc++) {
-      double u1 = (TWO_PI*uc) / n1; 
-      double u2 = (TWO_PI*(uc+1)) / n1; 
-      double v1 = (TWO_PI*vc) / n2; 
-      double v2 = (TWO_PI*(vc+1)) / n2; 
-      
+      double u1 = (TWO_PI*uc) / n1;
+      double u2 = (TWO_PI*(uc+1)) / n1;
+      double v1 = (TWO_PI*vc) / n2;
+      double v2 = (TWO_PI*(vc+1)) / n2;
+
       double p1[3], p2[3], p3[3], p4[3];
-      
+
       p1[0] = (a - b * cos(v1)) * cos(u1);
       p2[0] = (a - b * cos(v1)) * cos(u2);
       p3[0] = (a - b * cos(v2)) * cos(u1);
@@ -252,15 +252,15 @@ void CreateObjects()
       p2[2] = b * sin(v1);
       p3[2] = b * sin(v2);
       p4[2] = b * sin(v2);
-      
+
 #ifdef USE_QUADS
       dtBegin(DT_POLYGON);
       dtVertex(p1[0], p1[1], p1[2]);
       dtVertex(p2[0], p2[1], p2[2]);
       dtVertex(p4[0], p4[1], p4[2]);
       dtVertex(p3[0], p3[1], p3[2]);
-      dtEnd();    
-#else      
+      dtEnd();
+#else
       dtBegin(DT_SIMPLEX);
       dtVertex(p1[0], p1[1], p1[2]);
       dtVertex(p2[0], p2[1], p2[2]);
@@ -271,15 +271,15 @@ void CreateObjects()
       dtVertex(p1[0], p1[1], p1[2]);
       dtVertex(p2[0], p2[1], p2[2]);
       dtEnd();
-#endif  
+#endif
     }
   fprintf(stdout, "done.\n");
   fprintf(stdout, "Building hierarchy..."); fflush(stderr);
   dtEndComplexShape();
   fprintf(stdout, "done.\n");
- 
-  dtCreateObject(&object1, torus); 
-  dtCreateObject(&object2, ellipsoid); 
+
+  dtCreateObject(&object1, torus);
+  dtCreateObject(&object2, ellipsoid);
 
   dtDisableCaching();
 

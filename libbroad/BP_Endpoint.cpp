@@ -12,20 +12,20 @@
 #include "BP_Scene.h"
 
 
-BP_Endpoint::BP_Endpoint(MT_Scalar pos, Type type, BP_Proxy *proxy, 
+BP_Endpoint::BP_Endpoint(MT_Scalar pos, Type type, BP_Proxy *proxy,
 							   GEN_List& endpointList) :
     m_pos(pos), m_type(type), m_proxy(proxy)
 {
 	GEN_Link *next = endpointList.getHead();
-	
+
 	while (!next->isTail() && (*(BP_Endpoint *)next < *this)) {
 		next = next->getNext();
 	}
-	insertBefore(next);       	
+	insertBefore(next);
 }
 
 BP_Endpoint::~BP_Endpoint()
-{ 
+{
     if (m_proxy != 0) {
 		remove();
     }
@@ -35,14 +35,14 @@ void encounters(const BP_Endpoint& a, const BP_Endpoint& b,
 				BP_Scene& scene,	T_Overlap overlap)
 {
 	assert(a.m_proxy != b.m_proxy);
-	
+
     if ((a.m_type != b.m_type) && overlap(*a.m_proxy, *b.m_proxy)) {
         if (a.m_type == BP_Endpoint::MAXIMUM) {
-			scene.callBeginOverlap(a.m_proxy->getObject(), 
+			scene.callBeginOverlap(a.m_proxy->getObject(),
 								   b.m_proxy->getObject());
         }
         else {
-			scene.callEndOverlap(a.m_proxy->getObject(), 
+			scene.callEndOverlap(a.m_proxy->getObject(),
 								 b.m_proxy->getObject());
 		}
     }
@@ -53,7 +53,7 @@ void BP_Endpoint::move(MT_Scalar x, BP_Scene& scene, T_Overlap overlap)
     int sign = MT_sign(x - m_pos);
 
     m_pos = x;
-    
+
     switch (sign) {
     case -1: {
 		GEN_Link *prev = getPrev();
@@ -77,21 +77,14 @@ void BP_Endpoint::move(MT_Scalar x, BP_Scene& scene, T_Overlap overlap)
                 next = next->getNext();
             }
             while (!next->isTail() && (*(BP_Endpoint *)next < *this));
-            insertBefore(next);   
+            insertBefore(next);
         }
         break;
     }
     case 0:
-        // nothing to do 
+        // nothing to do
 		break;
 	default:
 		assert(false);
     }
 }
-
-
-
-
-
-
-

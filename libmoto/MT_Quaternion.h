@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -21,24 +21,24 @@
 class MT_Quaternion : public MT_Vector4 {
 public:
 	static const MT_Quaternion IDENTITY;
-	
+
     MT_Quaternion() {}
     explicit MT_Quaternion(const float *v) : MT_Vector4(v) {}
     explicit MT_Quaternion(const double *v) : MT_Vector4(v) {}
     MT_Quaternion(MT_Scalar x, MT_Scalar y, MT_Scalar z, MT_Scalar w) :
         MT_Vector4(x, y, z, w) {}
-    MT_Quaternion(const MT_Vector3& axis, MT_Scalar angle) { 
-        setRotation(axis, angle); 
+    MT_Quaternion(const MT_Vector3& axis, MT_Scalar angle) {
+        setRotation(axis, angle);
     }
-    MT_Quaternion(MT_Scalar yaw, MT_Scalar pitch, MT_Scalar roll) { 
-        setEuler(yaw, pitch, roll); 
+    MT_Quaternion(MT_Scalar yaw, MT_Scalar pitch, MT_Scalar roll) {
+        setEuler(yaw, pitch, roll);
     }
 
     void setRotation(const MT_Vector3& axis, MT_Scalar angle) {
         MT_Scalar d = axis.length();
         assert(d != MT_Scalar(0.0));
         MT_Scalar s = sin(angle * MT_Scalar(0.5)) / d;
-        setValue(axis[0] * s, axis[1] * s, axis[2] * s, 
+        setValue(axis[0] * s, axis[1] * s, axis[2] * s,
                  cos(angle * MT_Scalar(0.5)));
     }
 
@@ -54,9 +54,9 @@ public:
                  sinRoll * cosPitch * cosYaw - cosRoll * sinPitch * sinYaw,
                  cosRoll * cosPitch * cosYaw + sinRoll * sinPitch * sinYaw);
     }
-  
+
     MT_Quaternion& operator*=(const MT_Quaternion& q);
-     
+
     void conjugate();
     MT_Quaternion conjugate() const;
 
@@ -66,7 +66,7 @@ public:
  	MT_Quaternion slerp(const MT_Quaternion& q, MT_Scalar t) const;
 	MT_Quaternion power(MT_Scalar s) const;
 	MT_Quaternion log() const;
-	
+
 	static MT_Quaternion random();
 };
 
@@ -90,6 +90,3 @@ MT_Quaternion MT_log(const MT_Quaternion& q);
 #endif
 
 #endif
-
-
-

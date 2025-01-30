@@ -69,7 +69,7 @@ const float stepsize = 0.016;
 float boxsize[3]={20.0f,20.0f,5.0f};
 
 void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
-		     const DtCollData *coll_data) 
+		     const DtCollData *coll_data)
 {
   if(coll_data!=NULL)
     {
@@ -84,8 +84,8 @@ void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
     }
 }
 
-int main(int argc, char *argv[]) 
-{    
+int main(int argc, char *argv[])
+{
   player.id = 1;
   player.pos[X]=0.0f;
   player.pos[Y]=0.0f;
@@ -94,14 +94,14 @@ int main(int argc, char *argv[])
   player.radii[Y]=5.0f;
   player.radii[Z]=10.0f;
   object2.id = 2;
-  
+
   if (!LoadWorld()) return -1;
   ellipsoid = dtEllipsoid(player.radii[0],player.radii[1],player.radii[2]);
   //ellipsoid = dtSphere(player.radii[2]);
   box = dtBox(boxsize[0],boxsize[1],boxsize[2]);
-  dtCreateObject(&player, ellipsoid); 
-  dtCreateObject(&object2, world); 
-  dtCreateObject(&object3, box); 
+  dtCreateObject(&player, ellipsoid);
+  dtCreateObject(&object2, world);
+  dtCreateObject(&object3, box);
 
   //dtDisableCaching();
 
@@ -123,7 +123,7 @@ int main(int argc, char *argv[])
   SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 5 ); // Set blue frame buffer size
   SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 ); // Set depth frame buffer size
   SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER,1); // Tell SDL we want Double buffering
-  
+
   if(SDL_SetVideoMode(800,600,0,SDL_OPENGL) == 0 )
     {
       fprintf(stderr, "Video mode set failed: %s\n",SDL_GetError()); // why did it failed?
@@ -176,7 +176,7 @@ int main(int argc, char *argv[])
       glPopMatrix();
       DrawBox(boxsize[0],boxsize[1],boxsize[2]);
       SDL_GL_SwapBuffers();
-    } 
+    }
   gluDeleteQuadric(sphereqobj);
   dtDeleteObject(&player);
   dtDeleteObject(&object2);
@@ -188,29 +188,29 @@ bool LoadWorld()
 {
   world = dtNewComplexShape();
   ////////////////////////////////////////////////////////////////////////////////
-  
-  fprintf(stdout, "Loading the World Model..."); 
- 
+
+  fprintf(stdout, "Loading the World Model...");
+
 
   ifstream arg_s("world.vrt");
-    
+
   // Quit if not found.
 
    if(!arg_s) { cout << "?????" <<endl;return false;}
-  
+
   // if no vertextree is declared, skip the lines
    char ch;
   arg_s >> ch;
   assert(ch == '[');
 
-  
+
   Point point;
-  
+
   // Extract Points
   do
   {
-    arg_s>>point[0]>>point[1]>>point[2]>>ch; 
-    points.push_back(point);  
+    arg_s>>point[0]>>point[1]>>point[2]>>ch;
+    points.push_back(point);
   }
   while (ch == ',');
   assert(ch == ']');
@@ -221,12 +221,12 @@ bool LoadWorld()
   // extract indexes
   do
   {
-    int index;    
+    int index;
     dtBegin(DT_POLYGON);
     do
-    { 
+    {
       arg_s >> index >> ch;
-      if (index >= 0) 
+      if (index >= 0)
 	  {
 	    dtVertexIndex(index);
 	    indexes.push_back(index);
@@ -237,7 +237,7 @@ bool LoadWorld()
   }
   while (ch == ',');
   assert(ch == ']');
-  
+
   //--------------------------------------------------------
   fprintf(stdout, "done.\n");
   fprintf(stdout, "Building hierarchy..."); fflush(stdout);
@@ -285,7 +285,7 @@ void DrawBox(float width, float height, float depth)
     glVertex3f(-wdiv2,hdiv2,-ddiv2);
 
     glVertex3f(-wdiv2,-hdiv2,ddiv2);
-    glVertex3f(-wdiv2,-hdiv2,-ddiv2);    
+    glVertex3f(-wdiv2,-hdiv2,-ddiv2);
 
     glVertex3f(wdiv2,-hdiv2,ddiv2);
     glVertex3f(wdiv2,-hdiv2,-ddiv2);
@@ -298,7 +298,7 @@ void DrawBox(float width, float height, float depth)
   }
   glEnd();
   glPopMatrix();
-  
+
 }
 void DrawWorld()
 {
@@ -318,7 +318,7 @@ void Step(float step)
   gravityvel+=gravity*step;
   player.pos[Z]+=(gravityvel*step);
   dtSelectObject(&player);
-  dtLoadIdentity();      
+  dtLoadIdentity();
   dtTranslate(player.pos[X],player.pos[Y],player.pos[Z]);
   dtTest();
 }

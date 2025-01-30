@@ -1,7 +1,7 @@
 /*<html><pre>  -<a                             href="qh-mem.htm"
   >-------------------------------</a><a name="TOP">-</a>
 
-   mem.h 
+   mem.h
      prototypes for memory management functions
 
    see qh-mem.htm, mem.c and qset.h
@@ -19,7 +19,7 @@
 
 /*-<a                             href="qh-mem.htm#TOC"
   >-------------------------------</a><a name="NOmem">-</a>
-  
+
   qh_NOmem
     turn off quick-fit memory allocation
 
@@ -38,9 +38,9 @@
     its own memory, we need to explicitly specify alignment in
     qh_meminitbuffers().
 
-    A safe choice is sizeof(double).  sizeof(float) may be used if doubles 
+    A safe choice is sizeof(double).  sizeof(float) may be used if doubles
     do not occur in data structures and pointers are the same size.  Be careful
-    of machines (e.g., DEC Alpha) with large pointers.  If gcc is available, 
+    of machines (e.g., DEC Alpha) with large pointers.  If gcc is available,
     use __alignof__(double) or fmax_(__alignof__(float), __alignof__(void *)).
 
    see <a href="user.h#MEMalign">qh_MEMalign</a> in user.h for qhull's alignment
@@ -51,28 +51,28 @@
 
 /*-<a                             href="qh-mem.htm#TOC"
   >--------------------------------</a><a name="ptr_intT">-</a>
-  
+
   ptr_intT
     for casting a void* to an integer-type
-  
+
   notes:
-    On 64-bit machines, a pointer may be larger than an 'int'.  
+    On 64-bit machines, a pointer may be larger than an 'int'.
     qh_meminit() checks that 'long' holds a 'void*'
 */
 typedef unsigned long ptr_intT;
 
 /*-<a                             href="qh-mem.htm#TOC"
   >--------------------------------</a><a name="qhmemT">-</a>
- 
+
   qhmemT
     global memory structure for mem.c
- 
+
  notes:
    users should ignore qhmem except for writing extensions
-   qhmem is allocated in mem.c 
-   
+   qhmem is allocated in mem.c
+
    qhmem could be swapable like qh and qhstat, but then
-   multiple qh's and qhmem's would need to keep in synch.  
+   multiple qh's and qhmem's would need to keep in synch.
    A swapable qhmem would also waste memory buffers.  As long
    as memory operations are atomic, there is no problem with
    multiple qh structures being active at the same time.
@@ -80,7 +80,7 @@ typedef unsigned long ptr_intT;
    contents of qhmem.
 */
 typedef struct qhmemT qhmemT;
-extern qhmemT qhmem; 
+extern qhmemT qhmem;
 
 struct qhmemT {               /* global memory management variables */
   int      BUFsize;	      /* size of memory allocation buffer */
@@ -117,9 +117,9 @@ struct qhmemT {               /* global memory management variables */
 
 /*-<a                             href="qh-mem.htm#TOC"
   >--------------------------------</a><a name="memalloc_">-</a>
-   
-  qh_memalloc_(size, object, type)  
-    returns object of size bytes 
+
+  qh_memalloc_(size, object, type)
+    returns object of size bytes
 	assumes size<=qhmem.LASTsize and void **freelistp is a temp
 */
 
@@ -138,8 +138,8 @@ struct qhmemT {               /* global memory management variables */
 
 /*-<a                             href="qh-mem.htm#TOC"
   >--------------------------------</a><a name="memfree_">-</a>
-   
-  qh_memfree_(object, size) 
+
+  qh_memfree_(object, size)
     free up an object
 
   notes:

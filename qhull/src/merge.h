@@ -1,7 +1,7 @@
 /*<html><pre>  -<a                             href="qh-merge.htm"
   >-------------------------------</a><a name="TOP">-</a>
 
-   merge.h 
+   merge.h
    header file for merge.c
 
    see qh-merge.htm and merge.c
@@ -25,7 +25,7 @@
 
 /*-<a                             href="qh-merge.htm#TOC"
   >--------------------------------</a><a name="qh_ANGLEdegen">-</a>
-  
+
   qh_ANGLEdegen
     indicates degenerate facet in mergeT->angle
 */
@@ -33,10 +33,10 @@
 
 /*-<a                             href="qh-merge.htm#TOC"
   >--------------------------------</a><a name="qh_ANGLEconcave">-</a>
-  
+
   qh_ANGLEconcave
     offset to indicate concave facets in mergeT->angle
-  
+
   notes:
     concave facets are assigned the range of [2,4] in mergeT->angle
     roundoff error may make the angle less than 2
@@ -45,7 +45,7 @@
 
 /*-<a                             href="qh-merge.htm#TOC"
   >--------------------------------</a><a name="MRG">-</a>
-  
+
   MRG... (mergeType)
     indicates the type of a merge (mergeT->type)
 */
@@ -67,9 +67,9 @@ typedef enum {	/* in sort order for facet_mergeset */
 
 /*-<a                             href="qh-merge.htm#TOC"
   >--------------------------------</a><a name="qh_MERGEapex">-</a>
-  
+
   qh_MERGEapex
-    flag for qh_mergefacet() to indicate an apex merge  
+    flag for qh_mergefacet() to indicate an apex merge
 */
 #define qh_MERGEapex     True
 
@@ -77,7 +77,7 @@ typedef enum {	/* in sort order for facet_mergeset */
 
 /*-<a                             href="qh-merge.htm#TOC"
   >--------------------------------</a><a name="mergeT">-</a>
-     
+
   mergeT
     structure used to merge facets
 */
@@ -95,10 +95,10 @@ struct mergeT {		/* initialize in qh_appendmergeset */
 
 /*-<a                             href="qh-merge.htm#TOC"
   >--------------------------------</a><a name="FOREACHmerge_">-</a>
-     
+
   FOREACHmerge_( merges ) {...}
     assign 'merge' to each merge in merges
-       
+
   notes:
     uses 'mergeT *merge, **mergep;'
     if qh_mergefacet(),
@@ -110,7 +110,7 @@ struct mergeT {		/* initialize in qh_appendmergeset */
 /*============ prototypes in alphabetical order after pre/postmerge =======*/
 
 void    qh_premerge (vertexT *apex, realT maxcentrum, realT maxangle);
-void    qh_postmerge (char *reason, realT maxcentrum, realT maxangle, 
+void    qh_postmerge (char *reason, realT maxcentrum, realT maxangle,
              boolT vneighbors);
 void    qh_all_merges (boolT othermerge, boolT vneighbors);
 void    qh_appendmergeset(facetT *facet, facetT *neighbor, mergeType mergetype, realT *angle);
@@ -132,7 +132,7 @@ void 	qh_forcedmerges( boolT *wasmerge);
 void	qh_getmergeset(facetT *facetlist);
 void 	qh_getmergeset_initial (facetT *facetlist);
 void    qh_hashridge (setT *hashtable, int hashsize, ridgeT *ridge, vertexT *oldvertex);
-ridgeT *qh_hashridge_find (setT *hashtable, int hashsize, ridgeT *ridge, 
+ridgeT *qh_hashridge_find (setT *hashtable, int hashsize, ridgeT *ridge,
               vertexT *vertex, vertexT *oldvertex, int *hashslot);
 void 	qh_makeridges(facetT *facet);
 void    qh_mark_dupridges(facetT *facetlist);

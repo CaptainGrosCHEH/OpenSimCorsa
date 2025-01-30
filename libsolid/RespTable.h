@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -36,37 +36,32 @@ typedef map<DtObjectRef, Response, less<DtObjectRef> > SingleList;
 typedef pair<DtObjectRef, DtObjectRef> ObjPair;
 typedef map<ObjPair, Response, less<ObjPair> > PairList;
 
-inline ObjPair make_ObjPair(DtObjectRef x, DtObjectRef y) 
-{
+inline ObjPair make_ObjPair(DtObjectRef x, DtObjectRef y) {
   return y < x ? make_pair(y, x) : make_pair(x, y);
 }
 
-class RespTable 
-{
- public:
+class RespTable {
+public:
   const Response& find(DtObjectRef obj1, DtObjectRef obj2) const;
   void cleanObject(DtObjectRef obj);
-  
-  void setDefault(const Response& resp) 
-  { defaultResp = resp; }
-  
-  void setSingle(DtObjectRef obj, const Response& resp) 
-  { 
-    singleList[obj] = resp; 
+
+  void setDefault(const Response& resp) { defaultResp = resp; }
+
+  void setSingle(DtObjectRef obj, const Response& resp) {
+    singleList[obj] = resp;
   }
 
-  void resetSingle(DtObjectRef obj) 
-  { singleList.erase(obj); }
-  
-  void setPair(DtObjectRef obj1, DtObjectRef obj2, const Response& resp) 
-  {
+  void resetSingle(DtObjectRef obj) { singleList.erase(obj); }
+
+  void setPair(DtObjectRef obj1, DtObjectRef obj2, const Response& resp) {
     pairList[make_ObjPair(obj1, obj2)] = resp;
   }
 
-  void resetPair(DtObjectRef obj1, DtObjectRef obj2) 
-  {
-    pairList.erase(make_ObjPair(obj1, obj2)); 
+  void resetPair(DtObjectRef obj1, DtObjectRef obj2) {
+    pairList.erase(make_ObjPair(obj1, obj2));
   }
+
+
 
 private:
   Response defaultResp;

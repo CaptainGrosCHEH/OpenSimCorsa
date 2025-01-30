@@ -6,7 +6,7 @@
  * provided that the above copyright notice appear in all copies and
  * that both that copyright notice and this permission notice appear
  * in supporting documentation.  Dtecta makes no representations about
- * the suitability of this software for any purpose.  It is provided 
+ * the suitability of this software for any purpose.  It is provided
  * "as is" without express or implied warranty.
  */
 
@@ -33,11 +33,11 @@ const MT_Scalar  MT_INFINITY    (FLT_MAX);
 inline int MT_sign(MT_Scalar x) {
     return x < MT_Scalar(0.0) ? -1 : x > MT_Scalar(0.0) ? 1 : 0;
 }
- 
+
 inline MT_Scalar MT_abs(MT_Scalar x) { return fabsf(x); }
 inline MT_Scalar MT_sqrt(MT_Scalar x) { return sqrtf(x); }
 
-inline MT_Scalar MT_random() { 
+inline MT_Scalar MT_random() {
     return MT_Scalar(GEN_rand()) / MT_Scalar(GEN_RAND_MAX);
 }
 
@@ -45,4 +45,3 @@ inline MT_Scalar MT_radians(MT_Scalar x) { return x * MT_RADS_PER_DEG; }
 inline MT_Scalar MT_degrees(MT_Scalar x) { return x * MT_DEGS_PER_RAD; }
 
 #endif
-

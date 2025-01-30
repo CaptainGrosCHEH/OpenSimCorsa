@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -33,7 +33,6 @@
 #include "Cone.h"
 #include "Cylinder.h"
 #include "Sphere.h"
-#include "Ellipsoid.h"
 #include "Complex.h"
 #include "Encounter.h"
 #include "Object.h"
@@ -58,7 +57,7 @@ typedef set<Encounter> ProxList;
 
 static PointBuf pointBuf;
 static IndexBuf indexBuf;
-static PolyList polyList; 
+static PolyList polyList;
 static ComplexList complexList;
 static ObjectList objectList;
 static RespTable respTable;
@@ -85,6 +84,7 @@ static BP_SceneHandle broadphase = BP_CreateScene(&proxList, addPair, removePair
 
 extern Scalar rel_error;
 
+
 DtShapeRef dtBox(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
   return (DtShapeRef)new Box(x,y,z);
 }
@@ -101,11 +101,6 @@ DtShapeRef dtSphere(DT_Scalar radius) {
   return (DtShapeRef)new Sphere(radius);
 }
 
-DtShapeRef dtEllipsoid(DT_Scalar radiusx,DT_Scalar radiusy,DT_Scalar radiusz) 
-{
-  return (DtShapeRef) new Ellipsoid(radiusx,radiusy,radiusz);
-}
-
 DtShapeRef dtNewComplexShape() {
   if (!currentComplex) currentComplex = new Complex;
   return (DtShapeRef)currentComplex;
@@ -118,107 +113,93 @@ void dtEndComplexShape() {
     currentComplex->setBase(ptr,true);
     pointBuf.erase(pointBuf.begin(),pointBuf.end());
   }
-  currentComplex->finish(int(polyList.size()),&polyList[0]);
+  currentComplex->finish(polyList.size(),&polyList[0]);
   polyList.erase(polyList.begin(), polyList.end());
   complexList.push_back(currentComplex);
   currentComplex = 0;
 }
 
-void dtBegin(DtPolyType type) 
-{
+void dtBegin(DtPolyType type) {
   currentType = type;
 }
 
-void dtEnd() 
-{
-  dtVertexIndices(currentType,int(indexBuf.size()),&indexBuf[0]);
+void dtEnd() {
+  dtVertexIndices(currentType,indexBuf.size(),&indexBuf[0]);
   indexBuf.erase(indexBuf.begin(),indexBuf.end());
 }
 
-void dtVertex(DT_Scalar x,DT_Scalar y,DT_Scalar z) 
-{
+void dtVertex(DT_Scalar x,DT_Scalar y,DT_Scalar z) {
   Point p(x,y,z);
-  int i = int(pointBuf.size())-20;
+  int i = pointBuf.size()-20;
   if (i < 0) i = 0;
   while (i < (int)pointBuf.size() && !(pointBuf[i] == p)) ++i;
   if (i == (int)pointBuf.size()) pointBuf.push_back(p);
   indexBuf.push_back(i);
 }
 
-void dtVertexBase(const void *base) 
-{
-  currentComplex->setBase(base); 
+void dtVertexBase(const void *base) {
+  currentComplex->setBase(base);
 }
 
-void dtVertexIndex(DT_Index idx) 
-{
+void dtVertexIndex(DT_Index idx) {
   indexBuf.push_back(idx);
 }
 
-void dtVertexIndices(DtPolyType type,DT_Count cnt,const DT_Index *indices) 
-{
-  if (currentComplex) 
-    {
-      const Polytope *poly;
-      switch (type) {
-      case DT_SIMPLEX:
-	poly = new Simplex(currentComplex->getBase(), cnt, indices);
-	break;
-      case DT_POLYGON:
-	poly = new Polygon(currentComplex->getBase(), cnt, indices);
-	break;
-      case DT_POLYHEDRON:
-	if (currentComplex->getBase().getPointer()==0) {
-	  currentComplex->setBase(&pointBuf[0]);
-	  poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
-	  currentComplex->setBase(0);
-	}
-	else poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
-	break;
+void dtVertexIndices(DtPolyType type,DT_Count cnt,const DT_Index *indices) {
+  if (currentComplex) {
+    const Polytope *poly;
+    switch (type) {
+    case DT_SIMPLEX:
+      poly = new Simplex(currentComplex->getBase(), cnt, indices);
+      break;
+    case DT_POLYGON:
+      poly = new Polygon(currentComplex->getBase(), cnt, indices);
+      break;
+    case DT_POLYHEDRON:
+      if (currentComplex->getBase().getPointer()==0) {
+	currentComplex->setBase(&pointBuf[0]);
+	poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
+	currentComplex->setBase(0);
       }
-      polyList.push_back(poly);
+      else poly = new Polyhedron(currentComplex->getBase(),cnt,indices);
+      break;
     }
+    polyList.push_back(poly);
+  }
 }
 
-void dtVertexRange(DtPolyType type, DT_Index first, DT_Count cnt) 
-{
+void dtVertexRange(DtPolyType type, DT_Index first, DT_Count cnt) {
   DT_Index *indices = new DT_Index[cnt];
   for (unsigned int i = 0; i < cnt;++i) indices[i] = first + i;
   dtVertexIndices(type,cnt,indices);
   delete [] indices;
 }
 
-void dtDeleteShape(DtShapeRef shape) 
-{
-  if (((Shape *)shape)->getType() == COMPLEX) 
-    {
-      ComplexList::iterator i = 
-	find(complexList.begin(), complexList.end(), (Complex *)shape);
-      if (i != complexList.end()) complexList.erase(i);
-    }
-  delete (Shape *)shape; 
+void dtDeleteShape(DtShapeRef shape) {
+  if (((Shape *)shape)->getType() == COMPLEX) {
+    ComplexList::iterator i =
+      find(complexList.begin(), complexList.end(), (Complex *)shape);
+    if (i != complexList.end()) complexList.erase(i);
+  }
+  delete (Shape *)shape;
 }
 
-void dtChangeVertexBase(DtShapeRef shape, const void *base) 
-{
+void dtChangeVertexBase(DtShapeRef shape, const void *base) {
   if (((Shape *)shape)->getType() == COMPLEX)
     ((Complex *)shape)->changeBase(base);
-  for (ObjectList::const_iterator i = objectList.begin(); 
-       i != objectList.end(); ++i) 
-    {
-      if ((*i).second->shapePtr == (Shape *)shape) 
-	{
-	  (*i).second->do_broadphase();
-	}
+  for (ObjectList::const_iterator i = objectList.begin();
+       i != objectList.end(); ++i) {
+    if ((*i).second->shapePtr == (Shape *)shape) {
+      (*i).second->do_broadphase();
     }
+  }
 }
 
 
 // Object instantiation
 
-void dtCreateObject(DtObjectRef object, DtShapeRef shape) 
-{
-  currentObject = objectList[object] = new Object(object,(Shape *)shape, broadphase);
+void dtCreateObject(DtObjectRef object, DtShapeRef shape) {
+ currentObject = objectList[object] = new Object(object,(Shape *)shape, broadphase);
 }
 
 void dtSelectObject(DtObjectRef object) {
@@ -251,30 +232,26 @@ void dtScale(DT_Scalar x, DT_Scalar y, DT_Scalar z) {
   if (currentObject) currentObject->scale(x, y, z);
 }
 
-void dtLoadIdentity() { 
+void dtLoadIdentity() {
   if (currentObject) currentObject->setIdentity();
 }
 
-void dtLoadMatrixf(const float *m) { 
+void dtLoadMatrixf(const float *m) {
   if (currentObject) currentObject->setMatrix(m);
 }
 
-// Saved for later
-/*
-void dtLoadMatrixd(const double *m) { 
+void dtLoadMatrixd(const double *m) {
   if (currentObject) currentObject->setMatrix(m);
 }
-*/
 
-void dtMultMatrixf(const float *m) { 
+void dtMultMatrixf(const float *m) {
   if (currentObject) currentObject->multMatrix(m);
 }
 
-// Saved for later
-/*void dtMultMatrixd(const double *m) { 
+void dtMultMatrixd(const double *m) {
   if (currentObject) currentObject->multMatrix(m);
 }
-*/
+
 // Response
 
 void dtSetDefaultResponse(DtResponse response, DtResponseType type,
@@ -286,7 +263,7 @@ void dtClearDefaultResponse() {
   respTable.setDefault(Response());
 }
 
-void dtSetObjectResponse(DtObjectRef object, DtResponse response, 
+void dtSetObjectResponse(DtObjectRef object, DtResponse response,
 				 DtResponseType type, void *client_data) {
   respTable.setSingle(object, Response(response, type, client_data));
 }
@@ -299,8 +276,8 @@ void dtResetObjectResponse(DtObjectRef object) {
   respTable.resetSingle(object);
 }
 
-void dtSetPairResponse(DtObjectRef object1, DtObjectRef object2, 
-			       DtResponse response, DtResponseType type, 
+void dtSetPairResponse(DtObjectRef object1, DtObjectRef object2,
+			       DtResponse response, DtResponseType type,
 			       void * client_data) {
   respTable.setPair(object1, object2, Response(response, type, client_data));
 }
@@ -315,110 +292,79 @@ void dtResetPairResponse(DtObjectRef object1, DtObjectRef object2) {
 
 // Runtime
 
-void dtProceed() 
-{
-  for (ComplexList::iterator i = complexList.begin(); 
-       i != complexList.end(); ++i) 
+void dtProceed() {
+  for (ComplexList::iterator i = complexList.begin();
+       i != complexList.end(); ++i)
     (*i)->proceed();
-  for (ObjectList::const_iterator j = objectList.begin(); 
+  for (ObjectList::const_iterator j = objectList.begin();
        j != objectList.end(); ++j)
     (*j).second->proceed();
 }
 
-void dtEnableCaching() 
-{
+void dtEnableCaching() {
   for (ObjectList::const_iterator i=objectList.begin();i!=objectList.end();++i)
     (*i).second->do_broadphase();
   caching = true;
 }
 
-void dtDisableCaching() 
-{ 
-  caching = false; 
-}
+void dtDisableCaching() { caching = false; }
 
-void dtSetTolerance(DT_Scalar tol) 
-{ 
-  rel_error = tol; 
-}
+void dtSetTolerance(DT_Scalar tol) { rel_error = tol; }
 
-/*! 
-  \brief tests 2 objects for collision
-  \param e the Enconter data for the 2 colliding objects 
-*/
-bool object_test(Encounter& e) 
-{
+bool object_test(Encounter& e) {
   static Point p1, p2;
   const Response& resp = respTable.find(e.obj1->ref, e.obj2->ref);
-  switch (resp.type) 
-    {
-    case DT_SIMPLE_RESPONSE:
-      if (intersect(*e.obj1, *e.obj2, e.sep_axis)) 
-	{
-	  resp(e.obj1->ref, e.obj2->ref);
-	  return true; 
-	}
-      break;
-    case DT_SMART_RESPONSE:
-      if (prev_closest_points(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
-	{
-// 	  Vector v = e.obj1->prev(p1) - e.obj2->prev(p2);
-// 	  resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
- 	  resp(e.obj1->ref, e.obj2->ref, p1, p2, e.sep_axis);
-	  return true; 
-	}
-      break;
-    case DT_WITNESSED_RESPONSE:
-      if (common_point(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) 
-	{ 
-	  resp(e.obj1->ref, e.obj2->ref, p1, p2, Vector(0, 0, 0));
-	  return true; 
-	}
-      break;
-    default:
-      return false;
+  switch (resp.type) {
+  case DT_SIMPLE_RESPONSE:
+    if (intersect(*e.obj1, *e.obj2, e.sep_axis)) {
+      resp(e.obj1->ref, e.obj2->ref);
+      return true;
     }
+    break;
+  case DT_SMART_RESPONSE:
+    if (prev_closest_points(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) {
+      Vector v = e.obj1->prev(p1) - e.obj2->prev(p2);
+      resp(e.obj1->ref, e.obj2->ref, p1, p2, v);
+      return true;
+    }
+    break;
+  case DT_WITNESSED_RESPONSE:
+    if (common_point(*e.obj1, *e.obj2, e.sep_axis, p1, p2)) {
+      resp(e.obj1->ref, e.obj2->ref, p1, p2, Vector(0, 0, 0));
+      return true;
+    }
+    break;
+  default:
+    return false;
+  }
   return false;
 }
 
-DT_Count dtTest() 
-{
-  DT_Count cnt = 0;
-  if (caching) 
-    {
+DT_Count dtTest() {
+   DT_Count cnt = 0;
+   if (caching) {
       for (ObjectList::const_iterator j = objectList.begin();
-	   j != objectList.end(); ++j) 
-	{
-	  (*j).second->do_broadphase();
-	}
-      for (ProxList::iterator i = proxList.begin(); i != proxList.end(); ++i)
-	{
-	  if (object_test((Encounter &)*i))
-	    { 
-	      ++cnt; 
-	    }
-	}
-    }
-  else 
-    {
-      int c=0;
-      for (ObjectList::const_iterator j = objectList.begin();
-	   j != objectList.end(); ++j)
-	{
-	  for (ObjectList::const_iterator i = objectList.begin();
-	       i != j; ++i) 
-	    {
-	      Encounter e((*i).second, (*j).second);
-	      c++;
-	      if (object_test(e)) ++cnt;
-	    } 
-	}
-    }
+			j != objectList.end(); ++j) {
+	      (*j).second->do_broadphase();
+      }
+    for (ProxList::iterator i = proxList.begin(); i != proxList.end(); ++i)
+      if (object_test((Encounter &)*i)) ++cnt;
+  }
+  else {
+    int c=0;
+    for (ObjectList::const_iterator j = objectList.begin();
+	 j != objectList.end(); ++j)
+      for (ObjectList::const_iterator i = objectList.begin();
+	   i != j; ++i) {
+	Encounter e((*i).second, (*j).second);
+	c++;
+	if (object_test(e)) ++cnt;
+      }
+  }
   return cnt;
 }
 
-void dtTestObjects(DtObjectRef object1, DtObjectRef object2) 
-{
+void dtTestObjects(DtObjectRef object1, DtObjectRef object2) {
   // Programmed by Alok Menghrajani.
   // alok.menghrajani@epfl.ch
   static Object *obj1, *obj2;
@@ -445,16 +391,17 @@ void dtTestObjects(DtObjectRef object1, DtObjectRef object2)
 
   const Response& resp = respTable.find(obj1->ref, obj2->ref);
   switch (resp.type) {
+  case DT_NO_RESPONSE:
+	  break;
   case DT_SIMPLE_RESPONSE:
     if (intersect(*obj1, *obj2, sep_axis))
       resp(obj1->ref, obj2->ref);
     break;
   case DT_SMART_RESPONSE:
-    if (prev_closest_points(*obj1, *obj2, sep_axis, p1, p2)) 
-      {
-		Vector v = obj1->prev(p1) - obj2->prev(p2);
-		resp(obj1->ref, obj2->ref, p1, p2, v);
-      }
+    if (prev_closest_points(*obj1, *obj2, sep_axis, p1, p2)) {
+      Vector v = obj1->prev(p1) - obj2->prev(p2);
+      resp(obj1->ref, obj2->ref, p1, p2, v);
+    }
     break;
   case DT_WITNESSED_RESPONSE:
     if (common_point(*obj1, *obj2, sep_axis, p1, p2))

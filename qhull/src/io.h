@@ -1,7 +1,7 @@
 /*<html><pre>  -<a                             href="qh-io.htm"
   >-------------------------------</a><a name="TOP">-</a>
 
-   io.h 
+   io.h
    declarations of Input/Output functions
 
    see README, qhull.h and io.c
@@ -16,7 +16,7 @@
 
 /*-<a                             href="qh-io.htm#TOC"
   >--------------------------------</a><a name="qh_MAXfirst">-</a>
-  
+
   qh_MAXfirst
     maximum length of first two lines of stdin
 */
@@ -24,7 +24,7 @@
 
 /*-<a                             href="qh-io.htm#TOC"
   >--------------------------------</a><a name="qh_MINradius">-</a>
-  
+
   qh_MINradius
     min radius for Gp and Gv, fraction of maxcoord
 */
@@ -32,16 +32,16 @@
 
 /*-<a                             href="qh-io.htm#TOC"
   >--------------------------------</a><a name="qh_GEOMepsilon">-</a>
-  
+
   qh_GEOMepsilon
-    adjust outer planes for 'lines closer' and geomview roundoff.  
+    adjust outer planes for 'lines closer' and geomview roundoff.
     This prevents bleed through.
 */
 #define qh_GEOMepsilon 2e-3
 
 /*-<a                             href="qh-io.htm#TOC"
   >--------------------------------</a><a name="qh_WHITESPACE">-</a>
-  
+
   qh_WHITESPACE
     possible values of white space
 */
@@ -50,7 +50,7 @@
 
 /*-<a                             href="qh-io.htm#TOC"
   >--------------------------------</a><a name="RIDGE">-</a>
-  
+
   qh_RIDGE
     to select which ridges to print in qh_eachvoronoi
 */
@@ -62,7 +62,7 @@ qh_RIDGE;
 
 /*-<a                             href="qh-io.htm#TOC"
   >--------------------------------</a><a name="printvridgeT">-</a>
-  
+
   printvridgeT
     prints results of qh_printvdiagram
 
@@ -80,8 +80,8 @@ int	qh_compare_facetmerge(const void *p1, const void *p2);
 int	qh_compare_facetvisit(const void *p1, const void *p2);
 int	qh_compare_vertexpoint(const void *p1, const void *p2); /* not used */
 
-void    qh_countfacets (facetT *facetlist, setT *facets, boolT printall, 
-              int *numfacetsp, int *numsimplicialp, int *totneighborsp, 
+void    qh_countfacets (facetT *facetlist, setT *facets, boolT printall,
+              int *numfacetsp, int *numsimplicialp, int *totneighborsp,
               int *numridgesp, int *numcoplanarsp, int *numnumtricoplanarsp);
 pointT *qh_detvnorm (vertexT *vertex, vertexT *vertexA, setT *centers, realT *offsetp);
 setT   *qh_detvridge (vertexT *vertex);

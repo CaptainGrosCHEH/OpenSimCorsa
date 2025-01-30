@@ -37,7 +37,7 @@ float matrix[16];
 Vector depth_penetration;
 
 void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
-		     const DtCollData *coll_data) 
+		     const DtCollData *coll_data)
 {
   if(coll_data!=NULL)
     {
@@ -47,15 +47,15 @@ void CollideCallback(void * client_data, DtObjectRef obj1, DtObjectRef obj2,
 // 	      coll_data->normal[X],coll_data->normal[Y],coll_data->normal[Z]);
       depth_penetration[X]=coll_data->normal[X];
       depth_penetration[Y]=coll_data->normal[Y];
-      depth_penetration[Z]=coll_data->normal[Z];      
+      depth_penetration[Z]=coll_data->normal[Z];
 //       spherepos[0]+=depth_penetration[X];
 //       spherepos[1]+=depth_penetration[Y];
 //       spherepos[2]+=depth_penetration[Z];
   }
 }
 
-int main(int argc, char *argv[]) 
-{    
+int main(int argc, char *argv[])
+{
   sphere_id=1;
   box_id=2;
 
@@ -85,7 +85,7 @@ int main(int argc, char *argv[])
   SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 5 );
   SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
   SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER,1);
-  
+
   if(SDL_SetVideoMode(800,600,0,SDL_OPENGL) == 0 )
     {
       fprintf(stderr, "Video mode set failed: %s\n",SDL_GetError());
@@ -169,10 +169,10 @@ int main(int argc, char *argv[])
       DrawBox(10.0f,10.0f,10.0f);
       //DrawSphere(10.0f);
       glPopMatrix();
-      
+
       glDisable(GL_DEPTH_TEST);
       glColor3ub(0,0,255);
-      
+
       dtTest();
 
       glBegin(GL_LINES);
@@ -188,9 +188,9 @@ int main(int argc, char *argv[])
       }
       glEnd();
       glEnable(GL_DEPTH_TEST);
-      
+
       SDL_GL_SwapBuffers();
-    } 
+    }
   gluDeleteQuadric(sphereqobj);
   dtDeleteObject(&box_id);
   dtDeleteObject(&sphere_id);
@@ -204,8 +204,8 @@ void DrawBox(float width, float height, float depth)
   float wdiv2=width/2;
   float hdiv2=height/2;
   float ddiv2=depth/2;
-  
-  //glDisable(GL_TEXTURE_2D);  
+
+  //glDisable(GL_TEXTURE_2D);
   glPushMatrix();
   glBegin(GL_LINES);
   {
@@ -234,7 +234,7 @@ void DrawBox(float width, float height, float depth)
     glVertex3f(-wdiv2,hdiv2,-ddiv2);
 
     glVertex3f(-wdiv2,-hdiv2,ddiv2);
-    glVertex3f(-wdiv2,-hdiv2,-ddiv2);    
+    glVertex3f(-wdiv2,-hdiv2,-ddiv2);
 
     glVertex3f(wdiv2,-hdiv2,ddiv2);
     glVertex3f(wdiv2,-hdiv2,-ddiv2);

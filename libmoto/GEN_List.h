@@ -31,9 +31,9 @@ class GEN_Link {
 public:
     GEN_Link() : m_next(0), m_prev(0) {}
     GEN_Link(GEN_Link *next, GEN_Link *prev) : m_next(next), m_prev(prev) {}
-    
-    GEN_Link *getNext() const { return m_next; }  
-    GEN_Link *getPrev() const { return m_prev; }  
+
+    GEN_Link *getNext() const { return m_next; }
+    GEN_Link *getPrev() const { return m_prev; }
 
     bool isHead() const { return m_prev == 0; }
     bool isTail() const { return m_next == 0; }
@@ -51,20 +51,20 @@ public:
     void insertBefore(GEN_Link *link) {
         attachAfter(link->m_prev);
 		attachBefore(link);
-    } 
+    }
 
     void insertAfter(GEN_Link *link) {
         attachBefore(link->m_next);
 		attachAfter(link);
-    } 
+    }
 
-    void remove() { 
-        m_next->m_prev = m_prev; 
+    void remove() {
+        m_next->m_prev = m_prev;
         m_prev->m_next = m_next;
 		m_next = m_prev = 0;
     }
 
-private:  
+private:
     GEN_Link  *m_next;
     GEN_Link  *m_prev;
 };
@@ -74,14 +74,14 @@ class GEN_List {
 public:
     GEN_List() : m_head(&m_tail, 0), m_tail(0, &m_head) {}
 
-    GEN_Link *getHead() const { return m_head.getNext(); } 
-    GEN_Link *getTail() const { return m_tail.getPrev(); } 
+    GEN_Link *getHead() const { return m_head.getNext(); }
+    GEN_Link *getTail() const { return m_tail.getPrev(); }
 
 	void clear() { m_head.attachBefore(&m_tail); }
 
     void addHead(GEN_Link *link) { link->insertAfter(&m_head); }
     void addTail(GEN_Link *link) { link->insertBefore(&m_tail); }
-    
+
 	void appendHead(GEN_List& list) {
 		list.getTail()->attachBefore(getHead());
 		list.getHead()->attachAfter(&m_head);
@@ -102,6 +102,3 @@ private:
 };
 
 #endif
-
-
-

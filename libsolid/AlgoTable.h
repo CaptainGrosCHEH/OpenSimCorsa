@@ -1,5 +1,5 @@
 /*
-  FreeSOLID - Software Library for Interference Detection
+  SOLID - Software Library for Interference Detection
   Copyright (C) 1997-1998  Gino van den Bergen
 
   This library is free software; you can redistribute it and/or
@@ -29,14 +29,12 @@
 
 #include "Shape.h"
 
-/*! The number of different convex shapes supported */
 const int NUM_TYPES = 8;
 
-/*! Function Look up table class for one type of convex shape against another */
 template <class Function>
 class AlgoTable {
 public:
-  void addEntry(ShapeType type1, ShapeType type2, Function function) { 
+  void addEntry(ShapeType type1, ShapeType type2, Function function) {
     table[type2][type1] = function;
     table[type1][type2] = function;
   }

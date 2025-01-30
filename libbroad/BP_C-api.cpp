@@ -15,17 +15,17 @@ BP_SceneHandle BP_CreateScene(void *client_data,
 							  BP_Callback beginOverlap,
 							  BP_Callback endOverlap)
 {
-	return (BP_SceneHandle)new BP_Scene(client_data, 
-										beginOverlap, 
+	return (BP_SceneHandle)new BP_Scene(client_data,
+										beginOverlap,
 										endOverlap);
 }
-	
- 
+
+
 void BP_DeleteScene(BP_SceneHandle scene)
 {
 	delete (BP_Scene *)scene;
 }
-	
+
 
 BP_ProxyHandle BP_CreateProxy(BP_SceneHandle scene, void *object,
 							  const DT_Vector3 min, const DT_Vector3 max)
@@ -35,14 +35,14 @@ BP_ProxyHandle BP_CreateProxy(BP_SceneHandle scene, void *object,
 }
 
 
-void BP_DeleteProxy(BP_SceneHandle scene, BP_ProxyHandle proxy) 
+void BP_DeleteProxy(BP_SceneHandle scene, BP_ProxyHandle proxy)
 {
 	((BP_Scene *)scene)->deleteProxy((BP_Proxy *)proxy);
 }
 
 
 
-void BP_SetBBox(BP_ProxyHandle proxy, const DT_Vector3 min, const DT_Vector3 max)	
+void BP_SetBBox(BP_ProxyHandle proxy, const DT_Vector3 min, const DT_Vector3 max)
 {
 	((BP_Proxy *)proxy)->setBBox(MT_Point3(min), MT_Point3(max));
 }
