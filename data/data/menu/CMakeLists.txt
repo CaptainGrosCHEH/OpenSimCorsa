@@ -19,6 +19,7 @@ install(FILES
     graphicsconfigmenu.xml
     helpmenu.xml
     hostsettingsmenu.xml
+    infomenu.xml
     joy2butconfigmenu.xml
     joystickconfigmenu.xml
     loadingscreen.xml
