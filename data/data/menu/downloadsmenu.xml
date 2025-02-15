@@ -180,25 +180,16 @@
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 		<section name="thumbnail0btn">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val=""/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attnum name="x" val="178"/>
 			<attnum name="y" val="298"/>
-			<attnum name="width" val="100"/>
-			<attstr name="h align" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-5"/>
-			<attnum name="image y" val="2"/>
-			<attnum name="image width" val="100"/>
-			<attnum name="image height" val="20"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="30"/>
+			<attnum name="height" val="20"/>
+			<attstr name="disabled image" val="data/img/icon-movedown-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-movedown.png"/>
+			<attstr name="focused image" val="data/img/icon-movedown-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-movedown-pushed.png"/>
 		</section>
 		<section name="thumbnail0progress">
 			<attstr name="type" val="progress bar"/>
@@ -285,25 +276,16 @@
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 		<section name="thumbnail1btn">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val=""/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attnum name="x" val="178"/>
 			<attnum name="y" val="223"/>
-			<attnum name="width" val="100"/>
-			<attstr name="h align" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-5"/>
-			<attnum name="image y" val="2"/>
-			<attnum name="image width" val="100"/>
-			<attnum name="image height" val="20"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="30"/>
+			<attnum name="height" val="20"/>
+			<attstr name="disabled image" val="data/img/icon-movedown-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-movedown.png"/>
+			<attstr name="focused image" val="data/img/icon-movedown-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-movedown-pushed.png"/>
 		</section>
 		<section name="thumbnail1progress">
 			<attstr name="type" val="progress bar"/>
@@ -390,25 +372,16 @@
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 		<section name="thumbnail2btn">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val=""/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attnum name="x" val="178"/>
 			<attnum name="y" val="148"/>
-			<attnum name="width" val="100"/>
-			<attstr name="h align" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-5"/>
-			<attnum name="image y" val="2"/>
-			<attnum name="image width" val="100"/>
-			<attnum name="image height" val="20"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="30"/>
+			<attnum name="height" val="20"/>
+			<attstr name="disabled image" val="data/img/icon-movedown-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-movedown.png"/>
+			<attstr name="focused image" val="data/img/icon-movedown-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-movedown-pushed.png"/>
 		</section>
 		<section name="thumbnail2progress">
 			<attstr name="type" val="progress bar"/>
@@ -495,25 +468,16 @@
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 		<section name="thumbnail3btn">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val=""/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attnum name="x" val="178"/>
 			<attnum name="y" val="72"/>
-			<attnum name="width" val="100"/>
-			<attstr name="h align" val="left"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-5"/>
-			<attnum name="image y" val="2"/>
-			<attnum name="image width" val="100"/>
-			<attnum name="image height" val="20"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="30"/>
+			<attnum name="height" val="20"/>
+			<attstr name="disabled image" val="data/img/icon-movedown-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-movedown.png"/>
+			<attstr name="focused image" val="data/img/icon-movedown-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-movedown-pushed.png"/>
 		</section>
 		<section name="thumbnail3progress">
 			<attstr name="type" val="progress bar"/>
