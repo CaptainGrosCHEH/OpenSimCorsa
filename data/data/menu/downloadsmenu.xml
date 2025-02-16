@@ -56,7 +56,7 @@
 			<attstr name="text" val="Back"/>
 			<attstr name="tip" val="Back to main menu"/>
 			<attstr name="h align" val="left"/>
-			<attnum name="x" val="210"/>
+			<attnum name="x" val="150"/>
 			<attnum name="y" val="45"/>
 			<attnum name="width" val="95"/>
 			<attstr name="font" val="medium"/>
@@ -77,7 +77,7 @@
 			<attstr name="text" val="Configure"/>
 			<attstr name="tip" val="Configure repositories"/>
 			<attstr name="h align" val="left"/>
-			<attnum name="x" val="350"/>
+			<attnum name="x" val="260"/>
 			<attnum name="y" val="45"/>
 			<attnum name="width" val="110"/>
 			<attstr name="font" val="medium"/>
@@ -87,6 +87,27 @@
 			<attnum name="image x" val="-20"/>
 			<attnum name="image y" val="0"/>
 			<attnum name="image width" val="130"/>
+			<attnum name="image height" val="25"/>
+			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
+			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
+			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+		</section>
+		<section name="download all">
+			<attstr name="type" val="text button"/>
+			<attstr name="show box" val="no"/>
+			<attstr name="text" val="Download all"/>
+			<attstr name="tip" val="Download all assets from the selected category"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="x" val="400"/>
+			<attnum name="y" val="45"/>
+			<attnum name="width" val="140"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xa6a6a6"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFFFFF"/>
+			<attnum name="image x" val="-25"/>
+			<attnum name="image y" val="0"/>
+			<attnum name="image width" val="160"/>
 			<attnum name="image height" val="25"/>
 			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
 			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
