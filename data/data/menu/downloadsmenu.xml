@@ -8,41 +8,37 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="downloadsmenu">
 	<section name="dynamic controls">
-		<section name="carscheckbox">
-            <attstr name="type" val="check box"/>
-            <attstr name="text" val="Cars"/>
-            <attstr name="tip" val="Show cars"/>
-            <attnum name="x" val="175"/>
-            <attnum name="y" val="380"/>
-            <attnum name="image width" val="24"/>
-            <attnum name="image height" val="24"/>
-            <attstr name="color" val="0xFFFFFF"/>
-            <attstr name="font" val="medium"/>
-            <attstr name="checked" val="yes"/>
+		<section name="filter">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Select filter mode"/>
+			<attnum name="x" val="175"/>
+			<attnum name="y" val="380"/>
+			<attnum name="width" val="140"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
 		</section>
-		<section name="trackscheckbox">
-            <attstr name="type" val="check box"/>
-            <attstr name="text" val="Tracks"/>
-            <attstr name="tip" val="Show tracks"/>
-            <attnum name="x" val="250"/>
-            <attnum name="y" val="380"/>
-            <attnum name="image width" val="24"/>
-            <attnum name="image height" val="24"/>
-            <attstr name="color" val="0xFFFFFF"/>
-            <attstr name="font" val="medium"/>
-            <attstr name="checked" val="yes"/>
-		</section>
-		<section name="driverscheckbox">
-            <attstr name="type" val="check box"/>
-            <attstr name="text" val="Drivers"/>
-            <attstr name="tip" val="Show drivers"/>
-            <attnum name="x" val="340"/>
-            <attnum name="y" val="380"/>
-            <attnum name="image width" val="24"/>
-            <attnum name="image height" val="24"/>
-            <attstr name="color" val="0xFFFFFF"/>
-            <attstr name="font" val="medium"/>
-            <attstr name="checked" val="yes"/>
+		<section name="category">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Select category filter"/>
+			<attnum name="x" val="395"/>
+			<attnum name="y" val="380"/>
+			<attnum name="width" val="220"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
 		</section>
 		<section name="error">
 			<attstr name="type" val="label"/>
@@ -778,6 +774,16 @@
 			<attnum name="x" val="130"/>
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Filter:"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="width" val="200"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+		</section>
+		<section name="5">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="320"/>
+			<attnum name="y" val="385"/>
+			<attstr name="text" val="Category:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
