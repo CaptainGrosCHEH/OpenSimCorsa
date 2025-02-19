@@ -5,6 +5,7 @@ install(FILES
     carsetupmenuitems.xml
     carsetupmenu.xml
     controlconfigmenu.xml
+    confirmmenu.xml
     creditsmenu.xml
     csnetworkclientmenu.xml
     csnetworkservermenu.xml
