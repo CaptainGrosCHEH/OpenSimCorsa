@@ -5,6 +5,7 @@ install(FILES
     carsetupmenuitems.xml
     carsetupmenu.xml
     controlconfigmenu.xml
+    confirmmenu.xml
     creditsmenu.xml
     csnetworkclientmenu.xml
     csnetworkservermenu.xml
@@ -19,6 +20,7 @@ install(FILES
     graphicsconfigmenu.xml
     helpmenu.xml
     hostsettingsmenu.xml
+    infomenu.xml
     joy2butconfigmenu.xml
     joystickconfigmenu.xml
     loadingscreen.xml
