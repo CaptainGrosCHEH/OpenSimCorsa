@@ -473,7 +473,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Compound"/>
-    <attnum name="precision" val="0"/>
+    <attnum name="precision" val="1"/>
   </section>
   <!-- Front Right Wheel-->
   <section name="RightFrontRideHeight">
@@ -484,7 +484,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Front Ride Height"/>
-    <attnum name="precision" val="0"/>
+    <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontToe">
     <attstr name="type" val="edit"/>
@@ -566,7 +566,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Rear Ride Height"/>
-    <attnum name="precision" val="0"/>
+    <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearToe">
     <attstr name="type" val="edit"/>
@@ -607,7 +607,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Rear Ride Height"/>
-    <attnum name="precision" val="0"/>
+    <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearToe">
     <attstr name="type" val="edit"/>
