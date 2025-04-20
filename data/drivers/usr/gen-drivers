@@ -10,7 +10,7 @@ gen()
     (cd "$dir" &&
     cat > CMakeLists.txt <<EOF
 install(FILES
-$(ls *.xml)
+$(ls *.xml *.dat 2> /dev/null)
     DESTINATION \${datadir}/drivers/$driver/$1
 )
 EOF
