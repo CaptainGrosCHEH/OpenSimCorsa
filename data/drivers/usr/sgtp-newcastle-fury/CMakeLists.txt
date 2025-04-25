@@ -4,6 +4,7 @@ ardennen-spa.xml
 braga.xml
 corkscrew.xml
 default.xml
+imula.xml
 karwada.xml
 peters.xml
 ruudskogen.xml
