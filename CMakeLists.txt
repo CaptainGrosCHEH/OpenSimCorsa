@@ -15,7 +15,12 @@ add_library(${PROJECT_NAME} INTERFACE)
 target_include_directories(${PROJECT_NAME} INTERFACE include)
 install(TARGETS ${PROJECT_NAME})
 include(CMakePackageConfigHelpers)
+include(GNUInstallDirs)
 write_basic_package_version_file(
     ${CMAKE_CURRENT_BINARY_DIR}/SOLIDConfigVersion.cmake
     COMPATIBILITY SameMajorVersion
+)
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/SOLIDConfigVersion.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/SOLID
 )
