@@ -13,9 +13,10 @@ add_subdirectory(libmoto)
 add_subdirectory(libbroad)
 add_library(${PROJECT_NAME} INTERFACE)
 target_include_directories(${PROJECT_NAME} INTERFACE include)
-install(TARGETS ${PROJECT_NAME})
 include(CMakePackageConfigHelpers)
 include(GNUInstallDirs)
+install(DIRECTORY include/SOLID DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(DIRECTORY include/3D DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 write_basic_package_version_file(
     ${CMAKE_CURRENT_BINARY_DIR}/SOLIDConfigVersion.cmake
     COMPATIBILITY SameMajorVersion
