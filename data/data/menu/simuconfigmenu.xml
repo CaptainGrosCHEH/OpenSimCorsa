@@ -44,7 +44,7 @@
     <section name="simulabel">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="6"/>
-      <attstr name="tip" val="Choose your simulation engine (Warning: Physics setups designed only for V2.1 and V4.0)"/>
+      <attstr name="tip" val="Choose your simulation engine"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="352"/>
       <attnum name="width" val="160"/>
