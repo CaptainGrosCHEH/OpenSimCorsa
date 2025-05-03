@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(speed-dreams-data LANGUAGES NONE VERSION 2.4.0)
+project(speed-dreams-data LANGUAGES NONE VERSION 2.4.1)
 
 # Because of this being a pure CMake project (i.e., no languages),
 # this might cause a warning message from CMake since CMAKE_INSTALL_LIBDIR
