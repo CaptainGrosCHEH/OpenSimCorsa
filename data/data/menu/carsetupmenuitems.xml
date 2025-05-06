@@ -467,13 +467,12 @@
   </section>
   <!-- Compounds Tire-->
   <section name="CompoundSet">
-    <attstr name="type" val="edit"/>
+    <attstr name="type" val="combo"/>
     <attstr name="section" val="Tires Set"/>
     <attstr name="param" val="compound set"/>
     <attnum name="page" val="5"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Compound"/>
-    <attnum name="precision" val="1"/>
   </section>
   <!-- Front Right Wheel-->
   <section name="RightFrontRideHeight">
