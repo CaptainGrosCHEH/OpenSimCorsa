@@ -44,6 +44,7 @@ install(FILES
     button-left-pushed.png
     carimage.png
     checked.png
+    checked-disabled.png
     guitest-grid.png
     head-aiconfig.png
     head-blindrace.png
@@ -196,6 +197,7 @@ install(FILES
     splash-trackselect.jpg
     transparent.png
     unchecked.png
+    unchecked-disabled.png
     vertical-separator.png
     webserverbusy0.png
     webserverbusy1.png
