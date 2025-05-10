@@ -61,6 +61,7 @@
         <attstr name="WebServerUsername" val="username"/>
         <attstr name="WebServerPassword" val="password"/>
         <attnum name="WebServerEnabled" val="0"/>
+        <attnum name="WebServerUserEnable" val="0"/>
       </section>
 
     </section>

@@ -405,7 +405,7 @@
     <section name="webservercheckbox">
       <attstr name="type" val="check box"/>
       <attstr name="text" val=""/>
-      <attstr name="tip" val="Check to enable webServer features"/>
+      <attstr name="tip" val="Check to enable webServer features (Pro level only)"/>
       <attnum name="x" val="267"/>
       <attnum name="y" val="168"/>
       <attnum name="image width" val="24"/>
@@ -561,7 +561,7 @@
     </section>
     <section name="11">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="WebServer Enable:"/>
+      <attstr name="text" val="WebServer (Pro level only):"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="172"/>
       <attstr name="color" val="0xa6a6a6"/>
