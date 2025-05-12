@@ -18,10 +18,8 @@ with tens of high-quality cars and tracks to choose from.
 
 ## Pre-built packages
 
-Speed Dreams binaries are available for the following platforms:
-
-- Debian/Ubuntu (TODO)
-- Microsoft Windows (TODO)
+Speed Dreams binaries are available from the
+[official website](https://www.speed-dreams.net/en/downloads).
 
 ## Building from source
 
