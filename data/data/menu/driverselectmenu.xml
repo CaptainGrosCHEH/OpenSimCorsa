@@ -17,6 +17,37 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="driverselectmenu">
   <section name="dynamic controls">
+    <!-- Labels -->
+    <section name="competitorslabel">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="COMPETITORS"/>
+      <attstr name="font" val="small"/>
+      <attnum name="x" val="436"/>
+      <attnum name="y" val="366"/>
+      <attnum name="width" val="160"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="bg image" val="data/img/header-background.png"/>
+      <attnum name="bg image padding top" val="2"/>
+      <attnum name="bg image padding bottom" val="2"/>
+      <attnum name="bg image padding left" val="1"/>
+      <attnum name="bg image padding right" val="0"/>
+    </section>
+    <section name="candidateslabel">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val="CANDIDATES"/>
+      <attstr name="font" val="small"/>
+      <attnum name="x" val="40"/>
+      <attnum name="y" val="366"/>
+      <attnum name="width" val="160"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="bg image" val="data/img/header-background.png"/>
+      <attnum name="bg image padding top" val="2"/>
+      <attnum name="bg image padding bottom" val="2"/>
+      <attnum name="bg image padding left" val="1"/>
+      <attnum name="bg image padding right" val="0"/>
+    </section>
     <!-- Scroll lists -->
     <section name="competitorsscrolllist">
       <attstr name="type" val="scroll list"/>
@@ -437,38 +468,8 @@
       <attnum name="height" val="95"/>
       <attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>
-    <section name="4">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="COMPETITORS"/>
-      <attstr name="font" val="small"/>
-      <attnum name="x" val="436"/>
-      <attnum name="y" val="366"/>
-      <attnum name="width" val="160"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="bg image" val="data/img/header-background.png"/>
-      <attnum name="bg image padding top" val="2"/>
-      <attnum name="bg image padding bottom" val="2"/>
-      <attnum name="bg image padding left" val="1"/>
-      <attnum name="bg image padding right" val="0"/>
-    </section>
-    <section name="5">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="CANDIDATES"/>
-      <attstr name="font" val="small"/>
-      <attnum name="x" val="40"/>
-      <attnum name="y" val="366"/>
-      <attnum name="width" val="160"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="bg image" val="data/img/header-background.png"/>
-      <attnum name="bg image padding top" val="2"/>
-      <attnum name="bg image padding bottom" val="2"/>
-      <attnum name="bg image padding left" val="1"/>
-      <attnum name="bg image padding right" val="0"/>
-    </section>
     <!-- Current driver info -->
-    <section name="6">
+    <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver type:"/>
       <attnum name="x" val="256"/>
@@ -476,7 +477,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="7">
+    <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Category:"/>
       <attnum name="x" val="256"/>
@@ -484,7 +485,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="small_t"/>
     </section>
-    <section name="8">
+    <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Model:"/>
       <attnum name="x" val="256"/>
@@ -493,7 +494,7 @@
       <attstr name="font" val="small_t"/>
     </section>
     <!--combobox background -->
-    <section name="9">
+    <section name="7">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="337"/>
@@ -501,7 +502,7 @@
       <attnum name="height" val="25"/>
       <attstr name="image" val="data/img/label-background.png"/>
     </section>
-    <section name="10">
+    <section name="8">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="310"/>
@@ -509,7 +510,7 @@
       <attnum name="height" val="25"/>
       <attstr name="image" val="data/img/label-background.png"/>
     </section>
-    <section name="11">
+    <section name="9">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="232"/>
       <attnum name="y" val="337"/>
