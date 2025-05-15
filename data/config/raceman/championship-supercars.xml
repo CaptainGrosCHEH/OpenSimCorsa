@@ -211,8 +211,6 @@
 
 	<section name="Drivers">
 		<attnum name="maximum number" val="50"/>
-		<attnum name="focused idx" val="25"/>
-		<attstr name="focused module" val="human"/>
 		<attstr name="rejected types" val="networkhuman"/>
 		<attstr name="accepted categories" val="Supercars"/>
   	</section>

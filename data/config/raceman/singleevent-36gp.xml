@@ -167,8 +167,6 @@
   <section name="Drivers">
 
     <attnum name="maximum number" val="30"/>
-    <attstr name="focused module" val="human"/>
-    <attnum name="focused idx" val="3"/>
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="36GP"/>
 

@@ -153,8 +153,6 @@
   <section name="Drivers">
 
     <attnum name="maximum number" val="40"/>
-    <attstr name="focused module" val="simplix_trb1"/>
-    <attnum name="focused idx" val="8"/>
     <attstr name="rejected types" val="networkhuman"/>
 
     <section name="1">
