@@ -156,16 +156,6 @@
     <attstr name="rejected types" val="networkhuman"/>
 
     <section name="1">
-      <attnum name="idx" val="8"/>
-      <attstr name="module" val="simplix_trb1"/>
-    </section>
-
-    <section name="2">
-      <attnum name="idx" val="9"/>
-      <attstr name="module" val="usr_trb1"/>
-    </section>
-
-    <section name="3">
       <attstr name="driver name" val="Player"/>
       <attstr name="module" val="human"/>
     </section>

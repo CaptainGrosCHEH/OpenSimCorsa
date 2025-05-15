@@ -234,13 +234,6 @@
   <section name="Drivers">
     <attnum name="maximum number" val="1"/>
     <attstr name="rejected types" val="networkhuman,human"/>
-    <section name="1">
-      <attnum name="idx" val="0"/>
-      <attstr name="module" val="simplix_srw"/>
-      <attnum name="extended" val="0"/>
-      <attnum name="skin targets" val="0"/>
-    </section>
-
   </section>
 
   <section name="Configuration">
