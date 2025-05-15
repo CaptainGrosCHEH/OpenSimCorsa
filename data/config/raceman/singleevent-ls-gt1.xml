@@ -310,12 +310,12 @@
     <attstr name="accepted categories" val="LS-GT1"/>
 
     <section name="1">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="human"/>
     </section>
 
     <section name="2">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="simplix_ls1"/>
     </section>
 

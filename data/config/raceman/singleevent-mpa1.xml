@@ -260,7 +260,7 @@
     </section>
 
     <section name="2">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="simplix_mpa1"/>
     </section>
 
@@ -285,7 +285,7 @@
     </section>
 
     <section name="7">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="human"/>
     </section>
 

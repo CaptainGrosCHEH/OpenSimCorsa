@@ -97,7 +97,7 @@
     </section>
 
     <section name="6">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="human"/>
     </section>
   </section>

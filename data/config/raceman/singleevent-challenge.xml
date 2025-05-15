@@ -191,7 +191,7 @@
     <attstr name="rejected types" val="networkhuman"/>
 
     <section name="1">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="usr_sc"/>
     </section>
 
@@ -201,7 +201,7 @@
     </section>
 
     <section name="3">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="human"/>
     </section>
 

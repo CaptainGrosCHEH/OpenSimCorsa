@@ -183,7 +183,7 @@
     </section>
 
     <section name="3">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="usr_36GP"/>
     </section>
 
@@ -203,7 +203,7 @@
     </section>
 
     <section name="7">
-      <attnum name="idx" val="1"/>
+      <attstr name="driver name" val="Player"/>
       <attstr name="module" val="human"/>
     </section>
 
