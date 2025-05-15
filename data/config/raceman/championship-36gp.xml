@@ -190,6 +190,11 @@
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="36GP"/>
 
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
+
   </section>
 
   <section name="Configuration">

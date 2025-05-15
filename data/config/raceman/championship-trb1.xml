@@ -233,6 +233,10 @@
     <attnum name="maximum number" val="50"/>
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="TRB1"/>
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
   </section>
 
   <section name="Driver Info">

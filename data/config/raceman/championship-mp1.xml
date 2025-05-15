@@ -266,6 +266,11 @@
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="MP1"/>
 
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
+
   	<section name="Driver Info">
     	<section name="human">
       		<section name="1">
