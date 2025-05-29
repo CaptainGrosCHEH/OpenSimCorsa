@@ -262,10 +262,12 @@
 
   <section name="Drivers">
     <attnum name="maximum number" val="50"/>
-    <attnum name="focused idx" val="0"/>
-    <attstr name="focused module" val="simplix_mpa11"/>
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="MPA11"/>
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
   </section>
 
   <section name="Configuration">

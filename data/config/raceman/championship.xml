@@ -185,9 +185,11 @@
   <section name="Drivers">
 
     <attnum name="maximum number" val="20"/>
-    <attstr name="focused module" val="simplix_trb1"/>
-    <attnum name="focused idx" val="8"/>
     <attstr name="rejected types" val="networkhuman"/>
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
   </section>
 
   <section name="Configuration">

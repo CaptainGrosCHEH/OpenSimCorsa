@@ -204,10 +204,13 @@
   <section name="Drivers">
 
 	<attnum name="maximum number" val="40"/>
-	<attstr name="focused module" val="human"/>
-	<attnum name="focused idx"	val="3"/>
 	<attstr name="rejected	types" val="networkhuman"/>
 	<attstr name="accepted	categories"	val="67GP"/>
+
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
 
   </section>
 

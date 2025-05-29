@@ -211,10 +211,12 @@
 
 	<section name="Drivers">
 		<attnum name="maximum number" val="50"/>
-		<attnum name="focused idx" val="25"/>
-		<attstr name="focused module" val="human"/>
 		<attstr name="rejected types" val="networkhuman"/>
 		<attstr name="accepted categories" val="Supercars"/>
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
   	</section>
 
   	<!--section name="Driver Info">

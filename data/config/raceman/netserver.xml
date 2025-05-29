@@ -62,7 +62,6 @@
 
   <section name="Drivers">
     <attnum name="maximum number" val="40"/>
-    <attnum name="focused idx" val="1"/>
     <attstr name="focused module" val="human"/>
   </section>
 

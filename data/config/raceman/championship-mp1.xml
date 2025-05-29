@@ -263,10 +263,13 @@
 
   <section name="Drivers">
     <attnum name="maximum number" val="24"/>
-    <attnum name="focused idx" val="0"/>
-    <attstr name="focused module" val="shadow_mp1"/>
     <attstr name="rejected types" val="networkhuman"/>
     <attstr name="accepted categories" val="MP1"/>
+
+    <section name="1">
+      <attstr name="driver name" val="Player"/>
+      <attstr name="module" val="human"/>
+    </section>
 
   	<section name="Driver Info">
     	<section name="human">
