@@ -17,5 +17,6 @@ install(FILES
 
 add_subdirectory(5by7)
 add_subdirectory(ArmataHL)
+add_subdirectory(DroidSans)
 add_subdirectory(Montserrant)
 add_subdirectory(vera)
