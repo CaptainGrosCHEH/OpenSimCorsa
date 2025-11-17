@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="Screen" version="1.20">
+<params name="Screen" version="1.21">
 
 	<section name="Validated Screen Properties">
 		<attnum name="window width" val="1024"/>
@@ -29,32 +29,27 @@
 	</section>
 
 	<section name="Menu Font">
-		<attstr name="name" val="jura-normal.glf"/>
-		<attnum name="size big" val="320"/>
-		<attnum name="size large" val="230"/>
-		<attnum name="size medium" val="200"/>
-		<attnum name="size small" val="150"/>
+		<attstr name="name" val="Jura/Jura-DemiBold.ttf"/>
+		<attnum name="size big" val="44"/>
+		<attnum name="size large" val="36"/>
+		<attnum name="size medium" val="28"/>
+		<attnum name="size small" val="22"/>
 	</section>
 
 	<section name="Text Font">
-		<attstr name="name" val="droid-sans-normal.glf"/>
-		<attnum name="size big" val="320"/>
-		<attnum name="size large" val="230"/>
-		<attnum name="size medium" val="175"/>
-		<attnum name="size small" val="150"/>
+		<attstr name="name" val="DroidSans/DroidSans.ttf"/>
+		<attnum name="size big" val="64"/>
+		<attnum name="size large" val="48"/>
+		<attnum name="size medium" val="28"/>
+		<attnum name="size small" val="24"/>
 	</section>
 
 	<section name="Console Font">
-		<attstr name="name" val="liberation-sans-bold.glf"/>
-		<attnum name="size big" val="320"/>
-		<attnum name="size large" val="230"/>
-		<attnum name="size medium" val="175"/>
-		<attnum name="size small" val="150"/>
-	</section>
-
-	<section name="Digital Font">
-		<attstr name="name" val="digital.glf"/>
-		<attnum name="size big" val="6"/>
+		<attstr name="name" val="LiberationSans/LiberationSans-Bold.ttf"/>
+		<attnum name="size big" val="40"/>
+		<attnum name="size large" val="32"/>
+		<attnum name="size medium" val="24"/>
+		<attnum name="size small" val="20"/>
 	</section>
 
 	<section name="Mouse Cursor">

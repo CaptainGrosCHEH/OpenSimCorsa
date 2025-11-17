@@ -5,6 +5,7 @@ config/graph.xml
 config/sound.xml
 config/osghudconfig.xml
 config/downloadservers.xml
+config/language.xml
 config/webserver.xml
 config/raceman/championship-24h.xml
 config/raceman/championship-36gp.xml
