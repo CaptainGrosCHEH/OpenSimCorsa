@@ -21,6 +21,7 @@
     <section name="nameedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Enter your driver name"/>
+      <attstr name="tip-cat" val="Editeu el nom del vostre conductor"/>
       <attnum name="max len" val="16"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="379"/>
@@ -58,6 +59,7 @@
 	<section name="nationtext">
 	  <attstr name="type" val="label"/>
 	  <attstr name="tip" val="Choose your nationality"/>
+	  <attstr name="tip-cat" val="Escolliu la vostra nacionalitat"/>
 	  <attnum name="max len" val="15"/>
 	  <attnum name="x" val="290"/>
 	  <attnum name="y" val="350"/>
@@ -100,6 +102,7 @@
     <section name="skilltext">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Setup your driving skill level"/>
+      <attstr name="tip-cat" val="Escolliu el vostre nivell d'habilitat de conducció"/>
       <attnum name="max len" val="12"/>
       <attnum name="x" val="290"/>
       <attnum name="y" val="320"/>
@@ -142,6 +145,7 @@
     <section name="geartext">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Choose your gear shifting mode"/>
+      <attstr name="tip-cat" val="Escolliu el mode de canvi de marxes"/>
       <attnum name="max len" val="12"/>
       <attnum name="x" val="290"/>
       <attnum name="y" val="290"/>
@@ -159,6 +163,7 @@
     <section name="autoreversetext">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Auto reverse:"/>
+      <attstr name="text-cat" val="Marxa enrere automàtica:"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="262"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -200,6 +205,7 @@
     <section name="autotext">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Toggle inverted throttle / brake and auto-reverse shifting when stopped"/>
+      <attstr name="tip-cat" val="Habiliteu acceleració / fre inversos i canvi a marxa enrere automàtics si esteu aturats"/>
       <attnum name="max len" val="12"/>
       <attnum name="x" val="290"/>
       <attnum name="y" val="260"/>
@@ -217,6 +223,7 @@
     <section name="racenumedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Your preferred racing number"/>
+      <attstr name="tip-cat" val="Escolliu el vostre dorsal"/>
       <attnum name="max len" val="2"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="230"/>
@@ -228,6 +235,7 @@
     <section name="pitstopedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Number of scheduled pit-stops"/>
+      <attstr name="tip-cat" val="Escolliu el nombre d'aturades previstes a boxes"/>
       <attnum name="max len" val="2"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="200"/>
@@ -240,6 +248,7 @@
     <section name="playerscrolllist">
       <attstr name="type" val="scroll list"/>
       <attstr name="tip" val="Choose a player profile"/>
+      <attstr name="tip-cat" val="Escolliu un perfil de jugador"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="230"/>
       <attnum name="width" val="130"/>
@@ -255,6 +264,7 @@
     <section name="new">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Create a new player"/>
+      <attstr name="tip-cat" val="Creeu un nou jugador"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="200"/>
       <attnum name="width" val="28"/>
@@ -268,6 +278,7 @@
     <section name="copy">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Copy selected player"/>
+      <attstr name="tip-cat" val="Copieu el jugador seleccionat"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="200"/>
       <attnum name="width" val="28"/>
@@ -281,6 +292,7 @@
     <section name="delete">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Delete selected player"/>
+      <attstr name="tip-cat" val="Esborreu el jugador seleccionat"/>
       <attnum name="x" val="550"/>
       <attnum name="y" val="200"/>
       <attnum name="width" val="28"/>
@@ -295,7 +307,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Controls"/>
+      <attstr name="text-cat" val="Controls"/>
       <attstr name="tip" val="Configure selected player's controls"/>
+      <attstr name="tip-cat" val="Configureu els controls del jugador seleccionat"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="475"/>
       <attnum name="y" val="170"/>
@@ -316,7 +330,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -337,7 +353,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-cat" val="Aplicar"/>
       <attstr name="tip" val="Accept and save changes"/>
+      <attstr name="tip-cat" val="Accepteu i deseu els canvis"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -358,6 +376,7 @@
     <section name="webusernameedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Enter your username"/>
+      <attstr name="tip-cat" val="Introduïu el vostre nom d'usuari"/>
       <attnum name="max len" val="16"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="140"/>
@@ -370,6 +389,7 @@
     <section name="webpasswordedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Enter your password"/>
+      <attstr name="tip-car" val="Introduïu la vostra contrasenya"/>
       <attnum name="max len" val="16"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="110"/>
@@ -384,7 +404,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Test Login"/>
+      <attstr name="text-cat" val="Autenticar"/>
       <attstr name="tip" val="Test the login with current username and password"/>
+      <attstr name="tip-cat" val="Comproveu l'autenticació amb l'usuari i contrasenya donats"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="275"/>
       <attnum name="y" val="75"/>
@@ -406,6 +428,7 @@
       <attstr name="type" val="check box"/>
       <attstr name="text" val=""/>
       <attstr name="tip" val="Check to enable webServer features (Pro level only)"/>
+      <attstr name="tip-cat" val="Habiliteu el servidor web (només disponible al nivell Pro)"/>
       <attnum name="x" val="267"/>
       <attnum name="y" val="168"/>
       <attnum name="image width" val="24"/>
@@ -432,7 +455,9 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Name:"/>
+      <attstr name="text-cat" val="Nom:"/>
       <attstr name="tip" val="Enter your driver name"/>
+      <attstr name="tip-cat" val="Introduïu el nom del vostre conductor"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="382"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -448,6 +473,7 @@
 	<section name="4">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Nationality:"/>
+	  <attstr name="text-cat" val="Nacionalitat:"/>
 	  <attnum name="x" val="60"/>
 	  <attnum name="y" val="352"/>
 	  <attstr name="color" val="0xa6a6a6"/>
@@ -463,6 +489,7 @@
 	<section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Skill level:"/>
+      <attstr name="text-cat" val="Nivell d'habilitat:"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="322"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -478,6 +505,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Gear change:"/>
+      <attstr name="text-cat" val="Canvi de marxes:"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="292"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -493,7 +521,9 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Racing number:"/>
+      <attstr name="text-cat" val="Dorsal:"/>
       <attstr name="tip" val="Your preferred racing number (for the number plate on the car ; 0 = auto)"/>
+      <attstr name="tip-cat" val="Escolliu el vostre dorsal (per a la matrícula del cotxe ; 0 = automàtic)"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="232"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -509,7 +539,9 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pit stops:"/>
+      <attstr name="text-cat" val="Nombre d'aturades:"/>
       <attstr name="tip" val="Number of scheduled pit-stops (for optimized refueling ; 0 = auto)"/>
+      <attstr name="tip-cat" val="Nombre d'aturades previstes a boxes (per repostar de forma òptima ; 0 = automàtic)"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="202"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -526,6 +558,7 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Available players:"/>
+      <attstr name="text-cat" val="Jugadors disponibles:"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="375"/>
       <attstr name="color" val="0x000000"/>
@@ -547,6 +580,7 @@
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Player configuration"/>
+      <attstr name="text-cat" val="Configuració del jugador"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -562,6 +596,7 @@
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer (Pro level only):"/>
+      <attstr name="text-cat" val="Servidor web (només Pro):"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="172"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -577,6 +612,7 @@
     <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer Username:"/>
+      <attstr name="text-cat" val="Nom d'usuari servidor web:"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="142"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -592,6 +628,7 @@
     <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer password:"/>
+      <attstr name="text-cat" val="Contrasenya servidor web:"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="112"/>
       <attstr name="color" val="0xa6a6a6"/>

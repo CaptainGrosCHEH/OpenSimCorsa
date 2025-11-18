@@ -42,7 +42,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Players"/>
+      <attstr name="text-cat" val="Jugadors"/>
       <attstr name="tip" val="Configure players and their controls"/>
+      <attstr name="tip-cat" val="Configureu els jugadors i els seus controls"/>
       <attnum name="x" val="150"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -62,7 +64,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Configure"/>
+      <attstr name="text-cat" val="Configurar"/>
       <attstr name="tip" val="Configure the race: opponents, laps, weather and cars"/>
+      <attstr name="tip-cat" val="Configureu la cursa: rivals, voltes, clima i cotxes"/>
       <attnum name="x" val="250"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -82,7 +86,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
+      <attstr name="text-cat" val="Salvar"/>
       <attstr name="tip" val="Save the configured race, event or career"/>
+      <attstr name="tip-cat" val="Deseu la configuració de la cursa, event o carrera"/>
       <attnum name="x" val="350"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -102,7 +108,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Load"/>
+      <attstr name="text-cat" val="Obrir"/>
       <attstr name="tip" val="Load a previously saved race, event or career"/>
+      <attstr name="tip-cat" val="Obriu una cursa, event o carrera prèviament salvats"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -123,7 +131,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Load"/>
+      <attstr name="text-cat" val="Obrir"/>
       <attstr name="tip" val="Load a previously interrupted race, event or career from the results file"/>
+      <attstr name="tip-cat" val="Obriu una cursa, event o carrera prèviament interromputs des d'un arxiu de resultats"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -143,7 +153,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Resume"/>
+      <attstr name="text-cat" val="Continuar"/>
       <attstr name="tip" val="Resume the loaded race for the current race, event or career"/>
+      <attstr name="tip-cat" val="Continueu la cursa, event o carrera oberts"/>
       <attnum name="x" val="650"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -163,7 +175,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-cat" val="Tornar"/>
       <attstr name="tip" val="Return to Racing Mode menu"/>
+      <attstr name="tip-cat" val="Torneu al menú de selecció de mode de cursa"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -184,7 +198,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Start"/>
+      <attstr name="text-cat" val="Començar"/>
       <attstr name="tip" val="Start a brand new race"/>
+      <attstr name="tip-cat" val="Comenceu una nova cursa"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
       <attnum name="width" val="80"/>

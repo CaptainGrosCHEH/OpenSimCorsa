@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="3">
+<params name="osghudconfig" version="4">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -396,6 +396,7 @@
         <attnum name="position-verticalModifier" val="-10"/>
         <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="text" val="POS"/>
+        <attstr name="text-cat" val="POS"/>
       </section>
 
       <section name="position-container-totalplayers">
@@ -463,6 +464,7 @@
         <attnum name="position-verticalModifier" val="-10"/>
         <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="text" val="LAP"/>
+        <attstr name="text-cat" val="VOLTA"/>
       </section>
 
       <section name="lap-container-totallaps">
@@ -571,6 +573,7 @@
         <attnum name="position-horizontalModifier" val="20"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="BEST:"/>
+        <attstr name="text-cat" val="MILLOR:"/>
       </section>
 
       <section name="laptime-last-description">
@@ -585,6 +588,7 @@
         <attnum name="position-horizontalModifier" val="20"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="LAST:"/>
+        <attstr name="text-cat" val="ÚLTIMA:"/>
       </section>
 
       <section name="laptime-best-time">
@@ -712,6 +716,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Lt."/>
+        <attstr name="text-cat" val="L."/>
       </section>
 
       <section name="fuel-info-laps-description">
@@ -726,6 +731,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Laps"/>
+        <attstr name="text-cat" val="Voltes"/>
       </section>
 
       <section name="fuel-info-quantity-number">
@@ -1398,6 +1404,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Air t."/>
+        <attstr name="text-cat" val="Tª aire"/>
       </section>
 
       <section name="trackdata-time">
@@ -1412,6 +1419,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Time"/>
+        <attstr name="text-cat" val="Hora"/>
       </section>
 
       <section name="trackdata-airtemp-data">
@@ -1440,6 +1448,7 @@
         <attnum name="position-horizontalModifier" val="180"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="C"/>
+        <attstr name="text-cat" val="ºC"/>
       </section>
 
       <section name="trackdata-time-data">
@@ -2240,6 +2249,7 @@
         <attnum name="position-verticalModifier" val="-45"/>
         <attnum name="position-horizontalModifier" val="-5"/>
         <attstr name="text" val="Delta best:"/>
+        <attstr name="text-cat" val="Millor dif.:"/>
       </section>
 
       <section name="delta-time">
@@ -2253,6 +2263,7 @@
         <attnum name="position-verticalModifier" val="-45"/>
         <attnum name="position-horizontalModifier" val="5"/>
         <attstr name="text" val="waiting valid lap"/>
+        <attstr name="text-cat" val="esperant volta vàlida"/>
       </section>
 
     </section>
@@ -2356,6 +2367,7 @@
         <attnum name="position-verticalModifier" val="-77"/>
         <attnum name="position-horizontalModifier" val="100"/>
         <attstr name="text" val="BEST"/>
+        <attstr name="text-cat" val="MILL."/>
       </section>
       <section name="driverinfo-lastlaptxt">
         <attstr name="type" val="text"/>
@@ -2368,6 +2380,7 @@
         <attnum name="position-verticalModifier" val="-103"/>
         <attnum name="position-horizontalModifier" val="100"/>
         <attstr name="text" val="LAST"/>
+        <attstr name="text-cat" val="ÚLT."/>
       </section>
 
       <section name="driverinfo-bestlap">

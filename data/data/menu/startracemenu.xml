@@ -107,6 +107,7 @@
     <section name="NextPageArrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next starting grid page"/>
+      <attstr name="tip-cat" val="Mostreu pàgina següent de la graella"/>
       <attnum name="x" val="600"/>
       <attnum name="y" val="34"/>
       <attnum name="width" val="24"/>
@@ -119,6 +120,7 @@
     <section name="PreviousPageArrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous starting grid page"/>
+      <attstr name="tip-cat" val="Mostreu pàgina anterior de la graella"/>
       <attnum name="x" val="600"/>
       <attnum name="y" val="62"/>
       <attnum name="width" val="24"/>
@@ -132,7 +134,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Continue"/>
+      <attstr name="text-cat" val="Continuar"/>
       <attstr name="tip" val="Start the race session"/>
+      <attstr name="tip-cat" val="Comenceu la sessió"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -153,7 +157,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Abandon"/>
+      <attstr name="text-cat" val="Abandonar"/>
       <attstr name="tip" val="Abandon the race event and quit the race mode ; you can resume it if you saved it (auto. for Career mode)"/>
+      <attstr name="tip-cat" val="Abandoneu l'event i marxeu del mode de cursa ; podeu continuar si el vau salvar (auto. per a mode Carrera)"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -183,6 +189,7 @@
     <section name="2">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Starting grid"/>
+      <attstr name="text-cat" val="Graella de sortida"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -200,6 +207,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
       <attstr name="tip" val="Rank of the competitor"/>
+      <attstr name="tip-cat" val="Rang del competidor"/>
       <attnum name="x" val="10"/>
       <attnum name="y" val="340"/>
       <attnum name="width" val="40"/>
@@ -215,6 +223,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
       <attstr name="tip" val="Name of the competitor"/>
+      <attstr name="tip-cat" val="Nom del competidor"/>
       <attnum name="x" val="70"/>
       <attnum name="y" val="340"/>
       <attnum name="width" val="160"/>
@@ -229,7 +238,9 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Type"/>
+      <attstr name="text-cat" val="Tipus"/>
       <attstr name="tip" val="Type of driver"/>
+      <attstr name="tip-cat" val="Tipus de conductor"/>
       <attnum name="x" val="250"/>
       <attnum name="y" val="340"/>
       <attnum name="width" val="130"/>
@@ -244,7 +255,9 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
+      <attstr name="text-cat" val="Cotxe"/>
       <attstr name="tip" val="Car model"/>
+      <attstr name="tip-cat" val="Model de cotxe"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="340"/>
       <attnum name="width" val="160"/>

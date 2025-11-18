@@ -23,19 +23,33 @@
     <attnum name="buttonShift" val="32"/>
     <!-- button texts and tips -->
     <attstr name="restart.text" val="Restart Race"/>
+    <attstr name="restart.text-cat" val="Reiniciar cursa"/>
     <attstr name="restart.tip" val="Restart the current race"/>
+    <attstr name="restart.tip-cat" val="Reinicieu la cursa actual"/>
     <attstr name="abort.text" val="Abandon Race"/>
+    <attstr name="abort.text-cat" val="Abandonar cursa"/>
     <attstr name="abort.tip" val="Abort the current race"/>
+    <attstr name="abort.tip-cat" val="Abandoneu la cursa actual"/>
     <attstr name="resume.text" val="Resume Race"/>
+    <attstr name="resume.text-cat" val="Continuar cursa"/>
     <attstr name="resume.tip" val="Return to the race"/>
+    <attstr name="resume.tip-cat" val="Torneu a la cursa"/>
     <attstr name="controls.text" val="Adjust Controls"/>
+    <attstr name="controls.text-cat" val="Ajustar controls"/>
     <attstr name="controls.tip" val="Adjust the Player's Controls"/>
+    <attstr name="controls.tip-cat" val="Ajusteu els controls del jugador"/>
     <attstr name="forcefeedback.text" val="Adjust Force Feedback"/>
+    <attstr name="forcefeedback.text-cat" val="Ajusteu vibració"/>
     <attstr name="forcefeedback.tip" val="Adjust the Force Feedback configuration for the current car"/>
+    <attstr name="forcefeedback.tip-cat" val="Configureu la vibració del cotxe actual"/>
     <attstr name="skip.text" val="Skip Session"/>
+    <attstr name="skip.text-cat" val="Saltar sessió"/>
     <attstr name="skip.tip" val="Skip the current session"/>
+    <attstr name="skip.tip-cat" val="Saltar la sessió actual"/>
     <attstr name="quit.text" val="Quit Game"/>
+    <attstr name="quit.text-cat" val="Sortir del joc"/>
     <attstr name="quit.tip" val="Quit the game"/>
+    <attstr name="quit.tip-cat" val="Sortiu de l'Speed Dreams"/>
   </section>
   <section name="template controls">
     <section name="button">
@@ -75,6 +89,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Race stopped"/>
+      <attstr name="text-cat" val="Cursa aturada"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>

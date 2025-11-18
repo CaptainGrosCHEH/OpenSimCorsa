@@ -12,7 +12,9 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
+			<attstr name="text-cat" val="Tornar"/>
 			<attstr name="tip" val="Back to downloads menu"/>
+			<attstr name="tip-cat" val="Torneu al menú de baixades"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="190"/>
 			<attnum name="y" val="45"/>
@@ -32,6 +34,7 @@
 		<section name="repos">
 			<attstr name="type" val="scroll list"/>
 			<attstr name="tip" val="Repository list"/>
+			<attstr name="tip-cat" val="Llistat de repositoris"/>
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="120"/>
 			<attnum name="width" val="520"/>
@@ -46,6 +49,7 @@
 		<section name="url">
 			<attstr name="type" val="edit box"/>
 			<attstr name="tip" val="Enter a repository URL"/>
+			<attstr name="tip-cat" val="Introduïu la URL del repositori"/>
 			<attnum name="max len" val="128"/>
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="90"/>
@@ -56,6 +60,7 @@
 		<section name="add">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Add a new repository"/>
+			<attstr name="tip-cat" val="Afegiu un nou repositori"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="45"/>
 			<attnum name="width" val="49"/>
@@ -68,6 +73,7 @@
 		<section name="delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete selected repository"/>
+			<attstr name="tip-cat" val="Esborreu el repositori seleccionat"/>
 			<attnum name="x" val="350"/>
 			<attnum name="y" val="45"/>
 			<attnum name="width" val="49"/>
@@ -94,6 +100,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Repository manager"/>
+			<attstr name="text-cat" val="Gestor de repositoris"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>
@@ -111,6 +118,7 @@
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="350"/>
 			<attstr name="text" val="Configured repositories:"/>
+			<attstr name="text-cat" val="Configureu els repositoris:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="big"/>

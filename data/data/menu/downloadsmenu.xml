@@ -12,6 +12,7 @@
 			<attstr name="type" val="combo box"/>
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select filter mode"/>
+			<attstr name="tip-cat" val="Escolliu el contigut a filtrar"/>
 			<attnum name="x" val="175"/>
 			<attnum name="y" val="380"/>
 			<attnum name="width" val="140"/>
@@ -28,6 +29,7 @@
 			<attstr name="type" val="combo box"/>
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select category filter"/>
+			<attstr name="tip-cat" val="Escolliu la categoria a filtrar"/>
 			<attnum name="x" val="395"/>
 			<attnum name="y" val="380"/>
 			<attnum name="width" val="220"/>
@@ -54,7 +56,9 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
+			<attstr name="text-cat" val="Tornar"/>
 			<attstr name="tip" val="Back to main menu"/>
+			<attstr name="tip-cat" val="Torneu al menú principal"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="150"/>
 			<attnum name="y" val="45"/>
@@ -75,7 +79,9 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Configure"/>
+			<attstr name="text-cat" val="Configurar"/>
 			<attstr name="tip" val="Configure repositories"/>
+			<attstr name="tip-cat" val="Configureu els repositoris"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="260"/>
 			<attnum name="y" val="45"/>
@@ -96,7 +102,9 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Download all"/>
+			<attstr name="text-cat" val="Baixar tot"/>
 			<attstr name="tip" val="Download all assets from the selected category"/>
+			<attstr name="tip-cat" val="Baixeu tot el contigut de la categoria seleccionada"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="400"/>
 			<attnum name="y" val="45"/>
@@ -116,6 +124,7 @@
 		<section name="next page arrow">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Next page"/>
+			<attstr name="tip-cat" val="Pàgina següent"/>
 			<attnum name="x" val="600"/>
 			<attnum name="y" val="118"/>
 			<attnum name="width" val="24"/>
@@ -128,6 +137,7 @@
 		<section name="previous page arrow">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Previous page"/>
+			<attstr name="tip-cat" val="Pàgina anterior"/>
 			<attnum name="x" val="600"/>
 			<attnum name="y" val="146"/>
 			<attnum name="width" val="24"/>
@@ -189,6 +199,7 @@
 		<section name="thumbnail0btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -201,6 +212,7 @@
 		<section name="thumbnail0info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -213,6 +225,7 @@
 		<section name="thumbnail0progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -226,6 +239,7 @@
 		<section name="thumbnail0delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="24"/>
@@ -267,6 +281,7 @@
 		<section name="thumbnail1btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -279,6 +294,7 @@
 		<section name="thumbnail1info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -291,6 +307,7 @@
 		<section name="thumbnail1progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -304,6 +321,7 @@
 		<section name="thumbnail1delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="24"/>
@@ -345,6 +363,7 @@
 		<section name="thumbnail2btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -357,6 +376,7 @@
 		<section name="thumbnail2info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -369,6 +389,7 @@
 		<section name="thumbnail2progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -382,6 +403,7 @@
 		<section name="thumbnail2delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="24"/>
@@ -423,6 +445,7 @@
 		<section name="thumbnail3btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -435,6 +458,7 @@
 		<section name="thumbnail3info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -447,6 +471,7 @@
 		<section name="thumbnail3progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -460,6 +485,7 @@
 		<section name="thumbnail3delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="24"/>
@@ -501,6 +527,7 @@
 		<section name="thumbnail4btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -513,6 +540,7 @@
 		<section name="thumbnail4info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -525,6 +553,7 @@
 		<section name="thumbnail4progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="472"/>
@@ -538,6 +567,7 @@
 		<section name="thumbnail4delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="24"/>
@@ -579,6 +609,7 @@
 		<section name="thumbnail5btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -591,6 +622,7 @@
 		<section name="thumbnail5info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -603,6 +635,7 @@
 		<section name="thumbnail5progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="472"/>
@@ -616,6 +649,7 @@
 		<section name="thumbnail5delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="24"/>
@@ -657,6 +691,7 @@
 		<section name="thumbnail6btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -669,6 +704,7 @@
 		<section name="thumbnail6info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -681,6 +717,7 @@
 		<section name="thumbnail6progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="472"/>
@@ -694,6 +731,7 @@
 		<section name="thumbnail6delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="24"/>
@@ -735,6 +773,7 @@
 		<section name="thumbnail7btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -747,6 +786,7 @@
 		<section name="thumbnail7info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -759,6 +799,7 @@
 		<section name="thumbnail7progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="472"/>
@@ -772,6 +813,7 @@
 		<section name="thumbnail7delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="24"/>
@@ -798,6 +840,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Download manager"/>
+			<attstr name="text-cat" val="Gestor de baixades"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>
@@ -815,6 +858,7 @@
 			<attnum name="x" val="130"/>
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Filter:"/>
+			<attstr name="text-cat" val="Filtrar:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -825,6 +869,7 @@
 			<attnum name="x" val="320"/>
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Category:"/>
+			<attstr name="text-cat" val="Categoria:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>

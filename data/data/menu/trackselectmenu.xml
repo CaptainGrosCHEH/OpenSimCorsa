@@ -49,6 +49,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="25"/>
       <attstr name="tip" val="Select a track category"/>
+      <attstr name="tip-cat" val="Escolliu la categoria de la circuit"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="322"/>
       <attnum name="width" val="220"/>
@@ -83,6 +84,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="25"/>
       <attstr name="tip" val="Select a track"/>
+      <attstr name="tip-cat" val="Escolliu un circuit"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="292"/>
       <attnum name="width" val="220"/>
@@ -154,7 +156,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-cat" val="Tornar"/>
       <attstr name="tip" val="Cancel changes and get back to the race type choice menu"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de tipus de cursa"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -175,7 +179,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-cat" val="Següent"/>
       <attstr name="tip" val="Apply changes and jump to the competitors selection menu"/>
+      <attstr name="tip-cat" val="Apliqueu els canvis i continueu al menú de selecció de competidors"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -205,6 +211,7 @@
     <section name="2">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select a track"/>
+      <attstr name="text-cat" val="Escolliu un circuit"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -270,6 +277,7 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Length:"/>
+      <attstr name="text-cat" val="Longitud:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="208"/>
@@ -278,6 +286,7 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Width:"/>
+      <attstr name="text-cat" val="Amplada:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="178"/>
@@ -286,6 +295,7 @@
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits:"/>
+      <attstr name="text-cat" val="Boxes:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="148"/>
@@ -294,6 +304,7 @@
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Authors:"/>
+      <attstr name="text-cat" val="Autors:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="118"/>

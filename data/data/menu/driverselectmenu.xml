@@ -21,6 +21,7 @@
     <section name="competitorslabel">
       <attstr name="type" val="label"/>
       <attstr name="text" val="COMPETITORS"/>
+      <attstr name="text-cat" val="COMPETIDORS"/>
       <attstr name="font" val="small"/>
       <attnum name="x" val="436"/>
       <attnum name="y" val="366"/>
@@ -36,6 +37,7 @@
     <section name="candidateslabel">
       <attstr name="type" val="label"/>
       <attstr name="text" val="CANDIDATES"/>
+      <attstr name="text-cat" val="CANDIDATS"/>
       <attstr name="font" val="small"/>
       <attnum name="x" val="40"/>
       <attnum name="y" val="366"/>
@@ -85,6 +87,7 @@
     <section name="skinleftarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous available skin"/>
+      <attstr name="tip-cat" val="Anterior pintura disponible"/>
       <attnum name="x" val="208"/>
       <attnum name="y" val="337"/>
       <attnum name="width" val="24"/>
@@ -97,6 +100,7 @@
     <section name="skinrightarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next available skin"/>
+      <attstr name="tip-cat" val="Següent pintura disponible"/>
       <attnum name="x" val="410"/>
       <attnum name="y" val="337"/>
       <attnum name="width" val="24"/>
@@ -121,6 +125,7 @@
     <section name="carcategoryleftarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous car category"/>
+      <attstr name="tip-cat" val="Anterior categoria de cotxe"/>
       <attnum name="x" val="36"/>
       <attnum name="y" val="337"/>
       <attnum name="width" val="24"/>
@@ -133,6 +138,7 @@
     <section name="carcategoryrightarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next car category"/>
+      <attstr name="tip-cat" val="Següent categoria de cotxe"/>
       <attnum name="x" val="184"/>
       <attnum name="y" val="337"/>
       <attnum name="width" val="24"/>
@@ -146,6 +152,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Car category"/>
+      <attstr name="tip-cat" val="Categoria de cotxe"/>
       <attnum name="x" val="54"/>
       <attnum name="y" val="337"/>
       <attnum name="width" val="130"/>
@@ -156,6 +163,7 @@
     <section name="drivertypeleftarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous driver type"/>
+      <attstr name="tip-cat" val="Anterior tipus de conductor"/>
       <attnum name="x" val="36"/>
       <attnum name="y" val="310"/>
       <attnum name="width" val="24"/>
@@ -168,6 +176,7 @@
     <section name="drivertyperightarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next driver type"/>
+      <attstr name="tip-cat" val="Següent tipus de conductor"/>
       <attnum name="x" val="184"/>
       <attnum name="y" val="310"/>
       <attnum name="width" val="24"/>
@@ -181,6 +190,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Driver type"/>
+      <attstr name="tip-cat" val="Tipus de conductor"/>
       <attnum name="x" val="54"/>
       <attnum name="y" val="310"/>
       <attnum name="width" val="130"/>
@@ -192,6 +202,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Select car model"/>
+      <attstr name="tip-cat" val="Escolliu el model de cotxe"/>
       <attnum name="x" val="35"/>
       <attnum name="y" val="280"/>
       <attnum name="arrows width" val="24"/>
@@ -206,6 +217,7 @@
     <section name="deselectbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
+      <attstr name="tip-cat" val="Elimineu el conductor seleccionat del llistat de competidors"/>
       <attnum name="x" val="250"/>
       <attnum name="y" val="116"/>
       <attnum name="width" val="32"/>
@@ -218,6 +230,7 @@
     <section name="removeallbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Remove all the competitors from the race"/>
+      <attstr name="tip-cat" val="Elimineu tots els competidors de la cursa"/>
       <attnum name="x" val="280"/>
       <attnum name="y" val="116"/>
       <attnum name="width" val="32"/>
@@ -231,6 +244,7 @@
     <section name="shufflebutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Shuffle the current competitors"/>
+      <attstr name="tip-cat" val="Barregeu els competidors actuals"/>
       <attnum name="x" val="310"/>
       <attnum name="y" val="116"/>
       <attnum name="width" val="32"/>
@@ -244,6 +258,7 @@
     <section name="moveupbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver up"/>
+      <attstr name="tip-cat" val="Moveu el conductor seleccionat amunt"/>
       <attnum name="x" val="340"/>
       <attnum name="y" val="116"/>
       <attnum name="width" val="32"/>
@@ -256,6 +271,7 @@
     <section name="movedownbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver down"/>
+      <attstr name="tip-cat" val="Moveu el conductor seleccionat avall"/>
       <attnum name="x" val="370"/>
       <attnum name="y" val="116"/>
       <attnum name="width" val="32"/>
@@ -269,6 +285,7 @@
     <section name="selectbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
+      <attstr name="tip-cat" val="Feu del conductor seleccionat un competidor per a la cursa"/>
       <attnum name="x" val="290"/>
       <attnum name="y" val="160"/>
       <attnum name="width" val="32"/>
@@ -282,6 +299,7 @@
     <section name="selectrandombutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Select 5 random candidates for the race"/>
+      <attstr name="tip-cat" val="Escolliu 5 candidats aleatoris per a la cursa"/>
       <attnum name="x" val="320"/>
       <attnum name="y" val="160"/>
       <attnum name="width" val="32"/>
@@ -321,7 +339,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Garage"/>
+      <attstr name="text-cat" val="Garatge"/>
       <attstr name="tip" val="Open car selection and settings menus"/>
+      <attstr name="tip-cat" val="Obriu el menú de selecció i configuració del cotxe"/>
       <attnum name="x" val="338"/>
       <attnum name="y" val="202"/>
       <attnum name="width" val="80"/>
@@ -342,7 +362,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-cat" val="Següent"/>
       <attstr name="tip" val="Apply changes and go on with race configuration menu"/>
+      <attstr name="tip-cat" val="Apliqueu els canvis i continueu cap al menú de configuració de la cursa"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -364,7 +386,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-cat" val="Tornar"/>
       <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de circuit"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -386,7 +410,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Generate"/>
+      <attstr name="text-cat" val="Generar"/>
       <attstr name="tip" val="Generate a random driver using the selected driver type, car category and car model"/>
+      <attstr name="tip-cat" val="Genereu un conductor aleatori amb el tipus de conductor, categoria i model de cotxe seleccionats"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="120"/>
       <attnum name="y" val="44"/>
@@ -408,7 +434,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Delete"/>
+      <attstr name="text-cat" val="Eliminar"/>
       <attstr name="tip" val="Delete the selected driver"/>
+      <attstr name="tip-cat" val="Elimineu el conductor seleccionat"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="44"/>
@@ -430,6 +458,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="2"/>
       <attstr name="tip" val="Select number of drivers to be generated"/>
+      <attstr name="tip-cat" val="Seleccioneu el nombre de conductors a generar"/>
       <attnum name="x" val="210"/>
       <attnum name="y" val="44"/>
       <attnum name="arrows width" val="24"/>
@@ -444,6 +473,7 @@
     <section name="1">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select drivers for the race"/>
+      <attstr name="text-cat" val="Escolliu els conductors per a la cursa"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -472,6 +502,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver type:"/>
+      <attstr name="text-cat" val="Tipus de conductor:"/>
       <attnum name="x" val="256"/>
       <attnum name="y" val="244"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -480,6 +511,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Category:"/>
+      <attstr name="text-cat" val="Categoria:"/>
       <attnum name="x" val="256"/>
       <attnum name="y" val="224"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -488,6 +520,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Model:"/>
+      <attstr name="text-cat" val="Model de cotxe:"/>
       <attnum name="x" val="256"/>
       <attnum name="y" val="204"/>
       <attstr name="color" val="0xFFFFFF"/>

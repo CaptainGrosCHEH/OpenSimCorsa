@@ -16,5 +16,6 @@
 <params name="Dirt" type="parameter">
   <section name="Header">
     <attstr name="name" val="Dirt Tracks"/>
+    <attstr name="name-cat" val="Circuits de terra"/>
   </section>
 </params>
