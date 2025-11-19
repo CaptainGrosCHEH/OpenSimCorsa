@@ -1,6 +1,5 @@
 install(FILES
     advancedgraphconfigmenu.xml
-    aiconfigmenu.xml
     carselectionmenu.xml
     carsetupmenuitems.xml
     carsetupmenu.xml
