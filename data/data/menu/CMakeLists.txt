@@ -22,6 +22,7 @@ install(FILES
     infomenu.xml
     joy2butconfigmenu.xml
     joystickconfigmenu.xml
+    languagemenu.xml
     loadingscreen.xml
     mainmenu.xml
     menu-click.ogg
