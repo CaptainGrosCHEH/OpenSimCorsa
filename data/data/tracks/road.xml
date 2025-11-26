@@ -17,5 +17,6 @@
 <params name="Road" type="parameter">
   <section name="Header">
     <attstr name="name" val="Road Tracks"/>
+    <attstr name="name-cat" val="Circuits de carretera"/>
   </section>
 </params>

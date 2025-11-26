@@ -17,5 +17,6 @@
 <params name="carretera" type="parameter">
   <section name="Header">
     <attstr name="name" val="Karting Tracks"/>
+    <attstr name="name-cat" val="Circuits de karting"/>
   </section>
 </params>

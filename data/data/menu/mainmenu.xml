@@ -21,7 +21,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Race"/>
+      <attstr name="text-cat" val="Competir"/>
       <attstr name="tip" val="Setup and start a race, championship or career"/>
+      <attstr name="tip-cat" val="Configurar i començar una cursa, campionat o carrera"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="340"/>
       <attnum name="width" val="320"/>
@@ -42,7 +44,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Race Weekend"/>
+      <attstr name="text-cat" val="Cap de setmana"/>
       <attstr name="tip" val="Race Weekend mode Career"/>
+      <attstr name="tip-cat" val="Mode carrera de cursa de cap de setmana"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="290"/>
       <attnum name="width" val="320"/>
@@ -63,7 +67,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Players &amp; Controls"/>
+      <attstr name="text-cat" val="Jugadors i controls"/>
       <attstr name="tip" val="Create players and configure their controls"/>
+      <attstr name="tip-cat" val="Creeu i configureu jugadors i els seus controls"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="290"/>
@@ -84,7 +90,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Options"/>
+      <attstr name="text-cat" val="Opcions"/>
       <attstr name="tip" val="Options for graphics, sound and opponents"/>
+      <attstr name="tip-cat" val="Configureu gràfics, so i oponents"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="240"/>
@@ -105,8 +113,10 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Credits"/>
+      <attstr name="text-cat" val="Crèdits"/>
       <attstr name="h align" val="left"/>
       <attstr name="tip" val="All people behind Speed Dreams"/>
+      <attstr name="tip-cat" val="Tota la gent que ha fet possible l'Speed Dreams"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="190"/>
       <attnum name="width" val="320"/>
@@ -126,8 +136,10 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Downloads"/>
+      <attstr name="text-cat" val="Baixades"/>
       <attstr name="h align" val="left"/>
       <attstr name="tip" val="Download new cars and tracks"/>
+      <attstr name="tip-cat" val="Baixeu nous vehicles i pistes"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="140"/>
       <attnum name="width" val="320"/>
@@ -147,7 +159,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Quit"/>
+      <attstr name="text-cat" val="Sortir"/>
       <attstr name="tip" val="Quit Speed Dreams"/>
+      <attstr name="tip-cat" val="Sortiu de l'Speed Dreams"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="90"/>
@@ -181,6 +195,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Welcome"/>
+      <attstr name="text-cat" val="Benvinguts"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>

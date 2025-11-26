@@ -2,6 +2,7 @@
 install(FILES
    downloadservers.xml
    graph.xml
+   language.xml
    logging.xml
    networking.xml
    osghudconfig.xml

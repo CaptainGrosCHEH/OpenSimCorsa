@@ -31,6 +31,7 @@
     <section name="nooptionlabel">
       <attstr name="type" val="label"/>
       <attstr name="text" val="No option to configure; please, go on"/>
+      <attstr name="text-cat" val="No hi ha opcions a configurar; si us plau, continueu"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="240"/>
       <attnum name="width" val="600"/>
@@ -58,6 +59,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="356"/>
       <attstr name="text" val="Distance (km):"/>
+      <attstr name="text-cat" val="Distància (km):"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -83,6 +85,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="328"/>
       <attstr name="text" val="Number of laps:"/>
+      <attstr name="text-cat" val="Voltes:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -108,6 +111,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="300"/>
       <attstr name="text" val="Duration (hh:mm:ss):"/>
+      <attstr name="text-cat" val="Duració (hh:mm:ss):"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -124,6 +128,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="242"/>
       <attstr name="text" val="Time of day:"/>
+      <attstr name="text-cat" val="Hora del dia:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -177,6 +182,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="212"/>
       <attstr name="text" val="Cloud cover:"/>
+      <attstr name="text-cat" val="Núvols:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -230,6 +236,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="182"/>
       <attstr name="text" val="Rain:"/>
+      <attstr name="text-cat" val="Pluja:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -283,6 +290,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="152"/>
       <attstr name="text" val="Season:"/>
+      <attstr name="text-cat" val="Estació:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -336,6 +344,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="122"/>
       <attstr name="text" val="Weather:"/>
+      <attstr name="text-cat" val="Clima:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -389,6 +398,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="92"/>
       <attstr name="text" val="Display mode:"/>
+      <attstr name="text-cat" val="Mode de visualització:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -441,7 +451,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-cat" val="Tornar"/>
       <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de competidors"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -463,7 +475,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-cat" val="Següent"/>
       <attstr name="tip" val="Apply changes and prepare for the race"/>
+      <attstr name="tip-cat" val="Apliqueu els canvis i prepareu-vos per a la cursa"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>

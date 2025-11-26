@@ -35,6 +35,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car category"/>
+      <attstr name="tip-cat" val="Escolliu la vostra categoria de cotxe"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="334"/>
       <attnum name="width" val="180"/>
@@ -49,6 +50,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car model"/>
+      <attstr name="tip-cat" val="Escolliu el vostre model de cotxe"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="304"/>
       <attnum name="width" val="180"/>
@@ -63,6 +65,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car skin"/>
+      <attstr name="tip-cat" val="Escolliu la vostra pintura"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="274"/>
       <attnum name="width" val="180"/>
@@ -87,6 +90,7 @@
     <section name="TopSpeedProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Top speed (0 to 400 km/h)"/>
+      <attstr name="tip-cat" val="Velocitat màxima (de 0 a 400 km/h)"/>
       <attnum name="x" val="470"/>
       <attnum name="y" val="330"/>
       <attnum name="width" val="120"/>
@@ -99,6 +103,7 @@
     <section name="PowerMassRatioProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Power to mass ratio (0 to 2 bhp/kg)"/>
+      <attstr name="tip-cat" val="Relació massa/potència (0 a 2 bhp/kg)"/>
       <attnum name="x" val="470"/>
       <attnum name="y" val="310"/>
       <attnum name="width" val="120"/>
@@ -111,6 +116,7 @@
     <section name="LowSpeedGripProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="How the tires stick to the ground (0 to 20 m/s2)"/>
+      <attstr name="tip-cat" val="Fregament de les rodes al sòl (0 a 20 m/s²)"/>
       <attnum name="x" val="470"/>
       <attnum name="y" val="290"/>
       <attnum name="width" val="120"/>
@@ -123,6 +129,7 @@
     <section name="HighSpeedGripProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Aerodynamic downforce, at high speeds (0 to 50 m/s2)"/>
+      <attstr name="tip-cat" val="Força aerodinàmica a altes velocitats (0 a 50 m/s²)"/>
       <attnum name="x" val="470"/>
       <attnum name="y" val="270"/>
       <attnum name="width" val="120"/>
@@ -135,6 +142,7 @@
     <section name="CorneringProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Ability to turn quickly = inv. of Z axis inertia (0 to 0.01 1/m.kg)"/>
+      <attstr name="tip-cat" val="Habilitat per girar ràpidament = inversa de la inèrcia a l'eix Z (0 a 0.01 1/m.kg)"/>
       <attnum name="x" val="470"/>
       <attnum name="y" val="250"/>
       <attnum name="width" val="120"/>
@@ -196,6 +204,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Setup"/>
       <attstr name="tip" val="Car setup"/>
+      <attstr name="tip-cat" val="Configuració del vehicle"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="44"/>
@@ -217,7 +226,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -239,7 +250,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-cat" val="Aplicar"/>
       <attstr name="tip" val="Accept and save changes"/>
+      <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -265,6 +278,7 @@
     <section name="2">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Garage of"/>
+      <attstr name="text-cat" val="Garatge d'en/na"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -291,6 +305,7 @@
       <attnum name="x" val="50"/>
       <attnum name="y" val="340"/>
       <attstr name="text" val="Category:"/>
+      <attstr name="text-cat" val="Categoria:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="85"/>
@@ -305,6 +320,7 @@
       <attnum name="x" val="50"/>
       <attnum name="y" val="310"/>
       <attstr name="text" val="Model:"/>
+      <attstr name="text-cat" val="Model:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="85"/>
@@ -319,6 +335,7 @@
       <attnum name="x" val="50"/>
       <attnum name="y" val="280"/>
       <attstr name="text" val="Skin:"/>
+      <attstr name="text-cat" val="Pintura:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="85"/>
@@ -336,6 +353,7 @@
       <attnum name="width" val="250"/>
       <attstr name="h align" val="left"/>
       <attstr name="text" val="Overall rating"/>
+      <attstr name="text-cat" val="Valoració general"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
       <attnum name="bg image padding top" val="3"/>
@@ -348,6 +366,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="330"/>
       <attstr name="text" val="Top speed:"/>
+      <attstr name="text-cat" val="Velocitat màx.:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -362,6 +381,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="310"/>
       <attstr name="text" val="Acceleration:"/>
+      <attstr name="text-cat" val="Acceleració:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -376,6 +396,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="290"/>
       <attstr name="text" val="Tire grip:"/>
+      <attstr name="text-cat" val="Pneumàtics:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -390,6 +411,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="Aero. grip:"/>
+      <attstr name="text-cat" val="Aerodinàmica:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -404,6 +426,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="250"/>
       <attstr name="text" val="Cornering:"/>
+      <attstr name="text-cat" val="Direcció:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -421,6 +444,7 @@
       <attnum name="width" val="250"/>
       <attstr name="h align" val="left"/>
       <attstr name="text" val="Data sheet"/>
+      <attstr name="text-cat" val="Especificacions"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
       <attnum name="bg image padding top" val="3"/>
@@ -433,6 +457,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="178"/>
       <attstr name="text" val="Mass:"/>
+      <attstr name="text-cat" val="Massa:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -447,6 +472,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="158"/>
       <attstr name="text" val="Drive train:"/>
+      <attstr name="text-cat" val="Transmissió:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -461,6 +487,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="138"/>
       <attstr name="text" val="Engine:"/>
+      <attstr name="text-cat" val="Motor:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -475,6 +502,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="118"/>
       <attstr name="text" val="Power:"/>
+      <attstr name="text-cat" val="Potència:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -489,6 +517,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="98"/>
       <attstr name="text" val="Torque:"/>
+      <attstr name="text-cat" val="Parell:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>

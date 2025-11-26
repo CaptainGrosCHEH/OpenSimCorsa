@@ -17,5 +17,6 @@
 <params name="Grand Prix" type="parameter">
   <section name="Header">
     <attstr name="name" val="Grand Prix Tracks"/>
+    <attstr name="name-cat" val="Circuits de Grand Prix"/>
   </section>
 </params>

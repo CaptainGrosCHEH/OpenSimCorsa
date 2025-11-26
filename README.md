@@ -39,6 +39,13 @@ cmake --install build/
 sudo apt install git cmake make
 ```
 
+## Translations
+
+Speed Dreams can be translated to other languages without any changes to its
+game engine, or programming skills required.
+
+Read [the relevant documentation](./doc/TRANSLATING.md) for further reference.
+
 ## License
 
 By default, Speed Dreams code is licensed under the GPLv2-or-later license,

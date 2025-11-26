@@ -29,7 +29,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Practice"/>
+      <attstr name="text-cat" val="Pràctica"/>
       <attstr name="tip" val="A free practice session for one player on one track"/>
+      <attstr name="tip-cat" val="Una sessió de pràctica lliure amb un jugador a un circuit"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="325"/>
       <attnum name="width" val="320"/>
@@ -51,7 +53,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Quick Race"/>
+      <attstr name="text-cat" val="Cursa ràpida"/>
       <attstr name="tip" val="A race on one track, with no qualifying session"/>
+      <attstr name="tip-cat" val="Una cursa a un circuit, sense sessió de qualificació"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="290"/>
@@ -73,7 +77,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Multi Track Optimization"/>
+      <attstr name="text-cat" val="Optimització multi-circuit"/>
       <attstr name="tip" val="For getting default setups"/>
+      <attstr name="tip-cat" val="Per obtenir configuracions per defecte"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="275"/>
@@ -94,7 +100,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Single Event"/>
+      <attstr name="text-cat" val="Event únic"/>
       <attstr name="tip" val="A race on one track, with various qualifying schemes"/>
+      <attstr name="tip-cat" val="Una cursa a un circuit, amb diversos tipus de qualificació"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="255"/>
@@ -115,6 +123,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Select the Single Event race variant"/>
+      <attstr name="tip-cat" val="Seleccioneu la variant d'event únic"/>
       <attnum name="x" val="285"/>
       <attnum name="y" val="231"/>
       <attnum name="arrows width" val="24"/>
@@ -128,7 +137,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Championship"/>
+      <attstr name="text-cat" val="Campionat"/>
       <attstr name="tip" val="Multi-event whole season championships with qualifying and race sessions"/>
+      <attstr name="tip-cat" val="Campionats multi-event de temporada complerta amb sessions de qualificació i cursa"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="195"/>
@@ -149,6 +160,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Select the championship variant"/>
+      <attstr name="tip-cat" val="Seleccioneu la variant del campionat"/>
       <attnum name="x" val="285"/>
       <attnum name="y" val="171"/>
       <attnum name="arrows width" val="24"/>
@@ -162,7 +174,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-cat" val="Tornar"/>
       <attstr name="tip" val="Back to main menu"/>
+      <attstr name="tip-cat" val="Torneu al menú anterior"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="49"/>
@@ -196,6 +210,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select a racing mode"/>
+      <attstr name="text-cat" val="Seleccioneu un mode de cursa"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>

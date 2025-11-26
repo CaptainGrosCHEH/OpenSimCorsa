@@ -27,6 +27,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Initial Fuel"/>
+    <attstr name="label-cat" val="Combustible inicial"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Brake bias -->
@@ -38,6 +39,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Brake Bias"/>
+    <attstr name="label-cat" val="Repartiment dels frens"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="BrakeMaxPressure">
@@ -48,6 +50,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Brake Max Pressure"/>
+    <attstr name="label-cat" val="Màxima pressió dels frens"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Anti-Roll Bar -->
@@ -59,6 +62,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Front Anti-Roll Bar"/>
+    <attstr name="label-cat" val="Barra frontal anti-bolc"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Rear Anti-Roll Bar -->
@@ -70,6 +74,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Rear Anti-Roll Bar"/>
+    <attstr name="label-cat" val="Barra posterior anti-bolc"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Front Wing angle -->
@@ -81,6 +86,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Front Wing Angle"/>
+    <attstr name="label-cat" val="Angle frontal de l'aleró"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Wing angle -->
@@ -92,6 +98,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Rear Wing Angle"/>
+    <attstr name="label-cat" val="Angle posterior de l'aleró"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front wheel steer lock angle -->
@@ -103,6 +110,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="10"/>
     <attstr name="label" val="Steering Lock"/>
+    <attstr name="label-cat" val="Bloqueig de la direcció"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Steering wheel rotation angle -->
@@ -114,6 +122,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="11"/>
     <attstr name="label" val="Steering Wheel Rotation"/>
+    <attstr name="label-cat" val="Rotació del volant"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential ratio -->
@@ -125,6 +134,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Front Diff Ratio"/>
+    <attstr name="label-cat" val="Ràtio del diferencial frontal"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Front Differential type -->
@@ -135,6 +145,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Front Diff Type"/>
+    <attstr name="label-cat" val="Tipus de diferencial frontal"/>
   </section>
   <!-- Front Differential max slip bias -->
   <section name="FrontDiffSlip">
@@ -145,6 +156,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Front Diff Max Slip Bias"/>
+    <attstr name="label-cat" val="Màxim lliscament diferencial frontal"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential coast max slip bias -->
@@ -156,6 +168,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Front Diff Coast Max Slip Bias"/>
+    <attstr name="label-cat" val="Màxim llisc. costal diferencial frontal"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential min torque bias -->
@@ -167,6 +180,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Front Diff Min Torque Bias"/>
+    <attstr name="label-cat" val="Repartiment parell mínim dif. frontal"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential max torque bias -->
@@ -178,6 +192,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Front Diff Max Torque Bias"/>
+    <attstr name="label-cat" val="Màxim repart. parell dif. frontal"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential locking input torque -->
@@ -189,6 +204,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Front Diff Locking Input Torque"/>
+    <attstr name="label-cat" val="Parell d'entrada blocant dif. frontal"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential viscosity factor -->
@@ -200,6 +216,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Front Diff Viscosity Factor"/>
+    <attstr name="label-cat" val="Factor de viscositat del diferencial frontal"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential ratio -->
@@ -211,6 +228,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Central Diff Ratio"/>
+    <attstr name="label-cat" val="Ràtio del diferencial central"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Central Differential type -->
@@ -221,6 +239,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Central Diff Type"/>
+    <attstr name="label-cat" val="Tipus de diferencial central"/>
   </section>
   <!-- Central Differential max slip bias -->
   <section name="CentralDiffSlip">
@@ -231,6 +250,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Central Diff Max Slip Bias"/>
+    <attstr name="label-cat" val="Màxim lliscament diferencial central"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential coast max slip bias -->
@@ -242,6 +262,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Central Diff Coast Max Slip Bias"/>
+    <attstr name="label-cat" val="Màxim llisc. costal diferencial central"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential min torque bias -->
@@ -253,6 +274,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Central Diff Min Torque Bias"/>
+    <attstr name="label-cat" val="Repartiment parell mínim dif. central"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential max torque bias -->
@@ -264,6 +286,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Central Diff Max Torque Bias"/>
+    <attstr name="label-cat" val="Màxim repart. parell dif. central"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential locking input torque -->
@@ -275,6 +298,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Central Diff Locking Input Torque"/>
+    <attstr name="label-cat" val="Parell d'entrada blocant dif. central"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential viscosity factor -->
@@ -286,6 +310,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Central Diff Viscosity Factor"/>
+    <attstr name="label-cat" val="Factor de viscositat del diferencial central"/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential ratio -->
@@ -297,6 +322,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Rear Diff Ratio"/>
+    <attstr name="label-cat" val="Ràtio del diferencial posterior"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Differential type -->
@@ -307,6 +333,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Rear Diff Type"/>
+    <attstr name="label-cat" val="Tipus de diferencial posterior"/>
   </section>
   <!-- Rear Differential max slip bias -->
   <section name="RearDiffSlip">
@@ -317,6 +344,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Rear Diff Max Slip Bias"/>
+    <attstr name="label-cat" val="Màxim lliscament diferencial post."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential coast max slip bias -->
@@ -328,6 +356,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Rear Diff Coast Max Slip Bias"/>
+    <attstr name="label-cat" val="Màxim llisc. costal diferencial post."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential min torque bias -->
@@ -339,6 +368,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Rear Diff Min Torque Bias"/>
+    <attstr name="label-cat" val="Repartiment parell mínim dif. post."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential max torque bias -->
@@ -350,6 +380,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Rear Diff Max Torque Bias"/>
+    <attstr name="label-cat" val="Màxim repart. parell dif. post."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential locking input torque -->
@@ -361,6 +392,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Rear Diff Locking Input Torque"/>
+    <attstr name="label-cat" val="Parell d'entrada blocant dif. post."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential viscosity factor -->
@@ -372,6 +404,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Rear Diff Viscosity Factor"/>
+    <attstr name="label-cat" val="Factor de viscositat del diferencial post."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Gearbox gear ratios -->
@@ -383,6 +416,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Reverse Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio marxa enrere"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="FirstGearRatio">
@@ -393,6 +427,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="First Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio primera marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="SecondGearRatio">
@@ -403,6 +438,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Second Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio segona marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="ThirdGearRatio">
@@ -413,6 +449,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Third Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio tercera marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="ForthGearRatio">
@@ -423,6 +460,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Forth Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio quarta marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="FifthGearRatio">
@@ -433,6 +471,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Fifth Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio cinquena marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="SixthGearRatio">
@@ -443,6 +482,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Sixth Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio sisena marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="SeventhGearRatio">
@@ -453,6 +493,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Seventh Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio setena marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="EighthGearRatio">
@@ -463,6 +504,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Eighth Gear Ratio"/>
+    <attstr name="label-cat" val="Ràtio vuitena marxa"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Compounds Tire-->
@@ -473,6 +515,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Compound"/>
+    <attstr name="label-cat" val="Compost de les rodes"/>
   </section>
   <!-- Front Right Wheel-->
   <section name="RightFrontRideHeight">
@@ -483,6 +526,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Front Ride Height"/>
+    <attstr name="label-cat" val="Alçada roda frontal dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontToe">
@@ -493,6 +537,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Front Toe"/>
+    <attstr name="label-cat" val="Alineació roda frontal dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontCamber">
@@ -503,6 +548,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Front Camber"/>
+    <attstr name="label-cat" val="Cambra frontal dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontTirePressure">
@@ -513,6 +559,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="10"/>
     <attstr name="label" val="Right Front Tire Pressure"/>
+    <attstr name="label-cat" val="Pressió roda frontal dreta"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Front Left Wheel-->
@@ -524,6 +571,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Front Ride Height"/>
+    <attstr name="label-cat" val="Alçada roda frontal esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontToe">
@@ -534,6 +582,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Front Toe"/>
+    <attstr name="label-cat" val="Alineació roda frontal esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontCamber">
@@ -544,6 +593,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Left Front Camber"/>
+    <attstr name="label-cat" val="Cambra roda frontal esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontTirePressure">
@@ -554,6 +604,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Left Front Tire Pressure"/>
+    <attstr name="label-cat" val="Pressió roda frontal esquerra"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Right Wheel-->
@@ -565,6 +616,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Rear Ride Height"/>
+    <attstr name="label-cat" val="Alçada roda posterior dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearToe">
@@ -575,6 +627,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Rear Toe"/>
+    <attstr name="label-cat" val="Alineació roda posterior dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearCamber">
@@ -585,6 +638,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Rear Camber"/>
+    <attstr name="label-cat" val="Cambra roda posterior dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearTirePressure">
@@ -595,6 +649,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Rear Tire Pressure"/>
+    <attstr name="label-cat" val="Pressió roda posterior dreta"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Left Wheel-->
@@ -606,6 +661,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Rear Ride Height"/>
+    <attstr name="label-cat" val="Alçada roda posterior esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearToe">
@@ -616,6 +672,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Rear Toe"/>
+    <attstr name="label-cat" val="Alineació roda posterior esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearCamber">
@@ -626,6 +683,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Rear Camber"/>
+    <attstr name="label-cat" val="Cambra roda posterior esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearTirePressure">
@@ -636,6 +694,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Rear Tire Pressure"/>
+    <attstr name="label-cat" val="Pressió roda posterior esquerra"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Front Left Suspension -->
@@ -647,6 +706,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Front Spring"/>
+    <attstr name="label-cat" val="Molla frontal esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontSuspensionCourse">
@@ -657,6 +717,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Front Suspension Course"/>
+    <attstr name="label-cat" val="Recorregut suspensió frontal esq."/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontSuspensionBellcrank">
@@ -667,6 +728,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Front Bellcrank"/>
+    <attstr name="label-cat" val="Balancí frontal esquerre"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="LeftFrontSuspensionPackers">
@@ -677,6 +739,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Front Packers"/>
+    <attstr name="label-cat" val="Packers frontal esquerre"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Front Right Suspension -->
@@ -688,6 +751,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Front Spring"/>
+    <attstr name="label-cat" val="Molla frontal dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontSuspensionCourse">
@@ -698,6 +762,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Front Suspension Course"/>
+    <attstr name="label-cat" val="Recorregut suspensió frontal dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontSuspensionBellcrank">
@@ -708,6 +773,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Front Bellcrank"/>
+    <attstr name="label-cat" val="Balancí frontal dret"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="RightFrontSuspensionPackers">
@@ -718,6 +784,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Front Packers"/>
+    <attstr name="label-cat" val="Packers frontal dret"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Rear Left Suspension -->
@@ -729,6 +796,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Rear Spring"/>
+    <attstr name="label-cat" val="Molla posterior esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearSuspensionCourse">
@@ -739,6 +807,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Rear Suspension Course"/>
+    <attstr name="label-cat" val="Recorregut suspensió posterior esq."/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearSuspensionBellcrank">
@@ -749,6 +818,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Rear Bellcrank"/>
+    <attstr name="label-cat" val="Balancí posterior esquerra"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="LeftRearSuspensionPackers">
@@ -759,6 +829,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Rear Packers"/>
+    <attstr name="label-cat" val="Packers posterior esquerre"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Rear Right Suspension -->
@@ -770,6 +841,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Rear Spring"/>
+    <attstr name="label-cat" val="Molla posterior dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearSuspensionCourse">
@@ -780,6 +852,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Rear Suspension Course"/>
+    <attstr name="label-cat" val="Recorregut suspensió post. dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearSuspensionBellcrank">
@@ -790,6 +863,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Rear Bellcrank"/>
+    <attstr name="label-cat" val="Balancí posterior dret"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="RightRearSuspensionPackers">
@@ -800,6 +874,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Rear Packers"/>
+    <attstr name="label-cat" val="Packers posterior dret"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Front Left Damper-->
@@ -811,6 +886,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Front Slow Bump"/>
+    <attstr name="label-cat" val="Impacte lent frontal esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperSlowRebound">
@@ -821,6 +897,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Front Slow Rebound"/>
+    <attstr name="label-cat" val="Rebot lent frontal esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperFastBump">
@@ -831,6 +908,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Front Fast Bump"/>
+    <attstr name="label-cat" val="Impacte ràpid frontal esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperFastRebound">
@@ -841,6 +919,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Front Fast Rebound"/>
+    <attstr name="label-cat" val="Rebot ràpid frontal esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperBumpLimitVelocity">
@@ -851,6 +930,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Left Front Bump Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit impacte frontal esq."/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="LeftFrontDamperReboundLimitVelocity">
@@ -861,6 +941,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Left Front Rebound Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit rebot frontal esq."/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Front Right Damper-->
@@ -872,6 +953,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Front Slow Bump"/>
+    <attstr name="label-cat" val="Impacte lent frontal dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperSlowRebound">
@@ -882,6 +964,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Front Slow Rebound"/>
+    <attstr name="label-cat" val="Rebot lent frontal dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperFastBump">
@@ -892,6 +975,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Front Fast Bump"/>
+    <attstr name="label-cat" val="Impacte ràpid frontal dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperFastRebound">
@@ -902,6 +986,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Front Fast Rebound"/>
+    <attstr name="label-cat" val="Rebot ràpid frontal dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperBumpLimitVelocity">
@@ -912,6 +997,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="10"/>
     <attstr name="label" val="Right Front Bump Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit impacte frontal dret"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="RightFrontDamperReboundLimitVelocity">
@@ -922,6 +1008,7 @@
     <attnum name="page" val="9"/>
     <attnum name="index" val="11"/>
     <attstr name="label" val="Right Front Rebound Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit rebot frontal dret"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Left Damper-->
@@ -933,6 +1020,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Rear Slow Bump"/>
+    <attstr name="label-cat" val="Impacte lent posterior esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperSlowRebound">
@@ -943,6 +1031,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Rear Slow Rebound"/>
+    <attstr name="label-cat" val="Rebot lent posterior esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperFastBump">
@@ -953,6 +1042,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Rear Fast Bump"/>
+    <attstr name="label-cat" val="Impacte ràpid posterior esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperFastRebound">
@@ -962,7 +1052,7 @@
     <attstr name="unit" val="kN/m"/>
     <attnum name="page" val="10"/>
     <attnum name="index" val="3"/>
-    <attstr name="label" val="Left Rear Fast Rebound"/>
+    <attstr name="label-cat" val="Rebot ràpid posterior esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperBumpLimitVelocity">
@@ -973,6 +1063,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Left Rear Bump Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit impacte post. esq."/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="LeftRearDamperReboundLimitVelocity">
@@ -983,6 +1074,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Left Rear Rebound Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit rebot post. esq."/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Right Damper-->
@@ -994,6 +1086,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Rear Slow Bump"/>
+    <attstr name="label-cat" val="Impacte lent posterior dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperSlowRebound">
@@ -1004,6 +1097,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Rear Slow Rebound"/>
+    <attstr name="label-cat" val="Rebot lent posterior dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperFastBump">
@@ -1014,6 +1108,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Rear Fast Bump"/>
+    <attstr name="label-cat" val="Impacte ràpid posterior dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperFastRebound">
@@ -1024,6 +1119,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Rear Fast Rebound"/>
+    <attstr name="label-cat" val="Rebot ràpid posterior dret"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperBumpLimitVelocity">
@@ -1034,6 +1130,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="10"/>
     <attstr name="label" val="Right Rear Bump Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit impacte post. dret"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="RightRearDamperReboundLimitVelocity">
@@ -1044,6 +1141,7 @@
     <attnum name="page" val="10"/>
     <attnum name="index" val="11"/>
     <attstr name="label" val="Right Rear Rebound Limit Velocity"/>
+    <attstr name="label-cat" val="Velocitat límit rebot post. dret"/>
     <attnum name="precision" val="3"/>
   </section>
 </params>

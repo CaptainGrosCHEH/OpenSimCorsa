@@ -12,7 +12,9 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
+			<attstr name="text-cat" val="Tornar"/>
 			<attstr name="tip" val="Back to downloads menu"/>
+			<attstr name="tip-cat" val="Torneu al menú de baixades"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="290"/>
 			<attnum name="y" val="45"/>
@@ -134,6 +136,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Asset information"/>
+			<attstr name="text-cat" val="Informació del contingut"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>
@@ -151,6 +154,7 @@
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="260"/>
 			<attstr name="text" val="Category:"/>
+			<attstr name="text-cat" val="Categoria:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -161,6 +165,7 @@
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="240"/>
 			<attstr name="text" val="Author(s):"/>
+			<attstr name="text-cat" val="Autor(s):"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -171,6 +176,7 @@
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="220"/>
 			<attstr name="text" val="License(s):"/>
+			<attstr name="text-cat" val="Llicències:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -181,6 +187,7 @@
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="200"/>
 			<attstr name="text" val="Revision:"/>
+			<attstr name="text-cat" val="Versió:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -191,6 +198,7 @@
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="180"/>
 			<attstr name="text" val="Hash type:"/>
+			<attstr name="text-cat" val="Tipus de hash:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="180"/>
 			<attstr name="font" val="medium"/>
@@ -201,6 +209,7 @@
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="100"/>
 			<attstr name="text" val="Hash:"/>
+			<attstr name="text-cat" val="Hash:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="180"/>
 			<attstr name="font" val="medium"/>
@@ -211,6 +220,7 @@
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="120"/>
 			<attstr name="text" val="URL:"/>
+			<attstr name="text-cat" val="URL:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="180"/>
 			<attstr name="font" val="medium"/>
