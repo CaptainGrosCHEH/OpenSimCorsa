@@ -41,7 +41,7 @@
 		<attstr name="shadow type" val="shadowmap"/>
 		<attnum name="texture shadow size" val="1024"/>
 		<attstr name="shadow quality" val="little"/>
-		<attstr name="shaders" val="none"/>
+		<attstr name="shaders" val="little"/>
 		<attstr name="texture environment" val="full"/>
 		<attnum name="environment size" val="256"/>
   	</section>
