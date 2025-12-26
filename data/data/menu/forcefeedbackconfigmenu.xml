@@ -218,8 +218,8 @@
   <section name="static controls">
     <!-- page decoration -->
     <section name="1">
-      <attstr name="type" val="background image"/>
-      <attstr name="image" val="data/img/splash-forcefeedbackconfig.jpg"/>
+      <attstr name="type" val="gallery"/>
+      <attstr name="directory" val="data/gallery/"/>
     </section>
     <section name="2">
       <attstr name="type" val="static image"/>

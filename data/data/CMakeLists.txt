@@ -4,6 +4,7 @@ install(FILES
 )
 
 add_subdirectory(fonts)
+add_subdirectory(gallery)
 add_subdirectory(icons)
 add_subdirectory(img)
 add_subdirectory(menu)
