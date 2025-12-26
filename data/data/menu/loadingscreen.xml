@@ -84,14 +84,14 @@
   </section>
   <section name="properties">
     <!-- Number of lines -->
-    <attnum name="nLines" val="20"/>
+    <attnum name="nLines" val="15"/>
     <!-- Y coordinate of the top line, and number of pixels separating the lines-->
-    <attnum name="yTopLine" val="354"/>
+    <attnum name="yTopLine" val="275"/>
     <attnum name="yLineShift" val="16"/>
     <!-- for each line i, from 0 (top) to nLines-1 (bottom),
          alpha color field = alpha0 + alphaSlope * i -->
     <attnum name="alpha0" val="0.2"/>
-    <attnum name="alphaSlope" val="0.034782"/>
+    <attnum name="alphaSlope" val="0.0533"/>
   </section>
   <section name="template controls">
     <!-- Each line -->
