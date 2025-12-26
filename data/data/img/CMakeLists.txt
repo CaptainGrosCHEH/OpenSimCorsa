@@ -144,56 +144,35 @@ install(FILES
     reticle.png
     sd-logo-big.png
     sd-logo.png
-    splash-aiconf.jpg
     splash-career.jpg
     splash-careerstart.jpg
     splash-chall.jpg
     splash-challstart.jpg
     splash-champ.jpg
     splash-champstart.jpg
-    splash-controlconf.jpg
     splash-credits.jpg
-    splash-displayconf.jpg
-    splash-driverselect.jpg
     splash-endur.jpg
     splash-endurstart.jpg
-    splash-filesel.jpg
-    splash-forcefeedbackconfig.jpg
     splash-garage.jpg
-    splash-graphconf.jpg
     splash-help.jpg
     splash-joy2butcal.jpg
     splash-joycal.jpg
     splash.jpg
-    splash-main.jpg
     splash-mousecal.jpg
     splash-networkclientconnect.jpg
-    splash-networkclient.jpg
     splash-networkhost.jpg
     splash-networkhostsettings.jpg
     splash-networkrace.jpg
     splash-networkwaitconnect.jpg
-    splash-openglconf.jpg
     splash-optimization.jpg
-    splash-options.jpg
     splash-pit.jpg
-    splash-playerconf.jpg
     splash-practice.jpg
     splash-practiceresults.jpg
-    splash-qualifresults.jpg
     splash-quickrace.jpg
-    splash-quit.jpg
     splash-racechoice.jpg
     splash-raceload.jpg
-    splash-raceopt.jpg
-    splash-raceresults.jpg
-    splash-raceselect.jpg
     splash-run-practice.jpg
-    splash-setup.jpg
-    splash-simuconf.jpg
     splash-soundconf.jpg
-    splash-standings.jpg
-    splash-stoprace.jpg
     splash-trackselect.jpg
     transparent.png
     unchecked.png
