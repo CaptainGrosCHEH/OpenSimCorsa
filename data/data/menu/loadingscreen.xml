@@ -80,6 +80,18 @@
         <attstr name="text" val="The Ssggraph engine supports multiple players on a single screen."/>
         <attstr name="text-cat" val="El motor Ssggraph permet diversos jugadors a una única pantalla."/>
       </section>
+      <section name="16">
+        <attstr name="text" val="Customize your driver name and nationality in the Players &amp; Controls menu."/>
+        <attstr name="text-cat" val="Personalitzeu el nom i nacionalitat del vostre pilot al menú Jugadors i Controls."/>
+      </section>
+      <section name="17">
+        <attstr name="text" val="The dashboard allows changing in-race settings, such as tyre compounds."/>
+        <attstr name="text-cat" val="El panell del HUD permet fer ajustos de cursa, com el tipus de pneumàtics."/>
+      </section>
+      <section name="18">
+        <attstr name="text" val="Time of day can be configured when sky dome is activated."/>
+        <attstr name="text-cat" val="L'hora del dia pot configurar-se quan el cel dinàmic és activat."/>
+      </section>
     </section>
   </section>
   <section name="properties">
