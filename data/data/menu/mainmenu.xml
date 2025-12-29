@@ -178,6 +178,16 @@
       <attstr name="enabled image" val="data/img/bg-button-big.png"/>
       <attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
     </section>
+    <section name="version">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val=""/>
+      <attnum name="x" val="0"/>
+      <attnum name="y" val="8"/>
+      <attnum name="width" val="632"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="small_c"/>
+      <attstr name="h align" val="right"/>
+    </section>
   </section>
   <section name="static controls">
     <section name="1">
