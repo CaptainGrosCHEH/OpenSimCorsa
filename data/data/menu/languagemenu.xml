@@ -8,7 +8,7 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="language" type="param" mode="mw" version="1.0">
+<params name="language" type="param" mode="mw">
 	<section name="Languages">
 		<section name="1">
 			<attstr name="code" val="en"/>
