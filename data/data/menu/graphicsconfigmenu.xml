@@ -1,618 +1,598 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-    file                 : graphconfigmenu.xml
-    created              : 2009
-    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
-    web                  : speed-dreams.sourceforge.net
--->
-<!--    This program is free software; you can redistribute it and/or modify  -->
-<!--    it under the terms of the GNU General Public License as published by  -->
-<!--    the Free Software Foundation; either version 2 of the License, or     -->
-<!--    (at your option) any later version.                                   -->
-<!--
-
-	Graphic config menu (FOV, LOD, Smoke, Skid marks, Sky dome distance, ...)
-
--->
+<!-- Speed Dreams, a free and open source motorsport simulator.            -->
+<!-- Copyright (C) 2025-2026 Xavier Del Campo Romero                       -->
+<!-- This program is free software; you can redistribute it and/or modify  -->
+<!-- it under the terms of the GNU General Public License as published by  -->
+<!-- the Free Software Foundation; either version 2 of the License, or     -->
+<!-- (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="graphconfigmenu">
-  <section name="dynamic controls">
-    <section name="fovedit">
-      <attstr name="type" val="edit box"/>
-      <attnum name="max len" val="16"/>
-      <attstr name="tip" val="Factor of visibility"/>
-      <attstr name="tip-cat" val="Factor de visibilitat"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="351"/>
-      <attnum name="width" val="165"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="smokeedit">
-      <attstr name="type" val="edit box"/>
-      <attnum name="max len" val="16"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="321"/>
-      <attnum name="width" val="165"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="skidedit">
-      <attstr name="type" val="edit box"/>
-      <attnum name="max len" val="16"/>
-      <attstr name="tip" val="Max number of skid marks"/>
-      <attstr name="tip-cat" val="Màxim nombre de marques de derrapada"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="291"/>
-      <attnum name="width" val="165"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="lodedit">
-      <attstr name="type" val="edit box"/>
-      <attnum name="max len" val="16"/>
-      <attstr name="tip" val="Level of detail"/>
-      <attstr name="tip-cat" val="Nivell de detall"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="261"/>
-      <attnum name="width" val="165"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="skydomedistleftarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="265"/>
-      <attnum name="y" val="231"/>
-      <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
-    </section>
-    <section name="skydomedistrightarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="465"/>
-      <attnum name="y" val="231"/>
-      <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowright-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
-    </section>
-    <section name="skydomedistlabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="8"/>
-      <attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static-textured background and higher frame rates)"/>
-      <attstr name="tip-cat" val="Distància de visualització del cel (metres, 0 significa fons amb textura estàtica i millor rendiment)"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="231"/>
-      <attnum name="width" val="160"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="dynamicskydomeleftarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="265"/>
-      <attnum name="y" val="201"/>
-      <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
-    </section>
-    <section name="dynamicskydomerightarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="465"/>
-      <attnum name="y" val="201"/>
-      <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowright-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
-    </section>
-    <section name="dynamicskydomelabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="10"/>
-      <attstr name="tip" val="Dynamic sky dome during the races (moving sun, moon, stars ...)"/>
-      <attstr name="tip-cat" val="Cel dinàmic durant les curses (astres en moviment)"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="201"/>
-      <attnum name="width" val="160"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="bgskyleftarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="265"/>
-      <attnum name="y" val="171"/>
-      <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
-    </section>
-    <section name="bgskyrightarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="465"/>
-      <attnum name="y" val="171"/>
-      <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowright-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
-    </section>
-    <section name="bgskydomelabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="10"/>
-      <attstr name="tip" val="Activate / deactivate background landscape with sky dome"/>
-      <attstr name="tip-cat" val="Activar / desactivar paisatge de fons"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="171"/>
-      <attnum name="width" val="160"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="cloudlayernbleftarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="265"/>
-      <attnum name="y" val="141"/>
-      <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
-    </section>
-    <section name="cloudlayernbrightarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="465"/>
-      <attnum name="y" val="141"/>
-      <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowright-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
-    </section>
-    <section name="cloudlayerlabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="5"/>
-      <attstr name="tip" val="Setup the number of cloud layers with sky dome"/>
-      <attstr name="tip-cat" val="Escolliu el nombre de capes de núvols amb la cúpula del cel"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="141"/>
-      <attnum name="width" val="160"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="precipdensityleftarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="265"/>
-      <attnum name="y" val="111"/>
-      <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
-    </section>
-    <section name="precipdensityrightarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="465"/>
-      <attnum name="y" val="111"/>
-      <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowright-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
-    </section>
-    <section name="precipdensitylabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="5"/>
-      <attstr name="tip" val="Setup the maximum density of rain"/>
-      <attstr name="tip-cat" val="Ajusteu la màxima densitat de pluja"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="111"/>
-      <attnum name="width" val="160"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <section name="visibilityleftarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="265"/>
-      <attnum name="y" val="81"/>
-      <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowleft-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowleft-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowleft-pushed.png"/>
-    </section>
-    <section name="visibilityrightarrow">
-      <attstr name="type" val="image button"/>
-      <attnum name="width" val="24"/>
-      <attnum name="height" val="24"/>
-      <attstr name="tip" val=""/>
-      <attnum name="x" val="465"/>
-      <attnum name="y" val="81"/>
-      <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
-      <attstr name="enabled image" val="data/img/arrowright-normal.png"/>
-      <attstr name="focused image" val="data/img/arrowright-focused.png"/>
-      <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
-    </section>
-    <section name="visibilitylabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="5"/>
-      <attstr name="tip" val="Setup the maximum density of rain"/>
-      <attstr name="tip-cat" val="Escolliu la màxima distància de visualització"/>
-      <attnum name="x" val="295"/>
-      <attnum name="y" val="81"/>
-      <attnum name="width" val="160"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-    </section>
-    <!-- cancel and confirm buttons -->
-    <section name="CancelButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Cancel"/>
-      <attstr name="text-cat" val="Cancel·lar"/>
-      <attstr name="tip" val="Cancel changes"/>
-      <attstr name="tip-cat" val="Cancel·leu els canvis"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="400"/>
-      <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
-    </section>
-    <section name="ApplyButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Apply"/>
-      <attstr name="text-cat" val="Aplicar"/>
-      <attstr name="tip" val="Accept and save changes"/>
-      <attstr name="tip-cat" val="Accepteu i deseu els canvis"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="500"/>
-      <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
-    </section>
-  </section>
-  <section name="static controls">
-    <section name="1">
-      <attstr name="type" val="gallery"/>
-      <attstr name="directory" val="data/gallery/"/>
-    </section>
-    <section name="2">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="-10"/>
-      <attnum name="y" val="375"/>
-      <attnum name="width" val="130"/>
-      <attnum name="height" val="95"/>
-      <attstr name="image" val="data/img/sd-logo-big.png"/>
-    </section>
-    <section name="3">
-      <attstr name="type" val="label"/>
-      <attstr name="text" val="Graphics configuration"/>
-      <attstr name="text-cat" val="Configuració dels gràfics"/>
-      <attnum name="x" val="300"/>
-      <attnum name="y" val="430"/>
-      <attnum name="width" val="400"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium_t"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="bg image" val="data/img/header-background.png"/>
-      <attnum name="bg image padding top" val="15"/>
-      <attnum name="bg image padding bottom" val="15"/>
-      <attnum name="bg image padding left" val="30"/>
-      <attnum name="bg image padding right" val="15"/>
-    </section>
-    <!-- labels backgrounds -->
-    <section name="4">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="349"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="5">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="319"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="6">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="289"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="7">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="259"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="8">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="229"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="9">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="199"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="10">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="169"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="11">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="139"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="12">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="109"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <section name="13">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="70"/>
-      <attnum name="y" val="79"/>
-      <attnum name="width" val="200"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
-    </section>
-    <!-- labels description -->
-    <section name="14">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="354"/>
-      <attstr name="text" val="Visibility:"/>
-      <attstr name="text-cat" val="Visibilitat:"/>
-      <attstr name="tip" val="Use less than 100% for better frame rates, and more for deeper landscapes"/>
-      <attstr name="tip-cat" val="Utilitzeu menys del 100% per a millor rendiment i paisatges més profunds"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="15">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="324"/>
-      <attstr name="text" val="Smoke:"/>
-      <attstr name="text-cat" val="Fum:"/>
-      <attstr name="tip" val="Maximum number of simultaneous clouds of smoke / dust (use 0 to disable)"/>
-      <attstr name="tip-cat" val="Màxim nombre de núvols de fum / pols simultanis (0 per deshabilitar)"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="16">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="296"/>
-      <attstr name="text" val="Skid marks:"/>
-      <attstr name="text-cat" val="Marques de derrapada:"/>
-      <attstr name="tip" val="Maximum number of visible skid marks for each wheel of each car (use 0 to disable)"/>
-      <attstr name="tip-cat" val="Màxim nomber de marques visibles de derrapada per a cada roda de cada cotxe (0 per deshabilitar)"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="17">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="266"/>
-      <attstr name="text" val="LOD factor:"/>
-      <attstr name="text-cat" val="Nivell de detall:"/>
-      <attstr name="tip" val="Use less than 1 for better frame rates when rendering far cars with lower details 3D models"/>
-      <attstr name="tip-cat" val="Utilitzeu menys d'1 per a millor rendiment en visualitzar cotxes amb models 3D menys deatllats"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="18">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="236"/>
-      <attstr name="text" val="Sky dome distance:"/>
-      <attstr name="text-cat" val="Distància de cúpula:"/>
-      <attstr name="tip" val="Distance to the realistic sky dome (meters, 0 means static-textured background)"/>
-      <attstr name="tip-cat" val="Distància de visualització de la cúpula del cel (metres, 0 vol dir texture estàtica de fons)"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="19">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="206"/>
-      <attstr name="text" val="Dynamic sky dome:"/>
-      <attstr name="text-cat" val="Cel dinàmic:"/>
-      <attstr name="tip" val="Dynamic sky dome during the races (moving sun, moon, stars ...)"/>
-      <attstr name="tip-cat" val="Cel dinàmic durant les curses (astres en moviment)"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="20">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="176"/>
-      <attstr name="text" val="Background landscape:"/>
-      <attstr name="text-cat" val="Paisatge de fons:"/>
-      <attstr name="tip" val="Activate / desactivate background landscape with sky dome"/>
-      <attstr name="tip-cat" val="Habiliteu / deshabiliteu el paisatge de fons en el cel"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="21">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="146"/>
-      <attstr name="text" val="Number of cloud layers:"/>
-      <attstr name="text-cat" val="Capes de núvols:"/>
-      <attstr name="tip" val="Setup the number of cloud layers with sky dome"/>
-      <attstr name="tip-cat" val="Escolliu el nombre de capes de núvols al cel"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="22">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="116"/>
-      <attstr name="text" val="Precipitation density:"/>
-      <attstr name="text-cat" val="Densitat de pluja:"/>
-      <attstr name="tip" val="Setup the maximum density of rain (%)"/>
-      <attstr name="tip-cat" val="Escolliu la màxima densitat de pluja (%)"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <section name="23">
-      <attstr name="type" val="label"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="86"/>
-      <attstr name="text" val="Visibility:"/>
-      <attstr name="text-cat" val="Visibilitat:"/>
-      <attstr name="tip" val="Setup the maximum scene visibility in meters"/>
-      <attstr name="tip-cat" val="Ajusteu la màxima distància de visibilitat de l'escena, en metres"/>
-      <attstr name="h align" val="right"/>
-      <attnum name="width" val="220"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="color" val="0xa6a6a6"/>
-    </section>
-    <!-- combobox backgrounds-->
-    <section name="24">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="289"/>
-      <attnum name="y" val="231"/>
-      <attnum name="width" val="176"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/label-background.png"/>
-    </section>
-    <section name="25">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="289"/>
-      <attnum name="y" val="201"/>
-      <attnum name="width" val="176"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/label-background.png"/>
-    </section>
-    <section name="26">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="289"/>
-      <attnum name="y" val="171"/>
-      <attnum name="width" val="176"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/label-background.png"/>
-    </section>
-    <section name="27">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="289"/>
-      <attnum name="y" val="141"/>
-      <attnum name="width" val="176"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/label-background.png"/>
-    </section>
-    <section name="28">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="289"/>
-      <attnum name="y" val="111"/>
-      <attnum name="width" val="176"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/label-background.png"/>
-    </section>
-    <section name="29">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="289"/>
-      <attnum name="y" val="81"/>
-      <attnum name="width" val="176"/>
-      <attnum name="height" val="24"/>
-      <attstr name="image" val="data/img/label-background.png"/>
-    </section>
-  </section>
+	<section name="translatable">
+		<section name="unsupported">
+			<attstr name="text" val="Unsupported"/>
+			<attstr name="text-cat" val="No suportat"/>
+		</section>
+		<section name="off">
+			<attstr name="text" val="Off"/>
+			<attstr name="text-cat" val="Deshabilitat"/>
+		</section>
+		<section name="on">
+			<attstr name="text" val="On"/>
+			<attstr name="text-cat" val="Habilitat"/>
+		</section>
+		<section name="none">
+			<attstr name="text" val="None"/>
+			<attstr name="text-cat" val="Cap"/>
+		</section>
+		<section name="balanced">
+			<attstr name="text" val="Balanced"/>
+			<attstr name="text-cat" val="Equilibrat"/>
+		</section>
+		<section name="custom">
+			<attstr name="text" val="Custom"/>
+			<attstr name="text-cat" val="Personalitzat"/>
+		</section>
+		<section name="low">
+			<attstr name="text" val="Low"/>
+			<attstr name="text-cat" val="Baix"/>
+		</section>
+		<section name="mid">
+			<attstr name="text" val="Mid"/>
+			<attstr name="text-cat" val="Mig"/>
+		</section>
+		<section name="high">
+			<attstr name="text" val="High"/>
+			<attstr name="text-cat" val="Alt"/>
+		</section>
+		<section name="bilinear">
+			<attstr name="text" val="Bilinear"/>
+			<attstr name="text-cat" val="Bilineal"/>
+		</section>
+		<section name="trilinear">
+			<attstr name="text" val="Trilinear"/>
+			<attstr name="text-cat" val="Trilineal"/>
+		</section>
+		<section name="ssggraph">
+			<attstr name="text" val="Ssggraph (lightweight)"/>
+			<attstr name="text-cat" val="Ssggraph (lleuger)"/>
+		</section>
+		<section name="osggraph">
+			<attstr name="text" val="Osggraph (modern)"/>
+			<attstr name="text-cat" val="Osggraph (modern)"/>
+		</section>
+		<section name="carsonly">
+			<attstr name="text" val="Cars only"/>
+			<attstr name="text-cat" val="Només cotxes"/>
+		</section>
+		<section name="carstrack">
+			<attstr name="text" val="Cars + track (unstable)"/>
+			<attstr name="text-cat" val="Cotxes i circuit (inestable)"/>
+		</section>
+	</section>
+	<section name="dynamic controls">
+		<!-- Common GUI elements -->
+		<section name="preset">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Select graphics preset level"/>
+			<attstr name="tip-cat" val="Escolliu el nivell predeterminat de gràfics"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="350"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="graphicsengine">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Select graphics engine"/>
+			<attstr name="tip-cat" val="Escolliu el motor gràfic"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="320"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="graphicsengine_info">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Show more information about the selected graphics engine"/>
+			<attstr name="tip-cat" val="Mostreu més informació sobre el motor gràfic seleccionat"/>
+			<attnum name="x" val="510"/>
+			<attnum name="y" val="322"/>
+			<attnum name="width" val="30"/>
+			<attnum name="height" val="20"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
+		</section>
+		<section name="antialiasing">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Select antialiasing multiplier"/>
+			<attstr name="tip-cat" val="Escolliu el multiplicador de l'antialiàsing"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="290"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="cancel">
+			<attstr name="type" val="text button"/>
+			<attstr name="show box" val="no"/>
+			<attstr name="text" val="Cancel"/>
+			<attstr name="text-cat" val="Cancel·lar"/>
+			<attstr name="tip" val="Cancel changes"/>
+			<attstr name="tip-cat" val="Cancel·leu els canvis"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="x" val="400"/>
+			<attnum name="y" val="44"/>
+			<attnum name="width" val="80"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xa6a6a6"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFFFFF"/>
+			<attnum name="image x" val="-10"/>
+			<attnum name="image y" val="-2"/>
+			<attnum name="image width" val="100"/>
+			<attnum name="image height" val="30"/>
+			<attstr name="focused image" val="data/img/button-left-focused.png"/>
+			<attstr name="enabled image" val="data/img/button-left.png"/>
+			<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+		</section>
+		<section name="apply">
+			<attstr name="type" val="text button"/>
+			<attstr name="show box" val="no"/>
+			<attstr name="text" val="Apply"/>
+			<attstr name="text-cat" val="Aplicar"/>
+			<attstr name="tip" val="Accept and save changes"/>
+			<attstr name="tip-cat" val="Accepteu i deseu els canvis"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="x" val="500"/>
+			<attnum name="y" val="44"/>
+			<attnum name="width" val="80"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xa6a6a6"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFFFFF"/>
+			<attnum name="image x" val="-10"/>
+			<attnum name="image y" val="-2"/>
+			<attnum name="image width" val="100"/>
+			<attnum name="image height" val="30"/>
+			<attstr name="focused image" val="data/img/button-left-focused.png"/>
+			<attstr name="enabled image" val="data/img/button-left.png"/>
+			<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+		</section>
+		<!-- Ssggraph-specific GUI elements -->
+		<section name="visibility">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Set rendering distance. Lower values give better performance."/>
+			<attstr name="tip-cat" val="Determineu la distància de visualització. Els valors més baixos proporcionen millor rendiment."/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="230"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="visibility_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="232"/>
+			<attstr name="text" val="Visibility:"/>
+			<attstr name="text-cat" val="Visibilitat:"/>
+			<attstr name="tip" val="Set rendering distance. Lower values give better performance."/>
+			<attstr name="tip-cat" val="Determineu la distància de visualització. Els valors més baixos proporcionen millor rendiment."/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="anisotropicfilter">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Set anisotropic filter quality. Higher values make far textures look sharper."/>
+			<attstr name="tip-cat" val="Determineu el filtre anisotròpic. Amb valors més alts, les textures llunyanes es veuran més nítides."/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="170"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="anisotropicfilter_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="172"/>
+			<attstr name="text" val="Anisotropic filter:"/>
+			<attstr name="text-cat" val="Filtre anisotròpic:"/>
+			<attstr name="tip" val="Set anisotropic filter quality. Higher values make far textures look sharper."/>
+			<attstr name="tip-cat" val="Determineu el filtre anisotròpic. Amb valors més alts, les textures llunyanes es veuran més nítides."/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="anisotropicfilter_bg">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="169"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="maxtexturesize">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Set maximum texture size. Higher values mean higher quality textures."/>
+			<attstr name="tip-cat" val="Determineu la mida màxima de les textures. Els valors més alts suposen millor qualitat."/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="200"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="maxtexturesize_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="202"/>
+			<attstr name="text" val="Maximum texture size:"/>
+			<attstr name="text-cat" val="Mida màxima textures:"/>
+			<attstr name="tip" val="Set maximum texture size. Lower values will result in stretched textures, with smaller memory footprint."/>
+			<attstr name="tip-cat" val="Determineu la mida màxima de les textures. Els valors més baixos resulten en textures estirades, però amb menor consum de memòria gràfica."/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="skydome">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Enable realistic sky dome. Required for day-night cycles."/>
+			<attstr name="tip-cat" val="Habiliteu el cel realista. Requerit per habilitar els cicles dia-nit."/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="260"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="skydome_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="262"/>
+			<attstr name="text" val="Dynamic sky dome:"/>
+			<attstr name="text-cat" val="Cel dinàmic:"/>
+			<attstr name="tip" val="Enable realistic sky dome. Required for day-night cycles."/>
+			<attstr name="tip-cat" val="Habiliteu el cel realista. Requerit per habilitar els cicles dia-nit."/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="texturecompression">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Enable compression texture to reduce graphics memory usage if the file format supports it"/>
+			<attstr name="tip-cat" val="Habiliteu la compressió de textures per reduir l'ús de memòria gràfica si el format ho suporta"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="140"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="texturecompression_bg">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="139"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="texturecompression_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="142"/>
+			<attstr name="text" val="Texture compresion:"/>
+			<attstr name="text-cat" val="Compressió de textures:"/>
+			<attstr name="tip" val="Enable compression texture to reduce graphics memory usage if the file format supports it"/>
+			<attstr name="tip-cat" val="Habiliteu la compressió de textures per reduir l'ús de memòria gràfica si el format ho suporta"/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="multitexturing">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Enable multitexturing. Required for some effects, such as track shadows."/>
+			<attstr name="tip-cat" val="Habiliteu el multi-texturat. Requerit per a alguns efectes, com les ombres a pista."/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="110"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="multitexturing_bg">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="109"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="multitexturing_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="112"/>
+			<attstr name="text" val="Multitexturing:"/>
+			<attstr name="text-cat" val="Multi-texturat:"/>
+			<attstr name="tip" val="Enable multitexturing."/>
+			<attstr name="tip-cat" val=""/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<!-- Osggraph-specific GUI elements -->
+		<section name="dynamicshadows">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Set dynamic shadow quality"/>
+			<attstr name="tip-cat" val="Determineu la qualitat de les ombres dinàmiques"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="230"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="dynamicshadows_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="232"/>
+			<attstr name="text" val="Dynamic shadows:"/>
+			<attstr name="text-cat" val="Ombres dinàmiques:"/>
+			<attstr name="tip" val="Set dynamic shadow quality"/>
+			<attstr name="tip-cat" val="Determineu la qualitat de les ombres dinàmiques"/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="shaders">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Set shader quality (cars and water only)"/>
+			<attstr name="tip-cat" val="Determineu la qualitat dels shaders (només cotxes i aigua)"/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="260"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="shaders_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="262"/>
+			<attstr name="text" val="Shaders:"/>
+			<attstr name="text-cat" val="Shaders:"/>
+			<attstr name="tip" val="Set shader quality (cars and water only)"/>
+			<attstr name="tip-cat" val="Determineu la qualitat dels shaders (només cotxes i aigua)"/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="shadowsize">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Set shadow texture size, in pixels. With lower values, shadows might look blurry."/>
+			<attstr name="tip-cat" val="Determineu la mida, amb píxels, de les ombres. Amb valors baixos, poden veure's-hi borroses. "/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="200"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="shadowsize_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="202"/>
+			<attstr name="text" val="Shadow texture size:"/>
+			<attstr name="text-cat" val="Mida textura ombres:"/>
+			<attstr name="tip" val="Set shadow texture size, in pixels. With lower values, shadows might look blurry."/>
+			<attstr name="tip-cat" val="Determineu la mida, amb píxels, de les ombres. Amb valors baixos, poden veure's-hi borroses. "/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+	</section>
+	<section name="static controls">
+		<section name="1">
+			<attstr name="type" val="gallery"/>
+			<attstr name="directory" val="data/gallery/"/>
+		</section>
+		<section name="2">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="-10"/>
+			<attnum name="y" val="375"/>
+			<attnum name="width" val="130"/>
+			<attnum name="height" val="95"/>
+			<attstr name="image" val="data/img/sd-logo-big.png"/>
+		</section>
+		<section name="3">
+			<attstr name="type" val="label"/>
+			<attstr name="text" val="Graphics configuration"/>
+			<attstr name="text-cat" val="Configuració dels gràfics"/>
+			<attnum name="x" val="300"/>
+			<attnum name="y" val="430"/>
+			<attnum name="width" val="400"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="font" val="medium_t"/>
+			<attstr name="h align" val="left"/>
+			<attstr name="bg image" val="data/img/header-background.png"/>
+			<attnum name="bg image padding top" val="15"/>
+			<attnum name="bg image padding bottom" val="15"/>
+			<attnum name="bg image padding left" val="30"/>
+			<attnum name="bg image padding right" val="15"/>
+		</section>
+		<section name="4">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="349"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="5">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="319"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="6">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="289"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="7">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="259"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="8">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="229"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="9">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="199"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="10">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="352"/>
+			<attstr name="text" val="Preset:"/>
+			<attstr name="text-cat" val="Preajust:"/>
+			<attstr name="tip" val="Select graphics preset level"/>
+			<attstr name="tip-cat" val="Escolliu el nivell predeterminat de gràfics"/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="11">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="322"/>
+			<attstr name="text" val="Graphics engine:"/>
+			<attstr name="text-cat" val="Motor gràfic:"/>
+			<attstr name="tip" val="Select graphics engine"/>
+			<attstr name="tip-cat" val="Escolliu el motor gràfic"/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<section name="12">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="292"/>
+			<attstr name="text" val="Anti-aliasing:"/>
+			<attstr name="text-cat" val="Antialiàsing:"/>
+			<attstr name="tip" val="Set anti-aliasing multiplier. Higher values provide better visual fidelity, but worse performance."/>
+			<attstr name="tip-cat" val="Determineu el multiplicador de antialiàsing. Els valors més alts proporcionen millors gràfics, però pitjor rendiment"/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+	</section>
 </params>
