@@ -97,6 +97,10 @@ install(FILES
     icon-delete-focused.png
     icon-delete.png
     icon-delete-pushed.png
+    icon-info-disabled.png
+    icon-info-focused.png
+    icon-info.png
+    icon-info-pushed.png
     icon-movedown-disabled.png
     icon-movedown-focused.png
     icon-movedown.png

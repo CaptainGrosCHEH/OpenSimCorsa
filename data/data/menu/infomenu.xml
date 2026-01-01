@@ -198,7 +198,7 @@
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="180"/>
 			<attstr name="text" val="Hash type:"/>
-			<attstr name="text-cat" val="Tipus de hash:"/>
+			<attstr name="text-cat" val="Hash:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="180"/>
 			<attstr name="font" val="medium"/>
