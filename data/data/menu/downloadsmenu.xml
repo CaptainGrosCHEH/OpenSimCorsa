@@ -7,6 +7,92 @@
 <!-- (at your option) any later version.                                   -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="downloadsmenu">
+	<section name="translatable">
+		<section name="unsupportedhashtype">
+			<attstr name="text" val="Unsupported hash type"/>
+			<attstr name="text-cat" val="Tipus de hash no suportat"/>
+		</section>
+		<section name="failedhash">
+			<attstr name="text" val="Failed to calculate hash"/>
+			<attstr name="text-cat" val="No ha pogut calcular-se el hash"/>
+		</section>
+		<section name="hashmismatch">
+			<attstr name="text" val="Hash mismatch"/>
+			<attstr name="text-cat" val="Els hashes no coincideixen"/>
+		</section>
+		<section name="missingcontenttype">
+			<attstr name="text" val="Missing Content-Type"/>
+			<attstr name="text-cat" val="No s'hi ha trobat el Content-Type"/>
+		</section>
+		<section name="expectedcontenttype">
+			<attstr name="text" val="Expected Content-Type"/>
+			<attstr name="text-cat" val="S'hi esperava el Content-Type"/>
+		</section>
+		<section name="failedrm">
+			<attstr name="text" val="Failed to remove file"/>
+			<attstr name="text-cat" val="No s'ha pogut eliminar l'arxiu"/>
+		</section>
+		<section name="failedrename">
+			<attstr name="text" val="Failed to rename directory"/>
+			<attstr name="text-cat" val="No s'ha pogut reanomenar el directori"/>
+		</section>
+		<section name="failedrmdir">
+			<attstr name="text" val="Failed to remove directory"/>
+			<attstr name="text-cat" val="No s'ha pogut eliminar el directori"/>
+		</section>
+		<section name="failedrevision">
+			<attstr name="text" val="Failed to write revision"/>
+			<attstr name="text-cat" val="No s'hi ha pogut escriure'n la versió"/>
+		</section>
+		<section name="failedextract">
+			<attstr name="text" val="Failed to extract file"/>
+			<attstr name="text-cat" val="No s'ha pogut extreure l'arxiu"/>
+		</section>
+		<section name="failedranddir">
+			<attstr name="text" val="Failed to generate random directory name"/>
+			<attstr name="text-cat" val="No s'ha pogut generar el nom aleatori del directori"/>
+		</section>
+		<section name="failedfetch">
+			<attstr name="text" val="Fetch failed"/>
+			<attstr name="text-cat" val="No s'ha pogut descarregar"/>
+		</section>
+		<section name="failedparse">
+			<attstr name="text" val="Failed to parse assets list"/>
+			<attstr name="text-cat" val="No s'ha pogut interpretar el llistat de continguts"/>
+		</section>
+		<section name="failedresp">
+			<attstr name="text" val="Failed to retrieve response code"/>
+			<attstr name="text-cat" val="No se n'ha pogut extreure la URL efectiva"/>
+		</section>
+		<section name="failedurl">
+			<attstr name="text" val="Failed to retrieve effective URL"/>
+			<attstr name="text-cat" val="No se n'ha pogut extreure la URL efectiva"/>
+		</section>
+		<section name="unexpectedhttp">
+			<attstr name="text" val="unexpected HTTP status"/>
+			<attstr name="text-cat" val="estat HTTP inesperat"/>
+		</section>
+		<section name="alltypes">
+			<attstr name="text" val="All types"/>
+			<attstr name="text-cat" val="Tots els tipus"/>
+		</section>
+		<section name="allcategories">
+			<attstr name="text" val="All categories"/>
+			<attstr name="text-cat" val="Totes les categories"/>
+		</section>
+		<section name="cars">
+			<attstr name="text" val="Cars"/>
+			<attstr name="text-cat" val="Cotxes"/>
+		</section>
+		<section name="tracks">
+			<attstr name="text" val="Tracks"/>
+			<attstr name="text-cat" val="Circuits"/>
+		</section>
+		<section name="drivers">
+			<attstr name="text" val="Drivers"/>
+			<attstr name="text-cat" val="Pilots"/>
+		</section>
+	</section>
 	<section name="dynamic controls">
 		<section name="filter">
 			<attstr name="type" val="combo box"/>
