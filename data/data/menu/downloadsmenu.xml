@@ -217,10 +217,10 @@
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail0progress">
 			<attstr name="type" val="progress bar"/>
@@ -299,10 +299,10 @@
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail1progress">
 			<attstr name="type" val="progress bar"/>
@@ -381,10 +381,10 @@
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail2progress">
 			<attstr name="type" val="progress bar"/>
@@ -463,10 +463,10 @@
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail3progress">
 			<attstr name="type" val="progress bar"/>
@@ -545,10 +545,10 @@
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail4progress">
 			<attstr name="type" val="progress bar"/>
@@ -627,10 +627,10 @@
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail5progress">
 			<attstr name="type" val="progress bar"/>
@@ -709,10 +709,10 @@
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail6progress">
 			<attstr name="type" val="progress bar"/>
@@ -791,10 +791,10 @@
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
 			<attnum name="height" val="20"/>
-			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
-			<attstr name="enabled image" val="data/img/icon-new.png"/>
-			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
-			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+			<attstr name="disabled image" val="data/img/icon-info-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-info.png"/>
+			<attstr name="focused image" val="data/img/icon-info-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-info-pushed.png"/>
 		</section>
 		<section name="thumbnail7progress">
 			<attstr name="type" val="progress bar"/>
