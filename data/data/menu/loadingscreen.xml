@@ -92,6 +92,14 @@
         <attstr name="text" val="Time of day can be configured when sky dome is activated."/>
         <attstr name="text-cat" val="L'hora del dia pot configurar-se quan el cel dinàmic és activat."/>
       </section>
+      <section name="19">
+        <attstr name="text" val="Low FPS? Try the Ssggraph engine in Options->Graphics."/>
+        <attstr name="text-cat" val="Pocs FPS? Proveu el motor Ssggraph a Opcions->Gràfics."/>
+      </section>
+      <section name="20">
+        <attstr name="text" val="Increase skill in Player &amp; controls for more challenging physics."/>
+        <attstr name="text-cat" val="Incrementeu el nivell a Jugadors i Controls per a unes físiques més desafiants."/>
+      </section>
     </section>
   </section>
   <section name="properties">
