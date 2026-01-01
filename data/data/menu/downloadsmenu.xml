@@ -76,6 +76,10 @@
 			<attstr name="text" val="All types"/>
 			<attstr name="text-cat" val="Tots els tipus"/>
 		</section>
+		<section name="selectfilter">
+			<attstr name="text" val="Choose a filter"/>
+			<attstr name="text-cat" val="Escolliu un filtre"/>
+		</section>
 		<section name="allcategories">
 			<attstr name="text" val="All categories"/>
 			<attstr name="text-cat" val="Totes les categories"/>
