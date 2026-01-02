@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="4">
+<params name="osghudconfig" version="5">
   <section name="widgets">
     <section name="boardWidget">
       <attnum name="enabled" val="1"/>
@@ -640,7 +640,7 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="10"/>
+        <attnum name="position-verticalModifier" val="60"/>
         <attnum name="position-horizontalModifier" val="-350"/>
       </section>
 
@@ -765,7 +765,7 @@
     </section>
 
     <section name="rpmWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="rpm-off">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/rpm-off.png"/>
@@ -787,7 +787,7 @@
     </section>
 
     <section name="shiftlightsWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="led-background">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/led-background.png"/>
@@ -1004,7 +1004,7 @@
         <attstr name="position-refObj" val="screen"/>
         <attstr name="position-refObjPoint" val="br"/>
         <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="90"/>
+        <attnum name="position-verticalModifier" val="130"/>
         <attnum name="position-horizontalModifier" val="-30"/>
       </section>
 
@@ -1293,15 +1293,15 @@
     </section>
 
     <section name="dashitemsWidget">
-      <attnum name="enabled" val="0"/>
+      <attnum name="enabled" val="1"/>
       <section name="dash-items-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/dash-items.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="bc"/>
-        <attstr name="position-myPoint" val="bc"/>
-        <attnum name="position-verticalModifier" val="120"/>
-        <attnum name="position-horizontalModifier" val="0"/>
+        <attstr name="position-refObjPoint" val="br"/>
+        <attstr name="position-myPoint" val="br"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="-10"/>
       </section>
 
       <section name="dash-items-type">
@@ -1467,7 +1467,7 @@
     </section>
 
     <section name="driverinputWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="driverinput-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/driverinput-container.png"/>
@@ -1551,7 +1551,7 @@
     </section>
 
     <section name="textFPSWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="debug-info">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
@@ -1574,10 +1574,10 @@
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/tire-temps-background.png"/>
         <attstr name="position-refObj" val="screen"/>
-        <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="br"/>
-        <attnum name="position-verticalModifier" val="100"/>
-        <attnum name="position-horizontalModifier" val="-280"/>
+        <attstr name="position-refObjPoint" val="bl"/>
+        <attstr name="position-myPoint" val="bl"/>
+        <attnum name="position-verticalModifier" val="20"/>
+        <attnum name="position-horizontalModifier" val="10"/>
       </section>
 
       <section name="tire-fl-normal">
@@ -2183,7 +2183,7 @@
     </section>
 
     <section name="gforceWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="gforces-graph">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/gforces-graph.png"/>
@@ -2270,7 +2270,7 @@
 
 
     <section name="driverinfoWidget">
-      <attnum name="enabled" val="1"/>
+      <attnum name="enabled" val="0"/>
       <section name="driverinfo-container">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/driverinfo-container.png"/>
