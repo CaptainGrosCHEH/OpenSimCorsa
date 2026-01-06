@@ -100,6 +100,10 @@
         <attstr name="text" val="Increase skill in Player &amp; controls for more challenging physics."/>
         <attstr name="text-cat" val="Incrementeu el nivell a Jugadors i Controls per a unes físiques més desafiants."/>
       </section>
+      <section name="21">
+        <attstr name="text" val="In Osggraph, customize HUD elements by pressing Ctrl+8."/>
+        <attstr name="text-cat" val="A l'Osggraph, personalitzeu elements del HUD amb Ctrl+8."/>
+      </section>
     </section>
   </section>
   <section name="properties">
