@@ -25,8 +25,17 @@
       <attnum name="width" val="600"/>
       <attstr name="h align" val="center"/>
       <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="large_c"/>
+      <attstr name="font" val="medium_t"/>
     </section>
+    <section name="message-bg">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="130"/>
+			<attnum name="y" val="416"/>
+			<attnum name="width" val="380"/>
+			<attnum name="height" val="24"/>
+      <attstr name="h align" val="center"/>
+			<attstr name="image" val="data/img/black-square.png"/>
+		</section>
     <section name="bigmessage">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="32"/>
@@ -37,6 +46,15 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="large_c"/>
     </section>
+    <section name="bigmessage-bg">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="110"/>
+			<attnum name="y" val="356"/>
+			<attnum name="width" val="420"/>
+			<attnum name="height" val="28"/>
+      <attstr name="h align" val="center"/>
+			<attstr name="image" val="data/img/black-square.png"/>
+		</section>
     <section name="pause">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Game Paused"/>
