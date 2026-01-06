@@ -38,6 +38,7 @@ install(FILES
     bg-button-focused.png
     bg-button.png
     bg-button-pushed.png
+    black-square.png
     button-left-focused.png
     button-left-.png
     button-left.png
@@ -141,6 +142,8 @@ install(FILES
     notificationbg.png
     notrackoutline.png
     notready.png
+    osggraph-demo.jpg
+    osggraph-demo2.jpg
     progressbar-bg.png
     progressbar.png
     pxl-ruler-hori.png
@@ -178,6 +181,8 @@ install(FILES
     splash-run-practice.jpg
     splash-soundconf.jpg
     splash-trackselect.jpg
+    ssggraph-demo.jpg
+    ssggraph-multiscreen.jpg
     transparent.png
     unchecked.png
     unchecked-disabled.png

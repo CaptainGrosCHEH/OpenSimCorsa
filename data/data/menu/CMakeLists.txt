@@ -1,5 +1,4 @@
 install(FILES
-    advancedgraphconfigmenu.xml
     carselectionmenu.xml
     carsetupmenuitems.xml
     carsetupmenu.xml
@@ -35,9 +34,9 @@ install(FILES
     networkmenu.xml
     networkwaitconnectmenu.xml
     notifications.xml
-    opengloptionsmenu.xml
     optimizationscreen.xml
     optionsmenu.xml
+    osggraphinfomenu.xml
     pitmenu.xml
     playerconfigmenu.xml
     practiceresultsmenu.xml
@@ -50,6 +49,7 @@ install(FILES
     raceresultsmenu.xml
     raceselectmenu.xml
     repomenu.xml
+    ssggraphinfomenu.xml
     simuconfigmenu.xml
     soundconfigmenu.xml
     standingsmenu.xml

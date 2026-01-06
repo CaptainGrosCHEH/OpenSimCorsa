@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="Screen" version="1.22">
+<params name="Screen" version="1.23">
 
 	<section name="Validated Screen Properties">
 		<attnum name="window width" val="1024"/>
@@ -291,9 +291,9 @@
   <section name="OpenGL Selected Features">
     <attstr name="texture compression" val="enabled"/>
     <attnum name="max texture size" val="1024"/>
-    <attstr name="multi-texturing" val="false"/>
-    <attstr name="multi-sampling" val="false"/>
-    <attstr name="multi-sampling samples" val="8"/>
+    <attstr name="multi-texturing" val="enabled"/>
+    <attstr name="multi-sampling" val="enabled"/>
+    <attnum name="multi-sampling samples" val="2"/>
     <attstr name="stereo-vision" val="disabled"/>
     <attstr name="bump mapping" val="disabled"/>
     <attnum name="anisotropic filtering" val="0"/>

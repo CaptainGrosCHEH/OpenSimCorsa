@@ -25,7 +25,7 @@
       <attstr name="tip" val="Setup the display and video modes"/>
       <attstr name="tip-cat" val="Configureu la pantalla i els modes de vídeo"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="355"/>
+      <attnum name="y" val="340"/>
       <attnum name="width" val="320"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="big"/>
@@ -49,52 +49,7 @@
       <attstr name="tip-cat" val="Configureu paràmetres gràfics"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="310"/>
-      <attnum name="width" val="320"/>
-      <attstr name="font" val="big"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-48"/>
-      <attnum name="image y" val="-3"/>
-      <attnum name="image width" val="320"/>
-      <attnum name="image height" val="44"/>
-      <attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-      <attstr name="enabled image" val="data/img/bg-button-big.png"/>
-      <attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
-    </section>
-    <section name="advanced">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Advanced Graphics"/>
-      <attstr name="text-cat" val="Gràfics avançats"/>
-      <attstr name="tip" val="Configure advanced graphics options settings"/>
-      <attstr name="tip-cat" val="Configureu opcions avançades de configuració gràfica"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="200"/>
-      <attnum name="y" val="265"/>
-      <attnum name="width" val="320"/>
-      <attstr name="font" val="big"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-48"/>
-      <attnum name="image y" val="-3"/>
-      <attnum name="image width" val="320"/>
-      <attnum name="image height" val="44"/>
-      <attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-      <attstr name="enabled image" val="data/img/bg-button-big.png"/>
-      <attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
-    </section>
-    <section name="opengl">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="OpenGL"/>
-      <attstr name="tip" val="Configure OpenGL parameters"/>
-      <attstr name="tip-cat" val="Configureu paràmetres de l'OpenGL"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="200"/>
-      <attnum name="y" val="220"/>
+      <attnum name="y" val="290"/>
       <attnum name="width" val="320"/>
       <attstr name="font" val="big"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -117,7 +72,7 @@
       <attstr name="tip-cat" val="Configureu el volum de l'àudio i el sistema d'àudio"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="175"/>
+      <attnum name="y" val="240"/>
       <attnum name="width" val="320"/>
       <attstr name="font" val="big"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -140,30 +95,7 @@
       <attstr name="tip-cat" val="Configureu els paràmetres de la simul·lació"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="130"/>
-      <attnum name="width" val="320"/>
-      <attstr name="font" val="big"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-48"/>
-      <attnum name="image y" val="-3"/>
-      <attnum name="image width" val="320"/>
-      <attnum name="image height" val="44"/>
-      <attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-      <attstr name="enabled image" val="data/img/bg-button-big.png"/>
-      <attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
-    </section>
-    <section name="ai">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="AI Opponents"/>
-      <attstr name="text-cat" val="Oponents IA"/>
-      <attstr name="tip" val="Setup skill level of ai opponents"/>
-      <attstr name="tip-cat" val="Configureu el nivell d'habilitat dels oponents control·lats pel maquinari"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="200"/>
-      <attnum name="y" val="85"/>
+      <attnum name="y" val="190"/>
       <attnum name="width" val="320"/>
       <attstr name="font" val="big"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -186,7 +118,7 @@
       <attstr name="tip-cat" val="Escolliu el vostre idioma"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="85"/>
+      <attnum name="y" val="140"/>
       <attnum name="width" val="320"/>
       <attstr name="font" val="big"/>
       <attstr name="color" val="0xa6a6a6"/>
@@ -209,7 +141,7 @@
       <attstr name="tip-cat" val="Torneu al menú principal"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="40"/>
+      <attnum name="y" val="90"/>
       <attnum name="width" val="320"/>
       <attstr name="font" val="big"/>
       <attstr name="color" val="0xa6a6a6"/>

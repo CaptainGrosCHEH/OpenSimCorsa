@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="graph" type="param" mode="mw" version="1.20">
+<params name="graph" type="param" mode="mw" version="1.21">
 	<section name="Graphic">
       <attnum name="smoke value" val="0"/>
     	<attnum name="smoke interval" val="0.01"/>
@@ -25,7 +25,7 @@
 
       <attnum name="fov factor" unit="%" val="50"/>
     	<attnum name="LOD Factor" val="1"/>
-      <attnum name="sky dome distance" val="0"/>
+      <attnum name="sky dome distance" val="12000"/>
     	<attstr name="dynamic sky dome" val="enabled"/>
       <attnum name="precipitation density" unit="%" val="20"/>
     	<attnum name="cloudlayer" val="1"/>
@@ -38,7 +38,7 @@
     	<attnum name="screen distance" val="1.0"/>
     	<attnum name="arc ratio" val="1.0"/>
     	<attstr name="monitor type" val="none"/>
-		<attstr name="shadow type" val="shadowmap"/>
+		<attstr name="shadow type" val="light shadowmap"/>
 		<attnum name="texture shadow size" val="1024"/>
 		<attstr name="shadow quality" val="little"/>
 		<attstr name="shaders" val="little"/>
