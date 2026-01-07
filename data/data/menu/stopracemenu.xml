@@ -58,7 +58,7 @@
       <attnum name="width" val="320"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="big"/>
-      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="color" val="0xa6a6a6"/>
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="pushed color" val="0xFFFFFF"/>
       <attnum name="image x" val="-48"/>
