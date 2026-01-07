@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Speed Dreams, a free and open source motorsport simulator.            -->
+<!-- Copyright (C) 2026 Xavier Del Campo Romero                            -->
+<!-- This program is free software; you can redistribute it and/or modify  -->
+<!-- it under the terms of the GNU General Public License as published by  -->
+<!-- the Free Software Foundation; either version 2 of the License, or     -->
+<!-- (at your option) any later version.                                   -->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="grboard">
+    <section name="translatable">
+        <section name="yes">
+            <attstr name="text" val="YES"/>
+            <attstr name="text-cat" val="SÍ"/>
+        </section>
+        <section name="no">
+            <attstr name="text" val="NO"/>
+            <attstr name="text-cat" val="NO"/>
+        </section>
+        <section name="topspeed">
+            <attstr name="text" val="Top Speed"/>
+            <attstr name="text-cat" val="Vel. màx."/>
+        </section>
+        <section name="best">
+            <attstr name="text" val="Best"/>
+            <attstr name="text-cat" val="Millor"/>
+        </section>
+        <section name="time">
+            <attstr name="text" val="Time"/>
+            <attstr name="text-cat" val="Temps"/>
+        </section>
+        <section name="seg">
+            <attstr name="text" val="Seg"/>
+            <attstr name="text-cat" val="Seg"/>
+        </section>
+        <section name="cam">
+            <attstr name="text" val="Cam"/>
+            <attstr name="text-cat" val="Càm"/>
+        </section>
+        <section name="dfs">
+            <attstr name="text" val="DfS"/>
+            <attstr name="text-cat" val="Dis"/>
+        </section>
+        <section name="timeleft">
+            <attstr name="text" val="Time left"/>
+            <attstr name="text-cat" val="Temps rest."/>
+        </section>
+        <section name="laps">
+            <attstr name="text" val="Laps"/>
+            <attstr name="text-cat" val="Voltes"/>
+        </section>
+        <section name="lap">
+            <attstr name="text" val="Lap"/>
+            <attstr name="text-cat" val="Volta"/>
+        </section>
+        <section name="brakerep">
+            <attstr name="text" val="F/R Brake Rep."/>
+            <attstr name="text-cat" val="Rep. Frens F/R"/>
+        </section>
+        <section name="frontARB">
+            <attstr name="text" val="Front ARB"/>
+            <attstr name="text-cat" val="ARB Frontal"/>
+        </section>
+        <section name="rearARB">
+            <attstr name="text" val="Rear ARB"/>
+            <attstr name="text-cat" val="ARB Post."/>
+        </section>
+        <section name="FdiffMSB">
+            <attstr name="text" val="F Pow Max Slip"/>
+        </section>
+        <section name="FdiffCMSB">
+            <attstr name="text" val="F Coa Max Slip"/>
+        </section>
+        <section name="RdiffMSB">
+            <attstr name="text" val="R Pow Max Slip"/>
+        </section>
+        <section name="RdiffCMSB">
+            <attstr name="text" val="R Coa Max Slip"/>
+        </section>
+        <section name="CdiffMSB">
+            <attstr name="text" val="C Pow Max Slip"/>
+        </section>
+        <section name="CdiffCMSB">
+            <attstr name="text" val="C Coa Max Slip"/>
+        </section>
+        <section name="curr">
+            <attstr name="text" val="Curr"/>
+            <attstr name="text-cat" val="Act."/>
+        </section>
+        <section name="last">
+            <attstr name="text" val="Last"/>
+            <attstr name="text-cat" val="Última"/>
+        </section>
+        <section name="total">
+            <attstr name="text" val="Total"/>
+            <attstr name="text-cat" val="Total"/>
+        </section>
+        <section name="damage">
+            <attstr name="text" val="Damage"/>
+            <attstr name="text-cat" val="Danys"/>
+        </section>
+        <section name="fuel">
+            <attstr name="text" val="Fuel"/>
+            <attstr name="text-cat" val="Combustible"/>
+        </section>
+        <section name="repair">
+            <attstr name="text" val="Repair"/>
+            <attstr name="text-cat" val="Reparar"/>
+        </section>
+        <section name="tireset">
+            <attstr name="text" val="New tires"/>
+            <attstr name="text-cat" val="Pneumàtics nous"/>
+        </section>
+        <section name="out">
+            <attstr name="text" val="out"/>
+            <attstr name="text-cat" val="fora"/>
+        </section>
+        <section name="pit">
+            <attstr name="text" val="PIT"/>
+            <attstr name="text-cat" val="BOX"/>
+        </section>
+        <section name="airtemp">
+            <attstr name="text" val="Air Temperature"/>
+            <attstr name="text-cat" val="Temperatura amb."/>
+        </section>
+        <section name="waitingvalidlap">
+            <attstr name="text" val="Waiting for valid lap"/>
+            <attstr name="text-cat" val="Esperant volta vàlida"/>
+        </section>
+        <section name="compounds">
+            <attstr name="text" val="Compounds"/>
+            <attstr name="text-cat" val="Compost"/>
+            <section name="soft">
+                <attstr name="text" val="SOFT"/>
+                <attstr name="text-cat" val="TOUS"/>
+            </section>
+            <section name="medium">
+                <attstr name="text" val="MEDIUM"/>
+                <attstr name="text-cat" val="MITJOS"/>
+            </section>
+            <section name="hard">
+                <attstr name="text" val="HARD"/>
+                <attstr name="text-cat" val="DURS"/>
+            </section>
+            <section name="wet">
+                <attstr name="text" val="WET"/>
+                <attstr name="text-cat" val="PLUJA"/>
+            </section>
+            <section name="extwet">
+                <attstr name="text" val="EXT WET"/>
+                <attstr name="text-cat" val="PLUJA EXT"/>
+            </section>
+        </section>
+        <section name="frontwing">
+            <attstr name="text" val="Front wing"/>
+            <attstr name="text-cat" val="Aleró frontal"/>
+        </section>
+        <section name="rearwing">
+            <attstr name="text" val="Rear wing"/>
+            <attstr name="text-cat" val="Aleró posterior"/>
+        </section>
+        <section name="boxtype">
+            <attstr name="text" val="Next pit type"/>
+            <attstr name="text-cat" val="Pròxims boxes"/>
+            <section name="penalty">
+                <attstr name="text" val="PENALTY"/>
+                <attstr name="text-cat" val="PENALITZACIÓ"/>
+            </section>
+            <section name="repair">
+                <attstr name="text" val="REPAIR"/>
+                <attstr name="text-cat" val="REPARAR"/>
+            </section>
+        </section>
+    </section>
+</params>

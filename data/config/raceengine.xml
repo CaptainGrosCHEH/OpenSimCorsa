@@ -13,7 +13,142 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.1">
+<params name="" type="template" mode="mw" version="3.2">
+
+  <section name="Translatable">
+    <section name="hitenter">
+      <attstr name="text" val="Hit &lt;Enter&gt; or any joystick button to start"/>
+      <attstr name="text-cat" val="Pitgeu &lt;Enter&gt; o el joystick per començar"/>
+    </section>
+    <section name="ready">
+      <attstr name="text" val="Ready"/>
+      <attstr name="text-cat" val="Preparats"/>
+    </section>
+    <section name="set">
+      <attstr name="text" val="Set"/>
+      <attstr name="text-cat" val="Llestos"/>
+    </section>
+    <section name="time">
+      <attstr name="text" val="Time"/>
+      <attstr name="text-cat" val="Temps"/>
+    </section>
+    <section name="go">
+      <attstr name="text" val="Go"/>
+      <attstr name="text-cat" val="Ja"/>
+    </section>
+    <section name="racestart">
+      <attstr name="text" val="Race will start in"/>
+      <attstr name="text-cat" val="La cursa començarà en"/>
+    </section>
+    <section name="seconds">
+      <attstr name="text" val="seconds"/>
+      <attstr name="text-cat" val="segons"/>
+    </section>
+    <section name="wrongway">
+      <attstr name="text" val="wrong way"/>
+      <attstr name="text-cat" val="direcció contrària"/>
+    </section>
+    <section name="finished">
+      <attstr name="text" val="has finished"/>
+      <attstr name="text-cat" val="ha acabat"/>
+    </section>
+    <section name="overrun">
+      <attstr name="text" val="Overrun"/>
+      <attstr name="text-cat" val="Sobrepassat:"/>
+    </section>
+    <section name="stilltogo">
+      <attstr name="text" val="Still to go"/>
+      <attstr name="text-cat" val="Queden"/>
+    </section>
+    <section name="possuffix">
+      <section name="first">
+        <attstr name="text" val="st"/>
+        <attstr name="text-cat" val="r"/>
+      </section>
+      <section name="second">
+        <attstr name="text" val="nd"/>
+        <attstr name="text-cat" val="n"/>
+      </section>
+      <section name="third">
+        <attstr name="text" val="rd"/>
+        <attstr name="text-cat" val="r"/>
+      </section>
+      <section name="fourth">
+        <attstr name="text" val="th"/>
+        <attstr name="text-cat" val="t"/>
+      </section>
+      <section name="default">
+        <attstr name="text" val="th"/>
+        <attstr name="text-cat" val="è"/>
+      </section>
+    </section>
+    <section name="winner">
+      <attstr name="text" val="has won the race"/>
+      <attstr name="text-cat" val="ha guanyat la cursa"/>
+    </section>
+    <section name="inpits">
+      <attstr name="text" val="in pits"/>
+      <attstr name="text-cat" val="ha entrat a boxes"/>
+    </section>
+    <section name="pitstop">
+      <attstr name="text" val="pit stop"/>
+      <attstr name="text-cat" val="aturada a boxes"/>
+    </section>
+    <section name="penalty">
+      <section name="cleared">
+        <attstr name="text" val="penalty cleared"/>
+        <attstr name="text-cat" val="penalització eliminada"/>
+      </section>
+      <section name="drive-through">
+        <section name="start">
+          <attstr name="text" val="drive-through penalty"/>
+          <attstr name="text-cat" val="penalització drive-through"/>
+        </section>
+        <section name="clearing">
+          <attstr name="text" val="drive-through penalty clearing"/>
+          <attstr name="text-cat" val="eliminant penalització drive-through"/>
+        </section>
+        <section name="cleared">
+          <attstr name="text" val="drive-through penalty cleared"/>
+          <attstr name="text-cat" val="penalització drive-through eliminada"/>
+        </section>
+      </section>
+      <section name="stop-and-go">
+        <attstr name="text" val="Stop-and-Go penalty"/>
+        <attstr name="text-cat" val="penalització Stop-and-Go"/>
+      </section>
+      <section name="stop-and-go-10sec">
+        <attstr name="text" val="10-second Stop-and-Go penalty"/>
+        <attstr name="text-cat" val="penalització Stop-and-Go de 10 segons"/>
+      </section>
+      <section name="disqualified">
+        <attstr name="text" val="disqualified"/>
+        <attstr name="text-cat" val="desqualificat"/>
+      </section>
+      <section name="hitwall">
+        <attstr name="text" val="hit a wall, laptime invalidated"/>
+        <attstr name="text-cat" val="ha xocat amb una paret, temps de volta descartat"/>
+      </section>
+      <section name="slowdown">
+        <section name="start">
+          <attstr name="text" val="slowdown penalty"/>
+          <attstr name="text-cat" val="penalització a velocitat reduïda"/>
+        </section>
+        <section name="forgiven">
+          <attstr name="text" val="slowdown penalty forgiven"/>
+          <attstr name="text-cat" val="es perdona la penalització de velocitat"/>
+        </section>
+        <section name="clearing">
+          <attstr name="text" val="slowdown penalty ongoing"/>
+          <attstr name="text-cat" val="penalització velocitat en curs"/>
+        </section>
+        <section name="cleared">
+          <attstr name="text" val="slowdown penalty cleared"/>
+          <attstr name="text-cat" val="penalització de velocitat eliminada"/>
+        </section>
+      </section>
+    </section>
+  </section>
 
   <section name="Modules">
     <attstr name="racing" val="standardgame"/>
