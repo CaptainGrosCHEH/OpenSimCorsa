@@ -16,6 +16,7 @@ install(FILES
     forcefeedbackconfigmenu.xml
     garagemenu.xml
     graphicsconfigmenu.xml
+    grboard.xml
     helpmenu.xml
     hostsettingsmenu.xml
     infomenu.xml
