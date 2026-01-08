@@ -57,5 +57,6 @@ install(FILES
     startracemenu.xml
     stopracemenu.xml
     trackselectmenu.xml
+    welcomemenu.xml
     DESTINATION ${datadir}/data/menu
 )
