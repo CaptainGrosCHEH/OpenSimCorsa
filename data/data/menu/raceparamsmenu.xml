@@ -16,6 +16,120 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racemenu">
+  <section name="translatable">
+    <section name="dawn">
+      <attstr name="text" val="Dawn"/>
+      <attstr name="text-cat" val="Alba"/>
+    </section>
+    <section name="morning">
+      <attstr name="text" val="Morning"/>
+      <attstr name="text-cat" val="Matí"/>
+    </section>
+    <section name="noon">
+      <attstr name="text" val="Noon"/>
+      <attstr name="text-cat" val="Migdia"/>
+    </section>
+    <section name="afternoon">
+      <attstr name="text" val="Afternoon"/>
+      <attstr name="text-cat" val="Tarda"/>
+    </section>
+    <section name="dusk">
+      <attstr name="text" val="Dusk"/>
+      <attstr name="text-cat" val="Vespre"/>
+    </section>
+    <section name="night">
+      <attstr name="text" val="Night"/>
+      <attstr name="text-cat" val="Nit"/>
+    </section>
+    <section name="from track">
+      <attstr name="text" val="From track"/>
+      <attstr name="text-cat" val="Segons circuit"/>
+    </section>
+    <section name="24 hour">
+      <attstr name="text" val="24 hours"/>
+      <attstr name="text-cat" val="24 hores"/>
+    </section>
+    <section name="config">
+      <attstr name="text" val="User-configured"/>
+      <attstr name="text-cat" val="Configurat per l'usuari"/>
+    </section>
+    <section name="real">
+      <attstr name="text" val="Real-time"/>
+      <attstr name="text-cat" val="Temps real"/>
+    </section>
+    <section name="spring">
+      <attstr name="text" val="Spring"/>
+      <attstr name="text-cat" val="Primavera"/>
+    </section>
+    <section name="summer">
+      <attstr name="text" val="Summer"/>
+      <attstr name="text-cat" val="Estiu"/>
+    </section>
+    <section name="autumn">
+      <attstr name="text" val="Autumn"/>
+      <attstr name="text-cat" val="Tardor"/>
+    </section>
+    <section name="winter">
+      <attstr name="text" val="Winter"/>
+      <attstr name="text-cat" val="Hivern"/>
+    </section>
+    <section name="now">
+      <attstr name="text" val="Now"/>
+      <attstr name="text-cat" val="Actual"/>
+    </section>
+    <section name="none">
+      <attstr name="text" val="None"/>
+      <attstr name="text-cat" val="Cap"/>
+    </section>
+    <section name="little">
+      <attstr name="text" val="Little"/>
+      <attstr name="text-cat" val="Poca"/>
+    </section>
+    <section name="medium">
+      <attstr name="text" val="Medium"/>
+      <attstr name="text-cat" val="Mig"/>
+    </section>
+    <section name="heavy">
+      <attstr name="text" val="Heavy"/>
+      <attstr name="text-cat" val="Forta"/>
+    </section>
+    <section name="no cloud">
+      <attstr name="text" val="No clouds"/>
+      <attstr name="text-cat" val="Assolellat"/>
+    </section>
+    <section name="cirrus">
+      <attstr name="text" val="Cirrus"/>
+      <attstr name="text-cat" val="Cirrus"/>
+    </section>
+    <section name="few clouds">
+      <attstr name="text" val="Few clouds"/>
+      <attstr name="text-cat" val="Pocs núvols"/>
+    </section>
+    <section name="many clouds">
+      <attstr name="text" val="Many clouds"/>
+      <attstr name="text-cat" val="Ennuvolat"/>
+    </section>
+    <section name="cumulus">
+      <attstr name="text" val="Cumulus"/>
+      <attstr name="text-cat" val="Cumulus"/>
+    </section>
+    <section name="scarce clouds">
+      <attstr name="text" val="Scarce clouds"/>
+      <attstr name="text-cat" val="Alguns núvols"/>
+    </section>
+    <section name="broken">
+      <attstr name="text" val="Broken"/>
+      <attstr name="text-cat" val="Núvols escampats"/>
+    </section>
+    <section name="full cover">
+      <attstr name="text" val="Full cover"/>
+      <attstr name="text-cat" val="Cel cobert"/>
+    </section>
+    <section name="random">
+      <attstr name="text" val="Random"/>
+      <attstr name="text-cat" val="Aleatori"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <!-- Title -->
     <section name="titlelabel">
