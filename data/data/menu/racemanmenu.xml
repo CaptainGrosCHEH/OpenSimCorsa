@@ -86,7 +86,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
-      <attstr name="text-cat" val="Salvar"/>
+      <attstr name="text-cat" val="Desar"/>
       <attstr name="tip" val="Save the configured race, event or career"/>
       <attstr name="tip-cat" val="Deseu la configuració de la cursa, event o carrera"/>
       <attnum name="x" val="350"/>
