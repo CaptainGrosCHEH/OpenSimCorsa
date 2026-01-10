@@ -227,6 +227,7 @@
     <section name="PreviousPageArrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous results page"/>
+      <attstr name="tip-cat" val="Pàgina de resultats anterior"/>
       <attnum name="x" val="600"/>
       <attnum name="y" val="56"/>
       <attnum name="width" val="24"/>
@@ -240,7 +241,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Continue"/>
+      <attstr name="text-cat" val="Continuar"/>
       <attstr name="tip" val="Go on with next session of this event, if any"/>
+      <attstr name="tip-cat" val="Continuar amb la següent sessió"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -261,7 +264,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Replay"/>
+      <attstr name="text-cat" val="Repetició"/>
       <attstr name="tip" val="View a replay of the race"/>
+      <attstr name="tip-cat" val="Mireu la repetició de la cursa"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -295,6 +300,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Results"/>
+      <attstr name="text-cat" val="Resultats"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -311,7 +317,9 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
+      <attstr name="text-cat" val="Pos"/>
       <attstr name="tip" val="Rank of the competitor"/>
+      <attstr name="tip-cat" val="Posició del competidor"/>
       <attnum name="x" val="10"/>
       <attnum name="y" val="346"/>
       <attstr name="color" val="0xFFCC00"/>
@@ -325,7 +333,9 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Adv"/>
+      <attstr name="text-cat" val="Adv"/>
       <attstr name="tip" val="Gained places from the starting grid"/>
+      <attstr name="tip-cat" val="Places guanyades des de la graella de sortida"/>
       <attnum name="x" val="30"/>
       <attnum name="y" val="346"/>
       <attstr name="color" val="0xFFCC00"/>
@@ -339,7 +349,9 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
+      <attstr name="text-cat" val="Pilot"/>
       <attstr name="tip" val="Name of the competitor"/>
+      <attstr name="tip-cat" val="Nom del pilot"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="125"/>
@@ -354,7 +366,9 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Type"/>
+      <attstr name="text-cat" val="Tipus"/>
       <attstr name="tip" val="Type of driver"/>
+      <attstr name="tip-cat" val="Tipus de pilot"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="52"/>
@@ -369,7 +383,9 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
+      <attstr name="text-cat" val="Cotxe"/>
       <attstr name="tip" val="Car model"/>
+      <attstr name="tip-cat" val="Model de cotxe"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="82"/>
@@ -384,7 +400,9 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Nat"/>
+      <attstr name="text-cat" val="Nac"/>
       <attstr name="tip" val="Nation"/>
+      <attstr name="tip-cat" val="Nacionalitat"/>
       <attnum name="x" val="347"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="20"/>
@@ -399,7 +417,9 @@
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Total"/>
+      <attstr name="text-cat" val="Total"/>
       <attstr name="tip" val="Total race time"/>
+      <attstr name="tip-cat" val="Temps total de cursa"/>
       <attnum name="x" val="375"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="65"/>
@@ -414,7 +434,9 @@
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Best"/>
+      <attstr name="text-cat" val="Millor"/>
       <attstr name="tip" val="Best lap time"/>
+      <attstr name="tip-cat" val="Millor temps de volta"/>
       <attnum name="x" val="445"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="55"/>
@@ -429,7 +451,9 @@
     <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps"/>
+      <attstr name="text-cat" val="Voltes"/>
       <attstr name="tip" val="Number of laps"/>
+      <attstr name="tip-cat" val="Nombre de voltes"/>
       <attnum name="x" val="504"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="20"/>
@@ -444,7 +468,9 @@
     <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="T.Sp."/>
+      <attstr name="text-cat" val="V.Màx."/>
       <attstr name="tip" val="Top speed"/>
+      <attstr name="tip-cat" val="Màxima velocitat assolida"/>
       <attnum name="x" val="530"/>
       <attnum name="y" val="346"/>
       <attnum name="width" val="30"/>
@@ -459,7 +485,9 @@
     <section name="14">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dam."/>
+      <attstr name="text-cat" val="Danys"/>
       <attstr name="tip" val="Amount of damages"/>
+      <attstr name="tip-cat" val="Quantitat de danys"/>
       <attnum name="x" val="574"/>
       <attnum name="y" val="346"/>
       <attstr name="color" val="0xFFCC00"/>
@@ -473,7 +501,9 @@
     <section name="15">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits"/>
+      <attstr name="text-cat" val="Boxes"/>
       <attstr name="tip" val="Number of pit stops achieved"/>
+      <attstr name="tip-cat" val="Nombre d'aturades a boxes realitzades"/>
       <attnum name="x" val="608"/>
       <attnum name="y" val="346"/>
       <attstr name="color" val="0xFFCC00"/>
