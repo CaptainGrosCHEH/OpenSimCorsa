@@ -17,21 +17,37 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racemanmenu">
+  <section name="translatable">
+    <section name="modecircuit">
+      <attstr name="text" val="%s at %s"/>
+      <attstr name="text-cat" val="%s a %s"/>
+    </section>
+    <section name="Practice">
+      <attstr name="text" val="Practice"/>
+      <attstr name="text-cat" val="Pràctica"/>
+    </section>
+    <section name="Quick Race">
+      <attstr name="text" val="Quick race"/>
+      <attstr name="text-cat" val="Cursa ràpida"/>
+    </section>
+    <section name="Endurance">
+      <attstr name="text" val="Endurance"/>
+      <attstr name="text-cat" val="Cursa de resistència"/>
+    </section>
+    <section name="Challenge">
+      <attstr name="text" val="Challenge"/>
+      <attstr name="text-cat" val="Cursa de desafiament"/>
+    </section>
+    <section name="Online Championship">
+      <attstr name="text" val="Online Championship"/>
+      <attstr name="text-cat" val="Campionat en línea"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <section name="RaceModeTitleLabel">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="40"/>
       <attnum name="x" val="300"/>
-      <attnum name="y" val="430"/>
-      <attnum name="width" val="400"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium_t"/>
-      <attstr name="h align" val="left"/>
-    </section>
-    <section name="TrackTitleLabel">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="40"/>
-      <attnum name="x" val="450"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
       <attstr name="color" val="0xFFFFFF"/>
