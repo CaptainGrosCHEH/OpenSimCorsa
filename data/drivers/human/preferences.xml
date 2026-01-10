@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../../libs/tgf/params.dtd">
 
-<params mode="mw" type="template" name="Player Pref" version="1.9">
+<params mode="mw" type="template" name="Player Pref" version="1.10">
 
   <section name="Preferences">
 
@@ -172,6 +172,9 @@
     <attstr name="right glance" val="MOUSE_RIGHT_BTN"/>
     <attnum name="right glance min" val="0.1"/>
     <attnum name="right glance max" val="1"/>
+    <attstr name="camera look back" val=""/>
+    <attnum name="camera look back min" val="0.1"/>
+    <attnum name="camera look back max" val="1"/>
 
    </section>
 

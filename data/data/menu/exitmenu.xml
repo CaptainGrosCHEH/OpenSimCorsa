@@ -25,7 +25,7 @@
       <attstr name="tip" val="Exit from the game"/>
       <attstr name="tip-cat" val="Sortiu del videojoc"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="290"/>
+      <attnum name="y" val="237"/>
       <attnum name="width" val="320"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="big"/>
@@ -49,7 +49,7 @@
       <attstr name="tip-cat" val="Torneu al menú anterior"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
-      <attnum name="y" val="240"/>
+      <attnum name="y" val="187"/>
       <attnum name="width" val="320"/>
       <attstr name="font" val="big"/>
       <attstr name="color" val="0xa6a6a6"/>

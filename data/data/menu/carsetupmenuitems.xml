@@ -30,6 +30,16 @@
     <attstr name="label-cat" val="Combustible inicial"/>
     <attnum name="precision" val="1"/>
   </section>
+  <!-- Compounds Tire-->
+  <section name="CompoundSet">
+    <attstr name="type" val="combo"/>
+    <attstr name="section" val="Tires Set"/>
+    <attstr name="param" val="compound set"/>
+    <attnum name="page" val="0"/>
+    <attnum name="index" val="1"/>
+    <attstr name="label" val="Compound"/>
+    <attstr name="label-cat" val="Compost de les rodes"/>
+  </section>
   <!-- Brake bias -->
   <section name="BrakeBias">
     <attstr name="type" val="edit"/>
@@ -507,16 +517,6 @@
     <attstr name="label-cat" val="Ràtio vuitena marxa"/>
     <attnum name="precision" val="3"/>
   </section>
-  <!-- Compounds Tire-->
-  <section name="CompoundSet">
-    <attstr name="type" val="combo"/>
-    <attstr name="section" val="Tires Set"/>
-    <attstr name="param" val="compound set"/>
-    <attnum name="page" val="5"/>
-    <attnum name="index" val="0"/>
-    <attstr name="label" val="Compound"/>
-    <attstr name="label-cat" val="Compost de les rodes"/>
-  </section>
   <!-- Front Right Wheel-->
   <section name="RightFrontRideHeight">
     <attstr name="type" val="edit"/>
@@ -548,7 +548,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Front Camber"/>
-    <attstr name="label-cat" val="Cambra frontal dreta"/>
+    <attstr name="label-cat" val="Angle caiguda frontal dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontTirePressure">
@@ -593,7 +593,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Left Front Camber"/>
-    <attstr name="label-cat" val="Cambra roda frontal esquerra"/>
+    <attstr name="label-cat" val="Angle caiguda frontal esquerra"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontTirePressure">
@@ -638,7 +638,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Rear Camber"/>
-    <attstr name="label-cat" val="Cambra roda posterior dreta"/>
+    <attstr name="label-cat" val="Angle caiguda roda posterior dreta"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearTirePressure">
@@ -683,7 +683,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Rear Camber"/>
-    <attstr name="label-cat" val="Cambra roda posterior esquerra"/>
+    <attstr name="label-cat" val="Angle caiguda roda postrior esq."/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearTirePressure">
