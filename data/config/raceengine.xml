@@ -13,9 +13,81 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.3">
+<params name="" type="template" mode="mw" version="3.5">
 
   <section name="Translatable">
+    <section name="racemode">
+      <section name="Practice">
+        <attstr name="text" val="Practice"/>
+        <attstr name="text-cat" val="Pràctica"/>
+      </section>
+      <section name="Quick Race">
+        <attstr name="text" val="Quick race"/>
+        <attstr name="text-cat" val="Cursa ràpida"/>
+      </section>
+      <section name="Endurance">
+        <attstr name="text" val="Endurance"/>
+        <attstr name="text-cat" val="Cursa de resistència"/>
+      </section>
+      <section name="Challenge">
+        <attstr name="text" val="Challenge"/>
+        <attstr name="text-cat" val="Cursa de desafiament"/>
+      </section>
+      <section name="Online Championship">
+        <attstr name="text" val="Online Championship"/>
+        <attstr name="text-cat" val="Campionat en línea"/>
+      </section>
+    </section>
+    <section name="loading">
+      <section name="ready">
+        <attstr name="text" val="Ready."/>
+        <attstr name="text-cat" val="Preparat."/>
+      </section>
+      <section name="onlinerace">
+        <attstr name="text" val="Preparing online race ..."/>
+        <attstr name="text-cat" val="Preparant cursa en línia ..."/>
+      </section>
+      <section name="prestart">
+        <attstr name="text" val="Running Prestart ..."/>
+        <attstr name="text-cat" val="Iniciant ..."/>
+      </section>
+      <section name="driver">
+        <attstr name="text" val="Loading %s driver (%s) ..."/>
+        <attstr name="text-cat" val="Carregant pilot %s (%s) ..."/>
+      </section>
+      <section name="physicsengine">
+        <attstr name="text" val="Loading physics engine (%s) ..."/>
+        <attstr name="text-cat" val="Carregant el motor de físiques (%s) ..."/>
+      </section>
+      <section name="startingorder">
+        <attstr name="text" val="Determining Starting Order ..."/>
+        <attstr name="text-cat" val="Determinant l'ordre de sortida ..."/>
+      </section>
+      <section name="startinggrid">
+        <attstr name="text" val="Determining Starting Grid ..."/>
+        <attstr name="text-cat" val="Determinant la graella de sortida ..."/>
+      </section>
+      <section name="track">
+        <attstr name="text" val="Loading %s track"/>
+        <attstr name="text-cat" val="Carregant el circuit %s"/>
+      </section>
+      <section name="trackinfo">
+        <attstr name="text" val="  by %s (%.0f m long, %.0f m wide) ..."/>
+        <attstr name="text-cat" val="   desenvolupat per %s (%.0f m de longitud, %.0f m d'amplada)"/>
+      </section>
+      <section name="graphicstrack">
+        <attstr name="text" val="Loading graphics for %s track ..."/>
+        <attstr name="text-cat" val="Carregant gràfics del circuit %s ..."/>
+      </section>
+      <section name="graphicscars">
+        <attstr name="text" val="Loading graphics for all cars..."/>
+        <attstr name="text-cat" val="Carregant gràfics dels cotxes..."/>
+      </section>
+      <section name="soundcars">
+        <attstr name="text" val="Loading sound effects for all cars..."/>
+        <attstr name="text-cat" val="Carregant efectes de so dels cotxes..."/>
+      </section>
+    </section>
     <section name="hitenter">
       <attstr name="text" val="Hit &lt;Enter&gt; or any joystick button to start"/>
       <attstr name="text-cat" val="Pitgeu &lt;Enter&gt; o el joystick per començar"/>
