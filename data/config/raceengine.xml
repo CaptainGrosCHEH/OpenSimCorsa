@@ -13,12 +13,16 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.2">
+<params name="" type="template" mode="mw" version="3.3">
 
   <section name="Translatable">
     <section name="hitenter">
       <attstr name="text" val="Hit &lt;Enter&gt; or any joystick button to start"/>
       <attstr name="text-cat" val="Pitgeu &lt;Enter&gt; o el joystick per començar"/>
+    </section>
+    <section name="showresults">
+      <attstr name="text" val="Hit &lt;Enter&gt; for the race results"/>
+      <attstr name="text-cat" val="Pitgeu &lt;Enter&gt; per als resultats"/>
     </section>
     <section name="ready">
       <attstr name="text" val="Ready"/>
