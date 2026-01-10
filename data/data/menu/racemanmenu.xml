@@ -22,26 +22,6 @@
       <attstr name="text" val="%s at %s"/>
       <attstr name="text-cat" val="%s a %s"/>
     </section>
-    <section name="Practice">
-      <attstr name="text" val="Practice"/>
-      <attstr name="text-cat" val="Pràctica"/>
-    </section>
-    <section name="Quick Race">
-      <attstr name="text" val="Quick race"/>
-      <attstr name="text-cat" val="Cursa ràpida"/>
-    </section>
-    <section name="Endurance">
-      <attstr name="text" val="Endurance"/>
-      <attstr name="text-cat" val="Cursa de resistència"/>
-    </section>
-    <section name="Challenge">
-      <attstr name="text" val="Challenge"/>
-      <attstr name="text-cat" val="Cursa de desafiament"/>
-    </section>
-    <section name="Online Championship">
-      <attstr name="text" val="Online Championship"/>
-      <attstr name="text-cat" val="Campionat en línea"/>
-    </section>
   </section>
   <section name="dynamic controls">
     <section name="RaceModeTitleLabel">

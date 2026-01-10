@@ -13,9 +13,31 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.4">
+<params name="" type="template" mode="mw" version="3.5">
 
   <section name="Translatable">
+    <section name="racemode">
+      <section name="Practice">
+        <attstr name="text" val="Practice"/>
+        <attstr name="text-cat" val="Pràctica"/>
+      </section>
+      <section name="Quick Race">
+        <attstr name="text" val="Quick race"/>
+        <attstr name="text-cat" val="Cursa ràpida"/>
+      </section>
+      <section name="Endurance">
+        <attstr name="text" val="Endurance"/>
+        <attstr name="text-cat" val="Cursa de resistència"/>
+      </section>
+      <section name="Challenge">
+        <attstr name="text" val="Challenge"/>
+        <attstr name="text-cat" val="Cursa de desafiament"/>
+      </section>
+      <section name="Online Championship">
+        <attstr name="text" val="Online Championship"/>
+        <attstr name="text-cat" val="Campionat en línea"/>
+      </section>
+    </section>
     <section name="loading">
       <section name="ready">
         <attstr name="text" val="Ready."/>
