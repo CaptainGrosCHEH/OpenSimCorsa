@@ -16,12 +16,33 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="driverselectmenu">
+  <section name="translatable">
+    <section name="anycarcategory">
+      <attstr name="text" val="--- Any car category ---"/>
+      <attstr name="text-cat" val="Qualsevol categoria"/>
+    </section>
+    <section name="anydrivertype">
+      <attstr name="text" val="--- Any driver type ---"/>
+      <attstr name="text-cat" val="Qualsevol conductor"/>
+    </section>
+    <section name="anycarmodel">
+      <attstr name="text" val="--- Any car model ---"/>
+      <attstr name="text-cat" val="Qualsevol cotxe"/>
+    </section>
+    <section name="competitors">
+      <attstr name="text" val="COMPETITORS (%d)"/>
+      <attstr name="text-cat" val="COMPETIDORS (%d)"/>
+    </section>
+    <section name="candidates">
+      <attstr name="text" val="CANDIDATES (%d)"/>
+      <attstr name="text-cat" val="CANDIDATS (%d)"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <!-- Labels -->
     <section name="competitorslabel">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="COMPETITORS"/>
-      <attstr name="text-cat" val="COMPETIDORS"/>
+      <attstr name="text" val=""/>
       <attstr name="font" val="small"/>
       <attnum name="x" val="436"/>
       <attnum name="y" val="366"/>
@@ -36,8 +57,7 @@
     </section>
     <section name="candidateslabel">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="CANDIDATES"/>
-      <attstr name="text-cat" val="CANDIDATS"/>
+      <attstr name="text" val=""/>
       <attstr name="font" val="small"/>
       <attnum name="x" val="40"/>
       <attnum name="y" val="366"/>
