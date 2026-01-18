@@ -561,7 +561,7 @@
       <attstr name="text-cat" val="Jugadors disponibles:"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="375"/>
-      <attstr name="color" val="0x000000"/>
+      <attstr name="color" val="0xFFFFFF"/>
       <attnum name="width" val="175"/>
       <attstr name="font" val="small_t"/>
     </section>
