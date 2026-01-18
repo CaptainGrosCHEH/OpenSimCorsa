@@ -1052,6 +1052,7 @@
     <attstr name="unit" val="kN/m"/>
     <attnum name="page" val="10"/>
     <attnum name="index" val="3"/>
+    <attstr name="label" val="Left Rear Fast Rebound"/>
     <attstr name="label-cat" val="Rebot ràpid posterior esquerre"/>
     <attnum name="precision" val="1"/>
   </section>
