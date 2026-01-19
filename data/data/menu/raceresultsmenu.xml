@@ -324,7 +324,7 @@
       <attstr name="text-cat" val="Pos"/>
       <attstr name="tip" val="Rank of the competitor"/>
       <attstr name="tip-cat" val="Posició del competidor"/>
-      <attnum name="x" val="10"/>
+      <attnum name="x" val="5"/>
       <attnum name="y" val="346"/>
       <attstr name="color" val="0xFFCC00"/>
       <attstr name="font" val="small_t"/>
