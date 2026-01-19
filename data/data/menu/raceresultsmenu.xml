@@ -16,6 +16,12 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="raceresultsmenu">
+  <section name="translatable">
+    <section name="title">
+      <attstr name="text" val="Results: %s at %s"/>
+      <attstr name="text-cat" val="Resultats: %s a %s"/>
+    </section>
+  </section>
   <section name="properties">
     <!-- Number of lines in the result table (header excluded) -->
     <attnum name="nMaxResultLines" val="15"/>
@@ -204,8 +210,8 @@
     <section name="Title">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="64"/>
-      <attstr name="text" val="(session name) at (possibly very long track name)"/>
-      <attnum name="x" val="350"/>
+      <attstr name="text" val=""/>
+      <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFFFF"/>
@@ -299,8 +305,6 @@
     </section>
     <section name="3">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="Results"/>
-      <attstr name="text-cat" val="Resultats"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
