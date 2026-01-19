@@ -455,7 +455,7 @@
     <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps"/>
-      <attstr name="text-cat" val="Voltes"/>
+      <attstr name="text-cat" val="Vlt."/>
       <attstr name="tip" val="Number of laps"/>
       <attstr name="tip-cat" val="Nombre de voltes"/>
       <attnum name="x" val="504"/>
