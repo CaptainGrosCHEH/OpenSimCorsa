@@ -30,19 +30,23 @@
     <!-- Yellow = highlighted result -->
   </section>
   <section name="template controls">
+    <!-- Each column of the results header -->
+    <section name="Header">
+      <attstr name="type" val="label"/>
+      <attnum name="y" val="340"/>
+      <attstr name="h align" val="center"/>
+      <attstr name="color" val="0xFFFFFFFF"/>
+      <attstr name="font" val="small_t"/>
+    </section>
     <!-- Each column of each row of the results list -->
     <section name="Row">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="80"/>
       <attnum name="x" val="120"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="h align" val="left"/>
+      <attstr name="h align" val="center"/>
       <attstr name="font" val="small_t"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="1"/>
-      <attnum name="bg image padding bottom" val="2"/>
-      <attnum name="bg image padding left" val="8"/>
-      <attnum name="bg image padding right" val="400"/>
     </section>
   </section>
   <section name="dynamic controls">
@@ -70,14 +74,6 @@
       <attstr name="h align" val="lef"/>
       <attstr name="font" val="small"/>
       <attstr name="color" val="0xFFFFFFFF"/>
-    </section>
-    <section name="Header">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="80"/>
-      <attnum name="x" val="120"/>
-      <attnum name="y" val="340"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="font" val="small_t"/>
     </section>
   </section>
   <section name="static controls">
