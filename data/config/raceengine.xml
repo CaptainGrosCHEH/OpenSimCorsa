@@ -13,9 +13,43 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.5">
+<params name="" type="template" mode="mw" version="3.6">
 
   <section name="Translatable">
+    <section name="results">
+      <section name="lap">
+        <attstr name="text" val="lap"/>
+        <attstr name="text-cat" val="volta"/>
+      </section>
+      <section name="laps">
+        <attstr name="text" val="laps"/>
+        <attstr name="text-cat" val="voltes"/>
+      </section>
+      <section name="out">
+        <attstr name="text" val="out"/>
+        <attstr name="text-cat" val="fora"/>
+      </section>
+      <section name="title">
+        <attstr name="text" val="%s at %s"/>
+        <attstr name="text-cat" val="%s a %s"/>
+      </section>
+      <section name="Rank">
+        <attstr name="text" val="Rank"/>
+        <attstr name="text-cat" val="Posició"/>
+      </section>
+      <section name="Time">
+        <attstr name="text" val="Time"/>
+        <attstr name="text-cat" val="Temps"/>
+      </section>
+      <section name="Driver">
+        <attstr name="text" val="Driver"/>
+        <attstr name="text-cat" val="Pilot"/>
+      </section>
+      <section name="Car">
+        <attstr name="text" val="Car"/>
+        <attstr name="text-cat" val="Cotxe"/>
+      </section>
+    </section>
     <section name="racemode">
       <section name="Practice">
         <attstr name="text" val="Practice"/>
