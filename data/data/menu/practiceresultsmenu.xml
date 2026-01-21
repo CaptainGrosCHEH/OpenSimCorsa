@@ -16,6 +16,12 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="practiceresultsmenu">
+  <section name="translatable">
+    <section name="title">
+      <attstr name="text" val="Results: %s at %s"/>
+      <attstr name="text-cat" val="Resultats: %s a %s"/>
+    </section>
+  </section>
   <section name="properties">
     <!-- Number of lines in the result table (header excluded) -->
     <attnum name="nMaxResultLines" val="15"/>
