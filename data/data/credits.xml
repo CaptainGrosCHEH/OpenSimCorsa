@@ -150,6 +150,12 @@
             <attstr name="role" val="Developer"/>
             <attstr name="web" val="https://github.com/Nomagno/"/>
          </section>
+         <section name="18">
+            <attstr name="name" val="Xavier Del Campo Romero"/>
+            <attstr name="contribs" val="SVN to Git transition, Downloads menu, reworked menus"/>
+            <attstr name="role" val="Moderator, Developer"/>
+            <attstr name="web" val="https://gitea.privatedns.org/xavi"/>
+         </section>
       </section>
     </section>
 
