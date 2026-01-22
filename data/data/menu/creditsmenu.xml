@@ -16,6 +16,12 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="creditsmenu">
+  <section name="translatable">
+    <section name="title">
+      <attstr name="text" val="Credits - %s"/>
+      <attstr name="text-cat" val="Crèdits - %s"/>
+    </section>
+  </section>
   <section name="properties">
     <attnum name="nMaxLinesPerPage" val="14"/>
     <attnum name="yBottom1stLine" val="366"/>
@@ -196,7 +202,7 @@
     <section name="subtitle">
       <attstr name="type" val="label"/>
       <attnum name="max len" val="50"/>
-      <attnum name="x" val="342"/>
+      <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -265,7 +271,6 @@
     </section>
     <section name="3">
       <attstr name="type" val="label"/>
-      <attstr name="text" val="Credits"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
