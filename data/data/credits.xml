@@ -144,6 +144,12 @@
             <attstr name="role" val="Tester"/>
             <attstr name="web" val="https://www.speed-dreams.net"/>
          </section>
+         <section name="17">
+            <attstr name="name" val="Nomagno"/>
+            <attstr name="contribs" val="Automatic slowdown penalty"/>
+            <attstr name="role" val="Developer"/>
+            <attstr name="web" val="https://github.com/Nomagno/"/>
+         </section>
       </section>
     </section>
 
