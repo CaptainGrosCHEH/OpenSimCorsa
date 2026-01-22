@@ -17,6 +17,18 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racemenu">
   <section name="translatable">
+    <section name="options">
+      <attstr name="text" val="Options"/>
+      <attstr name="text-cat" val="Opcions"/>
+    </section>
+    <section name="results only">
+      <attstr name="text" val="Results only"/>
+      <attstr name="text-cat" val="Només resultats"/>
+    </section>
+    <section name="normal">
+      <attstr name="text" val="Normal"/>
+      <attstr name="text-cat" val="Normal"/>
+    </section>
     <section name="dawn">
       <attstr name="text" val="Dawn"/>
       <attstr name="text-cat" val="Alba"/>
