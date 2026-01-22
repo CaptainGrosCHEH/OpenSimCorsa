@@ -9,3 +9,6 @@ License: Creative Commons Attribution 4.0
 
 "Send Help" By Nihilore (https://www.nihilore.com/)
 License: Creative Commons Attribution 4.0
+
+"So Does Hope" By Nihilore (https://www.nihilore.com/)
+License: Creative Commons Attribution 4.0
