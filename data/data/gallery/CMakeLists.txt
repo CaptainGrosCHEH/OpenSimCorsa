@@ -25,3 +25,5 @@ install(FILES
     24.jpg
     DESTINATION ${datadir}/data/gallery
 )
+
+add_subdirectory(credits)
