@@ -27,6 +27,7 @@
     <section name="0">
 
 	  <attstr name="name" val="Development team"/>
+	  <attstr name="name-cat" val="Equip de desenvolupament"/>
 
       <section name="columns">
         <section name="name">
@@ -57,92 +58,121 @@
         <section name="1">
           <attstr name="name" val="Andrew Sumner"/>
           <attstr name="contribs" val="SC, 36GP, LS1 and LS2 cars sets, USR robot, Corkscrew track, 3D graphics"/>
-          <attstr name="role" val="Artist, Developer"/>
+          <attstr name="role" val="Developer, Artist"/>
+          <attstr name="role-cat" val="Desenvolupador, Artista"/>
           <attstr name="web" val="http://sites.google.com/site/torcscreations"/>
         </section>
         <section name="2">
           <attstr name="name" val="Daniel Schellhammer"/>
           <attstr name="contribs" val="DanDroid robot"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="web" val="http://sites.google.com/site/torcscreations"/>
         </section>
         <section name="3">
           <attstr name="name" val="Enrico Mattea (aka Ocirne)"/>
           <attstr name="contribs" val="Tests, Track preview images"/>
           <attstr name="role" val="Tester"/>
+          <attstr name="role-cat" val="Provador"/>
           <attstr name="web" val=""/>
         </section>
         <section name="4">
           <attstr name="name" val="Gabor Kmetyko (aka Kilo)"/>
           <attstr name="contribs" val="Corkscrew &amp; Salty &amp; oval tracks #1, new leaderboard modes, Kilo2008 robot"/>
           <attstr name="role" val="Developer, Artist"/>
+          <attstr name="role-cat" val="Desenvolupador, Artista"/>
           <attstr name="web" val="http://dev-kilo.blogspot.com"/>
         </section>
         <section name="5">
           <attstr name="name" val="June Ravenmoon"/>
           <attstr name="contribs" val="LS-GT1 setups, sounds and skins, MP5 setups and skins, Rally Series setups"/>
           <attstr name="role" val="Artist, Car tuner"/>
+          <attstr name="role-cat" val="Desenvolupador, Ajust cotxes"/>
           <attstr name="web" val="https://twitter.com/racingheartgt"/>
         </section>
         <section name="7">
           <attstr name="name" val="Julien Schaffo"/>
           <attstr name="contribs" val="3D Modeler, cars setups"/>
           <attstr name="role" val="Developer, Moderator"/>
+          <attstr name="role-cat" val="Desenvolupador, Moderador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="8">
           <attstr name="name" val="Kristof Kaly-Kullai"/>
           <attstr name="contribs" val="Simu V4, Rework of all car setups towards realism"/>
           <attstr name="role" val="Physicist, Developer"/>
+          <attstr name="role-cat" val="Físic, Provador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
 	<section name="9">
           <attstr name="name" val="MadBad"/>
           <attstr name="contribs" val="WebServer, gradual time acceleration on race resume"/>
           <attstr name="role" val="Tester, Developer"/>
+          <attstr name="role-cat" val="Provador, Desenvolupador"/>
           <attstr name="web" val=""/>
         </section>
 	<section name="10">
           <attstr name="name" val="Ney Candido da Silva Ribeiro (aka Auradrummer)"/>
           <attstr name="contribs" val="LS2 Skins"/>
           <attstr name="role" val="Artist, Tester"/>
+          <attstr name="role-cat" val="Artista, Provador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="11">
           <attstr name="name" val="Simon Wood (aka Mungewell)"/>
           <attstr name="contribs" val="Board enhancements, Input Devices, Tests"/>
-          <attstr name="role" val="Developer, Tester"/>
+          <attstr name="role" val="Tester, Developer"/>
+          <attstr name="role-cat" val="Provador, Desenvolupador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
 	<section name="12">
           <attstr name="name" val="Tom Low-Shang"/>
           <attstr name="contribs" val="Migrate human and networkhuman in share code, network"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="web" val=""/>
         </section>
         <section name="13">
           <attstr name="name" val="Wolf-Dieter Beelitz"/>
           <attstr name="contribs" val="Simplix robot, Migrants track, Robots API enhancements"/>
           <attstr name="role" val="Developer, Artist"/>
+          <attstr name="role-cat" val="Desenvolupador, Artista"/>
           <attstr name="web" val="http://www.simplix.wdbee-aorp.de"/>
         </section>
         <section name="14">
           <attstr name="name" val="Xavier Bertaux"/>
           <attstr name="contribs" val="Art work management, Weather simulation, SF.net admin"/>
           <attstr name="role" val="Moderator, Artist, Developer"/>
+          <attstr name="role" val="Moderador, Artista, Desenvolupador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
          <section name="15">
             <attstr name="name" val="Robert Reif"/>
             <attstr name="contribs" val="Trackeditor, Development"/>
             <attstr name="role" val="Developer"/>
+            <attstr name="role-cat" val="Desenvolupador"/>
             <attstr name="web" val="https://www.speed-dreams.net"/>
          </section>
          <section name="16">
             <attstr name="name" val="Leandro Vergara (leillo1975)"/>
             <attstr name="contribs" val="Promotions, Social Media"/>
             <attstr name="role" val="Tester"/>
+            <attstr name="role-cat" val="Provador"/>
             <attstr name="web" val="https://www.speed-dreams.net"/>
+         </section>
+         <section name="17">
+            <attstr name="name" val="Nomagno"/>
+            <attstr name="contribs" val="Automatic slowdown penalty"/>
+            <attstr name="role" val="Developer"/>
+            <attstr name="role-cat" val="Desenvolupador"/>
+            <attstr name="web" val="https://github.com/Nomagno/"/>
+         </section>
+         <section name="18">
+            <attstr name="name" val="Xavier Del Campo Romero"/>
+            <attstr name="contribs" val="SVN to Git transition, Downloads menu, reworked menus"/>
+            <attstr name="role" val="Moderator, Developer"/>
+            <attstr name="role-cat" val="Moderador, Desenvolupador"/>
+            <attstr name="web" val="https://gitea.privatedns.org/xavi"/>
          </section>
       </section>
     </section>
@@ -150,6 +180,7 @@
     <section name="1">
 
       <attstr name="name" val="Contributors"/>
+      <attstr name="name-cat" val="Contribuents"/>
 
       <section name="columns">
         <section name="name">
@@ -181,29 +212,34 @@
 		  <attstr name="name" val="Benjamin Piller"/>
 		  <attstr name="contribs" val="Menu music tracks"/>
 		  <attstr name="role" val="Musician Artist"/>
+		  <attstr name="role-cat" val="Artista musical"/>
 		  <attstr name="web" val=""/>
 		</section>
         <section name="2">
           <attstr name="name" val="Brian Gavin"/>
           <attstr name="contribs" val="Initial OSG port, CMake build system, XML menus, Experimental online racing"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="3">
           <attstr name="name" val="Chad Phillips (aka chad3006)"/>
           <attstr name="contribs" val="3D graphics"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="web" val=""/>
         </section>
         <section name="4">
           <attstr name="name" val="Christos Dimitrakakis"/>
           <attstr name="contribs" val="Advices on all physics-related subjects"/>
           <attstr name="role" val="Consultant"/>
+          <attstr name="role-cat" val="Consultor"/>
           <attstr name="web" val="http://www.idiap.ch/~dimitrak/Main.html"/>
         </section>
         <section name="5">
           <attstr name="name" val="Dario Badagnani (aka DaFeBa)"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="LS1 Newscastle Fury standard livery"/>
           <attstr name="web" val=""/>
         </section>
@@ -211,11 +247,13 @@
           <attstr name="name" val="Eckhard M. Jaeger"/>
           <attstr name="contribs" val="Game house-style, older Web site, HQ reworks of many tracks and cars"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="web" val="http://my.opera.com/area42"/>
         </section>
         <section name="7">
           <attstr name="name" val="Eugen Treise"/>
           <attstr name="role" val="Tester"/>
+          <attstr name="role-cat" val="Provador"/>
           <attstr name="contribs" val="XSLT for result formatting, testing"/>
           <attstr name="web" val=""/>
         </section>
@@ -223,11 +261,13 @@
           <attstr name="name" val="Filipe Lopes"/>
           <attstr name="contribs" val="Ubuntu packages"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="web" val=""/>
         </section>
         <section name="9">
           <attstr name="name" val="Jaime Vives Piqueres"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="HQ lighting expertise, Showroom track for car previews"/>
           <attstr name="web" val="http://www.ignorancia.org"/>
         </section>
@@ -235,17 +275,20 @@
           <attstr name="name" val="Jean-Philippe Meuret"/>
           <attstr name="contribs" val="Code architecture, Multi-threading"/>
           <attstr name="role" val="Developer, Moderator"/>
+          <attstr name="role-cat" val="Desenvolupador, Moderador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="11">
           <attstr name="name" val="Jan Ullmann"/>
           <attstr name="role" val="Sound expert"/>
+          <attstr name="role-cat" val="Enginyer de so"/>
           <attstr name="contribs" val="HQ rework of most sound samples (except most car specific ones)"/>
           <attstr name="web" val="http://www.audioberlin.com"/>
         </section>
         <section name="12">
           <attstr name="name" val="Jurgen Schuessler"/>
           <attstr name="role" val="Tester"/>
+          <attstr name="role-cat" val="Provador"/>
           <attstr name="contribs" val="Testing cars and tracks"/>
           <attstr name="web" val=""/>
         </section>
@@ -253,37 +296,50 @@
           <attstr name="name" val="Kennet Eriksson"/>
           <attstr name="contribs" val="Test drive, Car setups analysis"/>
           <attstr name="role" val="Test driver"/>
+          <attstr name="role-cat" val="Pilot de proves"/>
           <attstr name="web" val=""/>
         </section>
 		<section name="14">
           <attstr name="name" val="Mart Kelder"/>
           <attstr name="contribs" val="Whole code management, Career racing mode, CMake build system"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="web" val="https://www.speed-dreams.net"/>
         </section>
         <section name="15">
           <attstr name="name" val="Sebastian Heni"/>
           <attstr name="contribs" val="Tests"/>
           <attstr name="role" val="Artist, Tester"/>
+          <attstr name="role-cat" val="Artista, Provador"/>
           <attstr name="web" val="http://seba.yolasite.com"/>
         </section>
         <section name="16">
           <attstr name="name" val="Uwe Kadritzke"/>
           <attstr name="contribs" val="36 GP board meters, Tests"/>
           <attstr name="role" val="Artist, Tester"/>
+          <attstr name="role-cat" val="Artista, Provador"/>
           <attstr name="web" val="http://uwe.kadritzke.de"/>
         </section>
         <section name="17">
           <attstr name="name" val="Vicente Marti"/>
           <attstr name="contribs" val="Tests, WIP MP1 cars, TCSE updates for SD"/>
           <attstr name="role" val="Artist, Tester"/>
+          <attstr name="role-cat" val="Artista, Provador"/>
           <attstr name="web" val="http://www.vmarti.es"/>
         </section>
         <section name="18">
           <attstr name="name" val="W-E-C"/>
           <attstr name="contribs" val="Car 3D models updates / fixes"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="web" val=""/>
+        </section>
+        <section name="19">
+          <attstr name="name" val="J Opie (Nihilore)"/>
+          <attstr name="contribs" val="Menu soundtrack"/>
+          <attstr name="role" val="Musician Artist"/>
+          <attstr name="role-cat" val="Artista musical"/>
+          <attstr name="web" val="https://www.nihilore.com"/>
         </section>
       </section>
     </section>
@@ -291,6 +347,7 @@
     <section name="2">
 
       <attstr name="name" val="3rd party libs and code"/>
+      <attstr name="name-cat" val="Programari de tercers"/>
 
       <section name="columns">
         <section name="name">
@@ -398,6 +455,7 @@
     <section name="3">
 
       <attstr name="name" val="3rd party tools"/>
+      <attstr name="name-cat" val="Eines de tercers"/>
 
       <section name="columns">
         <section name="name">
@@ -478,6 +536,7 @@
     <section name="4">
 
       <attstr name="name" val="Pre-fork contributors (Torcs)"/>
+      <attstr name="name-cat" val="Contribuents pre-fork (Torcs)"/>
 
       <section name="columns">
         <section name="name">
@@ -502,18 +561,21 @@
         <section name="0">
           <attstr name="name" val="Eric Espie"/>
           <attstr name="role" val="Torcs co-creator"/>
+          <attstr name="role-cat" val="Co-creador del TORCS"/>
           <attstr name="contribs" val="Game creation"/>
           <attstr name="web" val="http://www.torcs.org"/>
         </section>
         <section name="1">
           <attstr name="name" val="Christophe Guionneau"/>
           <attstr name="role" val="Torcs co-creator"/>
+          <attstr name="role-cat" val="Co-creador del TORCS"/>
           <attstr name="contribs" val="Game creation"/>
           <attstr name="web" val="http://www.torcs.org"/>
         </section>
         <section name="2">
           <attstr name="name" val="Bernhard Wymann"/>
           <attstr name="role" val="Project leader"/>
+          <attstr name="role-cat" val="Líder de projecte"/>
           <attstr name="contribs" val="Project / whole code management, Torcs Racing Board, BerniW robot"/>
           <attstr name="web" val="http://www.berniw.org"/>
         </section>
@@ -526,138 +588,161 @@
         <section name="4">
           <attstr name="name" val="Remi Coulom"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="contribs" val="K1999 robot"/>
           <attstr name="web" val="http://www.torcs.org"/>
         </section>
         <section name="5">
           <attstr name="name" val="Charalampos Alexopoulos"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="contribs" val="Track Editor project, TrackGen improvement"/>
           <attstr name="web" val="http://katergo.rege.org/projects/trackeditor"/>
         </section>
         <section name="6">
           <attstr name="name" val="Patrice Espie"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="contribs" val="Windows port of version 0.0.21, Track Editor components"/>
           <attstr name="web" val="http://www.torcs.org"/>
         </section>
         <section name="7">
           <attstr name="name" val="Eliam SpeedyChonChon"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Open Wheel Car, reworked cars, tracks, Torcs Drivers Championship"/>
           <attstr name="web" val="http://speedy.chonchon.free.fr"/>
         </section>
         <section name="8">
           <attstr name="name" val="Olaf Sassnick"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Reworked and new cars"/>
           <attstr name="web" val="http://0laf.0l.funpic.de"/>
         </section>
         <section name="9">
           <attstr name="name" val="Thierry Thomas"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="contribs" val="FreeBSD package, testing and bugfixes"/>
           <attstr name="web" val=""/>
         </section>
         <section name="10">
           <attstr name="name" val="Eugen Treise"/>
           <attstr name="role" val="Tester"/>
+          <attstr name="role-cat" val="Provador"/>
           <attstr name="contribs" val="XSLT for result formatting, testing"/>
           <attstr name="web" val=""/>
         </section>
         <section name="11">
           <attstr name="name" val="Andrew Sumner"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="New/reworked tracks and cars. MacOS X port"/>
           <attstr name="web" val="http://sites.google.com/site/torcscreations"/>
         </section>
         <section name="12">
           <attstr name="name" val="Mart Kelder"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="contribs" val="Bugfixing"/>
           <attstr name="web" val=""/>
         </section>
         <section name="13">
           <attstr name="name" val="Christophe Macours"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Sound samples"/>
           <attstr name="web" val="http://users.belgacom.net/samples"/>
         </section>
         <section name="14">
           <attstr name="name" val="Andrea Alfieri"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Alfa Romeo 155 V6 Ti DTM car model"/>
           <attstr name="web" val=""/>
         </section>
         <section name="15">
           <attstr name="name" val="Asdas Asda (ViPeR)"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Viper, XJ-220, Acura NSX, Lotus GT1, McLaren F1"/>
           <attstr name="web" val=""/>
         </section>
         <section name="16">
           <attstr name="name" val="Patrick Wisselo"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="PW rally cars set"/>
           <attstr name="web" val=""/>
         </section>
         <section name="17">
           <attstr name="name" val="Matthias Friederike"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Matt's tracks"/>
           <attstr name="web" val="http://www.friederikematthias.de/matthias/torcs"/>
         </section>
         <section name="18">
           <attstr name="name" val="Bernhard Kaindl"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="contribs" val="SuSE package (and a lot of help)"/>
           <attstr name="web" val=""/>
         </section>
         <section name="19">
           <attstr name="name" val="Gernot Galli"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="contribs" val="Debian package"/>
           <attstr name="web" val=""/>
         </section>
         <section name="20">
           <attstr name="name" val="Henrik Enqvist"/>
           <attstr name="role" val="Developer"/>
+          <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="contribs" val="In-code profiler"/>
           <attstr name="web" val=""/>
         </section>
         <section name="21">
           <attstr name="name" val="Per Ovind Karlsen"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="contribs" val="Mandrake package"/>
           <attstr name="web" val=""/>
         </section>
         <section name="22">
           <attstr name="name" val="Matthias Saou"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="contribs" val="RedHat package"/>
           <attstr name="web" val=""/>
         </section>
         <section name="23">
           <attstr name="name" val="Neil Winton"/>
           <attstr name="role" val="Packager"/>
+          <attstr name="role-cat" val="Empaquetador"/>
           <attstr name="contribs" val="Torcs 1.2.1 Windows package"/>
           <attstr name="web" val=""/>
         </section>
         <section name="24">
           <attstr name="name" val="Butch - K/Cendra"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="KC 60's cars"/>
           <attstr name="web" val=""/>
         </section>
         <section name="25">
           <attstr name="name" val="Vincent Moyet"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="Race cars"/>
           <attstr name="web" val=""/>
         </section>
         <section name="26">
           <attstr name="name" val="Jean-Christophe Durieu"/>
           <attstr name="role" val="Artist"/>
+          <attstr name="role-cat" val="Artista"/>
           <attstr name="contribs" val="McLaren F1, Acura NSX, Lotus GT1, buggies, skins, logos, drawings "/>
           <attstr name="web" val=""/>
         </section>

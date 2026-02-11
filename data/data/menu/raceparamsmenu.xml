@@ -17,6 +17,18 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racemenu">
   <section name="translatable">
+    <section name="options">
+      <attstr name="text" val="Options"/>
+      <attstr name="text-cat" val="Opcions"/>
+    </section>
+    <section name="results only">
+      <attstr name="text" val="Results only"/>
+      <attstr name="text-cat" val="Només resultats"/>
+    </section>
+    <section name="normal">
+      <attstr name="text" val="Normal"/>
+      <attstr name="text-cat" val="Normal"/>
+    </section>
     <section name="dawn">
       <attstr name="text" val="Dawn"/>
       <attstr name="text-cat" val="Alba"/>
@@ -240,7 +252,7 @@
     <section name="timeofdaylabel">
       <attstr name="type" val="label"/>
       <attnum name="x" val="20"/>
-      <attnum name="y" val="242"/>
+      <attnum name="y" val="212"/>
       <attstr name="text" val="Time of day:"/>
       <attstr name="text-cat" val="Hora del dia:"/>
       <attstr name="h align" val="right"/>
@@ -256,7 +268,7 @@
     <section name="timeofdayleftarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="238"/>
+      <attnum name="y" val="208"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
@@ -267,7 +279,7 @@
     <section name="timeofdayrightarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="465"/>
-      <attnum name="y" val="238"/>
+      <attnum name="y" val="208"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
@@ -279,7 +291,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="15"/>
       <attnum name="x" val="295"/>
-      <attnum name="y" val="242"/>
+      <attnum name="y" val="212"/>
       <attnum name="width" val="205"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -294,7 +306,7 @@
     <section name="cloudslabel">
       <attstr name="type" val="label"/>
       <attnum name="x" val="20"/>
-      <attnum name="y" val="212"/>
+      <attnum name="y" val="182"/>
       <attstr name="text" val="Cloud cover:"/>
       <attstr name="text-cat" val="Núvols:"/>
       <attstr name="h align" val="right"/>
@@ -310,7 +322,7 @@
     <section name="cloudsleftarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="208"/>
+      <attnum name="y" val="178"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
@@ -321,7 +333,7 @@
     <section name="cloudsrightarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="465"/>
-      <attnum name="y" val="208"/>
+      <attnum name="y" val="178"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
@@ -333,7 +345,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="15"/>
       <attnum name="x" val="295"/>
-      <attnum name="y" val="212"/>
+      <attnum name="y" val="182"/>
       <attnum name="width" val="205"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -348,7 +360,7 @@
     <section name="rainlabel">
       <attstr name="type" val="label"/>
       <attnum name="x" val="20"/>
-      <attnum name="y" val="182"/>
+      <attnum name="y" val="152"/>
       <attstr name="text" val="Rain:"/>
       <attstr name="text-cat" val="Pluja:"/>
       <attstr name="h align" val="right"/>
@@ -364,7 +376,7 @@
     <section name="rainleftarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="178"/>
+      <attnum name="y" val="148"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
@@ -375,7 +387,7 @@
     <section name="rainrightarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="465"/>
-      <attnum name="y" val="178"/>
+      <attnum name="y" val="148"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
@@ -387,7 +399,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="15"/>
       <attnum name="x" val="295"/>
-      <attnum name="y" val="182"/>
+      <attnum name="y" val="152"/>
       <attnum name="width" val="205"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -402,7 +414,7 @@
     <section name="seasonlabel">
       <attstr name="type" val="label"/>
       <attnum name="x" val="20"/>
-      <attnum name="y" val="152"/>
+      <attnum name="y" val="122"/>
       <attstr name="text" val="Season:"/>
       <attstr name="text-cat" val="Estació:"/>
       <attstr name="h align" val="right"/>
@@ -418,7 +430,7 @@
     <section name="seasonleftarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="148"/>
+      <attnum name="y" val="118"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
@@ -429,7 +441,7 @@
     <section name="seasonrightarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="465"/>
-      <attnum name="y" val="148"/>
+      <attnum name="y" val="118"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
@@ -441,7 +453,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="15"/>
       <attnum name="x" val="295"/>
-      <attnum name="y" val="152"/>
+      <attnum name="y" val="122"/>
       <attnum name="width" val="205"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -456,7 +468,7 @@
     <section name="weatherlabel">
       <attstr name="type" val="label"/>
       <attnum name="x" val="20"/>
-      <attnum name="y" val="122"/>
+      <attnum name="y" val="242"/>
       <attstr name="text" val="Weather:"/>
       <attstr name="text-cat" val="Clima:"/>
       <attstr name="h align" val="right"/>
@@ -472,7 +484,7 @@
     <section name="weatherleftarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="265"/>
-      <attnum name="y" val="118"/>
+      <attnum name="y" val="238"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowleft-disabled.png"/>
@@ -483,7 +495,7 @@
     <section name="weatherrightarrow">
       <attstr name="type" val="image button"/>
       <attnum name="x" val="465"/>
-      <attnum name="y" val="118"/>
+      <attnum name="y" val="238"/>
       <attnum name="width" val="24"/>
       <attnum name="height" val="25"/>
       <attstr name="disabled image" val="data/img/arrowright-disabled.png"/>
@@ -495,7 +507,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="15"/>
       <attnum name="x" val="295"/>
-      <attnum name="y" val="122"/>
+      <attnum name="y" val="242"/>
       <attnum name="width" val="205"/>
       <attstr name="h align" val="left"/>
       <attstr name="color" val="0xFFFFFF"/>
