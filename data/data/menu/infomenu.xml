@@ -13,8 +13,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
 			<attstr name="text-cat" val="Tornar"/>
+			<attstr name="text-ru" val="Назад"/>
 			<attstr name="tip" val="Back to downloads menu"/>
 			<attstr name="tip-cat" val="Torneu al menú de baixades"/>
+			<attstr name="tip-ru" val="Вернуться в меню загрузок"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="290"/>
 			<attnum name="y" val="45"/>
@@ -137,6 +139,7 @@
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Asset information"/>
 			<attstr name="text-cat" val="Informació del contingut"/>
+			<attstr name="text-ru" val="Сведения об ассете"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>
@@ -155,6 +158,7 @@
 			<attnum name="y" val="260"/>
 			<attstr name="text" val="Category:"/>
 			<attstr name="text-cat" val="Categoria:"/>
+			<attstr name="text-ru" val="Категория:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -166,6 +170,7 @@
 			<attnum name="y" val="240"/>
 			<attstr name="text" val="Author(s):"/>
 			<attstr name="text-cat" val="Autor(s):"/>
+			<attstr name="text-ru" val="Автор(ы):"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -177,6 +182,7 @@
 			<attnum name="y" val="220"/>
 			<attstr name="text" val="License(s):"/>
 			<attstr name="text-cat" val="Llicències:"/>
+			<attstr name="text-ru" val="Лицензии:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -188,6 +194,7 @@
 			<attnum name="y" val="200"/>
 			<attstr name="text" val="Revision:"/>
 			<attstr name="text-cat" val="Versió:"/>
+			<attstr name="text-ru" val="Версия:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -199,6 +206,7 @@
 			<attnum name="y" val="180"/>
 			<attstr name="text" val="Hash type:"/>
 			<attstr name="text-cat" val="Hash:"/>
+			<attstr name="text-ru" val="Тип хэша:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="180"/>
 			<attstr name="font" val="medium"/>
@@ -210,6 +218,7 @@
 			<attnum name="y" val="100"/>
 			<attstr name="text" val="Hash:"/>
 			<attstr name="text-cat" val="Hash:"/>
+			<attstr name="text-ru" val="Хэш:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="180"/>
 			<attstr name="font" val="medium"/>

@@ -35,6 +35,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Trying to connect to server ..."/>
+      <attstr name="text-ru" val="Пытаемся подключиться к серверу..."/>
       <attnum name="x" val="220"/>
       <attnum name="y" val="289"/>
       <attstr name="color" val="0xFFFFFF"/>

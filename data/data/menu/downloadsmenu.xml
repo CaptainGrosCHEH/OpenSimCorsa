@@ -11,94 +11,117 @@
 		<section name="unsupportedhashtype">
 			<attstr name="text" val="Unsupported hash type"/>
 			<attstr name="text-cat" val="Tipus de hash no suportat"/>
+			<attstr name="text-ru" val="Неподдерживаемый тип хэша"/>
 		</section>
 		<section name="failedhash">
 			<attstr name="text" val="Failed to calculate hash"/>
 			<attstr name="text-cat" val="No ha pogut calcular-se el hash"/>
+			<attstr name="text-ru" val="Не удалось вычислить хэш"/>
 		</section>
 		<section name="hashmismatch">
 			<attstr name="text" val="Hash mismatch"/>
 			<attstr name="text-cat" val="Els hashes no coincideixen"/>
+			<attstr name="text-ru" val="Несовпадение хэша"/>
 		</section>
 		<section name="missingcontenttype">
 			<attstr name="text" val="Missing Content-Type"/>
 			<attstr name="text-cat" val="No s'hi ha trobat el Content-Type"/>
+			<attstr name="text-ru" val="Отсутствует атрибут Content-Type"/>
 		</section>
 		<section name="expectedcontenttype">
 			<attstr name="text" val="Expected Content-Type"/>
 			<attstr name="text-cat" val="S'hi esperava el Content-Type"/>
+			<attstr name="text-ru" val="Ожидался Content-Type"/>
 		</section>
 		<section name="failedrm">
 			<attstr name="text" val="Failed to remove file"/>
 			<attstr name="text-cat" val="No s'ha pogut eliminar l'arxiu"/>
+			<attstr name="text-ru" val="Не удалось удалить файл"/>
 		</section>
 		<section name="failedrename">
 			<attstr name="text" val="Failed to rename directory"/>
 			<attstr name="text-cat" val="No s'ha pogut reanomenar el directori"/>
+			<attstr name="text-ru" val="Не удалось переименовать директорию"/>
 		</section>
 		<section name="failedrmdir">
 			<attstr name="text" val="Failed to remove directory"/>
 			<attstr name="text-cat" val="No s'ha pogut eliminar el directori"/>
+			<attstr name="text-ru" val="Не удалось удалить директорию"/>
 		</section>
 		<section name="failedrevision">
 			<attstr name="text" val="Failed to write revision"/>
 			<attstr name="text-cat" val="No s'hi ha pogut escriure'n la versió"/>
+			<attstr name="text-ru" val="Не удалось записать ревизию"/>
 		</section>
 		<section name="failedextract">
 			<attstr name="text" val="Failed to extract file"/>
 			<attstr name="text-cat" val="No s'ha pogut extreure l'arxiu"/>
+			<attstr name="text-ru" val="Не удалось извлечь файл"/>
 		</section>
 		<section name="failedranddir">
 			<attstr name="text" val="Failed to generate random directory name"/>
 			<attstr name="text-cat" val="No s'ha pogut generar el nom aleatori del directori"/>
+			<attstr name="text-ru" val="Не удалось сгенерировать случайное имя директории"/>
 		</section>
 		<section name="failedfetch">
 			<attstr name="text" val="Fetch failed"/>
 			<attstr name="text-cat" val="No s'ha pogut descarregar"/>
+			<attstr name="text-ru" val="Не удалось загрузить"/>
 		</section>
 		<section name="failedparse">
 			<attstr name="text" val="Failed to parse assets list"/>
 			<attstr name="text-cat" val="No s'ha pogut interpretar el llistat de continguts"/>
+			<attstr name="text-ru" val="Не удалось прочитать список ассетов"/>
 		</section>
 		<section name="failedresp">
 			<attstr name="text" val="Failed to retrieve response code"/>
 			<attstr name="text-cat" val="No se n'ha pogut extreure la URL efectiva"/>
+			<attstr name="text-ru" val="Не удалось получить код ответа"/>
 		</section>
 		<section name="failedurl">
 			<attstr name="text" val="Failed to retrieve effective URL"/>
 			<attstr name="text-cat" val="No se n'ha pogut extreure la URL efectiva"/>
+			<attstr name="text-ru" val="Не удалось получить действующий URL-адрес"/>
 		</section>
 		<section name="unexpectedhttp">
 			<attstr name="text" val="unexpected HTTP status"/>
 			<attstr name="text-cat" val="estat HTTP inesperat"/>
+			<attstr name="text-ru" val="Неожиданный статус HTTP"/>
 		</section>
 		<section name="alltypes">
 			<attstr name="text" val="All types"/>
 			<attstr name="text-cat" val="Tots els tipus"/>
+			<attstr name="text-ru" val="Все типы"/>
 		</section>
 		<section name="updates">
 			<attstr name="text" val="Updates"/>
 			<attstr name="text-cat" val="Novetats"/>
+			<attstr name="text-ru" val="Обновления"/>
 		</section>
 		<section name="selectfilter">
 			<attstr name="text" val="Choose a filter"/>
 			<attstr name="text-cat" val="Escolliu un filtre"/>
+			<attstr name="text-ru" val="Выберите фильтр"/>
 		</section>
 		<section name="allcategories">
 			<attstr name="text" val="All categories"/>
 			<attstr name="text-cat" val="Totes les categories"/>
+			<attstr name="text-ru" val="Все категории"/>
 		</section>
 		<section name="cars">
 			<attstr name="text" val="Cars"/>
 			<attstr name="text-cat" val="Cotxes"/>
+			<attstr name="text-ru" val="Автомобили"/>
 		</section>
 		<section name="tracks">
 			<attstr name="text" val="Tracks"/>
 			<attstr name="text-cat" val="Circuits"/>
+			<attstr name="text-ru" val="Трассы"/>
 		</section>
 		<section name="drivers">
 			<attstr name="text" val="Drivers"/>
 			<attstr name="text-cat" val="Pilots"/>
+			<attstr name="text-ru" val="Пилоты"/>
 		</section>
 	</section>
 	<section name="dynamic controls">
@@ -107,6 +130,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select filter mode"/>
 			<attstr name="tip-cat" val="Escolliu el contigut a filtrar"/>
+			<attstr name="tip-ru" val="Выберите режим фильтра"/>
 			<attnum name="x" val="175"/>
 			<attnum name="y" val="380"/>
 			<attnum name="width" val="140"/>
@@ -124,6 +148,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select category filter"/>
 			<attstr name="tip-cat" val="Escolliu la categoria a filtrar"/>
+			<attstr name="tip-ru" val="Выберите фильтр категорий"/>
 			<attnum name="x" val="395"/>
 			<attnum name="y" val="380"/>
 			<attnum name="width" val="220"/>
@@ -151,8 +176,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
 			<attstr name="text-cat" val="Tornar"/>
+			<attstr name="text-ru" val="Назад"/>
 			<attstr name="tip" val="Back to main menu"/>
 			<attstr name="tip-cat" val="Torneu al menú principal"/>
+			<attstr name="tip-ru" val="Вернуться в главное меню"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="150"/>
 			<attnum name="y" val="45"/>
@@ -174,8 +201,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Configure"/>
 			<attstr name="text-cat" val="Configurar"/>
+			<attstr name="text-ru" val="Настроить"/>
 			<attstr name="tip" val="Configure repositories"/>
 			<attstr name="tip-cat" val="Configureu els repositoris"/>
+			<attstr name="tip-ru" val="Настроить репозитории"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="260"/>
 			<attnum name="y" val="45"/>
@@ -197,8 +226,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Download all"/>
 			<attstr name="text-cat" val="Baixar tot"/>
+			<attstr name="text-ru" val="Загрузить все"/>
 			<attstr name="tip" val="Download all assets from the selected category"/>
 			<attstr name="tip-cat" val="Baixeu tot el contigut de la categoria seleccionada"/>
+			<attstr name="tip-ru" val="Загрузить все ассеты из выбранной категории"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="400"/>
 			<attnum name="y" val="45"/>
@@ -219,6 +250,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Next page"/>
 			<attstr name="tip-cat" val="Pàgina següent"/>
+			<attstr name="tip-ru" val="Следующая страница"/>
 			<attnum name="x" val="600"/>
 			<attnum name="y" val="118"/>
 			<attnum name="width" val="24"/>
@@ -232,6 +264,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Previous page"/>
 			<attstr name="tip-cat" val="Pàgina anterior"/>
+			<attstr name="tip-ru" val="Предыдущая страница"/>
 			<attnum name="x" val="600"/>
 			<attnum name="y" val="146"/>
 			<attnum name="width" val="24"/>
@@ -294,6 +327,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -307,6 +341,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -320,6 +355,7 @@
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -334,6 +370,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="24"/>
@@ -376,6 +413,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -389,6 +427,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -402,6 +441,7 @@
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -416,6 +456,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="24"/>
@@ -458,6 +499,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -471,6 +513,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -484,6 +527,7 @@
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -540,6 +584,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="168"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -553,6 +598,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="203"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -566,6 +612,7 @@
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="172"/>
@@ -580,6 +627,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="238"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="24"/>
@@ -622,6 +670,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -635,6 +684,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="30"/>
@@ -648,6 +698,7 @@
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
 			<attnum name="x" val="472"/>
@@ -662,6 +713,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="298"/>
 			<attnum name="width" val="24"/>
@@ -704,6 +756,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -717,6 +770,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="30"/>
@@ -729,6 +783,7 @@
 		<section name="thumbnail5progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
@@ -744,6 +799,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="223"/>
 			<attnum name="width" val="24"/>
@@ -786,6 +842,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -799,6 +856,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="30"/>
@@ -811,6 +869,7 @@
 		<section name="thumbnail6progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
@@ -826,6 +885,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="148"/>
 			<attnum name="width" val="24"/>
@@ -868,6 +928,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
 			<attnum name="x" val="468"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -881,6 +942,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
 			<attnum name="x" val="503"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="30"/>
@@ -893,6 +955,7 @@
 		<section name="thumbnail7progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="image" val="data/img/progressbar.png"/>
 			<attstr name="bg image" val="data/img/progressbar-bg.png"/>
@@ -908,6 +971,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
+			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
 			<attnum name="x" val="538"/>
 			<attnum name="y" val="72"/>
 			<attnum name="width" val="24"/>
@@ -935,6 +999,7 @@
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Download manager"/>
 			<attstr name="text-cat" val="Gestor de baixades"/>
+			<attstr name="text-ru" val="Менеджер загрузок"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>
@@ -953,6 +1018,7 @@
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Filter:"/>
 			<attstr name="text-cat" val="Filtrar:"/>
+			<attstr name="text-ru" val="Фильтр:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>
@@ -964,6 +1030,7 @@
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Category:"/>
 			<attstr name="text-cat" val="Categoria:"/>
+			<attstr name="text-ru" val="Категория:"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="width" val="200"/>
 			<attstr name="font" val="medium"/>

@@ -35,6 +35,7 @@
     <section name="FilesScrollList">
       <attstr name="type" val="scroll list"/>
       <attstr name="tip" val="List of available files"/>
+      <attstr name="tip-ru" val="Список доступных файлов"/>
       <attnum name="x" val="262"/>
       <attnum name="y" val="130"/>
       <attnum name="width" val="316"/>
@@ -58,7 +59,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -79,7 +82,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Load"/>
+      <attstr name="text-ru" val="Загрузить"/>
       <attstr name="tip" val="Load race, event or career from selected file"/>
+      <attstr name="tip-ru" val="Загрузить гонку, событие или карьеру из выбранного файла"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -100,7 +105,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
+      <attstr name="text-ru" val="Сохранить"/>
       <attstr name="tip" val="Save race, event or career to selected file"/>
+      <attstr name="tip-ru" val="Сохранить гонку, событие или карьеру в выбранный файл"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -134,6 +141,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Selection:"/>
+      <attstr name="text-ru" val="Выборка:"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="102"/>
       <attstr name="color" val="0xFFFFFF"/>

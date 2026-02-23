@@ -13,30 +13,37 @@
 		<section name="welcome">
 			<attstr name="text" val="Welcome"/>
 			<attstr name="text-cat" val="Benvinguts"/>
+			<attstr name="text-ru" val="Добро пожаловать"/>
 		</section>
 		<section name="apply">
 			<attstr name="text" val="Apply"/>
 			<attstr name="text-cat" val="Aplicar"/>
+			<attstr name="text-ru" val="Применить"/>
 		</section>
 		<section name="line1">
 			<attstr name="text" val="Welcome to Speed Dreams!"/>
 			<attstr name="text-cat" val="Benvinguts a l'Speed Dreams!"/>
+			<attstr name="text-ru" val="Добро пожаловать в Speed Dreams!"/>
 		</section>
 		<section name="line2">
 			<attstr name="text" val="Please select your language:"/>
 			<attstr name="text-cat" val="Si us plau, escolliu el vostre idioma:"/>
+			<attstr name="text-ru" val="Пожалуйста, выберите ваш язык:"/>
 		</section>
 		<section name="line3">
 			<attstr name="text" val="By default, Speed Dreams only includes 1 car and 1 track."/>
 			<attstr name="text-cat" val="Per defecte, l'Speed Dreams només inclou 1 cotxe i 1 pista."/>
+			<attstr name="text-ru" val="По умолчанию, Speed Dreams включает в себя 1 автомобиль и 1 трассу."/>
 		</section>
 		<section name="line4">
 			<attstr name="text" val="For more content, please visit the Downloads menu."/>
 			<attstr name="text-cat" val="Per a més contingut, si us plau entreu al menú Descàrregues."/>
+			<attstr name="text-ru" val="Чтобы получить больше контента, посетите раздел Загрузки."/>
 		</section>
 		<section name="line5">
 			<attstr name="text" val="Language can also be changed from Options->Language."/>
 			<attstr name="text-cat" val="L'idioma també pot canviar-se des d'Opcions->Idioma."/>
+			<attstr name="text-ru" val="Язык может быть также изменен в разделе Настройки->Язык."/>
 		</section>
 	</section>
 	<section name="dynamic controls">
@@ -110,6 +117,7 @@
             <attstr name="tip" val="Choose your language"/>
             <attstr name="tip-esp" val="Elija su idioma"/>
             <attstr name="tip-cat" val="Escolliu el vostre idioma"/>
+            <attstr name="tip-ru" val="Выберите язык"/>
             <attnum name="x" val="210"/>
             <attnum name="y" val="225"/>
             <attnum name="width" val="220"/>
@@ -126,9 +134,11 @@
 			<attstr name="text" val="Apply"/>
 			<attstr name="text-esp" val="Aplicar"/>
 			<attstr name="text-cat" val="Aplicar"/>
+			<attstr name="text-ru" val="Применить"/>
 			<attstr name="tip" val="Accept and save changes"/>
 			<attstr name="tip-esp" val="Aceptar y guardar cambios"/>
 			<attstr name="tip-cat" val="Accepteu i deseu els canvis"/>
+			<attstr name="tip-ru" val="Принять и сохранить изменения"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="500"/>
 			<attnum name="y" val="44"/>

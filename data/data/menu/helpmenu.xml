@@ -27,6 +27,7 @@
     <section name="keyName">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Key name"/>
+      <attstr name="tip-ru" val="Название кнопки"/>
       <attnum name="width" val="70"/>
       <attstr name="h align" val="right"/>
       <attstr name="font" val="small_c"/>
@@ -36,6 +37,7 @@
     <section name="keyDesc">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Key description"/>
+      <attstr name="tip-ru" val="Описание кнопки"/>
       <attstr name="h align" val="left"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -47,7 +49,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Return to previous menu"/>
+      <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="280"/>
       <attnum name="y" val="50"/>
@@ -68,6 +72,7 @@
     <section name="versionlabel">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Actual version of the game"/>
+      <attstr name="tip-ru" val="Актуальная версия игры"/>
       <attnum name="x" val="532"/>
       <attnum name="y" val="25"/>
       <attnum name="width" val="100"/>
@@ -92,6 +97,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Help screen"/>
+      <attstr name="text-ru" val="Справка"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>

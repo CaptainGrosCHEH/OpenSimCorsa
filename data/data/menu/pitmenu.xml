@@ -30,6 +30,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="322"/>
       <attstr name="text" val="Remaining laps:"/>
+      <attstr name="text-ru" val="Осталось кругов:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -39,6 +40,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="322"/>
       <attstr name="text" val="Remaining time:"/>
+      <attstr name="text-ru" val="Осталось времени:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -47,6 +49,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Remaining number of laps / time to race"/>
+      <attstr name="tip-ru" val="Оставшееся количество кругов / времени гонки"/>
       <attnum name="x" val="280"/>
       <attnum name="y" val="322"/>
       <attnum name="width" val="140"/>
@@ -58,6 +61,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="10"/>
       <attstr name="tip" val="Remaining fuel in the tank"/>
+      <attstr name="tip-ru" val="Остаток топлива в баке"/>
       <attnum name="x" val="350"/>
       <attnum name="y" val="290"/>
       <attnum name="width" val="70"/>
@@ -69,6 +73,7 @@
       <attstr name="type" val="edit box"/>
       <attnum name="max len" val="10"/>
       <attstr name="tip" val="Number of fuel litres to add to the tank"/>
+      <attstr name="tip-ru" val="Количество топлива для добавления в бак"/>
       <attnum name="x" val="340"/>
       <attnum name="y" val="254"/>
       <attnum name="width" val="90"/>
@@ -79,6 +84,7 @@
       <attstr name="type" val="edit box"/>
       <attnum name="max len" val="10"/>
       <attstr name="tip" val="Number of repair units to spend"/>
+      <attstr name="tip-ru" val="Исп. кол-во очков ремонта"/>
       <attnum name="x" val="340"/>
       <attnum name="y" val="222"/>
       <attnum name="width" val="90"/>
@@ -90,6 +96,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Stop and go"/>
       <attstr name="tip" val="Set off again right now, it was a Stop-and-go penalty"/>
+      <attstr name="tip-ru" val="Снова трогайтесь с места - ранее был штраф Stop-and-go"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="130"/>
       <attnum name="y" val="82"/>
@@ -110,7 +117,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Repair"/>
+      <attstr name="text-ru" val="Ремонт"/>
       <attstr name="tip" val="Repair or refuel your car, and then set off again"/>
+      <attstr name="tip-ru" val="Отремонтируйте или заправьте авто и продолжайте движение"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="435"/>
       <attnum name="y" val="82"/>
@@ -161,6 +170,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="290"/>
       <attstr name="text" val="Remaining fuel:"/>
+      <attstr name="text-ru" val="Осталось топлива:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -170,6 +180,7 @@
       <attnum name="x" val="435"/>
       <attnum name="y" val="258"/>
       <attstr name="text" val="litres"/>
+      <attstr name="text-ru" val="л"/>
       <attstr name="font" val="small_t"/>
     </section>
     <section name="6">
@@ -177,7 +188,9 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="258"/>
       <attstr name="text" val="Fuel amount:"/>
+      <attstr name="text-ru" val="Кол-во топлива:"/>
       <attstr name="tip" val="Number of fuel litres to add to the tank"/>
+      <attstr name="tip-ru" val="Количество литров топлива для добавления в бак"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -194,7 +207,9 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="226"/>
       <attstr name="text" val="Repair amount:"/>
+      <attstr name="text-ru" val="Объем ремонта:"/>
       <attstr name="tip" val="Number of repair units to spend"/>
+      <attstr name="tip-ru" val="Исп. кол-во очков ремонта"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>

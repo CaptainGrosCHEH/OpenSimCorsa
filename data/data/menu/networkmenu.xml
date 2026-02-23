@@ -29,7 +29,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Host online race"/>
+      <attstr name="text-ru" val="Создать онлайн-гонку"/>
       <attstr name="tip" val="Host and create an multiplayer online race (as a server)"/>
+      <attstr name="tip-ru" val="Создать онлайн-гонку для нескольких игроков (сервер)"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="290"/>
       <attnum name="width" val="320"/>
@@ -50,7 +52,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Join online race"/>
+      <attstr name="text-ru" val="Присоединиться к онлайн-гонке"/>
       <attstr name="tip" val="Join an multiplayer online race hosted by a remote server (as a client)"/>
+      <attstr name="tip-ru" val="Присоединиться к онлайн-гонке на удаленном сервере"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="258"/>
@@ -71,7 +75,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Return to previous menu"/>
+      <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="226"/>

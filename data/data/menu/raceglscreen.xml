@@ -58,6 +58,7 @@
     <section name="pause">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Game Paused"/>
+      <attstr name="text-ru" val="Пауза"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="250"/>
       <attnum name="width" val="600"/>

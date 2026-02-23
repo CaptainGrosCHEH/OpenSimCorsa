@@ -274,6 +274,7 @@
       <attstr name="type" val="check box"/>
       <attstr name="text" val="Ready to race"/>
       <attstr name="tip" val="Check to warn everyone you are ready for the race"/>
+      <attstr name="tip-ru" val="Отметьте, чтобы уведомить всех о готовности к гонке"/>
       <attnum name="x" val="470"/>
       <attnum name="y" val="92"/>
       <attnum name="image width" val="24"/>
@@ -285,7 +286,9 @@
     <section name="cancel">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel the race"/>
+      <attstr name="tip-ru" val="Отменить гонку"/>
       <attstr name="show box" val="no"/>
       <attnum name="x" val="50"/>
       <attnum name="y" val="44"/>
@@ -305,7 +308,9 @@
     <section name="networkhostsettings">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Config Host"/>
+      <attstr name="text-ru" val="Настр. хоста"/>
       <attstr name="tip" val="Configure the race server"/>
+      <attstr name="tip-ru" val="Настроить гоночный сервер"/>
       <attstr name="show box" val="no"/>
       <attnum name="x" val="180"/>
       <attnum name="y" val="44"/>
@@ -325,7 +330,9 @@
     <section name="racesetup">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Config Race"/>
+      <attstr name="text-ru" val="Настр. гонку"/>
       <attstr name="tip" val="Configure the race"/>
+      <attstr name="tip-ru" val="Настроить гонку"/>
       <attstr name="show box" val="no"/>
       <attnum name="x" val="345"/>
       <attnum name="y" val="44"/>
@@ -345,7 +352,9 @@
     <section name="start race">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Force Start"/>
+      <attstr name="text-ru" val="Принуд. старт"/>
       <attstr name="tip" val="Start the race"/>
+      <attstr name="tip-ru" val="Начать гонку"/>
       <attstr name="show box" val="no"/>
       <attnum name="x" val="510"/>
       <attnum name="y" val="44"/>
@@ -379,6 +388,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Class:"/>
+      <attstr name="text-ru" val="Класс авто:"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="420"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -387,6 +397,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps:"/>
+      <attstr name="text-ru" val="Круги:"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="420"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -395,6 +406,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver:"/>
+      <attstr name="text-ru" val="Пилот:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="390"/>
@@ -404,6 +416,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car:"/>
+      <attstr name="text-ru" val="Авто:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="390"/>

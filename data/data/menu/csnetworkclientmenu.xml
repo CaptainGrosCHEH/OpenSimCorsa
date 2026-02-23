@@ -28,6 +28,7 @@
     <section name="IPAddrEdit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="IP address of the server to connect to"/>
+      <attstr name="tip-ru" val="IP-адрес сервера для подключения"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="319"/>
       <attnum name="max len" val="16"/>
@@ -37,6 +38,7 @@
     <section name="PortEdit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Server port to connect to"/>
+      <attstr name="tip-ru" val="Порт сервера для подключения"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="289"/>
       <attnum name="max len" val="16"/>
@@ -47,7 +49,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Connect"/>
+      <attstr name="text-ru" val="Подключиться"/>
       <attstr name="tip" val="Connect to the specified server"/>
+      <attstr name="tip-ru" val="Подключиться к указанному серверу"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="435"/>
       <attnum name="y" val="82"/>
@@ -69,7 +73,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
+      <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору соперников"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="278"/>
       <attnum name="y" val="44"/>
@@ -91,7 +97,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-ru" val="Далее"/>
       <attstr name="tip" val="Apply changes and prepare for the race"/>
+      <attstr name="tip-ru" val="Применить изменения и готовиться к гонке"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="435"/>
       <attnum name="y" val="44"/>
@@ -140,6 +148,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Server IP Address:"/>
+      <attstr name="text-ru" val="IP-адрес сервера:"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="319"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -150,6 +159,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Server Port:"/>
+      <attstr name="text-ru" val="Порт сервера:"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="289"/>
       <attstr name="color" val="0xFFFFFF"/>

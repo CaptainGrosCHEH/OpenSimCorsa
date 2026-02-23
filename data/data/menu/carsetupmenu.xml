@@ -56,18 +56,22 @@
     <section name="min">
       <attstr name="text" val="Min"/>
       <attstr name="text-cat" val="Mín"/>
+      <attstr name="text-ru" val="Мин"/>
     </section>
     <section name="max">
       <attstr name="text" val="Max"/>
       <attstr name="text-cat" val="Màx"/>
+      <attstr name="text-ru" val="Макс"/>
     </section>
     <section name="default">
       <attstr name="text" val="Default"/>
       <attstr name="text-cat" val="Defecte"/>
+      <attstr name="text-ru" val="По умолч."/>
     </section>
     <section name="carsetup">
       <attstr name="text" val="Car setup for %s"/>
       <attstr name="text-cat" val="Adjust del vehicle %s"/>
+      <attstr name="text-ru" val="Настройки для %s"/>
     </section>
   </section>
   <section name="dynamic controls">
@@ -170,6 +174,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="342"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -258,6 +263,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="318"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -346,6 +352,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="295"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -434,6 +441,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="272"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -522,6 +530,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="249"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -610,6 +619,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="226"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -698,6 +708,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="203"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -786,6 +797,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="180"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -874,6 +886,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="157"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -962,6 +975,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="134"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -1050,6 +1064,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="111"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -1138,6 +1153,7 @@
       <attnum name="x" val="415"/>
       <attnum name="y" val="88"/>
       <attstr name="text" val="Min: XXXXXXXX  Default: XXXXXXXX  Max: XXXXXXXX"/>
+      <attstr name="text-ru" val="Мин.: XXXXXXXX  По умолч.: XXXXXXXX  Макс.: XXXXXXXX"/>
       <attstr name="h align" val="left"/>
       <attnum name="width" val="275"/>
       <attstr name="font" val="small_t"/>
@@ -1149,8 +1165,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Previous"/>
       <attstr name="text-cat" val="Anterior"/>
+      <attstr name="text-ru" val="Пред."/>
       <attstr name="tip" val="Previous setup page"/>
       <attstr name="tip-cat" val="Anterior pàgina d'ajustos"/>
+      <attstr name="tip-ru" val="Предыдущая страница настроек"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="100"/>
       <attnum name="y" val="44"/>
@@ -1172,8 +1190,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
       <attstr name="text-cat" val="Cancel·lar"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -1195,8 +1215,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Reset"/>
       <attstr name="text-cat" val="Reiniciar"/>
+      <attstr name="text-ru" val="Сбросить"/>
       <attstr name="tip" val="Reset to default"/>
       <attstr name="tip-cat" val="Torneu als valors per defecte"/>
+      <attstr name="tip-ru" val="Сбросить к значениям по умолчанию"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="44"/>
@@ -1218,8 +1240,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
       <attstr name="text-cat" val="Aplicar"/>
+      <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes"/>
       <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
+      <attstr name="tip-ru" val="Принять и сохранить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -1241,8 +1265,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
       <attstr name="text-cat" val="Següent"/>
+      <attstr name="text-ru" val="След."/>
       <attstr name="tip" val="Next setup page"/>
       <attstr name="tip-cat" val="Pròxima pàgina d'ajustos"/>
+      <attstr name="tip-ru" val="Следующая страница настроек"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="44"/>

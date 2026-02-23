@@ -274,7 +274,9 @@
     <section name="playerreadycheckbox">
       <attstr name="type" val="check box"/>
       <attstr name="text" val="Ready to race"/>
+      <attstr name="text-ru" val="Готов к гонке"/>
       <attstr name="tip" val="Check to warn everyone you are ready for the race"/>
+      <attstr name="tip-ru" val="Отметьте, чтобы уведомить всех о готовности к гонке"/>
       <attnum name="x" val="440"/>
       <attnum name="y" val="40"/>
       <attnum name="image width" val="24"/>
@@ -286,7 +288,9 @@
     <section name="disconnect">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Disconnect"/>
+      <attstr name="text-ru" val="Отключиться"/>
       <attstr name="tip" val="Disconnect from the race"/>
+      <attstr name="tip-ru" val="Отключиться от гонки"/>
       <attnum name="x" val="50"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
@@ -300,7 +304,9 @@
     <section name="garage">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Garage"/>
+      <attstr name="text-ru" val="Гараж"/>
       <attstr name="tip" val="Configure your car"/>
+      <attstr name="tip-ru" val="Настройте ваш автомобиль"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
@@ -314,7 +320,9 @@
     <section name="start race">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Start"/>
+      <attstr name="text-ru" val="Начать"/>
       <attstr name="tip" val="Start the race"/>
+      <attstr name="tip-ru" val="Начать гонку"/>
       <attnum name="x" val="526"/>
       <attnum name="y" val="40"/>
       <attstr name="h align" val="center"/>
@@ -342,6 +350,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Class:"/>
+      <attstr name="text-ru" val="Класс авто:"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="425"/>
       <attstr name="color" val="0x000000"/>
@@ -350,6 +359,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps:"/>
+      <attstr name="text-ru" val="Круги:"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="450"/>
       <attstr name="color" val="0x000000"/>
@@ -358,6 +368,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Track:"/>
+      <attstr name="text-ru" val="Трасса:"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="450"/>
       <attstr name="color" val="0x000000"/>
@@ -366,6 +377,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
+      <attstr name="text-ru" val="Пилот"/>
       <attstr name="font" val="small"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="400"/>
@@ -375,6 +387,7 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
+      <attstr name="text-ru" val="Авто"/>
       <attstr name="font" val="small"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="400"/>
