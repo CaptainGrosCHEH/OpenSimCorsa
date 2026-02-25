@@ -31,7 +31,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="130"/>
       <attnum name="y" val="44"/>
@@ -52,7 +54,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Reset"/>
+      <attstr name="text-ru" val="Сбросить"/>
       <attstr name="tip" val="Restart calibration procedure"/>
+      <attstr name="tip-ru" val="Перезапустить процедуру калибровки"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="288"/>
       <attnum name="y" val="44"/>
@@ -73,7 +77,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-ru" val="След."/>
       <attstr name="tip" val="Proceed to the next calibration page"/>
+      <attstr name="tip-ru" val="Перейти к следующей странице калибровки"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="460"/>
       <attnum name="y" val="44"/>
@@ -94,7 +100,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Done"/>
+      <attstr name="text-ru" val="Выполнено"/>
       <attstr name="tip" val="Done, return to control config"/>
+      <attstr name="tip-ru" val="Выполнено, вернуться к настройке управления"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="460"/>
       <attnum name="y" val="44"/>
@@ -128,6 +136,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Mouse configuration"/>
+      <attstr name="text-ru" val="Настройки мыши"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>

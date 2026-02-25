@@ -39,8 +39,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Players"/>
       <attstr name="text-cat" val="Jugadors"/>
+      <attstr name="text-ru" val="Игроки"/>
       <attstr name="tip" val="Configure players and their controls"/>
       <attstr name="tip-cat" val="Configureu els jugadors i els seus controls"/>
+      <attstr name="tip-ru" val="Настройте игроков и их управление"/>
       <attnum name="x" val="150"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -61,8 +63,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Configure"/>
       <attstr name="text-cat" val="Configurar"/>
+      <attstr name="text-ru" val="Настроить"/>
       <attstr name="tip" val="Configure the race: opponents, laps, weather and cars"/>
       <attstr name="tip-cat" val="Configureu la cursa: rivals, voltes, clima i cotxes"/>
+      <attstr name="tip-ru" val="Настройте гонку: оппонентов, круги, погоду и автомобили"/>
       <attnum name="x" val="250"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -83,8 +87,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
       <attstr name="text-cat" val="Desar"/>
+      <attstr name="text-ru" val="Сохр."/>
       <attstr name="tip" val="Save the configured race, event or career"/>
       <attstr name="tip-cat" val="Deseu la configuració de la cursa, event o carrera"/>
+      <attstr name="tip-ru" val="Сохранить настроенную гонку, событие или карьеру"/>
       <attnum name="x" val="350"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -105,8 +111,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Load"/>
       <attstr name="text-cat" val="Obrir"/>
+      <attstr name="text-ru" val="Загр."/>
       <attstr name="tip" val="Load a previously saved race, event or career"/>
       <attstr name="tip-cat" val="Obriu una cursa, event o carrera prèviament salvats"/>
+      <attstr name="tip-ru" val="Загрузить гонку, событие или карьеру"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -128,8 +136,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Load"/>
       <attstr name="text-cat" val="Obrir"/>
+      <attstr name="text-ru" val="Загр."/>
       <attstr name="tip" val="Load a previously interrupted race, event or career from the results file"/>
       <attstr name="tip-cat" val="Obriu una cursa, event o carrera prèviament interromputs des d'un arxiu de resultats"/>
+      <attstr name="tip-ru" val="Загрузить прерванную гонку, событие или карьеру"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -150,8 +160,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Resume"/>
       <attstr name="text-cat" val="Continuar"/>
+      <attstr name="text-ru" val="Продолж."/>
       <attstr name="tip" val="Resume the loaded race for the current race, event or career"/>
       <attstr name="tip-cat" val="Continueu la cursa, event o carrera oberts"/>
+      <attstr name="tip-ru" val="Продолжить загруженную гонку для текущей гонки, события или карьеры"/>
       <attnum name="x" val="650"/>
       <attnum name="y" val="88"/>
       <attnum name="width" val="80"/>
@@ -172,8 +184,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
       <attstr name="text-cat" val="Tornar"/>
+      <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Return to Racing Mode menu"/>
       <attstr name="tip-cat" val="Torneu al menú de selecció de mode de cursa"/>
+      <attstr name="tip-ru" val="Вернуться в меню выбора режима гонки"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -195,8 +209,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Start"/>
       <attstr name="text-cat" val="Començar"/>
+      <attstr name="text-ru" val="Начать"/>
       <attstr name="tip" val="Start a brand new race"/>
       <attstr name="tip-cat" val="Comenceu una nova cursa"/>
+      <attstr name="tip-ru" val="Начать новую гонку"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
       <attnum name="width" val="80"/>

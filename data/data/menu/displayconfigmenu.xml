@@ -22,6 +22,7 @@
       <attnum name="max len" val="15"/>
       <attstr name="tip" val="Select full-screen, windowed or resizable display mode"/>
       <attstr name="tip-cat" val="Mostreu a pantalla completa, com a finestra o finestra reajustable"/>
+      <attstr name="tip-ru" val="Выберите режим отображения: полноэкранный, оконный или с изменением размера окна"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="348"/>
       <attnum name="width" val="220"/>
@@ -39,6 +40,7 @@
       <attnum name="max len" val="11"/>
       <attstr name="tip" val="Select your screen / window size (width x height, in pixels)"/>
       <attstr name="tip-cat" val="Escolliu la vostra mida de pantalla (amplada x alçada, en píxels)"/>
+      <attstr name="tip-ru" val="Выберите размер экрана/окна (ширина x высота, в пикселях)"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="318"/>
       <attnum name="width" val="220"/>
@@ -56,6 +58,7 @@
       <attnum name="max len" val="10"/>
       <attstr name="tip" val="Select your monitor aspect ratio, used for camera FOV"/>
       <attstr name="tip-cat" val="Escolliu el vostre ràtio d'aspecte, utilitzat per al FOV de la càmera"/>
+      <attstr name="tip-ru" val="Выберите соотношение сторон экрана, используемое для поля зрения (FOV) камеры"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="288"/>
       <attnum name="width" val="220"/>
@@ -73,6 +76,7 @@
       <attnum name="max len" val="10"/>
       <attstr name="tip" val="Select the Display for the Menu"/>
       <attstr name="tip-cat" val="Escolliu la pantalla per al menú"/>
+      <attstr name="tip-ru" val="Выберите экран для меню"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="258"/>
       <attnum name="width" val="220"/>
@@ -90,6 +94,7 @@
       <attnum name="max len" val="10"/>
       <attstr name="tip" val="Span display over split screens (for multi-monitor setups)"/>
       <attstr name="tip-cat" val="Expandeix la visualització a través de múltiples pantalles"/>
+      <attstr name="tip-ru" val="Растянуть отображение на разделенные экраны (для нескольких мониторов)"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="198"/>
       <attnum name="width" val="220"/>
@@ -107,6 +112,7 @@
       <attnum name="max len" val="16"/>
       <attstr name="tip" val="Set relative width of bezel (%)"/>
       <attstr name="tip-cat" val="Ajusteu l'amplada relativa del bisell (%)"/>
+      <attstr name="tip-ru" val="Установить относительную ширину рамки (%)"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="168"/>
       <attnum name="width" val="165"/>
@@ -116,8 +122,9 @@
     <section name="screendistedit">
       <attstr name="type" val="edit box"/>
       <attnum name="max len" val="16"/>
-      <attstr name="tip" val="Set relative width of bezel (%)"/>
+      <attstr name="tip" val="Adjust the visibility distance"/>
       <attstr name="tip-cat" val="Ajusteu la distància de visualització"/>
+      <attstr name="tip-ru" val="Установить дистанцию отображения"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="138"/>
       <attnum name="width" val="165"/>
@@ -127,8 +134,9 @@
     <section name="arcratioedit">
       <attstr name="type" val="edit box"/>
       <attnum name="max len" val="16"/>
-      <attstr name="tip" val="Set the ratio between driver postion and monitor arc"/>
+      <attstr name="tip" val="Set the ratio between driver position and monitor arc"/>
       <attstr name="tip-cat" val="Ajusteu el ràtio entre la posició del conductor i l'arc de la pantalla"/>
+      <attstr name="tip-ru" val="Установить отношение между положением пилота и изгибом монитора"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="108"/>
       <attnum name="width" val="165"/>
@@ -141,6 +149,7 @@
 		<attnum name="max len" val="4"/>
 		<attstr name="tip" val="Select your max. refresh rate"/>
 		<attstr name="tip-cat" val="Escolliu la màxima freqüència de refresc"/>
+		<attstr name="tip-ru" val="Выберите максимальную частоту обновления"/>
 		<attnum name="x" val="270"/>
 		<attnum name="y" val="228"/>
 		<attnum name="width" val="220"/>
@@ -156,8 +165,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
       <attstr name="text-cat" val="Cancel·lar"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-cat" val="Cancel·lar canvis"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -179,8 +190,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
       <attstr name="text-cat" val="Aplicar"/>
+      <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes (and restart the game)"/>
       <attstr name="tip-cat" val="Apliqueu i deseu els canvis (requereix reiniciar el videojoc)"/>
+      <attstr name="tip-ru" val="Принять и сохранить изменения (и перезагрузить игру)"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -215,6 +228,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Display configuration"/>
       <attstr name="text-cat" val="Configuració de la pantalla"/>
+      <attstr name="text-ru" val="Настройки экрана"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -308,6 +322,7 @@
       <attnum name="y" val="352"/>
       <attstr name="text" val="Display mode:"/>
       <attstr name="text-cat" val="Mode de visualització:"/>
+      <attstr name="text-ru" val="Режим отображения:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -319,6 +334,7 @@
       <attnum name="y" val="322"/>
       <attstr name="text" val="Screen / window size:"/>
       <attstr name="text-cat" val="Mida de la finestra:"/>
+      <attstr name="text-ru" val="Размер экрана/окна:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -330,8 +346,10 @@
       <attnum name="y" val="292"/>
       <attstr name="text" val="Monitor Type:"/>
       <attstr name="text-cat" val="Relació d'aspecte:"/>
+      <attstr name="text-ru" val="Тип монитора:"/>
       <attstr name="tip" val="Select the aspect ratio of the screen"/>
       <attstr name="tip-cat" val="Escolliu la relació d'aspecte de la vostra pantalla"/>
+      <attstr name="tip-ru" val="Выберите соотношение сторон экрана"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -343,8 +361,10 @@
       <attnum name="y" val="202"/>
       <attstr name="text" val="Span Split Screens:"/>
       <attstr name="text-cat" val="Expandir a diverses pantalles:"/>
+      <attstr name="text-ru" val="Растянуть на неск. экранов:"/>
       <attstr name="tip" val="Spans a single view across multiple splits"/>
       <attstr name="tip-cat" val="Expandiu una vista simple a través de múltiples pantalles"/>
+      <attstr name="tip-ru" val="Растягивает вид на несколько экранов"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -356,8 +376,10 @@
       <attnum name="y" val="172"/>
       <attstr name="text" val="Bezel Compensation:"/>
       <attstr name="text-cat" val="Compensació del bisell:"/>
+      <attstr name="text-ru" val="Компенсация рамок:"/>
       <attstr name="tip" val="Set amount of bezel compensation (%)"/>
       <attstr name="tip-cat" val="Ajusteu la quantitat de compensació del bisell (%)"/>
+      <attstr name="tip-ru" val="Установите размер компенсации рамок (%)"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -369,8 +391,10 @@
       <attnum name="y" val="142"/>
       <attstr name="text" val="Screen Distance:"/>
       <attstr name="text-cat" val="Distància de pantalla:"/>
+      <attstr name="text-ru" val="Расстояние до экрана:"/>
       <attstr name="tip" val="Distance between user and primary screen"/>
       <attstr name="tip-cat" val="Ajusteu la distància entre l'usuari i la pantalla principal"/>
+      <attstr name="tip-ru" val="Расстояние между пользователем и главным экраном"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -382,8 +406,10 @@
       <attnum name="y" val="112"/>
       <attstr name="text" val="Arc Ratio:"/>
       <attstr name="text-cat" val="Ràtio de l'arc:"/>
+      <attstr name="text-ru" val="Отношение изгиба:"/>
       <attstr name="tip" val="Set the ratio between driver postion and monitor arc"/>
       <attstr name="tip-cat" val="Ajusteu el ràtio entre la posició del conductor i l'arc del monitor"/>
+      <attstr name="tip-ru" val="Установить отношение между положением пилота и изгибом монитора"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -395,6 +421,7 @@
       <attnum name="y" val="262"/>
       <attstr name="text" val="Startup Display:"/>
       <attstr name="text-cat" val="Pantalla d'inici:"/>
+      <attstr name="text-ru" val="Экран запуска:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>
@@ -406,8 +433,10 @@
       <attnum name="y" val="234"/>
       <attstr name="text" val="Maximum frame rate:"/>
       <attstr name="text-cat" val="Màxima freq. refresc:"/>
+      <attstr name="text-ru" val="Макс. частота обновления:"/>
       <attstr name="tip" val="Sets the maximum frame rate to reduce system load"/>
       <attstr name="tip-cat" val="Escolliu la màxima freqüència de refresc per reduir la càrrega del sistema"/>
+      <attstr name="tip-ru" val="Выбор максимальной частоты обновления для снижения нагрузки на систему"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>

@@ -13,8 +13,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
 			<attstr name="text-cat" val="Tornar"/>
+			<attstr name="text-ru" val="Назад"/>
 			<attstr name="tip" val="Go back to previous menu"/>
 			<attstr name="tip-cat" val="Torneu al menú anterior"/>
+			<attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="500"/>
 			<attnum name="y" val="44"/>
@@ -57,6 +59,7 @@
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Osggraph engine information"/>
 			<attstr name="text-cat" val="Informació del motor gràfic Osggraph"/>
+			<attstr name="text-ru" val="Информация о движке Osggraph"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>

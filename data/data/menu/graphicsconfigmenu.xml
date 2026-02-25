@@ -11,62 +11,77 @@
 		<section name="unsupported">
 			<attstr name="text" val="Unsupported"/>
 			<attstr name="text-cat" val="No suportat"/>
+			<attstr name="text-ru" val="Не поддерживается"/>
 		</section>
 		<section name="off">
 			<attstr name="text" val="Off"/>
 			<attstr name="text-cat" val="Deshabilitat"/>
+			<attstr name="text-ru" val="Выкл"/>
 		</section>
 		<section name="on">
 			<attstr name="text" val="On"/>
 			<attstr name="text-cat" val="Habilitat"/>
+			<attstr name="text-ru" val="Вкл"/>
 		</section>
 		<section name="none">
 			<attstr name="text" val="None"/>
 			<attstr name="text-cat" val="Cap"/>
+			<attstr name="text-ru" val="Отсутствует"/>
 		</section>
 		<section name="balanced">
 			<attstr name="text" val="Balanced"/>
 			<attstr name="text-cat" val="Equilibrat"/>
+			<attstr name="text-ru" val="Сбалансированные"/>
 		</section>
 		<section name="custom">
 			<attstr name="text" val="Custom"/>
 			<attstr name="text-cat" val="Personalitzat"/>
+			<attstr name="text-ru" val="Пользовательские"/>
 		</section>
 		<section name="low">
 			<attstr name="text" val="Low"/>
 			<attstr name="text-cat" val="Baix"/>
+			<attstr name="text-ru" val="Низкие"/>
 		</section>
 		<section name="mid">
 			<attstr name="text" val="Mid"/>
 			<attstr name="text-cat" val="Mig"/>
+			<attstr name="text-ru" val="Средние"/>
 		</section>
 		<section name="high">
 			<attstr name="text" val="High"/>
 			<attstr name="text-cat" val="Alt"/>
+			<attstr name="text-ru" val="Высокие"/>
 		</section>
 		<section name="bilinear">
 			<attstr name="text" val="Bilinear"/>
 			<attstr name="text-cat" val="Bilineal"/>
+			<attstr name="text-ru" val="Билинейный"/>
 		</section>
 		<section name="trilinear">
 			<attstr name="text" val="Trilinear"/>
 			<attstr name="text-cat" val="Trilineal"/>
+			<attstr name="text-ru" val="Трехлинейный"/>
 		</section>
 		<section name="ssggraph">
 			<attstr name="text" val="Ssggraph (lightweight)"/>
 			<attstr name="text-cat" val="Ssggraph (lleuger)"/>
+			<attstr name="text-ru" val="Ssggraph (легковесный)"/>
 		</section>
 		<section name="osggraph">
 			<attstr name="text" val="Osggraph (modern)"/>
 			<attstr name="text-cat" val="Osggraph (modern)"/>
+			<attstr name="text-ru" val="Osggraph (современный)"/>
 		</section>
 		<section name="carsonly">
 			<attstr name="text" val="Cars only"/>
 			<attstr name="text-cat" val="Només cotxes"/>
+			<attstr name="text-ru" val="Только авто"/>
 		</section>
 		<section name="carstrack">
 			<attstr name="text" val="Cars + track (unstable)"/>
 			<attstr name="text-cat" val="Cotxes i circuit (inestable)"/>
+			<attstr name="text-ru" val="Авто и трасса (нестабильно)"/>
 		</section>
 	</section>
 	<section name="dynamic controls">
@@ -76,6 +91,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select graphics preset level"/>
 			<attstr name="tip-cat" val="Escolliu el nivell predeterminat de gràfics"/>
+			<attstr name="tip-ru" val="Выберите пресет уровня графики"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="350"/>
 			<attnum name="width" val="240"/>
@@ -93,6 +109,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select graphics engine"/>
 			<attstr name="tip-cat" val="Escolliu el motor gràfic"/>
+			<attstr name="tip-ru" val="Выберите графический движок"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="320"/>
 			<attnum name="width" val="240"/>
@@ -109,6 +126,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected graphics engine"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el motor gràfic seleccionat"/>
+			<attstr name="tip-ru" val="Показать больше информации о выбранном графическом движке"/>
 			<attnum name="x" val="510"/>
 			<attnum name="y" val="322"/>
 			<attnum name="width" val="30"/>
@@ -123,6 +141,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select antialiasing multiplier"/>
 			<attstr name="tip-cat" val="Escolliu el multiplicador de l'antialiàsing"/>
+			<attstr name="tip-ru" val="Выберите мультипликатор сглаживания"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="290"/>
 			<attnum name="width" val="240"/>
@@ -148,8 +167,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Cancel"/>
 			<attstr name="text-cat" val="Cancel·lar"/>
+			<attstr name="text-ru" val="Отменить"/>
 			<attstr name="tip" val="Cancel changes"/>
 			<attstr name="tip-cat" val="Cancel·leu els canvis"/>
+			<attstr name="tip-ru" val="Отменить изменения"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="400"/>
 			<attnum name="y" val="44"/>
@@ -171,8 +192,10 @@
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Apply"/>
 			<attstr name="text-cat" val="Aplicar"/>
+			<attstr name="text-ru" val="Применить"/>
 			<attstr name="tip" val="Accept and save changes"/>
 			<attstr name="tip-cat" val="Accepteu i deseu els canvis"/>
+			<attstr name="tip-ru" val="Принять и сохранить изменения"/>
 			<attstr name="h align" val="left"/>
 			<attnum name="x" val="500"/>
 			<attnum name="y" val="44"/>
@@ -195,6 +218,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Set rendering distance. Lower values give better performance."/>
 			<attstr name="tip-cat" val="Determineu la distància de visualització. Els valors més baixos proporcionen millor rendiment."/>
+			<attstr name="tip-ru" val="Установить дистанцию рендеринга. Чем ниже значение, тем выше производительность."/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="200"/>
 			<attnum name="width" val="240"/>
@@ -213,8 +237,10 @@
 			<attnum name="y" val="202"/>
 			<attstr name="text" val="Visibility:"/>
 			<attstr name="text-cat" val="Visibilitat:"/>
+			<attstr name="text-ru" val="Видимость:"/>
 			<attstr name="tip" val="Set rendering distance. Lower values give better performance."/>
 			<attstr name="tip-cat" val="Determineu la distància de visualització. Els valors més baixos proporcionen millor rendiment."/>
+			<attstr name="tip-ru" val="Установить дистанцию рендеринга. Чем ниже значение, тем выше производительность."/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -225,6 +251,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Set anisotropic filter quality. Higher values make far textures look sharper."/>
 			<attstr name="tip-cat" val="Determineu el filtre anisotròpic. Amb valors més alts, les textures llunyanes es veuran més nítides."/>
+			<attstr name="tip-ru" val="Установить качество анизотропного фильтра. Высокие значения делают отдаленные текстуры более резкими."/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="260"/>
 			<attnum name="width" val="240"/>
@@ -242,6 +269,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Set maximum texture size. Higher values mean higher quality textures."/>
 			<attstr name="tip-cat" val="Determineu la mida màxima de les textures. Els valors més alts suposen millor qualitat."/>
+			<attstr name="tip-ru" val="Установить максимальный размер текстуры. Более высокие значения означают повышенное качество текстур."/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="170"/>
 			<attnum name="width" val="240"/>
@@ -260,8 +288,10 @@
 			<attnum name="y" val="172"/>
 			<attstr name="text" val="Maximum texture size:"/>
 			<attstr name="text-cat" val="Mida màxima textures:"/>
+			<attstr name="text-ru" val="Макс. размер текстуры:"/>
 			<attstr name="tip" val="Set maximum texture size. Lower values will result in stretched textures, with smaller memory footprint."/>
 			<attstr name="tip-cat" val="Determineu la mida màxima de les textures. Els valors més baixos resulten en textures estirades, però amb menor consum de memòria gràfica."/>
+			<attstr name="tip-ru" val="Установить максимальный размер текстуры. Низкие значения приводят к растянутым текстурам и меньшему использованию памяти."/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -272,6 +302,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Enable realistic sky dome. Required for day-night cycles."/>
 			<attstr name="tip-cat" val="Habiliteu el cel realista. Requerit per habilitar els cicles dia-nit."/>
+			<attstr name="tip-ru" val="Включить реалистичный небесный купол. Необходим для смены времени суток."/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="230"/>
 			<attnum name="width" val="240"/>
@@ -290,8 +321,10 @@
 			<attnum name="y" val="232"/>
 			<attstr name="text" val="Dynamic sky dome:"/>
 			<attstr name="text-cat" val="Cel dinàmic:"/>
+			<attstr name="text-ru" val="Динамичное небо:"/>
 			<attstr name="tip" val="Enable realistic sky dome. Required for day-night cycles."/>
 			<attstr name="tip-cat" val="Habiliteu el cel realista. Requerit per habilitar els cicles dia-nit."/>
+			<attstr name="tip-ru" val="Включить реалистичный небесный купол. Необходим для смены времени суток."/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -302,6 +335,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Enable compression texture to reduce graphics memory usage if the file format supports it"/>
 			<attstr name="tip-cat" val="Habiliteu la compressió de textures per reduir l'ús de memòria gràfica si el format ho suporta"/>
+			<attstr name="tip-ru" val="Включить сжатие текстур для снижения расхода графической памяти, если формат файла поддерживает сжатие"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="140"/>
 			<attnum name="width" val="240"/>
@@ -328,8 +362,10 @@
 			<attnum name="y" val="142"/>
 			<attstr name="text" val="Texture compresion:"/>
 			<attstr name="text-cat" val="Compressió de textures:"/>
+			<attstr name="text-ru" val="Сжатие текстур:"/>
 			<attstr name="tip" val="Enable compression texture to reduce graphics memory usage if the file format supports it"/>
 			<attstr name="tip-cat" val="Habiliteu la compressió de textures per reduir l'ús de memòria gràfica si el format ho suporta"/>
+			<attstr name="tip-ru" val="Включить сжатие текстур для снижения расхода графической памяти, если формат файла поддерживает сжатие"/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -340,6 +376,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Enable multitexturing. Required for some effects, such as track shadows."/>
 			<attstr name="tip-cat" val="Habiliteu el multi-texturat. Requerit per a alguns efectes, com les ombres a pista."/>
+			<attstr name="tip-ru" val="Включить мультитекстурирование. Необходимо для некоторых эффектов, например, теней трассы."/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="110"/>
 			<attnum name="width" val="240"/>
@@ -366,8 +403,10 @@
 			<attnum name="y" val="112"/>
 			<attstr name="text" val="Multitexturing:"/>
 			<attstr name="text-cat" val="Multi-texturat:"/>
+			<attstr name="text-ru" val="Мультитекстурирование:"/>
 			<attstr name="tip" val="Enable multitexturing."/>
 			<attstr name="tip-cat" val=""/>
+			<attstr name="tip-ru" val="Включить мультитекстурирование"/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -379,6 +418,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Set dynamic shadow quality"/>
 			<attstr name="tip-cat" val="Determineu la qualitat de les ombres dinàmiques"/>
+			<attstr name="tip-ru" val="Установить качество динамических теней"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="200"/>
 			<attnum name="width" val="240"/>
@@ -397,8 +437,10 @@
 			<attnum name="y" val="202"/>
 			<attstr name="text" val="Dynamic shadows:"/>
 			<attstr name="text-cat" val="Ombres dinàmiques:"/>
+			<attstr name="text-ru" val="Динамические тени:"/>
 			<attstr name="tip" val="Set dynamic shadow quality"/>
 			<attstr name="tip-cat" val="Determineu la qualitat de les ombres dinàmiques"/>
+			<attstr name="tip-ru" val="Установить качество динамических теней"/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -409,6 +451,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Set shader quality (cars and water only)"/>
 			<attstr name="tip-cat" val="Determineu la qualitat dels shaders (només cotxes i aigua)"/>
+			<attstr name="tip-ru" val="Установить качество шейдеров (только для автомобилей и воды)"/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="230"/>
 			<attnum name="width" val="240"/>
@@ -427,8 +470,10 @@
 			<attnum name="y" val="232"/>
 			<attstr name="text" val="Shaders:"/>
 			<attstr name="text-cat" val="Shaders:"/>
+			<attstr name="text-ru" val="Шейдеры:"/>
 			<attstr name="tip" val="Set shader quality (cars and water only)"/>
 			<attstr name="tip-cat" val="Determineu la qualitat dels shaders (només cotxes i aigua)"/>
+			<attstr name="tip-ru" val="Установить качество шейдеров (только для автомобилей и воды)"/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -439,6 +484,7 @@
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Set shadow texture size, in pixels. With lower values, shadows might look blurry."/>
 			<attstr name="tip-cat" val="Determineu la mida, amb píxels, de les ombres. Amb valors baixos, poden veure's-hi borroses. "/>
+			<attstr name="tip-ru" val="Установить размер текстуры тени в пикселях. При низких значениях, тени могут выглядеть размытыми."/>
 			<attnum name="x" val="270"/>
 			<attnum name="y" val="170"/>
 			<attnum name="width" val="240"/>
@@ -457,8 +503,10 @@
 			<attnum name="y" val="172"/>
 			<attstr name="text" val="Shadow texture size:"/>
 			<attstr name="text-cat" val="Mida textura ombres:"/>
+			<attstr name="text-ru" val="Размер текстуры тени:"/>
 			<attstr name="tip" val="Set shadow texture size, in pixels. With lower values, shadows might look blurry."/>
 			<attstr name="tip-cat" val="Determineu la mida, amb píxels, de les ombres. Amb valors baixos, poden veure's-hi borroses. "/>
+			<attstr name="tip-ru" val="Установить размер текстуры тени в пикселях. При низких значениях, тени могут выглядеть размытыми."/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -482,6 +530,7 @@
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Graphics configuration"/>
 			<attstr name="text-cat" val="Configuració dels gràfics"/>
+			<attstr name="text-ru" val="Настройки графики"/>
 			<attnum name="x" val="300"/>
 			<attnum name="y" val="430"/>
 			<attnum name="width" val="400"/>
@@ -556,8 +605,10 @@
 			<attnum name="y" val="352"/>
 			<attstr name="text" val="Preset:"/>
 			<attstr name="text-cat" val="Preajust:"/>
+			<attstr name="text-ru" val="Пресет:"/>
 			<attstr name="tip" val="Select graphics preset level"/>
 			<attstr name="tip-cat" val="Escolliu el nivell predeterminat de gràfics"/>
+			<attstr name="tip-ru" val="Выберите пресет уровня графики"/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -569,8 +620,10 @@
 			<attnum name="y" val="322"/>
 			<attstr name="text" val="Graphics engine:"/>
 			<attstr name="text-cat" val="Motor gràfic:"/>
+			<attstr name="text-ru" val="Графический движок:"/>
 			<attstr name="tip" val="Select graphics engine"/>
 			<attstr name="tip-cat" val="Escolliu el motor gràfic"/>
+			<attstr name="tip-ru" val="Выберите графический движок"/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -582,8 +635,10 @@
 			<attnum name="y" val="292"/>
 			<attstr name="text" val="Anti-aliasing:"/>
 			<attstr name="text-cat" val="Antialiàsing:"/>
+			<attstr name="text-ru" val="Сглаживание:"/>
 			<attstr name="tip" val="Set anti-aliasing multiplier. Higher values provide better visual fidelity, but worse performance."/>
 			<attstr name="tip-cat" val="Determineu el multiplicador de antialiàsing. Els valors més alts proporcionen millors gràfics, però pitjor rendiment"/>
+			<attstr name="tip-ru" val="Установите мультипликатор сглаживания. Высокие значения улучшают качество отображения, но снижают производительность."/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
@@ -595,8 +650,10 @@
 			<attnum name="y" val="262"/>
 			<attstr name="text" val="Anisotropic filter:"/>
 			<attstr name="text-cat" val="Filtre anisotròpic:"/>
+			<attstr name="text-ru" val="Анизотропный фильтр:"/>
 			<attstr name="tip" val="Set anisotropic filter quality. Higher values make far textures look sharper."/>
 			<attstr name="tip-cat" val="Determineu el filtre anisotròpic. Amb valors més alts, les textures llunyanes es veuran més nítides."/>
+			<attstr name="tip-ru" val="Установить качество анизотропного фильтра. Высокие значения делают отдаленные текстуры более резкими."/>
 			<attstr name="h align" val="right"/>
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>

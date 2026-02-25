@@ -59,7 +59,9 @@
     <section name="cancel">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel Host Settings"/>
+      <attstr name="tip-ru" val="Отменить настройки хоста"/>
       <attnum name="x" val="160"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="80"/>
@@ -73,7 +75,9 @@
     <section name="accept">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Accept"/>
+      <attstr name="text-ru" val="Принять"/>
       <attstr name="tip" val="Accept Host Settings"/>
+      <attstr name="tip-ru" val="Принять настройки хоста"/>
       <attnum name="x" val="460"/>
       <attnum name="y" val="40"/>
       <attnum name="width" val="80"/>
@@ -101,6 +105,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Class"/>
+      <attstr name="text-ru" val="Класс авто"/>
       <attstr name="font" val="medium"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="360"/>
@@ -110,6 +115,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Collisions"/>
+      <attstr name="text-ru" val="Столкновения авто"/>
       <attstr name="font" val="medium"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="300"/>
@@ -119,6 +125,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Network Host Settings"/>
+      <attstr name="text-ru" val="Настройки сети хоста"/>
       <attstr name="font" val="big"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="440"/>

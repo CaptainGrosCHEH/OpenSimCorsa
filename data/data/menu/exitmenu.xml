@@ -22,8 +22,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Yes, let's quit"/>
       <attstr name="text-cat" val="Sí, sortiu-ne"/>
+      <attstr name="text-ru" val="Да, выйти"/>
       <attstr name="tip" val="Exit from the game"/>
       <attstr name="tip-cat" val="Sortiu del videojoc"/>
+      <attstr name="tip-ru" val="Выход из игры"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="237"/>
       <attnum name="width" val="320"/>
@@ -45,8 +47,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="No, back to game"/>
       <attstr name="text-cat" val="No, torneu-hi"/>
+      <attstr name="text-ru" val="Нет, вернуться в игру"/>
       <attstr name="tip" val="Return to previous menu"/>
       <attstr name="tip-cat" val="Torneu al menú anterior"/>
+      <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
       <attnum name="y" val="187"/>
@@ -81,6 +85,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Exit Speed-Dreams?"/>
       <attstr name="text-cat" val="Sortir de l'Speed Dreams?"/>
+      <attstr name="text-ru" val="Выйти из Speed Dreams?"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>

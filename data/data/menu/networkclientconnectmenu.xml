@@ -28,6 +28,7 @@
     <section name="IPAddrEdit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="IP address of the server to connect to"/>
+      <attstr name="tip-ru" val="IP-адрес сервера для подключения"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="319"/>
       <attnum name="max len" val="16"/>
@@ -37,6 +38,7 @@
     <section name="PlayerNameEdit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Name of the player"/>
+      <attstr name="tip-ru" val="Имя игрока"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="289"/>
       <attnum name="max len" val="16"/>
@@ -47,7 +49,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Connect"/>
+      <attstr name="text-ru" val="Подключиться"/>
       <attstr name="tip" val="Connect to the specified server"/>
+      <attstr name="tip-ru" val="Подключиться к указанному серверу"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="435"/>
       <attnum name="y" val="82"/>
@@ -68,7 +72,9 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Back to the previous menu"/>
+      <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="166"/>
       <attnum name="y" val="82"/>
@@ -117,6 +123,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Connect to host"/>
+      <attstr name="text-ru" val="Подключиться к хосту"/>
       <attnum name="x" val="271"/>
       <attnum name="y" val="404"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -126,6 +133,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Server IP Address:"/>
+      <attstr name="text-ru" val="IP-адрес сервера:"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="319"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -136,6 +144,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Player Name:"/>
+      <attstr name="text-ru" val="Имя игрока:"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="289"/>
       <attstr name="color" val="0xFFFFFF"/>

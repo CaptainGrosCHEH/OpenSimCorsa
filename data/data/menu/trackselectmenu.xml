@@ -50,6 +50,7 @@
       <attnum name="max len" val="25"/>
       <attstr name="tip" val="Select a track category"/>
       <attstr name="tip-cat" val="Escolliu la categoria de la circuit"/>
+      <attstr name="tip-ru" val="Выберите категорию трассы"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="322"/>
       <attnum name="width" val="220"/>
@@ -85,6 +86,7 @@
       <attnum name="max len" val="25"/>
       <attstr name="tip" val="Select a track"/>
       <attstr name="tip-cat" val="Escolliu un circuit"/>
+      <attstr name="tip-ru" val="Выберите трассу"/>
       <attnum name="x" val="295"/>
       <attnum name="y" val="292"/>
       <attnum name="width" val="220"/>
@@ -157,8 +159,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
       <attstr name="text-cat" val="Tornar"/>
+      <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Cancel changes and get back to the race type choice menu"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de tipus de cursa"/>
+      <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору типа трассы"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -180,8 +184,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
       <attstr name="text-cat" val="Següent"/>
+      <attstr name="text-ru" val="Далее"/>
       <attstr name="tip" val="Apply changes and jump to the competitors selection menu"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i continueu al menú de selecció de competidors"/>
+      <attstr name="tip-ru" val="Применить изменения и перейти к выбору участников"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -212,6 +218,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select a track"/>
       <attstr name="text-cat" val="Escolliu un circuit"/>
+      <attstr name="text-ru" val="Выбор трассы"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
       <attnum name="width" val="400"/>
@@ -278,6 +285,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Length:"/>
       <attstr name="text-cat" val="Longitud:"/>
+      <attstr name="text-ru" val="Длина:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="208"/>
@@ -287,6 +295,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Width:"/>
       <attstr name="text-cat" val="Amplada:"/>
+      <attstr name="text-ru" val="Ширина:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="178"/>
@@ -296,6 +305,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits:"/>
       <attstr name="text-cat" val="Boxes:"/>
+      <attstr name="text-ru" val="Боксы:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="148"/>
@@ -305,6 +315,7 @@
       <attstr name="type" val="label"/>
       <attstr name="text" val="Authors:"/>
       <attstr name="text-cat" val="Autors:"/>
+      <attstr name="text-ru" val="Авторы:"/>
       <attstr name="font" val="small_t"/>
       <attnum name="x" val="270"/>
       <attnum name="y" val="118"/>

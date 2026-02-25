@@ -20,18 +20,22 @@
     <section name="centerpos">
       <attstr name="text" val="Center the axis and then press a button"/>
       <attstr name="text-cat" val="Deixeu l'eix en repòs i pitgeu un botó"/>
+      <attstr name="text-ru" val="Отцентруйте оси и нажмите кнопку"/>
     </section>
     <section name="apply">
       <attstr name="text" val="Apply the command above and press a button"/>
       <attstr name="text-cat" val="Apliqueu la comanda de dalt i pitgeu un botó"/>
+      <attstr name="text-ru" val="Примените команду выше и нажмите кнопку"/>
     </section>
     <section name="complete">
       <attstr name="text" val="Calibration completed"/>
       <attstr name="text-cat" val="Cal·libració finalitzada"/>
+      <attstr name="text-ru" val="Калибровка выполнена"/>
     </section>
     <section name="failed">
       <attstr name="text" val="Calibration failed"/>
       <attstr name="text-cat" val="La cal·libració ha fallat"/>
+      <attstr name="text-ru" val="Не удалось откалибровать"/>
     </section>
   </section>
   <section name="dynamic controls">
@@ -73,8 +77,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
       <attstr name="text-cat" val="Cancel·lar"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="130"/>
       <attnum name="y" val="44"/>
@@ -96,8 +102,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Reset"/>
       <attstr name="text-cat" val="Reiniciar"/>
+      <attstr name="text-ru" val="Сбросить"/>
       <attstr name="tip" val="Restart calibration procedure"/>
       <attstr name="tip-cat" val="Reinicieu el procediment de cal·libració"/>
+      <attstr name="tip-ru" val="Перезапустить процесс калибровки"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="288"/>
       <attnum name="y" val="44"/>
@@ -119,8 +127,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
       <attstr name="text-cat" val="Següent"/>
+      <attstr name="text-ru" val="След."/>
       <attstr name="tip" val="Proceed to the next calibration page"/>
       <attstr name="tip-cat" val="Procediu a la següent pàgina de cal·libració"/>
+      <attstr name="tip-ru" val="Перейти к следующей странице калибровки"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="460"/>
       <attnum name="y" val="44"/>
@@ -142,8 +152,10 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Done"/>
       <attstr name="text-cat" val="Fet"/>
+      <attstr name="text-ru" val="Выполнено"/>
       <attstr name="tip" val="Done, return to control config"/>
       <attstr name="tip-cat" val="Fet, torneu al menú de configuració dels controls"/>
+      <attstr name="tip-ru" val="Выполнено, перейти к настройке управления"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="460"/>
       <attnum name="y" val="44"/>
@@ -193,6 +205,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Joystick:"/>
+      <attstr name="text-ru" val="Джойстик:"/>
       <attnum name="x" val="20"/>
       <attnum name="y" val="294"/>
       <attstr name="color" val="0xFFFFFF"/>
