@@ -174,6 +174,20 @@
             <attstr name="role-cat" val="Moderador, Desenvolupador"/>
             <attstr name="web" val="https://gitea.privatedns.org/xavi"/>
          </section>
+         <section name="19">
+            <attstr name="name" val="Henri Dellal"/>
+            <attstr name="contribs" val="Russian translation"/>
+            <attstr name="role" val="Translator"/>
+            <attstr name="role-cat" val="Traductor"/>
+            <attstr name="web" val=""/>
+         </section>
+         <section name="20">
+            <attstr name="name" val="Plinio"/>
+            <attstr name="contribs" val="Delta lap times for ssggraph"/>
+            <attstr name="role" val="Developer"/>
+            <attstr name="role-cat" val="Desenvolupador"/>
+            <attstr name="web" val=""/>
+         </section>
       </section>
     </section>
 
@@ -702,7 +716,7 @@
           <attstr name="role" val="Developer"/>
           <attstr name="role-cat" val="Desenvolupador"/>
           <attstr name="contribs" val="In-code profiler"/>
-          <attstr name="web" val=""/>
+          <attstr name="web" val="https://github.com/HenriDellal/"/>
         </section>
         <section name="21">
           <attstr name="name" val="Per Ovind Karlsen"/>
