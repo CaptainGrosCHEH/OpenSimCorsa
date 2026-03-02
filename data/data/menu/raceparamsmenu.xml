@@ -19,156 +19,187 @@
   <section name="translatable">
     <section name="options">
       <attstr name="text" val="Options"/>
+      <attstr name="text-spa" val="Opciones"/>
       <attstr name="text-cat" val="Opcions"/>
       <attstr name="text-ru" val="Опции"/>
     </section>
     <section name="results only">
       <attstr name="text" val="Results only"/>
+      <attstr name="text-spa" val="Sólo resultados"/>
       <attstr name="text-cat" val="Només resultats"/>
       <attstr name="text-ru" val="Только результаты"/>
     </section>
     <section name="normal">
       <attstr name="text" val="Normal"/>
+      <attstr name="text-spa" val="Normal"/>
       <attstr name="text-cat" val="Normal"/>
       <attstr name="text-ru" val="Нормальная"/>
     </section>
     <section name="dawn">
       <attstr name="text" val="Dawn"/>
+      <attstr name="text-spa" val="Amanecer"/>
       <attstr name="text-cat" val="Alba"/>
       <attstr name="text-ru" val="Рассвет"/>
     </section>
     <section name="morning">
       <attstr name="text" val="Morning"/>
+      <attstr name="text-spa" val="Mañana"/>
       <attstr name="text-cat" val="Matí"/>
       <attstr name="text-ru" val="Утро"/>
     </section>
     <section name="noon">
       <attstr name="text" val="Noon"/>
+      <attstr name="text-spa" val="Mediodía"/>
       <attstr name="text-cat" val="Migdia"/>
       <attstr name="text-ru" val="Полдень"/>
     </section>
     <section name="afternoon">
       <attstr name="text" val="Afternoon"/>
+      <attstr name="text-spa" val="Tarde"/>
       <attstr name="text-cat" val="Tarda"/>
       <attstr name="text-ru" val="После полудня"/>
     </section>
     <section name="dusk">
       <attstr name="text" val="Dusk"/>
+      <attstr name="text-spa" val="Ocaso"/>
       <attstr name="text-cat" val="Vespre"/>
       <attstr name="text-ru" val="Сумерки"/>
     </section>
     <section name="night">
       <attstr name="text" val="Night"/>
+      <attstr name="text-spa" val="Noche"/>
       <attstr name="text-cat" val="Nit"/>
       <attstr name="text-ru" val="Ночь"/>
     </section>
     <section name="from track">
       <attstr name="text" val="From track"/>
+      <attstr name="text-spa" val="Según circuito"/>
       <attstr name="text-cat" val="Segons circuit"/>
       <attstr name="text-ru" val="Как на трассе"/>
     </section>
     <section name="24 hour">
       <attstr name="text" val="24 hours"/>
+      <attstr name="text-spa" val="24 horas"/>
       <attstr name="text-cat" val="24 hores"/>
       <attstr name="text-ru" val="24 часа"/>
     </section>
     <section name="config">
       <attstr name="text" val="User-configured"/>
+      <attstr name="text-spa" val="Personalizado"/>
       <attstr name="text-cat" val="Configurat per l'usuari"/>
       <attstr name="text-ru" val="Настройки пользователя"/>
     </section>
     <section name="real">
       <attstr name="text" val="Real-time"/>
+      <attstr name="text-spa" val="Hora real"/>
       <attstr name="text-cat" val="Temps real"/>
       <attstr name="text-ru" val="В реальном времени"/>
     </section>
     <section name="spring">
       <attstr name="text" val="Spring"/>
+      <attstr name="text-spa" val="Primavera"/>
       <attstr name="text-cat" val="Primavera"/>
       <attstr name="text-ru" val="Весна"/>
     </section>
     <section name="summer">
       <attstr name="text" val="Summer"/>
+      <attstr name="text-spa" val="Verano"/>
       <attstr name="text-cat" val="Estiu"/>
       <attstr name="text-ru" val="Лето"/>
     </section>
     <section name="autumn">
       <attstr name="text" val="Autumn"/>
+      <attstr name="text-spa" val="Otoño"/>
       <attstr name="text-cat" val="Tardor"/>
       <attstr name="text-ru" val="Осень"/>
     </section>
     <section name="winter">
       <attstr name="text" val="Winter"/>
+      <attstr name="text-spa" val="Invierno"/>
       <attstr name="text-cat" val="Hivern"/>
       <attstr name="text-ru" val="Зима"/>
     </section>
     <section name="now">
       <attstr name="text" val="Now"/>
+      <attstr name="text-spa" val="Actual"/>
       <attstr name="text-cat" val="Actual"/>
       <attstr name="text-ru" val="Текущее"/>
     </section>
     <section name="none">
       <attstr name="text" val="None"/>
+      <attstr name="text-spa" val="No"/>
       <attstr name="text-cat" val="Cap"/>
       <attstr name="text-ru" val="Нет"/>
     </section>
     <section name="little">
       <attstr name="text" val="Little"/>
+      <attstr name="text-spa" val="Poca"/>
       <attstr name="text-cat" val="Poca"/>
       <attstr name="text-ru" val="Небольшой"/>
     </section>
     <section name="medium">
       <attstr name="text" val="Medium"/>
+      <attstr name="text-spa" val="Medio"/>
       <attstr name="text-cat" val="Mig"/>
       <attstr name="text-ru" val="Средний"/>
     </section>
     <section name="heavy">
       <attstr name="text" val="Heavy"/>
+      <attstr name="text-spa" val="Fuerte"/>
       <attstr name="text-cat" val="Forta"/>
       <attstr name="text-ru" val="Сильный"/>
     </section>
     <section name="no cloud">
       <attstr name="text" val="No clouds"/>
+      <attstr name="text-spa" val="Sin nubes"/>
       <attstr name="text-cat" val="Assolellat"/>
       <attstr name="text-ru" val="Безоблачно"/>
     </section>
     <section name="cirrus">
       <attstr name="text" val="Cirrus"/>
+      <attstr name="text-spa" val="Cirrus"/>
       <attstr name="text-cat" val="Cirrus"/>
       <attstr name="text-ru" val="Перистые"/>
     </section>
     <section name="few clouds">
       <attstr name="text" val="Few clouds"/>
+      <attstr name="text-spa" val="Pocas nubes"/>
       <attstr name="text-cat" val="Pocs núvols"/>
       <attstr name="text-ru" val="Мало"/>
     </section>
     <section name="many clouds">
       <attstr name="text" val="Many clouds"/>
+      <attstr name="text-spa" val="Muchas nubes"/>
       <attstr name="text-cat" val="Ennuvolat"/>
       <attstr name="text-ru" val="Много"/>
     </section>
     <section name="cumulus">
       <attstr name="text" val="Cumulus"/>
+      <attstr name="text-spa" val="Cumulus"/>
       <attstr name="text-cat" val="Cumulus"/>
       <attstr name="text-ru" val="Кучевые"/>
     </section>
     <section name="scarce clouds">
       <attstr name="text" val="Scarce clouds"/>
+      <attstr name="text-spa" val="Algunas nubes"/>
       <attstr name="text-cat" val="Alguns núvols"/>
       <attstr name="text-ru" val="Редкие"/>
     </section>
     <section name="broken">
       <attstr name="text" val="Broken"/>
+      <attstr name="text-spa" val="Cielo roto"/>
       <attstr name="text-cat" val="Núvols escampats"/>
       <attstr name="text-ru" val="Рассеянные"/>
     </section>
     <section name="full cover">
       <attstr name="text" val="Full cover"/>
+      <attstr name="text-spa" val="Cielo cubierto"/>
       <attstr name="text-cat" val="Cel cobert"/>
       <attstr name="text-ru" val="Пасмурно"/>
     </section>
     <section name="random">
       <attstr name="text" val="Random"/>
+      <attstr name="text-spa" val="Aleatorio"/>
       <attstr name="text-cat" val="Aleatori"/>
       <attstr name="text-ru" val="Случайно"/>
     </section>
@@ -188,6 +219,7 @@
     <section name="nooptionlabel">
       <attstr name="type" val="label"/>
       <attstr name="text" val="No option to configure; please, go on"/>
+      <attstr name="text-spa" val="No hay opciones a configurar; por favor, continúe"/>
       <attstr name="text-cat" val="No hi ha opcions a configurar; si us plau, continueu"/>
       <attstr name="text-ru" val="Нет опций для настройки; переходите далее"/>
       <attnum name="x" val="20"/>
@@ -217,6 +249,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="356"/>
       <attstr name="text" val="Distance (km):"/>
+      <attstr name="text-spa" val="Distancia (km):"/>
       <attstr name="text-cat" val="Distància (km):"/>
       <attstr name="text-ru" val="Дистанция (км):"/>
       <attstr name="h align" val="right"/>
@@ -244,6 +277,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="328"/>
       <attstr name="text" val="Number of laps:"/>
+      <attstr name="text-spa" val="Vueltas:"/>
       <attstr name="text-cat" val="Voltes:"/>
       <attstr name="text-ru" val="Количество кругов:"/>
       <attstr name="h align" val="right"/>
@@ -271,6 +305,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="300"/>
       <attstr name="text" val="Duration (hh:mm:ss):"/>
+      <attstr name="text-spa" val="Duración (hh:mm:ss):"/>
       <attstr name="text-cat" val="Duració (hh:mm:ss):"/>
       <attstr name="text-ru" val="Длительность (чч:мм:сс):"/>
       <attstr name="h align" val="right"/>
@@ -289,6 +324,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="212"/>
       <attstr name="text" val="Time of day:"/>
+      <attstr name="text-spa" val="Hora del día:"/>
       <attstr name="text-cat" val="Hora del dia:"/>
       <attstr name="text-ru" val="Время дня:"/>
       <attstr name="h align" val="right"/>
@@ -344,6 +380,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="182"/>
       <attstr name="text" val="Cloud cover:"/>
+      <attstr name="text-spa" val="Nubes:"/>
       <attstr name="text-cat" val="Núvols:"/>
       <attstr name="text-ru" val="Облака:"/>
       <attstr name="h align" val="right"/>
@@ -399,6 +436,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="152"/>
       <attstr name="text" val="Rain:"/>
+      <attstr name="text-spa" val="Lluvia:"/>
       <attstr name="text-cat" val="Pluja:"/>
       <attstr name="text-ru" val="Дождь:"/>
       <attstr name="h align" val="right"/>
@@ -454,6 +492,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="122"/>
       <attstr name="text" val="Season:"/>
+      <attstr name="text-spa" val="Estación:"/>
       <attstr name="text-cat" val="Estació:"/>
       <attstr name="text-ru" val="Время года:"/>
       <attstr name="h align" val="right"/>
@@ -509,6 +548,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="242"/>
       <attstr name="text" val="Weather:"/>
+      <attstr name="text-spa" val="Clima:"/>
       <attstr name="text-cat" val="Clima:"/>
       <attstr name="text-ru" val="Погода:"/>
       <attstr name="h align" val="right"/>
@@ -564,6 +604,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="92"/>
       <attstr name="text" val="Display mode:"/>
+      <attstr name="text-spa" val="Modo de visualización:"/>
       <attstr name="text-cat" val="Mode de visualització:"/>
       <attstr name="text-ru" val="Режим отображения:"/>
       <attstr name="h align" val="right"/>
@@ -618,9 +659,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-spa" val="Atrás"/>
       <attstr name="text-cat" val="Tornar"/>
       <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
+      <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de competidores"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de competidors"/>
       <attstr name="tip-ru" val="Отменить изменения и вернуться в меню выбора участников"/>
       <attstr name="h align" val="left"/>
@@ -644,9 +687,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-spa" val="Siguiente"/>
       <attstr name="text-cat" val="Següent"/>
       <attstr name="text-ru" val="Далее"/>
       <attstr name="tip" val="Apply changes and prepare for the race"/>
+      <attstr name="tip-spa" val="Aplicar cambios y prepararse para la carrera"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i prepareu-vos per a la cursa"/>
       <attstr name="tip-ru" val="Применить изменения и готовиться к гонке"/>
       <attstr name="h align" val="left"/>

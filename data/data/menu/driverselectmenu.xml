@@ -19,26 +19,31 @@
   <section name="translatable">
     <section name="anycarcategory">
       <attstr name="text" val="--- Any car category ---"/>
+      <attstr name="text-spa" val="Cualquier categoría"/>
       <attstr name="text-cat" val="Qualsevol categoria"/>
       <attstr name="text-ru" val="Любая категория"/>
     </section>
     <section name="anydrivertype">
       <attstr name="text" val="--- Any driver type ---"/>
+      <attstr name="text-spa" val="--- Cualquier piloto ---"/>
       <attstr name="text-cat" val="Qualsevol conductor"/>
       <attstr name="text-ru" val="Любой тип пилота"/>
     </section>
     <section name="anycarmodel">
       <attstr name="text" val="--- Any car model ---"/>
+      <attstr name="text-spa" val="--- Cualquier modelo ---"/>
       <attstr name="text-cat" val="Qualsevol cotxe"/>
       <attstr name="text-ru" val="Любая модель авто"/>
     </section>
     <section name="competitors">
       <attstr name="text" val="COMPETITORS (%d)"/>
+      <attstr name="text-spa" val="COMPETIDORES (%d)"/>
       <attstr name="text-cat" val="COMPETIDORS (%d)"/>
       <attstr name="text-ru" val="УЧАСТНИКИ (%d)"/>
     </section>
     <section name="candidates">
       <attstr name="text" val="CANDIDATES (%d)"/>
+      <attstr name="text-spa" val="CANDIDATOS (%d)"/>
       <attstr name="text-cat" val="CANDIDATS (%d)"/>
       <attstr name="text-ru" val="КАНДИДАТЫ (%d)"/>
     </section>
@@ -112,6 +117,7 @@
     <section name="skinleftarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous available skin"/>
+      <attstr name="tip-spa" val="Previo piel disponible"/>
       <attstr name="tip-cat" val="Anterior pintura disponible"/>
       <attstr name="tip-ru" val="Предыдущая доступная ливрея"/>
       <attnum name="x" val="208"/>
@@ -126,6 +132,7 @@
     <section name="skinrightarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next available skin"/>
+      <attstr name="tip-spa" val="Siguiente piel disponible"/>
       <attstr name="tip-cat" val="Següent pintura disponible"/>
       <attstr name="tip-ru" val="Следующая доступная ливрея"/>
       <attnum name="x" val="410"/>
@@ -152,6 +159,7 @@
     <section name="carcategoryleftarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous car category"/>
+      <attstr name="tip-spa" val="Categoría anterior del coche"/>
       <attstr name="tip-cat" val="Anterior categoria de cotxe"/>
       <attstr name="tip-ru" val="Предыдущая категория автомобилей"/>
       <attnum name="x" val="36"/>
@@ -166,6 +174,7 @@
     <section name="carcategoryrightarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next car category"/>
+      <attstr name="tip-spa" val="Siguiente categoría de coches"/>
       <attstr name="tip-cat" val="Següent categoria de cotxe"/>
       <attstr name="tip-ru" val="Следующая категория автомобилей"/>
       <attnum name="x" val="184"/>
@@ -181,6 +190,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Car category"/>
+      <attstr name="tip-spa" val="Categoría de coches"/>
       <attstr name="tip-cat" val="Categoria de cotxe"/>
       <attstr name="tip-ru" val="Категория автомобиля"/>
       <attnum name="x" val="54"/>
@@ -193,6 +203,7 @@
     <section name="drivertypeleftarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous driver type"/>
+      <attstr name="tip-spa" val="Tipo de piloto anterior"/>
       <attstr name="tip-cat" val="Anterior tipus de conductor"/>
       <attstr name="tip-ru" val="Предыдущий тип пилота"/>
       <attnum name="x" val="36"/>
@@ -207,6 +218,7 @@
     <section name="drivertyperightarrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Next driver type"/>
+      <attstr name="tip-spa" val="Siguiente tipo de conductor"/>
       <attstr name="tip-cat" val="Següent tipus de conductor"/>
       <attstr name="tip-ru" val="Следующий тип пилота"/>
       <attnum name="x" val="184"/>
@@ -222,6 +234,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Driver type"/>
+      <attstr name="tip-spa" val="Tipo de conductor"/>
       <attstr name="tip-cat" val="Tipus de conductor"/>
       <attstr name="tip-ru" val="Тип пилота"/>
       <attnum name="x" val="54"/>
@@ -235,6 +248,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Select car model"/>
+      <attstr name="tip-spa" val="Seleccione modelo de coche"/>
       <attstr name="tip-cat" val="Escolliu el model de cotxe"/>
       <attstr name="tip-ru" val="Выберите модель автомобиля"/>
       <attnum name="x" val="35"/>
@@ -251,6 +265,7 @@
     <section name="deselectbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Remove the highlighted driver from the competitors"/>
+      <attstr name="tip-spa" val="Eliminar el piloto resaltado de los competidores"/>
       <attstr name="tip-cat" val="Elimineu el conductor seleccionat del llistat de competidors"/>
       <attstr name="tip-ru" val="Удалить выделенного пилота из участников"/>
       <attnum name="x" val="250"/>
@@ -265,6 +280,7 @@
     <section name="removeallbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Remove all the competitors from the race"/>
+      <attstr name="tip-spa" val="Quitar todos los competidores de la carrera"/>
       <attstr name="tip-cat" val="Elimineu tots els competidors de la cursa"/>
       <attstr name="tip-ru" val="Удалить всех участников из гонки"/>
       <attnum name="x" val="280"/>
@@ -280,6 +296,7 @@
     <section name="shufflebutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Shuffle the current competitors"/>
+      <attstr name="tip-spa" val="Saque a los competidores actuales"/>
       <attstr name="tip-cat" val="Barregeu els competidors actuals"/>
       <attstr name="tip-ru" val="Перетасовать текущих участников"/>
       <attnum name="x" val="310"/>
@@ -295,6 +312,7 @@
     <section name="moveupbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver up"/>
+      <attstr name="tip-spa" val="Mueva el piloto resaltado"/>
       <attstr name="tip-cat" val="Moveu el conductor seleccionat amunt"/>
       <attstr name="tip-ru" val="Переместить выделенного пилота вверх"/>
       <attnum name="x" val="340"/>
@@ -309,6 +327,7 @@
     <section name="movedownbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Move the highlighted driver down"/>
+      <attstr name="tip-spa" val="Mueva el piloto resaltado hacia abajo"/>
       <attstr name="tip-cat" val="Moveu el conductor seleccionat avall"/>
       <attstr name="tip-ru" val="Переместить выделенного пилота вниз"/>
       <attnum name="x" val="370"/>
@@ -324,6 +343,7 @@
     <section name="selectbutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Make the highlighted driver a competitor for the race"/>
+      <attstr name="tip-spa" val="Haz que el piloto destacado sea un competidor para la carrera"/>
       <attstr name="tip-cat" val="Feu del conductor seleccionat un competidor per a la cursa"/>
       <attstr name="tip-ru" val="Сделать выделенного пилота участником гонки"/>
       <attnum name="x" val="290"/>
@@ -339,6 +359,7 @@
     <section name="selectrandombutton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Select 5 random candidates for the race"/>
+      <attstr name="tip-spa" val="Seleccione 5 candidatos aleatorios para la carrera"/>
       <attstr name="tip-cat" val="Escolliu 5 candidats aleatoris per a la cursa"/>
       <attstr name="tip-ru" val="Выбрать 5 случайных кандидатов для гонки"/>
       <attnum name="x" val="320"/>
@@ -380,9 +401,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Garage"/>
+      <attstr name="text-spa" val="Garaje"/>
       <attstr name="text-cat" val="Garatge"/>
       <attstr name="text-ru" val="Гараж"/>
       <attstr name="tip" val="Open car selection and settings menus"/>
+      <attstr name="tip-spa" val="Abrir menús de selección y configuración"/>
       <attstr name="tip-cat" val="Obriu el menú de selecció i configuració del cotxe"/>
       <attstr name="tip-ru" val="Открыть выбор автомобиля и меню настроек"/>
       <attnum name="x" val="338"/>
@@ -405,9 +428,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-spa" val="Siguiente"/>
       <attstr name="text-cat" val="Següent"/>
       <attstr name="text-ru" val="След."/>
       <attstr name="tip" val="Apply changes and go on with race configuration menu"/>
+      <attstr name="tip-spa" val="Aplicar cambios y seguir con el menú de configuración de la carrera"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i continueu cap al menú de configuració de la cursa"/>
       <attstr name="tip-ru" val="Принять изменения и продолжить настройку гонки"/>
       <attstr name="h align" val="left"/>
@@ -431,9 +456,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-spa" val="Atrás"/>
       <attstr name="text-cat" val="Tornar"/>
       <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
+      <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de pistas"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de circuit"/>
       <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору трассы"/>
       <attstr name="h align" val="left"/>
@@ -457,9 +484,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Generate"/>
+      <attstr name="text-spa" val="Generar"/>
       <attstr name="text-cat" val="Generar"/>
       <attstr name="text-ru" val="Создать"/>
       <attstr name="tip" val="Generate a random driver using the selected driver type, car category and car model"/>
+      <attstr name="tip-spa" val="Generar un piloto aleatorio utilizando el tipo de piloto seleccionado, categoría de coche y modelo de coche"/>
       <attstr name="tip-cat" val="Genereu un conductor aleatori amb el tipus de conductor, categoria i model de cotxe seleccionats"/>
       <attstr name="tip-ru" val="Сгенерировать случайного пилота, используя выбранный тип пилота, категорию и модель автомобиля"/>
       <attstr name="h align" val="left"/>
@@ -483,9 +512,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Delete"/>
+      <attstr name="text-spa" val="Suprimir"/>
       <attstr name="text-cat" val="Eliminar"/>
       <attstr name="text-ru" val="Удалить"/>
       <attstr name="tip" val="Delete the selected driver"/>
+      <attstr name="tip-spa" val="Eliminar el piloto seleccionado"/>
       <attstr name="tip-cat" val="Elimineu el conductor seleccionat"/>
       <attstr name="tip-ru" val="Удалить выбранного пилота"/>
       <attstr name="h align" val="left"/>
@@ -509,6 +540,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="2"/>
       <attstr name="tip" val="Select number of drivers to be generated"/>
+      <attstr name="tip-spa" val="Seleccione el número de pilotos a generar"/>
       <attstr name="tip-cat" val="Seleccioneu el nombre de conductors a generar"/>
       <attstr name="tip-ru" val="Выбрать количество пилотов для генерации"/>
       <attnum name="x" val="210"/>
@@ -525,6 +557,7 @@
     <section name="1">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select drivers for the race"/>
+      <attstr name="text-spa" val="Seleccione pilotos para la carrera"/>
       <attstr name="text-cat" val="Escolliu els conductors per a la cursa"/>
       <attstr name="text-ru" val="Выбрать пилотов на гонку"/>
       <attnum name="x" val="300"/>
@@ -555,6 +588,7 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver type:"/>
+      <attstr name="text-spa" val="Tipo de conductor:"/>
       <attstr name="text-cat" val="Tipus de conductor:"/>
       <attstr name="text-ru" val="Тип пилота:"/>
       <attnum name="x" val="256"/>
@@ -565,6 +599,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Category:"/>
+      <attstr name="text-spa" val="Categoría:"/>
       <attstr name="text-cat" val="Categoria:"/>
       <attstr name="text-ru" val="Категория:"/>
       <attnum name="x" val="256"/>
@@ -575,6 +610,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car Model:"/>
+      <attstr name="text-spa" val="Modelo de coche:"/>
       <attstr name="text-cat" val="Model de cotxe:"/>
       <attstr name="text-ru" val="Модель авто:"/>
       <attnum name="x" val="256"/>

@@ -16,6 +16,7 @@
 <params name="Development" type="parameter">
   <section name="Header">
     <attstr name="name" val="Development tracks"/>
+    <attstr name="name-spa" val="Temas de desarrollo"/>
     <attstr name="name-cat" val="Circuits de desenvolupament"/>
   </section>
 </params>

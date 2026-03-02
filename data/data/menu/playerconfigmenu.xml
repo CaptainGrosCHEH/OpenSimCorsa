@@ -21,6 +21,7 @@
     <section name="nameedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Enter your driver name"/>
+      <attstr name="tip-spa" val="Introduzca su nombre de conductor"/>
       <attstr name="tip-cat" val="Editeu el nom del vostre conductor"/>
       <attstr name="tip-ru" val="Введите ваше имя пилота"/>
       <attnum name="max len" val="16"/>
@@ -60,6 +61,7 @@
 	<section name="nationtext">
 	  <attstr name="type" val="label"/>
 	  <attstr name="tip" val="Choose your nationality"/>
+	  <attstr name="tip-spa" val="Elija su nacionalidad"/>
 	  <attstr name="tip-cat" val="Escolliu la vostra nacionalitat"/>
 	  <attstr name="tip-ru" val="Выберите страну"/>
 	  <attnum name="max len" val="15"/>
@@ -104,6 +106,7 @@
     <section name="skilltext">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Setup your driving skill level"/>
+      <attstr name="tip-spa" val="Configura tu nivel de habilidad de conducción"/>
       <attstr name="tip-cat" val="Escolliu el vostre nivell d'habilitat de conducció"/>
       <attstr name="tip-ru" val="Укажите ваш уровень навыка вождения"/>
       <attnum name="max len" val="12"/>
@@ -148,6 +151,7 @@
     <section name="geartext">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Choose your gear shifting mode"/>
+      <attstr name="tip-spa" val="Elija el modo de cambio de equipo"/>
       <attstr name="tip-cat" val="Escolliu el mode de canvi de marxes"/>
       <attstr name="tip-ru" val="Выберите режим переключения передач"/>
       <attnum name="max len" val="12"/>
@@ -167,6 +171,7 @@
     <section name="autoreversetext">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Auto reverse:"/>
+      <attstr name="text-spa" val="Auto inverso:"/>
       <attstr name="text-cat" val="Marxa enrere automàtica:"/>
       <attstr name="text-ru" val="Автореверс:"/>
       <attnum name="x" val="60"/>
@@ -210,6 +215,7 @@
     <section name="autotext">
       <attstr name="type" val="label"/>
       <attstr name="tip" val="Toggle inverted throttle / brake and auto-reverse shifting when stopped"/>
+      <attstr name="tip-spa" val="Toggle inverted throttle / freno y cambio automático al detenerse"/>
       <attstr name="tip-cat" val="Habiliteu acceleració / fre inversos i canvi a marxa enrere automàtics si esteu aturats"/>
       <attstr name="tip-ru" val="Инверсия газа и тормоза, а также автопереключение на передачу заднего хода при остановке"/>
       <attnum name="max len" val="12"/>
@@ -229,6 +235,7 @@
     <section name="racenumedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Your preferred racing number"/>
+      <attstr name="tip-spa" val="Tu número de carreras preferido"/>
       <attstr name="tip-cat" val="Escolliu el vostre dorsal"/>
       <attstr name="tip-ru" val="Желаемый гоночный номер"/>
       <attnum name="max len" val="2"/>
@@ -242,6 +249,7 @@
     <section name="pitstopedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Number of scheduled pit-stops"/>
+      <attstr name="tip-spa" val="Número de paradas programadas"/>
       <attstr name="tip-cat" val="Escolliu el nombre d'aturades previstes a boxes"/>
       <attstr name="tip-ru" val="Количество запланированных пит-стопов"/>
       <attnum name="max len" val="2"/>
@@ -256,6 +264,7 @@
     <section name="playerscrolllist">
       <attstr name="type" val="scroll list"/>
       <attstr name="tip" val="Choose a player profile"/>
+      <attstr name="tip-spa" val="Elija un perfil de jugador"/>
       <attstr name="tip-cat" val="Escolliu un perfil de jugador"/>
       <attstr name="tip-ru" val="Выберите профиль игрока"/>
       <attnum name="x" val="450"/>
@@ -273,6 +282,7 @@
     <section name="new">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Create a new player"/>
+      <attstr name="tip-spa" val="Crear un nuevo jugador"/>
       <attstr name="tip-cat" val="Creeu un nou jugador"/>
       <attstr name="tip-ru" val="Создать нового игрока"/>
       <attnum name="x" val="450"/>
@@ -288,6 +298,7 @@
     <section name="copy">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Copy selected player"/>
+      <attstr name="tip-spa" val="Copiar el reproductor seleccionado"/>
       <attstr name="tip-cat" val="Copieu el jugador seleccionat"/>
       <attstr name="tip-ru" val="Копировать выбранного игрока"/>
       <attnum name="x" val="500"/>
@@ -303,6 +314,7 @@
     <section name="delete">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Delete selected player"/>
+      <attstr name="tip-spa" val="Eliminar el jugador seleccionado"/>
       <attstr name="tip-cat" val="Esborreu el jugador seleccionat"/>
       <attstr name="tip-ru" val="Удалить выбранного игрока"/>
       <attnum name="x" val="550"/>
@@ -319,9 +331,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Controls"/>
+      <attstr name="text-spa" val="Controles"/>
       <attstr name="text-cat" val="Controls"/>
       <attstr name="text-ru" val="Управление"/>
       <attstr name="tip" val="Configure selected player's controls"/>
+      <attstr name="tip-spa" val="Configurar los controles del jugador seleccionado"/>
       <attstr name="tip-cat" val="Configureu els controls del jugador seleccionat"/>
       <attstr name="tip-ru" val="Настроить управление выбранного игрока"/>
       <attstr name="h align" val="left"/>
@@ -344,9 +358,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
@@ -369,9 +385,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-spa" val="Aplicar"/>
       <attstr name="text-cat" val="Aplicar"/>
       <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes"/>
+      <attstr name="tip-spa" val="Aceptar y guardar cambios"/>
       <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
       <attstr name="tip-ru" val="Принять и сохранить изменения"/>
       <attstr name="h align" val="left"/>
@@ -394,6 +412,7 @@
     <section name="webusernameedit">
       <attstr name="type" val="edit box"/>
       <attstr name="tip" val="Enter your username"/>
+      <attstr name="tip-spa" val="Introduzca su nombre de usuario"/>
       <attstr name="tip-cat" val="Introduïu el vostre nom d'usuari"/>
       <attstr name="tip-ru" val="Введите ваше имя пользователя"/>
       <attnum name="max len" val="16"/>
@@ -424,9 +443,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Test Login"/>
+      <attstr name="text-spa" val="Acceder"/>
       <attstr name="text-cat" val="Autenticar"/>
       <attstr name="text-ru" val="Проверить вход"/>
       <attstr name="tip" val="Test the login with current username and password"/>
+      <attstr name="tip-spa" val="Pruebe a registrarse con el nombre de usuario actual y contraseña"/>
       <attstr name="tip-cat" val="Comproveu l'autenticació amb l'usuari i contrasenya donats"/>
       <attstr name="tip-ru" val="Проверить вход с текущим именем пользователя и паролем"/>
       <attstr name="h align" val="left"/>
@@ -450,6 +471,7 @@
       <attstr name="type" val="check box"/>
       <attstr name="text" val=""/>
       <attstr name="tip" val="Check to enable webServer features (Pro level only)"/>
+      <attstr name="tip-spa" val="Habilitar el servidor web (sólo disponible en nivel Pro)"/>
       <attstr name="tip-cat" val="Habiliteu el servidor web (només disponible al nivell Pro)"/>
       <attstr name="tip-ru" val="Включение веб-сервера (только для уровня навыка Про)"/>
       <attnum name="x" val="267"/>
@@ -478,9 +500,11 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Name:"/>
+      <attstr name="text-spa" val="Nombre:"/>
       <attstr name="text-cat" val="Nom:"/>
       <attstr name="text-ru" val="Имя:"/>
       <attstr name="tip" val="Enter your driver name"/>
+      <attstr name="tip-spa" val="Introduzca su nombre de conductor"/>
       <attstr name="tip-cat" val="Introduïu el nom del vostre conductor"/>
       <attstr name="tip-ru" val="Введите ваше имя пилота"/>
       <attnum name="x" val="60"/>
@@ -498,6 +522,7 @@
 	<section name="4">
 	  <attstr name="type" val="label"/>
 	  <attstr name="text" val="Nationality:"/>
+	  <attstr name="text-spa" val="Nacionalidad:"/>
 	  <attstr name="text-cat" val="Nacionalitat:"/>
 	  <attstr name="text-ru" val="Страна:"/>
 	  <attnum name="x" val="60"/>
@@ -515,6 +540,7 @@
 	<section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Skill level:"/>
+      <attstr name="text-spa" val="Nivel de habilidad:"/>
       <attstr name="text-cat" val="Nivell d'habilitat:"/>
       <attstr name="text-ru" val="Уровень навыка:"/>
       <attnum name="x" val="60"/>
@@ -532,6 +558,7 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Gear change:"/>
+      <attstr name="text-spa" val="Cambio de marchas:"/>
       <attstr name="text-cat" val="Canvi de marxes:"/>
       <attstr name="text-ru" val="Переключение передач:"/>
       <attnum name="x" val="60"/>
@@ -549,9 +576,11 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Racing number:"/>
+      <attstr name="text-spa" val="Dorsal:"/>
       <attstr name="text-cat" val="Dorsal:"/>
       <attstr name="text-ru" val="Гоночный номер:"/>
       <attstr name="tip" val="Your preferred racing number (for the number plate on the car ; 0 = auto)"/>
+      <attstr name="tip-spa" val="Escoja su dorsal (para la matrícula en el coche ; 0 = auto)"/>
       <attstr name="tip-cat" val="Escolliu el vostre dorsal (per a la matrícula del cotxe ; 0 = automàtic)"/>
       <attstr name="tip-ru" val="Предпочитаемый гоночный номер (на номерной табличке; 0 = авто)"/>
       <attnum name="x" val="60"/>
@@ -569,9 +598,11 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pit stops:"/>
+      <attstr name="text-spa" val="Número de paradas:"/>
       <attstr name="text-cat" val="Nombre d'aturades:"/>
       <attstr name="text-ru" val="Пит-стопы:"/>
       <attstr name="tip" val="Number of scheduled pit-stops (for optimized refueling ; 0 = auto)"/>
+      <attstr name="tip-spa" val="Número de paradas en boxes previstas (para repostar de forma óptima ; 0 = auto)"/>
       <attstr name="tip-cat" val="Nombre d'aturades previstes a boxes (per repostar de forma òptima ; 0 = automàtic)"/>
       <attstr name="tip-ru" val="Количество запланированных пит-стопов (для оптимизации заправки ; 0 = авто)"/>
       <attnum name="x" val="60"/>
@@ -590,6 +621,7 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Available players:"/>
+      <attstr name="text-spa" val="Jugadores disponibles:"/>
       <attstr name="text-cat" val="Jugadors disponibles:"/>
       <attstr name="text-ru" val="Доступные игроки:"/>
       <attnum name="x" val="450"/>
@@ -613,6 +645,7 @@
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Player configuration"/>
+      <attstr name="text-spa" val="Configuración del jugador"/>
       <attstr name="text-cat" val="Configuració del jugador"/>
       <attstr name="text-ru" val="Настройки игрока"/>
       <attnum name="x" val="300"/>
@@ -630,6 +663,7 @@
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer (Pro level only):"/>
+      <attstr name="text-spa" val="Servidor web (sólo Pro):"/>
       <attstr name="text-cat" val="Servidor web (només Pro):"/>
       <attstr name="text-ru" val="Веб-сервер (только для навыка Про):"/>
       <attnum name="x" val="60"/>
@@ -647,6 +681,7 @@
     <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer Username:"/>
+      <attstr name="text-spa" val="Usuario servidor web:"/>
       <attstr name="text-cat" val="Nom d'usuari servidor web:"/>
       <attstr name="text-ru" val="Логин для веб-сервера:"/>
       <attnum name="x" val="60"/>
@@ -664,6 +699,7 @@
     <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="WebServer password:"/>
+      <attstr name="text-spa" val="Contraseña servidor web:"/>
       <attstr name="text-cat" val="Contrasenya servidor web:"/>
       <attstr name="text-ru" val="Пароль:"/>
       <attnum name="x" val="60"/>

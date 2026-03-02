@@ -19,6 +19,7 @@
   <section name="translatable">
     <section name="title">
       <attstr name="text" val="Results: %s at %s"/>
+      <attstr name="text-spa" val="Resultados: % en %s"/>
       <attstr name="text-cat" val="Resultats: %s a %s"/>
       <attstr name="text-ru" val="Результаты: %s - %s"/>
     </section>

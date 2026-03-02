@@ -12,9 +12,11 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
+			<attstr name="text-spa" val="Atrás"/>
 			<attstr name="text-cat" val="Tornar"/>
 			<attstr name="text-ru" val="Назад"/>
 			<attstr name="tip" val="Back to downloads menu"/>
+			<attstr name="tip-spa" val="Volver al menú de descargas"/>
 			<attstr name="tip-cat" val="Torneu al menú de baixades"/>
 			<attstr name="tip-ru" val="Вернуться в меню загрузок"/>
 			<attstr name="h align" val="left"/>
@@ -36,6 +38,7 @@
 		<section name="repos">
 			<attstr name="type" val="scroll list"/>
 			<attstr name="tip" val="Repository list"/>
+			<attstr name="tip-spa" val="Lista de repositorios"/>
 			<attstr name="tip-cat" val="Llistat de repositoris"/>
 			<attstr name="tip-ru" val="Список репозиториев"/>
 			<attnum name="x" val="40"/>
@@ -52,6 +55,7 @@
 		<section name="url">
 			<attstr name="type" val="edit box"/>
 			<attstr name="tip" val="Enter a repository URL"/>
+			<attstr name="tip-spa" val="Introduzca la URL del repositorio"/>
 			<attstr name="tip-cat" val="Introduïu la URL del repositori"/>
 			<attstr name="tip-ru" val="Введите URL репозитория"/>
 			<attnum name="max len" val="128"/>
@@ -64,6 +68,7 @@
 		<section name="add">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Add a new repository"/>
+			<attstr name="tip-spa" val="Añadir un nuevo repositorio"/>
 			<attstr name="tip-cat" val="Afegiu un nou repositori"/>
 			<attstr name="tip-ru" val="Добавить репозиторий"/>
 			<attnum name="x" val="300"/>
@@ -78,6 +83,7 @@
 		<section name="delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete selected repository"/>
+			<attstr name="tip-spa" val="Eliminar el repositorio seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el repositori seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный репозиторий"/>
 			<attnum name="x" val="350"/>
@@ -106,6 +112,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Repository manager"/>
+			<attstr name="text-spa" val="Gestor de repositorios"/>
 			<attstr name="text-cat" val="Gestor de repositoris"/>
 			<attstr name="text-ru" val="Менеджер репозиториев"/>
 			<attnum name="x" val="300"/>
@@ -125,6 +132,7 @@
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="350"/>
 			<attstr name="text" val="Configured repositories:"/>
+			<attstr name="text-spa" val="Repositorios configurados:"/>
 			<attstr name="text-cat" val="Configureu els repositoris:"/>
 			<attstr name="text-ru" val="Настроенные репозитории:"/>
 			<attstr name="h align" val="left"/>
