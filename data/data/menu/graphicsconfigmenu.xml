@@ -348,14 +348,6 @@
 			<attnum name="image width" val="24"/>
 			<attnum name="image height" val="24"/>
 		</section>
-		<section name="texturecompression_bg">
-			<attstr name="type" val="static image"/>
-			<attnum name="x" val="70"/>
-			<attnum name="y" val="139"/>
-			<attnum name="width" val="200"/>
-			<attnum name="height" val="24"/>
-			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
-		</section>
 		<section name="texturecompression_lbl">
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="20"/>
@@ -512,6 +504,36 @@
 			<attstr name="font" val="small_t"/>
 			<attstr name="color" val="0xa6a6a6"/>
 		</section>
+		<section name="speedunit">
+			<attstr name="type" val="combo box"/>
+			<attnum name="max len" val="15"/>
+			<attstr name="tip" val="Select speed unit as displayed by the tachometer."/>
+			<attstr name="tip-cat" val="Seleccioneu la unitat de velocitat mostrada pel tacòmetre."/>
+			<attnum name="x" val="270"/>
+			<attnum name="y" val="140"/>
+			<attnum name="width" val="240"/>
+			<attnum name="arrows width" val="24"/>
+			<attnum name="arrows height" val="24"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFCC00"/>
+			<attstr name="font" val="medium"/>
+			<attnum name="image width" val="24"/>
+			<attnum name="image height" val="24"/>
+		</section>
+		<section name="speedunit_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="142"/>
+			<attstr name="text" val="Speed unit:"/>
+			<attstr name="text-cat" val="Unitat de velocitat:"/>
+			<attstr name="tip" val="Select speed unit as displayed by the tachometer."/>
+			<attstr name="tip-cat" val="Seleccioneu la unitat de velocitat mostrada pel tacòmetre."/>
+			<attstr name="h align" val="right"/>
+			<attnum name="width" val="220"/>
+			<attstr name="font" val="small_t"/>
+			<attstr name="color" val="0xa6a6a6"/>
+		</section>
 	</section>
 	<section name="static controls">
 		<section name="1">
@@ -600,6 +622,14 @@
 			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
 		</section>
 		<section name="11">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="70"/>
+			<attnum name="y" val="139"/>
+			<attnum name="width" val="200"/>
+			<attnum name="height" val="24"/>
+			<attstr name="image" val="data/img/bg-button-big-normal.png"/>
+		</section>
+		<section name="12">
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="352"/>
@@ -614,7 +644,7 @@
 			<attstr name="font" val="small_t"/>
 			<attstr name="color" val="0xa6a6a6"/>
 		</section>
-		<section name="12">
+		<section name="13">
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="322"/>
@@ -629,7 +659,7 @@
 			<attstr name="font" val="small_t"/>
 			<attstr name="color" val="0xa6a6a6"/>
 		</section>
-		<section name="13">
+		<section name="14">
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="292"/>
@@ -644,7 +674,7 @@
 			<attstr name="font" val="small_t"/>
 			<attstr name="color" val="0xa6a6a6"/>
 		</section>
-		<section name="14">
+		<section name="15">
 			<attstr name="type" val="label"/>
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="262"/>
