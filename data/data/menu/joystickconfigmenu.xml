@@ -19,41 +19,49 @@
   <section name="translatable">
     <section name="centerpos">
       <attstr name="text" val="Center the joystick then press a button"/>
+      <attstr name="text-spa" val="Centre el joystick y pulse un botón"/>
       <attstr name="text-cat" val="Centreu el joystick i pitgeu un botó"/>
       <attstr name="text-ru" val="Отцентруйте джойстик и нажмите кнопку"/>
     </section>
     <section name="steerleft">
       <attstr name="text" val="Hold steer left and press a button"/>
+      <attstr name="text-spa" val="Gire a la izquierda y pulse un botón"/>
       <attstr name="text-cat" val="Gireu a l'esquerra i pitgeu un botó"/>
       <attstr name="text-ru" val="Поверните налево и нажмите кнопку"/>
     </section>
     <section name="steerright">
       <attstr name="text" val="Hold steer right and press a button"/>
+      <attstr name="text-spa" val="Gire a la derecha y pulse un botón"/>
       <attstr name="text-cat" val="Gireu a la dreta i pitgeu un botó"/>
       <attstr name="text-ru" val="Поверните направо и нажмите кнопку"/>
     </section>
     <section name="fullthrottle">
       <attstr name="text" val="Apply full throttle and press a button"/>
+      <attstr name="text-spa" val="Acelere a fondo y pulse un botón"/>
       <attstr name="text-cat" val="Accelereu a fons i pitgeu un botó"/>
       <attstr name="text-ru" val="Выжмите газ полностью и нажмите кнопку"/>
     </section>
     <section name="fullbrake">
       <attstr name="text" val="Apply full brake and press a button"/>
+      <attstr name="text-spa" val="Frene a fondo y pulse un botón"/>
       <attstr name="text-cat" val="Freneu a fons i pitgeu un botó"/>
       <attstr name="text-ru" val="Выжмите тормоз полностью и нажмите кнопку"/>
     </section>
     <section name="fullclutch">
       <attstr name="text" val="Apply full clutch and press a button"/>
+      <attstr name="text-spa" val="Embrague a fondo y pulse un botón"/>
       <attstr name="text-cat" val="Embragueu a fons i pitgeu un botó"/>
       <attstr name="text-ru" val="Выжмите сцепление полностью и нажмите кнопку"/>
     </section>
     <section name="completed">
       <attstr name="text" val="Joystick calibration completed"/>
+      <attstr name="text-spa" val="Calibración de joystick completada"/>
       <attstr name="text-cat" val="Cal·libració del joystick finalitzada"/>
       <attstr name="text-ru" val="Калибровка джойстика выполнена"/>
     </section>
     <section name="failed">
       <attstr name="text" val="Calibration failed"/>
+      <attstr name="text-spa" val="Falló la calibración"/>
       <attstr name="text-cat" val="La cal·libració ha fallat"/>
       <attstr name="text-ru" val="Не удалось откалибровать"/>
     </section>
@@ -63,6 +71,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Chosen axis for steering control"/>
+      <attstr name="tip-spa" val="Eje elegido para el control de dirección"/>
       <attstr name="tip-cat" val="Eix seleccionat per al control de gir"/>
       <attstr name="tip-ru" val="Выбранная ось для руления"/>
       <attnum name="x" val="260"/>
@@ -98,6 +107,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Chosen axis for throttle control"/>
+      <attstr name="tip-spa" val="Eje elegido para el control del acelerador"/>
       <attstr name="tip-cat" val="Eix seleccionat per al control d'acceleració"/>
       <attstr name="tip-ru" val="Выбранная ось для управления газом"/>
       <attnum name="x" val="260"/>
@@ -133,6 +143,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Chosen axis for brakes control"/>
+      <attstr name="tip-spa" val="Eje elegido para el control de frenos"/>
       <attstr name="tip-cat" val="Eix seleccionat per al control de frens"/>
       <attstr name="tip-ru" val="Выбранная ось для управления торможением"/>
       <attnum name="x" val="260"/>
@@ -168,6 +179,7 @@
       <attstr name="type" val="label"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Chosen axis for clutch control"/>
+      <attstr name="tip-spa" val="Eje elegido para el control del embrague"/>
       <attstr name="tip-cat" val="Eix seleccionat per al control de l'embragatge"/>
       <attstr name="tip-ru" val="Выбранная ось для управления сцеплением"/>
       <attnum name="x" val="260"/>
@@ -214,9 +226,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Reset"/>
+      <attstr name="text-spa" val="Reset"/>
       <attstr name="text-cat" val="Reiniciar"/>
       <attstr name="text-ru" val="Сбросить"/>
       <attstr name="tip" val="Restart calibration procedure"/>
+      <attstr name="tip-spa" val="Reiniciar el procedimiento de calibración"/>
       <attstr name="tip-cat" val="Reinicieu el procediment de cal·libració"/>
       <attstr name="tip-ru" val="Перезапустить процесс калибровки"/>
       <attstr name="h align" val="left"/>
@@ -239,9 +253,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-spa" val="Siguiente"/>
       <attstr name="text-cat" val="Següent"/>
       <attstr name="text-ru" val="След."/>
       <attstr name="tip" val="Proceed to the next calibration page"/>
+      <attstr name="tip-spa" val="Continuar a la siguiente página de calibración"/>
       <attstr name="tip-cat" val="Procediu a la següent pàgina de cal·libració"/>
       <attstr name="tip-ru" val="Перейти к следующей странице калибровки"/>
       <attstr name="h align" val="left"/>
@@ -264,9 +280,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
@@ -289,9 +307,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Done"/>
+      <attstr name="text-spa" val="Hecho"/>
       <attstr name="text-cat" val="Fet"/>
       <attstr name="text-ru" val="Выполнено"/>
       <attstr name="tip" val="Done, return to control config"/>
+      <attstr name="tip-spa" val="Hecho, volver al menú de configuración de controles"/>
       <attstr name="tip-cat" val="Fet, torneu al menú de configuració dels controls"/>
       <attstr name="tip-ru" val="Выполнено, перейти к настройке управления"/>
       <attstr name="h align" val="left"/>
@@ -327,6 +347,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Joystick configuration"/>
+      <attstr name="text-spa" val="Configuración Joystick"/>
       <attstr name="text-cat" val="Configuració del joystick"/>
       <attstr name="text-ru" val="Настройки джойстика"/>
       <attnum name="x" val="300"/>
@@ -380,6 +401,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="354"/>
       <attstr name="text" val="Steer:"/>
+      <attstr name="text-spa" val="Dirección:"/>
       <attstr name="text-cat" val="Gir:"/>
       <attstr name="text-ru" val="Руль:"/>
       <attstr name="h align" val="right"/>
@@ -392,6 +414,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="324"/>
       <attstr name="text" val="Throttle:"/>
+      <attstr name="text-spa" val="Acelerador:"/>
       <attstr name="text-cat" val="Accelerador:"/>
       <attstr name="text-ru" val="Газ:"/>
       <attstr name="h align" val="right"/>
@@ -404,6 +427,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="294"/>
       <attstr name="text" val="Brake:"/>
+      <attstr name="text-spa" val="Frenos:"/>
       <attstr name="text-cat" val="Frens:"/>
       <attstr name="text-ru" val="Тормоз:"/>
       <attstr name="h align" val="right"/>
@@ -416,6 +440,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="264"/>
       <attstr name="text" val="Clutch:"/>
+      <attstr name="text-spa" val="Embrague:"/>
       <attstr name="text-cat" val="Embragatge:"/>
       <attstr name="text-ru" val="Сцепление:"/>
       <attstr name="h align" val="right"/>

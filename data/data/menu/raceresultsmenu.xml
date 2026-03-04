@@ -19,6 +19,7 @@
   <section name="translatable">
     <section name="title">
       <attstr name="text" val="Results: %s at %s"/>
+      <attstr name="text-spa" val="Resultados: % en %s"/>
       <attstr name="text-cat" val="Resultats: %s a %s"/>
     </section>
   </section>
@@ -234,6 +235,7 @@
     <section name="PreviousPageArrow">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Previous results page"/>
+      <attstr name="tip-spa" val="Página de resultados anteriores"/>
       <attstr name="tip-cat" val="Pàgina de resultats anterior"/>
       <attstr name="tip-ru" val="Предыдущая страница результатов"/>
       <attnum name="x" val="600"/>
@@ -250,9 +252,11 @@
       <attstr name="show box" val="no"/>
 
       <attstr name="text" val="Continue"/>
+      <attstr name="text-spa" val="Continuar"/>
       <attstr name="text-cat" val="Continuar"/>
       <attstr name="text-ru" val="Продолжить"/>
       <attstr name="tip" val="Go on with next session of this event, if any"/>
+      <attstr name="tip-spa" val="Continúa con la próxima sesión de este evento, si hay"/>
       <attstr name="tip-cat" val="Continuar amb la següent sessió"/>
       <attstr name="tip-ru" val="Перейти к следующей сессии события, при наличии"/>
       <attstr name="h align" val="left"/>
@@ -275,9 +279,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Replay"/>
+      <attstr name="text-spa" val="Replay"/>
       <attstr name="text-cat" val="Repetició"/>
       <attstr name="text-ru" val="Повтор"/>
       <attstr name="tip" val="View a replay of the race"/>
+      <attstr name="tip-spa" val="Ver una repetición de la carrera"/>
       <attstr name="tip-cat" val="Mireu la repetició de la cursa"/>
       <attstr name="tip-ru" val="Посмотреть повтор гонки"/>
       <attstr name="h align" val="left"/>
@@ -328,9 +334,11 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
+      <attstr name="text-spa" val="Rk"/>
       <attstr name="text-cat" val="Pos"/>
       <attstr name="text-ru" val="Поз."/>
       <attstr name="tip" val="Rank of the competitor"/>
+      <attstr name="tip-spa" val="Rank del competidor"/>
       <attstr name="tip-cat" val="Posició del competidor"/>
       <attstr name="tip-ru" val="Позиция участника"/>
       <attnum name="x" val="5"/>
@@ -346,8 +354,10 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Adv"/>
+      <attstr name="text-spa" val="Adv"/>
       <attstr name="text-cat" val="Adv"/>
       <attstr name="tip" val="Gained places from the starting grid"/>
+      <attstr name="tip-spa" val="Posiciones ganades desde la parilla de salida"/>
       <attstr name="tip-cat" val="Places guanyades des de la graella de sortida"/>
       <attstr name="tip-ru" val="Набрано мест со стартовой решетки"/>
       <attnum name="x" val="30"/>
@@ -363,9 +373,11 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
+      <attstr name="text-spa" val="Conductor"/>
       <attstr name="text-cat" val="Pilot"/>
       <attstr name="text-ru" val="Пилот"/>
       <attstr name="tip" val="Name of the competitor"/>
+      <attstr name="tip-spa" val="Nombre del competidor"/>
       <attstr name="tip-cat" val="Nom del pilot"/>
       <attstr name="tip-ru" val="Имя пилота"/>
       <attnum name="x" val="60"/>
@@ -382,9 +394,11 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Type"/>
+      <attstr name="text-spa" val="Tipo"/>
       <attstr name="text-cat" val="Tipus"/>
       <attstr name="text-ru" val="Тип"/>
       <attstr name="tip" val="Type of driver"/>
+      <attstr name="tip-spa" val="Tipo de conductor"/>
       <attstr name="tip-cat" val="Tipus de pilot"/>
       <attstr name="tip-ru" val="Тип пилота"/>
       <attnum name="x" val="200"/>
@@ -401,9 +415,11 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
+      <attstr name="text-spa" val="Car"/>
       <attstr name="text-cat" val="Cotxe"/>
       <attstr name="text-ru" val="Автомобиль"/>
       <attstr name="tip" val="Car model"/>
+      <attstr name="tip-spa" val="Modelo de coche"/>
       <attstr name="tip-cat" val="Model de cotxe"/>
       <attstr name="tip-ru" val="Модель авто"/>
       <attnum name="x" val="260"/>
@@ -420,9 +436,11 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Nat"/>
+      <attstr name="text-spa" val="Nat"/>
       <attstr name="text-cat" val="Nac"/>
       <attstr name="text-ru" val="Стр"/>
       <attstr name="tip" val="Nation"/>
+      <attstr name="tip-spa" val="Nación"/>
       <attstr name="tip-cat" val="Nacionalitat"/>
       <attstr name="tip-ru" val="Страна"/>
       <attnum name="x" val="347"/>
@@ -439,9 +457,11 @@
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Total"/>
+      <attstr name="text-spa" val="Total"/>
       <attstr name="text-cat" val="Total"/>
       <attstr name="text-ru" val="Общее вр."/>
       <attstr name="tip" val="Total race time"/>
+      <attstr name="tip-spa" val="Tiempo de carrera total"/>
       <attstr name="tip-cat" val="Temps total de cursa"/>
       <attstr name="tip-ru" val="Общее время гонки"/>
       <attnum name="x" val="375"/>
@@ -458,9 +478,11 @@
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Best"/>
+      <attstr name="text-spa" val="Mejor"/>
       <attstr name="text-cat" val="Millor"/>
       <attstr name="text-ru" val="Лучший"/>
       <attstr name="tip" val="Best lap time"/>
+      <attstr name="tip-spa" val="Mejor tiempo de vuelta"/>
       <attstr name="tip-cat" val="Millor temps de volta"/>
       <attstr name="tip-ru" val="Лучшее время круга"/>
       <attnum name="x" val="445"/>
@@ -477,9 +499,11 @@
     <section name="12">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Laps"/>
+      <attstr name="text-spa" val="Cambios"/>
       <attstr name="text-cat" val="Vlt."/>
       <attstr name="text-ru" val="Круги"/>
       <attstr name="tip" val="Number of laps"/>
+      <attstr name="tip-spa" val="Número de vueltas"/>
       <attstr name="tip-cat" val="Nombre de voltes"/>
       <attstr name="tip-ru" val="Количество кругов"/>
       <attnum name="x" val="504"/>
@@ -496,9 +520,11 @@
     <section name="13">
       <attstr name="type" val="label"/>
       <attstr name="text" val="T.Sp."/>
+      <attstr name="text-spa" val="T.Sp."/>
       <attstr name="text-cat" val="V.Màx."/>
       <attstr name="text-ru" val="М.ск."/>
       <attstr name="tip" val="Top speed"/>
+      <attstr name="tip-spa" val="Velocidad máxima"/>
       <attstr name="tip-cat" val="Màxima velocitat assolida"/>
       <attstr name="tip-ru" val="Максимальная скорость"/>
       <attnum name="x" val="530"/>
@@ -515,9 +541,11 @@
     <section name="14">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dam."/>
+      <attstr name="text-spa" val="Maldición."/>
       <attstr name="text-cat" val="Danys"/>
       <attstr name="text-ru" val="Повр."/>
       <attstr name="tip" val="Amount of damages"/>
+      <attstr name="tip-spa" val="Cantidad de daños"/>
       <attstr name="tip-cat" val="Quantitat de danys"/>
       <attstr name="tip-ru" val="Количество повреждений"/>
       <attnum name="x" val="574"/>
@@ -533,9 +561,11 @@
     <section name="15">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits"/>
+      <attstr name="text-spa" val="Pits"/>
       <attstr name="text-cat" val="Boxes"/>
       <attstr name="text-ru" val="Боксы"/>
       <attstr name="tip" val="Number of pit stops achieved"/>
+      <attstr name="tip-spa" val="Número de paradas alcanzadas"/>
       <attstr name="tip-cat" val="Nombre d'aturades a boxes realitzades"/>
       <attstr name="tip-ru" val="Количество пит-стопов"/>
       <attnum name="x" val="608"/>

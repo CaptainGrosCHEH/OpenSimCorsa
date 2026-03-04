@@ -16,6 +16,7 @@
 <params name="Speedway" type="parameter">
   <section name="Header">
     <attstr name="name" val="Speedways"/>
+    <attstr name="name-spa" val="Speedways"/>
     <attstr name="name-cat" val="Circuits de velocitat"/>
   </section>
 </params>

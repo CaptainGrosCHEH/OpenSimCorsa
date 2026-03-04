@@ -19,21 +19,25 @@
   <section name="translatable">
     <section name="centerpos">
       <attstr name="text" val="Center the axis and then press a button"/>
+      <attstr name="text-spa" val="Centrar el eje y luego presionar un botón"/>
       <attstr name="text-cat" val="Deixeu l'eix en repòs i pitgeu un botó"/>
       <attstr name="text-ru" val="Отцентруйте оси и нажмите кнопку"/>
     </section>
     <section name="apply">
       <attstr name="text" val="Apply the command above and press a button"/>
+      <attstr name="text-spa" val="Aplica el comando arriba y pulsa un botón"/>
       <attstr name="text-cat" val="Apliqueu la comanda de dalt i pitgeu un botó"/>
       <attstr name="text-ru" val="Примените команду выше и нажмите кнопку"/>
     </section>
     <section name="complete">
       <attstr name="text" val="Calibration completed"/>
+      <attstr name="text-spa" val="Calibración completada"/>
       <attstr name="text-cat" val="Cal·libració finalitzada"/>
       <attstr name="text-ru" val="Калибровка выполнена"/>
     </section>
     <section name="failed">
       <attstr name="text" val="Calibration failed"/>
+      <attstr name="text-spa" val="Falló la calibración"/>
       <attstr name="text-cat" val="La cal·libració ha fallat"/>
       <attstr name="text-ru" val="Не удалось откалибровать"/>
     </section>
@@ -76,9 +80,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
@@ -101,9 +107,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Reset"/>
+      <attstr name="text-spa" val="Reset"/>
       <attstr name="text-cat" val="Reiniciar"/>
       <attstr name="text-ru" val="Сбросить"/>
       <attstr name="tip" val="Restart calibration procedure"/>
+      <attstr name="tip-spa" val="Procedimiento de calibración reiniciar"/>
       <attstr name="tip-cat" val="Reinicieu el procediment de cal·libració"/>
       <attstr name="tip-ru" val="Перезапустить процесс калибровки"/>
       <attstr name="h align" val="left"/>
@@ -126,9 +134,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-spa" val="Siguiente"/>
       <attstr name="text-cat" val="Següent"/>
       <attstr name="text-ru" val="След."/>
       <attstr name="tip" val="Proceed to the next calibration page"/>
+      <attstr name="tip-spa" val="Procedido a la siguiente página de calibración"/>
       <attstr name="tip-cat" val="Procediu a la següent pàgina de cal·libració"/>
       <attstr name="tip-ru" val="Перейти к следующей странице калибровки"/>
       <attstr name="h align" val="left"/>
@@ -151,9 +161,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Done"/>
+      <attstr name="text-spa" val="Hecho"/>
       <attstr name="text-cat" val="Fet"/>
       <attstr name="text-ru" val="Выполнено"/>
       <attstr name="tip" val="Done, return to control config"/>
+      <attstr name="tip-spa" val="Hecho, volver a controlar config"/>
       <attstr name="tip-cat" val="Fet, torneu al menú de configuració dels controls"/>
       <attstr name="tip-ru" val="Выполнено, перейти к настройке управления"/>
       <attstr name="h align" val="left"/>
@@ -189,6 +201,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Joy-to-button configuration"/>
+      <attstr name="text-spa" val="Configuración Joy-to-button"/>
       <attstr name="text-cat" val="Configuració de joystick a botons"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>

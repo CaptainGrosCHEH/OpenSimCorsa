@@ -24,6 +24,7 @@
   <section name="translatable">
     <section name="garage">
       <attstr name="text" val="%s's garage"/>
+      <attstr name="text-spa" val="El garaje de %s"/>
       <attstr name="text-cat" val="Garatge d'en/na %s"/>
       <attstr name="text-ru" val="Гараж %s"/>
     </section>
@@ -50,6 +51,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car category"/>
+      <attstr name="tip-spa" val="Seleccione su categoría de coche"/>
       <attstr name="tip-cat" val="Escolliu la vostra categoria de cotxe"/>
       <attstr name="tip-ru" val="Выберите категорию автомобиля"/>
       <attnum name="x" val="160"/>
@@ -66,6 +68,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car model"/>
+      <attstr name="tip-spa" val="Seleccione su modelo de coche"/>
       <attstr name="tip-cat" val="Escolliu el vostre model de cotxe"/>
       <attstr name="tip-ru" val="Выберите модель автомобиля"/>
       <attnum name="x" val="160"/>
@@ -82,6 +85,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="30"/>
       <attstr name="tip" val="Select your car skin"/>
+      <attstr name="tip-spa" val="Seleccione su piel del coche"/>
       <attstr name="tip-cat" val="Escolliu la vostra pintura"/>
       <attstr name="tip-ru" val="Выберите ливрею автомобиля"/>
       <attnum name="x" val="160"/>
@@ -108,6 +112,7 @@
     <section name="TopSpeedProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Top speed (0 to 400 km/h)"/>
+      <attstr name="tip-spa" val="Velocidad máxima (0 a 400 km/h)"/>
       <attstr name="tip-cat" val="Velocitat màxima (de 0 a 400 km/h)"/>
       <attstr name="tip-ru" val="Максимальная скорость (0..400 км/ч)"/>
       <attnum name="x" val="470"/>
@@ -122,6 +127,7 @@
     <section name="PowerMassRatioProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Power to mass ratio (0 to 2 bhp/kg)"/>
+      <attstr name="tip-spa" val="ratio de potencia a masa (0 a 2 bhp/kg)"/>
       <attstr name="tip-cat" val="Relació massa/potència (0 a 2 bhp/kg)"/>
       <attstr name="tip-ru" val="Отношение мощности к массе (0..2 bhp/кг)"/>
       <attnum name="x" val="470"/>
@@ -136,6 +142,7 @@
     <section name="LowSpeedGripProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="How the tires stick to the ground (0 to 20 m/s²)"/>
+      <attstr name="tip-spa" val="Cómo los neumáticos se pegan al suelo (0 a 20 m/s2)"/>
       <attstr name="tip-cat" val="Fregament de les rodes al sòl (0 a 20 m/s²)"/>
       <attstr name="tip-ru" val="Сила сцепления шин с дорогой (0..20 м/с²)"/>
       <attnum name="x" val="470"/>
@@ -150,6 +157,7 @@
     <section name="HighSpeedGripProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Aerodynamic downforce, at high speeds (0 to 50 m/s²)"/>
+      <attstr name="tip-spa" val="Fuerza aerodinámica a alta velocidad (0 a 50 m/s2)"/>
       <attstr name="tip-cat" val="Força aerodinàmica a altes velocitats (0 a 50 m/s²)"/>
       <attstr name="tip-ru" val="Прижимная сила на высоких скоростях (0..50 м/с²)"/>
       <attnum name="x" val="470"/>
@@ -164,6 +172,7 @@
     <section name="CorneringProgress">
       <attstr name="type" val="progress bar"/>
       <attstr name="tip" val="Ability to turn quickly = inv. of Z axis inertia (0 to 0.01 1/m.kg)"/>
+      <attstr name="tip-spa" val="Capacidad para girar rápidamente = inv. de Z axis inertia (0 a 0.01 1/m.kg)"/>
       <attstr name="tip-cat" val="Habilitat per girar ràpidament = inversa de la inèrcia a l'eix Z (0 a 0.01 1/m.kg)"/>
       <attstr name="tip-ru" val="Показатель быстроты поворота = величина, обратная инерции отн. оси Z (0..0.01 1/кгс.м)"/>
       <attnum name="x" val="470"/>
@@ -226,9 +235,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Setup"/>
+      <attstr name="text-spa" val="Configurar"/>
       <attstr name="text-cat" val="Ajustos"/>
       <attstr name="text-ru" val="Настройки"/>
       <attstr name="tip" val="Car setup"/>
+      <attstr name="tip-spa" val="Configuración del coche"/>
       <attstr name="tip-cat" val="Configuració del vehicle"/>
       <attstr name="tip-ru" val="Настройки автомобиля"/>
       <attstr name="h align" val="left"/>
@@ -252,9 +263,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
@@ -278,9 +291,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-spa" val="Aplicar"/>
       <attstr name="text-cat" val="Aplicar"/>
       <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes"/>
+      <attstr name="tip-spa" val="Aceptar y guardar cambios"/>
       <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
       <attstr name="tip-ru" val="Принять и сохранить изменения"/>
       <attstr name="h align" val="left"/>
@@ -319,6 +334,7 @@
       <attnum name="x" val="50"/>
       <attnum name="y" val="340"/>
       <attstr name="text" val="Category:"/>
+      <attstr name="text-spa" val="Categoría:"/>
       <attstr name="text-cat" val="Categoria:"/>
       <attstr name="text-ru" val="Категория:"/>
       <attstr name="font" val="small_t"/>
@@ -335,6 +351,7 @@
       <attnum name="x" val="50"/>
       <attnum name="y" val="310"/>
       <attstr name="text" val="Model:"/>
+      <attstr name="text-spa" val="Modelo:"/>
       <attstr name="text-cat" val="Model:"/>
       <attstr name="text-ru" val="Модель:"/>
       <attstr name="font" val="small_t"/>
@@ -351,6 +368,7 @@
       <attnum name="x" val="50"/>
       <attnum name="y" val="280"/>
       <attstr name="text" val="Skin:"/>
+      <attstr name="text-spa" val="Skin:"/>
       <attstr name="text-cat" val="Pintura:"/>
       <attstr name="text-ru" val="Ливрея:"/>
       <attstr name="font" val="small_t"/>
@@ -370,6 +388,7 @@
       <attnum name="width" val="250"/>
       <attstr name="h align" val="left"/>
       <attstr name="text" val="Overall rating"/>
+      <attstr name="text-spa" val="Valoración general"/>
       <attstr name="text-cat" val="Valoració general"/>
       <attstr name="text-ru" val="Общая оценка"/>
       <attstr name="font" val="medium"/>
@@ -384,6 +403,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="330"/>
       <attstr name="text" val="Top speed:"/>
+      <attstr name="text-spa" val="Velocidad máxima:"/>
       <attstr name="text-cat" val="Velocitat màx.:"/>
       <attstr name="text-ru" val="Макс. скорость:"/>
       <attstr name="font" val="small_t"/>
@@ -400,6 +420,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="310"/>
       <attstr name="text" val="Acceleration:"/>
+      <attstr name="text-spa" val="Aceleración:"/>
       <attstr name="text-cat" val="Acceleració:"/>
       <attstr name="text-ru" val="Ускорение:"/>
       <attstr name="font" val="small_t"/>
@@ -416,6 +437,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="290"/>
       <attstr name="text" val="Tire grip:"/>
+      <attstr name="text-spa" val="Agarre del neumático:"/>
       <attstr name="text-cat" val="Pneumàtics:"/>
       <attstr name="text-ru" val="Сцепление с дорогой:"/>
       <attstr name="font" val="small_t"/>
@@ -432,6 +454,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="Aero. grip:"/>
+      <attstr name="text-spa" val="Aero. grip:"/>
       <attstr name="text-cat" val="Aerodinàmica:"/>
       <attstr name="text-ru" val="Аэродинамика:"/>
       <attstr name="font" val="small_t"/>
@@ -448,6 +471,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="250"/>
       <attstr name="text" val="Cornering:"/>
+      <attstr name="text-spa" val="Cornering:"/>
       <attstr name="text-cat" val="Direcció:"/>
       <attstr name="text-ru" val="Маневрирование:"/>
       <attstr name="font" val="small_t"/>
@@ -467,6 +491,7 @@
       <attnum name="width" val="250"/>
       <attstr name="h align" val="left"/>
       <attstr name="text" val="Data sheet"/>
+      <attstr name="text-spa" val="Ficha de datos"/>
       <attstr name="text-cat" val="Especificacions"/>
       <attstr name="text-ru" val="Спецификации"/>
       <attstr name="font" val="medium"/>
@@ -481,6 +506,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="178"/>
       <attstr name="text" val="Mass:"/>
+      <attstr name="text-spa" val="Misa:"/>
       <attstr name="text-cat" val="Massa:"/>
       <attstr name="text-ru" val="Масса:"/>
       <attstr name="font" val="small_t"/>
@@ -497,6 +523,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="158"/>
       <attstr name="text" val="Drive train:"/>
+      <attstr name="text-spa" val="Tren de conducir:"/>
       <attstr name="text-cat" val="Transmissió:"/>
       <attstr name="text-ru" val="Трансмиссия:"/>
       <attstr name="font" val="small_t"/>
@@ -513,6 +540,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="138"/>
       <attstr name="text" val="Engine:"/>
+      <attstr name="text-spa" val="Motor:"/>
       <attstr name="text-cat" val="Motor:"/>
       <attstr name="text-ru" val="Двигатель:"/>
       <attstr name="font" val="small_t"/>
@@ -529,6 +557,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="118"/>
       <attstr name="text" val="Power:"/>
+      <attstr name="text-spa" val="Poder:"/>
       <attstr name="text-cat" val="Potència:"/>
       <attstr name="text-ru" val="Мощность:"/>
       <attstr name="font" val="small_t"/>
@@ -545,6 +574,7 @@
       <attnum name="x" val="380"/>
       <attnum name="y" val="98"/>
       <attstr name="text" val="Torque:"/>
+      <attstr name="text-spa" val="Torque:"/>
       <attstr name="text-cat" val="Parell:"/>
       <attstr name="text-ru" val="Крутящий момент:"/>
       <attstr name="font" val="small_t"/>

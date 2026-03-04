@@ -29,9 +29,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Practice"/>
+      <attstr name="text-spa" val="Práctica"/>
       <attstr name="text-cat" val="Pràctica"/>
       <attstr name="text-ru" val="Практика"/>
       <attstr name="tip" val="A free practice session for one player on one track"/>
+      <attstr name="tip-spa" val="Una sesión de entrenamientos libres para un jugador en un circuito"/>
       <attstr name="tip-cat" val="Una sessió de pràctica lliure amb un jugador a un circuit"/>
       <attstr name="tip-ru" val="Свободная сессия для одного игрока на одной трассе"/>
       <attnum name="x" val="200"/>
@@ -55,9 +57,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Quick Race"/>
+      <attstr name="text-spa" val="Carrera rápida"/>
       <attstr name="text-cat" val="Cursa ràpida"/>
       <attstr name="text-ru" val="Быстрая гонка"/>
       <attstr name="tip" val="A race on one track, with no qualifying session"/>
+      <attstr name="tip-spa" val="Una carrera en un circuito, sin sesión de clasificación"/>
       <attstr name="tip-cat" val="Una cursa a un circuit, sense sessió de qualificació"/>
       <attstr name="tip-ru" val="Гонка на одной трассе без квалификационной сессии"/>
       <attstr name="h align" val="left"/>
@@ -81,8 +85,10 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Multi Track Optimization"/>
+      <attstr name="text-spa" val="Multi Track Optimization"/>
       <attstr name="text-cat" val="Optimització multi-circuit"/>
       <attstr name="tip" val="For getting default setups"/>
+      <attstr name="tip-spa" val="Para obtener configuraciones predeterminadas"/>
       <attstr name="tip-cat" val="Per obtenir configuracions per defecte"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="200"/>
@@ -104,9 +110,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Single Event"/>
+      <attstr name="text-spa" val="Evento único"/>
       <attstr name="text-cat" val="Event únic"/>
       <attstr name="text-ru" val="Одиночное событие"/>
       <attstr name="tip" val="A race on one track, with various qualifying schemes"/>
+      <attstr name="tip-spa" val="Una carrera en un circuito, con varios esquemas de clasificación"/>
       <attstr name="tip-cat" val="Una cursa a un circuit, amb diversos tipus de qualificació"/>
       <attstr name="tip-ru" val="Гонка на одной трассе, с различными схемами квалификации"/>
       <attstr name="h align" val="left"/>
@@ -129,6 +137,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Select the Single Event race variant"/>
+      <attstr name="tip-spa" val="Seleccione la variante de evento único"/>
       <attstr name="tip-cat" val="Seleccioneu la variant d'event únic"/>
       <attstr name="tip-ru" val="Выберите вариант одиночного события"/>
       <attnum name="x" val="285"/>
@@ -144,9 +153,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Championship"/>
+      <attstr name="text-spa" val="Campeonato"/>
       <attstr name="text-cat" val="Campionat"/>
       <attstr name="text-ru" val="Чемпионат"/>
       <attstr name="tip" val="Multi-event whole season championships with qualifying and race sessions"/>
+      <attstr name="tip-spa" val="Campeonatos multievento de temporada entera con sesiones de clasificación y carreras"/>
       <attstr name="tip-cat" val="Campionats multi-event de temporada complerta amb sessions de qualificació i cursa"/>
       <attstr name="tip-ru" val="Чемпионаты из нескольких событий с квалификационными и гоночными сессиями"/>
       <attstr name="h align" val="left"/>
@@ -169,6 +180,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="20"/>
       <attstr name="tip" val="Select the championship variant"/>
+      <attstr name="tip-spa" val="Seleccione la variante del campeonato"/>
       <attstr name="tip-cat" val="Seleccioneu la variant del campionat"/>
       <attstr name="tip-ru" val="Выберите вариант чемпионата"/>
       <attnum name="x" val="285"/>
@@ -184,9 +196,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-spa" val="Atrás"/>
       <attstr name="text-cat" val="Tornar"/>
       <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Back to main menu"/>
+      <attstr name="tip-spa" val="Volver al menú principal"/>
       <attstr name="tip-cat" val="Torneu al menú anterior"/>
       <attstr name="tip-ru" val="Вернуться в главное меню"/>
       <attstr name="h align" val="left"/>
@@ -222,6 +236,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select a racing mode"/>
+      <attstr name="text-spa" val="Seleccione un modo de carrera"/>
       <attstr name="text-cat" val="Seleccioneu un mode de cursa"/>
       <attstr name="text-ru" val="Выбор типа гонки"/>
       <attnum name="x" val="300"/>

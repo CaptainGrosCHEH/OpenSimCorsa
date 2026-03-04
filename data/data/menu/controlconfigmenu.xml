@@ -15,13 +15,14 @@
 
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
-<params name="controlconfigmenu" version="1.4">
+<params name="controlconfigmenu" version="1.5">
   <section name="dynamic controls">
     <section name="left steer">
       <attstr name="type" val="label"/>
       <attnum name="x" val="30"/>
       <attnum name="y" val="358"/>
       <attstr name="text" val="Left steer:"/>
+      <attstr name="text-spa" val="Girar izq:"/>
       <attstr name="text-cat" val="Girar esq.:"/>
       <attstr name="text-ru" val="Руль влево:"/>
       <attstr name="h align" val="right"/>
@@ -34,6 +35,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -57,6 +59,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="336"/>
       <attstr name="text" val="Right steer:"/>
+      <attstr name="text-spa" val="Girar der.:"/>
       <attstr name="text-cat" val="Girar dreta:"/>
       <attstr name="text-ru" val="Руль вправо:"/>
       <attstr name="h align" val="right"/>
@@ -69,6 +72,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -92,6 +96,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="314"/>
       <attstr name="text" val="Throttle:"/>
+      <attstr name="text-spa" val="Acelerar:"/>
       <attstr name="text-cat" val="Accelerar:"/>
       <attstr name="text-ru" val="Газ:"/>
       <attstr name="h align" val="right"/>
@@ -104,6 +109,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -127,6 +133,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="292"/>
       <attstr name="text" val="Brake:"/>
+      <attstr name="text-spa" val="Frenar:"/>
       <attstr name="text-cat" val="Frenar:"/>
       <attstr name="text-ru" val="Тормоз:"/>
       <attstr name="h align" val="right"/>
@@ -139,6 +146,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -162,6 +170,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="E-brake:"/>
+      <attstr name="text-spa" val="Fr. de mano:"/>
       <attstr name="text-cat" val="Fre de mà:"/>
       <attstr name="text-ru" val="Ручник:"/>
       <attstr name="h align" val="right"/>
@@ -174,6 +183,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -197,6 +207,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="248"/>
       <attstr name="text" val="Speed limiter:"/>
+      <attstr name="text-spa" val="Límit. vel.:"/>
       <attstr name="text-cat" val="Limit. vel.:"/>
       <attstr name="text-ru" val="Огран. скор.:"/>
       <attstr name="h align" val="right"/>
@@ -209,6 +220,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -232,6 +244,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="226"/>
       <attstr name="text" val="Clutch:"/>
+      <attstr name="text-spa" val="Embrague:"/>
       <attstr name="text-cat" val="Embragatge:"/>
       <attstr name="text-ru" val="Сцепление:"/>
       <attstr name="h align" val="right"/>
@@ -244,6 +257,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -267,6 +281,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="204"/>
       <attstr name="text" val="ABS:"/>
+      <attstr name="text-spa" val="ABS:"/>
       <attstr name="text-cat" val="ABS:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="140"/>
@@ -278,6 +293,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -301,6 +317,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="184"/>
       <attstr name="text" val="TCS:"/>
+      <attstr name="text-spa" val="TCS:"/>
       <attstr name="text-cat" val="Contr. tracció:"/>
       <attstr name="text-ru" val="Контроль тяги:"/>
       <attstr name="h align" val="right"/>
@@ -313,6 +330,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -336,6 +354,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="160"/>
       <attstr name="text" val="Light:"/>
+      <attstr name="text-spa" val="Luces:"/>
       <attstr name="text-cat" val="Llums:"/>
       <attstr name="text-ru" val="Фары:"/>
       <attstr name="h align" val="right"/>
@@ -348,6 +367,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -371,6 +391,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="138"/>
       <attstr name="text" val="Left glance:"/>
+      <attstr name="text-spa" val="Mirar izq.:"/>
       <attstr name="text-cat" val="Mirar esq.:"/>
       <attstr name="text-ru" val="Взгляд влево:"/>
       <attstr name="h align" val="right"/>
@@ -383,6 +404,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -406,6 +428,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="116"/>
       <attstr name="text" val="Right glance:"/>
+      <attstr name="text-spa" val="Mirar der.:"/>
       <attstr name="text-cat" val="Mirar dreta:"/>
       <attstr name="text-ru" val="Взгляд вправо:"/>
       <attstr name="h align" val="right"/>
@@ -418,6 +441,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -441,6 +465,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="94"/>
       <attstr name="text" val="Look behind:"/>
+      <attstr name="text-spa" val="Mirar atrás:"/>
       <attstr name="text-cat" val="Mirar enrere:"/>
       <attstr name="text-ru" val="Взгляд назад:"/>
       <attstr name="h align" val="right"/>
@@ -453,6 +478,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="185"/>
@@ -475,9 +501,11 @@
     <section name="Steer Sensitivity">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Steer sens:"/>
+      <attstr name="text-spa" val="Sensib. giro:"/>
       <attstr name="text-cat" val="Sensib. gir:"/>
       <attstr name="text-ru" val="Чувств. руля:"/>
       <attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
+      <attstr name="tip-spa" val="Configurar la sensibilidad de dirección del comando steer (0 = ninguno, positivo)"/>
       <attstr name="tip-cat" val="Configureu la sensibilitat al gir (0 = cap, qualsevol valor positiu)"/>
       <attstr name="tip-ru" val="Настройте чувствительность управления (0 = без зависимости)"/>
       <attnum name="x" val="220"/>
@@ -492,6 +520,7 @@
       <attstr name="text" val=""/>
       <attnum name="max len" val="5"/>
       <attstr name="tip" val="Configure steer sensitivity to steer command (0 = none, any positive)"/>
+      <attstr name="tip-spa" val="Configurar la sensibilidad de dirección del comando steer (0 = ninguno, positivo)"/>
       <attstr name="tip-cat" val="Configureu la sensibilitat al gir (0 = cap, qualsevol valor positiu)"/>
       <attstr name="tip-ru" val="Настройте чувствительность управления (0 = без зависимости)"/>
       <attnum name="x" val="372"/>
@@ -513,9 +542,11 @@
     <section name="Steer Speed Sensitivity">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Speed sens:"/>
+      <attstr name="text-spa" val="Sensib. vel.:"/>
       <attstr name="text-cat" val="Sensib. vel.:"/>
       <attstr name="text-ru" val="Чувств. от скор.:"/>
       <attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
+      <attstr name="tip-spa" val="Configurar la sensibilidad de giro a la velocidad del coche (0 = ninguno, cualquier valor positivo)"/>
       <attstr name="tip-cat" val="Configureu la sensibilitat de gir a la velocitat (0 = cap, qualsevol valor positiu)"/>
       <attstr name="tip-ru" val="Настройте чувствительность руля в зависимости от скорости (0 = без зависимости)"/>
       <attnum name="x" val="220"/>
@@ -530,6 +561,7 @@
       <attstr name="text" val=""/>
       <attnum name="max len" val="5"/>
       <attstr name="tip" val="Configure steer sensitivity to car speed (0 = none, any positive)"/>
+      <attstr name="tip-spa" val="Configurar la sensibilidad de giro a la velocidad del coche (0 = ninguno, cualquier valor positivo)"/>
       <attstr name="tip-cat" val="Configureu la sensibilitat de gir a la velocitat (0 = cap, qualsevol valor positiu)"/>
       <attstr name="tip-ru" val="Настройте чувствительность руля в зависимости от скорости (0 = без зависимости)"/>
       <attnum name="x" val="372"/>
@@ -551,9 +583,11 @@
     <section name="Steer Dead Zone">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dead zone:"/>
+      <attstr name="text-spa" val="Zona muerta:"/>
       <attstr name="text-cat" val="Zona morta:"/>
       <attstr name="text-ru" val="Мертв. зона:"/>
       <attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
+      <attstr name="tip-spa" val="Configurar la zona muerta de giro (0 = ninguna, 1 = toda)"/>
       <attstr name="tip-cat" val="Configureu la zona morta de gir (0 = cap, 1 = tota)"/>
       <attstr name="tip-ru" val="Настройка мертвой зоны руля (0 = без зоны, 1 = от упора до упора)"/>
       <attnum name="x" val="220"/>
@@ -568,6 +602,7 @@
       <attstr name="text" val=""/>
       <attnum name="max len" val="5"/>
       <attstr name="tip" val="Configure steer dead zone (0 = none, 1 = all)"/>
+      <attstr name="tip-spa" val="Configurar la zona muerta de giro (0 = ninguna, 1 = toda)"/>
       <attstr name="tip-cat" val="Configureu la zona morta de gir (0 = cap, 1 = tota)"/>
       <attstr name="tip-ru" val="Настройка мертвой зоны руля (0 = без зоны, 1 = от упора до упора)"/>
       <attnum name="x" val="372"/>
@@ -592,6 +627,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="292"/>
       <attstr name="text" val="Reverse gear:"/>
+      <attstr name="text-spa" val="Marcha atrás:"/>
       <attstr name="text-cat" val="Marxa enrere:"/>
       <attstr name="text-ru" val="Задний ход:"/>
       <attstr name="h align" val="right"/>
@@ -604,6 +640,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -627,6 +664,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="Neutral gear:"/>
+      <attstr name="text-spa" val="Punto muerto:"/>
       <attstr name="text-cat" val="Punt mort:"/>
       <attstr name="text-ru" val="Нейтраль:"/>
       <attstr name="h align" val="right"/>
@@ -639,6 +677,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -662,6 +701,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="248"/>
       <attstr name="text" val="Down shift:"/>
+      <attstr name="text-spa" val="Bajar marcha:"/>
       <attstr name="text-cat" val="Baixar marxa:"/>
       <attstr name="text-ru" val="Перекл. вниз:"/>
       <attstr name="h align" val="right"/>
@@ -674,6 +714,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -697,6 +738,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="226"/>
       <attstr name="text" val="Up shift:"/>
+      <attstr name="text-spa" val="Subir marcha:"/>
       <attstr name="text-cat" val="Pujar marxa:"/>
       <attstr name="text-ru" val="Перекл. вверх:"/>
       <attstr name="h align" val="right"/>
@@ -709,6 +751,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -732,6 +775,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="358"/>
       <attstr name="text" val="HBox X:"/>
+      <attstr name="text-spa" val="HBox X:"/>
       <attstr name="text-cat" val="X caixa en H:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="140"/>
@@ -743,6 +787,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -766,6 +811,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="336"/>
       <attstr name="text" val="HBox Y:"/>
+      <attstr name="text-spa" val="Y caja en H:"/>
       <attstr name="text-cat" val="Y caixa en H:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="140"/>
@@ -777,6 +823,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -800,6 +847,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="358"/>
       <attstr name="text" val="1st gear:"/>
+      <attstr name="text-spa" val="Primera:"/>
       <attstr name="text-cat" val="1ª marxa:"/>
       <attstr name="text-ru" val="1-я передача:"/>
       <attstr name="h align" val="right"/>
@@ -812,6 +860,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -835,6 +884,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="336"/>
       <attstr name="text" val="2nd gear:"/>
+      <attstr name="text-spa" val="Segunda:"/>
       <attstr name="text-cat" val="2ª marxa:"/>
       <attstr name="text-ru" val="2-я передача:"/>
       <attstr name="h align" val="right"/>
@@ -847,6 +897,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -870,6 +921,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="314"/>
       <attstr name="text" val="3rd gear:"/>
+      <attstr name="text-spa" val="Tercera:"/>
       <attstr name="text-cat" val="3ª marxa:"/>
       <attstr name="text-ru" val="3-я передача:"/>
       <attstr name="h align" val="right"/>
@@ -882,6 +934,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -905,6 +958,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="292"/>
       <attstr name="text" val="4th gear:"/>
+      <attstr name="text-spa" val="Cuarta:"/>
       <attstr name="text-cat" val="4ª marxa:"/>
       <attstr name="text-ru" val="4-я передача:"/>
       <attstr name="h align" val="right"/>
@@ -917,6 +971,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -940,6 +995,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="5th gear:"/>
+      <attstr name="text-spa" val="Quinta:"/>
       <attstr name="text-cat" val="5ª marxa:"/>
       <attstr name="text-ru" val="5-я передача:"/>
       <attstr name="h align" val="right"/>
@@ -952,6 +1008,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -975,6 +1032,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="248"/>
       <attstr name="text" val="6th gear:"/>
+      <attstr name="text-spa" val="Sexta:"/>
       <attstr name="text-cat" val="6ª marxa:"/>
       <attstr name="text-ru" val="6-я передача:"/>
       <attstr name="h align" val="right"/>
@@ -987,6 +1045,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="545"/>
@@ -1010,6 +1069,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="182"/>
       <attstr name="text" val="Dash next:"/>
+      <attstr name="text-spa" val="Panel siguiente:"/>
       <attstr name="text-cat" val="Panell següent:"/>
       <attstr name="text-ru" val="След.панель:"/>
       <attstr name="h align" val="right"/>
@@ -1022,6 +1082,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -1045,6 +1106,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="160"/>
       <attstr name="text" val="Dash prev:"/>
+      <attstr name="text-spa" val="Panel anterior:"/>
       <attstr name="text-cat" val="Panell anterior:"/>
       <attstr name="text-ru" val="Пред.панель:"/>
       <attstr name="h align" val="right"/>
@@ -1057,6 +1119,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -1080,6 +1143,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="138"/>
       <attstr name="text" val="Dash increase:"/>
+      <attstr name="text-spa" val="Subir panel:"/>
       <attstr name="text-cat" val="Pujar panell:"/>
       <attstr name="text-ru" val="Увелич. панель:"/>
       <attstr name="h align" val="right"/>
@@ -1092,6 +1156,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -1115,6 +1180,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="116"/>
       <attstr name="text" val="Dash decrease:"/>
+      <attstr name="text-spa" val="Bajar panel:"/>
       <attstr name="text-cat" val="Baixar panell:"/>
       <attstr name="text-ru" val="Уменьш. панель:"/>
       <attstr name="h align" val="right"/>
@@ -1127,6 +1193,7 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="MOUSE_MIDDLE_BUTTON"/>
       <attstr name="tip" val="Click to configure"/>
+      <attstr name="tip-spa" val="Haga clic para configurar"/>
       <attstr name="tip-cat" val="Cliqueu per configurar"/>
       <attstr name="tip-ru" val="Нажмите для настройки"/>
       <attnum name="x" val="365"/>
@@ -1150,9 +1217,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
@@ -1175,9 +1244,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Calibrate"/>
+      <attstr name="text-spa" val="Calibrar"/>
       <attstr name="text-cat" val="Calibrar"/>
       <attstr name="text-ru" val="Калибровать"/>
       <attstr name="tip" val="Calibrate input device(s)"/>
+      <attstr name="tip-spa" val="Calibrar dispositivo de entrada(s)"/>
       <attstr name="tip-cat" val="Calibreu els dispositius d'entrada"/>
       <attstr name="tip-ru" val="Калибровка устройств ввода"/>
       <attstr name="h align" val="left"/>
@@ -1200,9 +1271,11 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-spa" val="Aplicar"/>
       <attstr name="text-cat" val="Aplicar"/>
       <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes"/>
+      <attstr name="tip-spa" val="Aceptar y guardar cambios"/>
       <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
       <attstr name="tip-ru" val="Принять и сохранить изменения"/>
       <attnum name="x" val="500"/>
@@ -1237,6 +1310,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Controls configuration"/>
+      <attstr name="text-spa" val="Configuración de controles"/>
       <attstr name="text-cat" val="Configuració dels controls"/>
       <attstr name="text-ru" val="Настройки управления"/>
       <attnum name="x" val="300"/>
