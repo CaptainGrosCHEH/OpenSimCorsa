@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="7">
+<params name="osghudconfig" version="8">
   <section name="translatable">
     <section name="compounds">
       <attstr name="text" val="Compounds"/>
@@ -126,6 +126,11 @@
       <attstr name="text" val="Tyre compound"/>
       <attstr name="text-cat" val="Tyre compound"/>
       <attstr name="text-ru" val="Состав шин"/>
+    </section>
+  </section>
+  <section name="settings">
+    <section name="speed">
+      <attstr name="unit" val="kph"/>
     </section>
   </section>
   <section name="widgets">
