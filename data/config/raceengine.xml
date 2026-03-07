@@ -336,6 +336,11 @@
         <attstr name="text-spa" val="penalización Stop-and-Go"/>
         <attstr name="text-cat" val="penalització Stop-and-Go"/>
         <attstr name="text-ru" val="штраф Stop-and-Go"/>
+        <section name="clearing">
+          <attstr name="text" val="clearing Stop-and-Go penalty"/>
+          <attstr name="text-spa" val="eliminando penalización Stop-and-Go"/>
+          <attstr name="text-cat" val="eliminant penalització Stop-and-Go"/>
+        </section>
       </section>
       <section name="stop-and-go-10sec">
         <attstr name="text" val="10-second Stop-and-Go penalty"/>
