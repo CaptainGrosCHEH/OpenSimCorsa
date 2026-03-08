@@ -254,7 +254,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Download all"/>
-			<attstr name="text-spa" val="Descargar todo"/>
+			<attstr name="text-spa" val="Desc. todo"/>
 			<attstr name="text-cat" val="Baixar tot"/>
 			<attstr name="text-ru" val="Загрузить все"/>
 			<attstr name="tip" val="Download all assets from the selected category"/>
