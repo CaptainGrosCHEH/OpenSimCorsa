@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="sound" type="param" mode="mw" version="1.3">
+<params name="sound" type="param" mode="mw" version="1.4">
 	<section name="Sound Settings">
 		<attstr name="state" val="openal"/>
 		<attnum name="volume" unit="%" val="100"/>
@@ -46,6 +46,12 @@
 				<attstr name="author" val="Nihilore"/>
 				<attstr name="license" val="CC-BY 4.0"/>
 				<attstr name="path" val="data/music/SendHelp.ogg"/>
+			</section>
+			<section name="5">
+				<attstr name="name" val="Everything Shaped By..."/>
+				<attstr name="author" val="Nihilore"/>
+				<attstr name="license" val="CC-BY 4.0"/>
+				<attstr name="path" val="data/music/EverythingShapedByEverythingElse.ogg"/>
 			</section>
 		</section>
 	</section>
