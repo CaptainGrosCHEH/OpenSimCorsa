@@ -19,6 +19,7 @@ install(FILES
     grboard.xml
     helpmenu.xml
     hostsettingsmenu.xml
+    humanselectmenu.xml
     infomenu.xml
     joy2butconfigmenu.xml
     joystickconfigmenu.xml
