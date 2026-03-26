@@ -152,6 +152,7 @@
 			<attstr name="type" val="combo box"/>
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select filter mode"/>
+			<attstr name="tip-fra" val="Sélectionner le contenu à filtrer"/>
 			<attstr name="tip-spa" val="Seleccione el contenido a filtrar"/>
 			<attstr name="tip-cat" val="Escolliu el contigut a filtrar"/>
 			<attstr name="tip-ru" val="Выберите режим фильтра"/>
@@ -171,6 +172,7 @@
 			<attstr name="type" val="combo box"/>
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select category filter"/>
+			<attstr name="tip-fra" val="Sélectionner le filtre de catégorie"/>
 			<attstr name="tip-spa" val="Seleccione el filtro de categoría"/>
 			<attstr name="tip-cat" val="Escolliu la categoria a filtrar"/>
 			<attstr name="tip-ru" val="Выберите фильтр категорий"/>
@@ -200,10 +202,12 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
+			<attstr name="text-fra" val="Retour"/>
 			<attstr name="text-spa" val="Atrás"/>
 			<attstr name="text-cat" val="Tornar"/>
 			<attstr name="text-ru" val="Назад"/>
 			<attstr name="tip" val="Back to main menu"/>
+			<attstr name="tip-fra" val="Retour au menu principal"/>
 			<attstr name="tip-spa" val="Volver al menú principal"/>
 			<attstr name="tip-cat" val="Torneu al menú principal"/>
 			<attstr name="tip-ru" val="Вернуться в главное меню"/>
@@ -227,10 +231,12 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Configure"/>
+			<attstr name="text-fra" val="Configurer"/>
 			<attstr name="text-spa" val="Configurar"/>
 			<attstr name="text-cat" val="Configurar"/>
 			<attstr name="text-ru" val="Настроить"/>
 			<attstr name="tip" val="Configure repositories"/>
+			<attstr name="tip-fra" val="Configurer les dépôts"/>
 			<attstr name="tip-spa" val="Configurar repositorios"/>
 			<attstr name="tip-cat" val="Configureu els repositoris"/>
 			<attstr name="tip-ru" val="Настроить репозитории"/>
@@ -254,10 +260,12 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Download all"/>
+			<attstr name="text-fra" val="Tt. téléch."/>
 			<attstr name="text-spa" val="Desc. todo"/>
 			<attstr name="text-cat" val="Baixar tot"/>
 			<attstr name="text-ru" val="Загрузить все"/>
 			<attstr name="tip" val="Download all assets from the selected category"/>
+			<attstr name="tip-fra" val="Télécharger tous les contenus de la catégorie sélectionnée"/>
 			<attstr name="tip-spa" val="Descargar todos los contenidos de la categoría seleccionada"/>
 			<attstr name="tip-cat" val="Baixeu tot el contigut de la categoria seleccionada"/>
 			<attstr name="tip-ru" val="Загрузить все ассеты из выбранной категории"/>
@@ -280,6 +288,7 @@
 		<section name="next page arrow">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Next page"/>
+			<attstr name="tip-fra" val="Page suivante"/>
 			<attstr name="tip-spa" val="Página siguiente"/>
 			<attstr name="tip-cat" val="Pàgina següent"/>
 			<attstr name="tip-ru" val="Следующая страница"/>
@@ -295,6 +304,7 @@
 		<section name="previous page arrow">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Previous page"/>
+			<attstr name="tip-fra" val="Page précédente"/>
 			<attstr name="tip-spa" val="Página anterior"/>
 			<attstr name="tip-cat" val="Pàgina anterior"/>
 			<attstr name="tip-ru" val="Предыдущая страница"/>
@@ -339,6 +349,7 @@
 		<section name="searchclr">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Clear the search input string"/>
+			<attstr name="tip-fra" val="Vider le contenu du champ de recherche"/>
 			<attstr name="tip-spa" val="Borra la entrada de búsqueda"/>
 			<attstr name="tip-cat" val="Esborreu l'entrada de cerca"/>
 			<attnum name="x" val="605"/>
@@ -382,6 +393,7 @@
 		<section name="thumbnail0btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -397,6 +409,7 @@
 		<section name="thumbnail0info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -412,6 +425,7 @@
 		<section name="thumbnail0progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+			<attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
@@ -472,6 +486,7 @@
 		<section name="thumbnail1btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+			<attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -487,6 +502,7 @@
 		<section name="thumbnail1info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+			<attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -502,6 +518,7 @@
 		<section name="thumbnail1progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
@@ -518,6 +535,7 @@
 		<section name="thumbnail1delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+			<attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
@@ -562,6 +580,7 @@
 		<section name="thumbnail2btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+            <attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -577,6 +596,7 @@
 		<section name="thumbnail2info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+            <attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -592,6 +612,7 @@
 		<section name="thumbnail2progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
@@ -608,6 +629,7 @@
 		<section name="thumbnail2delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+            <attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attnum name="x" val="238"/>
@@ -651,6 +673,7 @@
 		<section name="thumbnail3btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+            <attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -666,6 +689,7 @@
 		<section name="thumbnail3info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+            <attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -681,6 +705,7 @@
 		<section name="thumbnail3progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
@@ -697,6 +722,7 @@
 		<section name="thumbnail3delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+            <attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
@@ -741,6 +767,7 @@
 		<section name="thumbnail4btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+            <attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -756,6 +783,7 @@
 		<section name="thumbnail4info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+            <attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -771,6 +799,7 @@
 		<section name="thumbnail4progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
@@ -787,6 +816,7 @@
 		<section name="thumbnail4delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+            <attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
@@ -831,6 +861,7 @@
 		<section name="thumbnail5btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+            <attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -846,6 +877,7 @@
 		<section name="thumbnail5info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+            <attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -861,6 +893,7 @@
 		<section name="thumbnail5progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
@@ -877,6 +910,7 @@
 		<section name="thumbnail5delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+            <attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
@@ -921,6 +955,7 @@
 		<section name="thumbnail6btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+            <attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -936,6 +971,7 @@
 		<section name="thumbnail6info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+            <attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -951,6 +987,7 @@
 		<section name="thumbnail6progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
@@ -967,6 +1004,7 @@
 		<section name="thumbnail6delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+            <attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
@@ -1011,6 +1049,7 @@
 		<section name="thumbnail7btn">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Download the selected asset"/>
+            <attstr name="tip-fra" val="Télécharger le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Descargar el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Baixeu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Загрузить выбранный ассет"/>
@@ -1026,6 +1065,7 @@
 		<section name="thumbnail7info">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Show more information about the selected asset"/>
+            <attstr name="tip-fra" val="Montrer d'avantage d'information sur le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Mostrar más información sobre el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Mostreu més informació sobre el contigut seleccionat"/>
 			<attstr name="tip-ru" val="Показать больше информации о выбранном ассете"/>
@@ -1041,6 +1081,7 @@
 		<section name="thumbnail7progress">
 			<attstr name="type" val="progress bar"/>
 			<attstr name="tip" val="Progress-bar"/>
+            <attstr name="tip-fra" val="Barre de progression"/>
 			<attstr name="tip-spa" val="Progress-bar"/>
 			<attstr name="tip-ru" val="Прогресс-бар"/>
 			<attstr name="tip-cat" val="Barra de progrés de la baixada"/>
@@ -1057,6 +1098,7 @@
 		<section name="thumbnail7delete">
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Delete the selected asset"/>
+            <attstr name="tip-fra" val="Supprimer le contenu sélectionné"/>
 			<attstr name="tip-spa" val="Suprimir el contenido seleccionado"/>
 			<attstr name="tip-cat" val="Esborreu el contingut seleccionat"/>
 			<attstr name="tip-ru" val="Удалить выбранный ассет"/>
@@ -1086,6 +1128,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Download manager"/>
+			<attstr name="text-fra" val="Gestionnaire de téléchargement"/>
 			<attstr name="text-spa" val="Gestor de descargas"/>
 			<attstr name="text-cat" val="Gestor de baixades"/>
 			<attstr name="text-ru" val="Менеджер загрузок"/>
@@ -1106,6 +1149,7 @@
 			<attnum name="x" val="130"/>
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Filter:"/>
+			<attstr name="text-fra" val="Filtre:"/>
 			<attstr name="text-spa" val="Filtrar:"/>
 			<attstr name="text-cat" val="Filtrar:"/>
 			<attstr name="text-ru" val="Фильтр:"/>
@@ -1119,6 +1163,7 @@
 			<attnum name="x" val="320"/>
 			<attnum name="y" val="385"/>
 			<attstr name="text" val="Category:"/>
+			<attstr name="text-fra" val="Catégorie:"/>
 			<attstr name="text-spa" val="Categoría:"/>
 			<attstr name="text-cat" val="Categoria:"/>
 			<attstr name="text-ru" val="Категория:"/>

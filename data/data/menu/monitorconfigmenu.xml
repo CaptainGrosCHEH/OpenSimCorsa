@@ -64,6 +64,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-fra" val="Annuler"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
@@ -87,6 +88,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-fra" val="Appliquer"/>
       <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes (and restart the game)"/>
       <attstr name="tip-ru" val="Применить и сохранить изменения (и перезапустить игру)"/>

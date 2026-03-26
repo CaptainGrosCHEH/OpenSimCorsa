@@ -23,6 +23,7 @@
     <attnum name="buttonShift" val="32"/>
     <!-- button texts and tips -->
     <attstr name="restart.text" val="Restart Race"/>
+    <attstr name="restart.text-fra" val="Redémarrer la course"/>
     <attstr name="restart.text-spa" val="Reiniciar carrera"/>
     <attstr name="restart.text-cat" val="Reiniciar cursa"/>
     <attstr name="restart.text-ru" val="Начать гонку заново"/>
@@ -31,6 +32,7 @@
     <attstr name="restart.tip-cat" val="Reinicieu la cursa actual"/>
     <attstr name="restart.tip-ru" val="Начать текущую гонку заново"/>
     <attstr name="abort.text" val="Abandon Race"/>
+    <attstr name="abort.text-fra" val="Abandonner la course"/>
     <attstr name="abort.text-spa" val="Abandonar carrera"/>
     <attstr name="abort.text-cat" val="Abandonar cursa"/>
     <attstr name="abort.text-ru" val="Покинуть гонку"/>
@@ -39,6 +41,7 @@
     <attstr name="abort.tip-cat" val="Abandoneu la cursa actual"/>
     <attstr name="abort.tip-ru" val="Покинуть текущую гонку"/>
     <attstr name="resume.text" val="Resume Race"/>
+    <attstr name="resume.text-fra" val="Continuer la course"/>
     <attstr name="resume.text-spa" val="Reanudar carrera"/>
     <attstr name="resume.text-cat" val="Continuar cursa"/>
     <attstr name="resume.text-ru" val="Продолжить гонку"/>
@@ -47,6 +50,7 @@
     <attstr name="resume.tip-cat" val="Torneu a la cursa"/>
     <attstr name="resume.tip-ru" val="Вернуться в гонку"/>
     <attstr name="controls.text" val="Adjust Controls"/>
+    <attstr name="controls.text-fra" val="Ajuster les contrôles"/>
     <attstr name="controls.text-spa" val="Ajustar controles"/>
     <attstr name="controls.text-cat" val="Ajustar controls"/>
     <attstr name="controls.text-ru" val="Настроить управление"/>
@@ -55,6 +59,7 @@
     <attstr name="controls.tip-cat" val="Ajusteu els controls del jugador"/>
     <attstr name="controls.tip-ru" val="Настроить управление игрока"/>
     <attstr name="forcefeedback.text" val="Adjust Force Feedback"/>
+    <attstr name="forcefeedback.text-fra" val="Ajuster retour haptique"/>
     <attstr name="forcefeedback.text-spa" val="Ajustar Force Feedback"/>
     <attstr name="forcefeedback.text-cat" val="Ajusteu vibració"/>
     <attstr name="forcefeedback.text-ru" val="Настроить обр. связь"/>
@@ -63,6 +68,7 @@
     <attstr name="forcefeedback.tip-cat" val="Configureu la vibració del cotxe actual"/>
     <attstr name="forcefeedback.tip-ru" val="Настроить обратную связь для текущего автомобиля"/>
     <attstr name="skip.text" val="Skip Session"/>
+    <attstr name="skip.text-fra" val="Sauter cette session"/>
     <attstr name="skip.text-spa" val="Saltar sesión"/>
     <attstr name="skip.text-cat" val="Saltar sessió"/>
     <attstr name="skip.text-ru" val="Пропустить сессию"/>
@@ -71,6 +77,7 @@
     <attstr name="skip.tip-cat" val="Saltar la sessió actual"/>
     <attstr name="skip.tip-ru" val="Пропустить текущую сессию"/>
     <attstr name="quit.text" val="Quit Game"/>
+    <attstr name="quit.text-fra" val="Quitter le simulateur"/>
     <attstr name="quit.text-spa" val="Salir del juego"/>
     <attstr name="quit.text-cat" val="Sortir del joc"/>
     <attstr name="quit.text-ru" val="Выйти из игры"/>

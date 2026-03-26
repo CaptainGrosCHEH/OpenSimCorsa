@@ -22,6 +22,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="358"/>
       <attstr name="text" val="Left steer:"/>
+      <attstr name="text-fra" val="Vir. gauche:"/>
       <attstr name="text-spa" val="Girar izq:"/>
       <attstr name="text-cat" val="Girar esq.:"/>
       <attstr name="text-ru" val="Руль влево:"/>
@@ -59,6 +60,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="336"/>
       <attstr name="text" val="Right steer:"/>
+      <attstr name="text-fra" val="Vir. droite:"/>
       <attstr name="text-spa" val="Girar der.:"/>
       <attstr name="text-cat" val="Girar dreta:"/>
       <attstr name="text-ru" val="Руль вправо:"/>
@@ -96,6 +98,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="314"/>
       <attstr name="text" val="Throttle:"/>
+      <attstr name="text-fra" val="Accélérer:"/>
       <attstr name="text-spa" val="Acelerar:"/>
       <attstr name="text-cat" val="Accelerar:"/>
       <attstr name="text-ru" val="Газ:"/>
@@ -133,6 +136,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="292"/>
       <attstr name="text" val="Brake:"/>
+      <attstr name="text-fra" val="Freiner:"/>
       <attstr name="text-spa" val="Frenar:"/>
       <attstr name="text-cat" val="Frenar:"/>
       <attstr name="text-ru" val="Тормоз:"/>
@@ -170,6 +174,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="E-brake:"/>
+      <attstr name="text-fra" val="Fr. à main:"/>
       <attstr name="text-spa" val="Fr. de mano:"/>
       <attstr name="text-cat" val="Fre de mà:"/>
       <attstr name="text-ru" val="Ручник:"/>
@@ -207,6 +212,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="248"/>
       <attstr name="text" val="Speed limiter:"/>
+      <attstr name="text-fra" val="Limit. vit.:"/>
       <attstr name="text-spa" val="Límit. vel.:"/>
       <attstr name="text-cat" val="Limit. vel.:"/>
       <attstr name="text-ru" val="Огран. скор.:"/>
@@ -244,6 +250,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="226"/>
       <attstr name="text" val="Clutch:"/>
+      <attstr name="text-fra" val="Embrayage:"/>
       <attstr name="text-spa" val="Embrague:"/>
       <attstr name="text-cat" val="Embragatge:"/>
       <attstr name="text-ru" val="Сцепление:"/>
@@ -354,6 +361,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="160"/>
       <attstr name="text" val="Light:"/>
+      <attstr name="text-fra" val="Phares:"/>
       <attstr name="text-spa" val="Luces:"/>
       <attstr name="text-cat" val="Llums:"/>
       <attstr name="text-ru" val="Фары:"/>
@@ -391,6 +399,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="138"/>
       <attstr name="text" val="Left glance:"/>
+      <attstr name="text-fra" val="Regard à g.:"/>
       <attstr name="text-spa" val="Mirar izq.:"/>
       <attstr name="text-cat" val="Mirar esq.:"/>
       <attstr name="text-ru" val="Взгляд влево:"/>
@@ -428,6 +437,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="116"/>
       <attstr name="text" val="Right glance:"/>
+      <attstr name="text-fra" val="Regard à dr.:"/>
       <attstr name="text-spa" val="Mirar der.:"/>
       <attstr name="text-cat" val="Mirar dreta:"/>
       <attstr name="text-ru" val="Взгляд вправо:"/>
@@ -465,6 +475,7 @@
       <attnum name="x" val="30"/>
       <attnum name="y" val="94"/>
       <attstr name="text" val="Look behind:"/>
+      <attstr name="text-fra" val="Regard derr.:"/>
       <attstr name="text-spa" val="Mirar atrás:"/>
       <attstr name="text-cat" val="Mirar enrere:"/>
       <attstr name="text-ru" val="Взгляд назад:"/>
@@ -501,6 +512,7 @@
     <section name="Steer Sensitivity">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Steer sens:"/>
+      <attstr name="text-fra" val="Sensib. dir.:"/>
       <attstr name="text-spa" val="Sensib. giro:"/>
       <attstr name="text-cat" val="Sensib. gir:"/>
       <attstr name="text-ru" val="Чувств. руля:"/>
@@ -542,6 +554,7 @@
     <section name="Steer Speed Sensitivity">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Speed sens:"/>
+      <attstr name="text-fra" val="Sensib. vit.:"/>
       <attstr name="text-spa" val="Sensib. vel.:"/>
       <attstr name="text-cat" val="Sensib. vel.:"/>
       <attstr name="text-ru" val="Чувств. от скор.:"/>
@@ -583,6 +596,7 @@
     <section name="Steer Dead Zone">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Dead zone:"/>
+      <attstr name="text-fra" val="Zone morte:"/>
       <attstr name="text-spa" val="Zona muerta:"/>
       <attstr name="text-cat" val="Zona morta:"/>
       <attstr name="text-ru" val="Мертв. зона:"/>
@@ -627,6 +641,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="292"/>
       <attstr name="text" val="Reverse gear:"/>
+      <attstr name="text-fra" val="Marche arrière:"/>
       <attstr name="text-spa" val="Marcha atrás:"/>
       <attstr name="text-cat" val="Marxa enrere:"/>
       <attstr name="text-ru" val="Задний ход:"/>
@@ -664,6 +679,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="Neutral gear:"/>
+      <attstr name="text-fra" val="Point mort:"/>
       <attstr name="text-spa" val="Punto muerto:"/>
       <attstr name="text-cat" val="Punt mort:"/>
       <attstr name="text-ru" val="Нейтраль:"/>
@@ -701,6 +717,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="248"/>
       <attstr name="text" val="Down shift:"/>
+      <attstr name="text-fra" val="Rapport inf.:"/>
       <attstr name="text-spa" val="Bajar marcha:"/>
       <attstr name="text-cat" val="Baixar marxa:"/>
       <attstr name="text-ru" val="Перекл. вниз:"/>
@@ -738,6 +755,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="226"/>
       <attstr name="text" val="Up shift:"/>
+      <attstr name="text-fra" val="Rapport sup.:"/>
       <attstr name="text-spa" val="Subir marcha:"/>
       <attstr name="text-cat" val="Pujar marxa:"/>
       <attstr name="text-ru" val="Перекл. вверх:"/>
@@ -847,6 +865,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="358"/>
       <attstr name="text" val="1st gear:"/>
+      <attstr name="text-fra" val="Première:"/>
       <attstr name="text-spa" val="Primera:"/>
       <attstr name="text-cat" val="1ª marxa:"/>
       <attstr name="text-ru" val="1-я передача:"/>
@@ -884,6 +903,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="336"/>
       <attstr name="text" val="2nd gear:"/>
+      <attstr name="text-fra" val="Seconde:"/>
       <attstr name="text-spa" val="Segunda:"/>
       <attstr name="text-cat" val="2ª marxa:"/>
       <attstr name="text-ru" val="2-я передача:"/>
@@ -921,6 +941,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="314"/>
       <attstr name="text" val="3rd gear:"/>
+      <attstr name="text-fra" val="Troisième:"/>
       <attstr name="text-spa" val="Tercera:"/>
       <attstr name="text-cat" val="3ª marxa:"/>
       <attstr name="text-ru" val="3-я передача:"/>
@@ -958,6 +979,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="292"/>
       <attstr name="text" val="4th gear:"/>
+      <attstr name="text-fra" val="Quatrième:"/>
       <attstr name="text-spa" val="Cuarta:"/>
       <attstr name="text-cat" val="4ª marxa:"/>
       <attstr name="text-ru" val="4-я передача:"/>
@@ -995,6 +1017,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="270"/>
       <attstr name="text" val="5th gear:"/>
+      <attstr name="text-fra" val="Cinquième:"/>
       <attstr name="text-spa" val="Quinta:"/>
       <attstr name="text-cat" val="5ª marxa:"/>
       <attstr name="text-ru" val="5-я передача:"/>
@@ -1032,6 +1055,7 @@
       <attnum name="x" val="400"/>
       <attnum name="y" val="248"/>
       <attstr name="text" val="6th gear:"/>
+      <attstr name="text-fra" val="Sixième:"/>
       <attstr name="text-spa" val="Sexta:"/>
       <attstr name="text-cat" val="6ª marxa:"/>
       <attstr name="text-ru" val="6-я передача:"/>
@@ -1069,6 +1093,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="182"/>
       <attstr name="text" val="Dash next:"/>
+      <attstr name="text-fra" val="Tab. bd. suiv.:"/>
       <attstr name="text-spa" val="Panel siguiente:"/>
       <attstr name="text-cat" val="Panell següent:"/>
       <attstr name="text-ru" val="След.панель:"/>
@@ -1106,6 +1131,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="160"/>
       <attstr name="text" val="Dash prev:"/>
+      <attstr name="text-fra" val="Tab. bd. préc.:"/>
       <attstr name="text-spa" val="Panel anterior:"/>
       <attstr name="text-cat" val="Panell anterior:"/>
       <attstr name="text-ru" val="Пред.панель:"/>
@@ -1143,6 +1169,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="138"/>
       <attstr name="text" val="Dash increase:"/>
+      <attstr name="text-fra" val="Tab. bd. aug.:"/>
       <attstr name="text-spa" val="Subir panel:"/>
       <attstr name="text-cat" val="Pujar panell:"/>
       <attstr name="text-ru" val="Увелич. панель:"/>
@@ -1180,6 +1207,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="116"/>
       <attstr name="text" val="Dash decrease:"/>
+      <attstr name="text-fra" val="Tab. bd. dim.:"/>
       <attstr name="text-spa" val="Bajar panel:"/>
       <attstr name="text-cat" val="Baixar panell:"/>
       <attstr name="text-ru" val="Уменьш. панель:"/>
@@ -1217,6 +1245,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-fra" val="Annuler"/>
       <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="text-ru" val="Отменить"/>
@@ -1244,6 +1273,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Calibrate"/>
+      <attstr name="text-fra" val="Calibrer"/>
       <attstr name="text-spa" val="Calibrar"/>
       <attstr name="text-cat" val="Calibrar"/>
       <attstr name="text-ru" val="Калибровать"/>
@@ -1271,6 +1301,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-fra" val="Appliquer"/>
       <attstr name="text-spa" val="Aplicar"/>
       <attstr name="text-cat" val="Aplicar"/>
       <attstr name="text-ru" val="Применить"/>
@@ -1310,6 +1341,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Controls configuration"/>
+      <attstr name="text-fra" val="Configuration des contrôles"/>
       <attstr name="text-spa" val="Configuración de controles"/>
       <attstr name="text-cat" val="Configuració dels controls"/>
       <attstr name="text-ru" val="Настройки управления"/>

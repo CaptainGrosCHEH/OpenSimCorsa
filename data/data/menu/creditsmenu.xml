@@ -19,6 +19,7 @@
   <section name="translatable">
     <section name="title">
       <attstr name="text" val="Credits - %s"/>
+      <attstr name="text-fra" val="Crédits - %s"/>
       <attstr name="text-spa" val="Créditos - %s"/>
       <attstr name="text-cat" val="Crèdits - %s"/>
       <attstr name="text-ru" val="Титры - %s"/>
@@ -282,6 +283,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-fra" val="Retour"/>
       <attstr name="text-spa" val="Atrás"/>
       <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Return to previous menu"/>
@@ -341,18 +343,21 @@
   <section name="track metadata">
     <section name="artist">
       <attstr name="text" val="Artist(s)"/>
+      <attstr name="text-fra" val="Artiste(s)"/>
       <attstr name="text-spa" val="Artistas(s)"/>
       <attstr name="text-cat" val="Artista/es"/>
       <attstr name="text-ru" val="Автор(ы)"/>
     </section>
     <section name="title">
       <attstr name="text" val="Title"/>
+      <attstr name="text-fra" val="Titre"/>
       <attstr name="text-spa" val="Título"/>
       <attstr name="text-cat" val="Títol"/>
       <attstr name="text-ru" val="Название"/>
     </section>
     <section name="license">
       <attstr name="text" val="License(s)"/>
+      <attstr name="text-fra" val="Licence(s)"/>
       <attstr name="text-spa" val="Licencia/s"/>
       <attstr name="text-cat" val="Llicència/es"/>
       <attstr name="text-ru" val="Лицензии"/>

@@ -12,6 +12,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="No"/>
+			<attstr name="text-fra" val="Non"/>
 			<attstr name="text-cat" val="No"/>
 			<attstr name="text-spa" val="No"/>
 			<attstr name="text-ru" val="Нет"/>
@@ -39,6 +40,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Yes"/>
+			<attstr name="text-fra" val="Oui"/>
 			<attstr name="text-cat" val="Sí"/>
 			<attstr name="text-spa" val="Sí"/>
 			<attstr name="text-ru" val="Да"/>
@@ -79,6 +81,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Confirm exit"/>
+			<attstr name="text-fra" val="Confirmer la sortie"/>
 			<attstr name="text-cat" val="Confirmeu sortida"/>
 			<attstr name="text-spa" val="Confirme salida"/>
 			<attstr name="text-ru" val="Подтвердить выход"/>
@@ -99,6 +102,7 @@
 			<attnum name="x" val="0"/>
 			<attnum name="y" val="250"/>
 			<attstr name="text" val="Exit and cancel ongoing downloads?"/>
+			<attstr name="text-fra" val="Sortir et annuler les téléchargements en cours?"/>
 			<attstr name="text-cat" val="Sortir i cancel·lar les baixades pendents?"/>
 			<attstr name="text-spa" val="¿Salir y cancelar las descargas pendientes?"/>
 			<attstr name="text-ru" val="Выйти и отменить текущие загрузки?"/>

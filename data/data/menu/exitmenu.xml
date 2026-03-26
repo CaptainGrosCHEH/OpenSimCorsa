@@ -21,10 +21,12 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Yes, let's quit"/>
+      <attstr name="text-fra" val="Oui, quitter."/>
       <attstr name="text-spa" val="Sí, salir"/>
       <attstr name="text-cat" val="Sí, sortiu-ne"/>
       <attstr name="text-ru" val="Да, выйти"/>
       <attstr name="tip" val="Exit from the game"/>
+      <attstr name="tip-fra" val="Quitter le simulateur"/>
       <attstr name="tip-spa" val="Salir del videojuego"/>
       <attstr name="tip-cat" val="Sortiu del videojoc"/>
       <attstr name="tip-ru" val="Выход из игры"/>
@@ -48,10 +50,12 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="No, back to game"/>
+      <attstr name="text-fra" val="Non, rester."/>
       <attstr name="text-spa" val="No, volver al juego"/>
       <attstr name="text-cat" val="No, torneu-hi"/>
       <attstr name="text-ru" val="Нет, вернуться в игру"/>
       <attstr name="tip" val="Return to previous menu"/>
+      <attstr name="tip-fra" val="Retourner au menu précédent"/>
       <attstr name="tip-spa" val="Volver al menú anterior"/>
       <attstr name="tip-cat" val="Torneu al menú anterior"/>
       <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
@@ -88,6 +92,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Exit Speed-Dreams?"/>
+      <attstr name="text-fra" val="Quitter Speed Dreams?"/>
       <attstr name="text-spa" val="¿Salir de Speed Dreams?"/>
       <attstr name="text-cat" val="Sortir de l'Speed Dreams?"/>
       <attstr name="text-ru" val="Выйти из Speed Dreams?"/>

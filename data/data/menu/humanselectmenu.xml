@@ -12,6 +12,7 @@
 			<section name="nohumans">
 				<section name="1">
 					<attstr name="text" val="No human players selected."/>
+					<attstr name="text-fra" val="Aucun pilote humain sélectionné."/>
 					<attstr name="text-cat" val="No s'hi ha seleccionat cap jugador humà."/>
 					<attstr name="text-spa" val="No se han seleccionado jugadores humanos."/>
 				</section>
@@ -37,12 +38,14 @@
 		<section name="error">
 			<section name="playercfg">
 				<attstr name="text" val="Failed to open player configuration menu"/>
+				<attstr name="text-fra" val="Impossible d'ouvrir le menu de configuration des joueurs"/>
 				<attstr name="text-cat" val="No s'ha pogut obrir el menú de configuració de jugadors"/>
 				<attstr name="text-spa" val="No se ha podido abrir el menú de configuración de jugadores"/>
 			</section>
 			<section name="nohumans">
 				<section name="1">
 					<attstr name="text" val="Please define at least one human player to continue."/>
+					<attstr name="text-fra" val="Veuillez définir au moins un joueur humain."/>
 					<attstr name="text-cat" val="Si us plau, definiu almenys un jugador humà per continuar."/>
 					<attstr name="text-spa" val="Por favor, elija al menos un jugador humano para continuar."/>
 				</section>
@@ -67,11 +70,13 @@
 			<section name="toomanyplayers">
 				<section name="1">
 					<attstr name="text" val="Too many active players."/>
+					<attstr name="text-fra" val="Trop de joueurs actifs."/>
 					<attstr name="text-cat" val="Hi ha massa jugadors actius."/>
 					<attstr name="text-spa" val="Hay demasiadores jugadores activos."/>
 				</section>
 				<section name="2">
 					<attstr name="text" val="The selected race mode only supports up to %u players."/>
+					<attstr name="text-fra" val="Le mode de course sélectionné ne supporte qu'au plus %u joueurs."/>
 					<attstr name="text-cat" val="El mode de cursa seleccionat només suporta fins a %u jugadors."/>
 					<attstr name="text-spa" val="El modo de carrera seleccionado solo soporta hasta %u jugadores."/>
 				</section>
@@ -143,6 +148,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Configure"/>
+			<attstr name="text-fra" val="Configurer"/>
 			<attstr name="text-cat" val="Configurar"/>
 			<attstr name="text-spa" val="Configurar"/>
 			<attstr name="tip" val="Configure human players and their controls"/>
@@ -168,6 +174,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Next"/>
+			<attstr name="text-fra" val="Suivant"/>
 			<attstr name="text-cat" val="Següent"/>
 			<attstr name="text-spa" val="Siguiente"/>
 			<attstr name="tip" val="Proceed to the next player configuration page"/>
@@ -193,6 +200,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Back"/>
+			<attstr name="text-fra" val="Retour"/>
 			<attstr name="text-cat" val="Tornar"/>
 			<attstr name="text-spa" val="Volver"/>
 			<attstr name="tip" val="Go back to previous menu"/>
@@ -259,6 +267,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Select human players for the race"/>
+			<attstr name="text-fra" val="Sélectionner les joueurs humains pour la course"/>
 			<attstr name="text-cat" val="Seleccioneu els jugadors humans per a la cursa"/>
 			<attstr name="text-spa" val="Selecciona los jugadores humanos para la carrera"/>
 			<attnum name="x" val="300"/>
