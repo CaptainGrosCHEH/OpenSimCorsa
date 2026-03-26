@@ -92,7 +92,7 @@
     </section>
     <section name="carsetup">
       <attstr name="text" val="Car setup for %s"/>
-      <attstr name="text-fra" val="Ajustements au véhicule pour %s"/>
+      <attstr name="text-fra" val="Ajustements au véhicule %s"/>
       <attstr name="text-spa" val="Ajuste del vehículo para %s"/>
       <attstr name="text-cat" val="Adjust del vehicle %s"/>
       <attstr name="text-ru" val="Настройки для %s"/>

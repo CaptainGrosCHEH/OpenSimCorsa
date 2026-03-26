@@ -28,6 +28,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Initial Fuel"/>
+    <attstr name="label-fra" val="Carburant initial"/>
     <attstr name="label-spa" val="Combustible inicial"/>
     <attstr name="label-cat" val="Combustible inicial"/>
     <attstr name="label-ru" val="Топливо на старте"/>
@@ -41,6 +42,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Compound"/>
+    <attstr name="label-fra" val="Gomme pneus"/>
     <attstr name="label-spa" val="Compuestos ruedas"/>
     <attstr name="label-cat" val="Compost de les rodes"/>
     <attstr name="label-ru" val="Компаунд"/>
@@ -54,6 +56,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Brake Bias"/>
+    <attstr name="label-fra" val="Répartition des freins"/>
     <attstr name="label-spa" val="Reparto de frenos"/>
     <attstr name="label-cat" val="Repartiment dels frens"/>
     <attstr name="label-ru" val="Тормозной баланс"/>
@@ -67,6 +70,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Brake Max Pressure"/>
+    <attstr name="label-fra" val="Pression max. des freins"/>
     <attstr name="label-spa" val="Máxima presión de frenos"/>
     <attstr name="label-cat" val="Màxima pressió dels frens"/>
     <attstr name="label-ru" val="Макс. давл. в тормозной системе"/>
@@ -81,6 +85,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Front Anti-Roll Bar"/>
+    <attstr name="label-fra" val="Barre anti-roulis avant"/>
     <attstr name="label-spa" val="Barra frontal anti-vuelco"/>
     <attstr name="label-cat" val="Barra frontal anti-bolc"/>
     <attstr name="label-ru" val="Передний стабилизатор"/>
@@ -95,6 +100,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Rear Anti-Roll Bar"/>
+    <attstr name="label-fra" val="Barre anti-toulis arrière"/>
     <attstr name="label-spa" val="Barra posterior anti-vuelco"/>
     <attstr name="label-cat" val="Barra posterior anti-bolc"/>
     <attstr name="label-ru" val="Задний стабилизатор"/>
@@ -109,6 +115,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Front Wing Angle"/>
+    <attstr name="label-fra" val="Angle aileron avant"/>
     <attstr name="label-spa" val="Ángulo alerón frontal"/>
     <attstr name="label-cat" val="Angle frontal de l'aleró"/>
     <attstr name="label-ru" val="Угол переднего крыла"/>
@@ -123,6 +130,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Rear Wing Angle"/>
+    <attstr name="label-fra" val="Angle aileron arrière"/>
     <attstr name="label-spa" val="Ángulo alerón posterior"/>
     <attstr name="label-cat" val="Angle posterior de l'aleró"/>
     <attstr name="label-ru" val="Угол заднего крыла"/>
@@ -137,6 +145,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="10"/>
     <attstr name="label" val="Steering Lock"/>
+    <attstr name="label-fra" val="Verr. de direction"/>
     <attstr name="label-spa" val="Bloqueo de la dirección"/>
     <attstr name="label-cat" val="Bloqueig de la direcció"/>
     <attstr name="label-ru" val="Угол поворота колес"/>
@@ -151,6 +160,7 @@
     <attnum name="page" val="0"/>
     <attnum name="index" val="11"/>
     <attstr name="label" val="Steering Wheel Rotation"/>
+    <attstr name="label-fra" val="Rotation du volant"/>
     <attstr name="label-spa" val="Rotación del volante"/>
     <attstr name="label-cat" val="Rotació del volant"/>
     <attstr name="label-ru" val="Угол поворота рулевого колеса"/>
@@ -165,6 +175,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Front Diff Ratio"/>
+    <attstr name="label-fra" val="Ratio du différentiel avant"/>
     <attstr name="label-spa" val="Relación del diferencial frontal"/>
     <attstr name="label-cat" val="Ràtio del diferencial frontal"/>
     <attstr name="label-ru" val="Передаточное число переднего дифференциала"/>
@@ -178,6 +189,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Front Diff Type"/>
+    <attstr name="label-fra" val="Type de différentiel avant"/>
     <attstr name="label-spa" val="Tipo de diferencial frontal"/>
     <attstr name="label-cat" val="Tipus de diferencial frontal"/>
     <attstr name="label-ru" val="Тип переднего дифференциала"/>
@@ -191,6 +203,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Front Diff Max Slip Bias"/>
+    <attstr name="label-fra" val="Biais de glissement max. diff. av."/>
     <attstr name="label-spa" val="Máximo desliz. diferencial frontal"/>
     <attstr name="label-cat" val="Màxim lliscament diferencial frontal"/>
     <attstr name="label-ru" val="Макс. проскальзывание пер. дифференциала"/>
@@ -205,6 +218,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Front Diff Coast Max Slip Bias"/>
+    <attstr name="label-fra" val="Biais de gliss. max. diff. av. décel."/>
     <attstr name="label-spa" val="Máximo desliz. costal difer. frontal"/>
     <attstr name="label-cat" val="Màxim llisc. costal diferencial frontal"/>
     <attnum name="precision" val="1"/>
@@ -218,6 +232,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Front Diff Min Torque Bias"/>
+    <attstr name="label-fra" val="Biais min. différentiel av."/>
     <attstr name="label-spa" val="Reparto par mínimo difer. frontal"/>
     <attstr name="label-cat" val="Repartiment parell mínim dif. frontal"/>
     <attnum name="precision" val="1"/>
@@ -231,6 +246,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Front Diff Max Torque Bias"/>
+    <attstr name="label-fra" val="Biais max. différentiel av."/>
     <attstr name="label-spa" val="Máximo reparto par difer. frontal"/>
     <attstr name="label-cat" val="Màxim repart. parell dif. frontal"/>
     <attnum name="precision" val="1"/>
@@ -244,6 +260,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Front Diff Locking Input Torque"/>
+    <attstr name="label-fra" val="Couple entrant blocage diff. av."/>
     <attstr name="label-spa" val="Par de entrada blocante dif. frontal"/>
     <attstr name="label-cat" val="Parell d'entrada blocant dif. frontal"/>
     <attnum name="precision" val="1"/>
@@ -257,6 +274,7 @@
     <attnum name="page" val="1"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Front Diff Viscosity Factor"/>
+    <attstr name="label-fra" val="Facteur de viscosité diff. av."/>
     <attstr name="label-spa" val="Factor de viscosidad diferencial frontal"/>
     <attstr name="label-cat" val="Factor de viscositat del diferencial frontal"/>
     <attstr name="label-ru" val="Фактор вязкости пер. дифференциала"/>
@@ -271,6 +289,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Central Diff Ratio"/>
+    <attstr name="label-fra" val="Ratio différentiel central"/>
     <attstr name="label-spa" val="Relación del diferencial central"/>
     <attstr name="label-cat" val="Ràtio del diferencial central"/>
     <attstr name="label-ru" val="Передаточное число центр. дифференциала"/>
@@ -284,6 +303,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Central Diff Type"/>
+    <attstr name="label-fra" val="Type de différentiel central"/>
     <attstr name="label-spa" val="Tipo de diferencial central"/>
     <attstr name="label-cat" val="Tipus de diferencial central"/>
     <attstr name="label-ru" val="Тип центрального дифференциала"/>
@@ -297,6 +317,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Central Diff Max Slip Bias"/>
+    <attstr name="label-fra" val="Biais max. gliss. diff. central"/>
     <attstr name="label-spa" val="Máximo desliz. diferencial central"/>
     <attstr name="label-cat" val="Màxim lliscament diferencial central"/>
     <attnum name="precision" val="1"/>
@@ -310,6 +331,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Central Diff Coast Max Slip Bias"/>
+    <attstr name="label-fra" val="Biais gliss. max. diff. cent. décel."/>
     <attstr name="label-spa" val="Máximo desliz. costal difer. central"/>
     <attstr name="label-cat" val="Màxim llisc. costal diferencial central"/>
     <attnum name="precision" val="1"/>
@@ -323,6 +345,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Central Diff Min Torque Bias"/>
+    <attstr name="label-fra" val="Biais couple min. diff. central"/>
     <attstr name="label-spa" val="Reparto part mínimo difer. central"/>
     <attstr name="label-cat" val="Repartiment parell mínim dif. central"/>
     <attnum name="precision" val="1"/>
@@ -336,6 +359,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Central Diff Max Torque Bias"/>
+    <attstr name="label-fra" val="Biais couple max. diff. central"/>
     <attstr name="label-spa" val="Máximo reparto par difer. central"/>
     <attstr name="label-cat" val="Màxim repart. parell dif. central"/>
     <attnum name="precision" val="1"/>
@@ -349,6 +373,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Central Diff Locking Input Torque"/>
+    <attstr name="label-fra" val="Couple entrant blocage diff. central"/>
     <attstr name="label-spa" val="Par de entrada blocante dif. central"/>
     <attstr name="label-cat" val="Parell d'entrada blocant dif. central"/>
     <attnum name="precision" val="1"/>
@@ -362,6 +387,7 @@
     <attnum name="page" val="2"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Central Diff Viscosity Factor"/>
+    <attstr name="label-fra" val="Facteur de viscosité diff. central"/>
     <attstr name="label-spa" val="Factor de viscosidad diferencial central"/>
     <attstr name="label-cat" val="Factor de viscositat del diferencial central"/>
     <attstr name="label-ru" val="Фактор вязкости центр. дифференциала"/>
@@ -376,6 +402,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Rear Diff Ratio"/>
+    <attstr name="label-fra" val="Ratio du différentiel arrière"/>
     <attstr name="label-spa" val="Relación del diferencial posterior"/>
     <attstr name="label-cat" val="Ràtio del diferencial posterior"/>
     <attnum name="precision" val="3"/>
@@ -388,6 +415,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Rear Diff Type"/>
+    <attstr name="label-fra" val="Type de différentiel arrière"/>
     <attstr name="label-spa" val="Tipo de diferencial posterior"/>
     <attstr name="label-cat" val="Tipus de diferencial posterior"/>
   </section>
@@ -413,6 +441,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Rear Diff Coast Max Slip Bias"/>
+    <attstr name="label-fra" val="Biais de gliss. max. diff. arr. décel."/>
     <attstr name="label-spa" val="Máximo desliz. costal dif. posterior"/>
     <attstr name="label-cat" val="Màxim llisc. costal diferencial post."/>
     <attnum name="precision" val="1"/>
@@ -426,6 +455,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Rear Diff Min Torque Bias"/>
+    <attstr name="label-fra" val="Biais min. différentiel arr."/>
     <attstr name="label-spa" val="Reparto part mínimo dif. posterior"/>
     <attstr name="label-cat" val="Repartiment parell mínim dif. post."/>
     <attnum name="precision" val="1"/>
@@ -439,6 +469,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Rear Diff Max Torque Bias"/>
+    <attstr name="label-fra" val="Biais couple max. diff. arr."/>
     <attstr name="label-spa" val="Máxim reparto par dif. posterior"/>
     <attstr name="label-cat" val="Màxim repart. parell dif. post."/>
     <attnum name="precision" val="1"/>
@@ -465,6 +496,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Rear Diff Viscosity Factor"/>
+    <attstr name="label-fra" val="Facteur de viscosité diff. arrière"/>
     <attstr name="label-spa" val="Factor de viscosidad diferencial posterior"/>
     <attstr name="label-cat" val="Factor de viscositat del diferencial post."/>
     <attstr name="label-ru" val="Фактор вязкости заднего дифференциала"/>
@@ -479,6 +511,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Reverse Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio reculon"/>
     <attstr name="label-spa" val="Relación marcha atrás"/>
     <attstr name="label-cat" val="Ràtio marxa enrere"/>
     <attstr name="label-ru" val="Передаточное число заднего хода"/>
@@ -492,6 +525,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="First Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio première vitesse"/>
     <attstr name="label-spa" val="Relación primera marcha"/>
     <attstr name="label-cat" val="Ràtio primera marxa"/>
     <attstr name="label-ru" val="1-я передача"/>
@@ -505,6 +539,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Second Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio deuxième vitesse"/>
     <attstr name="label-spa" val="Relación segunda marcha"/>
     <attstr name="label-cat" val="Ràtio segona marxa"/>
     <attstr name="label-ru" val="2-я передача"/>
@@ -518,6 +553,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Third Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio troisième vitesse"/>
     <attstr name="label-spa" val="Relación tercera marcha"/>
     <attstr name="label-cat" val="Ràtio tercera marxa"/>
     <attstr name="label-ru" val="3-я передача"/>
@@ -531,6 +567,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Forth Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio quatrième vitesse"/>
     <attstr name="label-spa" val="Relación cuarta marcha"/>
     <attstr name="label-cat" val="Ràtio quarta marxa"/>
     <attstr name="label-ru" val="4-я передача"/>
@@ -544,6 +581,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Fifth Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio cinquième vitesse"/>
     <attstr name="label-spa" val="Relación quinta marcha"/>
     <attstr name="label-cat" val="Ràtio cinquena marxa"/>
     <attstr name="label-ru" val="5-я передача"/>
@@ -557,6 +595,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Sixth Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio sixième vitesse"/>
     <attstr name="label-spa" val="Relación sexta marcha"/>
     <attstr name="label-cat" val="Ràtio sisena marxa"/>
     <attstr name="label-ru" val="6-я передача"/>
@@ -570,6 +609,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Seventh Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio septième vitesse"/>
     <attstr name="label-spa" val="Relación séptima marcha"/>
     <attstr name="label-cat" val="Ràtio setena marxa"/>
     <attstr name="label-ru" val="7-я передача"/>
@@ -583,6 +623,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Eighth Gear Ratio"/>
+    <attstr name="label-fra" val="Ratio huitième vitesse"/>
     <attstr name="label-spa" val="Relación octava marcha"/>
     <attstr name="label-cat" val="Ràtio vuitena marxa"/>
     <attstr name="label-ru" val="8-я передача"/>
@@ -597,6 +638,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Front Ride Height"/>
+    <attstr name="label-fra" val="Hauteur suspension av. droit"/>
     <attstr name="label-spa" val="Altura rueda delantera derecha"/>
     <attstr name="label-cat" val="Alçada roda frontal dreta"/>
     <attstr name="label-ru" val="Дор. просвет справа спереди"/>
@@ -610,6 +652,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Front Toe"/>
+    <attstr name="label-fra" val="Parallélisme roue avant droit"/>
     <attstr name="label-spa" val="Alineación rueda frontal derecha"/>
     <attstr name="label-cat" val="Alineació roda frontal dreta"/>
     <attstr name="label-ru" val="Схождение прав. переднего колеса"/>
@@ -623,6 +666,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Front Camber"/>
+    <attstr name="label-fra" val="Carossage roue avant droite"/>
     <attstr name="label-spa" val="Ángulo caída rueda frontal derecha"/>
     <attstr name="label-cat" val="Angle caiguda frontal dreta"/>
     <attstr name="label-ru" val="Развал прав. переднего колеса"/>
@@ -636,6 +680,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="10"/>
     <attstr name="label" val="Right Front Tire Pressure"/>
+    <attstr name="label-fra" val="Pression pneu avant droit"/>
     <attstr name="label-spa" val="Presión rueda delantera derecha"/>
     <attstr name="label-cat" val="Pressió roda frontal dreta"/>
     <attstr name="label-ru" val="Давление в прав. передней шине"/>
@@ -650,6 +695,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Front Ride Height"/>
+    <attstr name="label-fra" val="Hauteur suspension av. gauche"/>
     <attstr name="label-spa" val="Altura rueda delantera izquierda"/>
     <attstr name="label-cat" val="Alçada roda frontal esquerra"/>
     <attstr name="label-ru" val="Дор. просвет слева спереди"/>
@@ -663,6 +709,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Front Toe"/>
+    <attstr name="label-fra" val="Parallélisme roue avant gauche"/>
     <attstr name="label-spa" val="Alineación rueda frontal izquierda"/>
     <attstr name="label-cat" val="Alineació roda frontal esquerra"/>
     <attstr name="label-ru" val="Схождение лев. переднего колеса"/>
@@ -676,6 +723,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="4"/>
     <attstr name="label" val="Left Front Camber"/>
+    <attstr name="label-fra" val="Carossage roue avant gauche"/>
     <attstr name="label-spa" val="Ángulo caída rueda frontal izq."/>
     <attstr name="label-cat" val="Angle caiguda frontal esquerra"/>
     <attstr name="label-ru" val="Развал лев. переднего колеса"/>
@@ -689,6 +737,7 @@
     <attnum name="page" val="5"/>
     <attnum name="index" val="5"/>
     <attstr name="label" val="Left Front Tire Pressure"/>
+    <attstr name="label-fra" val="Pression pneu avant gauche"/>
     <attstr name="label-spa" val="Presión rueda delantera izquierda"/>
     <attstr name="label-cat" val="Pressió roda frontal esquerra"/>
     <attstr name="label-ru" val="Давление в левой передней шине"/>
@@ -703,6 +752,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Rear Ride Height"/>
+    <attstr name="label-fra" val="Hauteur suspension arr. droit"/>
     <attstr name="label-spa" val="Altura rueda posterior derecha"/>
     <attstr name="label-cat" val="Alçada roda posterior dreta"/>
     <attstr name="label-ru" val="Дор. просвет справа сзади"/>
@@ -716,6 +766,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Rear Toe"/>
+    <attstr name="label-fra" val="Parallélisme roue arrière droit"/>
     <attstr name="label-spa" val="Alineación rueda posterior derecha"/>
     <attstr name="label-cat" val="Alineació roda posterior dreta"/>
     <attstr name="label-ru" val="Схождение прав. заднего колеса"/>
@@ -729,6 +780,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="8"/>
     <attstr name="label" val="Right Rear Camber"/>
+    <attstr name="label-fra" val="Carossage roue arrière droite"/>
     <attstr name="label-spa" val="Ángulo caída rueda posterior der."/>
     <attstr name="label-cat" val="Angle caiguda roda posterior dreta"/>
     <attstr name="label-ru" val="Развал прав. заднего колеса"/>
@@ -742,6 +794,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="9"/>
     <attstr name="label" val="Right Rear Tire Pressure"/>
+    <attstr name="label-fra" val="Pression pneu arrière droit"/>
     <attstr name="label-spa" val="Presión rueda posterior derecha"/>
     <attstr name="label-cat" val="Pressió roda posterior dreta"/>
     <attstr name="label-ru" val="Давление в прав. задней шине"/>
@@ -756,6 +809,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Rear Ride Height"/>
+    <attstr name="label-fra" val="Hauteur suspension arr. gauche"/>
     <attstr name="label-spa" val="Altura rueda posterior izquierda"/>
     <attstr name="label-cat" val="Alçada roda posterior esquerra"/>
     <attstr name="label-ru" val="Дор. просвет слева сзади"/>
@@ -769,6 +823,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Rear Toe"/>
+    <attstr name="label-fra" val="Parallélisme roue arr. gauche"/>
     <attstr name="label-spa" val="Alineación rueda posterior izq."/>
     <attstr name="label-cat" val="Alineació roda posterior esquerra"/>
     <attstr name="label-ru" val="Схождение лев. заднего колеса"/>
@@ -782,6 +837,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Left Rear Camber"/>
+    <attstr name="label-fra" val="Carossage roue arrière gauche"/>
     <attstr name="label-spa" val="Ángulo caída rueda posterior izq."/>
     <attstr name="label-cat" val="Angle caiguda roda postrior esq."/>
     <attstr name="label-ru" val="Развал лев. заднего колеса"/>
@@ -795,6 +851,7 @@
     <attnum name="page" val="6"/>
     <attnum name="index" val="3"/>
     <attstr name="label" val="Left Rear Tire Pressure"/>
+    <attstr name="label-fra" val="Pression pneu arrière gauche"/>
     <attstr name="label-spa" val="Presión rueda posterior izquierda"/>
     <attstr name="label-cat" val="Pressió roda posterior esquerra"/>
     <attstr name="label-ru" val="Давление в лев. задней шине"/>
@@ -809,6 +866,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Front Spring"/>
+    <attstr name="label-fra" val="Force ressort avant gauche"/>
     <attstr name="label-spa" val="Muelle frontal izquierdo"/>
     <attstr name="label-cat" val="Molla frontal esquerra"/>
     <attstr name="label-ru" val="Левая передняя пружина"/>
@@ -822,6 +880,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Front Suspension Course"/>
+    <attstr name="label-fra" val="Course ressort avant gauche"/>
     <attstr name="label-spa" val="Recorrido suspensión frontal izq."/>
     <attstr name="label-cat" val="Recorregut suspensió frontal esq."/>
     <attnum name="precision" val="1"/>
