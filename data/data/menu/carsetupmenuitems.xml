@@ -428,6 +428,7 @@
     <attnum name="page" val="3"/>
     <attnum name="index" val="2"/>
     <attstr name="label" val="Rear Diff Max Slip Bias"/>
+    <attstr name="label-fra" val="Biais de glissement max. diff. arr."/>
     <attstr name="label-spa" val="Máximo desliz. diferencial post."/>
     <attstr name="label-cat" val="Màxim lliscament diferencial post."/>
     <attnum name="precision" val="1"/>
@@ -511,7 +512,7 @@
     <attnum name="page" val="4"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Reverse Gear Ratio"/>
-    <attstr name="label-fra" val="Ratio reculon"/>
+    <attstr name="label-fra" val="Ratio marche arrière"/>
     <attstr name="label-spa" val="Relación marcha atrás"/>
     <attstr name="label-cat" val="Ràtio marxa enrere"/>
     <attstr name="label-ru" val="Передаточное число заднего хода"/>
@@ -918,6 +919,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Front Spring"/>
+    <attstr name="label-fra" val="Force ressort avant droit"/>
     <attstr name="label-spa" val="Muelle frontal derecho"/>
     <attstr name="label-cat" val="Molla frontal dreta"/>
     <attstr name="label-ru" val="Правая передняя пружина"/>
@@ -931,6 +933,7 @@
     <attnum name="page" val="7"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Front Suspension Course"/>
+    <attstr name="label-fra" val="Course ressort avant droit"/>
     <attstr name="label-spa" val="Recorrido suspensión frontal der."/>
     <attstr name="label-cat" val="Recorregut suspensió frontal dreta"/>
     <attnum name="precision" val="1"/>
@@ -968,6 +971,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="0"/>
     <attstr name="label" val="Left Rear Spring"/>
+    <attstr name="label-fra" val="Force ressort arrière gauche"/>
     <attstr name="label-spa" val="Muelle posterior izquierda"/>
     <attstr name="label-cat" val="Molla posterior esquerra"/>
     <attstr name="label-ru" val="Левая задняя пружина"/>
@@ -981,6 +985,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="1"/>
     <attstr name="label" val="Left Rear Suspension Course"/>
+    <attstr name="label-fra" val="Course ressort arrière gauche"/>
     <attstr name="label-spa" val="Recorrido suspensión posterior izq."/>
     <attstr name="label-cat" val="Recorregut suspensió posterior esq."/>
     <attnum name="precision" val="1"/>
@@ -1018,6 +1023,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="6"/>
     <attstr name="label" val="Right Rear Spring"/>
+    <attstr name="label-fra" val="Force ressort arrière droit"/>
     <attstr name="label-spa" val="Muelle posterior derecha"/>
     <attstr name="label-cat" val="Molla posterior dreta"/>
     <attstr name="label-ru" val="Правая задняя пружина"/>
@@ -1031,6 +1037,7 @@
     <attnum name="page" val="8"/>
     <attnum name="index" val="7"/>
     <attstr name="label" val="Right Rear Suspension Course"/>
+    <attstr name="label-fra" val="Course ressort arrière droit"/>
     <attstr name="label-spa" val="Recorrido suspensión pos. derecha"/>
     <attstr name="label-cat" val="Recorregut suspensió post. dreta"/>
     <attnum name="precision" val="1"/>
