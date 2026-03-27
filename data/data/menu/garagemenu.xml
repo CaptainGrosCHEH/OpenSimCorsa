@@ -461,7 +461,7 @@
       <attstr name="text-fra" val="Adhé. pneus:"/>
       <attstr name="text-spa" val="Agarre del neumático:"/>
       <attstr name="text-cat" val="Pneumàtics:"/>
-      <attstr name="text-ru" val="Сцепление с дорогой:"/>
+      <attstr name="text-ru" val="Шины:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -497,7 +497,7 @@
       <attstr name="text-fra" val="Tenue de route:"/>
       <attstr name="text-spa" val="Cornering:"/>
       <attstr name="text-cat" val="Direcció:"/>
-      <attstr name="text-ru" val="Маневрирование:"/>
+      <attstr name="text-ru" val="Управление:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>
@@ -606,7 +606,7 @@
       <attstr name="text-fra" val="Couple:"/>
       <attstr name="text-spa" val="Torque:"/>
       <attstr name="text-cat" val="Parell:"/>
-      <attstr name="text-ru" val="Крутящий момент:"/>
+      <attstr name="text-ru" val="Крут. момент:"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xa6a6a6"/>
       <attnum name="width" val="100"/>

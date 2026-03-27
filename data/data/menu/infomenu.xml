@@ -240,6 +240,8 @@
 			<attnum name="x" val="40"/>
 			<attnum name="y" val="120"/>
 			<attstr name="text" val="URL:"/>
+			<attstr name="text-ru" val=""/>
+			<attstr name="text-ru" val=""/>
 			<attstr name="text-spa" val="URL:"/>
 			<attstr name="text-cat" val="URL:"/>
 			<attstr name="h align" val="left"/>

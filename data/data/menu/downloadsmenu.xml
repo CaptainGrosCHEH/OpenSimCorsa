@@ -263,7 +263,7 @@
 			<attstr name="text-fra" val="Tt. téléch."/>
 			<attstr name="text-spa" val="Desc. todo"/>
 			<attstr name="text-cat" val="Baixar tot"/>
-			<attstr name="text-ru" val="Загрузить все"/>
+			<attstr name="text-ru" val="Загр. все"/>
 			<attstr name="tip" val="Download all assets from the selected category"/>
 			<attstr name="tip-fra" val="Télécharger tous les contenus de la catégorie sélectionnée"/>
 			<attstr name="tip-spa" val="Descargar todos los contenidos de la categoría seleccionada"/>
@@ -350,6 +350,7 @@
 			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Clear the search input string"/>
 			<attstr name="tip-fra" val="Vider le contenu du champ de recherche"/>
+			<attstr name="tip-ru" val="Очистить строку поиска"/>
 			<attstr name="tip-spa" val="Borra la entrada de búsqueda"/>
 			<attstr name="tip-cat" val="Esborreu l'entrada de cerca"/>
 			<attnum name="x" val="605"/>
@@ -1186,6 +1187,7 @@
 			<attnum name="x" val="350"/>
 			<attnum name="y" val="51"/>
 			<attstr name="text" val="Search:"/>
+			<attstr name="text-ru" val="Поиск:"/>
 			<attstr name="text-cat" val="Cercar:"/>
 			<attstr name="text-spa" val="Buscar:"/>
 			<attstr name="h align" val="left"/>

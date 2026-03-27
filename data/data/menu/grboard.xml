@@ -27,7 +27,7 @@
             <attstr name="text-fra" val="Vitesse maximale"/>
             <attstr name="text-spa" val="Top Velocidad"/>
             <attstr name="text-cat" val="Vel. màx."/>
-            <attstr name="text-ru" val="Макс. скор."/>
+            <attstr name="text-ru" val="Макс. скорость"/>
         </section>
         <section name="best">
             <attstr name="text" val="Best"/>
@@ -43,6 +43,7 @@
         </section>
         <section name="seg">
             <attstr name="text" val="Seg"/>
+            <attstr name="text-ru" val="Сегм."/>
             <attstr name="text-spa" val="Seg"/>
             <attstr name="text-cat" val="Seg"/>
         </section>
@@ -84,11 +85,13 @@
             <attstr name="text" val="Front ARB"/>
             <attstr name="text-spa" val="Front ARB"/>
             <attstr name="text-cat" val="ARB Frontal"/>
+            <attstr name="text-ru" val="Пер. стабилизатор"/>
         </section>
         <section name="rearARB">
             <attstr name="text" val="Rear ARB"/>
             <attstr name="text-spa" val="Rear ARB"/>
             <attstr name="text-cat" val="ARB Post."/>
+            <attstr name="text-ru" val="Задн. стабилизатор"/>
         </section>
         <section name="FdiffMSB">
             <attstr name="text" val="F Pow Max Slip"/>
@@ -112,7 +115,7 @@
             <attstr name="text" val="Curr"/>
             <attstr name="text-spa" val="Curr"/>
             <attstr name="text-cat" val="Act."/>
-            <attstr name="text-ru" val="Тек."/>
+            <attstr name="text-ru" val="Текущ."/>
         </section>
         <section name="last">
             <attstr name="text" val="Last"/>
@@ -124,6 +127,7 @@
             <attstr name="text" val="Total"/>
             <attstr name="text-spa" val="Total"/>
             <attstr name="text-cat" val="Total"/>
+            <attstr name="text-ru" val="Общее"/>
         </section>
         <section name="damage">
             <attstr name="text" val="Damage"/>
@@ -175,30 +179,36 @@
             <attstr name="text" val="Compounds"/>
             <attstr name="text-spa" val="Compuestos"/>
             <attstr name="text-cat" val="Compost"/>
+            <attstr name="text-ru" val="Состав шин"/>
             <section name="soft">
                 <attstr name="text" val="SOFT"/>
                 <attstr name="text-spa" val="SOFT"/>
                 <attstr name="text-cat" val="TOUS"/>
+                <attstr name="text-ru" val="МЯГКИЕ"/>
             </section>
             <section name="medium">
                 <attstr name="text" val="MEDIUM"/>
                 <attstr name="text-spa" val="MEDIO"/>
                 <attstr name="text-cat" val="MITJOS"/>
+                <attstr name="text-ru" val="СРЕДНИЕ"/>
             </section>
             <section name="hard">
                 <attstr name="text" val="HARD"/>
                 <attstr name="text-spa" val="HARD"/>
                 <attstr name="text-cat" val="DURS"/>
+                <attstr name="text-ru" val="ЖЕСТКИЕ"/>
             </section>
             <section name="wet">
                 <attstr name="text" val="WET"/>
                 <attstr name="text-spa" val="WET"/>
                 <attstr name="text-cat" val="PLUJA"/>
+                <attstr name="text-ru" val="ПРОМЕЖУТОЧНЫЕ"/>
             </section>
             <section name="extwet">
                 <attstr name="text" val="EXT WET"/>
                 <attstr name="text-spa" val="EXT WET"/>
                 <attstr name="text-cat" val="PLUJA EXT"/>
+                <attstr name="text-ru" val="ДОЖДЕВЫЕ"/>
             </section>
         </section>
         <section name="frontwing">

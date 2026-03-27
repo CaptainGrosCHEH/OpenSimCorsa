@@ -464,7 +464,7 @@
       <attstr name="text" val="Test Login"/>
       <attstr name="text-spa" val="Acceder"/>
       <attstr name="text-cat" val="Autenticar"/>
-      <attstr name="text-ru" val="Проверить вход"/>
+      <attstr name="text-ru" val="Войти"/>
       <attstr name="tip" val="Test the login with current username and password"/>
       <attstr name="tip-fra" val="Valider la connexion pour le nom d'usager et mot de passe"/>
       <attstr name="tip-spa" val="Pruebe a registrarse con el nombre de usuario actual y contraseña"/>
@@ -696,7 +696,7 @@
       <attstr name="text" val="WebServer (Pro level only):"/>
       <attstr name="text-spa" val="Servidor web (sólo Pro):"/>
       <attstr name="text-cat" val="Servidor web (només Pro):"/>
-      <attstr name="text-ru" val="Веб-сервер (только для навыка Про):"/>
+      <attstr name="text-ru" val="Веб-сервер (только для Про):"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="172"/>
       <attstr name="color" val="0xa6a6a6"/>

@@ -178,7 +178,7 @@
     <attstr name="label-fra" val="Ratio du différentiel avant"/>
     <attstr name="label-spa" val="Relación del diferencial frontal"/>
     <attstr name="label-cat" val="Ràtio del diferencial frontal"/>
-    <attstr name="label-ru" val="Передаточное число переднего дифференциала"/>
+    <attstr name="label-ru" val="Передаточное число пер. дифф."/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Front Differential type -->
@@ -206,7 +206,7 @@
     <attstr name="label-fra" val="Biais de glissement max. diff. av."/>
     <attstr name="label-spa" val="Máximo desliz. diferencial frontal"/>
     <attstr name="label-cat" val="Màxim lliscament diferencial frontal"/>
-    <attstr name="label-ru" val="Макс. проскальзывание пер. дифференциала"/>
+    <attstr name="label-ru" val="Макс. сдвиг скольжения пер. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential coast max slip bias -->
@@ -221,6 +221,7 @@
     <attstr name="label-fra" val="Biais de gliss. max. diff. av. décel."/>
     <attstr name="label-spa" val="Máximo desliz. costal difer. frontal"/>
     <attstr name="label-cat" val="Màxim llisc. costal diferencial frontal"/>
+    <attstr name="label-ru" val="Макс. сдвиг инерц. скольж. п. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential min torque bias -->
@@ -235,6 +236,7 @@
     <attstr name="label-fra" val="Biais min. différentiel av."/>
     <attstr name="label-spa" val="Reparto par mínimo difer. frontal"/>
     <attstr name="label-cat" val="Repartiment parell mínim dif. frontal"/>
+    <attstr name="label-ru" val="Мин. сдвиг момента пер. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential max torque bias -->
@@ -249,6 +251,7 @@
     <attstr name="label-fra" val="Biais max. différentiel av."/>
     <attstr name="label-spa" val="Máximo reparto par difer. frontal"/>
     <attstr name="label-cat" val="Màxim repart. parell dif. frontal"/>
+    <attstr name="label-ru" val="Макс. сдвиг момента пер. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential locking input torque -->
@@ -263,6 +266,7 @@
     <attstr name="label-fra" val="Couple entrant blocage diff. av."/>
     <attstr name="label-spa" val="Par de entrada blocante dif. frontal"/>
     <attstr name="label-cat" val="Parell d'entrada blocant dif. frontal"/>
+    <attstr name="label-ru" val="Преднатяг переднего дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Front Differential viscosity factor -->
@@ -292,7 +296,7 @@
     <attstr name="label-fra" val="Ratio différentiel central"/>
     <attstr name="label-spa" val="Relación del diferencial central"/>
     <attstr name="label-cat" val="Ràtio del diferencial central"/>
-    <attstr name="label-ru" val="Передаточное число центр. дифференциала"/>
+    <attstr name="label-ru" val="Передаточное число центр. дифф."/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Central Differential type -->
@@ -320,6 +324,7 @@
     <attstr name="label-fra" val="Biais max. gliss. diff. central"/>
     <attstr name="label-spa" val="Máximo desliz. diferencial central"/>
     <attstr name="label-cat" val="Màxim lliscament diferencial central"/>
+    <attstr name="label-ru" val="Макс. сдвиг скольж. центр. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential coast max slip bias -->
@@ -334,6 +339,7 @@
     <attstr name="label-fra" val="Biais gliss. max. diff. cent. décel."/>
     <attstr name="label-spa" val="Máximo desliz. costal difer. central"/>
     <attstr name="label-cat" val="Màxim llisc. costal diferencial central"/>
+    <attstr name="label-ru" val="Макс. сдвиг инерц. скольж. ц. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential min torque bias -->
@@ -348,6 +354,7 @@
     <attstr name="label-fra" val="Biais couple min. diff. central"/>
     <attstr name="label-spa" val="Reparto part mínimo difer. central"/>
     <attstr name="label-cat" val="Repartiment parell mínim dif. central"/>
+    <attstr name="label-ru" val="Мин. сдвиг момента центр. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential max torque bias -->
@@ -362,6 +369,7 @@
     <attstr name="label-fra" val="Biais couple max. diff. central"/>
     <attstr name="label-spa" val="Máximo reparto par difer. central"/>
     <attstr name="label-cat" val="Màxim repart. parell dif. central"/>
+    <attstr name="label-ru" val="Макс. сдвиг момента центр. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential locking input torque -->
@@ -376,6 +384,7 @@
     <attstr name="label-fra" val="Couple entrant blocage diff. central"/>
     <attstr name="label-spa" val="Par de entrada blocante dif. central"/>
     <attstr name="label-cat" val="Parell d'entrada blocant dif. central"/>
+    <attstr name="label-ru" val="Преднатяг центр. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Central Differential viscosity factor -->
@@ -390,7 +399,7 @@
     <attstr name="label-fra" val="Facteur de viscosité diff. central"/>
     <attstr name="label-spa" val="Factor de viscosidad diferencial central"/>
     <attstr name="label-cat" val="Factor de viscositat del diferencial central"/>
-    <attstr name="label-ru" val="Фактор вязкости центр. дифференциала"/>
+    <attstr name="label-ru" val="Фактор вязкости центр. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential ratio -->
@@ -405,6 +414,7 @@
     <attstr name="label-fra" val="Ratio du différentiel arrière"/>
     <attstr name="label-spa" val="Relación del diferencial posterior"/>
     <attstr name="label-cat" val="Ràtio del diferencial posterior"/>
+    <attstr name="label-ru" val="Передаточное число заднего дифф."/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Differential type -->
@@ -418,6 +428,7 @@
     <attstr name="label-fra" val="Type de différentiel arrière"/>
     <attstr name="label-spa" val="Tipo de diferencial posterior"/>
     <attstr name="label-cat" val="Tipus de diferencial posterior"/>
+    <attstr name="label-ru" val="Тип заднего дифференциала"/>
   </section>
   <!-- Rear Differential max slip bias -->
   <section name="RearDiffSlip">
@@ -431,6 +442,7 @@
     <attstr name="label-fra" val="Biais de glissement max. diff. arr."/>
     <attstr name="label-spa" val="Máximo desliz. diferencial post."/>
     <attstr name="label-cat" val="Màxim lliscament diferencial post."/>
+    <attstr name="label-ru" val="Макс. сдвиг скольжения задн. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential coast max slip bias -->
@@ -445,6 +457,7 @@
     <attstr name="label-fra" val="Biais de gliss. max. diff. arr. décel."/>
     <attstr name="label-spa" val="Máximo desliz. costal dif. posterior"/>
     <attstr name="label-cat" val="Màxim llisc. costal diferencial post."/>
+    <attstr name="label-ru" val="Макс. сдвиг инерц. скольж. з. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential min torque bias -->
@@ -459,6 +472,7 @@
     <attstr name="label-fra" val="Biais min. différentiel arr."/>
     <attstr name="label-spa" val="Reparto part mínimo dif. posterior"/>
     <attstr name="label-cat" val="Repartiment parell mínim dif. post."/>
+    <attstr name="label-ru" val="Мин. сдвиг момента задн. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential max torque bias -->
@@ -473,6 +487,7 @@
     <attstr name="label-fra" val="Biais couple max. diff. arr."/>
     <attstr name="label-spa" val="Máxim reparto par dif. posterior"/>
     <attstr name="label-cat" val="Màxim repart. parell dif. post."/>
+    <attstr name="label-ru" val="Макс. сдвиг момента задн. дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential locking input torque -->
@@ -486,6 +501,7 @@
     <attstr name="label" val="Rear Diff Locking Input Torque"/>
     <attstr name="label-spa" val="Par de entrada blocante dif. post."/>
     <attstr name="label-cat" val="Parell d'entrada blocant dif. post."/>
+    <attstr name="label-ru" val="Преднатяг заднего дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Rear Differential viscosity factor -->
@@ -500,7 +516,7 @@
     <attstr name="label-fra" val="Facteur de viscosité diff. arrière"/>
     <attstr name="label-spa" val="Factor de viscosidad diferencial posterior"/>
     <attstr name="label-cat" val="Factor de viscositat del diferencial post."/>
-    <attstr name="label-ru" val="Фактор вязкости заднего дифференциала"/>
+    <attstr name="label-ru" val="Фактор вязкости заднего дифф."/>
     <attnum name="precision" val="1"/>
   </section>
   <!-- Gearbox gear ratios -->
@@ -884,6 +900,7 @@
     <attstr name="label-fra" val="Course ressort avant gauche"/>
     <attstr name="label-spa" val="Recorrido suspensión frontal izq."/>
     <attstr name="label-cat" val="Recorregut suspensió frontal esq."/>
+    <attstr name="label-ru" val="Ход подвески слева спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontSuspensionBellcrank">
@@ -896,6 +913,7 @@
     <attstr name="label" val="Left Front Bellcrank"/>
     <attstr name="label-spa" val="Balancín frontal izquierdo"/>
     <attstr name="label-cat" val="Balancí frontal esquerre"/>
+    <attstr name="label-ru" val="Коэф. передачи движ. слева спереди"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="LeftFrontSuspensionPackers">
@@ -908,6 +926,7 @@
     <attstr name="label" val="Left Front Packers"/>
     <attstr name="label-spa" val="Packers frontal izquierdo"/>
     <attstr name="label-cat" val="Packers frontal esquerre"/>
+    <attstr name="label-ru" val="Ограничитель хода слева спереди"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Front Right Suspension -->
@@ -936,6 +955,7 @@
     <attstr name="label-fra" val="Course ressort avant droit"/>
     <attstr name="label-spa" val="Recorrido suspensión frontal der."/>
     <attstr name="label-cat" val="Recorregut suspensió frontal dreta"/>
+    <attstr name="label-ru" val="Ход подвески справа спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontSuspensionBellcrank">
@@ -948,6 +968,7 @@
     <attstr name="label" val="Right Front Bellcrank"/>
     <attstr name="label-spa" val="Balancín frontal derecho"/>
     <attstr name="label-cat" val="Balancí frontal dret"/>
+    <attstr name="label-ru" val="Коэф. передачи движ. справа спереди"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="RightFrontSuspensionPackers">
@@ -960,6 +981,7 @@
     <attstr name="label" val="Right Front Packers"/>
     <attstr name="label-spa" val="Packers frontal derecho"/>
     <attstr name="label-cat" val="Packers frontal dret"/>
+    <attstr name="label-ru" val="Ограничитель хода спр. спереди"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Rear Left Suspension -->
@@ -988,6 +1010,7 @@
     <attstr name="label-fra" val="Course ressort arrière gauche"/>
     <attstr name="label-spa" val="Recorrido suspensión posterior izq."/>
     <attstr name="label-cat" val="Recorregut suspensió posterior esq."/>
+    <attstr name="label-ru" val="Ход подвески слева сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearSuspensionBellcrank">
@@ -1000,6 +1023,7 @@
     <attstr name="label" val="Left Rear Bellcrank"/>
     <attstr name="label-spa" val="Balancín posterior izquierda"/>
     <attstr name="label-cat" val="Balancí posterior esquerra"/>
+    <attstr name="label-ru" val="Коэф. передачи движ. слева сзади"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="LeftRearSuspensionPackers">
@@ -1012,6 +1036,7 @@
     <attstr name="label" val="Left Rear Packers"/>
     <attstr name="label-spa" val="Packers posterior izquerda"/>
     <attstr name="label-cat" val="Packers posterior esquerre"/>
+    <attstr name="label-ru" val="Ограничитель хода слева сзади"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Rear Right Suspension -->
@@ -1040,6 +1065,7 @@
     <attstr name="label-fra" val="Course ressort arrière droit"/>
     <attstr name="label-spa" val="Recorrido suspensión pos. derecha"/>
     <attstr name="label-cat" val="Recorregut suspensió post. dreta"/>
+    <attstr name="label-ru" val="Ход подвески справа сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearSuspensionBellcrank">
@@ -1052,6 +1078,7 @@
     <attstr name="label" val="Right Rear Bellcrank"/>
     <attstr name="label-spa" val="Balancín posterior derecha"/>
     <attstr name="label-cat" val="Balancí posterior dret"/>
+    <attstr name="label-ru" val="Коэф. передачи движ. справа сзади"/>
     <attnum name="precision" val="2"/>
   </section>
   <section name="RightRearSuspensionPackers">
@@ -1064,6 +1091,7 @@
     <attstr name="label" val="Right Rear Packers"/>
     <attstr name="label-spa" val="Packers posterior derecha"/>
     <attstr name="label-cat" val="Packers posterior dret"/>
+    <attstr name="label-ru" val="Ограничитель хода справа сзади"/>
     <attnum name="precision" val="2"/>
   </section>
   <!-- Front Left Damper-->
@@ -1077,6 +1105,7 @@
     <attstr name="label" val="Left Front Slow Bump"/>
     <attstr name="label-spa" val="Impacto lento frontal izquierdo"/>
     <attstr name="label-cat" val="Impacte lent frontal esquerre"/>
+    <attstr name="label-ru" val="Медл. сжатие слева спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperSlowRebound">
@@ -1089,6 +1118,7 @@
     <attstr name="label" val="Left Front Slow Rebound"/>
     <attstr name="label-spa" val="Rebote lento frontal izquierdo"/>
     <attstr name="label-cat" val="Rebot lent frontal esquerre"/>
+    <attstr name="label-ru" val="Медл. отбой слева спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperFastBump">
@@ -1101,6 +1131,7 @@
     <attstr name="label" val="Left Front Fast Bump"/>
     <attstr name="label-spa" val="Impacto rápido frontal izquierdo"/>
     <attstr name="label-cat" val="Impacte ràpid frontal esquerre"/>
+    <attstr name="label-ru" val="Быстрое сжатие слева спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperFastRebound">
@@ -1113,6 +1144,7 @@
     <attstr name="label" val="Left Front Fast Rebound"/>
     <attstr name="label-spa" val="Rebote rápido delantero izq."/>
     <attstr name="label-cat" val="Rebot ràpid frontal esquerre"/>
+    <attstr name="label-ru" val="Быстрый отбой слева спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftFrontDamperBumpLimitVelocity">
@@ -1125,7 +1157,7 @@
     <attstr name="label" val="Left Front Bump Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite impacto frontal izq."/>
     <attstr name="label-cat" val="Velocitat límit impacte frontal esq."/>
-    <attstr name="label-ru" val="Пред. скорость отбоя слева спереди"/>
+    <attstr name="label-ru" val="Пред. скор. отбоя слева спереди"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="LeftFrontDamperReboundLimitVelocity">
@@ -1138,7 +1170,7 @@
     <attstr name="label" val="Left Front Rebound Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límit rebote frontal izq."/>
     <attstr name="label-cat" val="Velocitat límit rebot frontal esq."/>
-    <attstr name="label-ru" val="Пред. скорость отскока слева спереди"/>
+    <attstr name="label-ru" val="Пред. скор. отскока слева спереди"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Front Right Damper-->
@@ -1152,6 +1184,7 @@
     <attstr name="label" val="Right Front Slow Bump"/>
     <attstr name="label-spa" val="Impacto lento frontal derecho"/>
     <attstr name="label-cat" val="Impacte lent frontal dret"/>
+    <attstr name="label-ru" val="Медл. сжатие справа спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperSlowRebound">
@@ -1164,6 +1197,7 @@
     <attstr name="label" val="Right Front Slow Rebound"/>
     <attstr name="label-spa" val="Rebote lento frontal derecho"/>
     <attstr name="label-cat" val="Rebot lent frontal dret"/>
+    <attstr name="label-ru" val="Медл. отбой справа спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperFastBump">
@@ -1176,6 +1210,7 @@
     <attstr name="label" val="Right Front Fast Bump"/>
     <attstr name="label-spa" val="Impacte rápido frontal derecho"/>
     <attstr name="label-cat" val="Impacte ràpid frontal dret"/>
+    <attstr name="label-ru" val="Быстрое сжатие справа спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperFastRebound">
@@ -1188,6 +1223,7 @@
     <attstr name="label" val="Right Front Fast Rebound"/>
     <attstr name="label-spa" val="Rebote rápido delantero derecho"/>
     <attstr name="label-cat" val="Rebot ràpid frontal dret"/>
+    <attstr name="label-ru" val="Быстрый отбой справа спереди"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightFrontDamperBumpLimitVelocity">
@@ -1200,7 +1236,7 @@
     <attstr name="label" val="Right Front Bump Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite impacto frontal der."/>
     <attstr name="label-cat" val="Velocitat límit impacte frontal dret"/>
-    <attstr name="label-ru" val="Пред. скорость отбоя справа спереди"/>
+    <attstr name="label-ru" val="Пред. скор. отбоя справа спереди"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="RightFrontDamperReboundLimitVelocity">
@@ -1213,7 +1249,7 @@
     <attstr name="label" val="Right Front Rebound Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite rebote frontal der."/>
     <attstr name="label-cat" val="Velocitat límit rebot frontal dret"/>
-    <attstr name="label-ru" val="Пред. скорость отскока справа спереди"/>
+    <attstr name="label-ru" val="Пред. скор. отскока спр. спереди"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Left Damper-->
@@ -1227,6 +1263,7 @@
     <attstr name="label" val="Left Rear Slow Bump"/>
     <attstr name="label-spa" val="Impacto lento posterior izquierda"/>
     <attstr name="label-cat" val="Impacte lent posterior esquerre"/>
+    <attstr name="label-ru" val="Медл. сжатие слева сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperSlowRebound">
@@ -1239,6 +1276,7 @@
     <attstr name="label" val="Left Rear Slow Rebound"/>
     <attstr name="label-spa" val="Rebote lento posterior izquierda"/>
     <attstr name="label-cat" val="Rebot lent posterior esquerre"/>
+    <attstr name="label-ru" val="Медл. отбой слева сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperFastBump">
@@ -1251,6 +1289,7 @@
     <attstr name="label" val="Left Rear Fast Bump"/>
     <attstr name="label-spa" val="Impacto rápido posterior derecho"/>
     <attstr name="label-cat" val="Impacte ràpid posterior esquerre"/>
+    <attstr name="label-ru" val="Быстрое сжатие слева сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperFastRebound">
@@ -1263,6 +1302,7 @@
     <attstr name="label" val="Left Rear Fast Rebound"/>
     <attstr name="label-spa" val="Rebote rápido posterior izquierda"/>
     <attstr name="label-cat" val="Rebot ràpid posterior esquerre"/>
+    <attstr name="label-ru" val="Быстрый отбой слева сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="LeftRearDamperBumpLimitVelocity">
@@ -1275,7 +1315,7 @@
     <attstr name="label" val="Left Rear Bump Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite impacto post. der."/>
     <attstr name="label-cat" val="Velocitat límit impacte post. esq."/>
-    <attstr name="label-ru" val="Пред. скорость отбоя слева сзади"/>
+    <attstr name="label-ru" val="Пред. скор. отбоя слева сзади"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="LeftRearDamperReboundLimitVelocity">
@@ -1288,7 +1328,7 @@
     <attstr name="label" val="Left Rear Rebound Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite rebote pos. izq."/>
     <attstr name="label-cat" val="Velocitat límit rebot post. esq."/>
-    <attstr name="label-ru" val="Пред. скорость отскока слева сзади"/>
+    <attstr name="label-ru" val="Пред. скор. отскока слева сзади"/>
     <attnum name="precision" val="3"/>
   </section>
   <!-- Rear Right Damper-->
@@ -1302,6 +1342,7 @@
     <attstr name="label" val="Right Rear Slow Bump"/>
     <attstr name="label-spa" val="Impacto lento posterior derecha"/>
     <attstr name="label-cat" val="Impacte lent posterior dret"/>
+    <attstr name="label-ru" val="Медл. сжатие справа сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperSlowRebound">
@@ -1314,6 +1355,7 @@
     <attstr name="label" val="Right Rear Slow Rebound"/>
     <attstr name="label-spa" val="Rebote lento posterior derecha"/>
     <attstr name="label-cat" val="Rebot lent posterior dret"/>
+    <attstr name="label-ru" val="Медл. отбой справа сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperFastBump">
@@ -1326,6 +1368,7 @@
     <attstr name="label" val="Right Rear Fast Bump"/>
     <attstr name="label-spa" val="Impacto rápido posterior derecha"/>
     <attstr name="label-cat" val="Impacte ràpid posterior dret"/>
+    <attstr name="label-ru" val="Быстрое сжатие справа сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperFastRebound">
@@ -1338,6 +1381,7 @@
     <attstr name="label" val="Right Rear Fast Rebound"/>
     <attstr name="label-spa" val="Rebote rápido posterior derecha"/>
     <attstr name="label-cat" val="Rebot ràpid posterior dret"/>
+    <attstr name="label-ru" val="Быстрый отбой справа сзади"/>
     <attnum name="precision" val="1"/>
   </section>
   <section name="RightRearDamperBumpLimitVelocity">
@@ -1350,7 +1394,7 @@
     <attstr name="label" val="Right Rear Bump Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite impacto post. der."/>
     <attstr name="label-cat" val="Velocitat límit impacte post. dret"/>
-    <attstr name="label-ru" val="Пред. скорость отбоя справа сзади"/>
+    <attstr name="label-ru" val="Пред. скор. отбоя справа сзади"/>
     <attnum name="precision" val="3"/>
   </section>
   <section name="RightRearDamperReboundLimitVelocity">
@@ -1363,7 +1407,7 @@
     <attstr name="label" val="Right Rear Rebound Limit Velocity"/>
     <attstr name="label-spa" val="Velocidad límite rebote pos. der."/>
     <attstr name="label-cat" val="Velocitat límit rebot post. dret"/>
-    <attstr name="label-ru" val="Пред. скорость отскока справа сзади"/>
+    <attstr name="label-ru" val="Пред. скор. отскока справа сзади"/>
     <attnum name="precision" val="3"/>
   </section>
 </params>
