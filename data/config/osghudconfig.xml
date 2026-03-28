@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="10">
+<params name="osghudconfig" version="11">
   <section name="translatable">
     <section name="compounds">
       <attstr name="text" val="Compounds"/>
@@ -548,6 +548,7 @@
         <attnum name="position-verticalModifier" val="-10"/>
         <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="text" val="POS"/>
+        <attstr name="text-ru" val="ПОЗ"/>
         <attstr name="text-spa" val="POS"/>
         <attstr name="text-cat" val="POS"/>
       </section>
@@ -618,6 +619,7 @@
         <attnum name="position-verticalModifier" val="-10"/>
         <attnum name="position-horizontalModifier" val="40"/>
         <attstr name="text" val="LAP"/>
+        <attstr name="text-ru" val="КРУГ"/>
         <attstr name="text-spa" val="VUEL."/>
         <attstr name="text-cat" val="VOLTA"/>
       </section>
@@ -729,6 +731,7 @@
         <attnum name="position-horizontalModifier" val="20"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="BEST:"/>
+        <attstr name="text-ru" val="ЛУЧШИЙ:"/>
         <attstr name="text-spa" val="MEJOR:"/>
         <attstr name="text-cat" val="MILLOR:"/>
       </section>
@@ -746,6 +749,7 @@
         <attnum name="position-horizontalModifier" val="20"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="LAST:"/>
+        <attstr name="text-ru" val="ПОСЛЕДН.:"/>
         <attstr name="text-spa" val="ÚLTIMO:"/>
         <attstr name="text-cat" val="ÚLTIMA:"/>
       </section>
@@ -769,8 +773,8 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="20"/>
         <attstr name="position-refObj" val="laptime-last-description"/>
-        <attstr name="position-refObjPoint" val="br"/>
-        <attstr name="position-myPoint" val="bl"/>
+        <attstr name="position-refObjPoint" val="tr"/>
+        <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-verticalModifier" val="0"/>
         <attnum name="position-horizontalModifier" val="10"/>
         <attstr name="text" val="00.00:000"/>
@@ -876,6 +880,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Lt."/>
+        <attstr name="text-ru" val="л"/>
         <attstr name="text-spa" val="L."/>
         <attstr name="text-cat" val="L."/>
       </section>
@@ -893,6 +898,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Laps"/>
+        <attstr name="text-ru" val="Круги"/>
         <attstr name="text-spa" val="Vuel."/>
         <attstr name="text-cat" val="Voltes"/>
       </section>
@@ -1070,7 +1076,7 @@
         <attnum name="position-horizontalModifier" val="-20"/>
         <attnum name="position-verticalModifier" val="-25"/>
       </section>
-	<!-- on -->
+      <!-- on -->
       <section name="light1-on">
         <attstr name="type" val="image"/>
         <attstr name="url" val="data/img/osg-hud/led-green.png"/>
@@ -1569,6 +1575,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Air t."/>
+        <attstr name="text-ru" val="Т. возд."/>
         <attstr name="text-spa" val="Tª aire"/>
         <attstr name="text-cat" val="Tª aire"/>
       </section>
@@ -1586,6 +1593,7 @@
         <attnum name="position-horizontalModifier" val="80"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="Time"/>
+        <attstr name="text-ru" val="Время"/>
         <attstr name="text-spa" val="Hora"/>
         <attstr name="text-cat" val="Hora"/>
       </section>
@@ -1596,11 +1604,11 @@
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans-Bold.ttf"/>
         <attnum name="fontSize" val="17"/>
-        <attstr name="position-refObj" val="trackdata-background"/>
+        <attstr name="position-refObj" val="trackdata-airtemp"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-10"/>
-        <attnum name="position-horizontalModifier" val="140"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="70"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="99.9"/>
       </section>
@@ -1610,13 +1618,14 @@
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
         <attnum name="fontSize" val="17"/>
-        <attstr name="position-refObj" val="trackdata-background"/>
+        <attstr name="position-refObj" val="trackdata-airtemp"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-10"/>
-        <attnum name="position-horizontalModifier" val="180"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="100"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="C"/>
+        <attstr name="text-ru" val="°C"/>
         <attstr name="text-spa" val="°C"/>
         <attstr name="text-cat" val="ºC"/>
       </section>
@@ -1626,11 +1635,11 @@
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Bold.ttf"/>
         <attnum name="fontSize" val="17"/>
-        <attstr name="position-refObj" val="trackdata-background"/>
+        <attstr name="position-refObj" val="trackdata-time"/>
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
-        <attnum name="position-verticalModifier" val="-38"/>
-        <attnum name="position-horizontalModifier" val="140"/>
+        <attnum name="position-verticalModifier" val="0"/>
+        <attnum name="position-horizontalModifier" val="60"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
         <attstr name="text" val="24:00"/>
       </section>
@@ -2232,8 +2241,6 @@
         <attstr name="textAlign" val="RIGHT_BOTTOM"/>
         <attstr name="text" val="S"/>
       </section>
-
-
       <!-- the brakes section has been commented out both here and in the code since the current phisics implementation is too unrealistic for this part of the hud to be useful-->
       <!-- but please leave this here for when it will be made better in the future-->
       <!-- brakes -->
@@ -2420,6 +2427,7 @@
         <attnum name="position-verticalModifier" val="-45"/>
         <attnum name="position-horizontalModifier" val="-5"/>
         <attstr name="text" val="Delta best:"/>
+        <attstr name="text-ru" val="Отставание от лучшего круга:"/>
         <attstr name="text-spa" val="Mejor dif.:"/>
         <attstr name="text-cat" val="Millor dif.:"/>
       </section>
@@ -2436,6 +2444,7 @@
         <attnum name="position-verticalModifier" val="-45"/>
         <attnum name="position-horizontalModifier" val="5"/>
         <attstr name="text" val="waiting valid lap"/>
+        <attstr name="text-ru" val="ожидание корректного круга"/>
         <attstr name="text-spa" val="esperando vuelta válida"/>
         <attstr name="text-cat" val="esperant volta vàlida"/>
       </section>
@@ -2542,6 +2551,7 @@
         <attnum name="position-verticalModifier" val="-77"/>
         <attnum name="position-horizontalModifier" val="100"/>
         <attstr name="text" val="BEST"/>
+        <attstr name="text-ru" val="ЛУЧШ."/>
         <attstr name="text-spa" val="MEJOR"/>
         <attstr name="text-cat" val="MILL."/>
       </section>
@@ -2557,6 +2567,7 @@
         <attnum name="position-verticalModifier" val="-103"/>
         <attnum name="position-horizontalModifier" val="100"/>
         <attstr name="text" val="LAST"/>
+        <attstr name="text-ru" val="ПОСЛ."/>
         <attstr name="text-spa" val="ÚLT."/>
         <attstr name="text-cat" val="ÚLT."/>
       </section>
@@ -2610,7 +2621,6 @@
         <attnum name="position-horizontalModifier" val="298"/>
         <attstr name="text" val="P99"/>
       </section>
-
       <section name="driverinfo-gapahead">
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#0.0#0.0#1.0"/>
