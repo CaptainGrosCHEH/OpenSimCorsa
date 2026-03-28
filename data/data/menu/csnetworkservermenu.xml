@@ -49,6 +49,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Connect"/>
+      <attstr name="text-fra" val="Connecter"/>
       <attstr name="text-ru" val="Подключиться"/>
       <attstr name="tip" val="Connect to the specified server"/>
       <attstr name="tip-ru" val="Подключиться к указанному серверу"/>
@@ -73,6 +74,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-fra" val="Précédent"/>
       <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
       <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору участников"/>
@@ -97,6 +99,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-fra" val="Prochain"/>
       <attstr name="text-ru" val="Далее"/>
       <attstr name="tip" val="Apply changes and prepare for the race"/>
       <attstr name="tip-ru" val="Применить изменения и готовиться к гонке"/>

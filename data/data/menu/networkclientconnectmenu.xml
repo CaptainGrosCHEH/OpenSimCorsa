@@ -49,6 +49,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Connect"/>
+      <attstr name="text-fra" val="Connecter"/>
       <attstr name="text-ru" val="Подключиться"/>
       <attstr name="tip" val="Connect to the specified server"/>
       <attstr name="tip-ru" val="Подключиться к указанному серверу"/>
@@ -72,6 +73,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-fra" val="Retour"/>
       <attstr name="text-ru" val="Назад"/>
       <attstr name="tip" val="Back to the previous menu"/>
       <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>

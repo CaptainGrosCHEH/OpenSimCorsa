@@ -136,6 +136,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="232"/>
       <attstr name="text" val="Pause before race start:"/>
+      <attstr name="text-fra" val="Suspendre avant le début de la course:"/>
       <attstr name="text-spa" val="Pausar al inicio de carrera:"/>
       <attstr name="text-cat" val="Pausa la cursa abans de començar:"/>
       <attstr name="text-ru" val="Пауза перед началом гонки:"/>
@@ -186,6 +187,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="266"/>
       <attstr name="text" val="Cooldown driving:"/>
+      <attstr name="text-fra" val="Conduite de refroidissement:"/>
       <attstr name="text-spa" val="Conducción de enfriamiento:"/>
       <attstr name="text-cat" val="Conducció de refredament:"/>
       <attstr name="text-ru" val="Вождение после гонки:"/>
@@ -216,6 +218,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-fra" val="Annuler"/>
       <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
       <attstr name="tip" val="Cancel changes"/>
@@ -241,6 +244,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-fra" val="Appliquer"/>
       <attstr name="text-spa" val="Aplicar"/>
       <attstr name="text-cat" val="Aplicar"/>
       <attstr name="tip" val="Accept and save changes"/>
@@ -279,6 +283,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Simulation configuration"/>
+      <attstr name="text-fra" val="Configuration de la simulation"/>
       <attstr name="text-spa" val="Configuración de la simulación"/>
       <attstr name="text-cat" val="Configuració de la simulació"/>
       <attstr name="text-ru" val="Настройка симуляции"/>
@@ -333,6 +338,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="354"/>
       <attstr name="text" val="Physics engine:"/>
+      <attstr name="text-fra" val="Moteur physique:"/>
       <attstr name="text-spa" val="Motor de físicas:"/>
       <attstr name="text-cat" val="Motor de físiques:"/>
       <attstr name="text-ru" val="Физический движок:"/>
@@ -359,6 +365,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="294"/>
       <attstr name="text" val="Pause before race start:"/>
+      <attstr name="text-fra" val="Suspendre avant le début de la course:"/>
       <attstr name="text-spa" val="Pausar al inicio de carrera:"/>
       <attstr name="text-cat" val="Pausar cursa en iniciar:"/>
       <attstr name="text-ru" val="Пауза перед началом гонки:"/>
@@ -372,6 +379,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="264"/>
       <attstr name="text" val="Cooldown driving:"/>
+      <attstr name="text-fra" val="Conduite de refroidissement:"/>
       <attstr name="text-spa" val="Conducción de enfriamiento:"/>
       <attstr name="text-cat" val="Conducció de refredament:"/>
       <attstr name="text-ru" val="Вождение после гонки:"/>
@@ -426,6 +434,7 @@
       <attnum name="x" val="20"/>
       <attnum name="y" val="234"/>
       <attstr name="text" val="AI driver skill level:"/>
+      <attstr name="text-fra" val="Habilité de conduite IA:"/>
       <attstr name="text-spa" val="Nivel de habilidad IA:"/>
       <attstr name="text-cat" val="Nivell d'habilitat jugadors IA:"/>
       <attstr name="text-ru" val="Навык вождения ИИ-пилотов:"/>

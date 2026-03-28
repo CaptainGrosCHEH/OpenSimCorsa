@@ -164,6 +164,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Apply"/>
+      <attstr name="text-fra" val="Appliquer"/>
       <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes"/>
       <attstr name="tip-ru" val="Принять и сохранить изменения"/>
@@ -202,6 +203,7 @@
       <attnum name="x" val="220"/>
       <attnum name="y" val="450"/>
       <attstr name="text" val="Model:"/>
+      <attstr name="text-fra" val="Modèle:"/>
       <attstr name="text-ru" val="Модель:"/>
       <attstr name="font" val="medium"/>
     </section>
@@ -218,6 +220,7 @@
       <attnum name="x" val="360"/>
       <attnum name="y" val="360"/>
       <attstr name="text" val="Weight:"/>
+      <attstr name="text-fra" val="Poids:"/>
       <attstr name="text-ru" val="Вес:"/>
       <attstr name="font" val="medium"/>
     </section>
@@ -234,6 +237,7 @@
       <attnum name="x" val="360"/>
       <attnum name="y" val="330"/>
       <attstr name="text" val="Power:"/>
+      <attstr name="text-fra" val="Puissance:"/>
       <attstr name="text-ru" val="Мощность:"/>
       <attstr name="font" val="medium"/>
     </section>
@@ -250,6 +254,7 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="200"/>
       <attstr name="text" val="Top Speed:"/>
+      <attstr name="text-fra" val="Vitesse maximale:"/>
       <attstr name="text-ru" val="Макс. скорость:"/>
       <attstr name="font" val="medium"/>
     </section>
@@ -258,6 +263,7 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="170"/>
       <attstr name="text" val="Acceleration:"/>
+      <attstr name="text-fra" val="Accélération:"/>
       <attstr name="text-ru" val="Ускорение:"/>
       <attstr name="font" val="medium"/>
     </section>
@@ -266,6 +272,7 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="140"/>
       <attstr name="text" val="Handling:"/>
+      <attstr name="text-fra" val="Tenue de route:"/>
       <attstr name="text-ru" val="Управление:"/>
       <attstr name="font" val="medium"/>
     </section>
@@ -274,6 +281,7 @@
       <attnum name="x" val="320"/>
       <attnum name="y" val="110"/>
       <attstr name="text" val="Braking:"/>
+      <attstr name="text-fra" val="Freinage:"/>
       <attstr name="text-ru" val="Торможение:"/>
       <attstr name="font" val="medium"/>
     </section>

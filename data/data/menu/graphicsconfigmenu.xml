@@ -34,6 +34,7 @@
 		</section>
 		<section name="balanced">
 			<attstr name="text" val="Balanced"/>
+			<attstr name="text-fra" val="Équilibré"/>
 			<attstr name="text-spa" val="Equilibrado"/>
 			<attstr name="text-cat" val="Equilibrat"/>
 			<attstr name="text-ru" val="Сбалансированные"/>
@@ -46,6 +47,7 @@
 		</section>
 		<section name="low">
 			<attstr name="text" val="Low"/>
+			<attstr name="text-fra" val="Basse"/>
 			<attstr name="text-spa" val="Bajo"/>
 			<attstr name="text-cat" val="Baix"/>
 			<attstr name="text-ru" val="Низкие"/>
@@ -58,6 +60,7 @@
 		</section>
 		<section name="high">
 			<attstr name="text" val="High"/>
+			<attstr name="text-fra" val="Haute"/>
 			<attstr name="text-spa" val="Alto"/>
 			<attstr name="text-cat" val="Alt"/>
 			<attstr name="text-ru" val="Высокие"/>
@@ -88,12 +91,14 @@
 		</section>
 		<section name="carsonly">
 			<attstr name="text" val="Cars only"/>
+			<attstr name="text-fra" val="Voitures seulement"/>
 			<attstr name="text-spa" val="Sólo coches"/>
 			<attstr name="text-cat" val="Només cotxes"/>
 			<attstr name="text-ru" val="Только авто"/>
 		</section>
 		<section name="carstrack">
 			<attstr name="text" val="Cars + track (unstable)"/>
+			<attstr name="text-fra" val="Voitures et circuits (instable)"/>
 			<attstr name="text-spa" val="Coches y circuito (inestable)"/>
 			<attstr name="text-cat" val="Cotxes i circuit (inestable)"/>
 			<attstr name="text-ru" val="Авто и трасса (нестабильно)"/>
@@ -185,6 +190,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Cancel"/>
+			<attstr name="text-fra" val="Annuler"/>
 			<attstr name="text-spa" val="Cancelar"/>
 			<attstr name="text-cat" val="Cancel·lar"/>
 			<attstr name="text-ru" val="Отменить"/>
@@ -212,6 +218,7 @@
 			<attstr name="type" val="text button"/>
 			<attstr name="show box" val="no"/>
 			<attstr name="text" val="Apply"/>
+			<attstr name="text-fra" val="Appliquer"/>
 			<attstr name="text-spa" val="Aplicar"/>
 			<attstr name="text-cat" val="Aplicar"/>
 			<attstr name="text-ru" val="Применить"/>
@@ -260,6 +267,7 @@
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="202"/>
 			<attstr name="text" val="Visibility:"/>
+			<attstr name="text-fra" val="Visibilité:"/>
 			<attstr name="text-spa" val="Visibilidad:"/>
 			<attstr name="text-cat" val="Visibilitat:"/>
 			<attstr name="text-ru" val="Видимость:"/>
@@ -315,6 +323,7 @@
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="172"/>
 			<attstr name="text" val="Maximum texture size:"/>
+			<attstr name="text-fra" val="Taille maximale de textures:"/>
 			<attstr name="text-spa" val="Tamaño máximo de la textura:"/>
 			<attstr name="text-cat" val="Mida màxima textures:"/>
 			<attstr name="text-ru" val="Макс. размер текстуры:"/>
@@ -387,6 +396,7 @@
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="142"/>
 			<attstr name="text" val="Texture compresion:"/>
+			<attstr name="text-fra" val="Compression des textures:"/>
 			<attstr name="text-spa" val="Compresión de textura:"/>
 			<attstr name="text-cat" val="Compressió de textures:"/>
 			<attstr name="text-ru" val="Сжатие текстур:"/>
@@ -574,6 +584,7 @@
 			<attnum name="x" val="20"/>
 			<attnum name="y" val="142"/>
 			<attstr name="text" val="Speed unit:"/>
+			<attstr name="text-fra" val="Unité de vitesse:"/>
 			<attstr name="text-cat" val="Unitat de velocitat:"/>
 			<attstr name="tip" val="Select speed unit as displayed by the tachometer."/>
 			<attstr name="tip-spa" val="Escoge la unidad de velocidad mostrada por el tacómetro."/>
@@ -600,6 +611,7 @@
 		<section name="3">
 			<attstr name="type" val="label"/>
 			<attstr name="text" val="Graphics configuration"/>
+			<attstr name="text-fra" val="Configuration graphique"/>
 			<attstr name="text-spa" val="Configuración gráfica"/>
 			<attstr name="text-cat" val="Configuració dels gràfics"/>
 			<attstr name="text-ru" val="Настройки графики"/>

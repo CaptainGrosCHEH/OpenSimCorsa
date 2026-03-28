@@ -59,6 +59,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-fra" val="Annuler"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
@@ -82,6 +83,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Load"/>
+      <attstr name="text-fra" val="Charger"/>
       <attstr name="text-ru" val="Загрузить"/>
       <attstr name="tip" val="Load race, event or career from selected file"/>
       <attstr name="tip-ru" val="Загрузить гонку, событие или карьеру из выбранного файла"/>
@@ -105,6 +107,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Save"/>
+      <attstr name="text-fra" val="Sauvegarder"/>
       <attstr name="text-ru" val="Сохранить"/>
       <attstr name="tip" val="Save race, event or career to selected file"/>
       <attstr name="tip-ru" val="Сохранить гонку, событие или карьеру в выбранный файл"/>
@@ -141,6 +144,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Selection:"/>
+      <attstr name="text-fra" val="Sélection:"/>
       <attstr name="text-ru" val="Выборка:"/>
       <attnum name="x" val="260"/>
       <attnum name="y" val="102"/>

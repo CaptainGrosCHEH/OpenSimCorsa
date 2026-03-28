@@ -286,6 +286,7 @@
     <section name="cancel">
       <attstr name="type" val="text button"/>
       <attstr name="text" val="Cancel"/>
+      <attstr name="text-fra" val="Annuler"/>
       <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel the race"/>
       <attstr name="tip-ru" val="Отменить гонку"/>

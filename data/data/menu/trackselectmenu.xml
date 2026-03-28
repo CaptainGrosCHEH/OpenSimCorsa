@@ -160,6 +160,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Back"/>
+      <attstr name="text-fra" val="Retour"/>
       <attstr name="text-spa" val="Atrás"/>
       <attstr name="text-cat" val="Tornar"/>
       <attstr name="text-ru" val="Назад"/>
@@ -187,6 +188,7 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Next"/>
+      <attstr name="text-fra" val="Suivant"/>
       <attstr name="text-spa" val="Siguiente"/>
       <attstr name="text-cat" val="Següent"/>
       <attstr name="text-ru" val="Далее"/>
@@ -223,6 +225,7 @@
     <section name="2">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Select a track"/>
+      <attstr name="text-fra" val="Sélectionner un circuit"/>
       <attstr name="text-spa" val="Seleccione un circuito"/>
       <attstr name="text-cat" val="Escolliu un circuit"/>
       <attstr name="text-ru" val="Выбор трассы"/>
@@ -291,6 +294,7 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Length:"/>
+      <attstr name="text-fra" val="Longueur:"/>
       <attstr name="text-spa" val="Duración:"/>
       <attstr name="text-cat" val="Longitud:"/>
       <attstr name="text-ru" val="Длина:"/>
@@ -302,6 +306,7 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Width:"/>
+      <attstr name="text-fra" val="Largeur:"/>
       <attstr name="text-spa" val="Width:"/>
       <attstr name="text-cat" val="Amplada:"/>
       <attstr name="text-ru" val="Ширина:"/>
@@ -313,6 +318,7 @@
     <section name="10">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Pits:"/>
+      <attstr name="text-fra" val="Stands:"/>
       <attstr name="text-spa" val="Pits:"/>
       <attstr name="text-cat" val="Boxes:"/>
       <attstr name="text-ru" val="Боксы:"/>
@@ -324,6 +330,7 @@
     <section name="11">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Authors:"/>
+      <attstr name="text-fra" val="Auteur(s):"/>
       <attstr name="text-spa" val="Autores:"/>
       <attstr name="text-cat" val="Autors:"/>
       <attstr name="text-ru" val="Авторы:"/>

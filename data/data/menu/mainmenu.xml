@@ -21,10 +21,12 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Race"/>
+      <attstr name="text-fra" val="Courir"/>
       <attstr name="text-spa" val="Competir"/>
       <attstr name="text-cat" val="Competir"/>
       <attstr name="text-ru" val="Начать гонку"/>
       <attstr name="tip" val="Setup and start a race, championship or career"/>
+      <attstr name="tip-fra" val="Configurer et démarrer une course, un championat ou une carrière"/>
       <attstr name="tip-spa" val="Configurar y comenzar una carrera, campeonato o temporada"/>
       <attstr name="tip-cat" val="Configurar i començar una cursa, campionat o carrera"/>
       <attstr name="tip-ru" val="Настроить и начать новую гонку, чемпионат или карьеру"/>
@@ -75,10 +77,12 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Players &amp; Controls"/>
+      <attstr name="text-fra" val="Joueurs et contrôles"/>
       <attstr name="text-spa" val="Jugadores y controles"/>
       <attstr name="text-cat" val="Jugadors i controls"/>
       <attstr name="text-ru" val="Игроки и управление"/>
       <attstr name="tip" val="Create players and configure their controls"/>
+      <attstr name="tip-fra" val="Créer joueurs et configurer leurs contrôles"/>
       <attstr name="tip-spa" val="Crear jugadores y configurar sus controles"/>
       <attstr name="tip-cat" val="Creeu i configureu jugadors i els seus controls"/>
       <attstr name="tip-ru" val="Создавайте игроков и настраивайте их управление"/>
@@ -102,10 +106,12 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Options"/>
+      <attstr name="text-fra" val="Options"/>
       <attstr name="text-spa" val="Opciones"/>
       <attstr name="text-cat" val="Opcions"/>
       <attstr name="text-ru" val="Настройки"/>
       <attstr name="tip" val="Options for graphics, sound and opponents"/>
+      <attstr name="tip-fra" val="Options d'affichage, son et concurrents"/>
       <attstr name="tip-spa" val="Opciones para gráficos, sonido y oponentes"/>
       <attstr name="tip-cat" val="Configureu gràfics, so i oponents"/>
       <attstr name="tip-ru" val="Настройки графики, звука и оппонентов"/>
@@ -129,11 +135,13 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Credits"/>
+      <attstr name="text-fra" val="Crédits"/>
       <attstr name="text-spa" val="Créditos"/>
       <attstr name="text-cat" val="Crèdits"/>
       <attstr name="text-ru" val="Титры"/>
       <attstr name="h align" val="left"/>
       <attstr name="tip" val="All people behind Speed Dreams"/>
+      <attstr name="tip-fra" val="Tous les gens derrière Speed Dreams"/>
       <attstr name="tip-spa" val="Toda la gente detrás de Speed Dreams"/>
       <attstr name="tip-cat" val="Tota la gent que ha fet possible l'Speed Dreams"/>
       <attstr name="tip-ru" val="Все люди, стоящие за проектом Speed Dreams"/>
@@ -156,11 +164,13 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Downloads"/>
+      <attstr name="text-fra" val="Téléchargements"/>
       <attstr name="text-spa" val="Descargas"/>
       <attstr name="text-cat" val="Baixades"/>
       <attstr name="text-ru" val="Загрузки"/>
       <attstr name="h align" val="left"/>
       <attstr name="tip" val="Download new cars and tracks"/>
+      <attstr name="tip-fra" val="Télécharger de nouvelles voitures et circuits"/>
       <attstr name="tip-spa" val="Descargar nuevos coches y pistas"/>
       <attstr name="tip-cat" val="Baixeu nous vehicles i pistes"/>
       <attstr name="tip-ru" val="Скачайте новые автомобили и трассы"/>
@@ -183,10 +193,12 @@
       <attstr name="type" val="text button"/>
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Quit"/>
+      <attstr name="text-fra" val="Quitter"/>
       <attstr name="text-spa" val="Salir"/>
       <attstr name="text-cat" val="Sortir"/>
       <attstr name="text-ru" val="Выйти"/>
       <attstr name="tip" val="Quit Speed Dreams"/>
+      <attstr name="tip-fra" val="Quitter Speed Dreams"/>
       <attstr name="tip-spa" val="Salir de Speed Dreams"/>
       <attstr name="tip-cat" val="Sortiu de l'Speed Dreams"/>
       <attstr name="tip-ru" val="Выйти из Speed Dreams"/>
@@ -233,6 +245,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Welcome"/>
+      <attstr name="text-fra" val="Bienvenue"/>
       <attstr name="text-spa" val="Bienvenido"/>
       <attstr name="text-cat" val="Benvinguts"/>
       <attstr name="text-ru" val="Добро пожаловать"/>
