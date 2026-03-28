@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="11">
+<params name="osghudconfig" version="12">
   <section name="translatable">
     <section name="compounds">
       <attstr name="text" val="Compounds"/>
@@ -1622,12 +1622,9 @@
         <attstr name="position-refObjPoint" val="tl"/>
         <attstr name="position-myPoint" val="tl"/>
         <attnum name="position-verticalModifier" val="0"/>
-        <attnum name="position-horizontalModifier" val="100"/>
+        <attnum name="position-horizontalModifier" val="110"/>
         <attstr name="textAlign" val="LEFT_BOTTOM"/>
-        <attstr name="text" val="C"/>
-        <attstr name="text-ru" val="°C"/>
-        <attstr name="text-spa" val="°C"/>
-        <attstr name="text-cat" val="ºC"/>
+        <attstr name="text" val="°C"/>
       </section>
 
       <section name="trackdata-time-data">
