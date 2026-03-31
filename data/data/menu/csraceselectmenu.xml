@@ -92,6 +92,7 @@
       <attstr name="text-spa" val="Multi Track Optimization"/>
       <attstr name="text-cat" val="Optimització multi-circuit"/>
       <attstr name="tip" val="For getting default setups"/>
+      <attstr name="tip-ru" val="Для получения стандартных настроек"/>
       <attstr name="tip-spa" val="Para obtener configuraciones predeterminadas"/>
       <attstr name="tip-cat" val="Per obtenir configuracions per defecte"/>
       <attstr name="h align" val="left"/>

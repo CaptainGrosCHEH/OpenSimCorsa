@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.9">
+<params name="" type="template" mode="mw" version="3.10">
 
   <section name="Translatable">
     <section name="results">
@@ -36,6 +36,7 @@
       </section>
       <section name="title">
         <attstr name="text" val="%s at %s"/>
+        <attstr name="text-ru" val="%s: %s"/>
         <attstr name="text-spa" val="%s en %s"/>
         <attstr name="text-cat" val="%s a %s"/>
       </section>
@@ -130,6 +131,7 @@
       </section>
       <section name="prestart">
         <attstr name="text" val="Running Prestart ..."/>
+        <attstr name="text-ru" val="Подготовка к старту ..."/>
         <attstr name="text-spa" val="Iniciando ..."/>
         <attstr name="text-cat" val="Iniciant ..."/>
       </section>
@@ -165,6 +167,7 @@
       </section>
       <section name="trackinfo">
         <attstr name="text" val="  by %s (%.0f m long, %.0f m wide) ..."/>
+        <attstr name="text-ru" val=""/>
         <attstr name="text-spa" val="por %s (%.0f m de largo, %.0f m de ancho) ..."/>
         <attstr name="text-cat" val="   desenvolupat per %s (%.0f m de longitud, %.0f m d'amplada)"/>
       </section>
@@ -213,6 +216,7 @@
     </section>
     <section name="time">
       <attstr name="text" val="Time"/>
+      <attstr name="text-ru" val="Время"/>
       <attstr name="text-spa" val="Tiempo"/>
       <attstr name="text-cat" val="Temps"/>
     </section>
@@ -244,7 +248,7 @@
       <attstr name="text" val="has finished"/>
       <attstr name="text-spa" val="ha terminado"/>
       <attstr name="text-cat" val="ha acabat"/>
-      <attstr name="text-ru" val="финишировал"/>
+      <attstr name="text-ru" val="финишировал на месте"/>
     </section>
     <section name="overrun">
       <attstr name="text" val="Overrun"/>
@@ -261,26 +265,31 @@
     <section name="possuffix">
       <section name="first">
         <attstr name="text" val="st"/>
+        <attstr name="text-ru" val=" "/>
         <attstr name="text-spa" val="º/ª"/>
         <attstr name="text-cat" val="r"/>
       </section>
       <section name="second">
         <attstr name="text" val="nd"/>
+        <attstr name="text-ru" val=" "/>
         <attstr name="text-spa" val="º/ª"/>
         <attstr name="text-cat" val="n"/>
       </section>
       <section name="third">
         <attstr name="text" val="rd"/>
+        <attstr name="text-ru" val=" "/>
         <attstr name="text-spa" val="º/ª"/>
         <attstr name="text-cat" val="r"/>
       </section>
       <section name="fourth">
         <attstr name="text" val="th"/>
+        <attstr name="text-ru" val=" "/>
         <attstr name="text-spa" val="º/ª"/>
         <attstr name="text-cat" val="t"/>
       </section>
       <section name="default">
         <attstr name="text" val="th"/>
+        <attstr name="text-ru" val=" "/>
         <attstr name="text-spa" val="º/ª"/>
         <attstr name="text-spa" val="T"/>
         <attstr name="text-cat" val="è"/>
@@ -338,6 +347,7 @@
         <attstr name="text-ru" val="штраф Stop-and-Go"/>
         <section name="clearing">
           <attstr name="text" val="clearing Stop-and-Go penalty"/>
+          <attstr name="text-ru" val="снятие штрафа Stop-and-Go"/>
           <attstr name="text-spa" val="eliminando penalización Stop-and-Go"/>
           <attstr name="text-cat" val="eliminant penalització Stop-and-Go"/>
         </section>

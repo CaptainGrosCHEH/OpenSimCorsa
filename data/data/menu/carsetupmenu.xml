@@ -22,54 +22,63 @@
       <attstr name="text-fra" val="BOBINE"/>
       <attstr name="text-spa" val="BOBINA"/>
       <attstr name="text-cat" val="BOBINA"/>
+      <attstr name="text-ru" val="ЖЕСТКАЯ БЛОКИРОВКА"/>
     </section>
     <section name="FREE">
       <attstr name="text" val="FREE"/>
       <attstr name="text-fra" val="LIBRE"/>
       <attstr name="text-spa" val="LIBRE"/>
       <attstr name="text-cat" val="LLIURE"/>
+      <attstr name="text-ru" val="СВОБОДНЫЙ"/>
     </section>
     <section name="LIMITED SLIP">
       <attstr name="text" val="LIMITED SLIP"/>
       <attstr name="text-fra" val="À GLISSEMENT LIMITÉ"/>
       <attstr name="text-spa" val="LIMITADO"/>
       <attstr name="text-cat" val="LIMITAT"/>
+      <attstr name="text-ru" val="ПОВЫШ. СОПРОТИВЛЕНИЯ"/>
     </section>
     <section name="NONE">
       <attstr name="text" val="NONE"/>
       <attstr name="text-fra" val="AUCUN"/>
       <attstr name="text-spa" val="NINGUNO"/>
       <attstr name="text-cat" val="CAP"/>
+      <attstr name="text-ru" val="ОТСУТСТВУЕТ"/>
     </section>
     <section name="SOFT">
       <attstr name="text" val="SOFT"/>
       <attstr name="text-fra" val="MOLLE"/>
       <attstr name="text-spa" val="BLANDOS"/>
       <attstr name="text-cat" val="TOUS"/>
+      <attstr name="text-ru" val="МЯГКИЕ"/>
     </section>
     <section name="MEDIUM">
       <attstr name="text" val="MEDIUM"/>
       <attstr name="text-fra" val="MÉDIUM"/>
       <attstr name="text-spa" val="MEDIOS"/>
       <attstr name="text-cat" val="MITJOS"/>
+      <attstr name="text-ru" val="СРЕДНИЕ"/>
     </section>
     <section name="HARD">
       <attstr name="text" val="HARD"/>
       <attstr name="text-fra" val="DURE"/>
       <attstr name="text-spa" val="DUROS"/>
       <attstr name="text-cat" val="DURS"/>
+      <attstr name="text-ru" val="ЖЕСТКИЕ"/>
     </section>
     <section name="WET">
       <attstr name="text" val="WET"/>
       <attstr name="text-fra" val="PLUIE"/>
       <attstr name="text-spa" val="LLUVIA"/>
       <attstr name="text-cat" val="PLUJA"/>
+      <attstr name="text-ru" val="ПРОМЕЖУТОЧНЫЕ"/>
     </section>
     <section name="EXTREME WET">
       <attstr name="text" val="EXTREME WET"/>
       <attstr name="text-fra" val="PLUIE EXTRÈME"/>
       <attstr name="text-spa" val="LLUVIA EXTREMA"/>
       <attstr name="text-cat" val="PLUJA EXTREMA"/>
+      <attstr name="text-ru" val="ДОЖДЕВЫЕ"/>
     </section>
     <section name="min">
       <attstr name="text" val="Min"/>

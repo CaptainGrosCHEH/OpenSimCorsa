@@ -20,6 +20,7 @@
   <section name="translatable">
     <section name="modecircuit">
       <attstr name="text" val="%s at %s"/>
+      <attstr name="text-ru" val="%s: %s"/>
       <attstr name="text-spa" val="%s en %s"/>
       <attstr name="text-cat" val="%s a %s"/>
     </section>
@@ -69,10 +70,12 @@
       <attstr name="show box" val="no"/>
       <attstr name="text" val="Track &amp; weather"/>
       <attstr name="text-fra" val="Piste et météo"/>
+      <attstr name="text-ru" val="Трасса и погода"/>
       <attstr name="text-spa" val="Circuito &amp; clima"/>
       <attstr name="text-cat" val="Circuit i clima"/>
       <attstr name="tip" val="Configure the track and weather for the race"/>
       <attstr name="tip-fra" val="Configurer le circuit et la météo pour la course"/>
+      <attstr name="tip-ru" val="Настройте трассу и погоду для гонки"/>
       <attstr name="tip-spa" val="Configura el circuito y climatología de la carrera"/>
       <attstr name="tip-cat" val="Configureu el circuit i climatologia de la cursa"/>
       <attnum name="x" val="190"/>

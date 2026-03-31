@@ -19,31 +19,37 @@
   <section name="translatable">
     <section name="soft">
       <attstr name="text" val="Soft"/>
+      <attstr name="text-ru" val="Мягкие"/>
       <attstr name="text-cat" val="Tous"/>
       <attstr name="text-spa" val="Blandos"/>
     </section>
     <section name="medium">
       <attstr name="text" val="Medium"/>
+      <attstr name="text-ru" val="Средние"/>
       <attstr name="text-cat" val="Mitjos"/>
       <attstr name="text-spa" val="Medios"/>
     </section>
     <section name="hard">
       <attstr name="text" val="Hard"/>
+      <attstr name="text-ru" val="Жесткие"/>
       <attstr name="text-cat" val="Durs"/>
       <attstr name="text-spa" val="Duros"/>
     </section>
     <section name="wet">
       <attstr name="text" val="Wet"/>
+      <attstr name="text-ru" val="Промежуточные"/>
       <attstr name="text-cat" val="Pluja"/>
       <attstr name="text-spa" val="Lluvia"/>
     </section>
     <section name="extrem wet">
       <attstr name="text" val="Extreme wet"/>
+      <attstr name="text-ru" val="Дождевые"/>
       <attstr name="text-cat" val="Pluja extrema"/>
       <attstr name="text-spa" val="Lluvia extrema"/>
     </section>
     <section name="unsupported">
       <attstr name="text" val="Unsupported"/>
+      <attstr name="text-ru" val="Не поддерживается"/>
       <attstr name="text-cat" val="No suportat"/>
       <attstr name="text-spa" val="No suportado"/>
     </section>
@@ -125,6 +131,7 @@
           <attnum name="x" val="160"/>
           <attnum name="y" val="302"/>
           <attstr name="text" val="Player:"/>
+          <attstr name="text-ru" val="Игрок:"/>
           <attstr name="text-cat" val="Jugador:"/>
           <attstr name="text-spa" val="Jugador:"/>
           <attstr name="h align" val="center"/>
@@ -137,6 +144,7 @@
           <attnum name="x" val="236"/>
           <attnum name="y" val="280"/>
           <attstr name="tip" val="Select player to configure"/>
+          <attstr name="tip-ru" val="Выберите игрока для настройки"/>
           <attstr name="tip-spa" val="Selecciona el jugador a configurar"/>
           <attstr name="tip-cat" val="Seleccioneu el jugador a configurar"/>
           <attnum name="width" val="172"/>
@@ -156,6 +164,7 @@
           <attnum name="x" val="160"/>
           <attnum name="y" val="262"/>
           <attstr name="text" val="Tyres compound:"/>
+          <attstr name="text-ru" val="Состав шин:"/>
           <attstr name="text-cat" val="Compost pneumàtics:"/>
           <attstr name="text-spa" val="Compuesto neumáticos:"/>
           <attstr name="h align" val="center"/>
@@ -168,6 +177,7 @@
           <attnum name="x" val="236"/>
           <attnum name="y" val="240"/>
           <attstr name="tip" val="Select tyre compounds"/>
+          <attstr name="tip-ru" val="Выберите состав шин"/>
           <attstr name="tip-spa" val="Selecciona compuesto de neumáticos"/>
           <attstr name="tip-cat" val="Seleccioneu compost dels pneumàtics"/>
           <attnum name="width" val="172"/>
@@ -187,6 +197,7 @@
           <attnum name="x" val="160"/>
           <attnum name="y" val="222"/>
           <attstr name="text" val="Fuel:"/>
+          <attstr name="text-ru" val="Топливо:"/>
           <attstr name="text-cat" val="Combustible:"/>
           <attstr name="text-spa" val="Combustible:"/>
           <attstr name="h align" val="center"/>
@@ -219,6 +230,7 @@
           <section name="less">
             <attstr name="type" val="image button"/>
             <attstr name="tip" val="Add some fuel to the tank"/>
+            <attstr name="tip-ru" val="Добавление топлива в бак"/>
             <attstr name="tip-spa" val="Vacía algo el tanque de combustible"/>
             <attstr name="tip-cat" val="Buidar una mica el tanc de combustible"/>
             <attnum name="x" val="206"/>
@@ -233,6 +245,7 @@
           <section name="empty">
             <attstr name="type" val="image button"/>
             <attstr name="tip" val="Drain the fuel tank to its minimum"/>
+            <attstr name="tip-ru" val="Слить топливо до минимума"/>
             <attstr name="tip-spa" val="Vacía el tanque de combustible al mínimo"/>
             <attstr name="tip-cat" val="Buidar el tanc de combustible al mínim"/>
             <attnum name="x" val="178"/>
@@ -247,6 +260,7 @@
           <section name="more">
             <attstr name="type" val="image button"/>
             <attstr name="tip" val="Add some fuel to the tank"/>
+            <attstr name="tip-ru" val="Добавление топлива в бак"/>
             <attstr name="tip-spa" val="Llena algo el tanque de combustible"/>
             <attstr name="tip-cat" val="Ompliu una mica el tanc de combustible"/>
             <attnum name="x" val="412"/>
@@ -261,6 +275,7 @@
           <section name="max">
             <attstr name="type" val="image button"/>
             <attstr name="tip" val="Fill the fuel tank completely"/>
+            <attstr name="tip-ru" val="Полностью заполнить топливный бак"/>
             <attstr name="tip-spa" val="Llena el tanque de combustible al máximo"/>
             <attstr name="tip-cat" val="Ompliu el tanc de combustible al màxim"/>
             <attnum name="x" val="440"/>

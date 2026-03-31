@@ -199,6 +199,7 @@
       <attstr name="type" val="combo box"/>
       <attnum name="max len" val="11"/>
       <attstr name="tip" val="AI driver skill, from Rookie (slowest) to Pro (fastest)"/>
+      <attstr name="tip-ru" val="Навык вождения ИИ, от Новичка (самый медленный) до Про (самый быстрый)"/>
       <attstr name="tip-spa" val="Habilidad de los jugadores IA, des de Rookie (el más lento) hasta Pro (el más rápido)"/>
       <attstr name="tip-cat" val="Habilitat dels jugadors IA, des de Rookie (el més lent) fins a Pro (el més ràpid)"/>
       <attnum name="x" val="265"/>
@@ -221,9 +222,11 @@
       <attstr name="text-fra" val="Annuler"/>
       <attstr name="text-spa" val="Cancelar"/>
       <attstr name="text-cat" val="Cancel·lar"/>
+      <attstr name="text-ru" val="Отменить"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·lar canvis"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
@@ -247,9 +250,11 @@
       <attstr name="text-fra" val="Appliquer"/>
       <attstr name="text-spa" val="Aplicar"/>
       <attstr name="text-cat" val="Aplicar"/>
+      <attstr name="text-ru" val="Применить"/>
       <attstr name="tip" val="Accept and save changes"/>
       <attstr name="tip-spa" val="Aceptar y guardar cambios"/>
       <attstr name="tip-cat" val="Aplicar i salvar els canvis"/>
+      <attstr name="tip-ru" val="Принять и сохранить изменения"/>
       <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -437,7 +442,7 @@
       <attstr name="text-fra" val="Habilité de conduite IA:"/>
       <attstr name="text-spa" val="Nivel de habilidad IA:"/>
       <attstr name="text-cat" val="Nivell d'habilitat jugadors IA:"/>
-      <attstr name="text-ru" val="Навык вождения ИИ-пилотов:"/>
+      <attstr name="text-ru" val="Навык вождения ИИ:"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="220"/>
       <attstr name="font" val="small_t"/>

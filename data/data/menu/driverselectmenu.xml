@@ -436,7 +436,7 @@
       <attstr name="text-fra" val="Suivant"/>
       <attstr name="text-spa" val="Siguiente"/>
       <attstr name="text-cat" val="Següent"/>
-      <attstr name="text-ru" val="След."/>
+      <attstr name="text-ru" val="Далее"/>
       <attstr name="tip" val="Apply changes and go on with race configuration menu"/>
       <attstr name="tip-spa" val="Aplicar cambios y seguir con el menú de configuración de la carrera"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i continueu cap al menú de configuració de la cursa"/>

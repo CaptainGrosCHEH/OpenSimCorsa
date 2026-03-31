@@ -21,6 +21,7 @@
       <attstr name="text" val="Results: %s at %s"/>
       <attstr name="text-spa" val="Resultados: % en %s"/>
       <attstr name="text-cat" val="Resultats: %s a %s"/>
+      <attstr name="text-ru" val="Результаты: %s - %s"/>
     </section>
   </section>
   <section name="properties">
@@ -354,6 +355,7 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Adv"/>
+      <attstr name="text-ru" val="Изм"/>
       <attstr name="text-spa" val="Adv"/>
       <attstr name="text-cat" val="Adv"/>
       <attstr name="tip" val="Gained places from the starting grid"/>

@@ -565,6 +565,7 @@
 			<attstr name="type" val="combo box"/>
 			<attnum name="max len" val="15"/>
 			<attstr name="tip" val="Select speed unit as displayed by the tachometer."/>
+			<attstr name="tip-ru" val="Выберите единицу измерения скорости, отображаемую на спидометре."/>
 			<attstr name="tip-spa" val="Escoge la unidad de velocidad mostrada por el tacómetro."/>
 			<attstr name="tip-cat" val="Seleccioneu la unitat de velocitat mostrada pel tacòmetre."/>
 			<attnum name="x" val="270"/>
@@ -585,8 +586,10 @@
 			<attnum name="y" val="142"/>
 			<attstr name="text" val="Speed unit:"/>
 			<attstr name="text-fra" val="Unité de vitesse:"/>
+			<attstr name="text-ru" val="Ед. изм. скорости:"/>
 			<attstr name="text-cat" val="Unitat de velocitat:"/>
 			<attstr name="tip" val="Select speed unit as displayed by the tachometer."/>
+			<attstr name="tip-ru" val="Выберите единицу измерения скорости, отображаемую на спидометре."/>
 			<attstr name="tip-spa" val="Escoge la unidad de velocidad mostrada por el tacómetro."/>
 			<attstr name="tip-cat" val="Seleccioneu la unitat de velocitat mostrada pel tacòmetre."/>
 			<attstr name="h align" val="right"/>
