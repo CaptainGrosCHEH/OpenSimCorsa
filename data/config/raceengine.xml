@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.10">
+<params name="" type="template" mode="mw" version="3.12">
 
   <section name="Translatable">
     <section name="results">
@@ -220,7 +220,7 @@
     </section>
     <section name="hitenter">
       <attstr name="text" val="Hit &lt;Enter&gt; or any joystick button to start"/>
-      <attstr name="text-fra" val="Appuyer sur &lt;Entrée&gt; ou tout autre bouton de la manette pour démarrer"/>
+      <attstr name="text-fra" val="App. &lt;Entrée&gt; ou un bouton manette pr. démarrer"/>
       <attstr name="text-spa" val="Pulsa &lt;Enter&gt; o el joystick para comenzar"/>
       <attstr name="text-cat" val="Pitgeu &lt;Enter&gt; o el joystick per començar"/>
       <attstr name="text-ru" val="Нажмите &lt;Enter&gt; или любую кнопку джойстика"/>
