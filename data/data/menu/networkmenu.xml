@@ -120,6 +120,7 @@
       <attnum name="y" val="335"/>
       <attnum name="width" val="200"/>
       <attnum name="height" val="120"/>
+      <attstr name="use x margin" val="no"/>
       <attstr name="image" val="data/img/sd-logo.png"/>
     </section>
   </section>
