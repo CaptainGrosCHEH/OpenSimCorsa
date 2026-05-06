@@ -47,6 +47,16 @@
       <attnum name="bg image padding left" val="30"/>
       <attnum name="bg image padding right" val="15"/>
     </section>
+    <!-- Preview image -->
+    <section name="PreviewImage">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="20"/>
+      <attnum name="y" val="188"/>
+      <attnum name="width" val="320"/>
+      <attnum name="height" val="180"/>
+      <attstr name="can deform" val="no"/>
+      <attstr name="image" val="data/img/nocarpreview.png"/>
+    </section>
     <!-- Car category, model and skin selection combo-boxes -->
     <section name="CategoryCombo">
       <attstr name="type" val="combo box"/>
@@ -57,7 +67,7 @@
       <attstr name="tip-cat" val="Escolliu la vostra categoria de cotxe"/>
       <attstr name="tip-ru" val="Выберите категорию автомобиля"/>
       <attnum name="x" val="160"/>
-      <attnum name="y" val="334"/>
+      <attnum name="y" val="124"/>
       <attnum name="width" val="180"/>
       <attnum name="arrows width" val="24"/>
       <attnum name="arrows height" val="24"/>
@@ -74,9 +84,9 @@
       <attstr name="tip-spa" val="Seleccione su modelo de coche"/>
       <attstr name="tip-cat" val="Escolliu el vostre model de cotxe"/>
       <attstr name="tip-ru" val="Выберите модель автомобиля"/>
-      <attnum name="x" val="160"/>
-      <attnum name="y" val="304"/>
-      <attnum name="width" val="180"/>
+      <attnum name="x" val="25"/>
+      <attnum name="y" val="154"/>
+      <attnum name="width" val="310"/>
       <attnum name="arrows width" val="24"/>
       <attnum name="arrows height" val="24"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -93,7 +103,7 @@
       <attstr name="tip-cat" val="Escolliu la vostra pintura"/>
       <attstr name="tip-ru" val="Выберите ливрею автомобиля"/>
       <attnum name="x" val="160"/>
-      <attnum name="y" val="274"/>
+      <attnum name="y" val="94"/>
       <attnum name="width" val="180"/>
       <attnum name="arrows width" val="24"/>
       <attnum name="arrows height" val="24"/>
@@ -101,16 +111,6 @@
       <attstr name="focused color" val="0xFFFFFF"/>
       <attstr name="pushed color" val="0xFFCC00"/>
       <attstr name="font" val="small"/>
-    </section>
-    <!-- Preview image -->
-    <section name="PreviewImage">
-      <attstr name="type" val="static image"/>
-      <attnum name="x" val="20"/>
-      <attnum name="y" val="90"/>
-      <attnum name="width" val="320"/>
-      <attnum name="height" val="180"/>
-      <attstr name="can deform" val="no"/>
-      <attstr name="image" val="data/img/nocarpreview.png"/>
     </section>
     <!-- Overall ratings -->
     <section name="TopSpeedProgress">
@@ -121,7 +121,7 @@
       <attstr name="tip-cat" val="Velocitat màxima (de 0 a 400 km/h)"/>
       <attstr name="tip-ru" val="Максимальная скорость (0..400 км/ч)"/>
       <attnum name="x" val="470"/>
-      <attnum name="y" val="330"/>
+      <attnum name="y" val="326"/>
       <attnum name="width" val="120"/>
       <attnum name="height" val="12"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -137,7 +137,7 @@
       <attstr name="tip-cat" val="Relació massa/potència (0 a 2 bhp/kg)"/>
       <attstr name="tip-ru" val="Отношение мощности к массе (0..2 bhp/кг)"/>
       <attnum name="x" val="470"/>
-      <attnum name="y" val="310"/>
+      <attnum name="y" val="306"/>
       <attnum name="width" val="120"/>
       <attnum name="height" val="12"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -153,7 +153,7 @@
       <attstr name="tip-cat" val="Fregament de les rodes al sòl (0 a 20 m/s²)"/>
       <attstr name="tip-ru" val="Сила сцепления шин с дорогой (0..20 м/с²)"/>
       <attnum name="x" val="470"/>
-      <attnum name="y" val="290"/>
+      <attnum name="y" val="286"/>
       <attnum name="width" val="120"/>
       <attnum name="height" val="12"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -169,7 +169,7 @@
       <attstr name="tip-cat" val="Força aerodinàmica a altes velocitats (0 a 50 m/s²)"/>
       <attstr name="tip-ru" val="Прижимная сила на высоких скоростях (0..50 м/с²)"/>
       <attnum name="x" val="470"/>
-      <attnum name="y" val="270"/>
+      <attnum name="y" val="266"/>
       <attnum name="width" val="120"/>
       <attnum name="height" val="12"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -185,7 +185,7 @@
       <attstr name="tip-cat" val="Habilitat per girar ràpidament = inversa de la inèrcia a l'eix Z (0 a 0.01 1/m.kg)"/>
       <attstr name="tip-ru" val="Показатель быстроты поворота = величина, обратная инерции отн. оси Z (0..0.01 1/кгс.м)"/>
       <attnum name="x" val="470"/>
-      <attnum name="y" val="250"/>
+      <attnum name="y" val="246"/>
       <attnum name="width" val="120"/>
       <attnum name="height" val="12"/>
       <attstr name="color" val="0xFFFFFF"/>
@@ -347,7 +347,7 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attnum name="x" val="50"/>
-      <attnum name="y" val="340"/>
+      <attnum name="y" val="128"/>
       <attstr name="text" val="Category:"/>
       <attstr name="text-fra" val="Catégorie:"/>
       <attstr name="text-spa" val="Categoría:"/>
@@ -362,10 +362,10 @@
       <attnum name="bg image padding left" val="30"/>
       <attnum name="bg image padding right" val="30"/>
     </section>
-    <section name="4">
+    <!--<section name="4">
       <attstr name="type" val="label"/>
       <attnum name="x" val="50"/>
-      <attnum name="y" val="310"/>
+      <attnum name="y" val="120"/>
       <attstr name="text" val="Model:"/>
       <attstr name="text-fra" val="Modèle:"/>
       <attstr name="text-spa" val="Modelo:"/>
@@ -379,11 +379,11 @@
       <attnum name="bg image padding bottom" val="6"/>
       <attnum name="bg image padding left" val="30"/>
       <attnum name="bg image padding right" val="30"/>
-    </section>
-    <section name="5">
+    </section>-->
+    <section name="4">
       <attstr name="type" val="label"/>
       <attnum name="x" val="50"/>
-      <attnum name="y" val="280"/>
+      <attnum name="y" val="98"/>
       <attstr name="text" val="Skin:"/>
       <attstr name="text-fra" val="Livrée:"/>
       <attstr name="text-spa" val="Skin:"/>
@@ -399,10 +399,10 @@
       <attnum name="bg image padding right" val="30"/>
     </section>
     <!-- Overall rating labels -->
-    <section name="6">
+    <section name="5">
       <attstr name="type" val="label"/>
       <attnum name="x" val="360"/>
-      <attnum name="y" val="354"/>
+      <attnum name="y" val="350"/>
       <attnum name="width" val="250"/>
       <attstr name="h align" val="left"/>
       <attstr name="text" val="Overall rating"/>
@@ -417,10 +417,10 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="0"/>
     </section>
-    <section name="7">
+    <section name="6">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="330"/>
+      <attnum name="y" val="326"/>
       <attstr name="text" val="Top speed:"/>
       <attstr name="text-fra" val="Vitesse max.:"/>
       <attstr name="text-spa" val="Velocidad máxima:"/>
@@ -435,10 +435,10 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="8">
+    <section name="7">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="310"/>
+      <attnum name="y" val="306"/>
       <attstr name="text" val="Acceleration:"/>
       <attstr name="text-fra" val="Accélération:"/>
       <attstr name="text-spa" val="Aceleración:"/>
@@ -453,10 +453,10 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="9">
+    <section name="8">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="290"/>
+      <attnum name="y" val="286"/>
       <attstr name="text" val="Tire grip:"/>
       <attstr name="text-fra" val="Adhé. pneus:"/>
       <attstr name="text-spa" val="Agarre del neumático:"/>
@@ -471,10 +471,10 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="10">
+    <section name="9">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="270"/>
+      <attnum name="y" val="266"/>
       <attstr name="text" val="Aero. grip:"/>
       <attstr name="text-fra" val="Appui aéro.:"/>
       <attstr name="text-spa" val="Aero. grip:"/>
@@ -489,10 +489,10 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="11">
+    <section name="10">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
-      <attnum name="y" val="250"/>
+      <attnum name="y" val="246"/>
       <attstr name="text" val="Cornering:"/>
       <attstr name="text-fra" val="Tenue de route:"/>
       <attstr name="text-spa" val="Cornering:"/>
@@ -508,7 +508,7 @@
       <attnum name="bg image padding right" val="125"/>
     </section>
     <!-- Data sheet labels -->
-    <section name="12">
+    <section name="11">
       <attstr name="type" val="label"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="202"/>
@@ -526,7 +526,7 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="0"/>
     </section>
-    <section name="13">
+    <section name="12">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
       <attnum name="y" val="178"/>
@@ -544,7 +544,7 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="14">
+    <section name="13">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
       <attnum name="y" val="158"/>
@@ -562,7 +562,7 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="15">
+    <section name="14">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
       <attnum name="y" val="138"/>
@@ -580,7 +580,7 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="16">
+    <section name="15">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
       <attnum name="y" val="118"/>
@@ -598,7 +598,7 @@
       <attnum name="bg image padding left" val="15"/>
       <attnum name="bg image padding right" val="125"/>
     </section>
-    <section name="17">
+    <section name="16">
       <attstr name="type" val="label"/>
       <attnum name="x" val="380"/>
       <attnum name="y" val="98"/>
