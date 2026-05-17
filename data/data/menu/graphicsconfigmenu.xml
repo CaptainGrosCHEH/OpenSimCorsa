@@ -16,13 +16,13 @@
 		</section>
 		<section name="off">
 			<attstr name="text" val="Off"/>
-			<attstr name="text-spa" val="Fuera."/>
+			<attstr name="text-spa" val="Deshabilitado"/>
 			<attstr name="text-cat" val="Deshabilitat"/>
 			<attstr name="text-ru" val="Выкл"/>
 		</section>
 		<section name="on">
 			<attstr name="text" val="On"/>
-			<attstr name="text-spa" val="On"/>
+			<attstr name="text-spa" val="Habilitado"/>
 			<attstr name="text-cat" val="Habilitat"/>
 			<attstr name="text-ru" val="Вкл"/>
 		</section>
