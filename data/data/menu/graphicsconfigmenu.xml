@@ -588,6 +588,7 @@
 			<attstr name="text-fra" val="Unité de vitesse:"/>
 			<attstr name="text-ru" val="Ед. изм. скорости:"/>
 			<attstr name="text-cat" val="Unitat de velocitat:"/>
+			<attstr name="text-spa" val="Unidad de velocdtad:"/>
 			<attstr name="tip" val="Select speed unit as displayed by the tachometer."/>
 			<attstr name="tip-ru" val="Выберите единицу измерения скорости, отображаемую на спидометре."/>
 			<attstr name="tip-spa" val="Escoge la unidad de velocidad mostrada por el tacómetro."/>
