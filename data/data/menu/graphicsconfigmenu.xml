@@ -103,6 +103,20 @@
 			<attstr name="text-cat" val="Cotxes i circuit (inestable)"/>
 			<attstr name="text-ru" val="Авто и трасса (нестабильно)"/>
 		</section>
+		<section name="wayland">
+			<section name="1">
+				<attstr name="text" val="Ssggraph is not supported by Wayland."/>
+				<attstr name="text-spa" val="Ssggraph no está soportado en Wayland."/>
+				<attstr name="text-cat" val="L'ssggraph no està suportat pel Wayland."/>
+				<attstr name="text-ru" val="Ssggraph не имеет поддержки Wayland."/>
+			</section>
+			<section name="2">
+				<attstr name="text" val="Game might crash. Test at your own risk!"/>
+				<attstr name="text-spa" val="El juego podría cerrarse. ¡Prueba bajo tu propia responsabilidad!"/>
+				<attstr name="text-cat" val="El joc podria tancar-se. Proveu sota la vostra responsabilitat!"/>
+				<attstr name="text-ru" val="Игра может вылететь. Проверяйте на свой страх и риск!"/>
+			</section>
+		</section>
 	</section>
 	<section name="dynamic controls">
 		<!-- Common GUI elements -->
@@ -597,6 +611,35 @@
 			<attnum name="width" val="220"/>
 			<attstr name="font" val="small_t"/>
 			<attstr name="color" val="0xa6a6a6"/>
+		</section>
+		<!-- warning message label -->
+		<section name="warning_bg">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="50"/>
+			<attnum name="y" val="80"/>
+			<attnum name="width" val="540"/>
+			<attnum name="height" val="55"/>
+			<attstr name="image" val="data/img/black-square.png"/>
+		</section>
+		<section name="warning_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="0"/>
+			<attnum name="y" val="110"/>
+			<attstr name="text" val=""/>
+			<attstr name="h align" val="center"/>
+			<attnum name="width" val="640"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+		</section>
+		<section name="warningp2_lbl">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="0"/>
+			<attnum name="y" val="90"/>
+			<attstr name="text" val=""/>
+			<attstr name="h align" val="center"/>
+			<attnum name="width" val="640"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 	</section>
 	<section name="static controls">
