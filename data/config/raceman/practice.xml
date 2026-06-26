@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "params.dtd">
 
-<params name="Practice" version="1.64">
+<params name="Practice" version="1.65">
 
   <section name="Header">
     <attstr name="name" val="Practice"/>
@@ -42,7 +42,7 @@
   </section>
 
   <section name="Practice">
-    <attnum name="laps" val="20"/>
+    <attnum name="laps" val="999"/>
     <attstr name="type" val="practice"/>
     <attstr name="starting order" val="drivers list"/>
     <attstr name="restart" val="yes"/>
