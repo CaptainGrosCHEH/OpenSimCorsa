@@ -23,6 +23,7 @@ install(FILES
     22.jpg
     23.jpg
     24.jpg
+    25.jpg
     DESTINATION ${datadir}/data/gallery
 )
 
