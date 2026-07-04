@@ -289,6 +289,31 @@
           </section>
         </section>
       </section>
+      <section name="close">
+        <attstr name="type" val="text button"/>
+        <attstr name="show box" val="no"/>
+        <attstr name="text" val="Close"/>
+        <attstr name="text-spa" val="Cerrar"/>
+        <attstr name="text-cat" val="Tancar"/>
+        <attstr name="tip" val="Close and start the race"/>
+        <attstr name="tip-spa" val="Cerrar y comenzar la carrera"/>
+        <attstr name="tip-cat" val="Tanqueu i comenceu la cursa"/>
+        <attstr name="h align" val="left"/>
+        <attnum name="x" val="345"/>
+        <attnum name="y" val="140"/>
+        <attnum name="width" val="100"/>
+        <attstr name="font" val="large"/>
+        <attstr name="color" val="0xFFFFFF"/>
+        <attstr name="focused color" val="0xFFFFFF"/>
+        <attstr name="pushed color" val="0xFFFFFF"/>
+        <attnum name="image x" val="-20"/>
+        <attnum name="image y" val="-2"/>
+        <attnum name="image width" val="120"/>
+        <attnum name="image height" val="32"/>
+        <attstr name="focused image" val="data/img/button-left-focused.png"/>
+        <attstr name="enabled image" val="data/img/button-left.png"/>
+        <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      </section>
       <section name="apply">
         <attstr name="type" val="text button"/>
         <attstr name="show box" val="no"/>
@@ -301,9 +326,9 @@
         <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
         <attstr name="tip-ru" val="Принять и сохранить изменения"/>
         <attstr name="h align" val="left"/>
-        <attnum name="x" val="275"/>
+        <attnum name="x" val="215"/>
         <attnum name="y" val="140"/>
-        <attnum name="width" val="120"/>
+        <attnum name="width" val="100"/>
         <attstr name="font" val="large"/>
         <attstr name="color" val="0xFFFFFF"/>
         <attstr name="focused color" val="0xFFFFFF"/>

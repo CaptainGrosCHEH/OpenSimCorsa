@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="graph" type="param" mode="mw" version="1.21">
+<params name="graph" type="param" mode="mw" version="1.22">
 	<section name="Graphic">
       <attnum name="smoke value" val="0"/>
     	<attnum name="smoke interval" val="0.01"/>
@@ -103,11 +103,11 @@
   <section name="Display Mode">
     <section name="Player">
       <attnum name="camera" val="0"/>
-      <attnum name="camera head list" val="0"/>
+      <attnum name="camera head list" val="1"/>
     </section>
     <section name="0">
       <attnum name="camera" val="0"/>
-      <attnum name="camera head list" val="0"/>
+      <attnum name="camera head list" val="1"/>
       <attnum name="board width" val="100"/>
       <attnum name="speedometer vertical position" val="0"/>
     </section>
