@@ -80,6 +80,23 @@
 			<attnum name="angle" val="12.0"/>
 		</section>
 
+
+        <section name="Speedometer Needle">
+	        <attstr name="model" val="speedometer.acc"/>
+	        <attnum name="xpos" val="0.625"/>
+	        <attnum name="ypos" val="0.2795"/>
+	        <attnum name="zpos" val="0.661"/>
+	        <attnum name="angle" val="0.0"/>
+        </section>
+
+        <section name="Tachometer Needle">
+	        <attstr name="model" val="speedometer.acc"/>
+	        <attnum name="xpos" val="0.625"/>
+	        <attnum name="ypos" val="0.3785"/>
+	        <attnum name="zpos" val="0.681"/>
+	        <attnum name="angle" val="0.0"/>
+        </section>
+
 		<section name="Driver">
 			<section name="1">
 				<attnum name="steer" val="0.0"/>

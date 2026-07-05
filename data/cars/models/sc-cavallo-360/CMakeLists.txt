@@ -47,6 +47,9 @@ install(FILES
     sc-cavallo-360-tsubashi-preview.jpg
     sc-cavallo-360.xml
     shadow.png
+    speedometer.ac
+    speedometer.acc
+    speedometer.png
     steerhr.acc
     steerhr-src.ac
     steerlr.acc
