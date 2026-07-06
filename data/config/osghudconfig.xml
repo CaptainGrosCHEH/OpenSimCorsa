@@ -2,8 +2,14 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="13">
+<params name="osghudconfig" version="14">
   <section name="translatable">
+    <section name="laps">
+      <attstr name="text" val="laps"/>
+      <attstr name="text-spa" val="vueltas"/>
+      <attstr name="text-cat" val="voltes"/>
+      <attstr name="text-ru" val="Круги"/>
+    </section>
     <section name="compounds">
       <attstr name="text" val="Compounds"/>
       <attstr name="text-spa" val="Compuestos"/>
