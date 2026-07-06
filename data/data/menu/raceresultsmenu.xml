@@ -110,18 +110,11 @@
       <attnum name="bg image padding right" val="2"/>
     </section>
     <section name="Nation">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="3"/>
-      <attnum name="x" val="347"/>
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="327"/>
       <attnum name="width" val="20"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
-      <attnum name="bg image padding top" val="1"/>
-      <attnum name="bg image padding bottom" val="2"/>
-      <attnum name="bg image padding left" val="2"/>
-      <attnum name="bg image padding right" val="2"/>
+      <attnum name="height" val="15"/>
+      <attstr name="image" val="data/img/flags/4x3png/gb.png"/>
     </section>
     <section name="TotalTime">
       <attstr name="type" val="label"/>
