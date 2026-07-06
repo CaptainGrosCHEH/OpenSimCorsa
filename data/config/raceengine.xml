@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.12">
+<params name="" type="template" mode="mw" version="3.13">
 
   <section name="Translatable">
     <section name="results">
@@ -339,6 +339,11 @@
         <attstr name="text-cat" val="è"/>
       </section>
     </section>
+    <section name="out">
+      <attstr name="text" val="%s has abandoned the race"/>
+      <attstr name="text-cat" val="En/na %s ha abandonat la cursa"/>
+      <attstr name="text-spa" val="%s ha abandonado la carrera"/>
+    </section>
     <section name="winner">
       <attstr name="text" val="has won the race"/>
       <attstr name="text-fra" val="a gagné la course"/>
@@ -421,7 +426,7 @@
       <section name="hitwall">
         <attstr name="text" val="hit a wall, laptime invalidated"/>
         <attstr name="text-fra" val="Mur heurté, chrono de tour invalidé"/>
-        <attstr name="text-spa" val="xocó contra una pared, tiempo de vuelta descartado"/>
+        <attstr name="text-spa" val="chocó contra una pared, tiempo de vuelta descartado"/>
         <attstr name="text-cat" val="ha xocat amb una paret, temps de volta descartat"/>
         <attstr name="text-ru" val="- время круга не засчитано"/>
       </section>

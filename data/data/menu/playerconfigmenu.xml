@@ -58,27 +58,19 @@
 	  <attstr name="focused image" val="data/img/arrowright-focused.png"/>
 	  <attstr name="pushed image" val="data/img/arrowright-pushed.png"/>
 	</section>
-	<!-- nationality showing ( XX ) -->
-	<section name="nationtext">
-	  <attstr name="type" val="label"/>
-	  <attstr name="tip" val="Choose your nationality"/>
-	  <attstr name="tip-fra" val="Choisir sa nationalité"/>
-	  <attstr name="tip-spa" val="Elija su nacionalidad"/>
-	  <attstr name="tip-cat" val="Escolliu la vostra nacionalitat"/>
-	  <attstr name="tip-ru" val="Выберите страну"/>
-	  <attnum name="max len" val="15"/>
-	  <attnum name="x" val="290"/>
-	  <attnum name="y" val="350"/>
-      <attnum name="width" val="90"/>
-      <attstr name="h align" val="center"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="4"/>
-      <attnum name="bg image padding bottom" val="4"/>
-      <attnum name="bg image padding left" val="1"/>
-      <attnum name="bg image padding right" val="0"/>
-	</section>
+	<!-- nationality flag -->
+  <section name="nationimg">
+      <attstr name="type" val="static image"/>
+      <attstr name="tip" val="Choose your nationality"/>
+      <attstr name="tip-fra" val="Choisir sa nationalité"/>
+      <attstr name="tip-spa" val="Elija su nacionalidad"/>
+      <attstr name="tip-cat" val="Escolliu la vostra nacionalitat"/>
+      <attnum name="x" val="320"/>
+      <attnum name="y" val="348"/>
+      <attnum name="width" val="32"/>
+      <attnum name="height" val="24"/>
+      <attstr name="image" val="data/img/transparent.png"/>
+  </section>
     <!-- Skill level chooser left/right buttons -->
     <section name="skillleftarrow">
       <attstr name="type" val="image button"/>
