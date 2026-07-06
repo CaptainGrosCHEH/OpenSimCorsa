@@ -426,7 +426,7 @@
       <section name="hitwall">
         <attstr name="text" val="hit a wall, laptime invalidated"/>
         <attstr name="text-fra" val="Mur heurté, chrono de tour invalidé"/>
-        <attstr name="text-spa" val="xocó contra una pared, tiempo de vuelta descartado"/>
+        <attstr name="text-spa" val="chocó contra una pared, tiempo de vuelta descartado"/>
         <attstr name="text-cat" val="ha xocat amb una paret, temps de volta descartat"/>
         <attstr name="text-ru" val="- время круга не засчитано"/>
       </section>

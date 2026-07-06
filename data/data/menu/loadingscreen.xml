@@ -117,7 +117,7 @@
       </section>
       <section name="16">
         <attstr name="text" val="Customize your driver name and nationality in the Players &amp; Controls menu."/>
-        <attstr name="text-spa" val="Personaliza tu nombre de conductor y nacionalidad en el menú Jugadores &amp; controles."/>
+        <attstr name="text-spa" val="Personaliza tu nombre y nacionalidad en el menú Jugadores &amp; Controles."/>
         <attstr name="text-cat" val="Personalitzeu el nom i nacionalitat del vostre pilot al menú Jugadors i Controls."/>
         <attstr name="text-ru" val="Установите ваши имя пилота и страну в разделе Игроки и Управление."/>
       </section>
