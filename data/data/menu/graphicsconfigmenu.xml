@@ -615,30 +615,30 @@
 		<!-- warning message label -->
 		<section name="warning_bg">
 			<attstr name="type" val="static image"/>
-			<attnum name="x" val="50"/>
-			<attnum name="y" val="80"/>
-			<attnum name="width" val="540"/>
-			<attnum name="height" val="55"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="42"/>
+			<attnum name="width" val="360"/>
+			<attnum name="height" val="50"/>
 			<attstr name="image" val="data/img/black-square.png"/>
 		</section>
 		<section name="warning_lbl">
 			<attstr name="type" val="label"/>
-			<attnum name="x" val="0"/>
-			<attnum name="y" val="110"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="70"/>
 			<attstr name="text" val=""/>
 			<attstr name="h align" val="center"/>
-			<attnum name="width" val="640"/>
+			<attnum name="width" val="360"/>
 			<attstr name="font" val="medium"/>
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 		<section name="warningp2_lbl">
 			<attstr name="type" val="label"/>
-			<attnum name="x" val="0"/>
-			<attnum name="y" val="90"/>
+			<attnum name="x" val="20"/>
+			<attnum name="y" val="50"/>
 			<attstr name="text" val=""/>
 			<attstr name="h align" val="center"/>
-			<attnum name="width" val="640"/>
-			<attstr name="font" val="medium"/>
+			<attnum name="width" val="360"/>
+			<attstr name="font" val="small"/>
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 	</section>
