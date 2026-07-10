@@ -13,7 +13,7 @@
 
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 
-<params name="" type="template" mode="mw" version="3.13">
+<params name="" type="template" mode="mw" version="3.14">
 
   <section name="Translatable">
     <section name="results">
@@ -343,13 +343,14 @@
       <attstr name="text" val="%s has abandoned the race"/>
       <attstr name="text-cat" val="En/na %s ha abandonat la cursa"/>
       <attstr name="text-spa" val="%s ha abandonado la carrera"/>
+      <attstr name="text-ru" val="%s покинул(а) гонку"/>
     </section>
     <section name="winner">
       <attstr name="text" val="has won the race"/>
       <attstr name="text-fra" val="a gagné la course"/>
       <attstr name="text-spa" val="ha ganado la carrera"/>
       <attstr name="text-cat" val="ha guanyat la cursa"/>
-      <attstr name="text-ru" val="выиграл гонку"/>
+      <attstr name="text-ru" val="выиграл(а) гонку"/>
     </section>
     <section name="inpits">
       <attstr name="text" val="in pits"/>

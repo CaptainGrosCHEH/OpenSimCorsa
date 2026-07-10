@@ -112,7 +112,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="4"/>
+      <attnum name="bg image padding top" val="6"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="1"/>
       <attnum name="bg image padding right" val="0"/>
@@ -158,7 +158,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="4"/>
+      <attnum name="bg image padding top" val="6"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="1"/>
       <attnum name="bg image padding right" val="0"/>
@@ -223,7 +223,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="4"/>
+      <attnum name="bg image padding top" val="6"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="1"/>
       <attnum name="bg image padding right" val="0"/>

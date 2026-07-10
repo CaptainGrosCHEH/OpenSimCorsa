@@ -295,9 +295,11 @@
         <attstr name="text" val="Close"/>
         <attstr name="text-spa" val="Cerrar"/>
         <attstr name="text-cat" val="Tancar"/>
+        <attstr name="text-ru" val="Закрыть"/>
         <attstr name="tip" val="Close and start the race"/>
         <attstr name="tip-spa" val="Cerrar y comenzar la carrera"/>
         <attstr name="tip-cat" val="Tanqueu i comenceu la cursa"/>
+        <attstr name="tip-ru" val="Закрыть и начать гонку"/>
         <attstr name="h align" val="left"/>
         <attnum name="x" val="345"/>
         <attnum name="y" val="140"/>
