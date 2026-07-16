@@ -39,7 +39,7 @@
     <section name="busyicon0">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="5"/>
-      <attnum name="y" val="100"/>
+      <attnum name="y" val="48"/>
       <attnum name="width" val="25"/>
       <attnum name="height" val="21"/>
       <attstr name="image" val="data/img/webserverbusy0.png"/>
@@ -47,7 +47,7 @@
     <section name="busyicon1">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="5"/>
-      <attnum name="y" val="100"/>
+      <attnum name="y" val="48"/>
       <attnum name="width" val="25"/>
       <attnum name="height" val="21"/>
       <attstr name="image" val="data/img/webserverbusy1.png"/>
@@ -55,7 +55,7 @@
     <section name="busyicon2">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="5"/>
-      <attnum name="y" val="100"/>
+      <attnum name="y" val="48"/>
       <attnum name="width" val="25"/>
       <attnum name="height" val="21"/>
       <attstr name="image" val="data/img/webserverbusy2.png"/>
