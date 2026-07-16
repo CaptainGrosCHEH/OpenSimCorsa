@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Speed Dreams, a free and open source motorsport simulator.            -->
+<!-- Copyright (C) 2026 Xavier Del Campo Romero                            -->
+<!-- This program is free software; you can redistribute it and/or modify  -->
+<!-- it under the terms of the GNU General Public License as published by  -->
+<!-- the Free Software Foundation; either version 2 of the License, or     -->
+<!-- (at your option) any later version.                                   -->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="playlist">
+    <section name="translatable">
+        <section name="artist">
+            <attstr name="text" val="Artist(s)"/>
+            <attstr name="text-fra" val="Artiste(s)"/>
+            <attstr name="text-spa" val="Artistas(s)"/>
+            <attstr name="text-cat" val="Artista/es"/>
+            <attstr name="text-ru" val="Автор(ы)"/>
+        </section>
+        <section name="title">
+            <attstr name="text" val="Title"/>
+            <attstr name="text-fra" val="Titre"/>
+            <attstr name="text-spa" val="Título"/>
+            <attstr name="text-cat" val="Títol"/>
+            <attstr name="text-ru" val="Название"/>
+        </section>
+        <section name="license">
+            <attstr name="text" val="License(s)"/>
+            <attstr name="text-fra" val="Licence(s)"/>
+            <attstr name="text-spa" val="Licencia/s"/>
+            <attstr name="text-cat" val="Llicència/es"/>
+            <attstr name="text-ru" val="Лицензии"/>
+        </section>
+    </section>
+</params>

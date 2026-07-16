@@ -41,6 +41,7 @@ install(FILES
     osggraphinfomenu.xml
     pitmenu.xml
     playerconfigmenu.xml
+    playlist.xml
     practiceresultsmenu.xml
     qualifsresultsmenu.xml
     raceblindscreen.xml
