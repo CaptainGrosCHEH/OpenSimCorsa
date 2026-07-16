@@ -31,7 +31,7 @@
       <attnum name="y" val="48"/>
       <attnum name="width" val="25"/>
       <attnum name="height" val="21"/>
-      <attstr name="image" val="data/img/webserverbusy0.png"/>
+      <attstr name="image" val="data/img/transparent.png"/>
     </section>
     <section name="busyicon1">
       <attstr name="type" val="static image"/>
