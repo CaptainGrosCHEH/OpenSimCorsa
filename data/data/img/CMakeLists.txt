@@ -127,6 +127,10 @@ install(FILES
     icon-remove-focused.png
     icon-remove.png
     icon-remove-pushed.png
+    icon-set-disabled.png
+    icon-set-focused.png
+    icon-set.png
+    icon-set-pushed.png
     icon-shuffle-disabled.png
     icon-shuffle-focused.png
     icon-shuffle.png

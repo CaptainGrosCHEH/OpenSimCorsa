@@ -13,8 +13,17 @@
 
 <!DOCTYPE params SYSTEM "../../../libs/tgf/params.dtd">
 
-<params name="webserver" type="param" mode="mw" version="2.2">
-	<section name="WebServer Settings">
-		<attstr name="url" val="https://www.speed-dreams.net/masterserver/webserver"/>
-	</section>
+<params name="webserver" type="param" mode="mw" version="2.3">
+  <section name="WebServer Settings">
+    <attstr name="url" val="https://www.speed-dreams.net/masterserver/webserver"/>
+    <section name="1">
+      <attstr name="url" val="https://www.speed-dreams.net/masterserver/webserver"/>
+    </section>
+
+    <section name="default">
+      <attstr name="index" val="1"/>
+    </section>
+
+  </section>
+
 </params>

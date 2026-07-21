@@ -52,6 +52,7 @@ install(FILES
     raceresultsmenu.xml
     raceselectmenu.xml
     repomenu.xml
+    serverconfig.xml
     ssggraphinfomenu.xml
     simuconfigmenu.xml
     soundconfigmenu.xml
