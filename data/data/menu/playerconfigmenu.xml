@@ -250,7 +250,7 @@
     <section name="autoreversetext">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Auto reverse:"/>
-      <attstr name="text-spa" val="Auto inverso:"/>
+      <attstr name="text-spa" val="Marcha atrás automática:"/>
       <attstr name="text-cat" val="Marxa enrere automàtica:"/>
       <attstr name="text-ru" val="Автореверс:"/>
       <attnum name="x" val="60"/>
