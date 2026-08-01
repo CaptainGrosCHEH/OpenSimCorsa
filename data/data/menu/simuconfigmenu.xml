@@ -16,6 +16,20 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="simulationoptionsmenu">
+  <section name="translatable">
+    <section name="prev">
+      <attstr name="text" val="Previous simu engine version"/>
+      <attstr name="text-cat" val="Versió de motor de simulació anterior"/>
+      <attstr name="text-spa" val="Versión de motor de simulació anterior"/>
+      <attstr name="text-ru" val="Предыдущая версия движка"/>
+    </section>
+    <section name="next">
+      <attstr name="text" val="Next simu engine version"/>
+      <attstr name="text-cat" val="Següent versió de motor de simulació"/>
+      <attstr name="text-spa" val="Siguiente versión de motor de simulació"/>
+      <attstr name="text-ru" val="Следующая версия движка"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <section name="simuleftarrow">
       <attstr name="type" val="image button"/>

@@ -2,12 +2,14 @@ install(FILES
     carselectionmenu.xml
     carsetupmenuitems.xml
     carsetupmenu.xml
+    commontext.xml
     controlconfigmenu.xml
     confirmmenu.xml
     creditsmenu.xml
     csnetworkclientmenu.xml
     csnetworkservermenu.xml
     csraceselectmenu.xml
+    defaultkeys.xml
     displayconfigmenu.xml
     downloadsmenu.xml
     driverselectmenu.xml
