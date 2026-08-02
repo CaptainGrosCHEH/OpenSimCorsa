@@ -8,6 +8,11 @@
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="downloadsmenu">
 	<section name="translatable">
+		<section name="invalidstatus">
+			<attstr name="text" val="%s: Received unexpected HTTP status %ld"/>
+			<attstr name="text-spa" val="%s: Recibido estado HTTP inesperado %ld"/>
+			<attstr name="text-cat" val="%s: Rebut estat HTTP inesperat %ld"/>
+		</section>
 		<section name="unsupportedhashtype">
 			<attstr name="text" val="Unsupported hash type"/>
 			<attstr name="text-spa" val="Tipo de hach sin soporte"/>
