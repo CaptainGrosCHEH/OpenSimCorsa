@@ -16,6 +16,68 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="playerconfigmenu">
+  <section name="translatable">
+    <section name="auto">
+      <attstr name="text" val="Auto"/>
+      <attstr name="text-cat" val="Automàtic"/>
+      <attstr name="text-spa" val="Automático"/>
+    </section>
+    <section name="grid">
+      <attstr name="text" val="Grid"/>
+      <attstr name="text-cat" val="Reixa"/>
+      <attstr name="text-spa" val="Rejilla"/>
+    </section>
+    <section name="hbox">
+      <attstr name="text" val="H-Box"/>
+      <attstr name="text-cat" val="Canvi en H"/>
+      <attstr name="text-spa" val="Cambio en H"/>
+    </section>
+    <section name="sequential">
+      <attstr name="text" val="Sequential"/>
+      <attstr name="text-cat" val="Sequencial"/>
+      <attstr name="text-spa" val="Sequencial"/>
+    </section>
+    <section name="arcade">
+      <attstr name="text" val="Arcade"/>
+      <attstr name="text-cat" val="Arcade"/>
+      <attstr name="text-spa" val="Arcade"/>
+    </section>
+    <section name="semi-rookie">
+      <attstr name="text" val="Semi-rookie"/>
+      <attstr name="text-cat" val="Semi-novell"/>
+      <attstr name="text-spa" val="Semi-novato"/>
+    </section>
+    <section name="rookie">
+      <attstr name="text" val="Rookie"/>
+      <attstr name="text-cat" val="Novell"/>
+      <attstr name="text-spa" val="Novato"/>
+    </section>
+    <section name="amateur">
+      <attstr name="text" val="Amateur"/>
+      <attstr name="text-cat" val="Aficionat"/>
+      <attstr name="text-spa" val="Aficionado"/>
+    </section>
+    <section name="semi-pro">
+      <attstr name="text" val="Semi-pro"/>
+      <attstr name="text-cat" val="Semi-pro"/>
+      <attstr name="text-spa" val="Semi-pro"/>
+    </section>
+    <section name="pro">
+      <attstr name="text" val="Pro"/>
+      <attstr name="text-cat" val="Professional"/>
+      <attstr name="text-spa" val="Profesional"/>
+    </section>
+    <section name="yes">
+      <attstr name="text" val="Yes"/>
+      <attstr name="text-cat" val="Sí"/>
+      <attstr name="text-spa" val="Sí"/>
+    </section>
+    <section name="no">
+      <attstr name="text" val="No"/>
+      <attstr name="text-cat" val="No"/>
+      <attstr name="text-spa" val="No"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <!-- Player's name editbox -->
     <section name="nameedit">
@@ -188,7 +250,7 @@
     <section name="autoreversetext">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Auto reverse:"/>
-      <attstr name="text-spa" val="Auto inverso:"/>
+      <attstr name="text-spa" val="Marcha atrás automática:"/>
       <attstr name="text-cat" val="Marxa enrere automàtica:"/>
       <attstr name="text-ru" val="Автореверс:"/>
       <attnum name="x" val="60"/>
@@ -515,6 +577,34 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="checked" val="no"/>
+    </section>
+    <section name="webserverconf">
+      <attstr name="type" val="text button"/>
+      <attstr name="show box" val="no"/>
+      <attstr name="text" val="Server configuration"/>
+      <attstr name="text-cat" val="Configurar servidors"/>
+      <attstr name="text-spa" val="Configurar servidores"/>
+      <attstr name="text-ru" val="Настройка сервера"/>
+      <attstr name="tip" val="Select default server and configure server list"/>
+      <attstr name="tip-cat" val="Seleccioneu el servidor per defecte i configureu el llistat de servidors"/>
+      <attstr name="tip-spa" val="Selecciona el servidor por defecto y configura el listado de servidores"/>
+      <attstr name="tip-ru" val="Выбор сервера по умолчанию и настройка списка серверов"/>
+      <attstr name="h align" val="left"/>
+      <attnum name="x" val="65"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="180"/>
+      <attstr name="font" val="medium"/>
+      <attstr name="color" val="0xa6a6a6"/>
+      <attstr name="focused color" val="0xFFFFFF"/>
+      <attstr name="pushed color" val="0xFFFFFF"/>
+      <attnum name="image x" val="-10"/>
+      <attnum name="image y" val="-2"/>
+      <attnum name="image width" val="180"/>
+      <attnum name="image height" val="30"/>
+      <attstr name="focused image" val="data/img/button-left-focused.png"/>
+      <attstr name="enabled image" val="data/img/button-left.png"/>
+      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attstr name="pushed image" val="data/img/button-left-disabled.png"/>
     </section>
   </section>
   <section name="static controls">

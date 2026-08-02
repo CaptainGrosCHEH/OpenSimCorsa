@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Speed Dreams, a free and open source motorsport simulator.            -->
+<!-- Copyright (C) 2026                           -->
+<!-- This program is free software; you can redistribute it and/or modify  -->
+<!-- it under the terms of the GNU General Public License as published by  -->
+<!-- the Free Software Foundation; either version 2 of the License, or     -->
+<!-- (at your option) any later version.                                   -->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="downloadsmenu">
+	<section name="dynamic controls">
+		<section name="back">
+			<attstr name="type" val="text button"/>
+			<attstr name="show box" val="no"/>
+			<attstr name="text" val="Back"/>
+			<attstr name="text-spa" val="Atrás"/>
+			<attstr name="text-cat" val="Tornar"/>
+			<attstr name="text-ru" val="Назад"/>
+			<attstr name="tip" val="Back to downloads menu"/>
+			<attstr name="tip-spa" val="Volver al menú de descargas"/>
+			<attstr name="tip-cat" val="Torneu al menú de baixades"/>
+			<attstr name="tip-ru" val="Вернуться в меню загрузок"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="x" val="190"/>
+			<attnum name="y" val="45"/>
+			<attnum name="width" val="110"/>
+			<attstr name="font" val="big"/>
+			<attstr name="color" val="0xa6a6a6"/>
+			<attstr name="focused color" val="0xFFFFFF"/>
+			<attstr name="pushed color" val="0xFFFFFF"/>
+			<attnum name="image x" val="-48"/>
+			<attnum name="image y" val="0"/>
+			<attnum name="image width" val="160"/>
+			<attnum name="image height" val="33"/>
+			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
+			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
+			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+		</section>
+		<section name="servers">
+			<attstr name="type" val="scroll list"/>
+			<attstr name="tip" val="List of servers"/>
+			<attstr name="tip-cat" val="Llistat de servidors"/>
+			<attstr name="tip-spa" val="Listado de servidores"/>
+			<attstr name="tip-ru" val="Список серверов"/>
+			<attnum name="x" val="40"/>
+			<attnum name="y" val="160"/>
+			<attnum name="width" val="520"/>
+			<attnum name="height" val="180"/>
+			<attstr name="font" val="medium"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="selected color" val="0xFF0000"/>
+			<attstr name="scrollbar pos" val="right"/>
+			<attnum name="image width" val="16"/>
+			<attnum name="image height" val="16"/>
+		</section>
+		<section name="default">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="135"/>
+			<attnum name="y" val="140"/>
+			<attstr name="text" val=""/>
+			<attstr name="h align" val="left"/>
+			<attnum name="width" val="200"/>
+			<attstr name="font" val="small"/>
+			<attstr name="color" val="0xFFFFFF"/>
+		</section>
+		<section name="url">
+			<attstr name="type" val="edit box"/>
+			<attstr name="tip" val="Enter webserver's URL"/>
+			<attstr name="tip-cat" val="Introduïu la URL del servidor web"/>
+			<attstr name="tip-spa" val="Introduzca la URL del servidor web"/>
+			<attstr name="tip-ru" val="Введите URL сервера"/>
+			<attnum name="max len" val="128"/>
+			<attnum name="x" val="40"/>
+			<attnum name="y" val="90"/>
+			<attnum name="width" val="520"/>
+			<attstr name="h align" val="left"/>
+			<attstr name="font" val="medium"/>
+		</section>
+		<section name="add">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Add server"/>
+			<attstr name="tip-cat" val="Afegir servidor"/>
+			<attstr name="tip-spa" val="Añadir servidor"/>
+			<attstr name="tip-ru" val="Добавить репозиторий"/>
+			<attnum name="x" val="300"/>
+			<attnum name="y" val="45"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="disabled image" val="data/img/icon-new-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-new.png"/>
+			<attstr name="focused image" val="data/img/icon-new-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-new-pushed.png"/>
+		</section>
+		<section name="delete">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Delete selected server"/>
+			<attstr name="tip-cat" val="Esborreu el servidor seleccionat"/>
+			<attstr name="tip-spa" val="Borrar el servidor seleccionado"/>
+			<attstr name="tip-ru" val="Удалить выбранный сервер"/>
+			<attnum name="x" val="350"/>
+			<attnum name="y" val="45"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="disabled image" val="data/img/icon-delete-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-delete.png"/>
+			<attstr name="focused image" val="data/img/icon-delete-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
+		</section>
+		<section name="setdefault">
+			<attstr name="type" val="image button"/>
+			<attstr name="tip" val="Use selected server for log in"/>
+			<attstr name="tip-cat" val="Utilitzeu el servidor seleccionat per autenticar-vos"/>
+			<attstr name="tip-spa" val="Utilizar el servidor seleccionado para autenticarse"/>
+			<attstr name="tip-ru" val="Использовать выбранный сервер для входа"/>
+			<attnum name="x" val="400"/>
+			<attnum name="y" val="45"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="disabled image" val="data/img/icon-set-disabled.png"/>
+			<attstr name="enabled image" val="data/img/icon-set.png"/>
+			<attstr name="focused image" val="data/img/icon-set-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-set-pushed.png"/>
+		</section>
+	</section>
+	<section name="static controls">
+		<section name="1">
+			<attstr name="type" val="static image"/>
+			<attnum name="x" val="-10"/>
+			<attnum name="y" val="375"/>
+			<attnum name="width" val="130"/>
+			<attnum name="height" val="95"/>
+			<attstr name="image" val="data/img/sd-logo-big.png"/>
+		</section>
+		<section name="2">
+			<attstr name="type" val="gallery"/>
+			<attstr name="directory" val="data/gallery/"/>
+		</section>
+		<section name="3">
+			<attstr name="type" val="label"/>
+			<attstr name="text" val="Server configuration"/>
+			<attstr name="text-cat" val="Configuració del servidor"/>
+			<attstr name="text-spa" val="Configuración del servidor"/>
+			<attstr name="text-ru" val="Настройка сервера"/>
+			<attnum name="x" val="300"/>
+			<attnum name="y" val="430"/>
+			<attnum name="width" val="400"/>
+			<attstr name="color" val="0xFFFFFF"/>
+			<attstr name="font" val="medium_t"/>
+			<attstr name="h align" val="left"/>
+			<attstr name="bg image" val="data/img/header-background.png"/>
+			<attnum name="bg image padding top" val="15"/>
+			<attnum name="bg image padding bottom" val="15"/>
+			<attnum name="bg image padding left" val="30"/>
+			<attnum name="bg image padding right" val="15"/>
+		</section>
+		<section name="4">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="40"/>
+			<attnum name="y" val="350"/>
+			<attstr name="text" val="Servers:"/>
+			<attstr name="text-cat" val="Servidors:"/>
+			<attstr name="text-spa" val="Servidores:"/>
+			<attstr name="text-ru" val="Серверы:"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="width" val="200"/>
+			<attstr name="font" val="big"/>
+			<attstr name="color" val="0xFFFFFF"/>
+		</section>
+		<section name="5">
+			<attstr name="type" val="label"/>
+			<attnum name="x" val="40"/>
+			<attnum name="y" val="140"/>
+			<attstr name="text" val="Default:"/>
+			<attstr name="text-cat" val="Per defecte:"/>
+			<attstr name="text-spa" val="Por defecto:"/>
+			<attstr name="text-ru" val="По умолчанию:"/>
+			<attstr name="h align" val="left"/>
+			<attnum name="width" val="200"/>
+			<attstr name="font" val="small"/>
+			<attstr name="color" val="0xFFFFFF"/>
+		</section>
+	</section>
+</params>
