@@ -77,6 +77,19 @@
       <attstr name="text-cat" val="No"/>
       <attstr name="text-spa" val="No"/>
     </section>
+    <section name="accept">
+      <attstr name="text" val="Accept and save changes"/>
+      <attstr name="text-fra" val="Accepter et sauvegarder les changements"/>
+      <attstr name="text-spa" val="Aceptar y guardar cambios"/>
+      <attstr name="text-cat" val="Apliqueu i deseu els canvis"/>
+      <attstr name="text-ru" val="Принять и сохранить изменения"/>
+    </section>
+    <section name="cancel">
+      <attstr name="text" val="Cancel"/>
+      <attstr name="text-cat" val="Cancel·lar"/>
+      <attstr name="text-spa" val="Cancelar"/>
+      <attstr name="text-ru" val="Отменить"/>
+    </section>
   </section>
   <section name="dynamic controls">
     <!-- Player's name editbox -->

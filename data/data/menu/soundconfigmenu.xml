@@ -16,6 +16,20 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="soundoptionsmenu">
+  <section name="translatable">
+    <section name="prev">
+      <attstr name="text" val="Previous Option in list"/>
+      <attstr name="text-cat" val="Opció prèvia al llistat"/>
+      <attstr name="text-spa" val="Opción previa en la lista"/>
+      <attstr name="text-ru" val="Предыдущая опция в списке"/>
+    </section>
+    <section name="next">
+      <attstr name="text" val="Next Option in list"/>
+      <attstr name="text-cat" val="Següent opció al llistat"/>
+      <attstr name="text-spa" val="Siguiente opción en la lista"/>
+      <attstr name="text-ru" val="Следующая опция в списке"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <section name="soundleftarrow">
       <attstr name="type" val="image button"/>

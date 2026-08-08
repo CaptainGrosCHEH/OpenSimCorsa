@@ -16,6 +16,44 @@
   -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="trackselectmenu">
+  <section name="translatable">
+    <section name="selecttrack">
+      <attstr name="text" val="Select Track"/>
+      <attstr name="text-cat" val="Seleccionar circuit"/>
+      <attstr name="text-spa" val="Seleccionar circuito"/>
+      <attstr name="text-ru" val="Выбор трассы"/>
+    </section>
+    <section name="cancelselection">
+      <attstr name="text" val="Cancel Selection"/>
+      <attstr name="text-cat" val="Cancel·lar selecció"/>
+      <attstr name="text-spa" val="Cancelar selección"/>
+      <attstr name="text-ru" val="Отмена выбора"/>
+    </section>
+    <section name="prev">
+      <attstr name="text" val="Previous Track"/>
+      <attstr name="text-cat" val="Circuit anterior"/>
+      <attstr name="text-spa" val="Circuito anterior"/>
+      <attstr name="text-ru" val="Предыдущая трасса"/>
+    </section>
+    <section name="next">
+      <attstr name="text" val="Next Track"/>
+      <attstr name="text-cat" val="Circuit següent"/>
+      <attstr name="text-spa" val="Circuit siguiente"/>
+      <attstr name="text-ru" val="Следующая трасса"/>
+    </section>
+    <section name="prevcategory">
+      <attstr name="text" val="Previous Track Category"/>
+      <attstr name="text-cat" val="Categoria de circuit anterior"/>
+      <attstr name="text-spa" val="Categoria de circuito anterior"/>
+      <attstr name="text-ru" val="Предыдущая категория"/>
+    </section>
+    <section name="nextcategory">
+      <attstr name="text" val="Next Track Category"/>
+      <attstr name="text-cat" val="Categoria de circuit següent"/>
+      <attstr name="text-spa" val="Categoria de circuito siguiente"/>
+      <attstr name="text-ru" val="Следующая категория"/>
+    </section>
+  </section>
   <section name="properties">
     <!-- Max length of track description lines
 	     (must be <= to the length of description1/2label controls below) -->

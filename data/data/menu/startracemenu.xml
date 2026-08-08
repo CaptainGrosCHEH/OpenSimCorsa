@@ -16,6 +16,20 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="startracemenu">
+  <section name="translatable">
+    <section name="prevdrivers">
+      <attstr name="text" val="Previous Drivers"/>
+      <attstr name="text-cat" val="Pilots anteriors"/>
+      <attstr name="text-spa" val="Pilotos anteriores"/>
+      <attstr name="text-ru" val="Предыдущие пилоты"/>
+    </section>
+    <section name="nextdrivers">
+      <attstr name="text" val="Next Drivers"/>
+      <attstr name="text-cat" val="Pilots següents"/>
+      <attstr name="text-spa" val="Pilotos siguientes"/>
+      <attstr name="text-ru" val="Следующие пилоты"/>
+    </section>
+  </section>
   <section name="properties">
     <!-- Number of lines in the result table (header excluded) -->
     <attnum name="nMaxLines" val="15"/>

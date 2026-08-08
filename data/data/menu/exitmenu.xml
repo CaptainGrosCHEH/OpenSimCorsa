@@ -16,6 +16,14 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="exitmenu">
+  <section name="translatable">
+    <section name="backtogame">
+      <attstr name="text" val="Back to game"/>
+      <attstr name="text-cat" val="Tornar al joc"/>
+      <attstr name="text-spa" val="Volver al juego"/>
+      <attstr name="text-ru" val="Вернуться в игру"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <section name="yesquit">
       <attstr name="type" val="text button"/>

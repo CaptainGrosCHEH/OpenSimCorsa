@@ -24,6 +24,12 @@
       <attstr name="text-spa" val="%s en %s"/>
       <attstr name="text-cat" val="%s a %s"/>
     </section>
+    <section name="startrace">
+      <attstr name="text" val="Start the race"/>
+      <attstr name="text-cat" val="Iniciar la cursa"/>
+      <attstr name="text-spa" val="Iniciar la carrera"/>
+      <attstr name="text-ru" val="Начать гонку"/>
+    </section>
   </section>
   <section name="dynamic controls">
     <section name="RaceModeTitleLabel">

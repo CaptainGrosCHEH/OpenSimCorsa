@@ -16,6 +16,20 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="helpmenu">
+  <section name="translatable">
+    <section name="backtomenu">
+      <attstr name="text" val="Back to the menu"/>
+      <attstr name="text-cat" val="Tornar al menú"/>
+      <attstr name="text-spa" val="Volver al menú"/>
+      <attstr name="text-ru" val="Вернуться в меню"/>
+    </section>
+    <section name="help">
+      <attstr name="text" val="Help on Help menu"/>
+      <attstr name="text-cat" val="Ajuda sobre el menú d'ajuda"/>
+      <attstr name="text-spa" val="Ayuda sobre el menú de ayuda"/>
+      <attstr name="text-ru" val="Помощь для меню справки"/>
+    </section>
+  </section>
   <section name="properties">
     <attnum name="xLeftColumn" val="190"/>
     <attnum name="xRightColumn" val="360"/>
@@ -86,9 +100,9 @@
     <section name="1">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="-10"/>
-      <attnum name="y" val="305"/>
-      <attnum name="width" val="195"/>
-      <attnum name="height" val="130"/>
+      <attnum name="y" val="375"/>
+      <attnum name="width" val="130"/>
+      <attnum name="height" val="95"/>
       <attstr name="use x margin" val="no"/>
       <attstr name="image" val="data/img/sd-logo-big.png"/>
     </section>

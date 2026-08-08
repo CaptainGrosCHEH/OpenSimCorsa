@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="commontext">
+  <section name="translatable">
+    <section name="abandon">
+      <attstr name="text" val="Abandon"/>
+      <attstr name="text-cat" val="Abandonar"/>
+      <attstr name="text-spa" val="Abandonar"/>
+      <attstr name="text-ru" val="Покинуть"/>
+    </section>
+    <section name="accept">
+      <attstr name="text" val="Accept"/>
+      <attstr name="text-cat" val="Acceptar"/>
+      <attstr name="text-spa" val="Acceptar"/>
+      <attstr name="text-ru" val="Принять"/>
+    </section>
+    <section name="apply">
+      <attstr name="text" val="Apply"/>
+      <attstr name="text-cat" val="Aplicar"/>
+      <attstr name="text-spa" val="Aplicar"/>
+      <attstr name="text-ru" val="Применить"/>
+    </section>
+    <section name="applychanges">
+      <attstr name="text" val="Apply changes"/>
+      <attstr name="text-cat" val="Aplicar canvis"/>
+      <attstr name="text-spa" val="Aplicar cambios"/>
+      <attstr name="text-ru" val="Применить изменения"/>
+    </section>
+    <section name="backtogame">
+      <attstr name="text" val="Back to game"/>
+      <attstr name="text-cat" val="Tornar al joc"/>
+      <attstr name="text-spa" val="Volver al juego"/>
+      <attstr name="text-ru" val="Вернуться к игре"/>
+    </section>
+    <section name="backtomainmenu">
+      <attstr name="text" val="Back to main menu"/>
+      <attstr name="text-cat" val="Tornar al menú principal"/>
+      <attstr name="text-spa" val="Volver al menú principal"/>
+      <attstr name="text-ru" val="Вернуться в главное меню"/>
+    </section>
+    <section name="backtoprevmenu">
+      <attstr name="text" val="Back to previous menu"/>
+      <attstr name="text-spa" val="Tornar al menú anterior"/>
+      <attstr name="text-cat" val="Volver al menú anterior"/>
+      <attstr name="text-ru" val="К предыдущему меню"/>
+    </section>
+    <section name="cancel">
+      <attstr name="text" val="Cancel"/>
+      <attstr name="text-cat" val="Cancel·lar"/>
+      <attstr name="text-spa" val="Cancelar"/>
+      <attstr name="text-ru" val="Отменить"/>
+    </section>
+    <section name="continue">
+      <attstr name="text" val="Continue"/>
+      <attstr name="text-cat" val="Continuar"/>
+      <attstr name="text-spa" val="Continuar"/>
+      <attstr name="text-ru" val="Продолжить"/>
+    </section>
+    <section name="nextpage">
+      <attstr name="text" val="Next page"/>
+      <attstr name="text-cat" val="Pàgina següent"/>
+      <attstr name="text-spa" val="Siguiente página"/>
+      <attstr name="text-ru" val="Следующая страница"/>
+    </section>
+    <section name="prevpage">
+      <attstr name="text" val="Previous page"/>
+      <attstr name="text-cat" val="Pàgina anterior"/>
+      <attstr name="text-spa" val="Página anterior"/>
+      <attstr name="text-ru" val="Предыдущая страница"/>
+    </section>
+    <section name="quitgame">
+      <attstr name="text" val="Quit the game"/>
+      <attstr name="text-cat" val="Sortir del joc"/>
+      <attstr name="text-spa" val="Cerrar el juego"/>
+      <attstr name="text-ru" val="Выйти из игры"/>
+    </section>
+    <section name="quit">
+      <attstr name="text" val="Quit"/>
+      <attstr name="text-cat" val="Sortir"/>
+      <attstr name="text-spa" val="Salir"/>
+      <attstr name="text-ru" val="Выход"/>
+    </section>
+    <section name="save">
+      <attstr name="text" val="Save"/>
+      <attstr name="text-cat" val="Desar"/>
+      <attstr name="text-spa" val="Guardar"/>
+      <attstr name="text-ru" val="Сохранить"/>
+    </section>
+    <section name="start">
+      <attstr name="text" val="Start"/>
+      <attstr name="text-cat" val="Començar"/>
+      <attstr name="text-spa" val="Comenzar"/>
+      <attstr name="text-ru" val="Начать"/>
+    </section>
+  </section>
+</params>

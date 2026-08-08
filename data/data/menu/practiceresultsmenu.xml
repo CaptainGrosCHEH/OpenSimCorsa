@@ -24,6 +24,18 @@
       <attstr name="text-cat" val="Resultats: %s a %s"/>
       <attstr name="text-ru" val="Результаты: %s - %s"/>
     </section>
+    <section name="prevresults">
+      <attstr name="text" val="Previous Results"/>
+      <attstr name="text-cat" val="Resultats anteriors"/>
+      <attstr name="text-spa" val="Resultados anteriores"/>
+      <attstr name="text-ru" val="Предыдущие рез-ты"/>
+    </section>
+    <section name="nextresults">
+      <attstr name="text" val="Next Results"/>
+      <attstr name="text-cat" val="Resultats següents"/>
+      <attstr name="text-spa" val="Resultados siguientes"/>
+      <attstr name="text-ru" val="Следующие рез-ты"/>
+    </section>
   </section>
   <section name="properties">
     <!-- Number of lines in the result table (header excluded) -->

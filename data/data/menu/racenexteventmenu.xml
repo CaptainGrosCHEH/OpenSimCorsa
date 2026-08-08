@@ -16,6 +16,12 @@
 -->
 <!DOCTYPE params SYSTEM "../tgf/params.dtd">
 <params name="racenexteventmenu">
+  <section name="translatable">
+    <section name="start">
+      <attstr name="text" val="Start Event"/>
+      <attstr name="text-ru" val="Начать событие"/>
+    </section>
+  </section>
   <section name="dynamic controls">
     <section name="TitleLabel">
       <attstr name="type" val="label"/>

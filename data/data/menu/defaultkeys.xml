@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="defaultkeys">
+  <section name="translatable">
+    <section name="car">
+      <section name="next">
+        <attstr name="text" val="Select Next Car"/>
+        <attstr name="text-cat" val="Seleccionar cotxe següent"/>
+        <attstr name="text-spa" val="Seleccionar coche següent"/>
+        <attstr name="text-ru" val="Следующий автомобиль"/>
+      </section>
+      <section name="prev">
+        <attstr name="text" val="Select Previous Car"/>
+        <attstr name="text-cat" val="Seleccionar cotxe anterior"/>
+        <attstr name="text-spa" val="Seleccionar coche anterior"/>
+        <attstr name="text-ru" val="Предыдущий автомобиль"/>
+      </section>
+    </section>
+    <section name="menu">
+      <section name="action">
+        <attstr name="text" val="Perform Action"/>
+        <attstr name="text-cat" val="Executar acció"/>
+        <attstr name="text-spa" val="Ejecutar acción"/>
+        <attstr name="text-ru" val="Выполнить действие"/>
+      </section>
+      <section name="fullscreen">
+        <attstr name="text" val="Toggle Fullscreen"/>
+        <attstr name="text-cat" val="Activar pantalla completa"/>
+        <attstr name="text-spa" val="Activar pantalla completa"/>
+        <attstr name="text-ru" val="Переключение полноэкранного режима"/>
+      </section>
+      <section name="help">
+        <attstr name="text" val="Help"/>
+        <attstr name="text-cat" val="Ajuda"/>
+        <attstr name="text-spa" val="Ayuda"/>
+        <attstr name="text-ru" val="Справка"/>
+      </section>
+      <section name="multifullscreens">
+        <attstr name="text" val="Toggle Multi Full-screens"/>
+        <attstr name="text-cat" val="Alternar multi pantalla completa"/>
+        <attstr name="text-spa" val="Alternar multi pantalla completa"/>
+        <attstr name="text-ru" val="Полноэкранный режим (неск. мониторов)"/>
+      </section>
+      <section name="next">
+        <attstr name="text" val="Select Next Entry"/>
+        <attstr name="text-cat" val="Seleccionar següent entrada"/>
+        <attstr name="text-spa" val="Seleccionar siguiente entrada"/>
+        <attstr name="text-ru" val="Следующий элемент"/>
+      </section>
+      <section name="prev">
+        <attstr name="text" val="Select Previous Entry"/>
+        <attstr name="text-cat" val="Seleccionar entrada anterior"/>
+        <attstr name="text-spa" val="Seleccionar entrada anterior"/>
+        <attstr name="text-ru" val="Предыдущий элемент"/>
+      </section>
+      <section name="screenshot">
+        <attstr name="text" val="Screenshot"/>
+        <attstr name="text-cat" val="Captura de pantalla"/>
+        <attstr name="text-spa" val="Captura de pantalla"/>
+        <attstr name="text-ru" val="Снимок экрана"/>
+      </section>
+      <section name="volumedown">
+        <attstr name="text" val="Volume Down"/>
+        <attstr name="text-cat" val="Baixar volum"/>
+        <attstr name="text-spa" val="Bajar volumen"/>
+        <attstr name="text-ru" val="Громкость -"/>
+      </section>
+      <section name="volumeup">
+        <attstr name="text" val="Volume Up"/>
+        <attstr name="text-cat" val="Pujar volum"/>
+        <attstr name="text-spa" val="Subir volumen"/>
+        <attstr name="text-ru" val="Громкость +"/>
+      </section>
+
+      <section name="race">
+        <section name="moviecapture">
+          <attstr name="text" val="Movie capture (if enabled)"/>
+          <attstr name="text-cat" val="Capturar vídeo (sota disponibilitat)"/>
+          <attstr name="text-spa" val="Capturar vídeo (bajo disponibilidad)"/>
+          <attstr name="text-ru" val="Запись (если доступна)"/>
+        </section>
+        <section name="pause">
+          <attstr name="text" val="Pause Race"/>
+          <attstr name="text-cat" val="Pausar cursa"/>
+          <attstr name="text-spa" val="Pausar carrera"/>
+          <attstr name="text-ru" val="Пауза"/>
+        </section>
+        <section name="quit">
+          <attstr name="text" val="Quit (without saving)"/>
+          <attstr name="text-cat" val="Sortir sense desar"/>
+          <attstr name="text-spa" val="Salir sin guardar"/>
+          <attstr name="text-ru" val="Выйти без сохранения"/>
+        </section>
+        <section name="ready">
+          <attstr name="text" val="Ready"/>
+          <attstr name="text-cat" val="Preparat"/>
+          <attstr name="text-spa" val="Preparado"/>
+          <attstr name="text-ru" val="Готов"/>
+        </section>
+        <section name="results">
+          <attstr name="text" val="Results"/>
+          <attstr name="text-cat" val="Resultats"/>
+          <attstr name="text-spa" val="Resultados"/>
+          <attstr name="text-ru" val="Результаты"/>
+        </section>
+        <section name="skipprestart">
+          <attstr name="text" val="Skip pre-start"/>
+          <attstr name="text-cat" val="Saltar pre-inici"/>
+          <attstr name="text-spa" val="Saltar pre-inicio"/>
+          <attstr name="text-ru" val="Пропустить предстарт"/>
+        </section>
+        <section name="stop">
+          <attstr name="text" val="Stop current race"/>
+          <attstr name="text-cat" val="Aturar cursa actual"/>
+          <attstr name="text-spa" val="Detener carrera actual"/>
+          <attstr name="text-ru" val="Остановить гонку"/>
+        </section>
+        <section name="timeaccelerate">
+          <attstr name="text" val="Accelerate time"/>
+          <attstr name="text-cat" val="Accelerar temps"/>
+          <attstr name="text-spa" val="Accelerar tiempo"/>
+          <attstr name="text-ru" val="Ускорить время"/>
+        </section>
+        <section name="timeslowdown">
+          <attstr name="text" val="Slow down time"/>
+          <attstr name="text-cat" val="Alentir temps"/>
+          <attstr name="text-spa" val="Ralentizar tiempo"/>
+          <attstr name="text-ru" val="Замедлить время"/>
+        </section>
+        <section name="timerestore">
+          <attstr name="text" val="Restore real time"/>
+          <attstr name="text-cat" val="Restablir a temps real"/>
+          <attstr name="text-spa" val="Restablecer a tiempo real"/>
+          <attstr name="text-ru" val="Восстановить настоящее время"/>
+        </section>
+        <section name="togglecursor">
+          <attstr name="text" val="Hide / Show mouse cursor"/>
+          <attstr name="text-cat" val="Mostrar/amagar cursor"/>
+          <attstr name="text-spa" val="Mostrar/esconder cursor"/>
+          <attstr name="text-ru" val="Скрыть/Показать курсор мыши"/>
+        </section>
+      </section>
+    </section>
+    <section name="mirror">
+      <attstr name="text" val="Mirror"/>
+      <attstr name="text-cat" val="Retrovisor"/>
+      <attstr name="text-spa" val="Retrovisor"/>
+      <attstr name="text-ru" val="Зеркало"/>
+    </section>
+    <section name="osg">
+      <section name="toggle">
+        <section name="stats">
+          <attstr name="text" val="Toggle OSG Stats"/>
+          <attstr name="text-cat" val="Mostrar estadístiques de l'OSG"/>
+          <attstr name="text-spa" val="Mostrar estadísticas de OSG"/>
+          <attstr name="text-ru" val="Отображение статистики OSG"/>
+        </section>
+        <section name="laptimeWidget">
+          <attstr name="text" val="Toggle HUD laptimeWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD laptimeWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD laptimeWidget"/>
+          <attstr name="text-ru" val="Изм. видимость laptimeWidget"/>
+        </section>
+        <section name="carinfoWidget">
+          <attstr name="text" val="Toggle HUD carinfoWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD carinfoWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD carinfoWidget"/>
+          <attstr name="text-ru" val="Изм. видимость carinfoWidget"/>
+        </section>
+        <section name="boardWidget">
+          <attstr name="text" val="Toggle HUD boardWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD boardWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD boardWidget"/>
+          <attstr name="text-ru" val="Изм. видимость boardWidget"/>
+        </section>
+        <section name="driverinputWidget">
+          <attstr name="text" val="Toggle HUD driverinputWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD driverinputWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD driverinputWidget"/>
+          <attstr name="text-ru" val="Изм. видимость driverinputWidget"/>
+        </section>
+        <section name="deltaWidget">
+          <attstr name="text" val="Toggle HUD deltaWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD deltaWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD deltaWidget"/>
+          <attstr name="text-ru" val="Изм. видимость deltaWidget"/>
+        </section>
+        <section name="dashitemsWidget">
+          <attstr name="text" val="Toggle HUD dashitemsWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD dashitemsWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD dashitemsWidget"/>
+          <attstr name="text-ru" val="Изм. видимость dashitemsWidget"/>
+        </section>
+        <section name="raceinfoWidget">
+          <attstr name="text" val="Toggle HUD raceinfoWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD raceinfoWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD raceinfoWidget"/>
+          <attstr name="text-ru" val="Изм. видимость raceinfoWidget"/>
+        </section>
+        <section name="all">
+          <attstr name="text" val="Toggle HUD"/>
+          <attstr name="text-cat" val="Mostrar HUD"/>
+          <attstr name="text-spa" val="Mostrar HUD"/>
+          <attstr name="text-ru" val="Изм. видимость HUD"/>
+        </section>
+
+        <section name="textFPSWidget">
+          <attstr name="text" val="Toggle HUD textFPSWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD textFPSWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD textFPSWidget"/>
+          <attstr name="text-ru" val="Изм. видимость textFPSWidget"/>
+        </section>
+        <section name="tiresWidget">
+          <attstr name="text" val="Toggle HUD tiresWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD tiresWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD tiresWidget"/>
+          <attstr name="text-ru" val="Изм. видимость tiresWidget"/>
+        </section>
+        <section name="gforceWidget">
+          <attstr name="text" val="Toggle HUD gforceWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD gforceWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD gforceWidget"/>
+          <attstr name="text-ru" val="Изм. видимость gforceWidget"/>
+        </section>
+        <section name="graphFPSWidget">
+          <attstr name="text" val="Toggle HUD graphFPSWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD graphFPSWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD graphFPSWidget"/>
+          <attstr name="text-ru" val="Изм. видимость graphFPSWidget"/>
+        </section>
+        <section name="graphSpeedWidget">
+          <attstr name="text" val="Toggle HUD graphSpeedWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD graphSpeedWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD graphSpeedWidget"/>
+          <attstr name="text-ru" val="Изм. видимость graphSpeedWidget"/>
+        </section>
+        <section name="graphFFBWidget">
+          <attstr name="text" val="Toggle HUD graphFFBWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD graphFFBWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD graphFFBWidget"/>
+          <attstr name="text-ru" val="Изм. видимость graphFFBWidget"/>
+        </section>
+        <section name="graphInputsWidget">
+          <attstr name="text" val="Toggle HUD graphInputsWidget"/>
+          <attstr name="text-cat" val="Mostrar HUD graphInputsWidget"/>
+          <attstr name="text-spa" val="Mostrar HUD graphInputsWidget"/>
+          <attstr name="text-ru" val="Изм. видимость graphInputsWidget"/>
+        </section>
+        <section name="editmode">
+          <attstr name="text" val="Toggle HUD edit mode"/>
+          <attstr name="text-cat" val="Alternar edició HUD"/>
+          <attstr name="text-spa" val="Alternar edición HUD"/>
+          <attstr name="text-ru" val="Режим редактирования HUD"/>
+        </section>
+      </section>
+      <section name="moveseat">
+        <section name="up">
+          <attstr name="text" val="Move seat up"/>
+          <attstr name="text-cat" val="Aixecar seient"/>
+          <attstr name="text-spa" val="Alzar asiento"/>
+          <attstr name="text-ru" val="Поднять сиденье"/>
+        </section>
+        <section name="down">
+          <attstr name="text" val="Move seat down"/>
+          <attstr name="text-cat" val="Baixar seient"/>
+          <attstr name="text-spa" val="Bajar asiento"/>
+          <attstr name="text-ru" val="Опустить сиденье"/>
+        </section>
+        <section name="left">
+          <attstr name="text" val="Move seat left"/>
+          <attstr name="text-cat" val="Moure seient a l'esquerra"/>
+          <attstr name="text-spa" val="Mover asiento a la izquierda"/>
+          <attstr name="text-ru" val="Сиденье влево"/>
+        </section>
+        <section name="right">
+          <attstr name="text" val="Move seat right"/>
+          <attstr name="text-cat" val="Moure seient a la dreta"/>
+          <attstr name="text-spa" val="Mover asiento a la derecha"/>
+          <attstr name="text-ru" val="Сиденье вправо"/>
+        </section>
+        <section name="forward">
+          <attstr name="text" val="Move seat forward"/>
+          <attstr name="text-cat" val="Moure seient endavant"/>
+          <attstr name="text-spa" val="Mover asiento adelante"/>
+          <attstr name="text-ru" val="Сиденье вперед"/>
+        </section>
+        <section name="backward">
+          <attstr name="text" val="Move seat backward"/>
+          <attstr name="text-cat" val="Moure seient enrere"/>
+          <attstr name="text-spa" val="Mover asiento atrás"/>
+          <attstr name="text-ru" val="Сиденье назад"/>
+        </section>
+      </section>
+    </section>
+    <section name="splitscreen">
+      <section name="split">
+        <attstr name="text" val="Split Screen"/>
+        <attstr name="text-cat" val="Partir pantalla"/>
+        <attstr name="text-spa" val="Partir pantalla"/>
+        <attstr name="text-ru" val="Разделить экран"/>
+      </section>
+      <section name="unsplit">
+        <attstr name="text" val="Unsplit Screen"/>
+        <attstr name="text-cat" val="Unir pantalles"/>
+        <attstr name="text-spa" val="Unir pantallas"/>
+        <attstr name="text-ru" val="Отменить разделение"/>
+      </section>
+      <section name="arrange">
+        <attstr name="text" val="Split Screen Arrangement"/>
+        <attstr name="text-cat" val="Gestionar pantalla partida"/>
+        <attstr name="text-spa" val="Gestionar pantalla partida"/>
+        <attstr name="text-ru" val="Изменить раскладку экранов"/>
+      </section>
+      <section name="nextscreen">
+        <attstr name="text" val="Next (split) Screen"/>
+        <attstr name="text-cat" val="Següent pantalla (partida)"/>
+        <attstr name="text-spa" val="Siguiente pantalla (partida)"/>
+        <attstr name="text-ru" val="Следующий (разделенный) экран"/>
+      </section>
+    </section>
+    <section name="ssg">
+      <section name="arcadeboard">
+        <attstr name="text" val="Arcade Board"/>
+        <attstr name="text-cat" val="Taulell arcade"/>
+        <attstr name="text-spa" val="Tabla arcade"/>
+        <attstr name="text-ru" val="Аркадный интерфейс"/>
+      </section>
+      <section name="dashboard">
+        <attstr name="text" val="Dashboard"/>
+        <attstr name="text-cat" val="Panell"/>
+        <attstr name="text-spa" val="Panel"/>
+        <attstr name="text-ru" val="Панель управления"/>
+      </section>
+      <section name="debuginfo">
+        <attstr name="text" val="Debug Info"/>
+        <attstr name="text-cat" val="Informació de depuració"/>
+        <attstr name="text-spa" val="Información de depuración"/>
+        <attstr name="text-ru" val="Отладочная информация"/>
+      </section>
+      <section name="deltabestlap">
+        <attstr name="text" val="Delta Best Lap"/>
+        <attstr name="text-cat" val="Millor diferencial de volta"/>
+        <attstr name="text-spa" val="Mejor diferencial de vuelta"/>
+        <attstr name="text-ru" val="Отличие от лучшего круга"/>
+      </section>
+      <section name="driverboard">
+        <attstr name="text" val="Driver Board"/>
+        <attstr name="text-cat" val="Taulell de pilots"/>
+        <attstr name="text-spa" val="Tabla de pilotos"/>
+        <attstr name="text-ru" val="Панель пилота"/>
+      </section>
+      <section name="drivercounters">
+        <attstr name="text" val="Driver Counters"/>
+        <attstr name="text-cat" val="Comptadors de pilots"/>
+        <attstr name="text-spa" val="Contadores de pilotos"/>
+        <attstr name="text-ru" val="Панель приборов"/>
+      </section>
+      <section name="gcmdgraph">
+        <attstr name="text" val="G/Cmd Graph"/>
+        <attstr name="text-ru" val="График сил и сост. шин"/>
+      </section>
+      <section name="leadersboard">
+        <attstr name="text" val="Leaders Board"/>
+        <attstr name="text-cat" val="Taula de líders"/>
+        <attstr name="text-spa" val="Tabla de líderes"/>
+        <attstr name="text-ru" val="Таблица лидеров"/>
+      </section>
+    </section>
+    <section name="trackmaps">
+      <attstr name="text" val="Track Maps"/>
+      <attstr name="text-cat" val="Mapes de circuit"/>
+      <attstr name="text-spa" val="Mapas de circuito"/>
+      <attstr name="text-ru" val="Карты трассы"/>
+    </section>
+    <section name="views">
+      <section name="1stperson">
+        <attstr name="text" val="1st Person Views"/>
+        <attstr name="text-cat" val="Vista 1a persona"/>
+        <attstr name="text-spa" val="Vista 1ª persona"/>
+        <attstr name="text-ru" val="Виды от 1-го лица"/>
+      </section>
+      <section name="3rdperson">
+        <attstr name="text" val="3rd Person Views"/>
+        <attstr name="text-cat" val="Vista 3a persona"/>
+        <attstr name="text-spa" val="Vista 3ª persona"/>
+        <attstr name="text-ru" val="Виды от 3-го лица"/>
+      </section>
+      <section name="actioncamera">
+        <attstr name="text" val="Action Cam Views"/>
+        <attstr name="text-cat" val="Vista d'acció"/>
+        <attstr name="text-spa" val="Vista de acción"/>
+        <attstr name="text-ru" val="Экшн-камера"/>
+      </section>
+      <section name="allcircuit">
+        <attstr name="text" val="All Circuit Views"/>
+        <attstr name="text-cat" val="Vista de circuit"/>
+        <attstr name="text-spa" val="Vista de circuito"/>
+        <attstr name="text-ru" val="Камеры трассы"/>
+      </section>
+      <section name="helicopter">
+        <attstr name="text" val="Helicopter Views"/>
+        <attstr name="text-cat" val="Vista d'helicòpter"/>
+        <attstr name="text-spa" val="Vista de helicóptero"/>
+        <attstr name="text-ru" val="Вид с вертолета"/>
+      </section>
+      <section name="perspcar">
+        <attstr name="text" val="Persp Car View"/>
+        <attstr name="text-cat" val="Vista persp. cotxe"/>
+        <attstr name="text-spa" val="Vista persp. coche"/>
+        <attstr name="text-ru" val="Перспективная камера"/>
+      </section>
+      <section name="sidecar">
+        <attstr name="text" val="Side Car Views"/>
+        <attstr name="text-cat" val="Vista lateral cotxe"/>
+        <attstr name="text-spa" val="Vista lateral coche"/>
+        <attstr name="text-ru" val="Камеры вокруг авто"/>
+      </section>
+      <section name="tvcamera">
+        <attstr name="text" val="TV Camera Views"/>
+        <attstr name="text-cat" val="Vista de TV"/>
+        <attstr name="text-spa" val="Vista de TV"/>
+        <attstr name="text-ru" val="ТВ-камера"/>
+      </section>
+      <section name="tvdirector">
+        <attstr name="text" val="TV Director View"/>
+        <attstr name="text-cat" val="Vista director TV"/>
+        <attstr name="text-spa" val="Vista director TV"/>
+        <attstr name="text-ru" val="Камера ТВ-режиссера"/>
+      </section>
+      <section name="upcar">
+        <attstr name="text" val="Up Car View"/>
+        <attstr name="text-cat" val="Vista damunt cotxe"/>
+        <attstr name="text-spa" val="Vista encima coche"/>
+        <attstr name="text-ru" val="Вид сверху"/>
+      </section>
+    </section>
+    <section name="zoom">
+      <section name="default">
+        <attstr name="text" val="Zoom Default"/>
+        <attstr name="text-cat" val="Zoom per defecte"/>
+        <attstr name="text-spa" val="Zoom por defecto"/>
+        <attstr name="text-ru" val="Приближение по умолчанию"/>
+      </section>
+      <section name="in">
+        <attstr name="text" val="Zoom In"/>
+        <attstr name="text-cat" val="Augmentar zoom"/>
+        <attstr name="text-spa" val="Aumentar zoom"/>
+        <attstr name="text-ru" val="Приблизить"/>
+      </section>
+      <section name="min">
+        <attstr name="text" val="Zoom Minimum"/>
+        <attstr name="text-cat" val="Zoom al mínim"/>
+        <attstr name="text-spa" val="Zoom al mínimo"/>
+        <attstr name="text-ru" val="Мин. приближение"/>
+      </section>
+      <section name="max">
+        <attstr name="text" val="Zoom Maximum"/>
+        <attstr name="text-cat" val="Zoom al màxim"/>
+        <attstr name="text-spa" val="Zoom al máximo"/>
+        <attstr name="text-ru" val="Макс. приближение"/>
+      </section>
+      <section name="out">
+        <attstr name="text" val="Zoom Out"/>
+        <attstr name="text-cat" val="Reduir zoom"/>
+        <attstr name="text-spa" val="Reducir zoom"/>
+        <attstr name="text-ru" val="Отдалить"/>
+      </section>
+    </section>
+  </section>
+</params>

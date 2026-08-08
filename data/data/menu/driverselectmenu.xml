@@ -52,6 +52,42 @@
       <attstr name="text-cat" val="CANDIDATS (%d)"/>
       <attstr name="text-ru" val="КАНДИДАТЫ (%d)"/>
     </section>
+    <section name="movedown">
+      <attstr name="text" val="Move down"/>
+      <attstr name="text-cat" val="Moure avall"/>
+      <attstr name="text-spa" val="Mover abajo"/>
+      <attstr name="text-ru" val="Переместить ниже"/>
+    </section>
+    <section name="moveup">
+      <attstr name="text" val="Move up"/>
+      <attstr name="text-cat" val="Moure amunt"/>
+      <attstr name="text-spa" val="Mover arriba"/>
+      <attstr name="text-ru" val="Переместить выше"/>
+    </section>
+    <section name="nextmenu">
+      <attstr name="text" val="Next menu"/>
+      <attstr name="text-cat" val="Menú següent"/>
+      <attstr name="text-spa" val="Siguiente menú"/>
+      <attstr name="text-ru" val="Следующее меню"/>
+    </section>
+    <section name="prevmenu">
+      <attstr name="text" val="Previous menu"/>
+      <attstr name="text-cat" val="Anterior menú"/>
+      <attstr name="text-spa" val="Menú anterior"/>
+      <attstr name="text-ru" val="Предыдущее меню"/>
+    </section>
+    <section name="setfocus">
+      <attstr name="text" val="Set focus"/>
+      <attstr name="text-cat" val="Assignar focus"/>
+      <attstr name="text-spa" val="Asignar foco"/>
+      <attstr name="text-ru" val="Установить фокус"/>
+    </section>
+    <section name="toggleselect">
+      <attstr name="text" val="Select/Deselect"/>
+      <attstr name="text-cat" val="Alternar selecció"/>
+      <attstr name="text-spa" val="Alternar selección"/>
+      <attstr name="text-ru" val="Выбрать/отменить выбор"/>
+    </section>
   </section>
   <section name="dynamic controls">
     <!-- Labels -->
