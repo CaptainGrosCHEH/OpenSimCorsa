@@ -1,0 +1,50 @@
+#! /bin/bash
+
+set -e
+
+driver="$(basename $(pwd))"
+
+gen()
+{
+	local dir="$1"
+
+	(cd "$dir" && : > CMakeLists.txt)
+
+	if (cd "$dir" && ls *.xml > /dev/null 2>&1)
+	then
+		(cd "$dir" &&
+	cat > CMakeLists.txt <<EOF
+install(FILES
+$(ls *.xml *.dat 2> /dev/null)
+	DESTINATION \${datadir}/drivers/$driver/$1
+)
+EOF
+		)
+	fi
+
+	for dd in qualif race
+	do
+		if test -d "$dir/$dd"
+		then
+			(cd "$dir" &&
+		cat >> CMakeLists.txt <<EOF
+add_subdirectory($dd)
+EOF
+			)
+			gen "$dir/$dd"
+		fi
+	done
+}
+
+gen ""
+
+for d in *
+do
+	if test -d "$d"
+	then
+		cat >> CMakeLists.txt <<EOF
+add_subdirectory($d)
+EOF
+		gen "$d"
+	fi
+done
