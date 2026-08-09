@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="mpa12-deckard">
+<params name="mpa12-spirit">
 	<section name="Front Wing">
 		<attnum name="angle" unit="deg" val="5"/>
 	</section>
