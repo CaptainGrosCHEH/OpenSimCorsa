@@ -55,18 +55,11 @@
       <attnum name="bg image padding right" val="2"/>
     </section>
     <section name="Nation">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="5"/>
-      <attnum name="x" val="290"/>
-      <attnum name="width" val="50"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
-      <attnum name="bg image padding top" val="1"/>
-      <attnum name="bg image padding bottom" val="2"/>
-      <attnum name="bg image padding left" val="10"/>
-      <attnum name="bg image padding right" val="2"/>
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="300"/>
+      <attnum name="width" val="20"/>
+      <attnum name="height" val="15"/>
+      <attstr name="image" val="data/img/flags/4x3png/gb.png"/>
     </section>
     <section name="DriverType">
       <attstr name="type" val="label"/>
@@ -214,6 +207,8 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Results"/>
+      <attstr name="text-cat" val="Resultats"/>
+      <attstr name="text-spa" val="Resultados"/>
       <attstr name="text-ru" val="Результаты"/>
       <attnum name="x" val="300"/>
       <attnum name="y" val="430"/>
@@ -231,8 +226,12 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
+      <attstr name="text-cat" val="Pos."/>
+      <attstr name="text-spa" val="Pos."/>
       <attstr name="text-ru" val="Поз."/>
       <attstr name="tip" val="Rank of the competitor"/>
+      <attstr name="tip-cat" val="Posició del/la competidor/a"/>
+      <attstr name="tip-spa" val="Posición del/la competidor/a"/>
       <attstr name="tip-ru" val="Позиция участника"/>
       <attnum name="x" val="60"/>
       <attnum name="y" val="340"/>
@@ -248,8 +247,12 @@
     <section name="5">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
+      <attstr name="text-cat" val="Pilot"/>
+      <attstr name="text-spa" val="Piloto"/>
       <attstr name="text-ru" val="Пилот"/>
       <attstr name="tip" val="Name of the competitor"/>
+      <attstr name="tip-cat" val="Nom del/la competidor/a"/>
+      <attstr name="tip-spa" val="Nombre del/la competidor/a"/>
       <attstr name="tip-ru" val="Имя пилота"/>
       <attnum name="x" val="115"/>
       <attnum name="y" val="340"/>
@@ -265,8 +268,12 @@
     <section name="6">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Nation"/>
+      <attstr name="text-cat" val="Nac."/>
+      <attstr name="text-spa" val="Nac."/>
       <attstr name="text-ru" val="Страна"/>
       <attstr name="tip" val="Nationality of the competitor"/>
+      <attstr name="tip-cat" val="Nacionalitat del/la competidor/a"/>
+      <attstr name="tip-spa" val="Nacionalidad del/la competidor/a"/>
       <attstr name="tip-ru" val="Страна участника"/>
       <attnum name="x" val="290"/>
       <attnum name="y" val="340"/>
@@ -282,8 +289,12 @@
     <section name="7">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Type"/>
+      <attstr name="text-cat" val="Tipus"/>
+      <attstr name="text-spa" val="Tipo"/>
       <attstr name="text-ru" val="Тип"/>
       <attstr name="tip" val="Type of driver"/>
+      <attstr name="tip-cat" val="Tipus de pilot"/>
+      <attstr name="tip-spa" val="Tipo de piloto"/>
       <attstr name="tip-ru" val="Тип пилота"/>
       <attnum name="x" val="360"/>
       <attnum name="y" val="340"/>
@@ -299,8 +310,12 @@
     <section name="8">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Car"/>
+      <attstr name="text-cat" val="Cotxe"/>
+      <attstr name="text-spa" val="Coche"/>
       <attstr name="text-ru" val="Автомобиль"/>
       <attstr name="tip" val="Car model"/>
+      <attstr name="tip-cat" val="Model de cotxe"/>
+      <attstr name="tip-spa" val="Modelo de coche"/>
       <attstr name="tip-ru" val="Модель авто"/>
       <attnum name="x" val="425"/>
       <attnum name="y" val="340"/>
@@ -316,8 +331,12 @@
     <section name="9">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Time"/>
+      <attstr name="text-cat" val="Temps"/>
+      <attstr name="text-spa" val="Tiempo"/>
       <attstr name="text-ru" val="Время"/>
       <attstr name="tip" val="Best lap time"/>
+      <attstr name="tip-cat" val="Temps de la millor volta"/>
+      <attstr name="tip-spa" val="Tiempo de vuelta rápida"/>
       <attstr name="tip-ru" val="Лучшее время круга"/>
       <attnum name="x" val="535"/>
       <attnum name="y" val="340"/>

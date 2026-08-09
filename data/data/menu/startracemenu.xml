@@ -217,7 +217,7 @@
     <section name="2">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Starting grid"/>
-      <attstr name="text-spa" val="Red de inicio"/>
+      <attstr name="text-spa" val="Parrilla de salida"/>
       <attstr name="text-cat" val="Graella de sortida"/>
       <attstr name="text-ru" val="Стартовая решетка"/>
       <attnum name="x" val="300"/>
@@ -236,10 +236,12 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Rk"/>
+      <attstr name="text-cat" val="Pos."/>
+      <attstr name="text-spa" val="Pos."/>
       <attstr name="text-ru" val="Поз."/>
       <attstr name="tip" val="Rank of the competitor"/>
-      <attstr name="tip-spa" val="Rank del competidor"/>
-      <attstr name="tip-cat" val="Rang del competidor"/>
+      <attstr name="tip-spa" val="Posició del/la competidor/a"/>
+      <attstr name="tip-cat" val="Posició del/la competidor/a"/>
       <attstr name="tip-ru" val="Позиция участника"/>
       <attnum name="x" val="10"/>
       <attnum name="y" val="340"/>
@@ -255,10 +257,12 @@
     <section name="4">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Driver"/>
+      <attstr name="text-cat" val="Competidor/a"/>
+      <attstr name="text-spa" val="Competidor/a"/>
       <attstr name="text-ru" val="Пилот"/>
       <attstr name="tip" val="Name of the competitor"/>
-      <attstr name="tip-spa" val="Nombre del competidor"/>
-      <attstr name="tip-cat" val="Nom del competidor"/>
+      <attstr name="tip-spa" val="Nombre del/la competidor/a"/>
+      <attstr name="tip-cat" val="Nom del/la competidor/a"/>
       <attstr name="tip-ru" val="Имя участника"/>
       <attnum name="x" val="70"/>
       <attnum name="y" val="340"/>
