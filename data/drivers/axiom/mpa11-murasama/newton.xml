@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="11GPA-murasama">
+<params name="mpa11-murasama">
   	<section name="Front Wing">
     	<attnum name="angle" unit="deg" min="1" max="16" val="9.0"/>
   	</section>

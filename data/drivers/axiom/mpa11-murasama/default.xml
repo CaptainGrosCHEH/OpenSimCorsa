@@ -14,7 +14,7 @@
 
 <!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
 
-<params name="11gpa-murasama">
+<params name="mpa11-murasama">
 	<section name="Brake System">
 		<attnum name="front-rear brake repartition" min="0.2" max="0.8" val="0.59"/>
 		<attnum name="max pressure" unit="kPa" min="5000" max="65000" val="45000"/>
