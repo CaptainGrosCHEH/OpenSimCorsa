@@ -55,18 +55,11 @@
       <attnum name="bg image padding right" val="2"/>
     </section>
     <section name="Nation">
-      <attstr name="type" val="label"/>
-      <attnum name="max len" val="5"/>
-      <attnum name="x" val="290"/>
-      <attnum name="width" val="50"/>
-      <attstr name="h align" val="left"/>
-      <attstr name="color" val="0xFFFFFFFF"/>
-      <attstr name="font" val="small_t"/>
-      <attstr name="bg image" val="data/img/bg-button-big-normal.png"/>
-      <attnum name="bg image padding top" val="1"/>
-      <attnum name="bg image padding bottom" val="2"/>
-      <attnum name="bg image padding left" val="10"/>
-      <attnum name="bg image padding right" val="2"/>
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="300"/>
+      <attnum name="width" val="20"/>
+      <attnum name="height" val="15"/>
+      <attstr name="image" val="data/img/flags/4x3png/gb.png"/>
     </section>
     <section name="DriverType">
       <attstr name="type" val="label"/>
