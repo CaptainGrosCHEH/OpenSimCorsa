@@ -188,67 +188,39 @@
     <section name="outlineimage">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="40"/>
-      <attnum name="y" val="114"/>
+      <attnum name="y" val="148"/>
       <attnum name="width" val="192"/>
       <attnum name="height" val="192"/>
       <attstr name="image" val="data/img/notrackoutline.png"/>
     </section>
     <!-- Next and Back buttons -->
     <section name="backbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Back"/>
-      <attstr name="text-fra" val="Retour"/>
-      <attstr name="text-spa" val="Atrás"/>
-      <attstr name="text-cat" val="Tornar"/>
-      <attstr name="text-ru" val="Назад"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Cancel changes and get back to the race type choice menu"/>
       <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de tipo de carrera"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de tipus de cursa"/>
       <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору типа трассы"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="450"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-back-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-back.png"/>
+      <attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
     </section>
     <section name="nextbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Next"/>
-      <attstr name="text-fra" val="Suivant"/>
-      <attstr name="text-spa" val="Siguiente"/>
-      <attstr name="text-cat" val="Següent"/>
-      <attstr name="text-ru" val="Далее"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Apply changes and jump to the competitors selection menu"/>
       <attstr name="tip-spa" val="Aplicar cambios y saltar al menú de selección de competidores"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i continueu al menú de selecció de competidors"/>
       <attstr name="tip-ru" val="Применить изменения и перейти к выбору участников"/>
-      <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-next-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-next.png"/>
+      <attstr name="pushed image" val="data/img/icon-next-pushed.png"/>
     </section>
   </section>
   <section name="static controls">

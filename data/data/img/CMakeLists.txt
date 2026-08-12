@@ -81,7 +81,14 @@ install(FILES
     head-trackselect.png
     head-welcome.png
     icon-apply.png
+    icon-back-focused.png
+    icon-back.png
+    icon-back-pushed.png
     icon-cancel.png
+    icon-cancel-menu-disabled.png
+    icon-cancel-menu-focused.png
+    icon-cancel-menu.png
+    icon-cancel-menu-pushed.png
     icon-controls-disabled.png
     icon-controls-focused.png
     icon-controls.png
@@ -90,6 +97,9 @@ install(FILES
     icon-copy-focused.png
     icon-copy.png
     icon-copy-pushed.png
+    icon-close-dialog-focused.png
+    icon-close-dialog.png
+    icon-close-dialog-pushed.png
     icon-deleteall-disabled.png
     icon-deleteall-focused.png
     icon-deleteall.png
@@ -98,6 +108,14 @@ install(FILES
     icon-delete-focused.png
     icon-delete.png
     icon-delete-pushed.png
+    icon-driver-delete-disabled.png
+    icon-driver-delete-focused.png
+    icon-driver-delete.png
+    icon-driver-delete-pushed.png
+    icon-driver-generate-disabled.png
+    icon-driver-generate-focused.png
+    icon-driver-generate.png
+    icon-driver-generate-pushed.png
     icon-info-disabled.png
     icon-info-focused.png
     icon-info.png
@@ -118,15 +136,32 @@ install(FILES
     icon-new-focused.png
     icon-new.png
     icon-new-pushed.png
+    icon-next-disabled.png
+    icon-next-focused.png
+    icon-next.png
+    icon-next-pushed.png
     icon-ok.png
     icon-position-disabled.png
     icon-position-focused.png
     icon-position.png
     icon-position-pushed.png
+    icon-prev-disabled.png
+    icon-prev-focused.png
+    icon-prev.png
+    icon-prev-pushed.png
+    icon-race-start-focused.png
+    icon-race-start.png
+    icon-race-start-pushed.png
     icon-remove-disabled.png
     icon-remove-focused.png
     icon-remove.png
     icon-remove-pushed.png
+    icon-reset-focused.png
+    icon-reset.png
+    icon-reset-pushed.png
+    icon-settings-focused.png
+    icon-settings.png
+    icon-settings-pushed.png
     icon-set-disabled.png
     icon-set-focused.png
     icon-set.png
@@ -135,6 +170,9 @@ install(FILES
     icon-shuffle-focused.png
     icon-shuffle.png
     icon-shuffle-pushed.png
+    icon-wrench-focused.png
+    icon-wrench.png
+    icon-wrench-pushed.png
     label-background.png
     label-bg.png
     menuui.svg

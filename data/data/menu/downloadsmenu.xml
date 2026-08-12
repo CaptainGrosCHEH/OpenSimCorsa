@@ -204,62 +204,34 @@
 			<attstr name="color" val="0xFFFFFF"/>
 		</section>
 		<section name="back">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Back"/>
-			<attstr name="text-fra" val="Retour"/>
-			<attstr name="text-spa" val="Atrás"/>
-			<attstr name="text-cat" val="Tornar"/>
-			<attstr name="text-ru" val="Назад"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Back to main menu"/>
 			<attstr name="tip-fra" val="Retour au menu principal"/>
 			<attstr name="tip-spa" val="Volver al menú principal"/>
 			<attstr name="tip-cat" val="Torneu al menú principal"/>
 			<attstr name="tip-ru" val="Вернуться в главное меню"/>
-			<attstr name="h align" val="left"/>
 			<attnum name="x" val="50"/>
 			<attnum name="y" val="45"/>
-			<attnum name="width" val="65"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-10"/>
-			<attnum name="image y" val="0"/>
-			<attnum name="image width" val="80"/>
-			<attnum name="image height" val="25"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="37"/>
+			<attnum name="height" val="25"/>
+			<attstr name="focused image" val="data/img/icon-back-focused.png"/>
+			<attstr name="enabled image" val="data/img/icon-back.png"/>
+			<attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
 		</section>
 		<section name="config">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Configure"/>
-			<attstr name="text-fra" val="Configurer"/>
-			<attstr name="text-spa" val="Configurar"/>
-			<attstr name="text-cat" val="Configurar"/>
-			<attstr name="text-ru" val="Настроить"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Configure repositories"/>
 			<attstr name="tip-fra" val="Configurer les dépôts"/>
 			<attstr name="tip-spa" val="Configurar repositorios"/>
 			<attstr name="tip-cat" val="Configureu els repositoris"/>
 			<attstr name="tip-ru" val="Настроить репозитории"/>
-			<attstr name="h align" val="left"/>
-			<attnum name="x" val="130"/>
+			<attnum name="x" val="88"/>
 			<attnum name="y" val="45"/>
-			<attnum name="width" val="80"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-5"/>
-			<attnum name="image y" val="0"/>
-			<attnum name="image width" val="100"/>
-			<attnum name="image height" val="25"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="37"/>
+			<attnum name="height" val="25"/>
+			<attstr name="focused image" val="data/img/icon-settings-focused.png"/>
+			<attstr name="enabled image" val="data/img/icon-settings.png"/>
+			<attstr name="pushed image" val="data/img/icon-settings.png"/>
 		</section>
 		<section name="download all">
 			<attstr name="type" val="text button"/>

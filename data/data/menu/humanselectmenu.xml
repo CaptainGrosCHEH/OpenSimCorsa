@@ -160,88 +160,46 @@
 			<attstr name="pushed image" val="data/img/icon-delete-pushed.png"/>
 		</section>
 		<section name="cfg">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Configure"/>
-			<attstr name="text-fra" val="Configurer"/>
-			<attstr name="text-cat" val="Configurar"/>
-			<attstr name="text-spa" val="Configurar"/>
-			<attstr name="text-ru" val="Настроить"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Configure human players and their controls"/>
 			<attstr name="tip-ru" val="Настроить игроков и их управление"/>
 			<attstr name="tip-cat" val="Configureu els jugadors humans i els seus controls"/>
 			<attstr name="tip-spa" val="Configura los jugadores humanos y sus controles"/>
-			<attstr name="h align" val="center"/>
-			<attnum name="x" val="250"/>
+			<attnum name="x" val="295"/>
 			<attnum name="y" val="45"/>
-			<attnum name="width" val="110"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="0"/>
-			<attnum name="image y" val="0"/>
-			<attnum name="image width" val="110"/>
-			<attnum name="image height" val="25"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="focused image" val="data/img/icon-settings-focused.png"/>
+			<attstr name="enabled image" val="data/img/icon-settings.png"/>
+			<attstr name="pushed image" val="data/img/icon-settings-pushed.png"/>
 		</section>
 		<section name="apply">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Next"/>
-			<attstr name="text-fra" val="Suivant"/>
-			<attstr name="text-cat" val="Següent"/>
-			<attstr name="text-spa" val="Siguiente"/>
-			<attstr name="text-ru" val="Далее"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Proceed to the next player configuration page"/>
 			<attstr name="tip-ru" val="Перейти к следующей странице настройки игрока"/>
 			<attstr name="tip-cat" val="Procediu a la següent pàgina de configuració de jugadors"/>
 			<attstr name="tip-spa" val="Procede a la siguiente página de configuración de jugadores"/>
-			<attstr name="h align" val="center"/>
-			<attnum name="x" val="375"/>
+			<attnum name="x" val="345"/>
 			<attnum name="y" val="45"/>
-			<attnum name="width" val="110"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="0"/>
-			<attnum name="image y" val="0"/>
-			<attnum name="image width" val="110"/>
-			<attnum name="image height" val="25"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="focused image" val="data/img/icon-next-focused.png"/>
+			<attstr name="enabled image" val="data/img/icon-next.png"/>
+			<attstr name="pushed image" val="data/img/icon-next-pushed.png"/>
 		</section>
 		<section name="back">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Back"/>
-			<attstr name="text-fra" val="Retour"/>
-			<attstr name="text-cat" val="Tornar"/>
-			<attstr name="text-spa" val="Volver"/>
-			<attstr name="text-ru" val="Назад"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Go back to previous menu"/>
 			<attstr name="tip-ru" val="Вернуться в предыдущее меню"/>
 			<attstr name="tip-cat" val="Torneu al menú anterior"/>
 			<attstr name="tip-spa" val="Volver al menú anterior"/>
-			<attstr name="h align" val="center"/>
-			<attnum name="x" val="125"/>
+			<attnum name="x" val="245"/>
 			<attnum name="y" val="45"/>
-			<attnum name="width" val="110"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="0"/>
-			<attnum name="image y" val="0"/>
-			<attnum name="image width" val="110"/>
-			<attnum name="image height" val="25"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="focused image" val="data/img/icon-back-focused.png"/>
+			<attstr name="enabled image" val="data/img/icon-back.png"/>
+			<attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
 		</section>
 		<section name="bg">
 			<attstr name="type" val="static image"/>

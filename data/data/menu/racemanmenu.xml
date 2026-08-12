@@ -216,42 +216,22 @@
       <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
     </section>
     <section name="BackButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Back"/>
-      <attstr name="text-fra" val="Retour"/>
-      <attstr name="text-spa" val="Atrás"/>
-      <attstr name="text-cat" val="Tornar"/>
-      <attstr name="text-ru" val="Назад"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Return to Racing Mode menu"/>
       <attstr name="tip-fra" val="Retour au menu de sélection du mode de course"/>
       <attstr name="tip-spa" val="Volver al menú de selección de modo de carrera"/>
       <attstr name="tip-cat" val="Torneu al menú de selecció de mode de cursa"/>
       <attstr name="tip-ru" val="Вернуться в меню выбора режима гонки"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="450"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-back-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-back.png"/>
+      <attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
     </section>
     <section name="StartNewRaceButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Start"/>
-      <attstr name="text-fra" val="Démarrer"/>
-      <attstr name="text-spa" val="Comenzar"/>
-      <attstr name="text-cat" val="Començar"/>
-      <attstr name="text-ru" val="Начать"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Start a brand new race"/>
       <attstr name="tip-fra" val="Initialiser une nouvelle course"/>
       <attstr name="tip-spa" val="Iniciar una nueva carrera"/>
@@ -259,23 +239,16 @@
       <attstr name="tip-ru" val="Начать новую гонку"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-race-start-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-race-start.png"/>
+      <attstr name="pushed image" val="data/img/icon-race-start-pushed.png"/>
     </section>
     <section name="TrackOutlineImage">
       <attstr name="type" val="static image"/>
       <attnum name="x" val="40"/>
-      <attnum name="y" val="114"/>
+      <attnum name="y" val="148"/>
       <attnum name="width" val="192"/>
       <attnum name="height" val="192"/>
       <attstr name="image" val="data/img/notrackoutline.png"/>

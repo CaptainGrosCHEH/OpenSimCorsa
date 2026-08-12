@@ -98,7 +98,7 @@
       <attstr name="text-fra" val="Personnalisée"/>
       <attstr name="text-spa" val="Personalizado"/>
       <attstr name="text-cat" val="Configurat per l'usuari"/>
-      <attstr name="text-ru" val="Настройки пользователя"/>
+      <attstr name="text-ru" val="Настр. пользователя"/>
     </section>
     <section name="real">
       <attstr name="text" val="Real-time"/>
@@ -400,7 +400,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="5"/>
+      <attnum name="bg image padding top" val="7"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="6"/>
       <attnum name="bg image padding right" val="-35"/>
@@ -457,7 +457,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="5"/>
+      <attnum name="bg image padding top" val="7"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="6"/>
       <attnum name="bg image padding right" val="-35"/>
@@ -514,7 +514,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="5"/>
+      <attnum name="bg image padding top" val="7"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="6"/>
       <attnum name="bg image padding right" val="-35"/>
@@ -571,7 +571,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="5"/>
+      <attnum name="bg image padding top" val="7"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="6"/>
       <attnum name="bg image padding right" val="-35"/>
@@ -628,7 +628,7 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="5"/>
+      <attnum name="bg image padding top" val="7"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="6"/>
       <attnum name="bg image padding right" val="-35"/>
@@ -684,67 +684,40 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
       <attstr name="bg image" val="data/img/label-background.png"/>
-      <attnum name="bg image padding top" val="5"/>
+      <attnum name="bg image padding top" val="7"/>
       <attnum name="bg image padding bottom" val="4"/>
       <attnum name="bg image padding left" val="6"/>
       <attnum name="bg image padding right" val="-35"/>
     </section>
     <!-- Back button -->
     <section name="backbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Back"/>
-      <attstr name="text-fra" val="Retour"/>
-      <attstr name="text-spa" val="Atrás"/>
-      <attstr name="text-cat" val="Tornar"/>
-      <attstr name="text-ru" val="Назад"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Cancel changes and get back to the competitors selection menu"/>
       <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de competidores"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de competidors"/>
       <attstr name="tip-ru" val="Отменить изменения и вернуться в меню выбора участников"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="450"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="120"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xa6a6a6"/>
-      <attstr name="pushed color" val="0xa6a6a6"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-back-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-back.png"/>
+      <attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
     </section>
     <!-- Next button -->
     <section name="nextbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Next"/>
-      <attstr name="text-spa" val="Siguiente"/>
-      <attstr name="text-cat" val="Següent"/>
-      <attstr name="text-ru" val="Далее"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Apply changes and prepare for the race"/>
       <attstr name="tip-spa" val="Aplicar cambios y prepararse para la carrera"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i prepareu-vos per a la cursa"/>
       <attstr name="tip-ru" val="Применить изменения и готовиться к гонке"/>
-      <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="120"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xa6a6a6"/>
-      <attstr name="pushed color" val="0xa6a6a6"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-next-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-next.png"/>
+      <attstr name="pushed image" val="data/img/icon-next-pushed.png"/>
     </section>
   </section>
   <section name="static controls">

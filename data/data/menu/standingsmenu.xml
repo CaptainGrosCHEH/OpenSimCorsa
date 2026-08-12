@@ -120,27 +120,18 @@
       <attstr name="pushed image" val="data/img/arrow-up-pushed.png"/>
     </section>
     <section name="ContinueButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Continue"/>
-      <attstr name="text-ru" val="Далее"/>
-      <attstr name="tip" val="Go on with next event, if any"/>
-      <attstr name="tip-ru" val="Перейти к следующему событию, при наличии"/>
-      <attstr name="h align" val="left"/>
+      <attstr name="type" val="image button"/>
+      <attstr name="tip" val="Go on with next session of this event, if any"/>
+      <attstr name="tip-spa" val="Continúa con la próxima sesión de este evento"/>
+      <attstr name="tip-cat" val="Continuar amb la següent sessió"/>
+      <attstr name="tip-ru" val="Перейти к следующей сессии события, при наличии"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-next-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-next.png"/>
+      <attstr name="pushed image" val="data/img/icon-next-pushed.png"/>
     </section>
     <section name="SaveButton">
       <attstr name="type" val="text button"/>

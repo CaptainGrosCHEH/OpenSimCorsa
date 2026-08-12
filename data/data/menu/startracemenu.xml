@@ -150,31 +150,18 @@
       <attstr name="pushed image" val="data/img/arrow-up-pushed.png"/>
     </section>
     <section name="StartButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Continue"/>
-      <attstr name="text-spa" val="Continuar"/>
-      <attstr name="text-cat" val="Continuar"/>
-      <attstr name="text-ru" val="Далее"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Start the race session"/>
       <attstr name="tip-spa" val="Iniciar la sesión"/>
       <attstr name="tip-cat" val="Comenceu la sessió"/>
       <attstr name="tip-ru" val="Начать гоночную сессию"/>
-      <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-next-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-next.png"/>
+      <attstr name="pushed image" val="data/img/icon-next-pushed.png"/>
     </section>
     <section name="AbandonButton">
       <attstr name="type" val="text button"/>
@@ -188,7 +175,7 @@
       <attstr name="tip-cat" val="Abandoneu l'event i marxeu del mode de cursa ; podeu continuar si el vau salvar (auto. per a mode Carrera)"/>
       <attstr name="tip-ru" val="Покинуть событие и выйти из режима гонки; продолжить можно при наличии сохранения (автосохр. для карьеры)"/>
       <attstr name="h align" val="left"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="90"/>
       <attnum name="y" val="44"/>
       <attnum name="width" val="80"/>
       <attstr name="font" val="medium"/>
