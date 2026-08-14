@@ -89,6 +89,15 @@
 		<attnum name="tire wear per meter" val="0.0001"/>
 		<attnum name="max fuel" val="40"/>
 
+		<attnum name="mu scale" val="0.96"/>
+		<attnum name="mu scale cold" val="1.02"/>
+		<attnum name="mu scale rain1" val="0.92"/>
+		<attnum name="mu scale cold rain1" val="1.01"/>
+		<attnum name="mu scale rain2" val="0.90"/>
+		<attnum name="mu scale cold rain2" val="0.97"/>
+		<attnum name="mu scale rain3" val="0.90"/>
+		<attnum name="mu scale cold rain3" val="0.97"/>
+
 		<attnum name="pitdamage" val="3500"/>
 		<attnum name="pitentrymargin" val="100.0"/>
 		<attnum name="pitentryspeed" val="50.0"/>
