@@ -241,93 +241,51 @@
     </section>
     <!-- Car Setup button -->
     <section name="CarSetupButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Setup"/>
-      <attstr name="text-fra" val="Configurer"/>
-      <attstr name="text-spa" val="Configurar"/>
-      <attstr name="text-cat" val="Ajustos"/>
-      <attstr name="text-ru" val="Настройки"/>
-      <attstr name="tip" val="Car setup"/>
-      <attstr name="tip-fra" val="Configuration du véhicule"/>
-      <attstr name="tip-spa" val="Configuración del coche"/>
-      <attstr name="tip-cat" val="Configuració del vehicle"/>
-      <attstr name="tip-ru" val="Настройки автомобиля"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="300"/>
-      <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
-    </section>
-    <!-- Cancel button -->
-    <section name="CancelButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Cancel"/>
-      <attstr name="text-fra" val="Annuler"/>
-      <attstr name="text-spa" val="Cancelar"/>
-      <attstr name="text-cat" val="Cancel·lar"/>
-      <attstr name="text-ru" val="Отменить"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Cancel changes"/>
       <attstr name="tip-fra" val="Annuler les changements"/>
       <attstr name="tip-spa" val="Cancela los cambios"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
-      <attstr name="h align" val="left"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-wrench-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-wrench.png"/>
+      <attstr name="pushed image" val="data/img/icon-wrench-pushed.png"/>
+    </section>
+    <!-- Cancel button -->
+    <section name="CancelButton">
+      <attstr name="type" val="image button"/>
+      <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-fra" val="Annuler les changements"/>
+      <attstr name="tip-spa" val="Cancela los cambios"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis"/>
+      <attstr name="tip-ru" val="Отменить изменения"/>
+      <attnum name="x" val="450"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-cancel-menu-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-cancel-menu.png"/>
+      <attstr name="pushed image" val="data/img/icon-cancel-menu-pushed.png"/>
     </section>
     <!-- Accept button -->
     <section name="AcceptButton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Apply"/>
-      <attstr name="text-fra" val="Appliquer"/>
-      <attstr name="text-spa" val="Aplicar"/>
-      <attstr name="text-cat" val="Aplicar"/>
-      <attstr name="text-ru" val="Применить"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Accept and save changes"/>
       <attstr name="tip-fra" val="Accepter et sauvegarder les changements"/>
       <attstr name="tip-spa" val="Aceptar y guardar cambios"/>
       <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
       <attstr name="tip-ru" val="Принять и сохранить изменения"/>
-      <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-next-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-next.png"/>
+      <attstr name="pushed image" val="data/img/icon-next-pushed.png"/>
     </section>
   </section>
   <section name="static controls">

@@ -290,58 +290,34 @@
         </section>
       </section>
       <section name="close">
-        <attstr name="type" val="text button"/>
-        <attstr name="show box" val="no"/>
-        <attstr name="text" val="Close"/>
-        <attstr name="text-spa" val="Cerrar"/>
-        <attstr name="text-cat" val="Tancar"/>
-        <attstr name="text-ru" val="Закрыть"/>
+        <attstr name="type" val="image button"/>
         <attstr name="tip" val="Close and start the race"/>
         <attstr name="tip-spa" val="Cerrar y comenzar la carrera"/>
         <attstr name="tip-cat" val="Tanqueu i comenceu la cursa"/>
         <attstr name="tip-ru" val="Закрыть и начать гонку"/>
-        <attstr name="h align" val="left"/>
-        <attnum name="x" val="345"/>
-        <attnum name="y" val="140"/>
-        <attnum name="width" val="100"/>
-        <attstr name="font" val="large"/>
-        <attstr name="color" val="0xFFFFFF"/>
-        <attstr name="focused color" val="0xFFFFFF"/>
-        <attstr name="pushed color" val="0xFFFFFF"/>
-        <attnum name="image x" val="-20"/>
-        <attnum name="image y" val="-2"/>
-        <attnum name="image width" val="120"/>
-        <attnum name="image height" val="32"/>
-        <attstr name="focused image" val="data/img/button-left-focused.png"/>
-        <attstr name="enabled image" val="data/img/button-left.png"/>
-        <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+        <attnum name="x" val="456"/>
+        <attnum name="y" val="300"/>
+        <attnum name="width" val="16"/>
+        <attnum name="height" val="16"/>
+        <attstr name="disabled image" val="data/img/transparent.png"/>
+        <attstr name="enabled image" val="data/img/icon-close-dialog.png"/>
+        <attstr name="focused image" val="data/img/icon-close-dialog-focused.png"/>
+        <attstr name="pushed image" val="data/img/icon-close-dialog-pushed.png"/>
       </section>
       <section name="apply">
-        <attstr name="type" val="text button"/>
-        <attstr name="show box" val="no"/>
-        <attstr name="text" val="Apply"/>
-        <attstr name="text-spa" val="Aplicar"/>
-        <attstr name="text-cat" val="Aplicar"/>
-        <attstr name="text-ru" val="Применить"/>
+        <attstr name="type" val="image button"/>
         <attstr name="tip" val="Accept and save changes"/>
         <attstr name="tip-spa" val="Aceptar y guardar cambios"/>
         <attstr name="tip-cat" val="Apliqueu i deseu els canvis"/>
         <attstr name="tip-ru" val="Принять и сохранить изменения"/>
-        <attstr name="h align" val="left"/>
-        <attnum name="x" val="215"/>
+        <attnum name="x" val="423"/>
         <attnum name="y" val="140"/>
-        <attnum name="width" val="100"/>
-        <attstr name="font" val="large"/>
-        <attstr name="color" val="0xFFFFFF"/>
-        <attstr name="focused color" val="0xFFFFFF"/>
-        <attstr name="pushed color" val="0xFFFFFF"/>
-        <attnum name="image x" val="-20"/>
-        <attnum name="image y" val="-2"/>
-        <attnum name="image width" val="120"/>
-        <attnum name="image height" val="32"/>
-        <attstr name="focused image" val="data/img/button-left-focused.png"/>
-        <attstr name="enabled image" val="data/img/button-left.png"/>
-        <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+        <attnum name="width" val="49"/>
+        <attnum name="height" val="33"/>
+        <attstr name="disabled image" val="data/img/icon-set-disabled.png"/>
+        <attstr name="enabled image" val="data/img/icon-set.png"/>
+        <attstr name="focused image" val="data/img/icon-set-focused.png"/>
+        <attstr name="pushed image" val="data/img/icon-set-pushed.png"/>
       </section>
     </section>
   </section>

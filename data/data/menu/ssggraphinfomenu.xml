@@ -9,31 +9,18 @@
 <params name="ssggraphinfo">
 	<section name="dynamic controls">
 		<section name="back">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Back"/>
-			<attstr name="text-spa" val="Atrás"/>
-			<attstr name="text-cat" val="Tornar"/>
-			<attstr name="text-ru" val="Назад"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Go back to previous menu"/>
 			<attstr name="tip-spa" val="Volver al menú anterior"/>
 			<attstr name="tip-cat" val="Torneu al menú anterior"/>
 			<attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
-			<attstr name="h align" val="left"/>
 			<attnum name="x" val="500"/>
 			<attnum name="y" val="44"/>
-			<attnum name="width" val="80"/>
-			<attstr name="font" val="medium"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-10"/>
-			<attnum name="image y" val="-2"/>
-			<attnum name="image width" val="100"/>
-			<attnum name="image height" val="30"/>
-			<attstr name="focused image" val="data/img/button-left-focused.png"/>
-			<attstr name="enabled image" val="data/img/button-left.png"/>
-			<attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="focused image" val="data/img/icon-back-focused.png"/>
+			<attstr name="enabled image" val="data/img/icon-back.png"/>
+			<attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
 		</section>
 	</section>
 	<section name="static controls">

@@ -60,28 +60,16 @@
   <section name="dynamic controls">
     <!-- Back button -->
     <section name="backbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Back"/>
-      <attstr name="text-fra" val="Retour"/>
-      <attstr name="text-ru" val="Назад"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Return to previous menu"/>
       <attstr name="tip-ru" val="Вернуться к предыдущему меню"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="280"/>
-      <attnum name="y" val="50"/>
-      <attnum name="width" val="120"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xFFFFFF"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="4"/>
-      <attnum name="image width" val="60"/>
-      <attnum name="image height" val="16"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="x" val="295"/>
+      <attnum name="y" val="44"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-back-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-back.png"/>
+      <attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
     </section>
     <!-- Version label -->
     <section name="versionlabel">

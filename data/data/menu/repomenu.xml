@@ -9,31 +9,18 @@
 <params name="downloadsmenu">
 	<section name="dynamic controls">
 		<section name="back">
-			<attstr name="type" val="text button"/>
-			<attstr name="show box" val="no"/>
-			<attstr name="text" val="Back"/>
-			<attstr name="text-spa" val="Atrás"/>
-			<attstr name="text-cat" val="Tornar"/>
-			<attstr name="text-ru" val="Назад"/>
+			<attstr name="type" val="image button"/>
 			<attstr name="tip" val="Back to downloads menu"/>
 			<attstr name="tip-spa" val="Volver al menú de descargas"/>
 			<attstr name="tip-cat" val="Torneu al menú de baixades"/>
 			<attstr name="tip-ru" val="Вернуться в меню загрузок"/>
-			<attstr name="h align" val="left"/>
-			<attnum name="x" val="190"/>
+			<attnum name="x" val="250"/>
 			<attnum name="y" val="45"/>
-			<attnum name="width" val="110"/>
-			<attstr name="font" val="big"/>
-			<attstr name="color" val="0xa6a6a6"/>
-			<attstr name="focused color" val="0xFFFFFF"/>
-			<attstr name="pushed color" val="0xFFFFFF"/>
-			<attnum name="image x" val="-48"/>
-			<attnum name="image y" val="0"/>
-			<attnum name="image width" val="160"/>
-			<attnum name="image height" val="33"/>
-			<attstr name="focused image" val="data/img/bg-button-big-focused.png"/>
-			<attstr name="enabled image" val="data/img/bg-button-big.png"/>
-			<attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
+			<attnum name="width" val="49"/>
+			<attnum name="height" val="33"/>
+			<attstr name="enabled image" val="data/img/icon-back.png"/>
+			<attstr name="focused image" val="data/img/icon-back-focused.png"/>
+			<attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
 		</section>
 		<section name="repos">
 			<attstr name="type" val="scroll list"/>

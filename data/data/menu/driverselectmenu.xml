@@ -466,119 +466,65 @@
     </section>
     <!-- Next button -->
     <section name="nextmenubutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Next"/>
-      <attstr name="text-fra" val="Suivant"/>
-      <attstr name="text-spa" val="Siguiente"/>
-      <attstr name="text-cat" val="Següent"/>
-      <attstr name="text-ru" val="Далее"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Apply changes and go on with race configuration menu"/>
       <attstr name="tip-spa" val="Aplicar cambios y seguir con el menú de configuración de la carrera"/>
       <attstr name="tip-cat" val="Apliqueu els canvis i continueu cap al menú de configuració de la cursa"/>
       <attstr name="tip-ru" val="Принять изменения и продолжить настройку гонки"/>
-      <attstr name="h align" val="left"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-set-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-set.png"/>
+      <attstr name="pushed image" val="data/img/icon-set-pushed.png"/>
     </section>
     <!-- Back button -->
     <section name="backbutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Back"/>
-      <attstr name="text-fra" val="Retour"/>
-      <attstr name="text-spa" val="Atrás"/>
-      <attstr name="text-cat" val="Tornar"/>
-      <attstr name="text-ru" val="Назад"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
       <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de pistas"/>
       <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de circuit"/>
       <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору трассы"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="400"/>
+      <attnum name="x" val="450"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="focused image" val="data/img/icon-back-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-back.png"/>
+      <attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
     </section>
     <!-- Generate button -->
     <section name="generatebutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Generate"/>
-      <attstr name="text-fra" val="Générer"/>
-      <attstr name="text-spa" val="Generar"/>
-      <attstr name="text-cat" val="Generar"/>
-      <attstr name="text-ru" val="Создать"/>
-      <attstr name="tip" val="Generate a random driver using the selected driver type, car category and car model"/>
-      <attstr name="tip-spa" val="Generar un piloto aleatorio utilizando el tipo de piloto seleccionado, categoría de coche y modelo de coche"/>
-      <attstr name="tip-cat" val="Genereu un conductor aleatori amb el tipus de conductor, categoria i model de cotxe seleccionats"/>
-      <attstr name="tip-ru" val="Сгенерировать случайного пилота, используя выбранный тип пилота, категорию и модель автомобиля"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="120"/>
+      <attstr name="type" val="image button"/>
+      <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
+      <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de pistas"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de circuit"/>
+      <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору трассы"/>
+      <attnum name="x" val="95"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="90"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="100"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-driver-generate-disabled.png"/>
+      <attstr name="focused image" val="data/img/icon-driver-generate-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-driver-generate.png"/>
+      <attstr name="pushed image" val="data/img/icon-driver-generate-pushed.png"/>
     </section>
     <!-- Delete button -->
     <section name="deletebutton">
-      <attstr name="type" val="text button"/>
-      <attstr name="show box" val="no"/>
-      <attstr name="text" val="Delete"/>
-      <attstr name="text-fra" val="Supprimer"/>
-      <attstr name="text-spa" val="Suprimir"/>
-      <attstr name="text-cat" val="Eliminar"/>
-      <attstr name="text-ru" val="Удалить"/>
+      <attstr name="type" val="image button"/>
       <attstr name="tip" val="Delete the selected driver"/>
       <attstr name="tip-spa" val="Eliminar el piloto seleccionado"/>
       <attstr name="tip-cat" val="Elimineu el conductor seleccionat"/>
       <attstr name="tip-ru" val="Удалить выбранного пилота"/>
-      <attstr name="h align" val="left"/>
-      <attnum name="x" val="20"/>
+      <attnum name="x" val="45"/>
       <attnum name="y" val="44"/>
-      <attnum name="width" val="80"/>
-      <attstr name="font" val="medium"/>
-      <attstr name="color" val="0xa6a6a6"/>
-      <attstr name="focused color" val="0xFFFFFF"/>
-      <attstr name="pushed color" val="0xFFFFFF"/>
-      <attnum name="image x" val="-10"/>
-      <attnum name="image y" val="-2"/>
-      <attnum name="image width" val="90"/>
-      <attnum name="image height" val="30"/>
-      <attstr name="focused image" val="data/img/button-left-focused.png"/>
-      <attstr name="enabled image" val="data/img/button-left.png"/>
-      <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-driver-delete-disabled.png"/>
+      <attstr name="focused image" val="data/img/icon-driver-delete-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-driver-delete.png"/>
+      <attstr name="pushed image" val="data/img/icon-driver-delete-pushed.png"/>
     </section>
     <!-- Number of drivers to generate -->
     <section name="numdrivergen">
@@ -588,8 +534,8 @@
       <attstr name="tip-spa" val="Seleccione el número de pilotos a generar"/>
       <attstr name="tip-cat" val="Seleccioneu el nombre de conductors a generar"/>
       <attstr name="tip-ru" val="Выбрать количество пилотов для генерации"/>
-      <attnum name="x" val="210"/>
-      <attnum name="y" val="44"/>
+      <attnum name="x" val="145"/>
+      <attnum name="y" val="48"/>
       <attnum name="arrows width" val="24"/>
       <attnum name="arrows height" val="24"/>
       <attnum name="width" val="80"/>
