@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="osghudconfig" version="15">
+<params name="osghudconfig" version="16">
   <section name="translatable">
     <section name="laps">
       <attstr name="text" val="laps"/>
@@ -539,6 +539,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player1-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
@@ -550,6 +551,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player2-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
@@ -561,6 +563,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player3-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
@@ -572,6 +575,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player4-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
@@ -583,6 +587,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player5-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
@@ -594,6 +599,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player6-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
@@ -605,6 +611,7 @@
         <attstr name="type" val="text"/>
         <attstr name="color" val="1.0#1.0#1.0#1.0"/>
         <attstr name="fontFileUrl" val="/Montserrant/Montserrat-Regular.ttf"/>
+        <attstr name="fontFileUrl-ru" val="/DroidSans/DroidSans.ttf"/>
         <attnum name="fontSize" val="15"/>
         <attstr name="position-refObj" val="board-player7-background"/>
         <attnum name="position-horizontalModifier" val="280"/>
