@@ -52,11 +52,11 @@ Needle directions:
 
 - 0 degrees - pointing to the right
 
-- 90 degrees (or -270) - to bottom
+- 90 degrees (or -270) - to top
 
 - 180 degrees - to left
 
-- 270 degrees (or -90) - to top
+- 270 degrees (or -90) - to bottom
 
 Angles can be positive or negative. If the minimum angle is positive, the needle rotates in clockwise direction. If negative - counter-clockwise.
 
