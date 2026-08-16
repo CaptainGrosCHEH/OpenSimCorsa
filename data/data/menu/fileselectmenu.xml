@@ -35,6 +35,8 @@
     <section name="FilesScrollList">
       <attstr name="type" val="scroll list"/>
       <attstr name="tip" val="List of available files"/>
+      <attstr name="tip-cat" val="Llistat de fitxers disponibles"/>
+      <attstr name="tip-spa" val="Listado de archivos disponibles"/>
       <attstr name="tip-ru" val="Список доступных файлов"/>
       <attnum name="x" val="262"/>
       <attnum name="y" val="130"/>
@@ -58,6 +60,8 @@
     <section name="CancelButton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Cancel changes"/>
+      <attstr name="tip-cat" val="Cancel·leu els canvis"/>
+      <attstr name="tip-spa" val="Cancelar los cambios"/>
       <attstr name="tip-ru" val="Отменить изменения"/>
       <attnum name="x" val="450"/>
       <attnum name="y" val="44"/>
@@ -70,6 +74,8 @@
     <section name="LoadButton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Load race, event or career from selected file"/>
+      <attstr name="tip-cat" val="Obriu la cursa, event o carrera des de l'arxiu seleccionat"/>
+      <attstr name="tip-spa" val="Abrir carrera, evento o temporada desde el archivo seleccionado"/>
       <attstr name="tip-ru" val="Загрузить гонку, событие или карьеру из выбранного файла"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -82,6 +88,8 @@
     <section name="SaveButton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Save race, event or career to selected file"/>
+      <attstr name="tip-cat" val="Deseu la cursa, event o carrera a l'arxiu seleccionat"/>
+      <attstr name="tip-spa" val="Guardar carrera, evento o temporada en el archivo seleccionado"/>
       <attstr name="tip-ru" val="Сохранить гонку, событие или карьеру в выбранный файл"/>
       <attnum name="x" val="500"/>
       <attnum name="y" val="44"/>
@@ -109,6 +117,8 @@
     <section name="3">
       <attstr name="type" val="label"/>
       <attstr name="text" val="Selection:"/>
+      <attstr name="text-cat" val="Selecció:"/>
+      <attstr name="text-spa" val="Selección:"/>
       <attstr name="text-fra" val="Sélection:"/>
       <attstr name="text-ru" val="Выборка:"/>
       <attnum name="x" val="260"/>
