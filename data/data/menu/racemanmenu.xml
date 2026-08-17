@@ -226,6 +226,7 @@
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>
       <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-back-disabled.png"/>
       <attstr name="focused image" val="data/img/icon-back-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-back.png"/>
       <attstr name="pushed image" val="data/img/icon-back-pushed.png"/>
@@ -241,6 +242,7 @@
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>
       <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-race-start-disabled.png"/>
       <attstr name="focused image" val="data/img/icon-race-start-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-race-start.png"/>
       <attstr name="pushed image" val="data/img/icon-race-start-pushed.png"/>

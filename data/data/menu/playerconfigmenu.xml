@@ -478,6 +478,7 @@
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>
       <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-cancel-menu-disabled.png"/>
       <attstr name="focused image" val="data/img/icon-cancel-menu-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-cancel-menu.png"/>
       <attstr name="pushed image" val="data/img/icon-cancel-menu-pushed.png"/>
@@ -493,6 +494,7 @@
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>
       <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-set-disabled.png"/>
       <attstr name="focused image" val="data/img/icon-set-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-set.png"/>
       <attstr name="pushed image" val="data/img/icon-set-pushed.png"/>
