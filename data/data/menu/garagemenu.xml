@@ -243,10 +243,10 @@
     <section name="CarSetupButton">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Cancel changes"/>
-      <attstr name="tip-fra" val="Annuler les changements"/>
-      <attstr name="tip-spa" val="Cancela los cambios"/>
-      <attstr name="tip-cat" val="Cancel·leu els canvis"/>
-      <attstr name="tip-ru" val="Отменить изменения"/>
+      <attstr name="tip-fra" val="Configuration du véhicule"/>
+      <attstr name="tip-spa" val="Configuración del coche"/>
+      <attstr name="tip-cat" val="Configuració del vehicle"/>
+      <attstr name="tip-ru" val="Настройки автомобиля"/>
       <attnum name="x" val="400"/>
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>

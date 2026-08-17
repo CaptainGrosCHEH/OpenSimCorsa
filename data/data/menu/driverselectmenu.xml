@@ -497,10 +497,10 @@
     <!-- Generate button -->
     <section name="generatebutton">
       <attstr name="type" val="image button"/>
-      <attstr name="tip" val="Cancel changes and get back to track selection menu"/>
-      <attstr name="tip-spa" val="Cancelar cambios y volver al menú de selección de pistas"/>
-      <attstr name="tip-cat" val="Cancel·leu els canvis i torneu al menú de selecció de circuit"/>
-      <attstr name="tip-ru" val="Отменить изменения и вернуться к выбору трассы"/>
+      <attstr name="tip" val="Generate a random driver using the selected driver type, car category and car model"/>
+      <attstr name="tip-spa" val="Generar un piloto aleatorio utilizando el tipo de piloto seleccionado, categoría de coche y modelo de coche"/>
+      <attstr name="tip-cat" val="Genereu un conductor aleatori amb el tipus de conductor, categoria i model de cotxe seleccionats"/>
+      <attstr name="tip-ru" val="Сгенерировать случайного пилота, используя выбранный тип пилота, категорию и модель автомобиля"/>
       <attnum name="x" val="95"/>
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>
