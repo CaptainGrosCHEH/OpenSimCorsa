@@ -251,6 +251,7 @@
       <attnum name="y" val="44"/>
       <attnum name="width" val="49"/>
       <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-next-disabled.png"/>
       <attstr name="focused image" val="data/img/icon-next-focused.png"/>
       <attstr name="enabled image" val="data/img/icon-next.png"/>
       <attstr name="pushed image" val="data/img/icon-next-pushed.png"/>

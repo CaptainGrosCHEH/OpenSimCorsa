@@ -97,6 +97,7 @@ install(FILES
     icon-copy-focused.png
     icon-copy.png
     icon-copy-pushed.png
+    icon-close-dialog-disabled.png
     icon-close-dialog-focused.png
     icon-close-dialog.png
     icon-close-dialog-pushed.png
@@ -149,6 +150,7 @@ install(FILES
     icon-prev-focused.png
     icon-prev.png
     icon-prev-pushed.png
+    icon-race-start-disabled.png
     icon-race-start-focused.png
     icon-race-start.png
     icon-race-start-pushed.png
@@ -156,9 +158,11 @@ install(FILES
     icon-remove-focused.png
     icon-remove.png
     icon-remove-pushed.png
+    icon-reset-disabled.png
     icon-reset-focused.png
     icon-reset.png
     icon-reset-pushed.png
+    icon-settings-disabled.png
     icon-settings-focused.png
     icon-settings.png
     icon-settings-pushed.png
@@ -170,6 +174,7 @@ install(FILES
     icon-shuffle-focused.png
     icon-shuffle.png
     icon-shuffle-pushed.png
+    icon-wrench-disabled.png
     icon-wrench-focused.png
     icon-wrench.png
     icon-wrench-pushed.png
