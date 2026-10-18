@@ -52,6 +52,7 @@ install(FILES
     co.svg
     cp.svg
     cr.svg
+    cro.svg
     cu.svg
     cv.svg
     cw.svg
