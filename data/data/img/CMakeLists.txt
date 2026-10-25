@@ -81,6 +81,7 @@ install(FILES
     head-trackselect.png
     head-welcome.png
     icon-apply.png
+    icon-back-disabled.png
     icon-back-focused.png
     icon-back.png
     icon-back-pushed.png
@@ -89,6 +90,9 @@ install(FILES
     icon-cancel-menu-focused.png
     icon-cancel-menu.png
     icon-cancel-menu-pushed.png
+    icon-community-focused.png
+    icon-community.png
+    icon-community-pushed.png
     icon-controls-disabled.png
     icon-controls-focused.png
     icon-controls.png

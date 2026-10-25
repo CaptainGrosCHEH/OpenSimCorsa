@@ -557,7 +557,6 @@
       <attstr name="focused image" val="data/img/button-left-focused.png"/>
       <attstr name="enabled image" val="data/img/button-left.png"/>
       <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
-      <attstr name="pushed image" val="data/img/button-left-disabled.png"/>
     </section>
     <section name="webservercheckbox">
       <attstr name="type" val="check box"/>
@@ -601,7 +600,6 @@
       <attstr name="focused image" val="data/img/button-left-focused.png"/>
       <attstr name="enabled image" val="data/img/button-left.png"/>
       <attstr name="pushed image" val="data/img/button-left-pushed.png"/>
-      <attstr name="pushed image" val="data/img/button-left-disabled.png"/>
     </section>
   </section>
   <section name="static controls">
