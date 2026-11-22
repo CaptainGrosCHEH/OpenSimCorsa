@@ -218,6 +218,19 @@
       <attstr name="enabled image" val="data/img/bg-button-big.png"/>
       <attstr name="pushed image" val="data/img/bg-button-big-pushed.png"/>
     </section>
+    <section name="community">
+      <attstr name="type" val="image button"/>
+      <attstr name="tip" val="Join Speed Dreams community"/>
+      <attstr name="tip-ru" val="Присоединиться к сообществу Speed Dreams"/>
+      <attnum name="x" val="575"/>
+      <attnum name="y" val="30"/>
+      <attnum name="width" val="49"/>
+      <attnum name="height" val="33"/>
+      <attstr name="disabled image" val="data/img/icon-community.png"/>
+      <attstr name="focused image" val="data/img/icon-community-focused.png"/>
+      <attstr name="enabled image" val="data/img/icon-community.png"/>
+      <attstr name="pushed image" val="data/img/icon-community-pushed.png"/>
+    </section>
     <section name="version">
       <attstr name="type" val="label"/>
       <attstr name="text" val=""/>
