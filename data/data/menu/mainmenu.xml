@@ -221,6 +221,8 @@
     <section name="community">
       <attstr name="type" val="image button"/>
       <attstr name="tip" val="Join Speed Dreams community"/>
+      <attstr name="tip-spa" val="Unirse a la comunidad de Speed Dreams"/>
+      <attstr name="tip-cat" val="Uniu-vos a la comunitat de l'Speed Dreams"/>
       <attstr name="tip-ru" val="Присоединиться к сообществу Speed Dreams"/>
       <attnum name="x" val="575"/>
       <attnum name="y" val="30"/>
