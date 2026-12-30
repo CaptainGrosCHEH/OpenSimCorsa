@@ -464,7 +464,7 @@
 
 	<section name="Brake System">
 		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.54"/>
-		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="18000"/>
+		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="14000"/>
 		<attnum name="emergency brake pressure" unit="kPa" val="5000"/>
 	</section>
 

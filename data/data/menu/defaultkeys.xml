@@ -378,6 +378,14 @@
       <attstr name="text-ru" val="Карты трассы"/>
     </section>
     <section name="views">
+      <section name="bonnet">
+        <attstr name="text" val="Bonnet / Driver View"/>
+        <attstr name="text-fra" val="Vue capot / pilote"/>
+      </section>
+      <section name="steeringwheel">
+        <attstr name="text" val="Show Steering Wheel"/>
+        <attstr name="text-fra" val="Afficher le volant"/>
+      </section>
       <section name="1stperson">
         <attstr name="text" val="1st Person Views"/>
         <attstr name="text-cat" val="Vista 1a persona"/>
