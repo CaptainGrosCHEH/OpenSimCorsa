@@ -665,6 +665,27 @@ gfctrlJoyGetUsbId(int index, int *vendor, int *product)
     return true;
 }
 
+// Whether a joystick is a steering wheel, as opposed to e.g. a gamepad, whose
+// sticks have no rotation angle.
+bool
+gfctrlJoyIsWheel(int index)
+{
+    if (index < 0 || index >= GFCTRL_JOY_NUMBER || !Joysticks[index])
+        return false;
+
+    if (SDL_JoystickGetType(Joysticks[index]) == SDL_JOYSTICK_TYPE_WHEEL)
+        return true;
+
+    if (!Haptics[index])
+        return false;
+
+    SDL_LockMutex(hapticLock);
+    const bool constant = (SDL_HapticQuery(Haptics[index]) & SDL_HAPTIC_CONSTANT) != 0;
+    SDL_UnlockMutex(hapticLock);
+
+    return constant && SDL_JoystickGetType(Joysticks[index]) != SDL_JOYSTICK_TYPE_GAMECONTROLLER;
+}
+
 void
 gfctrlJoyConstantForce(int index, int level, int /* dir */)
 {

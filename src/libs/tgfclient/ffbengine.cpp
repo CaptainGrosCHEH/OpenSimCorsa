@@ -18,6 +18,8 @@ static const float TwoPi = 6.2831853f;
 static const float FadeInTime = 1.0f;  // s, no sudden force when (re)starting
 static const float FullSwing = 0.008f; // s, fastest change from 0 to full force
 static const float LockFreq = 28.0f;   // Hz
+static const float StopTravel = 0.17f; // rad, about 10 degrees
+static const float StopDamping = 0.05f; // s
 
 static float clampf(float x, float lo, float hi)
 {
@@ -57,7 +59,7 @@ FfbSettings::FfbSettings() :
     gain(1.0f), pneumatic(1.0f), trail(0.020f), refTorque(300.0f),
     refLoad(6000.0f), understeer(0.5f), detail(0.3f), bumps(0.5f), lockup(0.5f), engine(0.5f),
 
-    damping(0.1f), parking(0.5f), smoothing(0.002f), minimum(0.0f),
+    damping(0.1f), parking(0.5f), stop(0.9f), smoothing(0.002f), minimum(0.0f),
     reverse(false)
 {
 }
@@ -71,6 +73,7 @@ void FfbEngine::reset()
 {
     first = true;
     age = torqueSlow = loadSlow = prevSteer = rate1 = rate2 = 0.0f;
+    prevBeyond = beyondRate = 0.0f;
     lockPhase = enginePhase = filtered = output = 0.0f;
 }
 
@@ -97,6 +100,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
         torqueSlow = torque;
         loadSlow = load;
         prevSteer = in.steer;
+        prevBeyond = in.beyond;
         first = false;
     }
 
@@ -139,6 +143,20 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
         const float a = std::fabs(target);
         target = std::copysign(set.minimum * clampf(a / 0.02f, 0.0f, 1.0f)
             + (1.0f - set.minimum) * a, target);
+    }
+
+    // End stop of the steering rack: a stiff damped spring, which takes over
+    // from everything else within a few degrees.
+    lowpass(beyondRate, (in.beyond - prevBeyond) / dt, dt, 0.010f);
+    prevBeyond = in.beyond;
+
+    if (in.beyond != 0.0f)
+    {
+        const float depth = clampf(std::fabs(in.beyond) / StopTravel, 0.0f, 1.0f);
+        float push = depth + StopDamping * beyondRate * (in.beyond > 0.0f ? 1.0f : -1.0f);
+
+        push = set.stop * clampf(push, 0.0f, 1.0f);
+        target = (1.0f - depth) * target - std::copysign(push, in.beyond);
     }
 
     if (age < FadeInTime)

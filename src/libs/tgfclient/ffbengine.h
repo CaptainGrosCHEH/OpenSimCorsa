@@ -30,6 +30,7 @@ struct FfbInput
     float slip;        // front tyre slip, 1 being the slip of maximum grip
     float lockSlip;    // worst front braking slip: 0 rolling, 1 locked
     float steer;       // [-1, 1]
+    float beyond;      // rad, how far the wheel is turned beyond the lock of the car
     float engineSpeed; // rad/s
 };
 
@@ -48,6 +49,7 @@ struct FfbSettings
     float engine;       // engine vibration
     float damping;      // resistance to steering speed
     float parking;      // tyre scrub when (almost) stopped
+    float stop;         // strength of the end stops of the steering
     float smoothing;    // s, low pass time constant
     float minimum;      // smallest force the wheel can render
     bool reverse;
@@ -71,6 +73,7 @@ private:
     float loadSlow;
     float prevSteer;
     float rate1, rate2; // filtered steering speed
+    float prevBeyond, beyondRate;
     float lockPhase, enginePhase;
     float filtered;
     float output;

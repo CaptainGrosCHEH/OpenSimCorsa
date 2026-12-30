@@ -21,6 +21,19 @@ PREMIER ESSAI AVEC UN VOLANT
    - Trop faible ou trop fort : change la force generale.
 Monte ensuite la force progressivement.
 
+PEDALES INVERSEES
+Dans les controles, en bas a droite, chaque pedale affiche son enfoncement.
+Elle doit etre a 0 % relachee et monter a 100 % en appuyant. Sinon, clique sur
+la valeur pour l'inverser, puis valide.
+
+ROTATION DU VOLANT
+Le volant tourne du meme angle que celui de la voiture (972 degres pour la
+Cavallo 360), sans rien regler d'une voiture a l'autre. Il faut seulement que
+"Rotation du volant" (Echap, "Ajuster retour haptique") soit egale a la valeur
+du panneau de ton volant : 900 par defaut. Avec 1080 des deux cotes, tu as le
+braquage complet, et une butee se fait sentir au bout de la direction.
+0 : ancien comportement, tout le debattement calibre donne le braquage complet.
+
 PLEIN ECRAN
 Options, affichage, "Full-screen". En jeu, Alt+Entree bascule entre plein ecran
 et fenetre. Le plein ecran utilise toujours la resolution du bureau.

@@ -46,6 +46,7 @@
 // * if neither JEPZ or JPM variant are selected, the old code is used.
 #define BINCTRL_STEERING JPM
 
+#include <algorithm>
 #include <map>
 #include <vector>
 #include <string>
@@ -117,6 +118,8 @@ typedef struct HumanContext
     int			forceFeedbackIndex; // joystick receiving force feedback, or -1
     float		steer;              // latest steering command from a joystick axis
     bool		steerReady;         // whether the above can be used
+    float		wheelRotation;      // rotation of the real wheel (rad), 0 if not used
+    float		steerBeyond;        // how far it is beyond the lock of the car (rad)
 
     // simuV4 ...
     bool		useESP;
@@ -834,6 +837,29 @@ static float axisSteer(const tControlCmd &cmd, float ax, float speed)
 
 // Refresh the steering command between two calls of the driving function, which
 // only runs 50 times per second.
+// Rotation of the steering wheel of a car from lock to lock (rad).
+static float carRotation(const tCarElt *car)
+{
+    // Some cars only have a made up value, for the animation of the cockpit.
+    // Real steering ratios are between 8 (racing) and 20.
+    const float lock = std::max(0.05f, (float)car->_steerLock);
+    const float ratio = car->_steerWheelRot / 2.0f / lock;
+
+    return ratio >= 7.0f && ratio <= 25.0f ? (float)car->_steerWheelRot
+        : std::min(14.0f * 2.0f * lock, (float)(2.5 * PI * 2.0));
+}
+
+// Rotation of the real wheel (rad), or 0 to use the calibrated range instead.
+static float matchedRotation(const tControlCmd *cmd, int joystick)
+{
+    if (joystick < 0 || cmd[CMD_LEFTSTEER].val != cmd[CMD_RIGHTSTEER].val
+        || cmd[CMD_LEFTSTEER].pow * cmd[CMD_RIGHTSTEER].pow >= 0.0f
+        || !gfctrlJoyIsWheel(joystick))
+        return 0.0f;
+
+    return forceFeedback.wheelRotation();
+}
+
 void HumanDriver::update_steering(int index, tCarElt *car)
 {
     static const float Smoothing = 0.004f; // s, hides the steps between frames
@@ -846,18 +872,27 @@ void HumanDriver::update_steering(int index, tCarElt *car)
         || !gfctrlJoyReadAxis(left.val, &axLeft) || !gfctrlJoyReadAxis(right.val, &axRight))
     {
         HCtx[idx]->steerReady = false;
+        HCtx[idx]->steerBeyond = 0.0f;
         return;
     }
 
-    const float target = axisSteer(left, axLeft, car->_speed_xy)
-        - axisSteer(right, axRight, car->_speed_xy);
+    float target;
+
+    if (HCtx[idx]->wheelRotation > 0.0f)
+        // Same angle for the real wheel and the one of the car
+        target = (left.pow > 0.0f ? axLeft : -axLeft) * HCtx[idx]->wheelRotation / carRotation(car);
+    else
+        target = axisSteer(left, axLeft, car->_speed_xy)
+            - axisSteer(right, axRight, car->_speed_xy);
 
     if (!HCtx[idx]->steerReady)
         HCtx[idx]->steer = target;
 
     HCtx[idx]->steer += (target - HCtx[idx]->steer) * RCM_MAX_DT_SIMU / (Smoothing + RCM_MAX_DT_SIMU);
     HCtx[idx]->steerReady = true;
-    car->_steerCmd = HCtx[idx]->steer;
+    car->_steerCmd = std::max(-1.0f, std::min(1.0f, HCtx[idx]->steer));
+    HCtx[idx]->steerBeyond = HCtx[idx]->wheelRotation > 0.0f ?
+        (HCtx[idx]->steer - car->_steerCmd) * carRotation(car) / 2.0f : 0.0f;
 }
 
 // Joystick the car is steered with, or -1.
@@ -892,10 +927,11 @@ void HumanDriver::physics_step(int index, tCarElt *car, tSituation * /*s*/)
     {
         release_wheel(index, car);
         HCtx[idx]->forceFeedbackIndex = joystick;
+        HCtx[idx]->wheelRotation = matchedRotation(HCtx[idx]->cmdControl, joystick);
     }
 
     if (joystick >= 0)
-        forceFeedback.physicsStep(car, RCM_MAX_DT_SIMU, joystick);
+        forceFeedback.physicsStep(car, RCM_MAX_DT_SIMU, joystick, HCtx[idx]->steerBeyond);
 
     update_steering(index, car);
 }
@@ -1336,7 +1372,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
 
     // With a wheel, physics_step() keeps a more recent and smoother value.
     if (HCtx[idx]->steerReady)
-        car->_steerCmd = HCtx[idx]->steer;
+        car->_steerCmd = std::max(-1.0f, std::min(1.0f, HCtx[idx]->steer));
 
 #define GLANCERATE 3 	// speed at which the driver turns his head, ~1/3s to full glance
     newGlance = car->_glance;

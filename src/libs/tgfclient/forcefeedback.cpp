@@ -123,6 +123,7 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
     global["profile"] = 0;            // 0: auto, see Profiles
     global["minimumForce"] = -1;      // %, -1: from the profile
     global["damping"] = -1;           // %, -1: from the profile
+    global["rotation"] = 900;         // degrees, 0: use the calibrated range
     global["rate"] = -1;              // Hz, -1: from the profile
 
     //levels are in %, 100 being the force computed from the tyres
@@ -309,6 +310,8 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     set.minimum = clampf((minimum < 0 ? wheel.minimum : minimum) / 100.0f, 0.0f, 0.3f);
     set.damping = clampf((damping < 0 ? wheel.damping : damping) / 100.0f, 0.0f, 1.0f);
     set.smoothing = wheel.smoothing;
+    // Does not follow the user's strength: an end stop has to be felt.
+    set.stop = 0.9f * wheel.gain / 100.0f;
 
     set.pneumatic = getLevel("advanced", "align", 100);
     set.trail = set.pneumatic
@@ -351,7 +354,7 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
               wheel.name, state.rate, set.gain, set.refTorque);
 }
 
-void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index)
+void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float beyond)
 {
     if (!this->initialized)
         return;
@@ -401,12 +404,20 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index)
     in.loadRight = car->_wheelFz(FRNT_RGT);
     in.loadLeft = car->_wheelFz(FRNT_LFT);
     in.steer = car->_steerCmd;
+    in.beyond = beyond;
     in.engineSpeed = car->_enginerpm;
 
     const float result = state.engine.step(in, state.settings);
 
     this->force = (int)(result * 32767.0f);
     gfctrlJoyForceSample(index, result, dt, state.rate);
+}
+
+float ForceFeedbackManager::wheelRotation() const
+{
+    const int degrees = getValue("globalEffect", "rotation", 900);
+
+    return degrees <= 0 ? 0.0f : clampf((float)degrees, 90.0f, 2520.0f) * (float)(PI / 180.0);
 }
 
 void ForceFeedbackManager::stop(tCarElt *car, int index)

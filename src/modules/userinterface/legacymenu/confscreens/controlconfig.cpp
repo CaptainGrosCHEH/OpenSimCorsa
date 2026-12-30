@@ -21,6 +21,8 @@
     @author     <a href=mailto:eric.espie@torcs.org>Eric Espie</a>
 */
 
+#include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -138,9 +140,29 @@ static int DeadZoneEditId;
 static int SteerSpeedSensEditId;
 static int CalibrateButtonId;
 
+/* Pedals (and handbrake) that can be inverted, with their current position */
+struct tPedal
+{
+    int         cmd;        /* index in Cmd */
+    const char  *button;    /* menu section */
+    int         id;
+    std::string text;       /* as displayed */
+};
+
+static tPedal Pedals[] = {
+    {2,  "invert throttle button", 0, ""},
+    {3,  "invert brake button",    0, ""},
+    {4,  "invert clutch button",   0, ""},
+    {19, "invert ebrake button",   0, ""}
+};
+
+static const int NbPedals = sizeof(Pedals) / sizeof(Pedals[0]);
+
 static tGearChangeMode GearChangeMode;
 
 static int ReloadValues = 1;
+
+static int InputWaited = 0;
 
 static int AcceptMouseClicks = 1;
 
@@ -227,6 +249,97 @@ onSave(void *prevMenu)
     onQuit(prevMenu);
 }
 
+static bool
+isAxis(const tCmdInfo &cmd)
+{
+    return (cmd.ref.type == GFCTRL_TYPE_JOY_AXIS || cmd.ref.type == GFCTRL_TYPE_JOY_ATOB)
+        && cmd.ref.index >= 0 && cmd.ref.index < GFCTRL_JOY_NUMBER * GFCTRL_JOY_MAX_AXES;
+}
+
+/* Give a pedal without a sensible range one, supposing that it is released now.
+   Same as what the driving code does with such preferences. */
+static void
+repairPedal(tCmdInfo &cmd)
+{
+    if (!isAxis(cmd))
+        return;
+
+    const float rest = joyInfo.ax[cmd.ref.index];
+    const float end = rest > 0.5f ? -1.0f : 1.0f;
+    const bool bad = cmd.min == cmd.max || fabs(cmd.min) > 1.2f || fabs(cmd.max) > 1.2f;
+
+    if (cmd.ref.type == GFCTRL_TYPE_JOY_ATOB) {
+        if (bad) {
+            cmd.min = rest + (end - rest) * 0.33f;
+            cmd.max = end * 1.01f;
+        }
+    } else if (bad || cmd.pow == 0.0f || (cmd.min == 0.0f && cmd.max == 1.0f)) {
+        cmd.min = rest + (end - rest) * 0.03f;
+        cmd.max = rest + (end - rest) * 0.97f;
+        cmd.pow = 1.0f;
+    }
+}
+
+/* Show how much each pedal is pressed, as the game sees it */
+static void
+updatePedals(void)
+{
+    for (int i = 0; i < NbPedals; i++) {
+        const tCmdInfo &cmd = Cmd[Pedals[i].cmd];
+        std::string text = "---";
+
+        if (isAxis(cmd) && cmd.min != cmd.max) {
+            const float pos = (joyInfo.ax[cmd.ref.index] - cmd.min) / (cmd.max - cmd.min);
+            char str[16];
+
+            if (cmd.ref.type == GFCTRL_TYPE_JOY_ATOB)
+                snprintf(str, sizeof(str), "%s", pos >= 0.0f ? "100 %" : "0 %");
+            else
+                snprintf(str, sizeof(str), "%d %%",
+                         (int)(100.0f * std::min(1.0f, std::max(0.0f, pos)) + 0.5f));
+
+            text = str;
+        }
+
+        if (text != Pedals[i].text) {
+            Pedals[i].text = text;
+            GfuiButtonSetText(ScrHandle, Pedals[i].id, text.c_str());
+            GfuiApp().eventLoop().postRedisplay();
+        }
+    }
+}
+
+/* Game event loop idle function: follow the pedals while nothing else is awaited */
+static void
+IdleShowPedals(void)
+{
+    GfctrlJoyGetCurrentStates(&joyInfo);
+    updatePedals();
+    GfSleep(0.01);
+}
+
+/* Swap the released and pressed ends of a pedal */
+static void
+onInvert(void *vi)
+{
+    tCmdInfo &cmd = Cmd[static_cast<tPedal *>(vi)->cmd];
+
+    if (!isAxis(cmd))
+        return;
+
+    if (cmd.ref.type == GFCTRL_TYPE_JOY_ATOB) {
+        /* The range is only the end of the travel, where the button is on */
+        const float end = cmd.min + cmd.max > 0.0f ? -1.0f : 1.0f;
+
+        cmd.min = end * 0.34f;
+        cmd.max = end * 1.01f;
+    } else {
+        std::swap(cmd.min, cmd.max);
+    }
+
+    updatePedals();
+}
+
 static void
 updateButtonText(void)
 {
@@ -293,6 +406,11 @@ updateButtonText(void)
               deadZoneNeeded ? GFUI_VISIBLE : GFUI_INVISIBLE);
     GfuiVisibilitySet(ScrHandle, DeadZoneEditId,
               deadZoneNeeded ? GFUI_VISIBLE : GFUI_INVISIBLE);
+
+    updatePedals();
+
+    if (!InputWaited)
+        GfuiApp().eventLoop().setRecomputeCB(IdleShowPedals);
 }
 
 static void
@@ -305,8 +423,6 @@ static int CurrentCmd;
 
 // Type of device of the current command before it was reassigned.
 static int PushedType = GFCTRL_TYPE_NOT_AFFECTED;
-
-static int InputWaited = 0;
 
 static int
 onKeyAction(int key, int /* modifier */, int state)
@@ -579,6 +695,9 @@ onActivate(void * /* dummy */)
         /* Load command settings from preference params for current player */
         ControlGetSettings();
 
+        for (int i = 0; i < NbPedals; i++)
+            repairPedal(Cmd[Pedals[i].cmd]);
+
         /* For each control : */
         for (int cmdInd = 0; cmdInd < MaxCmd; cmdInd++) {
 
@@ -599,6 +718,13 @@ onActivate(void * /* dummy */)
     updateButtonText();
 
     AcceptMouseClicks = 1;
+}
+
+static void
+onDeactivate(void * /* dummy */)
+{
+    InputWaited = 0;
+    GfuiApp().eventLoop().setRecomputeCB(0);
 }
 
 static void
@@ -651,7 +777,7 @@ ControlMenuInit(void *prevMenu, void *prefHdle, unsigned index, tGearChangeMode 
     PrevScrHandle = prevMenu;
 
     /* Create screen */
-    ScrHandle = GfuiScreenCreate((float*)NULL, NULL, onActivate, NULL, (tfuiCallback)NULL, 1);
+    ScrHandle = GfuiScreenCreate((float*)NULL, NULL, onActivate, NULL, onDeactivate, 1);
 
     void *param = GfuiMenuLoad("controlconfigmenu.xml");
     GfuiMenuCreateStaticControls(ScrHandle, param);
@@ -666,6 +792,12 @@ ControlMenuInit(void *prevMenu, void *prefHdle, unsigned index, tGearChangeMode 
         std::string strCmdEdit(Cmd[i].name);
         strCmdEdit += " button";
         Cmd[i].Id = GfuiMenuCreateButtonControl(ScrHandle,param,strCmdEdit.c_str(),&Cmd[i],onPush,NULL,(tfuiCallback)NULL,onFocusLost);
+    }
+
+    /* Direction of the pedals */
+    for (int i = 0; i < NbPedals; i++) {
+        Pedals[i].text = "";
+        Pedals[i].id = GfuiMenuCreateButtonControl(ScrHandle, param, Pedals[i].button, &Pedals[i], onInvert);
     }
 
     /* Steer Sensibility label and associated editbox */

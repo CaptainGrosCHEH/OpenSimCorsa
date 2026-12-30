@@ -135,6 +135,7 @@ typedef struct
     tDynAxis	feedBack;
 
     tdble	preFn, preFt;
+    tdble	slipLat;	/* lateral slip, following the slip angle with the tyre's delay */
 } tWheel;
 
 #endif /* _WHEEL_H__ */

@@ -12,7 +12,12 @@ commit `a365c27` du 26 décembre 2026. Instructions de compilation :
 - **Retour de force** : calcul à 500 Hz, envoi au volant par un thread dédié, effets de
   sous-virage, de bosses, de blocage des roues et de résistance à l'arrêt, profils par
   type de volant.
-- **Physique** : frein arrière gauche de l'ESP, adhérence selon l'usure des pneus.
+- **Physique** : frein arrière gauche de l'ESP, adhérence selon l'usure des pneus,
+  délai de réponse latérale des pneus, même physique à tous les niveaux (les niveaux débutants
+  avaient de l'adhérence et de l'appui en plus). Cavallo 360 recalée sur les essais d'une vraie
+  Ferrari 360 Modena.
+- **Volant et pédales** : rotation accordée à celle de la voiture avec butée, pédales
+  inversables dans le menu avec affichage de leur position.
 - **Stabilité** : deux plantages possibles corrigés.
 
 État : testé avec la physique du jeu et un volant simulé, pas encore avec un vrai volant.

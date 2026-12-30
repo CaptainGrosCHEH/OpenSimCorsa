@@ -694,6 +694,25 @@ void SimWheelUpdateForce(tCar *car, int index)
         }
     }
 
+    // A tyre has to roll some distance before its carcass is deflected enough
+    // to give the side force of a new slip angle. The more it is loaded, the
+    // longer that distance.
+    if ((wheel->state & SIM_SUSP_EXT) != 0)
+    {
+        wheel->slipLat = 0.0f;
+    }
+    else
+    {
+        tdble load = MIN(2.0f, wheel->forces.z / wheel->opLoad);
+        tdble relaxLength = wheel->radius * (0.4f + 0.6f * load);
+        wheel->slipLat += (sy - wheel->slipLat) * MIN(1.0f, MAX(v, 3.0f) * SimDeltaTime / relaxLength);
+        sy = wheel->slipLat;
+
+        // Keep the aligning torque in step with the side force
+        if (fabs(sa) < PI_2)
+            sa = asin(MAX(-1.0f, MIN(1.0f, sy)));
+    }
+
     Ft = 0.0f;
     Fn = 0.0f;
     s = sqrt(sx*sx+sy*sy);
@@ -964,11 +983,6 @@ void SimUpdateFreeWheels(tCar *car, int axlenb)
 
 void SimWheelUpdateTire(tCar *car, int index)
 {
-    if (car->carElt->info.skillLevel <= 3)
-    {
-        return;
-    }
-
     tWheel *wheel = &(car->wheel[index]);
 
     tdble normalForce = wheel->forces.z;

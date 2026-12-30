@@ -47,7 +47,11 @@ class TGFCLIENT_API ForceFeedbackManager {
 		void readConfiguration(const std::string &carName);
 		void saveConfiguration();
 		// Must be called after every physics step. index is the joystick.
-		void physicsStep(tCarElt* car, float dt, int index);
+		// beyond is how far the wheel is turned beyond the lock of the car (rad).
+		void physicsStep(tCarElt* car, float dt, int index, float beyond = 0.0f);
+		// Rotation of the wheel from lock to lock, as set in its driver (rad).
+		// 0 when the steering must not be matched to the one of the car.
+		float wheelRotation() const;
 		// Release the wheel. The force comes back progressively.
 		void stop(tCarElt* car, int index);
 		bool initialized;

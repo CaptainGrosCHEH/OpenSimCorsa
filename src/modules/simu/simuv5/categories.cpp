@@ -28,4 +28,6 @@
 tdble simDammageFactor[] = {0.0f, 0.1f, 0.3f, 0.5f, 0.8f, 1.0f};
 
 //tdble simSkidFactor[] = {0.40f, 0.35f, 0.3f, 0.0f, 0.0f};
-tdble simSkidFactor[] = {0.4f, 0.3f, 0.2f, 0.1f, 0.0f, 0.0f};
+// The skill level used to give extra grip to sliding tyres (up to 40 %).
+// Cars now behave the same at every level; only damage depends on it.
+tdble simSkidFactor[] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
