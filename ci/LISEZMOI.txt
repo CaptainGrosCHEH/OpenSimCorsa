@@ -7,38 +7,21 @@ LANCER
 2. Ouvre "Lancer OpenSimCorsa.bat".
 Windows peut afficher un avertissement, car le programme n'est pas signe.
 
+CONTENU
+Une voiture et un circuit (Jarama) sont fournis. Les autres se telechargent
+depuis le jeu, dans le menu des telechargements.
+
 PREMIER ESSAI AVEC UN VOLANT
-Dans le pilote du volant, regle la force au minimum et garde les mains hors
-des rayons. Monte ensuite progressivement.
+1. Dans le pilote du volant, regle la force au minimum et garde les mains hors
+   des rayons.
+2. Dans le jeu, choisis ton volant dans les controles du joueur.
+3. En course : Echap, puis "Ajuster retour haptique".
+   - Le volant part dans le mauvais sens : coche "Inverser le sens".
+   - Il oscille : augmente l'amortissement (20, puis 30).
+   - Trop faible ou trop fort : change la force generale.
+Monte ensuite la force progressivement.
 
-SI LE VOLANT PART DANS LE MAUVAIS SENS
-En course : Echap > Force feedback, change l'option d'inversion (reverse).
-
-REGLAGES FINS (facultatif)
-Fichier : preferences.xml, dans le dossier drivers\human des reglages du jeu
-(en general Documents\speed-dreams-2.settings). Ferme le jeu avant.
-Dans la section "forceFeedback" > "default" > "effectsConfig", ajoute :
-
-  <section name="advanced">
-    <attnum name="profile" val="0"/>
-    <attnum name="understeer" val="50"/>
-    <attnum name="detail" val="30"/>
-    <attnum name="bumps" val="50"/>
-    <attnum name="lockup" val="50"/>
-    <attnum name="parking" val="50"/>
-    <attnum name="damping" val="-1"/>
-    <attnum name="mechanicalTrail" val="20"/>
-    <attnum name="rate" val="-1"/>
-  </section>
-
-profile         0 auto, 1 engrenages, 2 courroie, 3 direct drive (force a 60 %)
-understeer      allegement du volant quand l'avant glisse (0 a 100)
-detail          accentue les variations rapides (0 a 200)
-bumps           bosses et vibreurs (0 a 200)
-lockup          vibration au blocage des roues avant (0 a 200)
-parking         resistance a l'arret (0 a 200)
-damping         amortissement ; a augmenter si le volant oscille (-1 = auto)
-mechanicalTrail chasse en mm ; plus haut = volant plus lourd en virage
-rate            envois par seconde (-1 = auto) ; 100 si le volant saccade
-
-La force globale se regle dans le menu du jeu.
+REGLAGES DU JEU
+Ils sont en general dans Documents\speed-dreams-2.settings, et partages avec
+Speed Dreams s'il est installe. En cas de souci au demarrage, renomme ce
+dossier : le jeu en recreera un neuf.
