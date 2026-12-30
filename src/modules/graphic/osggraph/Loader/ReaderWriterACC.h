@@ -73,6 +73,7 @@ enum : unsigned
 }
 
 void setTranslucent(osg::StateSet* stateSet);
+void splitTranslucent(osg::Group* group, unsigned first);
 std::string readString(std::istream& stream);
 void setAlphaClamp(osg::StateSet* stateSet,float clamp);
 

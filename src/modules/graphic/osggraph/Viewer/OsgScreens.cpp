@@ -193,7 +193,7 @@ void SDScreens::InitCars(tSituation *s)
 
 void SDScreens::update(tSituation * s, SDFrameInfo* fi,osg::Vec4f(colorfog))
 {
-    if(GfScrUsingResizableWindow())
+    // The size changes when resizing the window, or toggling full screen.
     {
         int width = 0;
         int height = 0;

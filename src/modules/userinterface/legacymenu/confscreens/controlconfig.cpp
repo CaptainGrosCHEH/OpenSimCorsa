@@ -303,6 +303,9 @@ onFocusLost(void * /* dummy */)
 
 static int CurrentCmd;
 
+// Type of device of the current command before it was reassigned.
+static int PushedType = GFCTRL_TYPE_NOT_AFFECTED;
+
 static int InputWaited = 0;
 
 static int
@@ -330,6 +333,40 @@ onKeyAction(int key, int /* modifier */, int state)
     InputWaited = 0;
     updateButtonText();
     return 1;
+}
+
+/* Give a newly assigned axis a usable range, from its rest position to the end it
+   was moved to. Values from the previous device (e.g. a throttle power of 0 for
+   a key) would leave the axis without any effect. Calibration refines this. */
+static void
+setAxisRange(tCmdInfo &cmd, int axis)
+{
+    const float rest = joyCenter.ax[axis];
+    const float end = joyInfo.ax[axis] >= rest ? 1.0f : -1.0f;
+    const bool steer = !strcmp(cmd.name, HM_ATT_LEFTSTEER) || !strcmp(cmd.name, HM_ATT_RIGHTSTEER);
+
+    if (cmd.ref.type == GFCTRL_TYPE_JOY_ATOB) {
+        /* Pressed over the last two thirds of the travel */
+        cmd.min = rest + (end - rest) * 0.33f;
+        cmd.max = end * 1.01f;
+    } else if (steer) {
+        cmd.min = rest;
+        cmd.max = end;
+        /* polarity of the turn */
+        cmd.pow = end;
+
+        /* Settings meant for a mouse make a wheel imprecise */
+        if (PushedType != GFCTRL_TYPE_JOY_AXIS) {
+            SteerSensVal = 1.0f;
+            SteerSpeedSensVal = 0.0f;
+            DeadZoneVal = 0.0f;
+        }
+    } else {
+        /* Small margins, as pedals seldom reach exactly both ends */
+        cmd.min = rest + (end - rest) * 0.03f;
+        cmd.max = rest + (end - rest) * 0.97f;
+        cmd.pow = 1.0f;
+    }
 }
 
 static int
@@ -481,6 +518,7 @@ configure_for_joy_axis:
                 Cmd[CurrentCmd].ref.type = GFCTRL_TYPE_JOY_AXIS;
 
             Cmd[CurrentCmd].ref.index = axis;
+            setAxisRange(Cmd[CurrentCmd], axis);
             str = GfctrlGetNameByRef(GFCTRL_TYPE_JOY_AXIS, axis);
             GfuiButtonSetText (ScrHandle, Cmd[CurrentCmd].Id, str);
             GfuiApp().eventLoop().postRedisplay();
@@ -509,6 +547,7 @@ onPush(void *vi)
     GfuiButtonSetText (ScrHandle, cmd->Id, "");
 
     /* Reset selected command action */
+    PushedType = cmd->ref.type;
     cmd->ref.index = -1;
     cmd->ref.type = GFCTRL_TYPE_NOT_AFFECTED;
 

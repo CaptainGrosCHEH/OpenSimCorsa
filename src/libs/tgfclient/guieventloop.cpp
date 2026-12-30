@@ -83,7 +83,6 @@ void GfuiEventLoop::injectKeyboardEvent(int code, int modifier, int state,
 	}
 	else
 	{
-#ifndef _WIN32
 		// Hard-coded Alt+Enter shortcut, to enable the user to quit/re-enter
 		// the full-screen mode ; as in SDL's full screen mode, events never reach
 		// the Window Manager, we need this trick for the user to enjoy
@@ -96,7 +95,6 @@ void GfuiEventLoop::injectKeyboardEvent(int code, int modifier, int state,
 				GfLogDebug("Toggle full-screen mode OFF \n");
 		}
 		else
-#endif
 		{
 			SDL_GetMouseState(&x, &y);
 			GfEventLoop::injectKeyboardEvent(code, modifier, state, unicode, x, y);
@@ -230,7 +228,12 @@ void GfuiEventLoop::operator()()
 				case SDL_WINDOWEVENT:
 					switch(event.window.event)
 					{
+						case SDL_WINDOWEVENT_RESTORED:
+						case SDL_WINDOWEVENT_FOCUS_GAINED:
+							GfScrKeepFullscreen();
+							break;
 						case SDL_WINDOWEVENT_SIZE_CHANGED:
+							GfScrKeepFullscreen();
 							if(_pPrivate->cbReshape)
 							{
 								_pPrivate->cbReshape(event.window.data1,event.window.data2);

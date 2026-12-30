@@ -29,6 +29,7 @@ email                : bertauxx@yahoo.fr
 #include <osg/Math>
 #include <osg/AlphaFunc>
 #include <osg/BlendFunc>
+#include <osg/Depth>
 #include <osg/CullFace>
 #include <osg/Geode>
 #include <osg/Group>
@@ -588,8 +589,13 @@ osg::Node* ReaderWriterACC::readObject(std::istream& stream, FileData& fileData,
                     }
                 }
 
+                const unsigned firstNew = group->getNumChildren();
+
                 for (unsigned i = 0; i < primitiveBins.size(); ++i)
                     primitiveBins[i].finalize(group.get(), fileData.getMaterial(i), textureData);
+
+                if (!m_bCar)
+                    splitTranslucent(group.get(), firstNew);
             }
         }
         else if (token == "kids")
@@ -827,6 +833,36 @@ void setAlphaClamp(osg::StateSet* stateSet,float clamp)
     osg::AlphaFunc* alphaFunc = new osg::AlphaFunc;
     alphaFunc->setFunction(osg::AlphaFunc::GREATER,clamp);
     stateSet->setAttributeAndModes( alphaFunc, osg::StateAttribute::ON );
+}
+
+// Draw translucent objects twice: first their solid parts, like any opaque
+// object, then their soft parts without writing to the depth buffer. Otherwise
+// the empty parts of a fence hide whatever is drawn behind it afterwards.
+void splitTranslucent(osg::Group* group, unsigned first)
+{
+    const unsigned last = group->getNumChildren();
+
+    for (unsigned i = first; i < last; ++i)
+    {
+        osg::Geode* solid = group->getChild(i)->asGeode();
+        osg::StateSet* state = solid ? solid->getStateSet() : 0;
+
+        if (!state || !(state->getMode(GL_BLEND) & osg::StateAttribute::ON)
+            || state->getAttribute(osg::StateAttribute::ALPHAFUNC))
+            continue;
+
+        osg::ref_ptr<osg::Geode> soft = osg::clone(solid, osg::CopyOp::SHALLOW_COPY);
+        osg::ref_ptr<osg::StateSet> softState = osg::clone(state, osg::CopyOp::SHALLOW_COPY);
+
+        setAlphaClamp(softState.get(), 0.01f);
+        softState->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false));
+        soft->setStateSet(softState.get());
+        group->addChild(soft.get());
+
+        setAlphaClamp(state, 0.65f);
+        state->setMode(GL_BLEND, osg::StateAttribute::OFF);
+        state->setRenderingHint(osg::StateSet::OPAQUE_BIN);
+    }
 }
 
 void setTranslucent(osg::StateSet* stateSet)

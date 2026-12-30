@@ -21,6 +21,10 @@ PREMIER ESSAI AVEC UN VOLANT
    - Trop faible ou trop fort : change la force generale.
 Monte ensuite la force progressivement.
 
+PLEIN ECRAN
+Options, affichage, "Full-screen". En jeu, Alt+Entree bascule entre plein ecran
+et fenetre. Le plein ecran utilise toujours la resolution du bureau.
+
 REGLAGES DU JEU
 Ils sont en general dans Documents\speed-dreams-2.settings, et partages avec
 Speed Dreams s'il est installe. En cas de souci au demarrage, renomme ce

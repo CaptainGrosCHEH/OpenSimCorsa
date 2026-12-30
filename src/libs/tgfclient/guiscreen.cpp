@@ -393,16 +393,7 @@ SDL_Surface* gfScrCreateWindow(int nWinWidth, int nWinHeight, int nTotalDepth,in
         0x00000000);
 
     if (bfVideoMode & SDL_WINDOW_FULLSCREEN)
-    {
-        SDL_Rect bounds;
-
-        /* Work around SDL2 bug */
-        if (SDL_GetDisplayBounds(GfScrStartDisplayId, &bounds) == 0) {
-            if (bounds.w == nWinWidth && bounds.h == nWinHeight)
-                SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
-            else SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN);
-        } else SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN);
-    }
+        GfScrSetFullscreen(true);
     return PScreenSurface;
 }
 
@@ -507,7 +498,19 @@ bool GfScrInitSDL2(int nWinWidth, int nWinHeight, int nFullScreen)
         bFullScreen = nFullScreen ? true : false;
 
     if(bFullScreen)
+    {
         bfVideoMode |= SDL_WINDOW_FULLSCREEN;
+
+        // Always use the resolution of the desktop: changing the one of the
+        // monitor is slow, and often fails or is reverted by the system.
+        SDL_Rect bounds;
+
+        if (SDL_GetDisplayBounds(GfScrStartDisplayId, &bounds) == 0)
+        {
+            nWinWidth = bounds.w;
+            nWinHeight = bounds.h;
+        }
+    }
 
 //* TODO : move and re-implement these?
     bool bAlphaChannel =
@@ -738,9 +741,19 @@ bool GfScrInitSDL2(int nWinWidth, int nWinHeight, int nFullScreen)
 
     if(GfuiWindow)
     {
-        SDL_SetWindowPosition(GfuiWindow, SDL_WINDOWPOS_CENTERED_DISPLAY(GfScrStartDisplayId), SDL_WINDOWPOS_CENTERED_DISPLAY(GfScrStartDisplayId));
-        SDL_ShowWindow(GfuiWindow);
-        SDL_RestoreWindow(GfuiWindow);
+        // Moving or restoring a full-screen window would revert it to windowed.
+        if (bfVideoMode & SDL_WINDOW_FULLSCREEN)
+        {
+            SDL_ShowWindow(GfuiWindow);
+            GfScrKeepFullscreen();
+            SDL_GetWindowSize(GfuiWindow, &nWinWidth, &nWinHeight);
+        }
+        else
+        {
+            SDL_SetWindowPosition(GfuiWindow, SDL_WINDOWPOS_CENTERED_DISPLAY(GfScrStartDisplayId), SDL_WINDOWPOS_CENTERED_DISPLAY(GfScrStartDisplayId));
+            SDL_ShowWindow(GfuiWindow);
+            SDL_RestoreWindow(GfuiWindow);
+        }
     }
 
     // Position Window if not full screen
@@ -760,6 +773,9 @@ bool GfScrInitSDL2(int nWinWidth, int nWinHeight, int nFullScreen)
 }
 bool GfScrInit(int nWinWidth, int nWinHeight, int nFullScreen)
 {
+    // Without this, Windows stretches the game on scaled displays.
+    SDL_SetHint("SDL_WINDOWS_DPI_AWARENESS", "permonitorv2");
+
     GfScrResizable = GfScrGetResizable();
     if (GfScrResizable)
         return GfScrInitSDL2();
@@ -878,21 +894,27 @@ bool GfScrToggleFullScreen()
 {
     Uint32 flags = SDL_GetWindowFlags(GfuiWindow);
 
-    if ((flags & SDL_WINDOW_FULLSCREEN) || (flags & SDL_WINDOW_FULLSCREEN_DESKTOP)) {
-        SDL_SetWindowFullscreen(GfuiWindow, 0);
-        return false;
-    } else {
-        SDL_Rect bounds;
+    const bool enable = !(flags & SDL_WINDOW_FULLSCREEN);
 
-        /* Work around SDL2 bug */
-        if (SDL_GetDisplayBounds(GfScrStartDisplayId, &bounds) == 0) {
-            if (bounds.w == GfScrWidth && bounds.h == GfScrHeight)
-                SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
-            else SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN);
-        } else SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN);
+    GfScrSetFullscreen(enable);
 
-        return true;
+    // The window was created as large as the desktop: make its borders reachable.
+    SDL_Rect bounds;
+
+    if (!enable && SDL_GetDisplayUsableBounds(SDL_GetWindowDisplayIndex(GfuiWindow), &bounds) == 0)
+    {
+        int w, h;
+
+        SDL_GetWindowSize(GfuiWindow, &w, &h);
+
+        if (w >= bounds.w || h >= bounds.h)
+        {
+            SDL_SetWindowSize(GfuiWindow, bounds.w * 4 / 5, bounds.h * 4 / 5);
+            SDL_SetWindowPosition(GfuiWindow, bounds.x + bounds.w / 10, bounds.y + bounds.h / 10);
+        }
     }
+
+    return enable;
 }
 
 /** Capture screen pixels into an RGB buffer (caller must free the here-allocated buffer).
@@ -1231,7 +1253,7 @@ void GfScrInitialWindowedPosition()
 
     if(full == 1)
     {
-        SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
+        GfScrSetFullscreen(true);
     }
     else if(full == 2)
     {
@@ -1313,8 +1335,23 @@ bool GfScrInitSDL2()
     return false;
 }
 
+// Whether the user wants a full-screen window.
+static bool GfScrWantFullscreen = false;
+
+/** Go back to full screen if something else than the user left it.
+    @ingroup	screen
+*/
+void GfScrKeepFullscreen()
+{
+    if (GfScrWantFullscreen && GfuiWindow
+        && !(SDL_GetWindowFlags(GfuiWindow) & (SDL_WINDOW_FULLSCREEN | SDL_WINDOW_MINIMIZED)))
+        SDL_SetWindowFullscreen(GfuiWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
+}
+
 void GfScrSetFullscreen(bool bFullScreen /* = true */)
 {
+    GfScrWantFullscreen = bFullScreen;
+
     if(bFullScreen == false)
     {
         SDL_SetWindowFullscreen(GfuiWindow, 0);
@@ -1470,7 +1507,7 @@ void gfScrSaveWindowState()
     if ((flags & SDL_WINDOW_FULLSCREEN) || (flags & SDL_WINDOW_FULLSCREEN_DESKTOP))
     {
         full = 1;
-        SDL_SetWindowFullscreen(GfuiWindow, 0);
+        GfScrSetFullscreen(false);
     }
 
     flags = SDL_GetWindowFlags(GfuiWindow);

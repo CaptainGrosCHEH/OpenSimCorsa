@@ -754,6 +754,59 @@ void HumanDriver::new_race(int index, tCarElt* car, tSituation *s)
     forceFeedback.readConfiguration(car->_carName);
 }
 
+// Preferences saved by older versions may keep the range of a mouse or a key for
+// a joystick axis, which then has no effect, or is always active. Use a sensible
+// one instead, pedals being supposed to be released for now.
+static void repairAxis(tControlCmd &cmd, int index)
+{
+    float rest = 0.0f;
+
+    if ((cmd.type != GFCTRL_TYPE_JOY_AXIS && cmd.type != GFCTRL_TYPE_JOY_ATOB)
+        || !gfctrlJoyReadAxis(cmd.val, &rest))
+        return;
+
+    const bool badRange = cmd.min == cmd.max || fabs(cmd.min) > 1.2f || fabs(cmd.max) > 1.2f;
+    const float end = rest > 0.5f ? -1.0f : 1.0f;
+
+    if (cmd.type == GFCTRL_TYPE_JOY_ATOB)
+    {
+        if (!cmd.minName || !cmd.maxName || !badRange)
+            return;
+
+        cmd.min = rest + (end - rest) * 0.33f;
+        cmd.max = end * 1.01f;
+    }
+    else if (index == CMD_LEFTSTEER || index == CMD_RIGHTSTEER)
+    {
+        if (!badRange)
+            return;
+
+        cmd.pow = index == CMD_LEFTSTEER ? -1.0f : 1.0f;
+        cmd.min = cmd.minVal = 0.0f;
+        cmd.max = cmd.pow;
+        cmd.sens = 1.0f;
+        cmd.spdSens = cmd.deadZone = 0.0f;
+    }
+    else if (index == CMD_THROTTLE || index == CMD_BRAKE || index == CMD_CLUTCH)
+    {
+        // [0, 1] is the default range: released pedals often read 1 or -1,
+        // so that e.g. the clutch would stay pressed.
+        const bool untouched = cmd.min == 0.0f && cmd.max == 1.0f;
+
+        if (!badRange && !untouched && cmd.pow != 0.0f)
+            return;
+
+        cmd.pow = 1.0f;
+        cmd.min = cmd.minVal = rest + (end - rest) * 0.03f;
+        cmd.max = rest + (end - rest) * 0.97f;
+    }
+    else
+        return;
+
+    GfLogWarning("Control '%s' was not calibrated: using [%.2f, %.2f].\n",
+                 cmd.name, cmd.min, cmd.max);
+}
+
 // Steering command [0, 1] for one side, from the position of a joystick axis.
 static float axisSteer(const tControlCmd &cmd, float ax, float speed)
 {
@@ -1541,6 +1594,10 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         car->_clutchCmd = 0;
         break;
     }
+
+    // Pedals are seldom perfectly still: ignore their noise.
+    if (car->_clutchCmd < 0.03f)
+        car->_clutchCmd = 0.0f;
 
     // if player's used the clutch manually then we dispense with autoClutch
     if (car->_clutchCmd != 0.0f)
@@ -2484,6 +2541,8 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
             else if (cmdCtrl[cmd].deadZone > 1.0)
                 cmdCtrl[cmd].deadZone = 1.0;
         }//if deadZoneName
+
+        repairAxis(cmdCtrl[cmd], cmd);
 
         if (cmdCtrl[cmd].min > cmdCtrl[cmd].max)
             std::swap(cmdCtrl[cmd].min, cmdCtrl[cmd].max);
