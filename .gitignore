@@ -2,3 +2,7 @@
 /build*/
 /packaging/3rdParty-devel/build*/
 /.cache/
+
+/deps/
+/dist/
+/logs/

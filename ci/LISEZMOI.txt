@@ -1,0 +1,44 @@
+OPENSIMCORSA - version personnelle derivee de Speed Dreams, sans lien avec son equipe
+Licence GPL v2 ou ulterieure (voir LICENSE), et licences libres des donnees.
+Sources : https://github.com/CaptainGrosCHEH/OpenSimCorsa
+
+LANCER
+1. Dezippe tout le dossier.
+2. Ouvre "Lancer OpenSimCorsa.bat".
+Windows peut afficher un avertissement, car le programme n'est pas signe.
+
+PREMIER ESSAI AVEC UN VOLANT
+Dans le pilote du volant, regle la force au minimum et garde les mains hors
+des rayons. Monte ensuite progressivement.
+
+SI LE VOLANT PART DANS LE MAUVAIS SENS
+En course : Echap > Force feedback, change l'option d'inversion (reverse).
+
+REGLAGES FINS (facultatif)
+Fichier : preferences.xml, dans le dossier drivers\human des reglages du jeu
+(en general Documents\speed-dreams-2.settings). Ferme le jeu avant.
+Dans la section "forceFeedback" > "default" > "effectsConfig", ajoute :
+
+  <section name="advanced">
+    <attnum name="profile" val="0"/>
+    <attnum name="understeer" val="50"/>
+    <attnum name="detail" val="30"/>
+    <attnum name="bumps" val="50"/>
+    <attnum name="lockup" val="50"/>
+    <attnum name="parking" val="50"/>
+    <attnum name="damping" val="-1"/>
+    <attnum name="mechanicalTrail" val="20"/>
+    <attnum name="rate" val="-1"/>
+  </section>
+
+profile         0 auto, 1 engrenages, 2 courroie, 3 direct drive (force a 60 %)
+understeer      allegement du volant quand l'avant glisse (0 a 100)
+detail          accentue les variations rapides (0 a 200)
+bumps           bosses et vibreurs (0 a 200)
+lockup          vibration au blocage des roues avant (0 a 200)
+parking         resistance a l'arret (0 a 200)
+damping         amortissement ; a augmenter si le volant oscille (-1 = auto)
+mechanicalTrail chasse en mm ; plus haut = volant plus lourd en virage
+rate            envois par seconde (-1 = auto) ; 100 si le volant saccade
+
+La force globale se regle dans le menu du jeu.
