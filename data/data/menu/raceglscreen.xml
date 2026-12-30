@@ -19,33 +19,46 @@
   <section name="translatable">
     <section name="soft">
       <attstr name="text" val="Soft"/>
+      <attstr name="text-fra" val="Tendre"/>
       <attstr name="text-ru" val="Мягкие"/>
       <attstr name="text-cat" val="Tous"/>
       <attstr name="text-spa" val="Blandos"/>
     </section>
     <section name="medium">
       <attstr name="text" val="Medium"/>
+      <attstr name="text-fra" val="Medium"/>
       <attstr name="text-ru" val="Средние"/>
       <attstr name="text-cat" val="Mitjos"/>
       <attstr name="text-spa" val="Medios"/>
     </section>
     <section name="hard">
       <attstr name="text" val="Hard"/>
+      <attstr name="text-fra" val="Dur"/>
       <attstr name="text-ru" val="Жесткие"/>
       <attstr name="text-cat" val="Durs"/>
       <attstr name="text-spa" val="Duros"/>
     </section>
     <section name="wet">
-      <attstr name="text" val="Wet"/>
+      <attstr name="text" val="Intermediate"/>
+      <attstr name="text-fra" val="Intermédiaire"/>
       <attstr name="text-ru" val="Промежуточные"/>
       <attstr name="text-cat" val="Pluja"/>
       <attstr name="text-spa" val="Lluvia"/>
     </section>
     <section name="extrem wet">
-      <attstr name="text" val="Extreme wet"/>
+      <attstr name="text" val="Rain"/>
+      <attstr name="text-fra" val="Pluie"/>
       <attstr name="text-ru" val="Дождевые"/>
       <attstr name="text-cat" val="Pluja extrema"/>
       <attstr name="text-spa" val="Lluvia extrema"/>
+    </section>
+    <section name="dirt">
+      <attstr name="text" val="Dirt"/>
+      <attstr name="text-fra" val="Terre"/>
+    </section>
+    <section name="snow">
+      <attstr name="text" val="Snow"/>
+      <attstr name="text-fra" val="Neige (clous)"/>
     </section>
     <section name="unsupported">
       <attstr name="text" val="Unsupported"/>

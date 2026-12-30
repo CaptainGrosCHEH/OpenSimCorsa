@@ -101,6 +101,16 @@
       <attstr name="color" val="0xFFFFFF"/>
       <attstr name="font" val="medium"/>
     </section>
+    <section name="advancedroad">
+      <attstr name="type" val="edit box"/>
+      <attnum name="max len" val="6"/>
+      <attnum name="x" val="560"/>
+      <attnum name="y" val="85"/>
+      <attnum name="width" val="60"/>
+      <attstr name="h align" val="right"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium"/>
+    </section>
     <section name="advancedmechanicalTrail">
       <attstr name="type" val="edit box"/>
       <attnum name="max len" val="6"/>
@@ -214,7 +224,7 @@
       <attnum name="y" val="86"/>
       <attstr name="text" val=""/>
       <attstr name="h align" val="left"/>
-      <attnum name="width" val="560"/>
+      <attnum name="width" val="310"/>
       <attnum name="max len" val="120"/>
       <attstr name="font" val="small_t"/>
       <attstr name="color" val="0xFFCC00"/>
@@ -545,7 +555,7 @@
       <attnum name="x" val="340"/>
       <attnum name="y" val="180"/>
       <attstr name="text" val="Locked wheels (%):"/>
-      <attstr name="text-fra" val="Blocage des roues (%) :"/>
+      <attstr name="text-fra" val="Glisse, blocage, ABS (%) :"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="210"/>
       <attstr name="font" val="small_t"/>
@@ -587,6 +597,25 @@
       <attnum name="y" val="150"/>
       <attstr name="text" val="Wheel rotation (deg, 0: off):"/>
       <attstr name="text-fra" val="Rotation du volant (°, 0 : non) :"/>
+      <attstr name="h align" val="right"/>
+      <attnum name="width" val="210"/>
+      <attstr name="font" val="small_t"/>
+      <attstr name="color" val="0xa6a6a6"/>
+    </section>
+    <section name="36">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="330"/>
+      <attnum name="y" val="85"/>
+      <attnum name="width" val="225"/>
+      <attnum name="height" val="24"/>
+      <attstr name="image" val="data/img/bg-button-big-normal.png"/>
+    </section>
+    <section name="37">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="340"/>
+      <attnum name="y" val="90"/>
+      <attstr name="text" val="Road and shocks (%):"/>
+      <attstr name="text-fra" val="Route et chocs (%) :"/>
       <attstr name="h align" val="right"/>
       <attnum name="width" val="210"/>
       <attstr name="font" val="small_t"/>

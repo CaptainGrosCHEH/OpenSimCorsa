@@ -50,6 +50,7 @@
 
 	<section name="Sound">
 		<attstr name="engine sample" val="360.wav"/>
+		<attstr name="engine model" val="Challenge V8"/>
 		<attnum name="rpm scale" val="1.0"/>
 	</section>
 
@@ -508,9 +509,9 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3200"/>
-		<attnum name="mu" val="1.13"/>
+		<attnum name="mu" val="0.955"/>
 		<!-- tire degradation -->
-		<attnum name="initial temperature" unit="C" val="40.0"/>
+		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="70.0"/>
 		<attnum name="hysteresis" val="1.00"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
@@ -536,9 +537,9 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3200"/>
-		<attnum name="mu" val="1.13"/>
+		<attnum name="mu" val="0.955"/>
 		<!-- tire degradation -->
-		<attnum name="initial temperature" unit="C" val="40.0"/>
+		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="70.0"/>
 		<attnum name="hysteresis" val="1.00"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
@@ -564,9 +565,9 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3800"/>
-		<attnum name="mu" val="1.17"/>
+		<attnum name="mu" val="0.99"/>
 		<!-- tire degradation -->
-		<attnum name="initial temperature" unit="C" val="40.0"/>
+		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="70.0"/>
 		<attnum name="hysteresis" val="1.00"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
@@ -592,9 +593,9 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3800"/>
-		<attnum name="mu" val="1.17"/>
+		<attnum name="mu" val="0.99"/>
 		<!-- tire degradation -->
-		<attnum name="initial temperature" unit="C" val="40.0"/>
+		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="70.0"/>
 		<attnum name="hysteresis" val="1.00"/>
 		<attnum name="tire cooling factor" val="0.000075"/>

@@ -182,33 +182,46 @@
             <attstr name="text-ru" val="Состав шин"/>
             <section name="soft">
                 <attstr name="text" val="SOFT"/>
+                <attstr name="text-fra" val="TENDRE"/>
                 <attstr name="text-spa" val="SOFT"/>
                 <attstr name="text-cat" val="TOUS"/>
                 <attstr name="text-ru" val="МЯГКИЕ"/>
             </section>
             <section name="medium">
                 <attstr name="text" val="MEDIUM"/>
+                <attstr name="text-fra" val="MEDIUM"/>
                 <attstr name="text-spa" val="MEDIO"/>
                 <attstr name="text-cat" val="MITJOS"/>
                 <attstr name="text-ru" val="СРЕДНИЕ"/>
             </section>
             <section name="hard">
                 <attstr name="text" val="HARD"/>
+                <attstr name="text-fra" val="DUR"/>
                 <attstr name="text-spa" val="HARD"/>
                 <attstr name="text-cat" val="DURS"/>
                 <attstr name="text-ru" val="ЖЕСТКИЕ"/>
             </section>
             <section name="wet">
-                <attstr name="text" val="WET"/>
+                <attstr name="text" val="INTERMEDIATE"/>
+                <attstr name="text-fra" val="INTERMÉDIAIRE"/>
                 <attstr name="text-spa" val="WET"/>
                 <attstr name="text-cat" val="PLUJA"/>
                 <attstr name="text-ru" val="ПРОМЕЖУТОЧНЫЕ"/>
             </section>
             <section name="extwet">
-                <attstr name="text" val="EXT WET"/>
+                <attstr name="text" val="RAIN"/>
+                <attstr name="text-fra" val="PLUIE"/>
                 <attstr name="text-spa" val="EXT WET"/>
                 <attstr name="text-cat" val="PLUJA EXT"/>
                 <attstr name="text-ru" val="ДОЖДЕВЫЕ"/>
+            </section>
+            <section name="dirt">
+                <attstr name="text" val="DIRT"/>
+                <attstr name="text-fra" val="TERRE"/>
+            </section>
+            <section name="snow">
+                <attstr name="text" val="SNOW"/>
+                <attstr name="text-fra" val="NEIGE"/>
             </section>
         </section>
         <section name="frontwing">
