@@ -1,0 +1,10 @@
+Submodule 'freesolid' (https://github.com/CaptainGrosCHEH/OpenSimCorsa.git) registered for path 'freesolid'
+Submodule 'data' (https://github.com/CaptainGrosCHEH/OpenSimCorsa.git) registered for path 'speed-dreams-data'
+Cloning into '/home/runner/work/OpenSimCorsa/OpenSimCorsa/freesolid'...
+Cloning into '/home/runner/work/OpenSimCorsa/OpenSimCorsa/speed-dreams-data'...
+From https://github.com/CaptainGrosCHEH/OpenSimCorsa
+ * branch            2c0071923be6afb487ed4e3b84da501f0a2e7e2d -> FETCH_HEAD
+Submodule path 'freesolid': checked out '2c0071923be6afb487ed4e3b84da501f0a2e7e2d'
+From https://github.com/CaptainGrosCHEH/OpenSimCorsa
+ * branch            892f3f2c1b30831a6320673532473a9e032b2f83 -> FETCH_HEAD
+Submodule path 'speed-dreams-data': checked out '892f3f2c1b30831a6320673532473a9e032b2f83'
