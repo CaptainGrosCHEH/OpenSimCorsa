@@ -70,7 +70,7 @@ class TGFCLIENT_API ForceFeedbackManager {
 		void readConfigurationFromFileSection(const std::string &configFileUrl, const std::string &effectsSectionPath);
 
 		int getValue(const char *effect, const char *param, int defaultValue) const;
-		float getRatio(const char *effect, const char *param) const;
+		float getLevel(const char *effect, const char *param, int defaultValue) const;
 		void updateSettings(tCarElt* car, int index);
 
 		struct CarState {
@@ -79,7 +79,8 @@ class TGFCLIENT_API ForceFeedbackManager {
 			int rate; // Hz
 			int index;
 			bool configured;
-			CarState() : rate(200), index(-1), configured(false) {}
+			bool enabled;
+			CarState() : rate(200), index(-1), configured(false), enabled(true) {}
 		};
 
 		// Keep last: other modules access the public members above.

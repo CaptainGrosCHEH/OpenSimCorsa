@@ -115,16 +115,26 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
     this->effectsConfig.clear();
 
     //settings that may be missing from the preferences file
+    //those depending on the wheel are common to all cars
+    std::map<std::string, int> &global = this->effectsConfig["globalEffect"];
+    global["enabled"] = 1;
+    global["reverse"] = 0;
+    global["multiplier"] = 100;       // %
+    global["profile"] = 0;            // 0: auto, see Profiles
+    global["minimumForce"] = -1;      // %, -1: from the profile
+    global["damping"] = -1;           // %, -1: from the profile
+    global["rate"] = -1;              // Hz, -1: from the profile
+
+    //levels are in %, 100 being the force computed from the tyres
     std::map<std::string, int> &advanced = this->effectsConfig["advanced"];
-    advanced["profile"] = 0;          // 0: auto, see Profiles
+    advanced["align"] = 100;
     advanced["mechanicalTrail"] = 20; // mm
-    advanced["understeer"] = 50;      // %
-    advanced["detail"] = 30;          // %
-    advanced["bumps"] = 50;           // %
-    advanced["lockup"] = 50;          // %
-    advanced["parking"] = 50;         // %
-    advanced["damping"] = -1;         // %, -1: from the profile
-    advanced["rate"] = -1;            // Hz, -1: from the profile
+    advanced["understeer"] = 50;
+    advanced["detail"] = 30;
+    advanced["bumps"] = 50;
+    advanced["lockup"] = 50;
+    advanced["parking"] = 50;
+    advanced["engine"] = 0;
 
     //read the default configuration (this should always exist)
     this->readConfigurationFromFileSection(configFileUrl, effectsSectionPathDefault);
@@ -266,22 +276,9 @@ int ForceFeedbackManager::getValue(const char *effect, const char *param, int de
     return value == it->second.end() ? defaultValue : value->second;
 }
 
-// Some settings predate this implementation and have arbitrary units. What still
-// makes sense is how much the user changed them compared to the default ones.
-float ForceFeedbackManager::getRatio(const char *effect, const char *param) const
+float ForceFeedbackManager::getLevel(const char *effect, const char *param, int defaultValue) const
 {
-    const std::map<std::string, std::map<std::string, int> >::const_iterator it =
-        this->effectsConfigDefault.find(effect);
-
-    if (it == this->effectsConfigDefault.end())
-        return 1.0f;
-
-    const std::map<std::string, int>::const_iterator value = it->second.find(param);
-
-    if (value == it->second.end() || value->second == 0)
-        return 1.0f;
-
-    return clampf((float)getValue(effect, param, value->second) / value->second, 0.0f, 4.0f);
+    return clampf(getValue(effect, param, defaultValue) / 100.0f, 0.0f, 2.0f);
 }
 
 void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
@@ -295,40 +292,33 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
         state.index = index;
     }
 
-    int profile = getValue("advanced", "profile", 0);
+    int profile = getValue("globalEffect", "profile", 0);
 
     if (profile <= 0 || profile >= NbProfiles)
         profile = detectProfile(index);
 
     const WheelProfile &wheel = Profiles[profile];
+    const int minimum = getValue("globalEffect", "minimumForce", -1);
+    const int damping = getValue("globalEffect", "damping", -1);
+    const int rate = getValue("globalEffect", "rate", -1);
 
-    set.gain = clampf(getValue("globalEffect", "multiplier", 100) / 100.0f, 0.0f, 2.0f)
-        * wheel.gain / 100.0f;
-    set.reverse = getValue("globalEffect", "reverse", 0) == 1;
-    set.minimum = clampf(std::max(getValue("globalEffect", "minimum", 0), wheel.minimum)
-        / 100.0f, 0.0f, 0.3f);
-
-    const float align = getValue("autocenterEffect", "enabled", 1) ?
-        getRatio("autocenterEffect", "frontwheelsmultiplier") : 0.0f;
-
-    set.pneumatic = align;
-    set.trail = align * clampf(getValue("advanced", "mechanicalTrail", 20) / 1000.0f, 0.0f, 0.1f);
-    set.smoothing = wheel.smoothing * getRatio("autocenterEffect", "smoothing");
-    set.understeer = clampf(getValue("advanced", "understeer", 50) / 100.0f, 0.0f, 1.0f);
-    set.detail = clampf(getValue("advanced", "detail", 30) / 100.0f, 0.0f, 2.0f);
-    set.bumps = clampf(getValue("advanced", "bumps", 50) / 100.0f, 0.0f, 2.0f);
-    set.lockup = clampf(getValue("advanced", "lockup", 50) / 100.0f, 0.0f, 2.0f);
-    set.engine = getValue("engineRevvingEffect", "enabled", 0) ?
-        0.5f * getRatio("engineRevvingEffect", "multiplier") : 0.0f;
-    set.parking = getValue("lowSpeedConstantForceEffect", "enabled", 1) ?
-        clampf(getValue("advanced", "parking", 50) / 100.0f, 0.0f, 2.0f)
-            * getRatio("lowSpeedConstantForceEffect", "maxForce") : 0.0f;
-
-    const int damping = getValue("advanced", "damping", -1);
-    set.damping = clampf((damping < 0 ? wheel.damping : damping) / 100.0f, 0.0f, 1.0f);
-
-    const int rate = getValue("advanced", "rate", -1);
+    state.enabled = getValue("globalEffect", "enabled", 1) != 0;
     state.rate = rate <= 0 ? wheel.rate : std::min(500, std::max(50, rate));
+    set.gain = getLevel("globalEffect", "multiplier", 100) * wheel.gain / 100.0f;
+    set.reverse = getValue("globalEffect", "reverse", 0) == 1;
+    set.minimum = clampf((minimum < 0 ? wheel.minimum : minimum) / 100.0f, 0.0f, 0.3f);
+    set.damping = clampf((damping < 0 ? wheel.damping : damping) / 100.0f, 0.0f, 1.0f);
+    set.smoothing = wheel.smoothing;
+
+    set.pneumatic = getLevel("advanced", "align", 100);
+    set.trail = set.pneumatic
+        * clampf(getValue("advanced", "mechanicalTrail", 20) / 1000.0f, 0.0f, 0.1f);
+    set.understeer = std::min(1.0f, getLevel("advanced", "understeer", 50));
+    set.detail = getLevel("advanced", "detail", 30);
+    set.bumps = getLevel("advanced", "bumps", 50);
+    set.lockup = getLevel("advanced", "lockup", 50);
+    set.parking = getLevel("advanced", "parking", 50);
+    set.engine = getLevel("advanced", "engine", 0);
 
     if (state.configured)
         return;
@@ -372,6 +362,12 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index)
 
     if (!state.configured || state.index != index)
         updateSettings(car, index);
+
+    if (!state.enabled)
+    {
+        this->force = 0;
+        return;
+    }
 
     FfbInput in;
 
