@@ -95,6 +95,8 @@ private :
         const;
 
 public :
+    static bool showSteeringWheel; // in the driver's view
+
     SDCar(void);
     ~SDCar(void);
 

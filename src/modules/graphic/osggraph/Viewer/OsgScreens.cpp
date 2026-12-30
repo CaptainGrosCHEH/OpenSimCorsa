@@ -235,6 +235,24 @@ void SDScreens::changeCamera(long p)
     }
 }
 
+// Go to the bonnet view, or from there to the driver's one.
+void SDScreens::toggleBonnetCamera()
+{
+    int camList, camNum;
+
+    getActiveView()->getCameras()->getIntSelectedListAndCamera(&camList, &camNum);
+    camNum = camList == 0 && camNum == 2 ? 0 : 2; // see SDCameras
+
+    if (m_SpanSplit && getActiveView()->getViewOffset())
+    {
+        for (int i = 0; i < m_NbActiveScreens; i++)
+            if (Screens[i]->getViewOffset())
+                Screens[i]->getCameras()->selectCamera(0, camNum);
+    }
+    else
+        getActiveView()->getCameras()->selectCamera(0, camNum);
+}
+
 int prevCamList=0;
 int prevCamNum=0;
 bool usingRearCam = false;

@@ -147,6 +147,21 @@ static void SDDriverView(void *)
     SDSelectCamera(0);
 }
 
+static void SDBonnetView(void *)
+{
+    screens->toggleBonnetCamera();
+}
+
+// Show or hide the steering wheel in the driver's view: useless when a real one
+// is in front of the screen.
+static void SDToggleSteeringWheel(void *)
+{
+    SDCar::showSteeringWheel = !SDCar::showSteeringWheel;
+    GfParmSetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_STEERWHEEL,
+                 SDCar::showSteeringWheel ? GR_VAL_YES : GR_VAL_NO);
+    GfParmWriteFile(NULL, grHandle, "Graph");
+}
+
 static void SDCarView(void *)
 {
     SDSelectCamera(1);
@@ -356,6 +371,8 @@ int initView(int x, int y, int width, int height, int /* flag */, void *screen)
     GfuiAddKey( screen, GFUIK_PAGEDOWN, tr(h, "car/next"), (void*)0, SDNextCar, NULL);
 
     GfuiAddKey(screen, GFUIK_F2,       tr(h, "views/1stperson"),      NULL, SDDriverView, NULL);
+    GfuiAddKey(screen, 'v',            tr(h, "views/bonnet"),         NULL, SDBonnetView, NULL);
+    GfuiAddKey(screen, 'w',            tr(h, "views/steeringwheel"),  NULL, SDToggleSteeringWheel, NULL);
     GfuiAddKey(screen, GFUIK_F3,       tr(h, "views/3rdperson"),         NULL, SDCarView, NULL);
     GfuiAddKey(screen, GFUIK_F4,       tr(h, "views/sidecar"),    NULL, SDSideCarView, NULL);
     GfuiAddKey(screen, GFUIK_F5,       tr(h, "views/upcar"),       NULL, SDUpCarView, NULL);
@@ -582,6 +599,8 @@ int  initCars(tSituation *s)
     if (!grHandle)
     {
         grHandle = GfParmReadFileLocal(GR_PARAM_FILE, GFPARM_RMODE_STD | GFPARM_RMODE_CREAT);
+        SDCar::showSteeringWheel = strcmp(GfParmGetStr(grHandle, GR_SCT_GRAPHIC,
+            GR_ATT_STEERWHEEL, GR_VAL_YES), GR_VAL_NO) != 0;
     }
 
     //initialize particles

@@ -777,6 +777,7 @@ TGFCLIENT_API void gfctrlJoyForceStop(int index);
 TGFCLIENT_API bool gfctrlJoyReadAxis(int axis, float *value);
 TGFCLIENT_API bool gfctrlJoyGetUsbId(int index, int *vendor, int *product);
 TGFCLIENT_API bool gfctrlJoyIsWheel(int index);
+TGFCLIENT_API bool gfctrlJoyForceTest(std::string &report);
 TGFCLIENT_API void GfctrlJoySetAxis(int joy, int axis, float value);
 TGFCLIENT_API void GfctrlJoySetButton(int joy, int button, int value);
 TGFCLIENT_API std::string & GfctrlJoyName(int joy);

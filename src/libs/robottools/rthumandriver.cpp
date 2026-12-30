@@ -105,6 +105,7 @@ typedef struct HumanContext
     int			nbPitStopProg;
     bool		paramAsr;
     bool		paramAbs;
+    bool		absInCar;           // the physics engine simulates the ABS of the car
     bool		relButNeutral;
     bool		seqShftAllowNeutral;
     bool		seqShftAllowReverse;
@@ -572,6 +573,7 @@ void HumanDriver::init_track(int index,
     speedLimit = curTrack->pits.speedLimit;
 
     // simuV4 ...
+    HCtx[idx]->absInCar = !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_ABSINSIMU, VAL_NO), VAL_YES);
     HCtx[idx]->brakeRep = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKREP, (char*)NULL, 0.5);
     HCtx[idx]->brakeCorr = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKCOR_FR, (char*)NULL, 0.0f);
     HCtx[idx]->useESP = HCtx[idx]->brakeCorr != 0;
@@ -1767,7 +1769,10 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         car->_accelCmd = brake;
     }
 
-    if (HCtx[idx]->paramAbs)
+    // Much finer than what can be done here, once per frame
+    car->ctrl.absOff = !HCtx[idx]->paramAbs;
+
+    if (HCtx[idx]->paramAbs && !HCtx[idx]->absInCar)
     {
         if (fabs(car->_speed_x) > 10.0 && car->_brakeCmd > 0.0)
         {

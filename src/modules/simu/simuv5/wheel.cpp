@@ -565,6 +565,35 @@ void SimWheelUpdateRide(tCar *car, int index)
     // ... Option TCL
 }
 
+// ABS: regulate the brake torque of each wheel around the slip of maximum grip.
+// In a corner, part of the slip is used by the side force, and the wheel is
+// braked less, so that the car can still be steered.
+static void SimWheelUpdateAbs(tCar *car, int index, tdble sx, tdble sy, tdble v)
+{
+    static const tdble ReleaseTime = 0.015f; // s, for a slip twice the target
+    static const tdble ApplyTime = 0.12f;    // s
+    static const tdble MinSpeed = 1.5f;      // m/s, wheels may lock below
+    tBrake *brake = &(car->wheel[index].brake);
+
+    if (car->ctrl->absOff || brake->pressure <= 0.0f || v < MinSpeed)
+    {
+        brake->ABS = 1.0f;
+        return;
+    }
+
+    const tdble optimum = car->carElt->_wheelSlipOpt(index);
+    const tdble side = MIN(0.95f, (tdble)fabs(sy) / optimum);
+    const tdble target = 0.75f * optimum * MAX(0.25f, (tdble)sqrt(1.0f - side * side));
+    const tdble excess = (sx - target) / target;
+
+    if (excess > 0.0f)
+        brake->ABS -= MIN(3.0f, excess) * SimDeltaTime / ReleaseTime;
+    else
+        brake->ABS += MIN(1.0f, -2.0f * excess) * SimDeltaTime / ApplyTime;
+
+    brake->ABS = MAX(0.05f, MIN(1.0f, brake->ABS));
+}
+
 void SimWheelUpdateForce(tCar *car, int index)
 {
     tWheel *wheel = &(car->wheel[index]);
@@ -861,16 +890,7 @@ void SimWheelUpdateForce(tCar *car, int index)
 
     // Option ABS ...
     if (car->features & FEAT_ABSINSIMU)
-    {
-        //tdble ABS_SlipScale = 0.1f;		// Make it be a parameter later
-        //tdble ABS_BrakeScale = 1.0f;	// Make it be a parameter later
-
-        // If slip is over the limit, reduce brake command for this wheel
-        if (sx > car->ABS_SlipScale)
-            wheel->brake.ABS = (tdble) MAX(0.0,MIN(1.0,1 - car->ABS_BrakeScale * sx));
-        else
-            wheel->brake.ABS = 1.0f;
-    }
+        SimWheelUpdateAbs(car, index, sx, sy, v);
     // ... Option ABS
 }
 

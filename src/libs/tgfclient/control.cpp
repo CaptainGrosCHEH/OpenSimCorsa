@@ -128,6 +128,7 @@ static tCtrlJoyInfo *joyInfoCopy = NULL;
 //static tCtrlJoyInfo joyInfo;
 static SDL_Haptic *Haptics[GFCTRL_JOY_NUMBER] = {NULL};
 static SDL_HapticEffect cfx[GFCTRL_JOY_NUMBER];
+static std::string hapticErrors[GFCTRL_JOY_NUMBER]; // why force feedback is not available
 static unsigned int 	rfx_timeout[GFCTRL_JOY_NUMBER];
 static int id[GFCTRL_JOY_NUMBER];
 static std::string names[GFCTRL_JOY_NUMBER];
@@ -280,6 +281,28 @@ std::string &GfctrlJoyName(int joy)
     return names[joy];
 }
 
+// Open the force feedback part of a joystick.
+static SDL_Haptic *
+gfctrlHapticOpen(int index)
+{
+    SDL_ClearError();
+
+    SDL_Haptic *haptic = SDL_HapticOpenFromJoystick(Joysticks[index]);
+
+    hapticErrors[index] = haptic ? "" : SDL_GetError();
+
+    // Some drivers expose it as another device with the same name
+    for (int i = 0; !haptic && i < SDL_NumHaptics(); i++)
+    {
+        const char *name = SDL_HapticName(i);
+
+        if (name && names[index] == name && !SDL_HapticOpened(i))
+            haptic = SDL_HapticOpen(i);
+    }
+
+    return haptic;
+}
+
 // First time (lazy) initialization.
 void
 gfctrlJoyInit(void)
@@ -319,7 +342,7 @@ gfctrlJoyInit(void)
         rfx_timeout[index] = 0;
 
         // Find which Haptic device relates to this joystick
-        Haptics[index] = SDL_HapticOpenFromJoystick(Joysticks[index]);
+        Haptics[index] = gfctrlHapticOpen(index);
 
         SDL_JoystickType type = SDL_JoystickGetType(Joysticks[index]);
 
@@ -349,8 +372,10 @@ gfctrlJoyInit(void)
         // add an CF effect on startup
         gfctrlJoyConstantForce(index, 0, 0);
 
-        // Check for Rumble capability
-        if (SDL_HapticRumbleSupported(Haptics[index]) == SDL_TRUE) {
+        // Check for Rumble capability. Useless for a wheel, and one effect less
+        // to share its motor with.
+        if ((SDL_HapticQuery(Haptics[index]) & SDL_HAPTIC_CONSTANT) == 0
+            && SDL_HapticRumbleSupported(Haptics[index]) == SDL_TRUE) {
             if (SDL_HapticRumbleInit(Haptics[index]) != 0)
                 GfLogError("Couldn't init rumble on joystick %d: %s\n", index, SDL_GetError());
             else
@@ -378,7 +403,7 @@ struct FfbStream
     double excess;          // backlog that can be caught up
     float sampleRate;       // Hz
     int period;             // ms between two updates of the device
-    Uint32 lastPush, lastSend, windowStart, retryAt;
+    Uint32 lastPush, lastSend, windowStart, retryAt, lastCheck;
     int lastLevel;
     bool active;
 };
@@ -415,6 +440,7 @@ gfctrlJoySendForce(int index, int level)
         if (id[index] < 0)
         {
             id[index] = -1;
+            hapticErrors[index] = SDL_GetError();
             GfLogError("Couldn't create force feedback effect on joystick %d: %s\n",
                        index, SDL_GetError());
             return false;
@@ -422,6 +448,7 @@ gfctrlJoySendForce(int index, int level)
 
         if (SDL_HapticRunEffect(Haptics[index], id[index], 1) != 0)
         {
+            hapticErrors[index] = SDL_GetError();
             GfLogError("Couldn't start force feedback on joystick %d: %s\n",
                        index, SDL_GetError());
             SDL_HapticDestroyEffect(Haptics[index], id[index]);
@@ -432,7 +459,24 @@ gfctrlJoySendForce(int index, int level)
         return true;
     }
 
-    return SDL_HapticUpdateEffect(Haptics[index], id[index], &cfx[index]) == 0;
+    if (SDL_HapticUpdateEffect(Haptics[index], id[index], &cfx[index]) == 0)
+        return true;
+
+    // Start again with a new effect next time
+    hapticErrors[index] = SDL_GetError();
+    GfLogError("Couldn't update force feedback on joystick %d: %s\n", index, SDL_GetError());
+    SDL_HapticDestroyEffect(Haptics[index], id[index]);
+    id[index] = -1;
+    return false;
+}
+
+// Windows stops the effects of a device whenever it is lost, be it for a moment
+// (other program, USB hiccup). Updating them still works, but has no effect.
+static void
+gfctrlJoyKeepForce(int index)
+{
+    if (id[index] >= 0 && SDL_HapticGetEffectStatus(Haptics[index], id[index]) == 0)
+        SDL_HapticRunEffect(Haptics[index], id[index], 1);
 }
 
 // Advance the player by 'elapsed' seconds and return the average of the samples
@@ -522,7 +566,11 @@ gfctrlFfbRun(void * /* data */)
                 force *= starved < 100 ? 1.0f - starved / 100.0f : 0.0f;
 
             const int level = (int)(force * 32767.0f);
-            const bool send = level != st.lastLevel && (Sint32)(now - st.retryAt) >= 0;
+            const bool check = now - st.lastCheck > 500;
+            const bool send = (check || level != st.lastLevel) && (Sint32)(now - st.retryAt) >= 0;
+
+            if (send && check)
+                st.lastCheck = now;
 
             // Taken before releasing ffbLock, so that gfctrlJoyForceStop()
             // cannot be overtaken by an older force.
@@ -534,6 +582,9 @@ gfctrlFfbRun(void * /* data */)
             if (send)
             {
                 const bool sent = gfctrlJoySendForce(i, level);
+
+                if (sent && check)
+                    gfctrlJoyKeepForce(i);
 
                 SDL_UnlockMutex(hapticLock);
                 SDL_LockMutex(ffbLock);
@@ -695,6 +746,50 @@ gfctrlJoyConstantForce(int index, int level, int /* dir */)
     SDL_LockMutex(hapticLock);
     gfctrlJoySendForce(index, level);
     SDL_UnlockMutex(hapticLock);
+}
+
+/** Shake every wheel gently, to check that force feedback works.
+    @ingroup	ctrl
+    @param	report	name of the devices, or reason of the failure
+    @return	false if no wheel accepted the force
+*/
+bool
+gfctrlJoyForceTest(std::string &report)
+{
+    static const int Levels[] = {9000, -9000, 9000, -9000, 0};
+    bool success = false;
+
+    report.clear();
+
+    if (gfctrlJoyPresent == GFCTRL_JOY_UNTESTED || !gfctrlFfbInitLocks())
+        return false;
+
+    SDL_LockMutex(hapticLock);
+
+    for (int i = 0; i < gfctrlJoyPresent; i++)
+    {
+        bool sent = Haptics[i] != NULL;
+
+        for (unsigned k = 0; sent && k < sizeof(Levels) / sizeof(*Levels); k++)
+        {
+            sent = gfctrlJoySendForce(i, Levels[k]);
+            gfctrlJoyKeepForce(i);
+            SDL_Delay(k == 4 ? 0 : 180);
+        }
+
+        if (sent)
+        {
+            // Successes first, errors do not matter any more
+            report = success ? report + ", " + names[i] : names[i];
+            success = true;
+        }
+        else if (!success && Joysticks[i]
+                 && (Haptics[i] || SDL_JoystickIsHaptic(Joysticks[i]) == SDL_TRUE))
+            report += names[i] + " (" + hapticErrors[i] + ") ";
+    }
+
+    SDL_UnlockMutex(hapticLock);
+    return success;
 }
 
 void

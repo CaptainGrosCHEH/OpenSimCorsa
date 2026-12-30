@@ -53,6 +53,8 @@ namespace osggraph {
 
 class SDRender;
 
+bool SDCar::showSteeringWheel = true;
+
 SDCar::SDCar(void) :
     carTransform(NULL),
     lights_branch(NULL),
@@ -1090,6 +1092,9 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
                 this->SteerRot2->setMatrix(rotation);
                 GfLogDebug(" # update steer branch\n");
             }
+
+            if (!showSteeringWheel)
+                this->SteerSelector->setAllChildrenOff();
         }
     }
 

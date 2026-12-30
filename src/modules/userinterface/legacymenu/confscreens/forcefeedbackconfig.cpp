@@ -116,6 +116,24 @@ onSaveForceFeedbackConfig(void * /* dummy */)
 
 }
 
+static int TestResultId = -1;
+static std::string TestSentText, TestNoneText;
+
+// Shake the wheel, and tell what happened
+static void
+onTest(void * /* dummy */)
+{
+	std::string report;
+
+	if (gfctrlJoyForceTest(report))
+		report += TestSentText;
+	else if (report.empty())
+		report = TestNoneText;
+
+	GfLogInfo("Force feedback test: %s\n", report.c_str());
+	GfuiLabelSetText(ScrHandle, TestResultId, report.c_str());
+}
+
 static void
 onValueChange(void * /* dummy */)
 {
@@ -238,6 +256,11 @@ ForceFeedbackMenuInit(void *prevMenu, void *nextMenu, int curPlayerIdx, const st
 		}
 	}
 
+
+    TestSentText = GfuiGetTranslatedText(menuXMLDescHdle, "translatable/sent", "text", "");
+    TestNoneText = GfuiGetTranslatedText(menuXMLDescHdle, "translatable/none", "text", "");
+    TestResultId = GfuiMenuCreateLabelControl(ScrHandle, menuXMLDescHdle, "TestResult");
+    GfuiMenuCreateButtonControl(ScrHandle, menuXMLDescHdle, "TestButton", NULL, onTest);
 
     // create Accept and Cancel buttons. (dynamic controls)
     GfuiMenuCreateButtonControl(ScrHandle, menuXMLDescHdle, "ApplyButton", NULL, onSaveForceFeedbackConfig);

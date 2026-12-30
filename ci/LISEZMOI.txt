@@ -21,6 +21,14 @@ PREMIER ESSAI AVEC UN VOLANT
    - Trop faible ou trop fort : change la force generale.
 Monte ensuite la force progressivement.
 
+PAS DE RETOUR DE FORCE ?
+Echap, "Ajuster retour haptique", "Tester le volant" : le volant doit bouger, et
+une ligne jaune donne le resultat ou l'erreur renvoyee par Windows.
+
+VUES
+F2 : pilote. V : capot, et retour a la vue pilote.
+W : affiche ou cache le volant dans le cockpit.
+
 PEDALES INVERSEES
 Dans les controles, en bas a droite, chaque pedale affiche son enfoncement.
 Elle doit etre a 0 % relachee et monter a 100 % en appuyant. Sinon, clique sur

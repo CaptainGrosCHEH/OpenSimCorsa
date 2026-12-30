@@ -1,0 +1,73 @@
+SDL 2.30.0, applied to the SDL2.dll of the Windows package.
+
+--- a/src/haptic/windows/SDL_dinputhaptic.c
++++ b/src/haptic/windows/SDL_dinputhaptic.c
+@@ -664,7 +664,7 @@
+         dest->lpvTypeSpecificParams = constant;
+ 
+         /* Generics */
+-        dest->dwDuration = hap_constant->length * 1000UL; /* In microseconds. */
++        dest->dwDuration = hap_constant->length == SDL_HAPTIC_INFINITY ? INFINITE : hap_constant->length * 1000UL; /* In microseconds. */
+         dest->dwTriggerButton = DIGetTriggerButton(hap_constant->button);
+         dest->dwTriggerRepeatInterval = hap_constant->interval;
+         dest->dwStartDelay = hap_constant->delay * 1000UL; /* In microseconds. */
+@@ -710,7 +710,7 @@
+         dest->lpvTypeSpecificParams = periodic;
+ 
+         /* Generics */
+-        dest->dwDuration = hap_periodic->length * 1000UL; /* In microseconds. */
++        dest->dwDuration = hap_periodic->length == SDL_HAPTIC_INFINITY ? INFINITE : hap_periodic->length * 1000UL; /* In microseconds. */
+         dest->dwTriggerButton = DIGetTriggerButton(hap_periodic->button);
+         dest->dwTriggerRepeatInterval = hap_periodic->interval;
+         dest->dwStartDelay = hap_periodic->delay * 1000UL; /* In microseconds. */
+@@ -761,7 +761,7 @@
+         dest->lpvTypeSpecificParams = condition;
+ 
+         /* Generics */
+-        dest->dwDuration = hap_condition->length * 1000UL; /* In microseconds. */
++        dest->dwDuration = hap_condition->length == SDL_HAPTIC_INFINITY ? INFINITE : hap_condition->length * 1000UL; /* In microseconds. */
+         dest->dwTriggerButton = DIGetTriggerButton(hap_condition->button);
+         dest->dwTriggerRepeatInterval = hap_condition->interval;
+         dest->dwStartDelay = hap_condition->delay * 1000UL; /* In microseconds. */
+@@ -792,7 +792,7 @@
+         dest->lpvTypeSpecificParams = ramp;
+ 
+         /* Generics */
+-        dest->dwDuration = hap_ramp->length * 1000UL; /* In microseconds. */
++        dest->dwDuration = hap_ramp->length == SDL_HAPTIC_INFINITY ? INFINITE : hap_ramp->length * 1000UL; /* In microseconds. */
+         dest->dwTriggerButton = DIGetTriggerButton(hap_ramp->button);
+         dest->dwTriggerRepeatInterval = hap_ramp->interval;
+         dest->dwStartDelay = hap_ramp->delay * 1000UL; /* In microseconds. */
+@@ -836,7 +836,7 @@
+         dest->lpvTypeSpecificParams = custom;
+ 
+         /* Generics */
+-        dest->dwDuration = hap_custom->length * 1000UL; /* In microseconds. */
++        dest->dwDuration = hap_custom->length == SDL_HAPTIC_INFINITY ? INFINITE : hap_custom->length * 1000UL; /* In microseconds. */
+         dest->dwTriggerButton = DIGetTriggerButton(hap_custom->button);
+         dest->dwTriggerRepeatInterval = hap_custom->interval;
+         dest->dwStartDelay = hap_custom->delay * 1000UL; /* In microseconds. */
+@@ -989,6 +989,12 @@
+             DIEP_TRIGGERBUTTON |
+             DIEP_TRIGGERREPEATINTERVAL | DIEP_TYPESPECIFICPARAMS;
+ 
++    /* Force feedback wheels: only send what changes, as some drivers ignore, or
++     * are slowed down by, updates of the duration or trigger of a playing effect. */
++    if (data->type == SDL_HAPTIC_CONSTANT) {
++        flags = DIEP_DIRECTION | DIEP_TYPESPECIFICPARAMS;
++    }
++
+     /* Create the actual effect. */
+     ret =
+         IDirectInputEffect_SetParameters(effect->hweffect->ref, &temp, flags);
+@@ -1003,6 +1009,10 @@
+         ret = IDirectInputDevice8_Acquire(haptic->hwdata->device);
+         if (SUCCEEDED(ret)) {
+             ret = IDirectInputEffect_SetParameters(effect->hweffect->ref, &temp, flags);
++            if (SUCCEEDED(ret) && data->type == SDL_HAPTIC_CONSTANT) {
++                /* Effects are stopped when the device is lost. */
++                ret = IDirectInputEffect_Start(effect->hweffect->ref, 1, 0);
++            }
+         }
+     }
+     if (FAILED(ret)) {
