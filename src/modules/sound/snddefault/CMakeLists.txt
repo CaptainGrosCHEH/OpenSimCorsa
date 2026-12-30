@@ -5,12 +5,14 @@ SET(_SOURCES snddefault.cpp
                        Sound.cpp OpenalSound.cpp
                        SoundInterface.cpp
                        OpenalSoundInterface.cpp
+                       EngineSynth.cpp
                        grsound.cpp)
 SET(_HEADERS snddefault.h
                        CarSoundData.h
                        Sound.h OpenalSound.h
                        SoundInterface.h
                        OpenalSoundInterface.h
+                       EngineSynth.h
                        grsound.h)
 FIND_PACKAGE(PLIB)
 IF(PLIB_FOUND AND OPTION_SSGGRAPH)
@@ -44,6 +46,18 @@ IF(MSVC)
     SET(CMAKE_MODULE_LINKER_FLAGS_RELEASE
         "${CMAKE_MODULE_LINKER_FLAGS_RELEASE} /NODEFAULTLIB:libcmt.lib")
 ENDIF(MSVC)
+
+# The engine simulation needs C++17, and real time: optimised in any case, and
+# with SSE2 in 32 bits, where the default is the much slower x87.
+IF(NOT MSVC)
+    SET(_SYNTH_FLAGS "-std=c++17 -O2 -fno-math-errno")
+    IF(CMAKE_SIZEOF_VOID_P EQUAL 4)
+        SET(_SYNTH_FLAGS "${_SYNTH_FLAGS} -msse2 -mfpmath=sse -mstackrealign")
+    ENDIF()
+    SET_SOURCE_FILES_PROPERTIES(EngineSynth.cpp PROPERTIES COMPILE_FLAGS "${_SYNTH_FLAGS}")
+ELSE()
+    SET_SOURCE_FILES_PROPERTIES(EngineSynth.cpp PROPERTIES COMPILE_FLAGS "/std:c++17 /O2")
+ENDIF()
 
 # Note: Headers and other source files needed for having them available in IDEs.
 SD_ADD_LIBRARY(snddefault MODULE ${_SOURCES} ${_HEADERS} ${_OTHER_SOURCES})

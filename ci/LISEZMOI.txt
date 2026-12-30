@@ -29,6 +29,18 @@ VUES
 F2 : pilote. V : capot, et retour a la vue pilote.
 W : affiche ou cache le volant dans le cockpit.
 
+PNEUS ET SOL
+"Piste et meteo", puis options : "Sol / humidite" regle l'etat de la piste (sec,
+humide, mouille, detrempe, terre, neige, glace). La piste se mouille quand il
+pleut et seche ensuite.
+Les pneus se choisissent au depart : tendre, medium, dur, intermediaire, pluie,
+terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
+froids, trop chauds ou uses adherent moins, les freins chauffent.
+
+SONS
+Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
+craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
+
 PEDALES INVERSEES
 Dans les controles, en bas a droite, chaque pedale affiche son enfoncement.
 Elle doit etre a 0 % relachee et monter a 100 % en appuyant. Sinon, clique sur

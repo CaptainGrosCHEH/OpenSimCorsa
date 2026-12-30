@@ -320,6 +320,16 @@ typedef struct trackSurface
 	tdble kRoughness;           /**< Roughtness in m of the surface (wave height) */
 	tdble kRoughWaveLen;        /**< Wave length in m of the surface */
 	tdble kDammage;             /**< Dammages in case of collision */
+	int   kind;                 /**< Nature of the ground, set by the physics engine */
+#define TR_KIND_ASPHALT 0
+#define TR_KIND_KERB    1
+#define TR_KIND_GRASS   2
+#define TR_KIND_DIRT    3
+#define TR_KIND_SNOW    4
+#define TR_KIND_ICE     5
+	int   covered;              /**< Whether the state of the track was applied, hence the original values below */
+	const char *origMaterial;
+	tdble origFriction, origRollRes, origRoughness, origRoughWaveLen;
 
 } tTrackSurface;
 
@@ -696,6 +706,15 @@ typedef struct TrackLocalInfo
 	tdble dewp;
 	tdble winddir;
 	int   config;
+	int   state;                    /**< Track state (warning : consistency with RM_VALS_TRACKSTATE) */
+#define TR_STATE_AUTO    0 // wet if it rains
+#define TR_STATE_DRY     1
+#define TR_STATE_DAMP    2
+#define TR_STATE_WET     3
+#define TR_STATE_FLOODED 4
+#define TR_STATE_DIRT    5 // instead of the original ground
+#define TR_STATE_SNOW    6
+#define TR_STATE_ICE     7
 } tTrackLocalInfo;
 
 /** Track structure

@@ -80,7 +80,9 @@ static const struct rmTyreCompound
 	{SECT_MEDIUM, tCarPitCmd::MEDIUM},
 	{SECT_HARD, tCarPitCmd::HARD},
 	{SECT_WET, tCarPitCmd::WET},
-	{SECT_EXTREM_WET, tCarPitCmd::EXTREM_WET}
+	{SECT_EXTREM_WET, tCarPitCmd::EXTREM_WET},
+	{SECT_DIRT, tCarPitCmd::DIRT},
+	{SECT_SNOW, tCarPitCmd::SNOW}
 };
 
 // Uncomment to activate FPS limiter at compile-time.

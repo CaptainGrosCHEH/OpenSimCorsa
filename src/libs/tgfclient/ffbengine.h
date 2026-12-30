@@ -32,6 +32,11 @@ struct FfbInput
     float steer;       // [-1, 1]
     float beyond;      // rad, how far the wheel is turned beyond the lock of the car
     float engineSpeed; // rad/s
+    float texture;     // size of the asperities of the ground, 1 for gravel
+    float grain;       // m, distance between them
+    float abs;         // [0, 1], activity of the ABS
+    float kick;        // [0, 1], gear change just now
+    float impact;      // [-1, 1], collision just now
 };
 
 // All levels are fractions: 1.0 means 100 %.
@@ -47,6 +52,7 @@ struct FfbSettings
     float bumps;        // kerbs and bumps hitting one wheel
     float lockup;       // vibration when front wheels lock
     float engine;       // engine vibration
+    float road;         // texture of the ground, gear changes and shocks
     float damping;      // resistance to steering speed
     float parking;      // tyre scrub when (almost) stopped
     float stop;         // strength of the end stops of the steering
@@ -74,7 +80,13 @@ private:
     float prevSteer;
     float rate1, rate2; // filtered steering speed
     float prevBeyond, beyondRate;
-    float lockPhase, enginePhase;
+    float lockPhase, enginePhase, scrubPhase, absPhase;
+    double travelled;   // m
+    float kickLeft, impactLeft;
+    float jitter;
+    unsigned seed;
+
+    float random();
     float filtered;
     float output;
 };

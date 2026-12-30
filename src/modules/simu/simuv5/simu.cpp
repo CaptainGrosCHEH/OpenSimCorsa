@@ -27,6 +27,7 @@
 #include <robottools.h>
 
 #include "sim.h"
+#include "surface.h"
 
 tCar   *SimCarTable = 0;
 
@@ -290,6 +291,8 @@ SimReConfig(tCarElt *carElt)
             else
                 car->wheel[i].Ttire = car->wheel[i].Topt;
 
+            car->wheel[i].Tcore = car->wheel[i].Ttire;
+
             if(car->features & FEAT_COMPOUNDS && car->options->compounds && carElt->pitcmd.tiresetChange)
             {
                 car->wheel[i].tireSet = carElt->pitcmd.tiresetChange;
@@ -298,6 +301,8 @@ SimReConfig(tCarElt *carElt)
                 //setupCompound->changed = false;
                 car->wheel[i].mu = car->wheel[i].muC[car->wheel[i].tireSet];
                 car->wheel[i].Topt = car->wheel[i].ToptC[car->wheel[i].tireSet];
+                car->wheel[i].Tinit = car->wheel[i].TinitC[car->wheel[i].tireSet];
+                car->wheel[i].Ttire = car->wheel[i].Tcore = car->wheel[i].Tinit;
                 car->wheel[i].hysteresisFactor = car->wheel[i].hysteresisFactorC[car->wheel[i].tireSet];
 				car->wheel[i].coolingFactor = car->wheel[i].coolingFactorC[car->wheel[i].tireSet];
 				car->wheel[i].latHeatFactor = car->wheel[i].latHeatFactorC[car->wheel[i].tireSet];
@@ -567,6 +572,7 @@ SimUpdate(tSituation *s, double deltaTime)
     SimDeltaTime = (tdble) deltaTime;
 
     SimAtmosphereUpdate(s);
+    SimSurfaceUpdate(deltaTime);
 
     for (ncar = 0; ncar < s->_ncars; ncar++)
     {
@@ -732,6 +738,7 @@ SimInit(int nbcars, tTrack* track)
     PTrack = track;
     SimAtmospherePreConfig(PTrack);
     GfLogInfo("Tair in Simu = %3f - Air Pressure in Simu = %3f - Air Density in Simu = %3f\n", Tair, SimAirPressure, SimAirDensity);
+    SimSurfaceInit(PTrack);
     SimCarCollideInit(PTrack);
 }
 

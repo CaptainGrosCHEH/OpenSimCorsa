@@ -1,0 +1,70 @@
+/***************************************************************************
+    EngineSynth.h -- engine sounds computed from a simulation of the engine
+
+    Drives firing-order (https://github.com/Meenic/firing-order, MIT license)
+    from the revs and throttle of the cars, on a thread of its own.
+ ***************************************************************************/
+
+/***************************************************************************
+ *                                                                         *
+ *   This program is free software; you can redistribute it and/or modify  *
+ *   it under the terms of the GNU General Public License as published by  *
+ *   the Free Software Foundation; either version 2 of the License, or     *
+ *   (at your option) any later version.                                   *
+ *                                                                         *
+ ***************************************************************************/
+
+#ifndef ENGINE_SYNTH_H
+#define ENGINE_SYNTH_H
+
+#include <vector>
+
+// State of the engine of a car, and how it is heard.
+struct SynthInput
+{
+    enum Place { Outside, Bonnet, Cabin };
+
+    float rpm;
+    float gas;       // [0, 1]
+    float speed;     // m/s, for the wind
+    float pitch;     // Doppler effect
+    float gain;
+    float pos[3];
+    bool on;         // false: engine off, or car out of the race
+    bool limiter;    // ignition cut by the rev limiter
+    int gearChanges; // counter
+    Place place;
+
+    SynthInput();
+};
+
+class EngineSynth
+{
+public:
+    static const int NbVoices = 3; // OpenAL sources used
+
+    EngineSynth();
+    ~EngineSynth();
+
+    // Prepare the engine of a car. Slow (a fraction of a second).
+    void addCar(int index, void *carHandle);
+
+    // Cars to be heard, most important first. The first one is the one the
+    // camera follows if followed is true: it is then heard in stereo.
+    void update(const std::vector<int> &cars, const std::vector<SynthInput> &inputs,
+                bool followed);
+
+    // Whether this car is played here instead of with a recorded sample.
+    bool plays(int car) const;
+
+    void mute(bool on);
+
+private:
+    EngineSynth(const EngineSynth &);
+    EngineSynth &operator=(const EngineSynth &);
+
+    struct Private;
+    Private *p;
+};
+
+#endif // ENGINE_SYNTH_H

@@ -14,10 +14,10 @@ ENDIF(MSVC)
 
 SET(SIMU_SOURCES aero.cpp atmosphere.cpp axle.cpp brake.cpp car.cpp categories.cpp
                  collide.cpp differential.cpp engine.cpp simu.cpp simulationOptions.cpp
-                 steer.cpp susp.cpp transmission.cpp wheel.cpp
+                 steer.cpp surface.cpp susp.cpp transmission.cpp wheel.cpp
                  simuv5.cpp)
 SET(SIMU_HEADERS aero.h axle.h brake.h carstruct.h differential.h engine.h
-                 options.h sim.h simulationOptions.h steer.h susp.h transmission.h
+                 options.h sim.h simulationOptions.h steer.h surface.h susp.h transmission.h
 				 wheel.h simuv5.h)
 
 ADD_PLIB_INCLUDEDIR()

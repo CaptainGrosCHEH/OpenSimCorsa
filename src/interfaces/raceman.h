@@ -318,6 +318,7 @@ typedef struct RmInfo
 #define RM_ATTR_SESSIONTIME	"sessiontime"
 #define RM_ATTR_CLOUDS	    "clouds"
 #define RM_ATTR_RAIN        "rain"
+#define RM_ATTR_TRACKSTATE  "track state"
 #define RM_ATTR_SEASON      "season"
 #define RM_ATTR_TIME_OF_DAY	"time of day"
 #define RM_ATTR_WEATHER     "weather"
@@ -426,6 +427,9 @@ typedef struct RmInfo
 #define RM_VAL_RAIN_HEAVY	"heavy"
 #define RM_VAL_RAIN_RANDOM	"random"
 #define RM_VALS_RAIN { RM_VAL_RAIN_NONE, RM_VAL_RAIN_LITTLE, RM_VAL_RAIN_MEDIUM, RM_VAL_RAIN_HEAVY, RM_VAL_RAIN_RANDOM }
+
+#define RM_VALS_TRACKSTATE { "state auto", "state dry", "state damp", "state wet", "state flooded", "state dirt", "state snow", "state ice" }
+#define RM_NB_TRACKSTATE 8
 
 #define RM_VAL_SPRING           "spring"
 #define RM_VAL_SUMMER           "summer"

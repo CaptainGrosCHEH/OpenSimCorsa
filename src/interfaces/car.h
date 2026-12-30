@@ -364,7 +364,7 @@ typedef struct {
     tdble         currentPressure;		        // current tire pressure considering temperature
     tdble         currentWear;			        // [0..1], 1 means totally worn (tread thickness 0)
     tdble         currentGraining;		        // [0..1], 1 means totally grained
-    int           compound;						//the curretly used tire compound     (SOFT = 1, MEDIUM = 2, HARD = 3, WET = 4, EXTREM_WET = 5);
+    int           compound;						//the curretly used tire compound     (SOFT = 1, MEDIUM = 2, HARD = 3, WET (intermediate) = 4, EXTREM_WET (rain) = 5, DIRT = 6, SNOW = 7);
 } tWheelState;
 /* structure access */
 #define _ride(i)                priv.wheel[i].relPos.z
@@ -672,7 +672,7 @@ typedef struct CarPitCmd
 
     enum TireChange { NONE = 0, ALL = 1};
     TireChange tireChange;
-    enum TireSetChange { NON_CHANGE = 0, SOFT = 1, MEDIUM = 2, HARD = 3, WET = 4, EXTREM_WET = 5};
+    enum TireSetChange { NON_CHANGE = 0, SOFT = 1, MEDIUM = 2, HARD = 3, WET = 4, EXTREM_WET = 5, DIRT = 6, SNOW = 7};
     TireSetChange tiresetChange;
 } tCarPitCmd;
 /* structure access */
@@ -812,6 +812,8 @@ typedef struct CarElt
 #define SECT_HARD            "hard"
 #define SECT_WET             "wet"
 #define SECT_EXTREM_WET      "extrem wet"
+#define SECT_DIRT            "dirt"
+#define SECT_SNOW            "snow"
 
 #define PRM_SPR				"spring"
 #define PRM_SUSPCOURSE		"suspension course"

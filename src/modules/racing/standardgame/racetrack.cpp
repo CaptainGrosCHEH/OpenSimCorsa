@@ -429,6 +429,16 @@ reTrackInitWeather(void)
 
     const int water = rain;
 
+    // State of the ground: as given by the rain, or chosen by the user.
+    static const char *States[] = RM_VALS_TRACKSTATE;
+    const char *state = GfParmGetStr(ReInfo->params, ReInfo->_reRaceName, RM_ATTR_TRACKSTATE,
+        GfParmGetStr(ReInfo->params, RM_VAL_ANYRACE, RM_ATTR_TRACKSTATE, States[0]));
+
+    trackLocal->state = TR_STATE_AUTO;
+    for (int i = 0; i < RM_NB_TRACKSTATE; i++)
+        if (!strcmp(state, States[i]))
+            trackLocal->state = i;
+
     // Update track local info.
     trackLocal->rain = rain;
     trackLocal->hail = 0;

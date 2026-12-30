@@ -31,6 +31,8 @@
 class SharedSourcePool;
 
 
+class EngineSynth;
+
 class OpenalSoundInterface : public SoundInterface
 {
 	typedef struct SoundChar_
@@ -55,7 +57,11 @@ class OpenalSoundInterface : public SoundInterface
 
     virtual void setMaxSoundCar(CarSoundData** car_sound_data, QueueSoundMap* smap);
 
+ 	EngineSynth *synth; ///< simulated engines, or NULL
+	void updateSynth(CarSoundData** car_sound_data, int n_cars);
+
  public:
+	virtual void addEngine(int car, void *carHandle);
 
 	OpenalSoundInterface(float sampling_rate, int n_channels);
 	OpenalSoundInterface(const OpenalSoundInterface &); // = delete;

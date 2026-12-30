@@ -16,7 +16,13 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <algorithm>
+#include <cstring>
+
+#include <sound.h>
+
 #include "CarSoundData.h"
+#include "EngineSynth.h"
 
 #include "OpenalSound.h"
 #include "OpenalSoundInterface.h"
@@ -102,6 +108,15 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 
 	OSI_MAX_SOURCES = sources;
 
+	synth = NULL;
+	void *paramHandle = GfParmReadFileLocal(SND_PARAM_FILE, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
+	if (!strcmp(GfParmGetStr(paramHandle, SND_SCT_SOUND, SND_ATT_ENGINE_SYNTH, "yes"), "yes")
+		&& OSI_MAX_SOURCES > OSI_MIN_DYNAMIC_SOURCES + 30) {
+		synth = new EngineSynth;
+		OSI_MAX_SOURCES -= EngineSynth::NbVoices;
+	}
+	GfParmReleaseHandle(paramHandle);
+
 	// Reserve three sources for music
     //OSI_MAX_SOURCES -= 3;
 
@@ -182,6 +197,7 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 
 OpenalSoundInterface::~OpenalSoundInterface()
 {
+	delete synth;
 	delete sourcepool;
 	for (unsigned int i=0; i<sound_list.size(); i++) {
 		delete sound_list[i];
@@ -263,6 +279,8 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 
 	const int nsrc = MIN(sourcepool->getNbSources(), n_engine_sounds);
 
+	updateSynth(car_sound_data, n_cars);
+
 	// Reverse order is important to gain free sources from stopped engine sounds
 	// before attempting to start new ones.
 	for (int i = n_cars - 1; i >= 0; i--) {
@@ -284,7 +302,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 		engine->setVolume((tdble)(sound_data->engine.a * exp(1.3*sound_data->engine.lp-1.3)));
 
 		engine->update();
-		if (i < nsrc) {
+		if (i < nsrc && !(synth && synth->plays(id))) {
 			engine->start();
 		} else {
 			engine->stop();
@@ -436,7 +454,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			bottom_crash_sound->start();
 		}
 
-		if (sound_data->gear_changing) {
+		if (sound_data->gear_changing && !(synth && synth->plays(id))) {
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
 			gear_change_sound->setSource (p, u);
@@ -447,6 +465,49 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			gear_change_sound->start();
 		}
 	}
+}
+
+void OpenalSoundInterface::addEngine(int car, void *carHandle)
+{
+	if (synth) {
+		synth->addCar(car, carHandle);
+	}
+}
+
+/// Choose the cars whose engine is simulated: the closest ones.
+void OpenalSoundInterface::updateSynth(CarSoundData** car_sound_data, int n_cars)
+{
+	if (!synth) {
+		return;
+	}
+
+	std::vector<std::pair<float, int> > closest;
+	std::vector<SynthInput> inputs(n_cars);
+
+	for (int id = 0; id < n_cars; id++) {
+		SynthInput &in = inputs[id];
+		const CarSoundData* data = car_sound_data[id];
+
+		in = data->synth;
+		in.pitch = car_src[id].f;
+		in.gain = 0.75f; // leaves room for the tyres and the other cars
+
+		if (in.on && data->cameraDistance < 250.0f) {
+			// Favour those already heard, not to swap them all the time
+			closest.push_back(std::make_pair(data->cameraDistance * (synth->plays(id) ? 0.8f : 1.0f), id));
+		}
+	}
+
+	std::sort(closest.begin(), closest.end());
+
+	std::vector<int> cars;
+	for (size_t i = 0; i < closest.size() && i < (size_t)EngineSynth::NbVoices; i++) {
+		cars.push_back(closest[i].second);
+	}
+
+	// Cameras which follow a car stay within a few metres of it
+	const bool followed = !cars.empty() && car_sound_data[cars[0]]->cameraDistance < 9.0f;
+	synth->update(cars, inputs, followed);
 }
 
 void OpenalSoundInterface::initSharedSourcePool(void)
@@ -512,6 +573,10 @@ SharedSourcePool* OpenalSoundInterface::getSourcePool(void)
 void OpenalSoundInterface::mute(bool bOn)
 {
 	SoundInterface::mute(bOn);
+
+	if (synth) {
+		synth->mute(bOn);
+	}
 
 	if(bOn){
 		for (unsigned int i=0; i<sound_list.size(); i++) {

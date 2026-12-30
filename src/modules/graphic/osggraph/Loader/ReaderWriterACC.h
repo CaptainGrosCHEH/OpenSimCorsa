@@ -17,6 +17,7 @@
  ***************************************************************************/
 
 
+#include "TrackCover.h"
 #include <cstring>
 #include <map>
 
@@ -228,7 +229,10 @@ public:
             return false;
         }
 
-        TextureData::TextureImageMap::iterator i = TextureData::mTextureImageMap.find(absFileName);
+        // The ground may be repainted
+        const std::string key = absFileName + TrackCover::suffix();
+
+        TextureData::TextureImageMap::iterator i = TextureData::mTextureImageMap.find(key);
 
         if (i == TextureData::mTextureImageMap.end())
         {
@@ -241,11 +245,12 @@ public:
                 return false;
             }
 
-            TextureData::mTextureImageMap[absFileName] = mImage;
+            TrackCover::apply(mImage.get(), absFileName);
+            TextureData::mTextureImageMap[key] = mImage;
         }
         else
         {
-            mImage = TextureData::mTextureImageMap[absFileName];
+            mImage = TextureData::mTextureImageMap[key];
             GfLogDebug("Take in Cache image %s \n", absFileName.c_str());
         }
 

@@ -111,7 +111,7 @@ static tTrackSurface *AddTrackSurface(void *TrackHandle, tTrack *theTrack, const
     }
 
     /* Create a new surface */
-    curSurf = (tTrackSurface *)malloc(sizeof(tTrackSurface));
+    curSurf = (tTrackSurface *)calloc(1, sizeof(tTrackSurface));
     if (!curSurf)
     {
         GfFatal("AddTrackSurface: Memory allocation failed\n");

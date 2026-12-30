@@ -27,6 +27,8 @@ typedef struct WheelSoundData_
 } WheelSoundData;
 
 /// Manages the source sound of each individual car.
+#include "EngineSynth.h"
+
 class CarSoundData
 {
 protected:
@@ -38,6 +40,7 @@ protected:
 	SoundInterface* sound_interface;
 	void calculateAttenuation (tCarElt* car);
 	void calculateEngineSound (tCarElt* car);
+	void calculateSynthInput (tCarElt* car);
 	void calculateBackfireSound (tCarElt* car);
 	void calculateTyreSound (tCarElt* car);
 	void calculateGearChangeSound (tCarElt* car);
@@ -68,6 +71,7 @@ public:
 	QSoundChar road_scrub;
 	QSoundChar skid_metal;
 	int prev_gear;
+	int synthGear;
 
 	bool gear_changing;
 	bool bottom_crash;
@@ -75,6 +79,8 @@ public:
 	bool crash;
 	bool backfire;
 	bool gear;
+	SynthInput synth; ///< for engines which are not a recorded sample
+	float cameraDistance;
 
 public:
 

@@ -131,11 +131,12 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
     advanced["align"] = 100;
     advanced["mechanicalTrail"] = 20; // mm
     advanced["understeer"] = 50;
-    advanced["detail"] = 30;
-    advanced["bumps"] = 50;
-    advanced["lockup"] = 50;
+    advanced["detail"] = 60;
+    advanced["bumps"] = 100;
+    advanced["lockup"] = 100;
     advanced["parking"] = 50;
-    advanced["engine"] = 0;
+    advanced["engine"] = 20;
+    advanced["road"] = 100;
 
     //read the default configuration (this should always exist)
     this->readConfigurationFromFileSection(configFileUrl, effectsSectionPathDefault);
@@ -317,11 +318,12 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     set.trail = set.pneumatic
         * clampf(getValue("advanced", "mechanicalTrail", 20) / 1000.0f, 0.0f, 0.1f);
     set.understeer = std::min(1.0f, getLevel("advanced", "understeer", 50));
-    set.detail = getLevel("advanced", "detail", 30);
-    set.bumps = getLevel("advanced", "bumps", 50);
-    set.lockup = getLevel("advanced", "lockup", 50);
+    set.detail = getLevel("advanced", "detail", 60);
+    set.bumps = getLevel("advanced", "bumps", 100);
+    set.lockup = getLevel("advanced", "lockup", 100);
+    set.road = getLevel("advanced", "road", 100);
     set.parking = getLevel("advanced", "parking", 50);
-    set.engine = getLevel("advanced", "engine", 0);
+    set.engine = getLevel("advanced", "engine", 20);
 
     if (state.configured)
         return;
@@ -345,9 +347,11 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
         mu = 1.0f;
 
     set.refLoad = mass * front * 9.81f;
-    // 0.025 m: pneumatic trail used by the physics engine. The nominal caster
-    // trail is used, otherwise changing it would be compensated here.
-    set.refTorque = 1.2f * set.refLoad * mu * (0.025f + 0.020f);
+    // 1.2 is the friction of asphalt in tracks. The other factor is the lever
+    // arm when the torque is at its highest, somewhat before the limit, for the
+    // tyres of the physics engine and the nominal caster trail: otherwise
+    // changing it would be compensated here.
+    set.refTorque = 1.2f * set.refLoad * mu * 0.036f;
     state.configured = true;
 
     GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m\n",
@@ -406,6 +410,42 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     in.steer = car->_steerCmd;
     in.beyond = beyond;
     in.engineSpeed = car->_enginerpm;
+
+    // Ground under the front wheels
+    static const struct { float texture, grain; } Grounds[] =
+    {
+        {0.10f, 0.45f}, // asphalt
+        {0.35f, 0.40f}, // kerb, on top of its actual shape
+        {0.60f, 0.90f}, // grass
+        {1.00f, 0.70f}, // dirt, gravel
+        {0.45f, 1.60f}, // snow
+        {0.12f, 0.80f}  // ice
+    };
+
+    in.texture = in.grain = 0.0f;
+
+    for (int i = FRNT_RGT; i <= FRNT_LFT; i++)
+    {
+        const tTrackSeg *seg = car->_wheelSeg(i);
+        const int kind = seg && seg->surface ? seg->surface->kind : 0;
+        const int k = kind >= 0 && kind < 6 ? kind : 0;
+
+        if (car->_wheelFz(i) > 0.0f)
+            in.texture += 0.5f * Grounds[k].texture;
+        in.grain += 0.5f * Grounds[k].grain;
+    }
+
+    in.abs = car->ctrl.absOff || car->_brakeCmd <= 0.0f ? 0.0f
+        : clampf((in.lockSlip - 0.06f) / 0.05f, 0.0f, 1.0f);
+    in.kick = state.gear != car->_gear && state.gear > 0 ? 0.4f + 0.6f * car->_accelCmd : 0.0f;
+    state.gear = car->_gear;
+    in.impact = 0.0f;
+
+    if (car->_dammage > state.damage)
+        // Towards the side the car is pushed to
+        in.impact = std::copysign(clampf((car->_dammage - state.damage) / 150.0f, 0.15f, 1.0f),
+                                  car->_accel_y);
+    state.damage = car->_dammage;
 
     const float result = state.engine.step(in, state.settings);
 

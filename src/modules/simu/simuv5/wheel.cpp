@@ -18,6 +18,7 @@
 
 #include <tgf.h>
 #include "sim.h"
+#include "surface.h"
 
 static const char *WheelSect[4] = {SECT_FRNTRGTWHEEL, SECT_FRNTLFTWHEEL, SECT_REARRGTWHEEL, SECT_REARLFTWHEEL};
 static const char *SuspSect[4] = {SECT_FRNTRGTSUSP, SECT_FRNTLFTSUSP, SECT_REARRGTSUSP, SECT_REARLFTSUSP};
@@ -65,8 +66,16 @@ void SimWheelConfig(tCar *car, int index)
     setupOpLoad->changed = true;
     setupOpLoad->stepsize = 100;
 
-    setupCompound->desired_value = setupCompound->min = setupCompound->max = 5;
+    // By default, the best tyre for the current conditions. Robots get it if they
+    // did not think of a suitable one themselves.
+    const int best = SimSurfaceBestCompound();
+    setupCompound->desired_value = 0;
     GfParmGetNumWithLimits(hdle, SECT_TIRESET, PRM_COMPOUNDS_SET, (char*)NULL, &(setupCompound->desired_value), &(setupCompound->min), &(setupCompound->max));
+    setupCompound->min = TYRE_SOFT;
+    setupCompound->max = TYRE_NB - 1;
+    if (setupCompound->desired_value < 1 || setupCompound->desired_value > setupCompound->max
+        || (carElt->_driverType != RM_DRV_HUMAN && best >= TYRE_INTER))
+        setupCompound->desired_value = best;
     setupCompound->changed = true;
     setupCompound->stepsize = 1;
 
@@ -128,6 +137,17 @@ void SimWheelConfig(tCar *car, int index)
 		wheel->tireTreadDrainFactorC[5] = GfParmGetNum(hdle, path, PRM_TREADDRAINSPD, (char*)NULL, 3.0f);
 		wheel->wearFactorC[5] = GfParmGetNum(hdle, path, PRM_WEAR, (char*)NULL, wheel->wearFactor);
 
+		for (int k = 6; k < TYRE_NB; k++)
+		{
+			wheel->hysteresisFactorC[k] = wheel->hysteresisFactor;
+			wheel->coolingFactorC[k] = wheel->coolingFactor;
+			wheel->latHeatFactorC[k] = wheel->latHeatFactor;
+			wheel->longHeatFactorC[k] = wheel->longHeatFactor;
+			wheel->tireSpeedCoolFactorC[k] = wheel->tireSpeedCoolFactor;
+			wheel->tireTreadDrainFactorC[k] = wheel->tireTreadDrainFactor;
+			wheel->wearFactorC[k] = wheel->wearFactor;
+		}
+
 		/*if (SimRain < 1)
 		{
 			wheel->hysteresisFactorC[4] *= 1.5;
@@ -171,6 +191,10 @@ void SimWheelConfig(tCar *car, int index)
 			wheel->muC[1], wheel->muC[2], wheel->muC[3], wheel->muC[4], wheel->muC[5]);
 		GfLogInfo("# Simu MU WET compound soft = %.3f - medium = %.3f - hard = %.3f - wet = %.3f - extreme wet = %.3f\n",
 			wheel->muWetC[1], wheel->muWetC[2], wheel->muWetC[3], wheel->muWetC[4], wheel->muWetC[5]);
+
+		wheel->muC[6] = wheel->muC[7] = wheel->muWetC[6] = wheel->muWetC[7] = wheel->mu;
+		wheel->ownMu = wheel->muC[1] != wheel->mu || wheel->muC[2] != wheel->mu
+			|| wheel->muC[3] != wheel->mu || wheel->muC[4] != wheel->mu;
 
 		/*if(SimRain < 1)
 		{
@@ -259,6 +283,19 @@ void SimWheelConfig(tCar *car, int index)
         sprintf(path, "%s/%s/%s", WheelSect[index], SECT_COMPOUNDS, SECT_EXTREM_WET);
         wheel->TinitC[5] = GfParmGetNum(hdle, path, PRM_INITTEMP, (char*)NULL, wheel->Tinit);
         wheel->ToptC[5] = GfParmGetNum(hdle, path, PRM_OPTTEMP, (char*)NULL, wheel->Topt);
+
+        for (int k = 1; k < TYRE_NB; k++)
+        {
+            // Not given by the car: from the table
+            if (k > 5 || wheel->ToptC[k] == wheel->Topt)
+                wheel->ToptC[k] = SimCompounds[k].Topt;
+            if (k > 5)
+                wheel->TinitC[k] = wheel->Tinit;
+            // Tyre warmers are for slicks
+            if (k >= TYRE_INTER)
+                wheel->TinitC[k] = MIN(wheel->TinitC[k], MAX(Tair, 293.15f));
+        }
+
         GfLogInfo("# Simu Optimal temperature compound soft = %.3f - medium = %.3f - hard = %.3f - wet = %.3f - extreme wet = %.3f\n",
                   wheel->ToptC[1] -273.15, wheel->ToptC[2] - 273.15, wheel->ToptC[3] - 273.15, wheel->ToptC[4] - 273.15, wheel->ToptC[5] - 273.15);
 
@@ -377,6 +414,9 @@ void SimWheelConfig(tCar *car, int index)
 
         s = (tdble)(0.5 * (low + high) / wheel->mfB);
     }
+
+    wheel->slipOpt = wheel->slipOptBase = s;
+    wheel->Tcore = wheel->Ttire;
 
     car->carElt->_wheelSlipOpt(index) = s;
     GfLogInfo("SimuV4 MU = %.3f - Topt = %.2f - Tinit = %.2f - wear = %.2f\n",
@@ -581,8 +621,8 @@ static void SimWheelUpdateAbs(tCar *car, int index, tdble sx, tdble sy, tdble v)
         return;
     }
 
-    const tdble optimum = car->carElt->_wheelSlipOpt(index);
-    const tdble side = MIN(0.95f, (tdble)fabs(sy) / optimum);
+    const tdble optimum = car->wheel[index].slipOpt / 1.25f; // along the wheel
+    const tdble side = MIN(0.95f, (tdble)fabs(sy) / car->wheel[index].slipOpt);
     const tdble target = 0.75f * optimum * MAX(0.25f, (tdble)sqrt(1.0f - side * side));
     const tdble excess = (sx - target) / target;
 
@@ -776,40 +816,65 @@ void SimWheelUpdateForce(tCar *car, int index)
 
     stmp = MIN(s, 150.0f);
 
+    const tGroundGrip ground = SimSurfaceGrip(wheel->trkPos.seg->surface, wheel->tireSet, v, wheel->ownMu);
+
+    // The slip of maximum force grows with the load, and on loose grounds. It is
+    // reached sooner along the wheel than across it.
+    const tdble loadRatio = MAX(0.3f, MIN(2.5f, wheel->forces.z / wheel->opLoad));
+    const tdble slipScale = (0.80f + 0.20f * loadRatio) / ground.stiffness;
+    const tdble longScale = 1.25f;
+    const tdble nx = sx * longScale;
+    s = sqrt(nx * nx + sy * sy);
+    wheel->slipOpt = wheel->slipOptBase * slipScale;
+    car->carElt->_wheelSlipOpt(index) = wheel->slipOpt;
+
     // MAGIC FORMULA
-    Bx = wheel->mfB * stmp;
-    F = sin(wheel->mfC * atan(Bx * (1.0f - wheel->mfE) + wheel->mfE * atan(Bx))) * (1.0f + stmp * simSkidFactor[car->carElt->_skillLevel]);
+    Bx = wheel->mfB * MIN(s, 150.0f) / slipScale;
+    F = sin(wheel->mfC * atan(Bx * (1.0f - wheel->mfE) + wheel->mfE * atan(Bx)));
+
+    if (s > wheel->slipOpt)
+    {
+        // Rubber looses grip when it slides fast, but digs into loose grounds
+        const tdble slideSpeed = (s - wheel->slipOpt) * v;
+
+        F *= 1.0f - 0.12f * MIN(1.0f, slideSpeed / 25.0f);
+        F = MAX(F, ground.slide);
+    }
 
     // load sensitivity
     mu = wheel->mu * (wheel->lfMin + (wheel->lfMax - wheel->lfMin) * exp(wheel->lfK * wheel->forces.z / wheel->opLoad));
 
     //temperature and degradation
     if (tyredeg_enabled(car))
-	{
-		tireCond = wheel->currentGripFactor;
-		mu *= tireCond;
-	}
-	/*else
-	{
-		tireCond = 1;
-		mu *= tireCond;
-	}*/
+    {
+        tireCond = wheel->currentGripFactor;
+        mu *= tireCond;
+    }
 
-	// wet weather mu modifier
-	// using SimRain is incorrect for surface wetness, so this should be changed
-	if (car->features & FEAT_COMPOUNDS)
-	{
-		mu += ((SimRain / 3)*(wheel->muWet - wheel->mu));
-	}
+    // The tyre leans with the body, the suspension making up for a part of it.
+    const tdble lean = 0.4f * car->DynGC.pos.ax;
+    const tdble leaning = MAX(0.90f, 1.0f - 2.0f * lean * lean - 0.25f * fabs(lean));
 
-    F *= wheel->forces.z * mu * wheel->trkPos.seg->surface->kFriction * (1.0f + 0.05f * sin((-wheel->staticPos.ax + camberDelta) * 18.0f));	/* coeff */
+    F *= wheel->forces.z * mu * ground.grip * leaning
+        * (1.0f + 0.05f * sin((-wheel->staticPos.ax + camberDelta) * 18.0f));	/* coeff */
+
+    // Heat
+    {
+        const tdble slide = sqrt((vt - wrl) * (vt - wrl) + sy * sy * v2);
+
+        wheel->slidePower = (s > 0.000001f) ? fabs(F) * slide : 0.0f;
+    }
 
     /* aligning torque for force feedback */
+    // The side force is applied behind the centre of the wheel. That distance
+    // shrinks as the tyre comes to its limit, then the torque vanishes: this is
+    // how the limit is felt in the steering wheel.
     if ( (s > 0.000001f) && (v>1.5f) )
     {
-        //maximal torque at wheel slip angle = TorqueRatio * wheel slip angle at maximal side force
-        MaxTorqueSlipAngle = wheel->AlignTqFactor * asin(MIN(1.0f, car->carElt->_wheelSlipOpt(index)));
-        wheel->torqueAlign = 0.025 * wheel->forces.z * mu * wheel->trkPos.seg->surface->kFriction * sin(2.0f * atan(sa / MaxTorqueSlipAngle));
+        const tdble ratio = s / wheel->slipOpt;
+        const tdble trail = 0.036f * sqrt(loadRatio) * MAX(-0.06f, 1.0f - 0.95f * ratio);
+
+        wheel->torqueAlign = F * (sy / s) * trail;
     }
     else
         wheel->torqueAlign = 0.0f;
@@ -826,7 +891,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     {
         // wheel axis based
 		// MuFactor modifies grip based on axis - sx for longitudinal, sy for lateral
-		Ft -= F * (sx * wheel->LongMuFactor) / s;
+		Ft -= F * (nx * wheel->LongMuFactor) / s;
 		Fn -= F * (sy * wheel->LatMuFactor) / s;
     }
     else
@@ -856,7 +921,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     car->carElt->_wheelFx(index) = wheel->forces.x;
     car->carElt->_wheelFy(index) = wheel->forces.y;
     car->carElt->_wheelFz(index) = wheel->forces.z;
-    car->carElt->_wheelSlipNorm(index) = stmp;
+    car->carElt->_wheelSlipNorm(index) = MIN(s, 150.0f);
     car->carElt->_wheelSlipSide(index) = sy*v;
     car->carElt->_wheelSlipAccel(index) = sx*v;
     car->carElt->_reaction[index] = reaction_force;
@@ -1001,230 +1066,85 @@ void SimUpdateFreeWheels(tCar *car, int axlenb)
     }
 }
 
+// Temperature of the tread and of the carcass, wear, and their effect on grip.
 void SimWheelUpdateTire(tCar *car, int index)
 {
     tWheel *wheel = &(car->wheel[index]);
+    const tCompound &compound = SimCompounds[MAX(0, MIN(TYRE_NB - 1, wheel->tireSet))];
+    const int kind = wheel->trkPos.seg->surface->kind;
+    const bool tarmac = kind == TR_KIND_ASPHALT || kind == TR_KIND_KERB;
+    const tdble wheelSpeed = fabs(wheel->spinVel * wheel->radius);
+    const tdble dt = SimDeltaTime;
 
-    tdble normalForce = wheel->forces.z;
-    tdble slip = wheel->tireSlip;
-	tdble lateralForce = fabs(wheel->forces.y);
-	tdble longForce = fabs(wheel->forces.x);
-	tdble absForce2 = fabs(normalForce * 0.5);
-	//tdble slipRatio = wheel->spinVel * wheel->radius;
-	tdble latMod = 0;
-	tdble longMod = 0;
-	tdble minOptTemp = wheel->Topt - 20;
-	tdble wheelSpeed = fabs(wheel->spinVel * wheel->radius);
-	tdble deltaTemperature = wheel->Ttire - Tair;
-	tdble drainRate;
-	tdble drainCooling;
-	double gripLoss50 = 0.99;
-	double gripLoss75 = 0.95;
-	double gripLoss100 = 0.80;
-	bool isPunctured = false;
+    static const tdble SpecificHeat = 1900.0f; // J/(kg.K), rubber
+    static const tdble TreadMass = 1.6f;       // kg, the outer layer
+    const tdble treadCapacity = TreadMass * SpecificHeat;
+    const tdble coreCapacity = MAX(3.0f, wheel->baseMass * 0.6f) * SpecificHeat;
 
-	// Tire Tread Drain Factor is a very simple/abstract approximation of a tire's ability
-	// to drain water from the tire as it passes through a wet surface.
-	if (SimRain > 0)
-	{
-		drainRate = wheel->tireTreadDrainFactor / SimRain;
-		drainCooling = SimRain / (wheel->tireTreadDrainFactor + 1);
-	}
-	else
-	{
-		drainRate = 1;
-		drainCooling = 0;
-	}
+    // Friction heats both the tyre and the ground. Loose ones carry most away.
+    const tdble friction = (tarmac ? 0.60f : 0.20f) * wheel->slidePower * wheel->hysteresisFactor;
+    // The tyre is bent at each turn, the more so as it is loaded.
+    const tdble bending = 0.014f * wheel->forces.z * wheelSpeed * wheel->hysteresisFactor;
 
-    if (normalForce > wheel->opLoad)
-    {
-        normalForce -= (wheel->pressure / 5894.6) * fabs(wheel->camber * M_PI * 360.0);
-    }
+    // Air, ground and water
+    const tdble Tground = kind == TR_KIND_SNOW || kind == TR_KIND_ICE ? MIN(Tair, 270.0f) : Tair + 4.0f;
+    const tdble air = (5.9f + 3.7f * wheelSpeed) * wheel->tireConvectionSurface * 0.20f;
+    const tdble contact = wheel->forces.z > 0.0f ? 14.0f + 0.25f * wheelSpeed : 0.0f;
+    const tdble water = (tarmac ? 9.0f * SimWetness : 3.0f) * wheelSpeed;
+    const tdble exchange = 130.0f * (wheel->Ttire - wheel->Tcore);
+
+    wheel->Ttire += dt / treadCapacity * (friction - exchange
+        - air * (wheel->Ttire - Tair) - (contact + water) * (wheel->Ttire - Tground));
+    wheel->Tcore += dt / coreCapacity * (bending + exchange - 0.35f * air * (wheel->Tcore - Tair));
+    wheel->Ttire = MAX(200.0f, MIN(520.0f, wheel->Ttire));
+    wheel->Tcore = MAX(200.0f, MIN(480.0f, wheel->Tcore));
+    wheel->currentPressure = wheel->pressure * wheel->Tcore / wheel->Tinit;
+
+    // Wear: energy spent sliding. Overheated rubber wears faster, tyres for the
+    // rain do not stand dry asphalt.
+    const tdble hot = MAX(0.0f, wheel->Ttire - wheel->Topt - 15.0f) / 20.0f;
+    tdble wear = 3.2e-8f * compound.wear * wheel->wearFactor * (1.0f + hot);
+
+    if (!tarmac)
+        wear *= 0.25f;
     else
+        wear *= 1.0f - 0.6f * MIN(1.0f, 2.0f * SimWetness);
+
+    wheel->currentWear = MIN(1.0f, wheel->currentWear + wear * wheel->slidePower * dt);
+
+    // Grip: a plateau around the optimal temperature
+    const tdble x = 0.65f * wheel->Ttire + 0.35f * wheel->Tcore - wheel->Topt;
+    tdble grip = 1.0f;
+
+    if (x < -12.0f)
     {
-        normalForce += (wheel->pressure / 3894.6) * fabs(wheel->camber * M_PI * 360.0);
+        const tdble cold = MIN(1.0f, (-12.0f - x) / 60.0f);
+        grip = 1.0f - 0.16f * cold * (2.0f - cold);
+    }
+    else if (x > 12.0f)
+    {
+        const tdble over = MIN(1.0f, (x - 12.0f) / 70.0f);
+        grip = 1.0f - 0.30f * over;
     }
 
-	// Normalize slip. Not realistic, but prevents extreme spiking when high wheelspin occurs
-	// when trying to recover from bumpy surfaces such as gravel traps.
-	if (slip >= 1)
-	{
-		slip = 1;
-	}
-	else if (slip <= -1)
-	{
-		slip = -1;
-	}
-	else
-	{
-		slip = slip;
-	}
+    // Slow loss, then the canvas shows
+    grip *= 1.0f - 0.07f * wheel->currentWear;
+    if (wheel->currentWear > 0.85f)
+        grip *= 1.0f - 2.2f * (wheel->currentWear - 0.85f);
 
-    // Calculate factor for energy which is turned into heat, according papers this seems to be pretty constant
-    // for a specific construction and constant slip (empiric value with model validation, called hysteresis).
-    // A value of 0.1 is available in papers, so for 10% slip I head for 0.1, where 0.05 come from rolling and
-    // the other 0.05 from slip. Additionaly the hysteresis goes down with wear.
-    tdble elasticity = (wheel->pressure - SimAirPressure)/(wheel->currentPressure - SimAirPressure);
-    tdble hysteresis = (0.05f * (sqrt(1.0f - (wheel->currentWear * 0.25))) * elasticity + 0.5f * (slip * 2)) * wheel->hysteresisFactor;
+    wheel->currentGripFactor = grip;
+    wheel->treadDepth = 1.0f - wheel->currentWear;
 
-    // Calculate energy input for the tire
-    tdble energyGain = normalForce * wheelSpeed * SimDeltaTime * hysteresis;
+    tCarElt *carElt = car->carElt;
 
-	// Modifiers for energy input from lateral and longitudinal forces.
-	latMod = ((lateralForce * absForce2) * wheel->latHeatFactor) * SimDeltaTime * 0.0004;
-	longMod = ((longForce * absForce2) * wheel->longHeatFactor) * SimDeltaTime * 0.0004;
-
-	tdble energyMod = (latMod + longMod);
-
-	tdble lockMod = 0;
-
-    // Calculate energy loss of the tire (convection, convection model approximation from papers,
-    // 5.9f + airspeed*3.7f [W/(meter*meter*Kelvin)]). Because the model is linear it is reasonable to apply
-    // it to the whole tire at once (no subdivision in elements).
-	tdble energyLoss = (5.9f + wheelSpeed * 3.7f) * deltaTemperature * wheel->tireConvectionSurface * SimDeltaTime * (1 + (wheel->tireSpeedCoolFactor * 1.5) + (drainCooling * 4));
-
-	tdble deltaEnergy = (lockMod + energyMod + energyGain) - energyLoss;
-
-    // Calculate heat capacity. Basically the heat capacity of the gas in the tire accounts for a "normal" TORCS tire
-    // around 2 percent of the whole tire heat capacity, so one could neglect this. I put it into the model because it:
-    // - is more than 1 percent
-    // - you could think of some tire build where this ratio is significantly higher (e.g. 4 percent)
-    //
-    // Because the tire is a sufficiently rigid volume we assume for the isochoric process (constant volume, variable
-    // pressure and temperature).
-    //
-    // Material properties: The heat capacity of nitorgen N2 is "almost" constant over our temperature ranges:
-    // 29.1 (at 25°C) vs 29.3 (at 100°C) [J/(mol*Kelvin)]. So this is assumed constant, error less than 1 percent.
-    // But this does not apply for Rubber (NR):
-    // 1.982 (at 20°C) [J/(g*Kelvin)] vs 2.121 (at 100°C), so this is more than 6 percent.
-    tdble tireCelsius = wheel->Ttire - 273.15f;
-    tdble cpRubber = 2009.0f - 1.962f * tireCelsius + 3.077f * tireCelsius * tireCelsius / 100.0f;
-
-    // Calculate the actual rubber mass. This is some base mass (constant) plus the mass of the tread (dynamic,
-    // wears down).
-    tdble actualRubberMass = wheel->treadMass*(1.0f - wheel->currentWear) + wheel->baseMass;
-
-    // Calculate actual heat capacity
-    const tdble cvNitrogen = 1041.0f - 296.8f;	// cv = cp - R, [J/(kg*Kelvin)]
-    tdble heatCapacity = cpRubber * actualRubberMass + cvNitrogen * wheel->tireGasMass;
-
-    // Energy transfer into the tire
-    wheel->Ttire += deltaEnergy / heatCapacity;
-
-	// Base cooling from lack of force
-	// static cooling, slowly cool tire down with low loads
-	wheel->Ttire -= ((wheel->coolingFactor) * (fabs(wheel->Ttire - Tair) * SimDeltaTime));
-
-    if (wheel->Ttire > 473.15f)
-        wheel->Ttire = 473.15f;
-
-	// Effect of temperature on live tire pressure.
-	// Note that we compare the live temperature and the current ambient temperature together.
-	// This is because some series/car types use tire warmers, which would make the initial
-	// tire temperature much closer to optimal.
-	// According to tire data from a leading GT tire manufacturer, tire pressure goes up by ~0.7 PSI for every 10 F (~5.56 C).
-    //wheel->currentPressure = ((wheel->Ttire + ((Tair - 273.15) * 1.50)) * wheel->pressure) / Tair;
-	wheel->currentPressure = wheel->Ttire / wheel->Tinit * wheel->pressure;
-
-    // Wear
-    double deltaWear = (wheel->currentPressure - SimAirPressure) * slip * wheelSpeed * SimDeltaTime * (energyMod + normalForce)
-            * wheel->wearFactor * 0.00000000000009;
-
-    wheel->currentWear += deltaWear;
-    if (wheel->currentWear > 1.0f)
-        wheel->currentWear = 1.0f;
-
-    // Graining
-	tdble grainTemperature = (wheel->Topt - wheel->Ttire) * 3.0f / 4.0f + wheel->Ttire;
-    tdble deltaGraining = (grainTemperature - wheel->Ttire) * deltaWear;
-    if (deltaGraining > 0.0f)
-    {
-        deltaGraining *= wheel->currentWear;
-    }
-
-    wheel->currentGraining += deltaGraining;
-    if (wheel->currentGraining > 1.0f)
-    {
-        wheel->currentGraining = 1.0f;
-    }
-    else if(wheel->currentGraining < 0.0f)
-    {
-        wheel->currentGraining = 0.0f;
-    }
-
-	// Temperature window.
-	tdble di;
-
-	// Ratio modifier for when temp is under minimal optimal
-	// operating temp (f.e. below 70 C for a 90 deg optimal)
-	tdble diRatio;
-	diRatio = (wheel->Ttire - Tair) / (Tair - minOptTemp) * 0.125;
-
-	// Racing tires typically have a roughly 10-20C window
-	// where they achieve most of their optimal grip.
-	// When within this "ideal window", grip changes are less extreme.
-	if (wheel->Ttire < (wheel->Topt - 20))
-	{
-		di = ((wheel->Ttire - minOptTemp) / (minOptTemp - Tair)) + diRatio;
-	}
-	else if (wheel->Ttire <= wheel->Topt)
-	{
-		di = (wheel->Ttire - wheel->Topt) / (wheel->Topt - minOptTemp) * 0.125;
-	}
-	else
-	{
-		di = (wheel->Ttire - wheel->Topt) / (wheel->Topt - Tair);
-	}
-
-	wheel->currentGripFactor = ((1.0f - (MIN((di*di), 1.0f))) / 4.0f + 3.0f / 4.0f) * (1.0f - wheel->currentGraining / 10.0f);
-
-	// Tire grip drop-off from wear
-	if (isPunctured == false)
-	{
-		if (wheel->currentWear < 0.25)
-		{
-			wheel->currentGripFactor *= 1;
-		}
-		else if ((wheel->currentWear >= 0.25) && (wheel->currentWear < 0.5))
-		{
-			wheel->currentGripFactor *= 1 - (((wheel->currentWear - 0.25) / 0.25) * (1 - gripLoss50));
-		}
-		else if ((wheel->currentWear >= 0.5) && (wheel->currentWear < 0.75))
-		{
-			wheel->currentGripFactor *= gripLoss50 - (((wheel->currentWear - 0.5) / 0.25) * (gripLoss50 - gripLoss75));
-		}
-		else
-		{
-			wheel->currentGripFactor *= gripLoss75 - (((wheel->currentWear - 0.75) / 0.25) * (gripLoss75 - gripLoss100));
-		}
-	}
-
-	// Simulate tire punctures. Drop the grip to a low %
-	// because metal-on-ground (ie. rim on road) contact
-	// still generates some traction, just not a lot.
-	if (wheel->currentWear >= 1.0 || (wheel->Ttire >= 473.14))
-	{
-		if (isPunctured == false)
-		{
-			wheel->relPos.z += (wheel->radius)*(-0.25);
-		}
-        wheel->currentWear = 1.0;
-		wheel->currentGripFactor = 0.25;
-		wheel->currentPressure = 0.0;
-		isPunctured = true;
-	}
-	else
-	{
-		isPunctured = false;
-	}
-
-    car->carElt->_tyreCondition(index) = wheel->currentGripFactor;
-    car->carElt->_tyreT_in(index) = wheel->Ttire;
-    car->carElt->_tyreT_mid(index) = wheel->Ttire;
-    car->carElt->_tyreT_out(index) = wheel->Ttire;
-    car->carElt->_tyreTreadDepth(index) =  1.0 - wheel->currentWear;
-    car->carElt->_tyreCurrentPressure(index) = wheel->currentPressure;
-    car->carElt->_tyreCompound(index) = wheel->tireSet;
-    GfLogDebug("SimuV4 wheel tyre updated Grip = %.2f - Temperature = %.3f - Graining = %.5f - Wear = %.5f - Optimal = %3.2f\n",
-                  wheel->currentGripFactor, wheel->Ttire, wheel->currentGraining, wheel->currentWear, car->carElt->_tyreT_opt(index));
+    carElt->_tyreCondition(index) = grip;
+    // Leaning tyres are hotter on one side
+    const tdble lean = 40.0f * (wheel->staticPos.ax + (index % 2 ? 1.0f : -1.0f) * 0.4f * car->DynGC.pos.ax);
+    carElt->_tyreT_in(index) = wheel->Ttire - lean;
+    carElt->_tyreT_mid(index) = wheel->Tcore;
+    carElt->_tyreT_out(index) = wheel->Ttire + lean;
+    carElt->_tyreT_opt(index) = wheel->Topt;
+    carElt->_tyreTreadDepth(index) = 1.0f - wheel->currentWear;
+    carElt->_tyreCurrentPressure(index) = wheel->currentPressure;
+    carElt->_tyreCompound(index) = wheel->tireSet;
 }

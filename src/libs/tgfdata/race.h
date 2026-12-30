@@ -85,6 +85,7 @@ public:
         ETimeOfDaySpec eTimeOfDaySpec;
         ECloudsSpec    eCloudsSpec;
         ERainSpec      eRainSpec;
+        int            nTrackState; // TR_STATE_XXX
         EWeatherSpec   eWeatherSpec;
         ESeasonSpec    eSeasonSpec;
     };

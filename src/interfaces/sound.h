@@ -25,6 +25,7 @@
 #define SND_SCT_SOUND                 "Sound Settings"
 
 #define SND_ATT_SOUND_STATE           "state"
+#define SND_ATT_ENGINE_SYNTH          "simulated engines"
 #define SND_ATT_SOUND_STATE_PLIB      "plib"
 #define SND_ATT_SOUND_STATE_OPENAL	  "openal"
 #define SND_ATT_SOUND_STATE_DISABLED  "disabled"

@@ -2383,6 +2383,12 @@ int HumanDriver::pit_cmd(int index, tCarElt* car, tSituation *s)
                 car->pitcmd.tiresetChange = tCarPitCmd::EXTREM_WET;
                 GfLogInfo("~ player tyre compound asked = EXTREM WET\n");
                 break;
+            case 6:
+                car->pitcmd.tiresetChange = tCarPitCmd::DIRT;
+                break;
+            case 7:
+                car->pitcmd.tiresetChange = tCarPitCmd::SNOW;
+                break;
             default:
                 car->pitcmd.tiresetChange = tCarPitCmd::HARD;
             }

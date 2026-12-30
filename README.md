@@ -16,6 +16,11 @@ commit `a365c27` du 26 décembre 2026. Instructions de compilation :
   délai de réponse latérale des pneus, même physique à tous les niveaux (les niveaux débutants
   avaient de l'adhérence et de l'appui en plus). Cavallo 360 recalée sur les essais d'une vraie
   Ferrari 360 Modena.
+- **Pneus et sols** : sept types de pneus, température de la gomme et de la carcasse, usure,
+  asphalte, terre, neige et glace, humidité qui évolue et aquaplaning, freins qui chauffent,
+  ABS par roue.
+- **Sons** : moteur simulé en direct avec [firing-order](https://github.com/Meenic/firing-order)
+  de Meenic (licence MIT, voir `src/modules/sound/snddefault/firing-order`).
 - **Volant et pédales** : rotation accordée à celle de la voiture avec butée, pédales
   inversables dans le menu avec affichage de leur position.
 - **Stabilité** : deux plantages possibles corrigés.

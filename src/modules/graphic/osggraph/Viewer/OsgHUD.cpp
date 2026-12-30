@@ -1692,7 +1692,15 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
             }
             else if (item->setup->desired_value == 5)
             {
-                value1 << tr("compounds/extreme wet");
+                value1 << tr("compounds/extwet");
+            }
+            else if (item->setup->desired_value == 6)
+            {
+                value1 << tr("compounds/dirt");
+            }
+            else if (item->setup->desired_value == 7)
+            {
+                value1 << tr("compounds/snow");
             }
             break;
         case DI_FRONT_WING_ANGLE:
@@ -1907,10 +1915,16 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
 			temp << "H"; //HARD
 			break;
 		case 4:
-			temp << "R"; //WET
+			temp << "I"; //WET: intermediate
 			break;
 		case 5:
-			temp << "R+"; //EXTREME WET
+			temp << "R"; //EXTREME WET: rain
+			break;
+		case 6:
+			temp << "D"; //DIRT
+			break;
+		case 7:
+			temp << "N"; //SNOW
 			break;
 		default:
 			temp << ""; //no valid value found, leave empty

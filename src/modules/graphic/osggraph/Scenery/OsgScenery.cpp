@@ -73,6 +73,7 @@ int SDScenery::LoadScene(const tTrack *track)
 {
     void		*hndl = grTrackHandle;
     const char	*acname;
+    TrackCover::begin(track);
     char 		buf[256];
 
     GfLogDebug("Initialisation class SDScenery\n");
@@ -175,6 +176,7 @@ int SDScenery::LoadScene(const tTrack *track)
 
     osgDB::Registry::instance()->setDataFilePathList( osgDB::FilePathList() );
     osgDB::Registry::instance()->clearObjectCache();
+    TrackCover::end();
     return 0;
 }
 

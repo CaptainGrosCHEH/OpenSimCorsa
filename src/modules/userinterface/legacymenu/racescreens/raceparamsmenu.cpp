@@ -81,6 +81,9 @@ static GfRace::EWeatherSpec     rmrpWeather;
 static GfRace::ESeasonSpec      rmrpSeason;
 
 static int		rmrpFeatures;
+static int      rmrpTrackState;
+static int      rmrpTrackStateEditId;
+static const char *TrackStateValues[RM_NB_TRACKSTATE] = RM_VALS_TRACKSTATE;
 static bool     rmrpSessionIsRace;
 static int      rmrpFallbackDistance;
 static int      rmrpExtraLaps;
@@ -445,6 +448,25 @@ rmChangeRain(int delta)
 }
 
 static void
+rmChangeTrackState(int delta)
+{
+    rmrpTrackState = (rmrpTrackState + RM_NB_TRACKSTATE + delta) % RM_NB_TRACKSTATE;
+    GfuiLabelSetText(ScrHandle, rmrpTrackStateEditId, tr(TrackStateValues[rmrpTrackState]));
+}
+
+static void
+rmChangeTrackStateLeft(void *)
+{
+    rmChangeTrackState(-1);
+}
+
+static void
+rmChangeTrackStateRight(void *)
+{
+    rmChangeTrackState(1);
+}
+
+static void
 rmChangeRainLeft(void *)
 {
     rmChangeRain(-1);
@@ -496,6 +518,7 @@ rmrpValidate(void * /* dummy */)
         if (rmrpConfMask & RM_CONF_RAIN_FALL)
         {
             pRaceSessionParams->eRainSpec = (GfRace::ERainSpec)rmrpRain;
+            pRaceSessionParams->nTrackState = rmrpTrackState;
         }
 
         if (rmrpConfMask & RM_CONF_WEATHER)
@@ -752,6 +775,14 @@ RmRaceParamsMenu(void *vrp)
         GfuiLabelSetText(ScrHandle, rmrpRainEditId, tr(RainValues[rmrpRain]));
 
         rmChangeRain(0); // Make cloud cover settings compatible if needed.
+
+        // State of the track: same availability as rain.
+        rmrpTrackState = pRaceSessionParams->nTrackState;
+        GfuiMenuCreateLabelControl(ScrHandle, menuXMLDescHdle, "statelabel");
+        GfuiMenuCreateButtonControl(ScrHandle, menuXMLDescHdle, "stateleftarrow", NULL, rmChangeTrackStateLeft);
+        GfuiMenuCreateButtonControl(ScrHandle, menuXMLDescHdle, "staterightarrow", NULL, rmChangeTrackStateRight);
+        rmrpTrackStateEditId = GfuiMenuCreateLabelControl(ScrHandle, menuXMLDescHdle, "stateedit");
+        rmChangeTrackState(0);
     }
 
     // Create and initialize Weather combo box (2 arrow buttons and a variable label).

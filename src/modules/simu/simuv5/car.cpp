@@ -123,7 +123,8 @@ SimCarConfig(tCar *car)
         car->features = car->features | FEAT_TIRETEMPDEG;
     }
 
-    enabling = GfParmGetStr(hdle, SECT_FEATURES, PRM_TIRECOMPOUNDS, VAL_NO);
+    // Every car can be fitted with every kind of tyre, see surface.cpp
+    enabling = VAL_YES;
     if (strcmp(enabling, VAL_YES) == 0)
     {
         car->features = car->features | FEAT_COMPOUNDS;
@@ -448,7 +449,7 @@ SimCarConfig(tCar *car)
     setup->reqTireset.changed = false;
 
     setup->reqTirecompound.min = 1;
-    setup->reqTirecompound.max = 5;
+    setup->reqTirecompound.max = 7;
     setup->reqTirecompound.value = 3;
     setup->reqTirecompound.desired_value = 3;
     setup->reqTirecompound.stepsize = 1;

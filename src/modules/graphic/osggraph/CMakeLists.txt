@@ -18,6 +18,7 @@ SET(OSGGRAPH_HEADERS Utils/OsgVectorArrayAdapter.h
                      Loader/AccGeode.h
                      Loader/AccException.h
                      Loader/ReaderWriterACC.h
+                     Loader/TrackCover.h
                      Loader/OsgLoader.h
 
                      Scenery/OsgScenery.h
@@ -57,6 +58,7 @@ SET(OSGGRAPH_SOURCES Utils/OsgLightTransform.cpp
                      Loader/AccGeode.cpp
                      Loader/AccException.cpp
                      Loader/ReaderWriterACC.cpp
+                     Loader/TrackCover.cpp
                      Loader/OsgLoader.cpp
 
                      Scenery/OsgBackground.cpp

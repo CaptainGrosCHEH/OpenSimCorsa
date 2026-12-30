@@ -39,6 +39,7 @@ static const char* DisplayModeNames[RM_DISP_MODE_NUMBER] =
 static const char* TimeOfDaySpecNames[GfRace::nTimeSpecNumber] = RM_VALS_TIME;
 static const char* CloudsSpecNames[GfRace::nCloudsSpecNumber] = RM_VALS_CLOUDS;
 static const char* RainSpecNames[GfRace::nRainSpecNumber] = RM_VALS_RAIN;
+static const char* TrackStateNames[RM_NB_TRACKSTATE] = RM_VALS_TRACKSTATE;
 static const char* WeatherSpecNames[GfRace::nWeatherSpecNumber] = RM_VALS_WEATHER;
 static const char* SeasonSpecNames[GfRace::nSeasonSpecNumber] = RM_VALS_SEASONS;
 
@@ -301,6 +302,13 @@ void GfRace::load(GfRaceManager* pRaceMan, bool bKeepHumans, void* hparmResults)
                 pSessionParams->eCloudsSpec = (ECloudsSpec)i;
                 break;
             }
+
+        const std::string strTrackState =
+            GfParmGetStr(hparmRaceMan, pszSessionName, RM_ATTR_TRACKSTATE, "");
+        pSessionParams->nTrackState = 0;
+        for (int i = 0; i < RM_NB_TRACKSTATE; i++)
+            if (strTrackState == TrackStateNames[i])
+                pSessionParams->nTrackState = i;
 
         const std::string strRainSpec =
             GfParmGetStr(hparmRaceMan, pszSessionName, RM_ATTR_RAIN, "");
@@ -608,6 +616,9 @@ void GfRace::store()
                          CloudsSpecNames[pSessionParams->eCloudsSpec]);
         else
             GfParmRemove(hparmRaceMan, pszSessionName, RM_ATTR_CLOUDS);
+
+        GfParmSetStr(hparmRaceMan, pszSessionName, RM_ATTR_TRACKSTATE,
+                     TrackStateNames[pSessionParams->nTrackState]);
 
         if (pSessionParams->eRainSpec != nRainSpecNumber)
             GfParmSetStr(hparmRaceMan, pszSessionName, RM_ATTR_RAIN,

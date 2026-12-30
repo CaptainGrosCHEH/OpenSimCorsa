@@ -59,6 +59,12 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
 {
     brake->Tq = brake->coeff * brake->pressure;
 
+    // Pads bite less when cold, and fade when they are too hot.
+    if (brake->temp < 0.15f)
+        brake->Tq *= 0.88f + 0.8f * brake->temp;
+    else if (brake->temp > 0.65f)
+        brake->Tq *= MAX(0.45f, 1.0f - 1.3f * (brake->temp - 0.65f));
+
     // Option ABS ...
     if (car->features & FEAT_ABSINSIMU)
     {
@@ -77,10 +83,14 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
     }
     // ... Option TCL
 
-    brake->temp -= (tdble) (fabs(car->DynGC.vel.x) * 0.0001 + 0.0002);
-    if (brake->temp < 0 ) brake->temp = 0;
-    brake->temp += (tdble) (brake->pressure * brake->radius * fabs(wheel->spinVel) * 0.00000000005);
-    if (brake->temp > 1.0) brake->temp = 1.0;
+    // Disc: heated by friction, cooled by air. temp is 1 at 1000 degrees.
+    const tdble capacity = 4200.0f * (brake->radius / 0.19f) * (brake->radius / 0.19f); // J/K
+    const tdble cooling = 14.0f + 1.5f * fabs(car->DynGC.vel.x);                        // W/K
+
+    brake->temp += SimDeltaTime / capacity * (brake->Tq * fabs(wheel->spinVel) / 1000.0f
+        - cooling * brake->temp);
+    if (brake->temp < 0.02f) brake->temp = 0.02f;
+    if (brake->temp > 1.2f) brake->temp = 1.2f;
 }
 
 void

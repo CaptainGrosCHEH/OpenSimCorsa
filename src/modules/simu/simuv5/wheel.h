@@ -65,9 +65,9 @@ typedef struct
     tdble	tireSpringRate;
     tdble  	radius;
     tdble  	mu;
-    tdble   muC[6];     /* mu for compounds */
+    tdble   muC[8];     /* mu for compounds */
 	tdble  	muWet;		/* mu in wet weather */
-	tdble   muWetC[6];  /* wet weather mu for compounds */
+	tdble   muWetC[8];  /* wet weather mu for compounds */
     tdble  	I;       	/* I = inertial moment of the wheel */
     tdble  	curI;       /* Current inertia for the wheel (including transmission) */
     tdble	mfC;		/* Magic Formula C coeff */
@@ -86,9 +86,9 @@ typedef struct
 
     tdble   Ttire;      /* tire temperature in K */
     tdble   Topt;       /* optimal temperature in K, where mu maximal */
-    tdble   ToptC[6];   /* optimal temperature in k for compounds */
+    tdble   ToptC[8];   /* optimal temperature in k for compounds */
     tdble   Tinit;      /* initial tire temperature, right after pit or at start */
-    tdble   TinitC[6];  /* initial tire temperature for compounds */
+    tdble   TinitC[8];  /* initial tire temperature for compounds */
     tdble   treadDepth; /* tread depth, between 0 and 1 */
 
     // Additional parameters for the tire wear model
@@ -99,19 +99,19 @@ typedef struct
     tdble tireConvectionSurface;	// Surface area regarding the convection model
     tdble initialTemperature;		// Initial temperature of the tire (initial pressure, p0/T0=constant)
     tdble hysteresisFactor;			// Factor to adjust the hysteresis (model fitting), usually close to 1.0.
-    tdble hysteresisFactorC[6];     // Factor to adjust the hysteresis for compounds
+    tdble hysteresisFactorC[8];     // Factor to adjust the hysteresis for compounds
 	tdble coolingFactor;			// Factor to adjust the cooling rate
-	tdble coolingFactorC[6];		// Factor to adjust the cooling rate for compounds 
+	tdble coolingFactorC[8];		// Factor to adjust the cooling rate for compounds 
 	tdble latHeatFactor;			// Factor to adjust lateral friction heating
-	tdble latHeatFactorC[6];		// Factor to adjust lateral friction heating for compounds 
+	tdble latHeatFactorC[8];		// Factor to adjust lateral friction heating for compounds 
 	tdble longHeatFactor;			// Factor to adjust longtudinal friction heating
-	tdble longHeatFactorC[6];		// Factor to adjust longtudinal friction heating for compounds 
+	tdble longHeatFactorC[8];		// Factor to adjust longtudinal friction heating for compounds 
 	tdble tireSpeedCoolFactor;		// Factor to adjust air speed cooling constant. Should be close to 1.0 for most cars.
-	tdble tireSpeedCoolFactorC[6];	// Factor to adjust air speed cooling constant per compound.
+	tdble tireSpeedCoolFactorC[8];	// Factor to adjust air speed cooling constant per compound.
 	tdble tireTreadDrainFactor;		// Factor to adjust effective drain speed
-	tdble tireTreadDrainFactorC[6];		// Factor to adjust effective drain speed per compound
+	tdble tireTreadDrainFactorC[8];		// Factor to adjust effective drain speed per compound
     tdble wearFactor;				// Factor to adjust the wear (model fitting), usually close to 1.0.
-    tdble wearFactorC[6];               // Factor to adjust the wear for compounds
+    tdble wearFactorC[8];               // Factor to adjust the wear for compounds
 
     // Dynamic Tire properties (temp, wear, etc.)
     tdble currentPressure;			// current tire pressure considering temperature
@@ -135,6 +135,11 @@ typedef struct
     tDynAxis	feedBack;
 
     tdble	preFn, preFt;
+    tdble	slidePower;	/* W, friction between the tyre and the ground */
+    tdble	slipOpt;	/* slip of maximum force in the current conditions */
+    tdble	slipOptBase;	/* the same on dry asphalt, under the operating load */
+    tdble	Tcore;		/* K, carcass, while Ttire is the one of the tread */
+    bool	ownMu;		/* mu given for each compound in the file of the car */
     tdble	slipLat;	/* lateral slip, following the slip angle with the tyre's delay */
 } tWheel;
 

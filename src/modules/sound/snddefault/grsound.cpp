@@ -135,6 +135,7 @@ void grInitSound(tSituation* s, int ncars)
 		car_sound_data[i]->setTurboParameters (turbo_on, turbo_rpm, turbo_lag);
 		car_sound_data[i]->backfire = !strcmp(backfire, "true");
 		car_sound_data[i]->gear = !strcmp(gear, "true");
+		sound_interface->addEngine(car->index, handle);
 	}
 
 	sound_interface->setSkidSound("data/sound/skid_tyres.wav");

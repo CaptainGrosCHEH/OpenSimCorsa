@@ -74,6 +74,8 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
     setListenerPosition(zeroes);
 
     attenuation = 0.0f;
+    cameraDistance = 0.0f;
+    synthGear = 0;
     base_frequency = 0.0f;
 }
 
@@ -150,6 +152,7 @@ void CarSoundData::update (tCarElt* car)
     position[2] = car->pub.DynGCg.pos.z;
     calculateAttenuation (car);
     calculateEngineSound (car);
+    calculateSynthInput (car);
     calculateBackfireSound (car);
     calculateTyreSound (car);
     calculateCollisionSound (car);
@@ -222,6 +225,44 @@ void CarSoundData::calculateEngineSound (tCarElt* car)
 
 }
 
+
+/// What the simulated engine needs to know, and from where it is heard.
+void CarSoundData::calculateSynthInput (tCarElt* car)
+{
+    synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN));
+    synth.rpm = car->_enginerpm * 60.0f / (2.0f * (float)PI);
+    synth.gas = car->ctrl.accelCmd;
+    synth.speed = car->_speed_xy;
+    synth.limiter = car->_enginerpmRedLine > 0.0f
+        && car->_enginerpm > 0.995f * car->_enginerpmRedLine && car->ctrl.accelCmd > 0.2f;
+
+    if (car->_gear != synthGear) {
+        synthGear = car->_gear;
+        synth.gearChanges++;
+    }
+
+    // Listener in the frame of the car
+    float d[3];
+    cameraDistance = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        d[i] = listener_position[i] - position[i];
+        synth.pos[i] = position[i];
+        cameraDistance += d[i] * d[i];
+    }
+    cameraDistance = sqrt(cameraDistance);
+
+    const float x = d[0] * cos(car->_yaw) + d[1] * sin(car->_yaw);
+    const float y = d[1] * cos(car->_yaw) - d[0] * sin(car->_yaw);
+
+    // Open cars have no cabin, but the driver's ears are behind the engine or
+    // in front of it all the same.
+    if (fabs(x - (car->_drvPos_x - car->_statGC_x)) < 0.7f && fabs(y) < 0.8f && fabs(d[2]) < 1.2f)
+        synth.place = SynthInput::Cabin;
+    else if (cameraDistance < 2.5f)
+        synth.place = SynthInput::Bonnet;
+    else
+        synth.place = SynthInput::Outside;
+}
 
 /// Calculate the frequency and amplitude of a looped backfiring sound.
 void CarSoundData::calculateBackfireSound (tCarElt* car)
@@ -366,7 +407,13 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
 			if (car->_skid[i] > 0.05f) {
                 //skvol[i] = (float)car->_skid[i];
                 //skpitch[i] = 0.7+0.3*roughnessFreq;
-                wheel[i].skid.a = (float)car->_skid[i]-0.05f;
+                // Tyres only squeal around their maximum grip, and beyond.
+                const float optimum = car->_wheelSlipOpt(i);
+                const float slip = optimum > 0.0f ? car->_wheelSlipNorm(i) / optimum : 0.0f;
+                const float squeal = MAX(0.0f, MIN(1.0f, (slip - 0.65f) / 0.9f));
+
+                wheel[i].skid.a = squeal * squeal * (3.0f - 2.0f * squeal)
+                    * MIN(1.0f, car->_reaction[i] / 4000.0f) * MIN(1.0f, tmpvol * 12.0f);
 				wheel[i].scrub.a = MAX(0.0f, MIN((0.5f - wheel[i].skid.a), wheel[i].skid.a)) * 4;
                 float wsa = tanh((car->_wheelSlipAccel(i)+10.0f)*0.01f);
                 wheel[i].skid.f = (0.3f - 0.3f*wsa + 0.3f*roughnessFreq)/(1.0f+0.5f*tanh(car->_reaction[i]*0.0001f));

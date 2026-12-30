@@ -82,9 +82,10 @@ class TGFCLIENT_API ForceFeedbackManager {
 			FfbSettings settings;
 			int rate; // Hz
 			int index;
+			int gear, damage;
 			bool configured;
 			bool enabled;
-			CarState() : rate(200), index(-1), configured(false), enabled(true) {}
+			CarState() : rate(200), index(-1), gear(0), damage(1 << 30), configured(false), enabled(true) {}
 		};
 
 		// Keep last: other modules access the public members above.
