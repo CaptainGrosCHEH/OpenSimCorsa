@@ -563,6 +563,7 @@ static tCarElt* reLoadSingleCar( int carindex, int listindex, int modindex, int 
         curRobot->rbPitCmd   = NULL;
         curRobot->rbEndRace  = NULL;
         curRobot->rbShutdown = NULL;
+        curRobot->rbPhysicsStep = NULL;
         curRobot->index      = 0;
     }
 

@@ -37,6 +37,7 @@ public:
     void pause_race(int index, tCarElt* car, tSituation *s);
     void resume_race(int index, tCarElt* car, tSituation *s);
     void end_race(int index, tCarElt* car, tSituation *s);
+    void physics_step(int index, tCarElt* car, tSituation *s);
     void drive_mt(int index, tCarElt* car, tSituation *s);
     void drive_at(int index, tCarElt* car, tSituation *s);
     int pit_cmd(int index, tCarElt* car, tSituation *s);
@@ -48,6 +49,8 @@ protected:
 
 private:
     const char *robotname;
+
+    void release_wheel(int index, tCarElt *car);
 };
 
 #endif

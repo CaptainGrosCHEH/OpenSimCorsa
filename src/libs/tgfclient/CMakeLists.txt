@@ -27,6 +27,7 @@ SET(_SOURCES control.cpp glfeatures.cpp guibutton.cpp guifont.cpp
             playlist.cpp playlist.h
             glfeatures.h gui.h guiscreen.h guimenu.h tgfclient.h guifont.h
             forcefeedback.cpp forcefeedback.h
+            ffbengine.cpp ffbengine.h
             guimenusfx.cpp guimenusfx.h
             webserver.cpp webserver.h
             tgfclient_api.h translation.h)

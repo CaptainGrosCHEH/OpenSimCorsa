@@ -25,9 +25,9 @@
 #include <map>
 #include <vector>
 #include <string>
-#include <ctime>
 #include <car.h> //tCarElt
 #include <raceman.h> //tSituation
+#include "ffbengine.h"
 
 // DLL exported symbols declarator for Windows.
 #ifdef _WIN32
@@ -41,20 +41,15 @@
 #endif
 
 
-struct forceFeedBackEffect_t {
-	std::string name; //a name for the effect
-	std::clock_t startTime; //when we have started this effect
-	std::clock_t lastExecTime; //the last time the effect was updated/run
-	std::clock_t duration; //how mich time the effect should last
-};
-
-
 class TGFCLIENT_API ForceFeedbackManager {
 
 	public:
 		void readConfiguration(const std::string &carName);
 		void saveConfiguration();
-		int updateForce(tCarElt* car, tSituation *s);
+		// Must be called after every physics step. index is the joystick.
+		void physicsStep(tCarElt* car, float dt, int index);
+		// Release the wheel. The force comes back progressively.
+		void stop(tCarElt* car, int index);
 		bool initialized;
 		int force;
 		int reversed;
@@ -74,18 +69,20 @@ class TGFCLIENT_API ForceFeedbackManager {
 		//std::vector<std::string> msglist;
 		void readConfigurationFromFileSection(const std::string &configFileUrl, const std::string &effectsSectionPath);
 
-		std::clock_t lastExecTime; //the current time
+		int getValue(const char *effect, const char *param, int defaultValue) const;
+		float getRatio(const char *effect, const char *param) const;
+		void updateSettings(tCarElt* car, int index);
 
-		void* menuXMLDescHdle;
+		struct CarState {
+			FfbEngine engine;
+			FfbSettings settings;
+			int rate; // Hz
+			int index;
+			bool configured;
+			CarState() : rate(200), index(-1), configured(false) {}
+		};
 
-		std::clock_t animationStartTime; //when the animation started
-		std::clock_t animationRestStartTime; //when the animation started
-
-		int autocenterEffect(tCarElt* car, tSituation *s);
-		int engineRevvingEffect(tCarElt* car, tSituation *s);
-		int bumpsEffect(tCarElt* car, tSituation *s);
-		int lowSpeedConstantForceEffect(tCarElt* car, tSituation *s);
-		int globalMultiplier;
-
+		// Keep last: other modules access the public members above.
+		std::map<int, CarState> states;
 };
 #endif // __forcefeedback_h__

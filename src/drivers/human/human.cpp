@@ -48,6 +48,7 @@ static void pauserace(int index, tCarElt* car, tSituation *s);
 static void resumerace(int index, tCarElt* car, tSituation *s);
 static void endrace(int index, tCarElt* car, tSituation *s);
 static int  pitcmd(int index, tCarElt* car, tSituation *s);
+static void physicsstep(int index, tCarElt* car, tSituation *s);
 
 #ifdef _WIN32
 /* Must be present under MS Windows */
@@ -93,6 +94,7 @@ InitFuncPt(int index, void *pt)
 	itf->rbShutdown = shutdown;
 	itf->rbPitCmd   = pitcmd;
 	itf->index      = index;
+	itf->rbPhysicsStep = physicsstep;
 
 	return 0;
 }//InitFuncPt
@@ -203,6 +205,12 @@ void
 endrace(int index, tCarElt* car, tSituation *s)
 {
     robot.end_race(index, car, s);
+}
+
+static void
+physicsstep(int index, tCarElt* car, tSituation *s)
+{
+    robot.physics_step(index, car, s);
 }
 
 /*

@@ -222,7 +222,7 @@ bool GfModule::unload(GfModule*& pModule)
 	}
 
 	// Call the module closing function (must delete the module instance).
-	if (modCloseFunc())
+	else if (modCloseFunc())
 	{
 		GfLogWarning("Library %s '%s' function call failed ; going on\n",
 					 strShLibName.c_str(), pszCloseModuleFuncName);

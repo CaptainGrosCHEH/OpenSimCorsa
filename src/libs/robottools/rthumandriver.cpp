@@ -114,9 +114,7 @@ typedef struct HumanContext
     bool		mouseControlUsed;
     int			lightCmd;
     int         dashboardCounter;
-    int			lastForceFeedbackIndex;
-    int			lastForceFeedbackLevel;
-    int			lastForceFeedbackDir;
+    int			forceFeedbackIndex; // joystick receiving force feedback, or -1
 
     // simuV4 ...
     bool		useESP;
@@ -330,6 +328,7 @@ void HumanDriver::init_context(int index, int updater_index)
     HCtx[idx]->cmdControl = (tControlCmd *)calloc(NbCmdControl,
             sizeof (tControlCmd));
 
+    HCtx[idx]->forceFeedbackIndex = -1;
     HCtx[idx]->antiLock = 1.0;
     HCtx[idx]->antiSlip = 1.0;
 
@@ -753,15 +752,47 @@ void HumanDriver::new_race(int index, tCarElt* car, tSituation *s)
     forceFeedback.readConfiguration(car->_carName);
 }
 
-void HumanDriver::pause_race(int index, tCarElt* /*car*/, tSituation* /*s*/)
+// Joystick the car is steered with, or -1.
+static int steeringJoystick(const tControlCmd *cmd)
+{
+    const tControlCmd &steer = cmd[CMD_LEFTSTEER];
+
+    return steer.type == GFCTRL_TYPE_JOY_AXIS && steer.val >= 0 ?
+        steer.val / GFCTRL_JOY_MAX_AXES : -1;
+}
+
+void HumanDriver::release_wheel(int index, tCarElt *car)
 {
     const int idx = index - 1;
 
-    //reset force feedback to zero (if set)
-    if(HCtx[idx]->lastForceFeedbackLevel)
+    if (HCtx[idx]->forceFeedbackIndex >= 0)
     {
-        gfctrlJoyConstantForce(HCtx[idx]->lastForceFeedbackIndex, 0, 0);
+        forceFeedback.stop(car, HCtx[idx]->forceFeedbackIndex);
+        HCtx[idx]->forceFeedbackIndex = -1;
     }
+}
+
+/*
+ * Called after every physics step, unlike the driving functions.
+ */
+void HumanDriver::physics_step(int index, tCarElt *car, tSituation * /*s*/)
+{
+    const int idx = index - 1;
+    const int joystick = joyPresent ? steeringJoystick(HCtx[idx]->cmdControl) : -1;
+
+    if (joystick != HCtx[idx]->forceFeedbackIndex)
+    {
+        release_wheel(index, car);
+        HCtx[idx]->forceFeedbackIndex = joystick;
+    }
+
+    if (joystick >= 0)
+        forceFeedback.physicsStep(car, RCM_MAX_DT_SIMU, joystick);
+}
+
+void HumanDriver::pause_race(int index, tCarElt* car, tSituation* /*s*/)
+{
+    release_wheel(index, car);
 }
 
 /*
@@ -802,34 +833,12 @@ void HumanDriver::resume_race(int index, tCarElt* car, tSituation *s)
 
     }//for i
 
-    //restore force feedback effect to the wheel (if was set)
-    if(HCtx[idx]->lastForceFeedbackLevel)
-    {
-        if(cmd[CMD_LEFTSTEER].type != GFCTRL_TYPE_KEYBOARD && cmd[CMD_LEFTSTEER].type != GFCTRL_TYPE_MOUSE_AXIS)
-        {
-            HCtx[idx]->lastForceFeedbackIndex = int((cmd[CMD_LEFTSTEER].val) / GFCTRL_JOY_NUMBER);
-            gfctrlJoyConstantForce(
-                HCtx[idx]->lastForceFeedbackIndex,
-                HCtx[idx]->lastForceFeedbackLevel,
-                HCtx[idx]->lastForceFeedbackDir );
-        }
-        else
-        {
-            HCtx[idx]->lastForceFeedbackLevel = 0; // forget force feedback level
-        }
-    }
+    // Force feedback comes back by itself on next physics step.
 }
 
-void HumanDriver::end_race(int index, tCarElt* /*car*/, tSituation* /*s*/)
+void HumanDriver::end_race(int index, tCarElt* car, tSituation* /*s*/)
 {
-    const int idx = index - 1;
-
-    //reset force feedback to zero (if set)
-    if(HCtx[idx]->lastForceFeedbackLevel)
-    {
-        gfctrlJoyConstantForce(HCtx[idx]->lastForceFeedbackIndex, 0, 0);
-        HCtx[idx]->lastForceFeedbackLevel = 0; // forget force feedback level
-    }
+    release_wheel(index, car);
 }
 
 /*
@@ -1268,20 +1277,6 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     }
 
     car->_steerCmd = leftSteer + rightSteer;
-
-    //send force feedback effect to the wheel
-    //dont' even try to do it if steer command is on a keyboard because it somehow manage to crash (unable to identify the joystic to send FF to?)
-    if(cmd[CMD_LEFTSTEER].type != GFCTRL_TYPE_KEYBOARD && cmd[CMD_LEFTSTEER].type != GFCTRL_TYPE_MOUSE_AXIS){
-        //                     v<-  this controller detenction does not make ->v
-        //                     v<-  sense to me                              ->v
-        HCtx[idx]->lastForceFeedbackIndex = int((cmd[CMD_LEFTSTEER].val) / GFCTRL_JOY_NUMBER);
-        HCtx[idx]->lastForceFeedbackLevel = forceFeedback.updateForce(car, s);
-        HCtx[idx]->lastForceFeedbackDir = 0;
-        gfctrlJoyConstantForce(
-            HCtx[idx]->lastForceFeedbackIndex,
-            HCtx[idx]->lastForceFeedbackLevel,
-            HCtx[idx]->lastForceFeedbackDir );
-    }
 
 #define GLANCERATE 3 	// speed at which the driver turns his head, ~1/3s to full glance
     newGlance = car->_glance;

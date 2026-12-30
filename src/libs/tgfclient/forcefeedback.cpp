@@ -1,5 +1,5 @@
 /***************************************************************************
-                    webserver.h -- Interface file for The Gaming Framework
+                    forcefeedback.cpp -- Force feedback configuration and update
                              -------------------
     created              : 04/11/2015
     copyright            : (C) 2015 by MadBad
@@ -20,31 +20,65 @@
     @author     <a href=mailto:madbad82@gmail.com>MadBad</a>
 */
 
+#include <algorithm>
+#include <cmath>
 #include <playerpref.h>
 #include <tgf.h>
 #include "tgfclient.h"
 #include "forcefeedback.h"
 
-bool timeLogged = false;
-clock_t effectStart = std::clock();
-clock_t effectCurTime = std::clock();
+// Wheel families. Gears need a minimum force and do not render fast
+// variations; direct drive needs none of it but is much stronger.
+struct WheelProfile
+{
+    const char *name;
+    int gain, minimum, damping; // %
+    float smoothing;            // s
+    int rate;                   // Hz
+};
 
-float prevSteerCmd;
-int prevDirection = 1;
+static const WheelProfile Profiles[] =
+{
+    {"auto",         0, 0,  0, 0.0f,   0},
+    {"gear driven", 100, 6,  5, 0.004f, 125},
+    {"belt driven", 100, 3, 10, 0.002f, 200},
+    {"direct drive", 60, 0, 20, 0.001f, 333}
+};
 
-int filterPositiveNumbers (int number){
-    if (number > 0){
-        return number;
-    }else{
-        return 0;
+static const int NbProfiles = sizeof(Profiles) / sizeof(*Profiles);
+
+static int
+detectProfile(int index)
+{
+    int vendor = 0, product = 0;
+
+    if (gfctrlJoyGetUsbId(index, &vendor, &product))
+    {
+        // Logitech: gears, but for the G PRO.
+        if (vendor == 0x046d && product != 0xc268 && product != 0xc272)
+            return 1;
+
+        // Thrustmaster
+        if (vendor == 0x044f)
+            return 2;
     }
+
+    // Moza, Simucube, Simagic, Fanatec... or unknown: could be a powerful
+    // motor, hence the profile with a reduced strength.
+    return 3;
 }
 
+static float
+clampf(float x, float lo, float hi)
+{
+    return std::min(hi, std::max(lo, x));
+}
 
 ForceFeedbackManager::ForceFeedbackManager(){
 
     this->initialized = false;
-
+    this->force = 0;
+    this->reversed = 0;
 }
 ForceFeedbackManager::~ForceFeedbackManager(){
     // iterate on the first map
@@ -80,9 +114,17 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
     //remove the previous stored configuration (if any)
     this->effectsConfig.clear();
 
-    //add some needed default configuration
-    this->effectsConfig["autocenterEffect"]["_previousValue"] = 1;
-    this->effectsConfig["bumpsEffect"]["_initialized"] = 0;
+    //settings that may be missing from the preferences file
+    std::map<std::string, int> &advanced = this->effectsConfig["advanced"];
+    advanced["profile"] = 0;          // 0: auto, see Profiles
+    advanced["mechanicalTrail"] = 20; // mm
+    advanced["understeer"] = 50;      // %
+    advanced["detail"] = 30;          // %
+    advanced["bumps"] = 50;           // %
+    advanced["lockup"] = 50;          // %
+    advanced["parking"] = 50;         // %
+    advanced["damping"] = -1;         // %, -1: from the profile
+    advanced["rate"] = -1;            // Hz, -1: from the profile
 
     //read the default configuration (this should always exist)
     this->readConfigurationFromFileSection(configFileUrl, effectsSectionPathDefault);
@@ -97,6 +139,9 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
         this->readConfigurationFromFileSection(configFileUrl, effectsSectionPathSpecific);
     }
     GfParmReleaseHandle(paramHandle);
+
+    //apply the new configuration on next update
+    this->states.clear();
 
     //now we are correctly initialized
     this->initialized = true;
@@ -208,279 +253,179 @@ void ForceFeedbackManager::saveConfiguration(){
     GfParmReleaseHandle(paramHandle);
 
 }
-int ForceFeedbackManager::updateForce(tCarElt* car, tSituation *s){
+int ForceFeedbackManager::getValue(const char *effect, const char *param, int defaultValue) const
+{
+    const std::map<std::string, std::map<std::string, int> >::const_iterator it =
+        this->effectsConfig.find(effect);
+
+    if (it == this->effectsConfig.end())
+        return defaultValue;
+
+    const std::map<std::string, int>::const_iterator value = it->second.find(param);
+
+    return value == it->second.end() ? defaultValue : value->second;
+}
+
+// Some settings predate this implementation and have arbitrary units. What still
+// makes sense is how much the user changed them compared to the default ones.
+float ForceFeedbackManager::getRatio(const char *effect, const char *param) const
+{
+    const std::map<std::string, std::map<std::string, int> >::const_iterator it =
+        this->effectsConfigDefault.find(effect);
+
+    if (it == this->effectsConfigDefault.end())
+        return 1.0f;
+
+    const std::map<std::string, int>::const_iterator value = it->second.find(param);
+
+    if (value == it->second.end() || value->second == 0)
+        return 1.0f;
+
+    return clampf((float)getValue(effect, param, value->second) / value->second, 0.0f, 4.0f);
+}
+
+void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
+{
+    CarState &state = this->states[car->index];
+    FfbSettings &set = state.settings;
+
+    if (state.index != index)
+    {
+        state.configured = false;
+        state.index = index;
+    }
+
+    int profile = getValue("advanced", "profile", 0);
+
+    if (profile <= 0 || profile >= NbProfiles)
+        profile = detectProfile(index);
+
+    const WheelProfile &wheel = Profiles[profile];
+
+    set.gain = clampf(getValue("globalEffect", "multiplier", 100) / 100.0f, 0.0f, 2.0f)
+        * wheel.gain / 100.0f;
+    set.reverse = getValue("globalEffect", "reverse", 0) == 1;
+    set.minimum = clampf(std::max(getValue("globalEffect", "minimum", 0), wheel.minimum)
+        / 100.0f, 0.0f, 0.3f);
+
+    const float align = getValue("autocenterEffect", "enabled", 1) ?
+        getRatio("autocenterEffect", "frontwheelsmultiplier") : 0.0f;
+
+    set.pneumatic = align;
+    set.trail = align * clampf(getValue("advanced", "mechanicalTrail", 20) / 1000.0f, 0.0f, 0.1f);
+    set.smoothing = wheel.smoothing * getRatio("autocenterEffect", "smoothing");
+    set.understeer = clampf(getValue("advanced", "understeer", 50) / 100.0f, 0.0f, 1.0f);
+    set.detail = clampf(getValue("advanced", "detail", 30) / 100.0f, 0.0f, 2.0f);
+    set.bumps = clampf(getValue("advanced", "bumps", 50) / 100.0f, 0.0f, 2.0f);
+    set.lockup = clampf(getValue("advanced", "lockup", 50) / 100.0f, 0.0f, 2.0f);
+    set.engine = getValue("engineRevvingEffect", "enabled", 0) ?
+        0.5f * getRatio("engineRevvingEffect", "multiplier") : 0.0f;
+    set.parking = getValue("lowSpeedConstantForceEffect", "enabled", 1) ?
+        clampf(getValue("advanced", "parking", 50) / 100.0f, 0.0f, 2.0f)
+            * getRatio("lowSpeedConstantForceEffect", "maxForce") : 0.0f;
+
+    const int damping = getValue("advanced", "damping", -1);
+    set.damping = clampf((damping < 0 ? wheel.damping : damping) / 100.0f, 0.0f, 1.0f);
+
+    const int rate = getValue("advanced", "rate", -1);
+    state.rate = rate <= 0 ? wheel.rate : std::min(500, std::max(50, rate));
+
+    if (state.configured)
+        return;
+
+    // Reference: tyre torque of this car at the limit in a flat corner. Weight
+    // transfer, kerbs and downforce go beyond and are compressed progressively.
+    float mass = 0.0f, front = 0.0f, mu = 0.0f;
+
+    if (car->_carHandle)
+    {
+        mass = GfParmGetNum(car->_carHandle, SECT_CAR, PRM_MASS, NULL, 0.0f);
+        front = GfParmGetNum(car->_carHandle, SECT_CAR, PRM_FRWEIGHTREP, NULL, 0.0f);
+        mu = GfParmGetNum(car->_carHandle, SECT_FRNTRGTWHEEL, PRM_MU, NULL, 0.0f);
+    }
+
+    if (!(mass > 100.0f && mass < 20000.0f))
+        mass = 1200.0f;
+    if (!(front > 0.1f && front < 0.9f))
+        front = 0.5f;
+    if (!(mu > 0.2f && mu < 5.0f))
+        mu = 1.0f;
+
+    set.refLoad = mass * front * 9.81f;
+    // 0.025 m: pneumatic trail used by the physics engine. The nominal caster
+    // trail is used, otherwise changing it would be compensated here.
+    set.refTorque = 1.2f * set.refLoad * mu * (0.025f + 0.020f);
+    state.configured = true;
+
+    GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m\n",
+              wheel.name, state.rate, set.gain, set.refTorque);
+}
+
+void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index)
+{
+    if (!this->initialized)
+        return;
+
+    // Cheap enough, but not worth 500 times per second: refreshed when the
+    // configuration is read, and when the wheel is released (pause menu).
+    CarState &state = this->states[car->index];
+
+    if (!state.configured || state.index != index)
+        updateSettings(car, index);
+
+    FfbInput in;
+
+    in.dt = dt;
+    in.speed = std::fabs(car->_speed_x);
+    in.alignTorque = car->_steerTqAlign;
+    in.lateral = 0.0f;
+    in.lockSlip = 0.0f;
+    in.slip = 0.0f;
+
+    for (int i = FRNT_RGT; i <= FRNT_LFT; i++)
+    {
+        // Forces are expressed in the frame of the car.
+        const float angle = car->priv.wheel[i].relPos.az;
+
+        in.lateral += car->_wheelFy(i) * std::cos(angle) - car->_wheelFx(i) * std::sin(angle);
+
+        // Average of both wheels, weighted by load: the unloaded one says little.
+        const float optimum = car->_wheelSlipOpt(i);
+        const float load = car->_wheelFz(FRNT_RGT) + car->_wheelFz(FRNT_LFT);
+
+        if (optimum > 0.0f && load > 1.0f)
+            in.slip += car->_wheelSlipNorm(i) / optimum * car->_wheelFz(i) / load;
+
+        const float surface = car->_wheelSpinVel(i) * car->_wheelRadius(i);
+
+        if (car->_brakeCmd > 0.0f && in.speed > 1.0f && car->_wheelFz(i) > 0.0f)
+            in.lockSlip = std::max(in.lockSlip, 1.0f - std::fabs(surface) / in.speed);
+    }
+
+    in.loadRight = car->_wheelFz(FRNT_RGT);
+    in.loadLeft = car->_wheelFz(FRNT_LFT);
+    in.steer = car->_steerCmd;
+    in.engineSpeed = car->_enginerpm;
+
+    const float result = state.engine.step(in, state.settings);
+
+    this->force = (int)(result * 32767.0f);
+    gfctrlJoyForceSample(index, result, dt, state.rate);
+}
+
+void ForceFeedbackManager::stop(tCarElt *car, int index)
+{
+    gfctrlJoyForceStop(index);
+
+    const std::map<int, CarState>::iterator it = this->states.find(car->index);
+
+    if (it != this->states.end())
+    {
+        it->second.engine.reset();
+        it->second.configured = false;
+    }
 
     this->force = 0;
-
-    //calculate autocenter if enabled
-    if (this->effectsConfig["autocenterEffect"]["enabled"]){
-        this->force = this->autocenterEffect(car, s);
-        GfLogDebug("After autocenter: (%i)\n", this->force);
-    }
-
-    //calculate engine revving if enabled
-    if (this->effectsConfig["engineRevvingEffect"]["enabled"]){
-        this->force += this->engineRevvingEffect(car, s);
-        GfLogDebug("After engineRevving: (%i)\n", this->force);
-    }
-
-    //calculate low speed constant force if enabled
-    if (this->effectsConfig["lowSpeedConstantForceEffect"]["enabled"]){
-        this->force += this->lowSpeedConstantForceEffect(car, s);
-        GfLogDebug("After lowSpeedConstantForce: (%i)\n", this->force);
-    }
-
-    //calculate bump
-    //this->force += this->bumpsEffect(car, s);
-    //GfLogDebug("After bump: (%i)\n", this->force);
-
-    //apply global effect multiplier
-    //multiply
-    int multiplier = this->effectsConfig["globalEffect"]["multiplier"];
-    this->force = (this->force * multiplier) / 100;
-
-    //apply global minimum effect
-    // minimum force will be percentage of maximum force
-    int minimum = ((multiplier * this->effectsConfig["globalEffect"]["minimum"]) / 100) * 32760 / 100;
-
-    if (this->force > 0)
-        this->force += minimum;
-    else if (this->force < 0)
-        this->force -= minimum;
-
-    //reverse if needed
-    if(this->effectsConfig["globalEffect"]["reverse"] == 1){
-        this->force = -1 * this->force;
-    }
-
-    //check that force is in correct range
-    if (this->force > 32760) this->force = 32760;
-    if (this->force < -32760) this->force = -32760;
-
-    GfLogDebug("Final force: (%i)\n", this->force);
-
-    return this->force;
-
-}
-
-int ForceFeedbackManager::autocenterEffect(tCarElt *car, tSituation *s)
-{
-    if (car->_speed_xy < 4)
-        return 0;
-
-    /*
-     * car->steerLock
-     * */
-
-    //force acting on the front wheels
-    const tdble H = 450.0;
-    tdble TqAlign = car->_steerTqAlign;
-    TqAlign = H * TqAlign / (fabs(TqAlign) + H);
-    const int frontwheelsmultiplier = this->effectsConfig["autocenterEffect"]["frontwheelsmultiplier"];
-    int effectForce = TqAlign * frontwheelsmultiplier / 100;
-
-    //force action on the back wheels
-    int rearwheelsmultiplier = this->effectsConfig["autocenterEffect"]["rearwheelsmultiplier"];
-    effectForce += car->_wheelFy(REAR_RGT) * rearwheelsmultiplier / 100;
-    effectForce += car->_wheelFy(REAR_LFT) * rearwheelsmultiplier / 100;
-
-    //smooth
-    const int previousValue = this->effectsConfig["autocenterEffect"]["_previousValue"];
-    const int smoothing = this->effectsConfig["autocenterEffect"]["smoothing"];
-    effectForce = (effectForce + (previousValue * smoothing / 100)) / ((smoothing / 100) + 1);
-
-    //remember the current value for the next run
-    this->effectsConfig["autocenterEffect"]["_previousValue"] = effectForce;
-
-#if 0
-    //we need to store the sign of the force
-    int sign = (effectForce > 0) - (effectForce < 0); //not used for the moment (by Xavier 11/11/2017
-
-    //be sure this is a positive number
-    effectForce = effectForce * sign;
-
-    //we use an inverse exponential function to have a stronger force at low values and a lighetr one a bigger values
-    effectForce = (int)((pow((double) effectForce, (double) 1/2) * 120) * sign);
-#endif
-
-    return effectForce;
-}
-
-int ForceFeedbackManager::bumpsEffect(tCarElt* car, tSituation *s)
-{
-    /*
-     * wheel
-     *
-     * */
-    int effectForce = 0;
-/*
-    GfLogDebug("\n\n");
-    GfLogDebug("(%f)\n",car->_wheelFz(0));
-    GfLogDebug("(%f)\n",car->_wheelFz(1));
-    GfLogDebug("(%f)\n",car->_wheelFz(2));
-    GfLogDebug("(%f)\n",car->_wheelFz(3));
-*/
-    if(this->effectsConfig["bumpsEffect"]["initialized"] == 0)
-    {
-        this->effectsConfig["bumpsEffect"]["_previousWheelZForce0"] = car->_wheelFz(0);
-        this->effectsConfig["bumpsEffect"]["_previousWheelZForce1"] = car->_wheelFz(1);
-        this->effectsConfig["bumpsEffect"]["_previousWheelZForce2"] = car->_wheelFz(2);
-        this->effectsConfig["bumpsEffect"]["_previousWheelZForce3"] = car->_wheelFz(3);
-        this->effectsConfig["bumpsEffect"]["initialized"] = 1;
-    }
-
-    //fl/fr/rl/rr
-/*
-    int left = filterPositiveNumbers(this->effectsConfig["bumpsEffect"]["previousWheelZForce0"] - car->_wheelFz(0)) +
-                filterPositiveNumbers(this->effectsConfig["bumpsEffect"]["previousWheelZForce2"] - car->_wheelFz(2));
-
-    int right = filterPositiveNumbers(this->effectsConfig["bumpsEffect"]["previousWheelZForce1"] - car->_wheelFz(1)) +
-                filterPositiveNumbers(this->effectsConfig["bumpsEffect"]["previousWheelZForce3"] - car->_wheelFz(3));
-*/
-
-    int left = filterPositiveNumbers(this->effectsConfig["bumpsEffect"]["previousWheelZForce0"] - car->_wheelFz(0));
-    int right = filterPositiveNumbers(this->effectsConfig["bumpsEffect"]["previousWheelZForce1"] - car->_wheelFz(1));
-
-
-
-    this->effectsConfig["bumpsEffect"]["_previousWheelZForce0"] = car->_wheelFz(0);
-    this->effectsConfig["bumpsEffect"]["_previousWheelZForce1"] = car->_wheelFz(1);
-    this->effectsConfig["bumpsEffect"]["_previousWheelZForce2"] = car->_wheelFz(2);
-    this->effectsConfig["bumpsEffect"]["_previousWheelZForce3"] = car->_wheelFz(3);
-
-
-    GfLogDebug("\n\n");
-    GfLogDebug("(%i)\n",left);
-    GfLogDebug("(%i)\n",right);
-
-    if( left > 4000)
-    {
-        effectForce = -10000;
-    }
-    else if (right > 4000)
-    {
-        effectForce = 10000;
-    }
-
-/*
-    GfLogDebug("\n\n");
-    GfLogDebug("(%f)\n",car->_ride(0));
-    GfLogDebug("(%f)\n",car->_ride(1));
-    GfLogDebug("(%f)\n",car->_ride(2));
-    GfLogInfo("(%f)\n",car->_ride(3));
-*/
-/*
-    if(this->effectsConfig["bumpsEffect"]["initialized"] == 0){
-        this->effectsConfig["bumpsEffect"]["previousWheelRide0"] = (int) (car->_ride(0)*1000);
-        this->effectsConfig["bumpsEffect"]["previousWheelRide1"] = (int) (car->_ride(1)*1000);
-        this->effectsConfig["bumpsEffect"]["previousWheelRide2"] = (int) (car->_ride(2)*1000);
-        this->effectsConfig["bumpsEffect"]["previousWheelRide3"] = (int) (car->_ride(3)*1000);
-        this->effectsConfig["bumpsEffect"]["initialized"] = 1;
-    }
-
-    //fl/fr/rl/rr
-
-    int left = this->effectsConfig["bumpsEffect"]["previousWheelRide0"] - (car->_ride(0)*1000) +
-                this->effectsConfig["bumpsEffect"]["previousWheelRide2"] - (car->_ride(2)*1000);
-
-    int right = this->effectsConfig["bumpsEffect"]["previousWheelRide1"] - (car->_ride(1)*1000) +
-                this->effectsConfig["bumpsEffect"]["previousWheelRide3"] - (car->_ride(3)*1000);
-
-    this->effectsConfig["bumpsEffect"]["previousWheelRide0"] = (int) (car->_ride(0)*1000);
-    this->effectsConfig["bumpsEffect"]["previousWheelRide1"] = (int) (car->_ride(1)*1000);
-    this->effectsConfig["bumpsEffect"]["previousWheelRide2"] = (int) (car->_ride(2)*1000);
-    this->effectsConfig["bumpsEffect"]["previousWheelRide3"] = (int) (car->_ride(3)*1000);
-
-
-    GfLogDebug("\n\n");
-    GfLogDebug("(%i)\n",left);
-    GfLogDebug("(%i)\n",right);
-*/
-    return effectForce;
-
-}
-
-int ForceFeedbackManager::engineRevvingEffect(tCarElt* car, tSituation *s)
-{
-    int effectForce;
-    //double changeTimeInterval = 20; Not used for the moment (by Xavier 11/11/2017)
-
-    if(timeLogged != true)
-    {
-        effectStart = std::clock();
-        timeLogged = true;
-
-        GfLogDebug("StartTime: (%f)\n",(double)effectStart);
-        GfLogDebug("###############new time\n");
-        GfLogDebug("StartTime: (%f)\n",(double)effectStart);
-    }
-
-    effectCurTime = std::clock();
-
-    double timeDiff = (((double)effectCurTime - (double)effectStart )) / CLOCKS_PER_SEC * 1000;
-
-    GfLogDebug("CurTime: (%f)\n", (double)effectCurTime);
-    GfLogDebug("StartTime: (%f)\n",(double)effectStart);
-    GfLogDebug("TimeDiff: (%f)\n", timeDiff);
-
-    int &prevsign = this->effectsConfig["engineRevvingEffect"]["_previousSign"];
-
-    if (timeDiff > 40)
-    {
-        prevsign = prevsign > 0 ? -1 : 1;
-        effectStart = std::clock();
-    }
-
-    GfLogDebug("Sign: (%i)\n", prevsign);
-
-    int rpm = car->_enginerpm,
-        mult = this->effectsConfig["engineRevvingEffect"]["multiplier"],
-        div = rpm * 2 * prevsign * mult;
-
-    //force acting on the front wheels
-    effectForce = div ? 50000 / div / 100 : 0;
-
-    GfLogDebug("RPM: (%i)\n", (int)car->_enginerpm);
-    GfLogDebug("Efect: (%i)\n", effectForce);
-
-    return effectForce;
-
-}
-
-int ForceFeedbackManager::lowSpeedConstantForceEffect(tCarElt *car, tSituation *s)
-{
-    //we need to store the sign of the force
-    int sign = ((car->_steerTqCenter - prevSteerCmd) > 0) - ((car->_steerTqCenter - prevSteerCmd) < 0);
-
-    GfLogDebug("steerTqCenter: (%f)\n", car->_steerTqCenter);
-    GfLogDebug("prevSteerCmd: (%f)\n", prevSteerCmd);
-
-    int prevDirectionSign = (prevDirection > 0) - (prevDirection < 0);
-
-    GfLogDebug("Sign: (%d)\n", sign);
-    GfLogDebug("Direction sign: (%d)\n", prevDirectionSign);
-
-    prevDirection = prevDirection + sign;
-    if (prevDirection > 7) prevDirection = 7;
-    if (prevDirection < -7) prevDirection = -7;
-
-    GfLogDebug("Direction score: (%d)\n", prevDirection);
-
-    int effectForce = 0;
-
-    //force calculation
-    if (car->_speed_xy < this->effectsConfig["lowSpeedConstantForceEffect"]["maxSpeedAtWhichForceIsApplied"])
-    {
-        effectForce = this->effectsConfig["lowSpeedConstantForceEffect"]["maxForce"] / 8 * abs(prevDirection) /
-                (pow(car->_speed_xy, 0.5f) + 1) * prevDirectionSign;
-    }
-
-    prevSteerCmd = car->_steerTqCenter;
-
-    GfLogDebug("SPEED: (%i)\n", (int)car->_speed_xy);
-    GfLogDebug("Efect: (%i)\n", effectForce);
-
-    return effectForce;
 }
 
 //initialize the force feedback

@@ -140,7 +140,7 @@ reCarsAddPenalty(tCarElt *car, int penalty)
 {
     char msg[128];
     tCarPenalty *newPenalty;
-    const char *tr;
+    const char *tr = "";
 
     if (penalty == RM_PENALTY_SLOWDOWN)
         tr = ReSituation::self().tr("penalty/slowdown/start");

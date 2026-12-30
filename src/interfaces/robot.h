@@ -76,6 +76,7 @@ typedef struct RobotItf {
                 */
     tfRbShutdown rbShutdown;	/**< Called before the dll is unloaded */
     int		 index;		/**< Index used if multiple interfaces */
+    tfRbDrive	 rbPhysicsStep;	/**< Called after every physics step (optional, may be NULL) */
 } tRobotItf;
 
 

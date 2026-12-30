@@ -42,6 +42,7 @@ static void pauserace(int index, tCarElt* car, tSituation *s);
 static void resumerace(int index, tCarElt* car, tSituation *s);
 static void endrace(int index, tCarElt* car, tSituation *s);
 static int  pitcmd(int index, tCarElt* car, tSituation *s);
+static void physicsstep(int index, tCarElt* car, tSituation *s);
 
 class NetworkHuman: public HumanDriver
 {
@@ -54,6 +55,7 @@ public:
     void pause_race(int index, tCarElt* car, tSituation *s);
     void resume_race(int index, tCarElt* car, tSituation *s);
     void end_race(int index, tCarElt* car, tSituation *s);
+    void physics_step(int index, tCarElt* car, tSituation *s);
     void drive_mt(int index, tCarElt* car, tSituation *s);
     void drive_at(int index, tCarElt* car, tSituation *s);
     int pit_cmd(int index, tCarElt* car, tSituation *s);
@@ -120,6 +122,7 @@ InitFuncPt(int index, void *pt)
 	itf->rbShutdown = shutdown;
 	itf->rbPitCmd   = pitcmd;
 	itf->index      = index;
+	itf->rbPhysicsStep = physicsstep;
 
 	return 0;
 }
@@ -259,6 +262,11 @@ static void endrace(int index, tCarElt* car, tSituation *s)
     robot.end_race(index, car, s);
 }
 
+static void physicsstep(int index, tCarElt* car, tSituation *s)
+{
+    robot.physics_step(index, car, s);
+}
+
 /*
  * Function
  *
@@ -369,6 +377,17 @@ void NetworkHuman::end_race(int index, tCarElt* car, tSituation *s)
     if (is_active_index(index))
     {
         HumanDriver::end_race(index, car, s);
+    }
+}
+
+/*
+ * Override to handle local/remote drivers.
+ */
+void NetworkHuman::physics_step(int index, tCarElt* car, tSituation *s)
+{
+    if (is_active_index(index))
+    {
+        HumanDriver::physics_step(index, car, s);
     }
 }
 

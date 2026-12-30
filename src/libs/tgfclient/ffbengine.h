@@ -1,0 +1,79 @@
+/***************************************************************************
+    ffbengine.h -- Force feedback signal processing
+
+    Turns front axle forces coming from the physics engine into a normalised
+    steering wheel force. Has no dependency on the rest of the game, so that
+    it can be tested on its own.
+ ***************************************************************************/
+
+/***************************************************************************
+ *                                                                         *
+ *   This program is free software; you can redistribute it and/or modify  *
+ *   it under the terms of the GNU General Public License as published by  *
+ *   the Free Software Foundation; either version 2 of the License, or     *
+ *   (at your option) any later version.                                   *
+ *                                                                         *
+ ***************************************************************************/
+
+#ifndef __FFBENGINE_H__
+#define __FFBENGINE_H__
+
+// State of the car for one physics step. Positive steer is to the left.
+struct FfbInput
+{
+    float dt;          // s
+    float speed;       // m/s
+    float alignTorque; // N.m, pneumatic trail torque, both front wheels
+    float lateral;     // N, lateral force along the front wheel axles
+    float loadRight;   // N, vertical load
+    float loadLeft;    // N
+    float slip;        // front tyre slip, 1 being the slip of maximum grip
+    float lockSlip;    // worst front braking slip: 0 rolling, 1 locked
+    float steer;       // [-1, 1]
+    float engineSpeed; // rad/s
+};
+
+// All levels are fractions: 1.0 means 100 %.
+struct FfbSettings
+{
+    float gain;         // overall strength
+    float pneumatic;    // pneumatic trail level
+    float trail;        // m, mechanical (caster) trail
+    float refTorque;    // N.m giving full force at gain 1
+    float refLoad;      // N, static load on the front axle
+    float understeer;   // how much the wheel lightens beyond maximum grip
+    float detail;       // boost of fast variations
+    float bumps;        // kerbs and bumps hitting one wheel
+    float lockup;       // vibration when front wheels lock
+    float engine;       // engine vibration
+    float damping;      // resistance to steering speed
+    float parking;      // tyre scrub when (almost) stopped
+    float smoothing;    // s, low pass time constant
+    float minimum;      // smallest force the wheel can render
+    bool reverse;
+
+    FfbSettings();
+};
+
+class FfbEngine
+{
+public:
+    FfbEngine();
+    void reset();
+
+    // Returns the force in [-1, 1]. Must be called once per physics step.
+    float step(const FfbInput &in, const FfbSettings &set);
+
+private:
+    bool first;
+    float age;          // s since reset, for the fade-in
+    float torqueSlow;
+    float loadSlow;
+    float prevSteer;
+    float rate1, rate2; // filtered steering speed
+    float lockPhase, enginePhase;
+    float filtered;
+    float output;
+};
+
+#endif // __FFBENGINE_H__

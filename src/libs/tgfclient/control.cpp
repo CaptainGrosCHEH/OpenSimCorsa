@@ -128,7 +128,6 @@ static tCtrlJoyInfo *joyInfoCopy = NULL;
 //static tCtrlJoyInfo joyInfo;
 static SDL_Haptic *Haptics[GFCTRL_JOY_NUMBER] = {NULL};
 static SDL_HapticEffect cfx[GFCTRL_JOY_NUMBER];
-static unsigned int	cfx_timeout[GFCTRL_JOY_NUMBER];
 static unsigned int 	rfx_timeout[GFCTRL_JOY_NUMBER];
 static int id[GFCTRL_JOY_NUMBER];
 static std::string names[GFCTRL_JOY_NUMBER];
@@ -317,7 +316,6 @@ gfctrlJoyInit(void)
 
         names[index] = SDL_JoystickName(Joysticks[index]);
 
-        cfx_timeout[index] = 0;
         rfx_timeout[index] = 0;
 
         // Find which Haptic device relates to this joystick
@@ -361,31 +359,292 @@ gfctrlJoyInit(void)
     }
 }
 
-void
-gfctrlJoyConstantForce(int index, int level, int dir)
-{
-	if (!Haptics[index]) return;
+// Force feedback output ------------------------------------------------------
+//
+// The physics engine computes several steps in a burst, once per displayed
+// frame. Samples are therefore queued, then played back in real time by a
+// dedicated thread. This also keeps slow USB transfers out of the game loop.
 
-	if ((SDL_HapticQuery(Haptics[index]) & SDL_HAPTIC_CONSTANT) == 0) return;
-    //printf("level = %d \r\n",level);
-    if(-1 == id[index])
-    {
-		cfx[index].type = SDL_HAPTIC_CONSTANT;
-		cfx[index].constant.direction.type = SDL_HAPTIC_CARTESIAN;
-		cfx[index].constant.direction.dir[0] = 1;
-		cfx[index].constant.length = 1000; //how log is the effect
-		cfx[index].constant.level = level; // strength: minimum 0 maximum 32767
-		cfx[index].constant.attack_length = 0; // Takes 0 second (instantly) to get max strength
-		cfx[index].constant.fade_length = 0; // Takes 0 second to fade away
-		id[index] = SDL_HapticNewEffect(Haptics[index], &cfx[index]);
-		SDL_HapticRunEffect(Haptics[index], id[index], SDL_HAPTIC_INFINITY);
-    }
-    cfx[index].constant.length = 1000;
+static const int FfbQueueSize = 256;         // samples
+static const double FfbMaxLag = 0.080;       // s
+static const Uint32 FfbStarvedDelay = 200;   // ms without samples: release the wheel
+
+struct FfbStream
+{
+    float samples[FfbQueueSize];
+    unsigned long written;  // total number of samples received
+    double played;          // position of the player
+    double minLag;          // smallest backlog over the current window
+    double excess;          // backlog that can be caught up
+    float sampleRate;       // Hz
+    int period;             // ms between two updates of the device
+    Uint32 lastPush, lastSend, windowStart, retryAt;
+    int lastLevel;
+    bool active;
+};
+
+static FfbStream ffbStreams[GFCTRL_JOY_NUMBER];
+static SDL_mutex *ffbLock = NULL;    // protects ffbStreams
+static SDL_mutex *hapticLock = NULL; // SDL haptic calls are not thread-safe
+static SDL_Thread *ffbThread = NULL;
+static SDL_atomic_t ffbQuit;
+
+static bool
+gfctrlJoySendForce(int index, int level)
+{
+    if (index < 0 || index >= GFCTRL_JOY_NUMBER || !Haptics[index])
+        return false;
+
+    if ((SDL_HapticQuery(Haptics[index]) & SDL_HAPTIC_CONSTANT) == 0)
+        return false;
+
+    level = level > 32767 ? 32767 : level < -32767 ? -32767 : level;
     cfx[index].constant.level = level;
 
-	SDL_HapticUpdateEffect(Haptics[index], id[index], &cfx[index]);
+    if (id[index] == -1)
+    {
+        cfx[index].type = SDL_HAPTIC_CONSTANT;
+        cfx[index].constant.direction.type = SDL_HAPTIC_CARTESIAN;
+        cfx[index].constant.direction.dir[0] = 1;
+        // Endless: restarting a finite effect is perceptible on some wheels.
+        cfx[index].constant.length = SDL_HAPTIC_INFINITY;
+        cfx[index].constant.attack_length = 0;
+        cfx[index].constant.fade_length = 0;
+        id[index] = SDL_HapticNewEffect(Haptics[index], &cfx[index]);
 
-	cfx_timeout[index] = SDL_GetTicks() + cfx[index].constant.length;
+        if (id[index] < 0)
+        {
+            id[index] = -1;
+            GfLogError("Couldn't create force feedback effect on joystick %d: %s\n",
+                       index, SDL_GetError());
+            return false;
+        }
+
+        if (SDL_HapticRunEffect(Haptics[index], id[index], 1) != 0)
+        {
+            GfLogError("Couldn't start force feedback on joystick %d: %s\n",
+                       index, SDL_GetError());
+            SDL_HapticDestroyEffect(Haptics[index], id[index]);
+            id[index] = -1;
+            return false;
+        }
+
+        return true;
+    }
+
+    return SDL_HapticUpdateEffect(Haptics[index], id[index], &cfx[index]) == 0;
+}
+
+// Advance the player by 'elapsed' seconds and return the average of the samples
+// that went by: averaging avoids aliasing when the device is slower than physics.
+static float
+gfctrlFfbPlay(FfbStream &st, double elapsed, Uint32 now)
+{
+    // Catch up smoothly on the delay left by a slow frame.
+    const double speed = 1.0 + (st.excess > 2.0 ? 0.10 : 0.0);
+    const double end = (double)st.written;
+    const double from = st.played;
+    double to = from + elapsed * st.sampleRate * speed;
+
+    if (to > end)
+        to = end;
+    if (end - to > FfbMaxLag * st.sampleRate)
+        to = end - FfbMaxLag * st.sampleRate;
+
+    st.played = to;
+
+    if (end - to < st.minLag)
+        st.minLag = end - to;
+
+    if (now - st.windowStart > 500)
+    {
+        st.excess = st.minLag;
+        st.minLag = 1e9;
+        st.windowStart = now;
+    }
+
+    const unsigned long last = to >= 1.0 ? (unsigned long)to - 1 : 0;
+    unsigned long begin = (unsigned long)from;
+
+    if (begin > last)
+        begin = last;
+    if (last - begin >= FfbQueueSize / 2)
+        begin = last - FfbQueueSize / 2;
+
+    float sum = 0.0f;
+
+    for (unsigned long k = begin; k <= last; k++)
+        sum += st.samples[k % FfbQueueSize];
+
+    return sum / (last - begin + 1);
+}
+
+static int SDLCALL
+gfctrlFfbRun(void * /* data */)
+{
+    SDL_SetThreadPriority(SDL_THREAD_PRIORITY_HIGH);
+
+    const double freq = (double)SDL_GetPerformanceFrequency();
+    Uint64 prev[GFCTRL_JOY_NUMBER];
+
+    for (int i = 0; i < GFCTRL_JOY_NUMBER; i++)
+        prev[i] = SDL_GetPerformanceCounter();
+
+    while (!SDL_AtomicGet(&ffbQuit))
+    {
+        SDL_Delay(1);
+
+        for (int i = 0; i < GFCTRL_JOY_NUMBER; i++)
+        {
+            SDL_LockMutex(ffbLock);
+
+            FfbStream &st = ffbStreams[i];
+            const Uint32 now = SDL_GetTicks();
+
+            if (!st.active || now - st.lastSend < (Uint32)st.period)
+            {
+                if (!st.active)
+                    prev[i] = SDL_GetPerformanceCounter();
+                SDL_UnlockMutex(ffbLock);
+                continue;
+            }
+
+            const Uint64 counter = SDL_GetPerformanceCounter();
+            float force = gfctrlFfbPlay(st, (counter - prev[i]) / freq, now);
+
+            prev[i] = counter;
+            st.lastSend = now;
+
+            // The game is stuck: do not leave the wheel pulling.
+            // (now may be slightly older than lastPush, hence the signed test)
+            const Sint32 starved = (Sint32)(now - st.lastPush) - (Sint32)FfbStarvedDelay;
+            if (starved > 0)
+                force *= starved < 100 ? 1.0f - starved / 100.0f : 0.0f;
+
+            const int level = (int)(force * 32767.0f);
+            const bool send = level != st.lastLevel && (Sint32)(now - st.retryAt) >= 0;
+
+            // Taken before releasing ffbLock, so that gfctrlJoyForceStop()
+            // cannot be overtaken by an older force.
+            if (send)
+                SDL_LockMutex(hapticLock);
+
+            SDL_UnlockMutex(ffbLock);
+
+            if (send)
+            {
+                const bool sent = gfctrlJoySendForce(i, level);
+
+                SDL_UnlockMutex(hapticLock);
+                SDL_LockMutex(ffbLock);
+                if (sent)
+                    ffbStreams[i].lastLevel = level;
+                else
+                    ffbStreams[i].retryAt = SDL_GetTicks() + 500;
+                SDL_UnlockMutex(ffbLock);
+            }
+        }
+    }
+
+    return 0;
+}
+
+static bool
+gfctrlFfbInitLocks()
+{
+    if (!ffbLock)
+        ffbLock = SDL_CreateMutex();
+    if (!hapticLock)
+        hapticLock = SDL_CreateMutex();
+
+    return ffbLock && hapticLock;
+}
+
+/** Queue a force feedback sample, to be played back in real time.
+    @ingroup	ctrl
+    @param	index	joystick
+    @param	force	[-1, 1]
+    @param	dt	simulated time since the previous sample (s)
+    @param	rate	update rate of the device (Hz)
+*/
+void
+gfctrlJoyForceSample(int index, float force, float dt, int rate)
+{
+    if (index < 0 || index >= GFCTRL_JOY_NUMBER || !Haptics[index]
+        || !(dt > 0.0f) || !gfctrlFfbInitLocks())
+        return;
+
+    SDL_LockMutex(ffbLock);
+
+    FfbStream &st = ffbStreams[index];
+    const Uint32 now = SDL_GetTicks();
+
+    if (!st.active)
+    {
+        memset(&st, 0, sizeof(st));
+        st.minLag = 1e9;
+        st.windowStart = st.retryAt = now;
+        st.lastLevel = 1 << 20; // anything invalid, to force the first update
+        st.active = true;
+    }
+
+    st.sampleRate = 1.0f / dt;
+    st.period = rate > 0 ? 1000 / rate : 5;
+    st.samples[st.written % FfbQueueSize] = force;
+    st.written++;
+    st.lastPush = now;
+
+    SDL_UnlockMutex(ffbLock);
+
+    if (!ffbThread)
+    {
+        SDL_AtomicSet(&ffbQuit, 0);
+        ffbThread = SDL_CreateThread(gfctrlFfbRun, "forcefeedback", NULL);
+        if (!ffbThread)
+            GfLogError("Couldn't start force feedback thread: %s\n", SDL_GetError());
+    }
+}
+
+/** Release the wheel immediately (pause, end of race...).
+    @ingroup	ctrl
+*/
+void
+gfctrlJoyForceStop(int index)
+{
+    if (index < 0 || index >= GFCTRL_JOY_NUMBER || !gfctrlFfbInitLocks())
+        return;
+
+    SDL_LockMutex(ffbLock);
+    ffbStreams[index].active = false;
+    SDL_LockMutex(hapticLock);
+    SDL_UnlockMutex(ffbLock);
+    gfctrlJoySendForce(index, 0);
+    SDL_UnlockMutex(hapticLock);
+}
+
+/** Get the USB identifiers of a joystick.
+    @ingroup	ctrl
+*/
+bool
+gfctrlJoyGetUsbId(int index, int *vendor, int *product)
+{
+    if (index < 0 || index >= GFCTRL_JOY_NUMBER || !Joysticks[index])
+        return false;
+
+    *vendor = SDL_JoystickGetVendor(Joysticks[index]);
+    *product = SDL_JoystickGetProduct(Joysticks[index]);
+    return true;
+}
+
+void
+gfctrlJoyConstantForce(int index, int level, int /* dir */)
+{
+    if (!gfctrlFfbInitLocks())
+        return;
+
+    SDL_LockMutex(hapticLock);
+    gfctrlJoySendForce(index, level);
+    SDL_UnlockMutex(hapticLock);
 }
 
 void
@@ -394,6 +653,10 @@ gfctrlJoyRumble(int index, float level)
 	if (!Haptics[index]) return;
 
 	if (SDL_HapticRumbleSupported(Haptics[index]) != SDL_TRUE) return;
+
+	if (!gfctrlFfbInitLocks()) return;
+
+	SDL_LockMutex(hapticLock);
 
 	// we have to stop the rumble before updating
 	if (rfx_timeout[index] > SDL_GetTicks()) {
@@ -405,16 +668,26 @@ gfctrlJoyRumble(int index, float level)
 		GfLogError("Failed to play rumble: %s\n", SDL_GetError() );
 
 	rfx_timeout[index] = SDL_GetTicks() + 100;
+
+	SDL_UnlockMutex(hapticLock);
 }
 
 // Shutdown time.
 void
 gfctrlJoyShutdown(void)
 {
+   if (ffbThread)
+   {
+      SDL_AtomicSet(&ffbQuit, 1);
+      SDL_WaitThread(ffbThread, NULL);
+      ffbThread = NULL;
+   }
+
    if (gfctrlJoyPresent != GFCTRL_JOY_UNTESTED)
    {
       for (int index = 0; index < gfctrlJoyPresent; index++)
       {
+			ffbStreams[index].active = false;
 			SDL_JoystickClose(Joysticks[index]);
 			Joysticks[index] = NULL;
 

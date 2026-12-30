@@ -310,6 +310,15 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
     GfProfStartProfile("physicsEngine.update*");
     GfSchedBeginEvent("raceupdate", "physics");
     RePhysicsEngine().updateSituation(s, deltaTimeIncrement);
+
+    // Force feedback needs every physics step, robots run 10 times slower.
+    for (int i = 0; i < s->_ncars; i++) {
+        tCarElt *car = s->cars[i];
+        if (car->robot && car->robot->rbPhysicsStep && !replayReplay
+            && !(car->_state & RM_CAR_STATE_NO_SIMU))
+            car->robot->rbPhysicsStep(car->robot->index, car, s);
+    }
+
     bool bestLapChanged = false;
     for (int i = 0; i < s->_ncars; i++)
         ReCarsManageCar(s->cars[i], bestLapChanged, deltaTimeIncrement);

@@ -760,7 +760,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     if ( (s > 0.000001f) && (v>1.5f) )
     {
         //maximal torque at wheel slip angle = TorqueRatio * wheel slip angle at maximal side force
-        MaxTorqueSlipAngle = wheel->AlignTqFactor * asin(car->carElt->_wheelSlipOpt(index));
+        MaxTorqueSlipAngle = wheel->AlignTqFactor * asin(MIN(1.0f, car->carElt->_wheelSlipOpt(index)));
         wheel->torqueAlign = 0.025 * wheel->forces.z * mu * wheel->trkPos.seg->surface->kFriction * sin(2.0f * atan(sa / MaxTorqueSlipAngle));
     }
     else
@@ -1153,15 +1153,15 @@ void SimWheelUpdateTire(tCar *car, int index)
 		}
 		else if ((wheel->currentWear >= 0.25) && (wheel->currentWear < 0.5))
 		{
-			wheel->currentGripFactor *= 1 - (((wheel->currentWear - 0.25) / 0.5) * (1 - gripLoss50));
+			wheel->currentGripFactor *= 1 - (((wheel->currentWear - 0.25) / 0.25) * (1 - gripLoss50));
 		}
 		else if ((wheel->currentWear >= 0.5) && (wheel->currentWear < 0.75))
 		{
-			wheel->currentGripFactor *= gripLoss50 - (((wheel->currentWear - 0.5) / 0.25) * (1 - gripLoss75));
+			wheel->currentGripFactor *= gripLoss50 - (((wheel->currentWear - 0.5) / 0.25) * (gripLoss50 - gripLoss75));
 		}
 		else
 		{
-			wheel->currentGripFactor *= gripLoss75 - (((wheel->currentWear - 0.75) / 0.25) * (1 - gripLoss100));
+			wheel->currentGripFactor *= gripLoss75 - (((wheel->currentWear - 0.75) / 0.25) * (gripLoss75 - gripLoss100));
 		}
 	}
 
