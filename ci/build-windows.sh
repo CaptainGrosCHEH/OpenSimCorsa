@@ -37,6 +37,8 @@ out=/src/dist/OpenSimCorsa
 rm -rf /src/dist
 cmake --install /g --prefix $out >/dev/null
 rm -rf $out/include
+# Requises par le greffon osgdb_ive, mais oubliees par l'installation.
+cp $deps/bin/libosg{Sim,Terrain,Volume}.dll $out/bin/
 find $out -name '*.dll.a' -delete
 find $out \( -name '*.dll' -o -name '*.exe' \) -exec i686-w64-mingw32-strip --strip-unneeded {} + || true
 cp /src/ci/LISEZMOI.txt /src/LICENSE $out/
