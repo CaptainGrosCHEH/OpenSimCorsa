@@ -622,6 +622,35 @@ gfctrlJoyForceStop(int index)
     SDL_UnlockMutex(hapticLock);
 }
 
+/** Read the current position of an axis, without altering the state of the
+    buttons kept by GfctrlJoyGetCurrentStates.
+    @ingroup	ctrl
+    @param	axis	index in tCtrlJoyInfo::ax
+    @return	false if the axis does not exist (hats are not supported)
+*/
+bool
+gfctrlJoyReadAxis(int axis, float *value)
+{
+    static double lastUpdate = 0.0;
+    const int index = axis / GFCTRL_JOY_MAX_AXES;
+
+    if (axis < 0 || index >= GFCTRL_JOY_NUMBER || !Joysticks[index]
+        || axis % GFCTRL_JOY_MAX_AXES >= SDL_JoystickNumAxes(Joysticks[index]))
+        return false;
+
+    // Physics steps come in bursts: do not poll the devices for each of them.
+    const double now = GfTimeClock();
+
+    if (now - lastUpdate > 0.001 || now < lastUpdate)
+    {
+        SDL_JoystickUpdate();
+        lastUpdate = now;
+    }
+
+    *value = SDL_JoystickGetAxis(Joysticks[index], axis % GFCTRL_JOY_MAX_AXES) / 32768.0f;
+    return true;
+}
+
 /** Get the USB identifiers of a joystick.
     @ingroup	ctrl
 */

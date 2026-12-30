@@ -115,6 +115,8 @@ typedef struct HumanContext
     int			lightCmd;
     int         dashboardCounter;
     int			forceFeedbackIndex; // joystick receiving force feedback, or -1
+    float		steer;              // latest steering command from a joystick axis
+    bool		steerReady;         // whether the above can be used
 
     // simuV4 ...
     bool		useESP;
@@ -752,6 +754,59 @@ void HumanDriver::new_race(int index, tCarElt* car, tSituation *s)
     forceFeedback.readConfiguration(car->_carName);
 }
 
+// Steering command [0, 1] for one side, from the position of a joystick axis.
+static float axisSteer(const tControlCmd &cmd, float ax, float speed)
+{
+    // limit and normalise
+    if (ax > cmd.max)
+        ax = cmd.max;
+    else if (ax < cmd.min)
+        ax = cmd.min;
+
+    ax = (ax - cmd.min) / (cmd.max - cmd.min);
+
+    // pow used to indicate the polarity of 'more turn'
+    ax = (cmd.pow > 0 ? ax : 1 - ax) - cmd.deadZone;
+
+    if (ax < 0)
+        ax = 0;
+
+    if (1 - cmd.deadZone != 0)
+        ax = ax / (1 - cmd.deadZone);
+    else
+        ax = 0;
+
+    return fabs(cmd.pow) * pow(ax, 1.0f / cmd.sens) / (1.0 + cmd.spdSens * speed / 100.0);
+}
+
+// Refresh the steering command between two calls of the driving function, which
+// only runs 50 times per second.
+void HumanDriver::update_steering(int index, tCarElt *car)
+{
+    static const float Smoothing = 0.004f; // s, hides the steps between frames
+    const int idx = index - 1;
+    const tControlCmd &left = HCtx[idx]->cmdControl[CMD_LEFTSTEER];
+    const tControlCmd &right = HCtx[idx]->cmdControl[CMD_RIGHTSTEER];
+    float axLeft, axRight;
+
+    if (!joyPresent || left.type != GFCTRL_TYPE_JOY_AXIS || right.type != GFCTRL_TYPE_JOY_AXIS
+        || !gfctrlJoyReadAxis(left.val, &axLeft) || !gfctrlJoyReadAxis(right.val, &axRight))
+    {
+        HCtx[idx]->steerReady = false;
+        return;
+    }
+
+    const float target = axisSteer(left, axLeft, car->_speed_xy)
+        - axisSteer(right, axRight, car->_speed_xy);
+
+    if (!HCtx[idx]->steerReady)
+        HCtx[idx]->steer = target;
+
+    HCtx[idx]->steer += (target - HCtx[idx]->steer) * RCM_MAX_DT_SIMU / (Smoothing + RCM_MAX_DT_SIMU);
+    HCtx[idx]->steerReady = true;
+    car->_steerCmd = HCtx[idx]->steer;
+}
+
 // Joystick the car is steered with, or -1.
 static int steeringJoystick(const tControlCmd *cmd)
 {
@@ -788,10 +843,13 @@ void HumanDriver::physics_step(int index, tCarElt *car, tSituation * /*s*/)
 
     if (joystick >= 0)
         forceFeedback.physicsStep(car, RCM_MAX_DT_SIMU, joystick);
+
+    update_steering(index, car);
 }
 
 void HumanDriver::pause_race(int index, tCarElt* car, tSituation* /*s*/)
 {
+    HCtx[index - 1]->steerReady = false;
     release_wheel(index, car);
 }
 
@@ -1074,34 +1132,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     switch (cmd[CMD_LEFTSTEER].type)
     {
     case GFCTRL_TYPE_JOY_AXIS:
-        ax0 = joyInfo->ax[cmd[CMD_LEFTSTEER].val];
-
-        // limit and normalise
-        if (ax0 > cmd[CMD_LEFTSTEER].max)
-        {
-            ax0 = cmd[CMD_LEFTSTEER].max;
-        }
-        else if (ax0 < cmd[CMD_LEFTSTEER].min)
-        {
-            ax0 = cmd[CMD_LEFTSTEER].min;
-        }
-
-        ax0 = (ax0 - cmd[CMD_LEFTSTEER].min) / (cmd[CMD_LEFTSTEER].max - cmd[CMD_LEFTSTEER].min);
-
-        // pow used to indicate the polarity of 'more turn'
-        if (cmd[CMD_LEFTSTEER].pow > 0)
-            ax0 = ax0 - cmd[CMD_LEFTSTEER].deadZone;
-        else
-            ax0 = 1 - ax0 - cmd[CMD_LEFTSTEER].deadZone;
-
-        if (ax0 < 0) ax0 = 0;
-
-        if (1 - cmd[CMD_LEFTSTEER].deadZone != 0)
-            ax0 = ax0 / (1 - cmd[CMD_LEFTSTEER].deadZone);
-        else
-            ax0 = 0;
-
-        leftSteer = fabs(cmd[CMD_LEFTSTEER].pow) * pow(ax0, 1.0f / cmd[CMD_LEFTSTEER].sens) / (1.0 + cmd[CMD_LEFTSTEER].spdSens * car->_speed_xy / 100.0);
+        leftSteer = axisSteer(cmd[CMD_LEFTSTEER], joyInfo->ax[cmd[CMD_LEFTSTEER].val], car->_speed_xy);
         break;
     case GFCTRL_TYPE_MOUSE_AXIS:
         ax0 = mouseInfo->ax[cmd[CMD_LEFTSTEER].val] - cmd[CMD_LEFTSTEER].deadZone;
@@ -1176,35 +1207,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     switch (cmd[CMD_RIGHTSTEER].type)
     {
     case GFCTRL_TYPE_JOY_AXIS:
-        ax0 = joyInfo->ax[cmd[CMD_RIGHTSTEER].val];
-
-        // limit and normalise
-        if (ax0 > cmd[CMD_RIGHTSTEER].max)
-        {
-            ax0 = cmd[CMD_RIGHTSTEER].max;
-        }
-        else if (ax0 < cmd[CMD_RIGHTSTEER].min)
-        {
-            ax0 = cmd[CMD_RIGHTSTEER].min;
-        }
-
-        ax0 = (ax0 - cmd[CMD_RIGHTSTEER].min) / (cmd[CMD_RIGHTSTEER].max - cmd[CMD_RIGHTSTEER].min);
-
-        // pow used to indicate the polarity of 'more turn'
-        if (cmd[CMD_RIGHTSTEER].pow > 0)
-            ax0 = ax0 - cmd[CMD_RIGHTSTEER].deadZone;
-        else
-            ax0 = 1 - ax0 - cmd[CMD_RIGHTSTEER].deadZone;
-
-        if (ax0 < 0)
-            ax0 = 0;
-
-        if (1 - cmd[CMD_RIGHTSTEER].deadZone != 0)
-            ax0 = ax0 / (1 - cmd[CMD_RIGHTSTEER].deadZone);
-        else
-            ax0 = 0;
-
-        rightSteer = -1 * fabs(cmd[CMD_RIGHTSTEER].pow) * pow(ax0, 1.0f / cmd[CMD_RIGHTSTEER].sens) / (1.0 + cmd[CMD_RIGHTSTEER].spdSens * car->_speed_xy / 100.0);
+        rightSteer = -axisSteer(cmd[CMD_RIGHTSTEER], joyInfo->ax[cmd[CMD_RIGHTSTEER].val], car->_speed_xy);
         break;
     case GFCTRL_TYPE_MOUSE_AXIS:
         ax0 = mouseInfo->ax[cmd[CMD_RIGHTSTEER].val] - cmd[CMD_RIGHTSTEER].deadZone;
@@ -1277,6 +1280,10 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     }
 
     car->_steerCmd = leftSteer + rightSteer;
+
+    // With a wheel, physics_step() keeps a more recent and smoother value.
+    if (HCtx[idx]->steerReady)
+        car->_steerCmd = HCtx[idx]->steer;
 
 #define GLANCERATE 3 	// speed at which the driver turns his head, ~1/3s to full glance
     newGlance = car->_glance;

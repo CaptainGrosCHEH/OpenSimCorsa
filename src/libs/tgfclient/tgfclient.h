@@ -773,6 +773,7 @@ TGFCLIENT_API void gfctrlJoyConstantForce(int index, int level, int dir);
 TGFCLIENT_API void gfctrlJoyRumble(int index, float level);
 TGFCLIENT_API void gfctrlJoyForceSample(int index, float force, float dt, int rate);
 TGFCLIENT_API void gfctrlJoyForceStop(int index);
+TGFCLIENT_API bool gfctrlJoyReadAxis(int axis, float *value);
 TGFCLIENT_API bool gfctrlJoyGetUsbId(int index, int *vendor, int *product);
 TGFCLIENT_API void GfctrlJoySetAxis(int joy, int axis, float value);
 TGFCLIENT_API void GfctrlJoySetButton(int joy, int button, int value);

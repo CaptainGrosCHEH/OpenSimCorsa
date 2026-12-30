@@ -51,6 +51,7 @@ private:
     const char *robotname;
 
     void release_wheel(int index, tCarElt *car);
+    void update_steering(int index, tCarElt *car);
 };
 
 #endif
