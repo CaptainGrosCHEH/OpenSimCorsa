@@ -1,6 +1,6 @@
 OPENSIMRACING - version personnelle derivee de Speed Dreams, sans lien avec son equipe
 Licence GPL v2 ou ulterieure (voir LICENSE), et licences libres des donnees.
-Sources : https://github.com/CaptainGrosCHEH/OpenSimCorsa
+Sources : https://github.com/CaptainGrosCHEH/OpenSimRacing
 
 LANCER
 1. Dezippe tout le dossier (l'ancienne version peut rester a cote).

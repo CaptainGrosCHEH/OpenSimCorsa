@@ -1,8 +1,8 @@
 [submodule "data"]
 	path = speed-dreams-data
-	url = https://github.com/CaptainGrosCHEH/OpenSimCorsa.git
+	url = https://github.com/CaptainGrosCHEH/OpenSimRacing.git
 	branch = donnees
 [submodule "freesolid"]
 	path = freesolid
-	url = https://github.com/CaptainGrosCHEH/OpenSimCorsa.git
+	url = https://github.com/CaptainGrosCHEH/OpenSimRacing.git
 	branch = freesolid

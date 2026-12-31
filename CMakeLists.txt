@@ -3,7 +3,7 @@ CMAKE_MINIMUM_REQUIRED(VERSION 3.12 FATAL_ERROR)
 
 # OpenSimRacing, based on Speed Dreams
 PROJECT(opensimracing-game VERSION 2.4.2
-   HOMEPAGE_URL "https://github.com/CaptainGrosCHEH/OpenSimCorsa"
+   HOMEPAGE_URL "https://github.com/CaptainGrosCHEH/OpenSimRacing"
 )
 
 IF(UNIX)

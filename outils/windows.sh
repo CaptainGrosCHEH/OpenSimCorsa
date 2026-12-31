@@ -14,7 +14,7 @@ fi
 export BIBLIOTHEQUES=/tmp/bibliotheques-windows PKG_CONFIG_LIBDIR=/none
 if [ ! -f $BIBLIOTHEQUES/complet ]; then
     rm -rf "$T/bib" $BIBLIOTHEQUES
-    git clone -q --depth 1 -b bibliotheques-windows "${DEPOT:-https://github.com/CaptainGrosCHEH/OpenSimCorsa}" "$T/bib"
+    git clone -q --depth 1 -b bibliotheques-windows "${DEPOT:-https://github.com/CaptainGrosCHEH/OpenSimRacing}" "$T/bib"
     mkdir -p $BIBLIOTHEQUES; tar xJf "$T/bib/bibliotheques.tar.xz" -C $BIBLIOTHEQUES
     grep -rlI "@BIBLIOTHEQUES@" $BIBLIOTHEQUES/lib | xargs -r sed -i "s|@BIBLIOTHEQUES@|$BIBLIOTHEQUES|g"
     rm -rf "$T/bib"; touch $BIBLIOTHEQUES/complet
@@ -36,7 +36,7 @@ cmake --build "$T/windows" -j"$(nproc)" > "$T/compilation-windows.txt" 2>&1 \
 
 P=$T/paquet/OpenSimRacing; rm -rf "$T/paquet"
 cmake --install "$T/windows" --prefix "$P" > /dev/null
-rm -rf "$P/include"; find "$P" -name '*.dll.a' -delete
+rm -rf "$P/include" "$P/lib/cmake"; find "$P" -name '*.dll.a' -delete
 cp $B/bin/libosg{Sim,Terrain,Volume}.dll $B/bin/SDL2.dll "$P/bin/"
 find "$P" \( -name '*.dll' -o -name '*.exe' \) -exec i686-w64-mingw32-strip {} +
 cp ci/LISEZMOI.txt LICENSE "$P/"

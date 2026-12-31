@@ -49,7 +49,7 @@ Règles :
 ## Compiler et essayer (Ubuntu 24.04)
 
 ```sh
-git clone -b launcher https://github.com/CaptainGrosCHEH/OpenSimCorsa   # ou -b contenu
+git clone -b launcher https://github.com/CaptainGrosCHEH/OpenSimRacing   # ou -b contenu
 outils/preparer.sh                 # paquets, compilation, installation dans .travail/jeu
 outils/course-ia.sh laps=2         # course entre robots : la voiture ou le circuit tient-il la route ?
 outils/essai.sh car=sc-cavallo-360 # vraie course avec faux volant, puis captures (voir le script)
@@ -67,7 +67,7 @@ Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` su
 ## Pièges connus
 
 - Les fichiers d'origine sont souvent en ISO 8859-1, parfois en CRLF : garder l'encodage de chacun.
-- Le jeu s'appelait OpenSimCorsa. L'adresse du dépôt garde ce nom tant que Sébastien ne l'a pas changée.
+- Le jeu et le dépôt s'appelaient OpenSimCorsa : les anciennes adresses redirigent vers OpenSimRacing.
 - Bac à gravier : matière `gravel`, `sand` ou `grasssnd` hors de la piste (`TR_KIND_GRAVEL`) ; elle freine beaucoup.
 - Sous Windows, ne pas nommer une variable `near` ou `far`.
 - Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
