@@ -165,6 +165,13 @@ cabin = text[a:b].replace('name="xpos" val="0.20"', 'name="xpos" val="0.14"') \
 text = text[:a] + cabin + text[b:]
 text = re.sub(r'\s*<section name="Speedometer Needle">.*?</section>', '', text, flags=re.S)
 
+# Fuel is added by the game : 1450 kg with 90 % of the 64 litres, less 43 kg of fuel, plus a driver of 75 kg
+RS_MASS = 1482
+# GC height : the game adds the ride height to it, 0.37 gives a centre of gravity at 0.46 m
+RS_LIFT = 0.77        # measured on a test track : 409 kg of downforce at 200 km/h, 890 at 285, 30 % of it in front
+RS_MU = 1.38, 1.40    # measured too, on warm tyres : 200 to 0 in 98 m, 1.5 g in slow corners, 1.8 g at 215 km/h
+# The game looks for this feature with an s ; without it, the downforce is applied too far back
+text = text.replace('<attstr name="shifting aero coordinate" in="yes" val="yes"/>', '<attstr name="shifting aero coordinates" in="yes" val="yes"/>')
 rs = Car(text)
 rs.set('Bonnet', 'xpos', 0.95)
 rs.set('Bonnet', 'zpos', 1.05)
@@ -179,8 +186,8 @@ rs.set('Graphic Objects/Tachometer Needle', 'zpos', 0.7275)
 rs.set('Sound', 'engine model', 'Air-cooled Flat-six')
 rs.set('Sound', 'engine sample', 'boxer.wav')
 rs.set('Car', 'category', 'Supercars-RS')
-for k, v in (('body length', 4.58), ('overall length', 4.58), ('body width', 1.92), ('overall width', 1.98), ('body height', 1.32),
-             ('mass', 1490), ('GC height', 0.44), ('front-rear weight repartition', 0.39), ('mass repartition coefficient', 0.85),
+for k, v in (('body length', 4.572), ('overall length', 4.572), ('body width', 1.90), ('overall width', 1.98), ('body height', 1.322),
+             ('mass', RS_MASS), ('GC height', 0.37), ('front-rear weight repartition', 0.388), ('mass repartition coefficient', 0.85),
              ('fuel tank', 64)):
     rs.set('Car', k, v)
 rs._attr('Car', 'initial fuel', lambda l: '\t\t<attnum name="initial fuel" unit="l" min="1.0" max="64.0" val="64.0"/>')
@@ -188,42 +195,56 @@ for i, y in ((1, -0.12), (2, 0.12)):
     rs.set('Exhaust/%d' % i, 'xpos', -2.28)
     rs.set('Exhaust/%d' % i, 'ypos', y)
     rs.set('Exhaust/%d' % i, 'zpos', 0.20)
-rs.set('Aerodynamics', 'Cx', 0.405)
-rs.set('Aerodynamics', 'front area', 2.15)
-rs.set('Aerodynamics', 'front Clift', 0.25)
-rs.set('Aerodynamics', 'rear Clift', 0.50)
-for k, v in (('capacity', 4.0), ('cylinders', 6), ('shape', 'h'), ('position', 'rear'), ('inertia', 0.10),
+rs.set('Aerodynamics', 'Cx', 0.39)
+rs.set('Aerodynamics', 'front area', 2.21)
+rs.set('Aerodynamics', 'front Clift', RS_LIFT * 0.30)
+rs.set('Aerodynamics', 'rear Clift', RS_LIFT * 0.70)
+for k, v in (('capacity', 4.0), ('cylinders', 6), ('shape', 'h'), ('position', 'rear'), ('inertia', 0.07),
              ('revs maxi', 9500), ('revs limiter', 9000)):
     rs.set('Engine', k, v)
-rs.set('Clutch', 'inertia', 0.10)
-rs.set('Gearbox', 'shift time', 0.1)
+rs.set('Clutch', 'inertia', 0.05)
+rs.set('Gearbox', 'shift time', 0.05)
 for i, r in enumerate((3.75, 2.38, 1.72, 1.34, 1.11, 0.96, 0.84), 1):
     rs.set('Gearbox/gears/%d' % i, 'ratio', r)
-rs.set('Rear Differential', 'ratio', 4.10)
+rs.set('Rear Differential', 'ratio', 4.27)
+rs.set('Rear Differential', 'efficiency', 0.95)
+for i in range(1, 8):
+    rs.set('Gearbox/gears/%d' % i, 'efficiency', 0.98)
+rs.set('Gearbox/gears/r', 'ratio', -3.42)
 rs.set('Rear Differential', 'locking input torque', 50)
-rs.set('Steer', 'steer lock', 34)
-rs.set('Steer', 'steering wheel rotation', 900)
+# 14.1 : 1, and a turning circle of 10.5 m
+rs.set('Steer', 'steer lock', 28.5)
+rs.set('Steer', 'steering wheel rotation', 804)
 rs.set('Brake System', 'max pressure', 17000)
 rs.set('Brake System', 'front-rear brake repartition', 0.52)
 rs.set('Front Axle', 'xpos', 1.249)
-rs.set('Rear Axle', 'xpos', -1.207)
-rs.set('Front Anti-Roll Bar', 'spring', 45)
-rs.set('Rear Anti-Roll Bar', 'spring', 20)
+rs.set('Rear Axle', 'xpos', -1.208)
+# The downforce of each end is applied at the place of its wing : over the axles, to get the real balance
+rs.set('Front Wing', 'xpos', 1.249)
+rs.set('Rear Wing', 'xpos', -1.208)
+# Soft enough behind to be caught when the throttle is lifted in a corner ; stiffer behind : livelier
+rs.set('Front Anti-Roll Bar', 'spring', 35)
+rs.set('Rear Anti-Roll Bar', 'spring', 30)
 for w in WHEELS:
     front = w.startswith('Front')
     side = -1 if 'Right' in w else 1
     s = w + ' Wheel'
-    for k, v in (('ypos', side * (0.785 if front else 0.79)), ('rim diameter', 20.0 if front else 21.0),
-                 ('tire width', 275 if front else 335), ('tire height-width ratio', 0.29 if front else 0.235),
-                 ('ride height', 90), ('camber', -2.0 if front else -1.7), ('mu', 1.15 if front else 1.24),
-                 ('stiffness', 24.0), ('operating load', 3400 if front else 4600), ('optimal temperature', 75.0), ('wear', 1.2)):
+    for k, v in (('ypos', side * (0.815 if front else 0.791)), ('rim diameter', 20.0 if front else 21.0),
+                 ('tire width', 275 if front else 335), ('tire height-width ratio', 0.35 if front else 0.30),
+                 ('ride height', 90), ('camber', -2.0 if front else -1.7),
+                 ('toe', -side * (0.05 if front else 0.2)), ('mu', RS_MU[0] if front else RS_MU[1]),
+                 ('stiffness', 24.0), ('operating load', 4500 if front else 6000),
+                 ('inertia', 1.35 if front else 1.95), ('mass', 23 if front else 29), ('optimal temperature', 75.0), ('wear', 1.2)):
         rs.set(s, k, v)
+    # Wide tyres loose less grip under load than the default ones of the game
+    rs.add(s, '<attnum name="load factor min" val="0.85"/>\n\t\t<attnum name="load factor max" val="1.25"/>')
+    # Rate at the wheel : springs of 140-160 and 180-215 N/mm, less the leverage of the arms (estimated)
     s = w + ' Suspension'
     rs.set(s, 'spring', 85 if front else 125)
     rs.set(s, 'suspension course', 0.13)
     for k, v in zip(('slow bump', 'slow rebound', 'fast bump', 'fast rebound'), (3.6, 6.6, 2.3, 4.0) if front else (5.0, 9.4, 3.1, 5.6)):
         rs.set(s, k, v)
-    rs.set(w + ' Brake', 'disk diameter', 408 if front else 390)
+    rs.set(w + ' Brake', 'disk diameter', 408 if front else 380)
 ranges(rs, (40, 220), 120, 20, (65, 120))
 rs.range('Gearbox/gears/7', 'ratio', 0.55, 1.15)
 write(rs, 'contenu/cars/models/sc-boxer-rs/sc-boxer-rs.xml')
