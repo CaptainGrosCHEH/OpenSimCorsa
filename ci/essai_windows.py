@@ -34,6 +34,23 @@ def text(args, seconds=600):
     return r.returncode, r.stdout + r.stderr
 
 
+def direct():
+    """Run the launcher with its log, and tell where it stops."""
+    log = open(os.path.join(out, 'launcher.txt'), 'wb')
+    p = subprocess.Popen([os.path.join(game, 'bin', 'opensimcorsa.exe')], cwd=game, stdout=log, stderr=log)
+    try:
+        code = p.wait(20)
+        print('Arret du launcher, code', hex(code & 0xffffffff), flush=True)
+        time.sleep(5)
+        print(subprocess.run(['powershell', '-c', "Get-WinEvent -FilterHashtable @{LogName='Application';"
+                              "ProviderName='Application Error'} -MaxEvents 3 | Format-List TimeCreated,Message"],
+                             capture_output=True, text=True).stdout, flush=True)
+    except subprocess.TimeoutExpired:
+        p.kill()
+
+
+direct()
+
 # From the .bat, like a player.
 subprocess.run(['cmd', '/c', os.path.join(game, 'Lancer OpenSimCorsa.bat')])
 time.sleep(25)

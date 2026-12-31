@@ -100,6 +100,9 @@ Race::Race()
     practice.minutes = 10;
     qualif.on = true;
     qualif.minutes = 10;
+
+    static const char *const known[] = { "shadow", "axiom", "simplix", "dandroid" };
+    robots.assign(known, known + sizeof(known) / sizeof(known[0]));
 }
 
 // One description for both reading and writing.
