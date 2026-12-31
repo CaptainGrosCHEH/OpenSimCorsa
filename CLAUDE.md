@@ -1,0 +1,74 @@
+# OpenSimCorsa : consignes pour une nouvelle discussion
+
+Jeu de course de Sébastien (GitHub : CaptainGrosCHEH), dérivé personnel de Speed Dreams. Il joue
+sous **Windows 11** en 2560x1440 avec un volant Thrustmaster T300RS, un pédalier et un frein à main
+Fanatec. Il n'est pas développeur.
+
+- Lui répondre **en français**, en le tutoyant, court et en mots simples. Dire honnêtement ce qui
+  n'a pas été essayé sur son matériel.
+- Il veut un **.zip complet à décompresser et lancer**, pas des instructions de compilation.
+- **Ne jamais proposer ces changements au projet Speed Dreams** : il refuse les contributions
+  écrites par une IA (`NOAI.md`), et Sébastien le respecte.
+
+## Branches : travailler à plusieurs sans se gêner
+
+| Branche | Rôle | Qui y pousse |
+| --- | --- | --- |
+| `launcher` | version de référence : code du jeu et du launcher | la discussion « moteur » |
+| `contenu` | voitures, circuits, catégories, peintures : dossier `contenu/` seulement | la discussion « contenu » |
+| `main` | ancienne version, intacte tant que Sébastien n'a pas validé | personne |
+| `donnees`, `freesolid` | sous-modules (`speed-dreams-data`, `freesolid`) | personne |
+| `bibliotheques-windows` | bibliothèques compilées pour `outils/windows.sh` | si elles changent |
+| `essai-binaires`, `essai-resultat`, `ci-logs` | temporaires, pour l'essai sur Windows | outils |
+
+Règles :
+1. La discussion « contenu » ne modifie que `contenu/`. S'il lui faut un changement dans `src/`,
+   elle le note dans `contenu/DEMANDES.md` avec un cas précis ; la discussion « moteur » le fait.
+2. La discussion « moteur » ne modifie pas `contenu/`, sauf ce fichier de demandes et un réglage que
+   la physique impose (elle le dit alors dans le message du commit).
+3. Avant de commencer, puis avant de pousser : `git pull --rebase`. Jamais de `push --force`.
+   La discussion « contenu » récupère le moteur par `git merge origin/launcher`.
+4. Petits commits en français, qui disent ce qui change pour le joueur.
+5. Quand le contenu est essayé, et que Sébastien est d'accord : `git merge origin/contenu` dans `launcher`.
+
+## Où est quoi
+
+- `contenu/` : contenu ajouté, copié tel quel dans le jeu. **Lire `contenu/README.md`.**
+- `speed-dreams-data/` : données d'origine, sous-module, **à ne pas modifier**. Un fichier de même
+  nom dans `contenu/` le remplace.
+- `src/launcher/` : launcher (Dear ImGui). `src/modules/simu/simuv5/` : physique (500 Hz).
+  `src/modules/graphic/osggraph/` : image. `src/modules/sound/snddefault/` : sons, moteur simulé.
+  `src/libs/robottools/rthumandriver.cpp` : commandes du joueur, boîte. `src/libs/tgfclient/` :
+  volant, retour de force. `src/modules/userinterface/legacymenu/racescreens/telemetry.cpp` : télémétrie.
+- `ci/LISEZMOI.txt` : notice livrée au joueur, à tenir à jour (touches, réglages).
+
+## Compiler et essayer (Ubuntu 24.04)
+
+```sh
+git clone -b launcher https://github.com/CaptainGrosCHEH/OpenSimCorsa   # ou -b contenu
+outils/preparer.sh                 # paquets, compilation, installation dans .travail/jeu
+outils/course-ia.sh laps=2         # course entre robots : la voiture ou le circuit tient-il la route ?
+outils/essai.sh car=sc-cavallo-360 # vraie course avec faux volant, puis captures (voir le script)
+outils/telemetrie.py               # vitesses, G, suspensions de cet essai
+outils/windows.sh                  # .travail/OpenSimCorsa-Windows.zip, pour Sébastien
+```
+
+Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` suffit (quelques secondes).
+
+- Le rendu est logiciel dans ces machines (5 à 15 images par seconde) : c'est normal.
+- Il n'y a pas de wine. L'essai sur un vrai Windows passe par `.github/workflows/essai-windows.yml`
+  et n'est utile que pour le code.
+- L'archive dépasse 100 Mo : elle ne va pas dans le dépôt, on l'envoie dans la discussion.
+
+## Pièges connus
+
+- Les fichiers d'origine sont souvent en ISO 8859-1, parfois en CRLF : garder l'encodage de chacun.
+- Sous Windows, ne pas nommer une variable `near` ou `far`.
+- Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
+  réglages dépendent de la physique : après un changement de physique ou une nouvelle voiture, faire
+  `outils/course-ia.sh` et vérifier qu'ils finissent sans dégâts. Référence sur Jarama avec la
+  Cavallo 360 : axiom 2 min 01,6 ; simplix 2 min 07,5.
+- Joueur : la touche I affiche la télémétrie et l'enregistre dans
+  `Documents\OpenSimCorsa.settings\telemetrie\*.csv`. Lui demander ce fichier avec une vidéo ;
+  sans lui, `outils/lire-video.py` lit les chiffres à l'image. Le son de ses vidéos est enregistré bas
+  par OBS : ce n'est pas un défaut du jeu.
