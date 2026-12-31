@@ -268,6 +268,7 @@ void NetServer::GenerateDriversForXML()
                 GfLogInfo("Adding driver %s to XML\n", pSData->m_vecNetworkPlayers[i].name);
                 GfParmSetNum(params, path2, RM_ATTR_IDX, (char*)NULL,(tdble) pSData->m_vecNetworkPlayers[i].idx);
                 GfParmSetStr(params, path2, RM_ATTR_MODULE, pSData->m_vecNetworkPlayers[i].module);
+                GfParmSetStr(params, path2, RM_ATTR_DRIVERNAME, pSData->m_vecNetworkPlayers[i].name);
 
                 // should also write skin information
                 break;

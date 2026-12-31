@@ -636,8 +636,12 @@ void NetClient::ReadFilePacket(ENetPacket *pPacket)
     {
         msg.unpack_ubyte();
         len = msg.unpack_short();
+        if (len <= 0 || len >= (short)sizeof file)
+            throw PackedBufferException();
         msg.unpack_string(file, len);
         filesize = msg.unpack_int();
+        if (filesize > pPacket->dataLength)
+            throw PackedBufferException();
 
         GfLogTrace("Client file size %u\n",filesize);
         filedata = new char[filesize];
@@ -649,19 +653,29 @@ void NetClient::ReadFilePacket(ENetPacket *pPacket)
         GfLogFatal("ReadFilePacket: packed buffer error\n");
     }
 
-    char filepath[255];
+    // A server may only write the files of a race, and nowhere else.
+    if ((strncmp(file, "config/raceman/", 15) && strncmp(file, "drivers/networkhuman/", 21))
+        || strstr(file, "..") || strchr(file, '\\') || strchr(file, ':'))
+    {
+        GfLogError("ReadFilePacket: file \"%s\" refused\n", file);
+        delete [] filedata;
+        return;
+    }
+
+    char filepath[512];
     snprintf(filepath, sizeof filepath, "%s%s", GfLocalDir(), file);
 
     FILE *pFile = fopen(filepath,"w+b");
     GfLogTrace("Reading file packet: File- %s\n",filepath);
 
-    if (filedata && filesize > 0)
+    if (pFile && filedata && filesize > 0)
     {
         writeSize = fwrite(filedata, filesize, 1, pFile);
         if( writeSize <= 0 )
             GfLogTrace("Not all bytes are send to file");
     }
-    fclose(pFile);
+    if (pFile)
+        fclose(pFile);
 
     delete [] filedata;
 }

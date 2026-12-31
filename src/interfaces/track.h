@@ -715,6 +715,8 @@ typedef struct TrackLocalInfo
 #define TR_STATE_DIRT    5 // instead of the original ground
 #define TR_STATE_SNOW    6
 #define TR_STATE_ICE     7
+	tdble stageStart;               /**< Start of the special stage (m from the start line), < 0 if none */
+	tdble stageFinish;              /**< Its finish */
 	int   changing;                 /**< The weather changes during the session */
 	tdble rainLevel;                /**< Same as rain, without steps */
 	tdble wetness;                  /**< How wet the ground is now: 0 dry, 0.5 wet, 1 flooded (set by the physics engine) */

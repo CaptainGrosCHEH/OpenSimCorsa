@@ -278,7 +278,7 @@ void session(Out &out, int index, const std::string &name, const char *type, int
     out.num(name, RM_ATTR_DISTANCE, 0);
     out.num(name, RM_ATTR_SESSIONTIME, seconds);
     out.str(name, RM_ATTR_START_ORDER, order);
-    out.str(name, RM_ATTR_ALLOW_RESTART, RM_VAL_YES);
+    out.str(name, RM_ATTR_ALLOW_RESTART, race.mode == Race::Network ? RM_VAL_NO : RM_VAL_YES);
     out.str(name, RM_ATTR_DISPRES, RM_VAL_YES);
     out.str(name, RM_ATTR_SPLASH_MENU, RM_VAL_NO);
     out.str(name, RM_ATTR_DISPMODE, RM_VAL_VISIBLE);
@@ -345,8 +345,11 @@ std::string raceWrite()
         Cfg::save();
     }
 
+    // In a network race there are only players, and all must get the same weather.
     std::vector<Opponent> opp;
-    const std::string error = prepareOpponents(opp);
+    if (race.mode == Race::Network && race.scenario == RM_SCENARIO_UNSETTLED)
+        race.scenario = RM_SCENARIO_SHOWERS;
+    const std::string error = race.mode == Race::Network ? "" : prepareOpponents(opp);
     if (!error.empty())
         return error;
 
@@ -378,7 +381,7 @@ std::string raceWrite()
     const int raceTime = race.timed ? race.minutes * 60 : 0, raceLaps = race.timed ? 0 : race.laps;
     if (race.mode == Race::Network)
     {
-        session(out, 1, "Race", RM_VAL_RACE, raceTime, raceLaps, RM_VAL_DRV_LIST_ORDER);
+        session(out, 1, "Online Race", RM_VAL_RACE, raceTime, raceLaps, RM_VAL_DRV_LIST_ORDER);
     }
     else if (race.mode == Race::Practice)
         session(out, 1, "Essais", RM_VAL_PRACTICE, race.practice.minutes * 60, 0, RM_VAL_DRV_LIST_ORDER);
@@ -404,6 +407,10 @@ std::string raceWrite()
     case 2: place = (int)opp.size() / 2; break;
     case 3: place = (int)(random01() * (opp.size() + 1)); break;
     }
+
+    // One after the other : the player goes first, instead of waiting for all the others.
+    if (race.mode == Race::Rally && race.interval > 0)
+        place = 0;
 
     out.num(RM_SECT_DRIVERS, RM_ATTR_MAXNUM, 40);
     out.str(RM_SECT_DRIVERS, RM_ATTR_REJECT_TYPES, race.mode == Race::Network ? "" : "networkhuman");

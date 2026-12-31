@@ -43,6 +43,7 @@
 #include "raceupdate.h"
 #include "raceresults.h"
 #include "racecars.h"
+#include "racestage.h"
 
 int ghostcarActive;
 double ghostcarTimeOffset;
@@ -652,7 +653,9 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
             const char *fmt = ReSituation::self().tr("out");
 
             snprintf(msg, sizeof(msg), fmt, car->_name);
-            ReSituation::self().setRaceMessage(msg, 5);
+            // A car which has finished its stage is taken away too: nobody gave up.
+            if (!ReStageDone(car))
+                ReSituation::self().setRaceMessage(msg, 5);
             car->_state &= ~RM_CAR_STATE_JUSTPULLUP;
         }
 
@@ -824,7 +827,9 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
     }
 
     /* Start Line Crossing */
-    if (info->prevTrkPos.seg != car->_trkPos.seg)
+    if (ReStageActive())
+        ReStageManage(car);
+    else if (info->prevTrkPos.seg != car->_trkPos.seg)
     {
 
         if ((info->prevTrkPos.seg->raceInfo & TR_LAST)
@@ -1117,7 +1122,9 @@ ReCarsSortCars(void)
     }
 
     int allfinish = (s->cars[0]->_state & RM_CAR_STATE_FINISH) ? 1 : 0;
-    for (i = 1; i < s->_ncars; i++) {
+    if (ReStageActive())
+        allfinish = ReStageSort();
+    for (i = 1; i < s->_ncars && !ReStageActive(); i++) {
     j = i;
     while (j > 0) {
         const bool finished = (s->cars[j]->_state & RM_CAR_STATE_FINISH) != 0;

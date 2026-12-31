@@ -46,6 +46,7 @@
 
 #include "legacymenu.h"
 #include "racescreens.h"
+#include "csnetworking.h"
 #include "garagemenu.h"
 
 
@@ -473,7 +474,10 @@ rmNetworkClientDisconnect(void * /* dummy */)
     if (NetGetClient())
         NetGetClient()->Disconnect();
 
-    GfuiScreenActivate(previousMenuHandle);
+    if (GfuiApp().hasOption("oneshot"))
+        LegacyMenu::self().quit();
+    else
+        GfuiScreenActivate(previousMenuHandle);
 }
 
 
@@ -624,6 +628,19 @@ NetworkRaceInfo()
 // {
 // }
 
+// The port, and for a client the address of the server, chosen in the settings.
+static int rmNetworkPort(const char *section)
+{
+    void *params = GfParmReadFileLocal(CS_PARAM_FILE, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
+    const int port = (int)GfParmGetNum(params, section, CS_ATT_PORT, NULL, SPEEDDREAMSPORT);
+
+    if (!strcmp(section, CS_SECT_CLIENT))
+        g_strHostIP = GfParmGetStr(params, section, CS_ATT_IP4, g_strHostIP.c_str());
+    GfParmReleaseHandle(params);
+
+    return port;
+}
+
 static void OnActivateNetworkClient(void *)
 {
     rmUseTempConfigFile();
@@ -641,12 +658,14 @@ static void OnActivateNetworkClient(void *)
         driver.client = true;
         driver.active = true;
 
-        if (!NetGetClient()->ConnectToServer((char*)g_strHostIP.c_str(),SPEEDDREAMSPORT,&driver))
+        const int port = rmNetworkPort(CS_SECT_CLIENT);
+        if (!NetGetClient()->ConnectToServer(g_strHostIP.c_str(), port, &driver))
         {
             //TODO check that this return is OK
             //failed so back to connect menu
             //NetworkClientConnectMenu(NULL);
             NetSetClient(false);
+            GfuiLabelSetText(racemanMenuHdle, g_playerNames[0], (std::string("??? ") + g_strHostIP).c_str());
             return;
         }
 
@@ -760,10 +779,11 @@ static void rmInitHostLobbyMode()
         NetSetClient(false);
         NetGetNetwork()->SetRaceXMLFile(g_strTempConfig.c_str());
         rmConvertDriversForNetwork();
-        if (!NetGetServer()->Start(SPEEDDREAMSPORT))
+        if (!NetGetServer()->Start(rmNetworkPort(CS_SECT_SERVER)))
         {
             //TODO check that this return is OK
             NetSetServer(false);
+            GfuiLabelSetText(racemanMenuHdle, g_playerNames[0], "??? port");
             return;
         }
     }
@@ -830,7 +850,10 @@ rmNetworkServerDisconnect(void * /* dummy */)
     }
     rmUseRealConfigFile();
 
-    GfuiScreenActivate(previousMenuHandle);
+    if (GfuiApp().hasOption("oneshot"))
+        LegacyMenu::self().quit();
+    else
+        GfuiScreenActivate(previousMenuHandle);
 }
 
 static void
@@ -1116,6 +1139,21 @@ static int GetHumanDriverIdx(void)
     int idx = 0;
     tRmInfo* reInfo = LmRaceEngine().inData();
     idx = GfParmGetNum(reInfo->params, "Drivers/1", RM_ATTR_IDX, "",0);
+
+    // The race file may be the one of the server, or not tell: the first player of this computer.
+    if (idx < 1 || strcmp(GfParmGetStr(reInfo->params, "Drivers/1", RM_ATTR_MODULE, ""), "human"))
+        idx = 1;
+
+    // A player who does not exist here: the first one.
+    void *params = GfParmReadFileLocal("drivers/human/human.xml", GFPARM_RMODE_STD);
+    if (params)
+    {
+        char path[64];
+        snprintf(path, sizeof path, "Robots/index/%d", idx);
+        if (!GfParmExistsSection(params, path))
+            idx = 1;
+        GfParmReleaseHandle(params);
+    }
     return idx;
 }
 // Retrieve the NetDriver instance with given index in the human module interface list

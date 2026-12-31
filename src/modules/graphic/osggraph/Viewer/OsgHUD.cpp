@@ -1379,7 +1379,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
             data.timeDiffFreezeTime = GfTimeClock();
         }
 
-        if ((*car)->_state & RM_CAR_STATE_DNF)
+        if (((*car)->_state & RM_CAR_STATE_DNF) && ((*car)->_laps <= s->_totLaps || s->_totLaps <= 0))
         {
             hudTextElements[mapKey.str()]->setText("DNF");
             hudTextElements[mapKey.str()]->setNodeMask(NODE_MASK_ALL);
@@ -1440,7 +1440,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         temp << s->_totLaps;
     hudTextElements["lap-container-totallaps"]->setText(temp.str());
     temp.str("");
-    temp << currCar->_laps;
+    temp << (s->_totLaps > 0 && s->_totTime <= 0 ? MIN(currCar->_laps, s->_totLaps) : currCar->_laps);
     hudTextElements["lap-container-currentlap"]->setText(temp.str());
 
 

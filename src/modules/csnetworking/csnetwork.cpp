@@ -406,6 +406,7 @@ void NetNetwork::ReadDriverData(NetDriver &driver,int index,void *params)
     strncpy(driver.module, pMod, sizeof(driver.module) - 1);
     //strncpy(&driver.module[0], pMod, 64);
     driver.idx = (int)GfParmGetNum(params, path2, RM_ATTR_IDX, NULL,-1);
+    strncpy(driver.name, GfParmGetStr(params, path2, RM_ATTR_DRIVERNAME, ""), sizeof(driver.name) - 1);
 }
 
 void NetNetwork::WriteDriverData(NetDriver driver,int index,void *params)
@@ -414,6 +415,8 @@ void NetNetwork::WriteDriverData(NetDriver driver,int index,void *params)
     sprintf(path2, "%s/%d", RM_SECT_DRIVERS, index);
     GfParmSetStr(params, path2, RM_ATTR_MODULE,driver.module);
     GfParmSetNum(params, path2, RM_ATTR_IDX, NULL,(tdble)driver.idx);
+    if (driver.name[0])
+        GfParmSetStr(params, path2, RM_ATTR_DRIVERNAME, driver.name);
 }
 
 std::string NetNetwork::GetNetworkDriverName()

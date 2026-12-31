@@ -360,7 +360,7 @@ void pageDrive()
         if (race.stageStart + race.stageLength > 98)
             race.stageStart = 98 - race.stageLength > 0 ? 98 - race.stageLength : 0;
         ImGui::TextColored(Grey, "Spéciale de %.1f km, départ et arrivée séparés.", len * race.stageLength / 100000.0f);
-        slider("Départs espacés de", &race.interval, 0, 120, "%d s", "0 : tout le monde part ensemble.");
+        slider("Départs espacés de", &race.interval, 0, 120, "%d s", "0 : tout le monde part ensemble.\nSinon tu pars en premier, et le temps passe plus vite après ton arrivée.");
         ImGui::TextColored(Grey, "Le sol se choisit dans la page Circuit et météo : terre, neige, verglas...");
     }
     else
@@ -838,7 +838,8 @@ void pageNetwork()
     if (race.host)
     {
         ImGui::PushTextWrapPos(0);
-        ImGui::TextUnformatted("Le circuit, la météo, la durée et les adversaires sont ceux des autres pages. "
+        ImGui::TextUnformatted("Le circuit, la météo et la durée sont ceux des autres pages. Il n'y a pas de pilotes "
+                               "de l'ordinateur en réseau. "
                                "Donne ton adresse aux autres joueurs, et autorise le jeu dans le pare-feu "
                                "quand Windows le demande.");
         ImGui::PopTextWrapPos();

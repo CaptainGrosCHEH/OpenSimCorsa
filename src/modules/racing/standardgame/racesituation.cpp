@@ -45,6 +45,7 @@
 #include "racecars.h"
 #include "racesituation.h"
 #include "raceweather.h"
+#include "racestage.h"
 
 #include "raceresults.h"
 #include "racemessage.h"
@@ -290,8 +291,16 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
         for (int i = 0; i < s->_ncars; i++) {
             if ((s->cars[i]->_state & RM_CAR_STATE_NO_SIMU) == 0) {
                 robot = s->cars[i]->robot;
-                if (replayReplay == 0)
+                const bool waiting = ReStageWaiting(s->cars[i]);
+                if (replayReplay == 0 && (!waiting || s->cars[i]->_driverType == RM_DRV_HUMAN))
                     robot->rbDrive(robot->index, s->cars[i], s);
+                if (waiting)
+                {
+                    // Not its turn to start
+                    s->cars[i]->_accelCmd = 0.0f;
+                    s->cars[i]->_brakeCmd = 1.0f;
+                    s->cars[i]->_gearCmd = 0;
+                }
             }
             else if (! (s->cars[i]->_state & RM_CAR_STATE_ENDRACE_CALLED ) && ( s->cars[i]->_state & RM_CAR_STATE_OUT ) == RM_CAR_STATE_OUT )
             { // No simu, look if it is out
@@ -398,7 +407,9 @@ void ReSituationUpdater::start()
     // from being called twice.
     if (!humans.empty() && _humans.empty())
     {
-        ReUI().addHumanCfg(humans, _applyHook);
+        // The clock of a network race does not wait: no panel in front of the drivers.
+        if (!NetGetNetwork())
+            ReUI().addHumanCfg(humans, _applyHook);
         _humans = humans;
     }
 

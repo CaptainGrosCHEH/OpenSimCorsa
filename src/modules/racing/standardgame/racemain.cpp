@@ -47,6 +47,7 @@
 
 #include "racemain.h"
 #include "raceweather.h"
+#include "racestage.h"
 
 // Initialise state
 bool NoCleanupNeeded = true;
@@ -821,6 +822,7 @@ ReRaceRealStart(void)
 
     // What the weather is going to be
     ReWeatherInit();
+    ReStageInit();
 
     // Initialize & place cars
     // Note: if SimuSimu display mode, robot->rbNewTrack isn't called. This is a lot faster.
@@ -900,6 +902,7 @@ ReRaceRealStart(void)
     for (i = 0; i < s->_ncars; i++) {
         carInfo[i].prevTrkPos = s->cars[i]->_trkPos;
     }
+    ReStageBegin();
 
     // All cars start with max brakes on
     ReUI().addLoadingMessage(ReTr("loading/prestart"));

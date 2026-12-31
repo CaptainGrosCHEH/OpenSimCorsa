@@ -23,6 +23,9 @@
 #include <osg/Light>
 #include <osg/LightSource>
 #include <osg/Camera>
+#include <osg/Geode>
+#include <osg/ShapeDrawable>
+#include <osg/Texture2D>
 
 #include "OsgMain.h"
 #include "OsgScenery.h"
@@ -67,6 +70,63 @@ SDScenery::~SDScenery(void)
         _scenery->removeChildren(0, _scenery->getNumChildren());
         _scenery = NULL;
     }
+}
+
+// A gate across the road, at the start (green) or at the finish (chequered) of a special stage.
+static osg::ref_ptr<osg::Node> stageGate(const tTrack *track, tdble at, bool finish)
+{
+    tTrackSeg *seg = track->seg; // the last one
+    while (at < seg->lgfromstart)
+        seg = seg->prev;
+
+    tTrkLocPos pos;
+    memset(&pos, 0, sizeof(pos));
+    pos.seg = seg;
+    pos.type = TR_LPOS_MAIN;
+    pos.toStart = (at - seg->lgfromstart) / (seg->type == TR_STR ? 1.0f : seg->radius);
+
+    osg::Vec3 foot[2];
+    for (int side = 0; side < 2; side++)
+    {
+        // Beside the road, on the ground next to it
+        tdble x, y;
+        pos.toRight = side ? track->width : 0.0f;
+        RtTrackLocal2Global(&pos, &x, &y, TR_TORIGHT);
+        foot[side].set(x, y, RtTrackHeightL(&pos));
+    }
+    osg::Vec3 across = foot[1] - foot[0];
+    across.normalize();
+    foot[0] -= across * 1.2f;
+    foot[1] += across * 1.2f;
+
+    osg::ref_ptr<osg::Image> image = new osg::Image;
+    image->allocateImage(8, 8, 1, GL_RGB, GL_UNSIGNED_BYTE);
+    for (int i = 0; i < 64; i++)
+    {
+        const bool light = !finish || ((i / 8 / 2 + i % 8 / 2) & 1);
+        unsigned char *p = image->data(i % 8, i / 8);
+        p[0] = finish ? (light ? 240 : 15) : 20;
+        p[1] = finish ? (light ? 240 : 15) : 170;
+        p[2] = finish ? (light ? 240 : 15) : 60;
+    }
+    osg::ref_ptr<osg::Texture2D> texture = new osg::Texture2D(image.get());
+    texture->setFilter(osg::Texture::MIN_FILTER, osg::Texture::LINEAR);
+    texture->setFilter(osg::Texture::MAG_FILTER, osg::Texture::NEAREST);
+
+    osg::ref_ptr<osg::Geode> gate = new osg::Geode;
+    gate->getOrCreateStateSet()->setTextureAttributeAndModes(0, texture.get(), osg::StateAttribute::ON);
+    gate->getOrCreateStateSet()->setMode(GL_CULL_FACE, osg::StateAttribute::OFF);
+
+    const float height = 6.0f, wide = (foot[1] - foot[0]).length();
+    osg::Quat turn;
+    turn.makeRotate(osg::Vec3(1, 0, 0), osg::Vec3(across.x(), across.y(), 0));
+    for (int side = 0; side < 2; side++)
+        gate->addDrawable(new osg::ShapeDrawable(new osg::Box(foot[side] + osg::Vec3(0, 0, height / 2 - 0.5f), 0.4f, 0.4f, height + 1.0f)));
+    osg::ref_ptr<osg::Box> banner = new osg::Box((foot[0] + foot[1]) / 2 + osg::Vec3(0, 0, height), wide, 0.3f, 1.2f);
+    banner->setRotation(turn);
+    gate->addDrawable(new osg::ShapeDrawable(banner.get()));
+
+    return gate;
 }
 
 int SDScenery::LoadScene(const tTrack *track)
@@ -170,6 +230,12 @@ int SDScenery::LoadScene(const tTrack *track)
 
     m_pit->build(track);
     _scenery->addChild(m_pit->getPit());
+
+    if (track->local.stageFinish > 0)
+    {
+        _scenery->addChild(stageGate(track, track->local.stageStart, false));
+        _scenery->addChild(stageGate(track, track->local.stageFinish, true));
+    }
 
     m_tracklights->build(track);
     //_scenery->addChild(m_tracklights->getTrackLight());

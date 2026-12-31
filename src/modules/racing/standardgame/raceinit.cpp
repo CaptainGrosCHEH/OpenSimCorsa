@@ -66,6 +66,7 @@
 #include "racestate.h"
 #include "raceresults.h"
 #include "raceinit.h"
+#include "racestage.h"
 
 
 static const char *aPszSkillLevelNames[] = ROB_VALS_LEVEL;
@@ -283,6 +284,12 @@ initStartingGrid(void)
         car->_speed_x = speedInit;
         startpos = ReInfo->track->length - (d1 + (i / rows) * d2 + (i % rows) * d3);
         tr = a + b * ((i % rows) + 1) / (rows + 1);
+        if (ReStageActive())
+        {
+            startpos = ReStageStartPos(i, 6.0f + (i / rows) * d2 + (i % rows) * d3);
+            if (ReStageQueue())
+                tr = ReInfo->track->width / 2;
+        }
         curseg = ReInfo->track->seg;  /* last segment */
         while (startpos < curseg->lgfromstart) {
             curseg = curseg->prev;

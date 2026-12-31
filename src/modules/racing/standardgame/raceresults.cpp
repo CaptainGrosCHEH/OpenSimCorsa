@@ -37,6 +37,7 @@
 #include "racesituation.h"
 #include "racestate.h"
 #include "raceresults.h"
+#include "racestage.h"
 
 
 //TODO: is it still necessary?
@@ -310,7 +311,7 @@ ReStoreRaceResults(const char *race)
                 GfParmSetNum(results, path, RE_ATTR_DAMMAGES, NULL, (tdble)car->_dammage);
                 reSaveClass(results, path, car);
                 GfParmSetNum(results, path, RE_ATTR_NB_PIT_STOPS, NULL, (tdble)car->_nbPitStops);
-                GfParmSetNum(results, path, RE_ATTR_DNF, NULL, !!(car->_state & RM_CAR_STATE_DNF));
+                GfParmSetNum(results, path, RE_ATTR_DNF, NULL, (car->_state & RM_CAR_STATE_DNF) && !ReStageDone(car));
 
                 GfParmSetStr(results, path, RE_ATTR_MODULE, car->_modName);
                 GfParmSetNum(results, path, RE_ATTR_IDX, NULL, (tdble)car->_moduleIndex);
@@ -458,7 +459,7 @@ ReStoreRaceResults(const char *race)
                     GfParmSetNum(results, path, RE_ATTR_DAMMAGES, NULL, (tdble)car->_dammage);
                 reSaveClass(results, path, car);
                     GfParmSetNum(results, path, RE_ATTR_NB_PIT_STOPS, NULL, (tdble)car->_nbPitStops);
-                    GfParmSetNum(results, path, RE_ATTR_DNF, NULL, !!(car->_state & RM_CAR_STATE_DNF));
+                    GfParmSetNum(results, path, RE_ATTR_DNF, NULL, (car->_state & RM_CAR_STATE_DNF) && !ReStageDone(car));
 
                     GfParmSetStr(results, path, RE_ATTR_MODULE, car->_modName);
                     GfParmSetNum(results, path, RE_ATTR_IDX, NULL, (tdble)car->_moduleIndex);
@@ -853,5 +854,5 @@ ReSavePracticeLap(tCarElt *car)
     GfParmSetNum(results, path, RE_ATTR_BOT_SPEED, NULL, info->botSpd);
     GfParmSetNum(results, path, RE_ATTR_DAMMAGES, NULL, (tdble)car->_dammage);
                 reSaveClass(results, path, car);
-    GfParmSetNum(results, path, RE_ATTR_DNF, NULL, !!(car->_state & RM_CAR_STATE_DNF));
+    GfParmSetNum(results, path, RE_ATTR_DNF, NULL, (car->_state & RM_CAR_STATE_DNF) && !ReStageDone(car));
 }
