@@ -15,6 +15,8 @@
 #include "QSoundChar.h"
 #include "SoundInterface.h"
 
+#include "camera.h"
+
 class Sound;
 
 
@@ -73,6 +75,8 @@ public:
 	int prev_gear;
 	int synthGear;
 
+	int backfires;       ///< flames already heard
+	float backfire_pop;  ///< strength of the flame to be heard now, or 0
 	bool gear_changing;
 	bool bottom_crash;
 	bool bang;
@@ -81,6 +85,7 @@ public:
 	bool gear;
 	SynthInput synth; ///< for engines which are not a recorded sample
 	float cameraDistance;
+	Camera::Place listener_place;
 
 public:
 
@@ -93,7 +98,7 @@ public:
 	void setCarSpeed (sgVec3 u);
 	void getCarPosition (sgVec3 p) const;
 	void getCarSpeed (sgVec3 u) const;
-	void setListenerPosition (sgVec3 p);
+	void setListenerPosition (sgVec3 p, Camera::Place place = Camera::Unknown);
 	void update (tCarElt* car);
 };
 

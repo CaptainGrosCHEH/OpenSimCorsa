@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compile le jeu pour Windows 32 bits, dans un conteneur ubuntu:22.04.
-# /src : le depot avec ses sous-modules. Resultat : /src/dist/OpenSimCorsa
+# /src : le depot avec ses sous-modules. Resultat : /src/dist/OpenSimRacing
 set -eo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -33,7 +33,7 @@ cmake -S /src -B /g -DCMAKE_BUILD_TYPE=Release -DOPTION_TRACKEDITOR=OFF \
 cmake --build /g -j$(nproc)
 
 echo "=== Paquet"
-out=/src/dist/OpenSimCorsa
+out=/src/dist/OpenSimRacing
 rm -rf /src/dist
 cmake --install /g --prefix $out >/dev/null
 rm -rf $out/include
@@ -43,5 +43,5 @@ find $out -name '*.dll.a' -delete
 find $out \( -name '*.dll' -o -name '*.exe' \) -exec i686-w64-mingw32-strip --strip-unneeded {} + || true
 cp /src/ci/LISEZMOI.txt /src/LICENSE $out/
 cp /src/src/launcher/imgui/LICENSE.txt $out/LICENSE-imgui.txt
-printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" "bin\\opensimcorsa.exe"\r\n' > "$out/Lancer OpenSimCorsa.bat"
+printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" "bin\\opensimracing.exe"\r\n' > "$out/Lancer OpenSimRacing.bat"
 python3 /src/ci/check-dlls.py $out

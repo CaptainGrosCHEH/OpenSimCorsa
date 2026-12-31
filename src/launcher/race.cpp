@@ -1,6 +1,6 @@
 /***************************************************************************
     file      : race.cpp
-    copyright : (C) 2026 OpenSimCorsa
+    copyright : (C) 2026 OpenSimRacing
     license   : GNU General Public License, version 2 or later
  ***************************************************************************/
 
@@ -25,7 +25,7 @@
 
 static const char RaceFile[] = "config/raceman/launcher.xml";
 static const char SkillFile[] = "config/raceman/extra/skill.xml";
-static const char DriverTeam[] = "OpenSimCorsa";
+static const char DriverTeam[] = "OpenSimRacing";
 
 const Robot Robots[] =
 {
@@ -106,7 +106,8 @@ void ownDrivers(std::map<std::string, std::vector<std::string> > &out)
         void *h = GfParmReadFileLocal(dir, GFPARM_RMODE_REREAD, false);
         if (!h)
             continue;
-        if (std::string(GfParmGetStr(h, "driver", ROB_ATTR_TEAM, "")) == DriverTeam)
+        const std::string team = GfParmGetStr(h, "driver", ROB_ATTR_TEAM, "");
+        if (team == DriverTeam || team == "OpenSimCorsa") // former name of the game
             out[all[i]->getModuleName()].push_back(all[i]->getName());
         GfParmReleaseHandle(h);
     }

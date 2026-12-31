@@ -295,6 +295,47 @@ SimEngineUpdateTq(tCar *car)
  *	axle rpm for wheel update
  *	0 if no wheel update
  */
+static void
+SimEngineBackfire(tCar *car)
+{
+    // Fuel left unburnt lights up in the hot exhaust: for a moment after the throttle
+    // is released at high speed, when a gear is changed under load, at the limiter.
+    const tEngine *engine = &(car->engine);
+    const tdble speed = engine->rads / engine->revsLimiter;
+    const tdble accel = car->ctrl->accelCmd;
+    const int gear = car->transmission.gearbox.gear;
+    tdble power = 0.0f;
+
+    car->popWait -= SimDeltaTime;
+    car->popTime -= SimDeltaTime;
+
+    if (car->popAccel > 0.5f && accel < 0.12f && speed > 0.55f)
+        car->popTime = 0.35f + 0.9f * (speed - 0.55f) * 2.0f;
+    if (gear != car->popGear)
+    {
+        if (gear > car->popGear && gear > 1 && speed > 0.60f && car->popWait <= 0.0f)
+            power = 0.6f + 0.4f * urandom();
+        car->popGear = gear;
+    }
+    // Slow memory: a gear change cuts the throttle for a short while only.
+    car->popAccel += (accel - car->popAccel) * MIN(1.0f, SimDeltaTime / 0.08f);
+
+    if (power == 0.0f && car->popWait <= 0.0f)
+    {
+        if (car->popTime > 0.0f && accel < 0.12f && speed > 0.40f && urandom() < 14.0f * SimDeltaTime)
+            power = 0.25f + 0.55f * urandom() * MIN(1.0f, speed);
+        else if (accel > 0.5f && speed > 0.995f && urandom() < 10.0f * SimDeltaTime)
+            power = 0.35f + 0.4f * urandom();
+    }
+
+    if (power > 0.0f)
+    {
+        car->popWait = 0.05f + 0.06f * urandom();
+        car->carElt->priv.backfirePower = power;
+        car->carElt->priv.backfires++;
+    }
+}
+
 tdble
 SimEngineUpdateRpm(tCar *car, tdble axleRpm)
 {
@@ -314,6 +355,8 @@ SimEngineUpdateRpm(tCar *car, tdble axleRpm)
         clutch->transferValue = 0.0;
         return 0.0;
     }
+
+    SimEngineBackfire(car);
 
     freerads = engine->rads;
     freerads += engine->Tq / engine->I * SimDeltaTime;

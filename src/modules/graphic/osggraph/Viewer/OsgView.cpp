@@ -215,7 +215,14 @@ void SDView::de_activateMirror()
 
 Camera* SDView::getCamera()
 {
-    return cameras->getSelectedCamera()->getGenericCamera();
+    Camera *camera = cameras->getSelectedCamera()->getGenericCamera();
+    const int list = cameras->getIntSelectedList(), number = cameras->getIntSelectedCamera();
+
+    // See the lists in SDCameras: driver (2), bonnet, bumper ; GoPro
+    camera->place = list == 0 && number < 2 ? Camera::InCabin :
+        (list == 0 && number < 4) || list == 6 ? Camera::OnBody : Camera::Away;
+
+    return camera;
 }
 
 void SDView::loadParams(tSituation *s)

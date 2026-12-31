@@ -420,7 +420,8 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
         {0.60f, 0.90f}, // grass
         {1.00f, 0.70f}, // dirt, gravel
         {0.45f, 1.60f}, // snow
-        {0.12f, 0.80f}  // ice
+        {0.12f, 0.80f}, // ice
+        {1.00f, 0.55f}  // gravel trap
     };
 
     in.texture = in.grain = 0.0f;
@@ -429,7 +430,7 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     {
         const tTrackSeg *seg = car->_wheelSeg(i);
         const int kind = seg && seg->surface ? seg->surface->kind : 0;
-        const int k = kind >= 0 && kind < 6 ? kind : 0;
+        const int k = kind >= 0 && kind < 7 ? kind : 0;
 
         if (car->_wheelFz(i) > 0.0f)
             in.texture += 0.5f * Grounds[k].texture;

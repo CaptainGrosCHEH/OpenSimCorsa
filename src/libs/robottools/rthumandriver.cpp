@@ -1949,14 +1949,11 @@ static float engineSpeedIn(const tCarElt *car, int gear)
     return fabs(car->_speed_x) * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2);
 }
 
-// Electronic protection of sequential gearboxes: no gear that would break the engine
+// Electronic protection of sequential gearboxes: no gear that would break the engine.
+// Nothing is said on the screen: the player asked for it
 static bool downshiftAllowed(const tCarElt *car)
 {
-    if (car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmRedLine * 0.98f)
-        return true;
-
-    GfuiNotice("Trop vite pour r\xC3\xA9trograder");
-    return false;
+    return car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmRedLine * 0.98f;
 }
 
 // Paddle pulled down in first gear, neutral or reverse: neutral if it is allowed,
@@ -1991,15 +1988,13 @@ static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
 
         ret = HCtx[idx]->clutchTime / HCtx[idx]->maxClutchTime;
 
-        // The clutch opens before the engine is slower than its idle speed,
-        // instead of pushing the car, and closes again with the throttle.
-        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < 115.0f)
+        // Below its idle speed, the engine gives nothing: the clutch opens when the
+        // throttle is released, instead of pushing the car, and slips as long as needed
+        // when it is pressed. Without this, no start in a gravel trap or in reverse.
+        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < 120.0f)
         {
-            if (car->_accelCmd < 0.02f)
-            {
-                HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
-                ret = 1.0f;
-            }
+            HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
+            ret = car->_accelCmd < 0.02f ? 1.0f : 0.5f;
         }
     }//if newGear
 

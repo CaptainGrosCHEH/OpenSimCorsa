@@ -564,6 +564,17 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			bottom_crash_sound->start();
 		}
 
+		if (sound_data->backfire_pop > 0.0f && backfire_sound) {
+			sound_data->getCarPosition(p);
+			sound_data->getCarSpeed(u);
+			backfire_sound->setSource (p, u);
+			backfire_sound->setVolume (0.35f + 0.65f * sound_data->backfire_pop);
+			// Never twice the same, and lower when it is stronger
+			backfire_sound->setPitch (1.15f - 0.45f * sound_data->backfire_pop + 0.1f * (rand() % 100) / 100.0f);
+			backfire_sound->update();
+			backfire_sound->start();
+		}
+
 		if (sound_data->gear_changing && !(synth && synth->plays(id))) {
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);

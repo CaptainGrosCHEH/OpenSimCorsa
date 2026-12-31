@@ -1,4 +1,4 @@
-# OpenSimCorsa : consignes pour une nouvelle discussion
+# OpenSimRacing : consignes pour une nouvelle discussion
 
 Jeu de course de Sébastien (GitHub : CaptainGrosCHEH), dérivé personnel de Speed Dreams. Il joue
 sous **Windows 11** en 2560x1440 avec un volant Thrustmaster T300RS, un pédalier et un frein à main
@@ -36,21 +36,25 @@ Règles :
 - `contenu/` : contenu ajouté, copié tel quel dans le jeu. **Lire `contenu/README.md`.**
 - `speed-dreams-data/` : données d'origine, sous-module, **à ne pas modifier**. Un fichier de même
   nom dans `contenu/` le remplace.
+- `habillage/` : nom, logo, icône et textes du jeu, appliqués aux données à l'installation (avant `contenu/`).
+  `habillage/logo/dessiner.py` redessine tout. Les auteurs et licences d'origine restent.
 - `src/launcher/` : launcher (Dear ImGui). `src/modules/simu/simuv5/` : physique (500 Hz).
   `src/modules/graphic/osggraph/` : image. `src/modules/sound/snddefault/` : sons, moteur simulé.
   `src/libs/robottools/rthumandriver.cpp` : commandes du joueur, boîte. `src/libs/tgfclient/` :
   volant, retour de force. `src/modules/userinterface/legacymenu/racescreens/telemetry.cpp` : télémétrie.
+- `src/libs/tgfclient/french.cpp` : textes français de ce que les données n'ont qu'en anglais.
+  `src/modules/graphic/osggraph/Render/OsgParticles.cpp` : fumée, poussière, traces de pneus, flammes.
 - `ci/LISEZMOI.txt` : notice livrée au joueur, à tenir à jour (touches, réglages).
 
 ## Compiler et essayer (Ubuntu 24.04)
 
 ```sh
-git clone -b launcher https://github.com/CaptainGrosCHEH/OpenSimCorsa   # ou -b contenu
+git clone -b launcher https://github.com/CaptainGrosCHEH/OpenSimRacing   # ou -b contenu
 outils/preparer.sh                 # paquets, compilation, installation dans .travail/jeu
 outils/course-ia.sh laps=2         # course entre robots : la voiture ou le circuit tient-il la route ?
 outils/essai.sh car=sc-cavallo-360 # vraie course avec faux volant, puis captures (voir le script)
 outils/telemetrie.py               # vitesses, G, suspensions de cet essai
-outils/windows.sh                  # .travail/OpenSimCorsa-Windows.zip, pour Sébastien
+outils/windows.sh                  # .travail/OpenSimRacing-Windows.zip, pour Sébastien
 ```
 
 Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` suffit (quelques secondes).
@@ -63,12 +67,14 @@ Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` su
 ## Pièges connus
 
 - Les fichiers d'origine sont souvent en ISO 8859-1, parfois en CRLF : garder l'encodage de chacun.
+- Le jeu et le dépôt s'appelaient OpenSimCorsa : les anciennes adresses redirigent vers OpenSimRacing.
+- Bac à gravier : matière `gravel`, `sand` ou `grasssnd` hors de la piste (`TR_KIND_GRAVEL`) ; elle freine beaucoup.
 - Sous Windows, ne pas nommer une variable `near` ou `far`.
 - Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
   réglages dépendent de la physique : après un changement de physique ou une nouvelle voiture, faire
   `outils/course-ia.sh` et vérifier qu'ils finissent sans dégâts. Référence sur Jarama (`laps=3`) avec la
   Cavallo 360 : axiom 2 min 01,6 ; simplix 2 min 07,5.
 - Joueur : la touche I affiche la télémétrie et l'enregistre dans
-  `Documents\OpenSimCorsa.settings\telemetrie\*.csv`. Lui demander ce fichier avec une vidéo ;
+  `Documents\OpenSimRacing.settings\telemetrie\*.csv`. Lui demander ce fichier avec une vidéo ;
   sans lui, `outils/lire-video.py` lit les chiffres à l'image. Le son de ses vidéos est enregistré bas
   par OBS : ce n'est pas un défaut du jeu.

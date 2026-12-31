@@ -1,10 +1,10 @@
-OPENSIMCORSA - version personnelle derivee de Speed Dreams, sans lien avec son equipe
+OPENSIMRACING - version personnelle derivee de Speed Dreams, sans lien avec son equipe
 Licence GPL v2 ou ulterieure (voir LICENSE), et licences libres des donnees.
-Sources : https://github.com/CaptainGrosCHEH/OpenSimCorsa
+Sources : https://github.com/CaptainGrosCHEH/OpenSimRacing
 
 LANCER
 1. Dezippe tout le dossier (l'ancienne version peut rester a cote).
-2. Ouvre "Lancer OpenSimCorsa.bat".
+2. Ouvre "Lancer OpenSimRacing.bat".
 Windows peut afficher un avertissement, car le programme n'est pas signe.
 Le launcher prepare la course, puis PILOTER lance le jeu. A la fin de la course,
 ou si tu abandonnes, tu reviens au launcher.
@@ -76,7 +76,7 @@ forces G, puis pour chaque roue : suspension, charge, glissement, derive, pneu,
 frein, usure). Un bouton du volant peut aussi etre choisi dans le launcher, page
 Pilotage, "Autres boutons". Le choix est garde d'une course a l'autre.
 Tant qu'elle est affichee, tout est aussi enregistre 50 fois par seconde dans
-Documents\OpenSimCorsa.settings\telemetrie (les 10 derniers fichiers).
+Documents\OpenSimRacing.settings\telemetrie (les 10 derniers fichiers).
 
 PNEUS ET SOL
 "Piste et meteo", puis options : "Sol / humidite" regle l'etat de la piste (sec,
@@ -92,6 +92,17 @@ volume du jeu dans le melangeur de Windows est remonte a son tour.
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
 craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
 
+EFFETS
+Traces de pneus au sol quand une roue bloque, patine ou glisse ; fumee selon le
+glissement ; poussiere, cailloux et ornieres dans le gravier ; etincelles contre
+un mur ; flammes et petarades a l'echappement quand tu leves le pied a haut
+regime ou passes un rapport.
+
+PENALITE
+Couper un virage limite l'accelerateur a 20 % quelques secondes : un message en
+haut de l'ecran donne le temps restant. Pour ne plus en avoir : launcher, page
+COURSE, regles.
+
 ROTATION DU VOLANT
 Le volant tourne du meme angle que celui de la voiture (972 degres pour la
 Cavallo 360), sans rien regler d'une voiture a l'autre. Il faut seulement que
@@ -105,7 +116,8 @@ Options, affichage, "Full-screen". En jeu, Alt+Entree bascule entre plein ecran
 et fenetre. Le plein ecran utilise toujours la resolution du bureau.
 
 REGLAGES DU JEU
-Ils sont en general dans Documents\OpenSimCorsa.settings (Linux : ~/.opensimcorsa),
-avec les resultats, les profils et le contenu ajoute. En cas de souci au
+Ils sont en general dans Documents\OpenSimRacing.settings (Linux : ~/.opensimracing),
+avec les resultats, les profils et le contenu ajoute. Ceux d'OpenSimCorsa (ancien
+nom) sont repris tout seuls au premier lancement. En cas de souci au
 demarrage, renomme ce dossier : le jeu en recreera un neuf.
 Le fichier journal.txt y raconte la derniere partie : utile pour signaler un souci.

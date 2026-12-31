@@ -1,6 +1,6 @@
 /***************************************************************************
     file      : config.cpp
-    copyright : (C) 2026 OpenSimCorsa
+    copyright : (C) 2026 OpenSimRacing
     license   : GNU General Public License, version 2 or later
  ***************************************************************************/
 
@@ -257,7 +257,7 @@ void Race::save(const std::string &file) const
         Race copy(*this);
         GfParmClean(h);
         exchange(io, copy);
-        GfParmWriteFileLocal(file, h, "OpenSimCorsa race");
+        GfParmWriteFileLocal(file, h, "OpenSimRacing race");
         GfParmReleaseHandle(h);
     }
 }

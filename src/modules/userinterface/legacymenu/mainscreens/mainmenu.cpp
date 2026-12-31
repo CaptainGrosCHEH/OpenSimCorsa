@@ -79,18 +79,6 @@ onExitMenuActivate(void * /*dummy*/)
     GfuiScreenActivate(ExitMenuInit(MenuHandle));
 }
 
-static void
-onCommunityLink(void *)
-{
-#if defined(_WIN32)
-    system("start https://speed-dreams.net/links");
-#elif defined(__linux__)
-    system("xdg-open https://speed-dreams.net/links");
-#elif defined(__APPLE__)
-    system("open https://speed-dreams.net/links");
-#endif
-}
-
 /*
  * Function
  *	MainMenuInit
@@ -132,7 +120,6 @@ MainMenuInit(bool SupportsHumanDrivers)
     GfuiMenuCreateButtonControl(MenuHandle, menuDescHdle, "quit", NULL, onExitMenuActivate);
 
 #if defined(_WIN32) | defined(__linux__) | defined(__APPLE__)
-    GfuiMenuCreateButtonControl(MenuHandle, menuDescHdle, "community", NULL, onCommunityLink);
 #endif
 
     GfuiMenuDefaultKeysAdd(MenuHandle);

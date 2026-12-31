@@ -156,7 +156,7 @@ void SaveElevation(tTrack *track, void *TrackHandle, const std::string &imgFile,
 	catch (...)
 	{
 		printf("Could not load %s, ", meshFile.c_str());
-		printf("please generate it with \"sd2-trackgen -c %s -n %s -a\"\n", track->category, track->internalname);
+		printf("please generate it with \"opensimracing-trackgen -c %s -n %s -a\"\n", track->category, track->internalname);
 		return;
 	}
 

@@ -6,10 +6,10 @@
 R=$(cd "$(dirname "$0")/.." && pwd); T=${TRAVAIL:-$R/.travail}
 export HOME=$T/reglages-ia SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
 mkdir -p "$HOME"; cd "$T/jeu"
-[ -f "$HOME/.opensimcorsa/config/launcher.xml" ] || ./games/opensimcorsa --prepare > "$T/launcher.txt" 2>&1
-python3 "$R/outils/reglages.py" "$HOME/.opensimcorsa" "$@" || exit 1
-./games/opensimcorsa --prepare > "$T/launcher.txt" 2>&1 || { tail "$T/launcher.txt"; exit 1; }
-rm -rf "$HOME/.opensimcorsa/results"
-timeout "${DUREE:-300}" ./games/speed-dreams-2 --startrace launcher --textonly --oneshot > "$T/course.txt" 2>&1
+[ -f "$HOME/.opensimracing/config/launcher.xml" ] || ./games/opensimracing --prepare > "$T/launcher.txt" 2>&1
+python3 "$R/outils/reglages.py" "$HOME/.opensimracing" "$@" || exit 1
+./games/opensimracing --prepare > "$T/launcher.txt" 2>&1 || { tail "$T/launcher.txt"; exit 1; }
+rm -rf "$HOME/.opensimracing/results"
+timeout "${DUREE:-300}" ./games/opensimracing-game --startrace launcher --textonly --oneshot > "$T/course.txt" 2>&1
 echo "code $? (0 : terminee, 124 : trop longue) ; journal : $T/course.txt"
-python3 "$R/outils/resultats.py" "$HOME/.opensimcorsa"
+python3 "$R/outils/resultats.py" "$HOME/.opensimracing"

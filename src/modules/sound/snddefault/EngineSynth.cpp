@@ -77,10 +77,11 @@ struct Voice
     bool stereo;
     double wind[4];
     double windGain;
+    double boost;     // extra level of an engine that coasts
     uint32_t seed;
 
     Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), stereo(false),
-        windGain(0.0), seed(12345)
+        windGain(0.0), boost(0.0), seed(12345)
     {
         std::fill(wind, wind + 4, 0.0);
         std::fill(buffers, buffers + NbBuffers, 0);
@@ -355,7 +356,11 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
             w.in.place == SynthInput::Cabin ? 2 : 0;
         // Less automatic level: full throttle must be louder than coasting
         v.studio->levelControl = 0.8;
-        v.studio->volume = 1.15;
+        // The library makes an engine that coasts very quiet, and the tyres covered it.
+        const double coasting = std::max(0.0, 1.0 - w.in.gas / 0.25) * std::max(0.0, std::min(1.0, (w.in.rpm - 2000.0) / 1500.0));
+
+        v.boost += (coasting - v.boost) * 0.15;
+        v.studio->volume = 1.15 * (1.0 + 0.6 * v.boost);
     }
 
     float out[2 * Frames];

@@ -1,6 +1,6 @@
 /***************************************************************************
     file      : main.cpp
-    copyright : (C) 2026 OpenSimCorsa
+    copyright : (C) 2026 OpenSimRacing
     license   : GNU General Public License, version 2 or later
  ***************************************************************************/
 
@@ -40,7 +40,7 @@ static SDL_GLContext context;
 
 static void fail(const char *text)
 {
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "OpenSimCorsa", text, window);
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "OpenSimRacing", text, window);
 }
 
 static void style()
@@ -115,7 +115,14 @@ static bool openWindow()
 
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     const Uint32 flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI;
-    window = SDL_CreateWindow("OpenSimCorsa", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, flags);
+    window = SDL_CreateWindow("OpenSimRacing", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, flags);
+    if (SDL_Surface *icon = SDL_LoadBMP((std::string(GfDataDir()) + "data/icons/icon.bmp").c_str()))
+    {
+        SDL_SetColorKey(icon, SDL_TRUE, SDL_MapRGB(icon->format, 0, 0, 0));
+        if (window)
+            SDL_SetWindowIcon(window, icon);
+        SDL_FreeSurface(icon);
+    }
     if (!window)
         return false;
     SDL_SetWindowMinimumSize(window, (int)(1000 * ui) < area.w ? (int)(1000 * ui) : area.w, (int)(620 * ui));
@@ -144,11 +151,11 @@ static void menu()
         { PgResults, "RÉSULTATS" }, { PgProfiles, "PROFILS" }, { PgContent, "CONTENU" }
     };
 
-    ImGui::BeginChild("menu", ImVec2(250 * ui, 0), ImGuiChildFlags_AlwaysUseWindowPadding);
+    ImGui::BeginChild("menu", ImVec2(268 * ui, 0), ImGuiChildFlags_AlwaysUseWindowPadding);
     ImGui::PushFont(fontTitle);
     ImGui::TextUnformatted("OPENSIM");
     ImGui::SameLine(0, 0);
-    ImGui::TextColored(Red, "CORSA");
+    ImGui::TextColored(Red, "RACING");
     ImGui::PopFont();
     ImGui::Dummy(ImVec2(0, 10 * ui));
 
@@ -200,7 +207,7 @@ static void frame(bool playing)
     ImGui::SetNextWindowPos(v->WorkPos);
     ImGui::SetNextWindowSize(v->WorkSize);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
-    ImGui::Begin("OpenSimCorsa", NULL, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove
+    ImGui::Begin("OpenSimRacing", NULL, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove
                  | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoBringToFrontOnFocus);
     ImGui::PopStyleVar();
 
@@ -292,7 +299,7 @@ int main(int argc, char *argv[])
     SDL_SetMainReady();
     srand((unsigned)time(NULL));
 
-    GfApplication *app = new GfApplication("OpenSimCorsa", VERSION_LONG, "launcher");
+    GfApplication *app = new GfApplication("OpenSimRacing", VERSION_LONG, "launcher");
     app->initialize(true, argc, argv);
     app->registerOption("p", "prepare", false);
     app->addOptionsHelpSyntaxLine("[-p|--prepare]");

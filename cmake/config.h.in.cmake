@@ -107,7 +107,7 @@
 #cmakedefine HAVE_UNISTD_H 1
 
 /* Name of package */
-#define PACKAGE "speed-dreams"
+#define PACKAGE "opensimracing"
 
 /* Define the address where bug reports for this package should be sent. */
 #define PACKAGE_BUGREPORT ""

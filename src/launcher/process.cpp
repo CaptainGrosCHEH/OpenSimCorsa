@@ -1,6 +1,6 @@
 /***************************************************************************
     file      : process.cpp
-    copyright : (C) 2026 OpenSimCorsa
+    copyright : (C) 2026 OpenSimRacing
     license   : GNU General Public License, version 2 or later
  ***************************************************************************/
 
@@ -27,7 +27,7 @@ static HANDLE process = NULL;
 
 bool gameStart(const std::vector<std::string> &args)
 {
-    const std::string exe = std::string(GfBinDir()) + "speed-dreams-2.exe";
+    const std::string exe = std::string(GfBinDir()) + "opensimracing-game.exe";
     std::string cmd = "\"" + exe + "\"";
 
     for (size_t i = 0; i < args.size(); i++)
@@ -115,7 +115,7 @@ static pid_t spawn(const std::string &exe, const std::vector<std::string> &args,
 
 bool gameStart(const std::vector<std::string> &args)
 {
-    const std::string exe = std::string(GfBinDir()) + "speed-dreams-2";
+    const std::string exe = std::string(GfBinDir()) + "opensimracing-game";
 
     if (access(exe.c_str(), X_OK))
     {
@@ -157,7 +157,7 @@ static void start(const std::vector<std::string> &args)
     wheelClose();
     if (!gameStart(args))
     {
-        notice = "Le jeu n'a pas pu démarrer : le fichier speed-dreams-2 est introuvable ou bloqué.";
+        notice = "Le jeu n'a pas pu démarrer : le fichier opensimracing-game est introuvable ou bloqué.";
         noticeBad = true;
     }
 }

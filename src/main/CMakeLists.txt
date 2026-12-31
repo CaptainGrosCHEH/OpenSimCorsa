@@ -1,12 +1,12 @@
 INCLUDE(../../cmake/macros.cmake)
 
-PROJECT(speed-dreams-2)
+PROJECT(opensimracing-game)
 
-SET(_TARGET_NAME speed-dreams-2)
+SET(_TARGET_NAME opensimracing-game)
 
 SET(_SOURCES main.cpp)
 IF(MSVC)
-	SET(_SOURCES ${_SOURCES} main.rc resource.h ../../data/data/icons/icon.ico)
+	SET(_SOURCES ${_SOURCES} main.rc resource.h ../../habillage/data/data/icons/icon.ico)
 ENDIF(MSVC)
 
 IF(NOT SD_ASSUME_DATADIR)
@@ -48,10 +48,10 @@ IF(UNIX)
     SD_INSTALL_FILES(MAN man6 PREFIX ${CMAKE_SOURCE_DIR}/doc/man FILES ${_TARGET_NAME}.6)
     # Install a launcher for desktop environments.
     configure_file(
-        ${CMAKE_SOURCE_DIR}/speed-dreams.desktop.in
-        ${PROJECT_BINARY_DIR}/speed-dreams.desktop @ONLY)
+        ${CMAKE_SOURCE_DIR}/opensimracing.desktop.in
+        ${PROJECT_BINARY_DIR}/opensimracing.desktop @ONLY)
     install(
-        FILES ${PROJECT_BINARY_DIR}/speed-dreams.desktop
+        FILES ${PROJECT_BINARY_DIR}/opensimracing.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 ENDIF(UNIX)
 

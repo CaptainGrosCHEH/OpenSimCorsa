@@ -1,4 +1,4 @@
-# OpenSimCorsa
+# OpenSimRacing
 
 Simulateur de course libre, dérivé de [Speed Dreams](https://www.speed-dreams.net/),
 lui-même issu de TORCS. Version personnelle, **sans lien avec l'équipe de Speed Dreams**.
@@ -50,8 +50,8 @@ qu'entre deux jeux sur la même machine.
 | Contenu | `contenu` (ajouts de ce dépôt) et `speed-dreams-data` (données d'origine) |
 
 Le launcher écrit `config/raceman/launcher.xml` dans le dossier du joueur puis lance
-`speed-dreams-2 --startrace launcher --oneshot`. Il ne partage avec le moteur que ces fichiers.
-Le dossier du joueur est `Documents\OpenSimCorsa.settings` sous Windows et `~/.opensimcorsa`
+`opensimracing-game --startrace launcher --oneshot`. Il ne partage avec le moteur que ces fichiers.
+Le dossier du joueur est `Documents\OpenSimRacing.settings` sous Windows et `~/.opensimracing`
 sous Linux. Pour ajouter du contenu : [contenu/README.md](contenu/README.md).
 
 ## Code écrit avec une IA

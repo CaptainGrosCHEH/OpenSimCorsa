@@ -495,6 +495,8 @@ typedef struct
     int		collision;
     int		simcollision;           /**< For rules etc. reflects the collision state from simu */
     float   smoke;
+    int     backfires;              /**< number of flames shot by the exhaust since the start */
+    float   backfirePower;          /**< strength of the last one, 0 to 1 */
     t3Dd	normal;
     t3Dd	collpos;                /**< Collision position, useful for sound ; Simu V2 only */
     int		dammage;

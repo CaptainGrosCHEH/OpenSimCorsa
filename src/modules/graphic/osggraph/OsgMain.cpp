@@ -608,7 +608,7 @@ int  initCars(tSituation *s)
     }
 
     //initialize particles
-    ParticleManager.initialize(s);
+    ParticleManager.initialize(s, shownTrack);
 
     return 0;
 }

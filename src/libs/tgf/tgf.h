@@ -770,6 +770,7 @@ TGF_API const char* GfInstallDir();
 
 TGF_API const char* GfLocalDir();
 TGF_API const char* GfSetLocalDir(const char* pszPath);
+TGF_API const char* GfSetDefaultLocalDir();
 
 TGF_API const char* GfLibDir();
 TGF_API const char* GfSetLibDir(const char* pszPath);

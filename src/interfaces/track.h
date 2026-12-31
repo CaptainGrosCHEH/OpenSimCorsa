@@ -327,6 +327,7 @@ typedef struct trackSurface
 #define TR_KIND_DIRT    3
 #define TR_KIND_SNOW    4
 #define TR_KIND_ICE     5
+#define TR_KIND_GRAVEL  6
 	int   covered;              /**< Whether the state of the track was applied, hence the original values below */
 	const char *origMaterial;
 	tdble origFriction, origRollRes, origRoughness, origRoughWaveLen;

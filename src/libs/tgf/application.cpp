@@ -440,7 +440,7 @@ bool GfApplication::parseOptions()
     // If any of the Speed-Dreams dirs not run-time specified / empty,
     // use associated compile-time variable SD_XXDIR to get default value
     if (strLocalDir.empty())
-        strLocalDir = GfSetLocalDir(SD_LOCALDIR);
+        strLocalDir = GfSetDefaultLocalDir();
     if (strLibDir.empty())
         strLibDir = GfSetLibDir(SD_LIBDIR);
     if (strBinDir.empty())
