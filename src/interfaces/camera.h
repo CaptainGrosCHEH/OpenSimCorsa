@@ -26,6 +26,11 @@ struct Camera
     sndVec3 * Speedv;
     sndVec3 * Centerv;
     sndVec3 * Upv;
+
+    // Where it is, for the sound: inside a car, fixed on its body, or anywhere else.
+    enum Place { Unknown, InCabin, OnBody, Away } place;
+
+    Camera() : Posv(0), Speedv(0), Centerv(0), Upv(0), place(Unknown) {}
 };
 
 

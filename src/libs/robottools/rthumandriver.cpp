@@ -1949,14 +1949,11 @@ static float engineSpeedIn(const tCarElt *car, int gear)
     return fabs(car->_speed_x) * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2);
 }
 
-// Electronic protection of sequential gearboxes: no gear that would break the engine
+// Electronic protection of sequential gearboxes: no gear that would break the engine.
+// Nothing is said on the screen: the player asked for it
 static bool downshiftAllowed(const tCarElt *car)
 {
-    if (car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmRedLine * 0.98f)
-        return true;
-
-    GfuiNotice("Trop vite pour r\xC3\xA9trograder");
-    return false;
+    return car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmRedLine * 0.98f;
 }
 
 // Paddle pulled down in first gear, neutral or reverse: neutral if it is allowed,

@@ -139,8 +139,9 @@ void CarSoundData::getCarSpeed (sgVec3 u) const
 	}
 }
 
-void CarSoundData::setListenerPosition (sgVec3 p)
+void CarSoundData::setListenerPosition (sgVec3 p, Camera::Place place)
 {
+    listener_place = place;
 	for (int i=0; i<3; i++) {
 		listener_position[i] = p[i];
 	}
@@ -261,7 +262,12 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
 
     // Open cars have no cabin, but the driver's ears are behind the engine or
     // in front of it all the same.
-    if (fabs(x - (car->_drvPos_x - car->_statGC_x)) < 0.7f && fabs(y) < 0.8f && fabs(d[2]) < 1.2f)
+    // The picture says which view it is: the driver's seat and the bonnet are too close
+    // to each other to be told apart by their positions at high speed.
+    if (listener_place != Camera::Unknown)
+        synth.place = cameraDistance > 6.0f || listener_place == Camera::Away ? SynthInput::Outside :
+            listener_place == Camera::InCabin ? SynthInput::Cabin : SynthInput::Bonnet;
+    else if (fabs(x - (car->_drvPos_x - car->_statGC_x)) < 0.7f && fabs(y) < 0.8f && fabs(d[2]) < 1.2f)
         synth.place = SynthInput::Cabin;
     else if (cameraDistance < 2.5f)
         synth.place = SynthInput::Bonnet;
