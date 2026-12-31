@@ -607,6 +607,8 @@ typedef struct
     int	wingControlMode;        /**< 0: No wing control; 1 fixed wing angles; 2 variable wing angles */
     int	singleWheelBrakeMode;   /**< 0: No single wheel brake; 1 single wheel brake mode */
     int	absOff;                 /**< 1: the driver switched the ABS of the car off (see FEAT_ABSINSIMU) */
+    int	tcs;                    /**< traction control of the player: 1 on, -1 off, 0 for the robots, that have their own */
+    int	shiftMode;              /**< for display. 0: unknown, 1: automatic, 2: automatic but the paddles were used, 3: by the driver */
     int	telemetryMode;          /**< Define mode for telemetry output: 0: no output; 1: full output; ... see car.cpp SimCarUpdate2 */
 
     char	msg[4][RM_CMD_MAX_MSG_SIZE];     /**< 4 lines of 31 characters : 0-1 from car, 2-3 from race engine */

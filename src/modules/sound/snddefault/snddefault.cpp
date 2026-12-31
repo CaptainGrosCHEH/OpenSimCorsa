@@ -94,3 +94,68 @@ void SndDefault::setVolume(float vol)
 {
 	::grSetVolume(vol);
 }
+
+// Windows keeps a volume for each program (volume mixer), apart from the main one.
+#ifdef _WIN32
+#include <windows.h>
+#include <initguid.h>
+#include <mmdeviceapi.h>
+#include <audiopolicy.h>
+
+// value < 0: only read. Returns the volume, 0 if muted, or -1.
+static float mixerVolume(float value)
+{
+	const HRESULT init = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+	IMMDeviceEnumerator *devices = NULL;
+	IMMDevice *device = NULL;
+	IAudioSessionManager *manager = NULL;
+	ISimpleAudioVolume *volume = NULL;
+	float result = -1.0f;
+
+	if (SUCCEEDED(CoCreateInstance(__uuidof(MMDeviceEnumerator), NULL, CLSCTX_ALL, __uuidof(IMMDeviceEnumerator), (void **)&devices))
+		&& SUCCEEDED(devices->GetDefaultAudioEndpoint(eRender, eConsole, &device))
+		&& SUCCEEDED(device->Activate(__uuidof(IAudioSessionManager), CLSCTX_ALL, NULL, (void **)&manager))
+		&& SUCCEEDED(manager->GetSimpleAudioVolume(NULL, FALSE, &volume)))
+	{
+		BOOL mute = FALSE;
+
+		if (value >= 0.0f)
+		{
+			volume->SetMasterVolume(value > 1.0f ? 1.0f : value, NULL);
+			volume->SetMute(FALSE, NULL);
+		}
+		if (FAILED(volume->GetMasterVolume(&result)))
+			result = -1.0f;
+		else if (SUCCEEDED(volume->GetMute(&mute)) && mute)
+			result = 0.0f;
+	}
+
+	if (volume)
+		volume->Release();
+	if (manager)
+		manager->Release();
+	if (device)
+		device->Release();
+	if (devices)
+		devices->Release();
+	if (SUCCEEDED(init))
+		CoUninitialize();
+
+	return result;
+}
+#else
+static float mixerVolume(float)
+{
+	return -1.0f;
+}
+#endif
+
+float SndDefault::getSystemVolume() const
+{
+	return mixerVolume(-1.0f);
+}
+
+void SndDefault::setSystemVolume(float vol)
+{
+	mixerVolume(vol < 0.0f ? 0.0f : vol);
+}

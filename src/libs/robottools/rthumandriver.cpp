@@ -101,6 +101,7 @@ typedef struct HumanContext
     float		paccel;
     float		pbrake;
     bool		manual;
+    double		paddleTime;     // when the paddles were last used
     double		shiftTime;      // of the last gear change of the automatic gearbox
     double		revLimitTime;   // since when the engine is at its limit, or -1
     tGearChangeMode	transmission;
@@ -1179,12 +1180,18 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         GfOut("Gridbox Initial Gear %d\n", preGear);
     }
 
+    // A and T always work, whatever was chosen. If they were, once is enough.
+    const bool keyAbs = GfuiRequested(GFUI_REQ_ABS);
+    const bool keyTcs = GfuiRequested(GFUI_REQ_TCS);
+
     if ((cmd[CMD_ABS].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_ABS].val])
             || (cmd[CMD_ABS].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->edgeup[cmd[CMD_ABS].val])
-            || (cmd[CMD_ABS].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_ABS].val)].edgeUp)
-            || (cmd[CMD_ABS].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_ABS].deadZone == 1))
+            || (cmd[CMD_ABS].type == GFCTRL_TYPE_KEYBOARD && cmd[CMD_ABS].val != 'a' && keyInfo[lookUpKeyMap(cmd[CMD_ABS].val)].edgeUp)
+            || (cmd[CMD_ABS].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_ABS].deadZone == 1)
+            || keyAbs)
     {
         HCtx[idx]->paramAbs = !HCtx[idx]->paramAbs;
+        GfuiNotice(HCtx[idx]->paramAbs ? "ABS : en marche" : "ABS : coup\xC3\xA9");
         snprintf(sstring, sizeof(sstring), "%s/%s/%d", HM_SECT_PREF, HM_LIST_DRV, index);
         GfParmSetStr(PrefHdle, sstring, HM_ATT_ABS, Yn[!HCtx[idx]->paramAbs].c_str());
         GfParmWriteFile(NULL, PrefHdle, "Human");
@@ -1192,10 +1199,12 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
 
     if ((cmd[CMD_ASR].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_ASR].val])
             || (cmd[CMD_ASR].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->edgeup[cmd[CMD_ASR].val])
-            || (cmd[CMD_ASR].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_ASR].val)].edgeUp)
-            || (cmd[CMD_ASR].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_ASR].deadZone == 1))
+            || (cmd[CMD_ASR].type == GFCTRL_TYPE_KEYBOARD && cmd[CMD_ASR].val != 't' && keyInfo[lookUpKeyMap(cmd[CMD_ASR].val)].edgeUp)
+            || (cmd[CMD_ASR].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_ASR].deadZone == 1)
+            || keyTcs)
     {
         HCtx[idx]->paramAsr = !HCtx[idx]->paramAsr;
+        GfuiNotice(HCtx[idx]->paramAsr ? "Antipatinage (TCS) : en marche" : "Antipatinage (TCS) : coup\xC3\xA9");
         snprintf(sstring, sizeof(sstring), "%s/%s/%d", HM_SECT_PREF, HM_LIST_DRV, index);
         GfParmSetStr(PrefHdle, sstring, HM_ATT_ASR, Yn[!HCtx[idx]->paramAsr].c_str());
         GfParmWriteFile(NULL, PrefHdle, "Human");
@@ -1219,7 +1228,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
             || (cmd[CMD_TELEMETRY].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_TELEMETRY].val)].edgeUp)
             || (cmd[CMD_TELEMETRY].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_TELEMETRY].deadZone == 1))
     {
-        GfuiTelemetryToggle();
+        GfuiRequest(GFUI_REQ_TELEMETRY);
     }
 
     if ((cmd[CMD_LIGHT1].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_LIGHT1].val])
@@ -1652,7 +1661,9 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         car->_clutchCmd = 0.0f;
 
     // if player's used the clutch manually then we dispense with autoClutch
-    if (car->_clutchCmd != 0.0f)
+    // for good, but only with a lever: paddles and automatic gearboxes never need the
+    // pedal, and touching it once used to leave them without any clutch.
+    if (car->_clutchCmd != 0.0f && (HCtx[idx]->transmission == GEAR_MODE_GRID || HCtx[idx]->transmission == GEAR_MODE_HBOX))
         HCtx[idx]->autoClutch = false;
 
     // Ebrake here so that it can override the clutch control
@@ -1762,7 +1773,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         HCtx[idx]->clutchTime -= s->deltaTime;
 
     // automatically adjust throttle when auto-shifting
-    if (HCtx[idx]->clutchTime > 0.0f && HCtx[idx]->autoClutch && car->_gear > 1 && car->_speed_xy > 10) {
+    if (HCtx[idx]->clutchTime > 0.0f && HCtx[idx]->autoClutch && car->_gear >= 1 && car->_speed_xy > 10) {
         // Match the speed of the engine. Above it, the throttle pushes the car while braking.
         double rpm = 1.01 * car->_speed_xy * car->_gearRatio[car->_gear + car->_gearOffset] / car->_wheelRadius(2);
 
@@ -1827,63 +1838,8 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         }
     }
 
-    if (HCtx[idx]->paramAsr)
-    {
-        tdble origaccel = car->_accelCmd;
-
-        tdble drivespeed = 0.0;
-        switch (HCtx[idx]->driveTrain)
-        {
-        case TRANS_4WD:
-            drivespeed = ((car->_wheelSpinVel(FRNT_RGT) + car->_wheelSpinVel(FRNT_LFT)) *
-                    car->_wheelRadius(FRNT_LFT) +
-                    (car->_wheelSpinVel(REAR_RGT) + car->_wheelSpinVel(REAR_LFT)) *
-                    car->_wheelRadius(REAR_LFT)) / 4.0;
-            break;
-        case TRANS_FWD:
-            drivespeed = (car->_wheelSpinVel(FRNT_RGT) + car->_wheelSpinVel(FRNT_LFT)) *
-                car->_wheelRadius(FRNT_LFT) / 2.0;
-            break;
-        case TRANS_RWD:
-            // ADJUSTMENTS TO RWD Asr:-
-            // Originally this purely returned the speed of the wheels, which when the speed of
-            // the car is subtracted below provides the degree of slip, which is then used to
-            // reduce the amount of accelerator.
-            //
-            // The new calculation below reduces the degree to which the difference between wheel
-            // and car speed affects slip, and instead looks at the SlipAccel and SlipSide values,
-            // which are more important as they signify an impending loss of control.  The SlipSide
-            // value is reduced the faster the car's travelling, as usually it matters most in the
-            // low to mid speed ranges.  We also take into account the difference between the
-            // player's steer command and the actual yaw rate of the vehicle - where the player
-            // is steering against the yaw rate, we decrease the amount of acceleration to stop
-            // tirespin sending the rear wheels into a spinout.
-
-            tdble friction = MIN(car->_wheelSeg(REAR_RGT)->surface->kFriction, car->_wheelSeg(REAR_LFT)->surface->kFriction) - 0.2;
-            if (friction < 1.0) friction *= MAX(0.6, friction);
-
-            bool  steer_correct = (fabs(car->_yaw_rate) > fabs(car->_steerCmd * MAX(4.0, car->_speed_x/12.0) * friction) ||
-                    (car->_yaw_rate < 0.0 && car->_steerCmd > 0.0) ||
-                    (car->_yaw_rate > 0.0 && car->_steerCmd < 0.0));
-            tdble steer_diff    = fabs(car->_yaw_rate - car->_steerCmd);
-
-            tdble slipf = (steer_correct ? 8 * friction : 15 * friction);
-
-            drivespeed = (((car->_wheelSpinVel(REAR_RGT) + car->_wheelSpinVel(REAR_LFT)) - (20 * friction)) *
-                    car->_wheelRadius(REAR_LFT) +
-                    (steer_correct ? (steer_diff * fabs(car->_yaw_rate) * (8 / friction)) : 0.0) +
-                    MAX(0.0, (-(car->_wheelSlipAccel(REAR_RGT)) - friction)) +
-                    MAX(0.0, (-(car->_wheelSlipAccel(REAR_LFT)) - friction)) +
-                    fabs(car->_wheelSlipSide(REAR_RGT) * MAX(4, 80-fabs(car->_speed_x))/slipf) +
-                    fabs(car->_wheelSlipSide(REAR_LFT) * MAX(4, 80-fabs(car->_speed_x))/slipf))
-                / 2.0;
-            break;
-        }
-
-        tdble slip = drivespeed - fabs(car->_speed_x);
-        if (slip > 2.5)
-            car->_accelCmd = MIN(car->_accelCmd, origaccel - MIN(origaccel-0.2, ((slip - 2.5)/20.0)));
-    }
+    // Done by the physics engine, wheel by wheel
+    car->ctrl.tcs = HCtx[idx]->paramAsr ? 1 : -1;
 
     if (speedLimiter)
     {
@@ -1996,7 +1952,28 @@ static float engineSpeedIn(const tCarElt *car, int gear)
 // Electronic protection of sequential gearboxes: no gear that would break the engine
 static bool downshiftAllowed(const tCarElt *car)
 {
-    return car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmMax * 1.01f;
+    if (car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmRedLine * 0.98f)
+        return true;
+
+    GfuiNotice("Trop vite pour r\xC3\xA9trograder");
+    return false;
+}
+
+// Paddle pulled down in first gear, neutral or reverse: neutral if it is allowed,
+// then reverse, once the car has nearly stopped.
+static int downFromFirst(const tCarElt *car, bool neutral)
+{
+    if (car->_gear == 1 && neutral)
+        return 0;
+    if (car->_gear >= 0 && fabs(car->_speed_x) < 3.0f)
+    {
+        GfuiNotice("Marche arri\xC3\xA8re");
+        return -1;
+    }
+    if (car->_gear >= 0)
+        GfuiNotice("Arr\xC3\xAAte-toi pour passer la marche arri\xC3\xA8re");
+
+    return car->_gear;
 }
 
 static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
@@ -2040,6 +2017,8 @@ void HumanDriver::drive_mt(int index, tCarElt* car, tSituation *s)
 
     common_drive(index, car, s);
 
+    car->ctrl.shiftMode = 3;
+
     //Can it be left out? car->_gearCmd = car->_gear;
     /* manual shift sequential */
     if (HCtx[idx]->transmission == GEAR_MODE_SEQ)
@@ -2069,10 +2048,8 @@ void HumanDriver::drive_mt(int index, tCarElt* car, tSituation *s)
                 ; // refused
             else if (car->_gear > 1)
                 car->_gearCmd--;
-            else if (HCtx[idx]->seqShftAllowNeutral && car->_gear == 1)
-                car->_gearCmd = 0;
-            else if (HCtx[idx]->seqShftAllowReverse && car->_gear < 2)
-                car->_gearCmd = -1;
+            else
+                car->_gearCmd = downFromFirst(car, HCtx[idx]->seqShftAllowNeutral);
         }
 
         /* Neutral gear command */
@@ -2262,13 +2239,15 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
 
     common_drive(index, car, s);
 
-    if (!HCtx[idx]->autoReverse) {
+    // The paddles work whatever the settings are.
+    if (!HCtx[idx]->autoReverseEngaged) {
         /* manual shift */
         if ((cmd[CMD_UP_SHFT].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_UP_SHFT].val])
                 || (cmd[CMD_UP_SHFT].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->edgeup[cmd[CMD_UP_SHFT].val])
                 || (cmd[CMD_UP_SHFT].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_UP_SHFT].val)].edgeUp)
                 || (cmd[CMD_UP_SHFT].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_UP_SHFT].deadZone == 1))
         {
+            HCtx[idx]->paddleTime = s->currentTime;
             if (car->_gear == 0)
                 HCtx[idx]->manual = false; // switch back to auto gearbox
             else
@@ -2277,8 +2256,8 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
             if (!HCtx[idx]->seqShftAllowNeutral && car->_gear == -1) {
                 HCtx[idx]->manual = false; // switch back to auto gearbox
                 car->_gearCmd = 1;
-            } else
-                car->_gearCmd++;
+            } else if (car->_gear + 1 < car->_gearNb)
+                car->_gearCmd = car->_gear + 1;
         }//CMD_UP_SHFT
 
         if ((cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_DN_SHFT].val])
@@ -2293,16 +2272,13 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
                 car->_gearCmd--;
                 HCtx[idx]->manual = true;
             }
-            else if (HCtx[idx]->seqShftAllowNeutral && car->_gear == 1)
+            else
             {
-                car->_gearCmd = 0;
-                HCtx[idx]->manual = true;
+                car->_gearCmd = downFromFirst(car, HCtx[idx]->seqShftAllowNeutral);
+                if (car->_gearCmd <= 0)
+                    HCtx[idx]->manual = true;
             }
-            else if (HCtx[idx]->seqShftAllowReverse && car->_gear < 2)
-            {
-                car->_gearCmd = -1;
-                HCtx[idx]->manual = true;
-            }
+            HCtx[idx]->paddleTime = s->currentTime;
         }//CMD_DN_SHFT
 
         /* Neutral gear command */
@@ -2356,7 +2332,19 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
                     HCtx[idx]->manual = true;
             }
         }
-    }//if !autoReverse
+    }//if !autoReverseEngaged
+
+    // The paddles only take over for a while: the automatic gearbox comes back when
+    // they are left alone, at once if the engine is at one of its limits.
+    if (HCtx[idx]->manual && car->_gear > 0 && car->_gearCmd == car->_gear)
+    {
+        const double since = s->currentTime - HCtx[idx]->paddleTime;
+        const bool limit = car->_enginerpm > car->_enginerpmRedLine * 0.985f
+            || (car->_gear > 1 && engineSpeedIn(car, car->_gear) < car->_enginerpmRedLine * 0.2f);
+
+        if (since > 6.0 || since < 0.0 || (limit && since > 1.0))
+            HCtx[idx]->manual = false;
+    }
 
     /* auto shift */
     if (!HCtx[idx]->manual && !HCtx[idx]->autoReverseEngaged)
@@ -2365,7 +2353,7 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
     }//if !manual && !autoReverse
 
     /* Automatic Reverse Gear Mode */
-    if (HCtx[idx]->autoReverse)
+    if (HCtx[idx]->autoReverse && !(HCtx[idx]->manual && car->_gearCmd <= 0))
     {
         if (!HCtx[idx]->autoReverseEngaged)
         {	//currently not in autoReverse
@@ -2388,6 +2376,8 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
             }
         }//if-else autoReverseEngaged
     }//if autoReverse
+
+    car->ctrl.shiftMode = HCtx[idx]->manual ? 2 : 1;
 
     /* Automatic clutch mode */
     if (HCtx[idx]->autoClutch && car->_clutchCmd == 0.0f)

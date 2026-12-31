@@ -55,6 +55,8 @@ class SNDDEFAULT_API SndDefault : public GfModule, public ISoundEngine
         virtual void mute(bool bOn = true);
         virtual float getVolume() const;
         virtual float getLevel() const;
+        virtual float getSystemVolume() const;
+        virtual void setSystemVolume(float vol);
         virtual void setVolume(float vol);
 
 	// Accessor to the singleton.

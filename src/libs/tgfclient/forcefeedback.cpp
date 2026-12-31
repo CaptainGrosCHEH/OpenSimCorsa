@@ -351,7 +351,8 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     // arm when the torque is at its highest, somewhat before the limit, for the
     // tyres of the physics engine and the nominal caster trail: otherwise
     // changing it would be compensated here.
-    set.refTorque = 1.2f * set.refLoad * mu * 0.036f;
+    // Some room is left: at full force all the time, the limit cannot be felt.
+    set.refTorque = 1.45f * set.refLoad * mu * 0.036f;
     state.configured = true;
 
     GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m\n",

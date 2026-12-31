@@ -33,6 +33,9 @@ public:
     virtual void setVolume(float g) = 0;
     // Level of what is really sent to the sound card (0 to 1), or -1 if unknown.
     virtual float getLevel() const { return -1.0f; }
+    // Volume of this game in the mixer of the system (0 to 1), or -1 if unknown.
+    virtual float getSystemVolume() const { return -1.0f; }
+    virtual void setSystemVolume(float) {}
 };
 
  #endif // __ISOUNDENGINE__H__

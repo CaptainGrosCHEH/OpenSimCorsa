@@ -88,6 +88,8 @@ typedef struct
 
     /* enabling features */
     int     features;
+    tdble   tcsFactor;      /* part of the engine torque left by the traction control */
+    tdble   tcsExcess;      /* slip of the driven wheels beyond the target, 0 at the target */
     tdble   TCL_BrakeScale;
     tdble   TCL_SlipScale;
     tdble   TCL_AccelScale;

@@ -399,18 +399,31 @@ void GfuiText(const char *text, const float *color, float x, float y, float heig
 	glDisable(GL_TEXTURE_2D);
 }
 
-static bool telemetryToggled = false;
+static bool requests[GFUI_REQ_NB];
+static std::string notice;
+static double noticeEnd = 0.0;
 
-void GfuiTelemetryToggle()
+void GfuiRequest(int what)
 {
-	telemetryToggled = true;
+	requests[what] = true;
 }
 
-bool GfuiTelemetryToggled()
+bool GfuiRequested(int what)
 {
-	const bool toggled = telemetryToggled;
+	const bool requested = requests[what];
 
-	telemetryToggled = false;
+	requests[what] = false;
 
-	return toggled;
+	return requested;
+}
+
+void GfuiNotice(const char *text)
+{
+	notice = text;
+	noticeEnd = GfTimeClock() + 2.5;
+}
+
+const char *GfuiCurrentNotice()
+{
+	return GfTimeClock() < noticeEnd ? notice.c_str() : NULL;
 }

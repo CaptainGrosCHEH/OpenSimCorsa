@@ -231,6 +231,9 @@ SimEngineUpdateTq(tCar *car)
 
         tdble alpha = car->ctrl->accelCmd;
 
+        if (car->ctrl->tcs > 0)
+            alpha *= car->tcsFactor;
+
         if (engine->rads > engine->revsLimiter)
         {
             alpha = 0.0;

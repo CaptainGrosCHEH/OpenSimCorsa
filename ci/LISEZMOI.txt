@@ -62,6 +62,14 @@ VUES
 F2 : pilote. V : capot, et retour a la vue pilote.
 W : affiche ou cache le volant dans le cockpit.
 
+AIDES ET BOITE
+A : ABS en marche / coupe.   T : antipatinage (TCS) en marche / coupe.
+Un message confirme a l'ecran. Un bouton du volant peut aussi etre choisi dans le
+launcher, page Pilotage, "Autres boutons".
+Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) depuis
+la 1re. Palette de droite pour repartir en 1re.
+En boite automatique, les palettes prennent la main quelques secondes.
+
 TELEMETRIE
 I : affiche ou cache la telemetrie en course (pedales, volant, retour de force,
 forces G, puis pour chaque roue : suspension, charge, glissement, derive, pneu,
@@ -79,7 +87,8 @@ terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
 froids, trop chauds ou uses adherent moins, les freins chauffent.
 
 SONS
-Ctrl + fleche haut / bas : volume des voitures en course.
+Ctrl + fleche haut / bas : volume des voitures en course. Une fois a 100 %, le
+volume du jeu dans le melangeur de Windows est remonte a son tour.
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
 craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
 

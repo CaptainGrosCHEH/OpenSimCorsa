@@ -23,6 +23,7 @@
 
 #include <cstdlib>
 #include <cstdio>
+#include <cstring>
 #include <cctype>
 #include <sstream>
 #include <vector>
@@ -535,26 +536,30 @@ rmVolumeMod (int cmd)
 	{
 		if (LegacyMenu::self().soundEngine())
 		{
-			float curr = LegacyMenu::self().soundEngine()->getVolume();
+			ISoundEngine *sound = LegacyMenu::self().soundEngine();
+			const float curr = sound->getVolume();
+			const float system = sound->getSystemVolume();
+			char text[128];
 
-			if (cmd > 0)
-			{
-				curr += 0.1f;
-				LegacyMenu::self().soundEngine()->setVolume(curr);
-			}
-			else if (cmd < 0)
-			{
-				curr -= 0.1f;
-				LegacyMenu::self().soundEngine()->setVolume(curr);
-			}
+			// Once the game is at its loudest, the mixer of Windows is raised too.
+			if (cmd > 0 && curr > 0.99f && system >= 0.0f && system < 0.99f)
+				sound->setSystemVolume(system + 0.1f);
+			else
+				sound->setVolume(curr + (cmd > 0 ? 0.1f : -0.1f));
+
+			snprintf(text, sizeof(text), "Volume : %.0f %%", sound->getVolume() * 100.0f);
+			if (system >= 0.0f)
+				snprintf(text + strlen(text), sizeof(text) - strlen(text), "  (m\xC3\xA9langeur de Windows : %.0f %%)",
+						 sound->getSystemVolume() * 100.0f);
+			GfuiNotice(text);
 		}
 	}
 }
 
 static void
-rmTelemetry(void *)
+rmRequest(void *what)
 {
-	GfuiTelemetryToggle();
+	GfuiRequest((int)(size_t)what);
 }
 
 static void
@@ -711,7 +716,9 @@ rmAddKeys()
     GfuiAddKey(rmScreenHandle, '<', GFUIM_CTRL, tr(h, "menu/volumedown"),  NULL,  rmVolumeDown, NULL);
     GfuiAddKey(rmScreenHandle, GFUIK_UP, GFUIM_CTRL, tr(h, "menu/volumeup"), NULL, rmVolumeUp, NULL);
     GfuiAddKey(rmScreenHandle, GFUIK_DOWN, GFUIM_CTRL, tr(h, "menu/volumedown"), NULL, rmVolumeDown, NULL);
-    GfuiAddKey(rmScreenHandle, 'i', "Telemetry", NULL, rmTelemetry, NULL);
+    GfuiAddKey(rmScreenHandle, 'i', "Telemetry", (void*)GFUI_REQ_TELEMETRY, rmRequest, NULL);
+    GfuiAddKey(rmScreenHandle, 'a', "ABS", (void*)GFUI_REQ_ABS, rmRequest, NULL);
+    GfuiAddKey(rmScreenHandle, 't', "Traction control", (void*)GFUI_REQ_TCS, rmRequest, NULL);
     //GfuiAddKey(rmScreenHandle, '?', "Toggle Sound FX",     (void*)0, rmToggleSound, NULL);
 
 	// WARNING: Sure this won't work with multi-threading On/Auto ...

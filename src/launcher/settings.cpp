@@ -149,13 +149,12 @@ void pageControls()
     {
         { "Boîte de vitesses", 0, PREF, HM_ATT_TRANS, 0, gears, 0, 0, 0 },
         { "Marche arrière automatique", "En boîte automatique seulement.", PREF, HM_ATT_AUTOREVERSE, 0, YesNo, 0, 0, 0 },
-        { "ABS au départ", "Se coupe aussi en course.", PREF, HM_ATT_ABS, 0, YesNo, 0, 0, 0 },
-        { "Antipatinage au départ", "Se coupe aussi en course.", PREF, HM_ATT_ASR, 0, YesNo, 0, 0, 0 },
+        { "ABS au départ", "En course : touche A, ou un bouton du volant.", PREF, HM_ATT_ABS, 0, YesNo, 0, 0, 0 },
+        { "Antipatinage (TCS) au départ", "En course : touche T, ou un bouton du volant.", PREF, HM_ATT_ASR, 0, YesNo, 0, 0, 0 },
         { "Niveau du pilote", "La physique est la même à tous les niveaux.\nLe niveau change les dégâts subis et la sévérité des règles.",
           DRV, ROB_ATTR_LEVEL, 0, skills, 0, 0, 1 },
         { "Arrêts au stand prévus", "Sert à calculer l'essence au départ.", PREF, HM_ATT_NBPITS, 0, 0, 0, 10, 0, "%d" },
         { "Point mort en séquentielle", 0, PREF, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, 0, YesNo, 0, 0, 1 },
-        { "Marche arrière en séquentielle", 0, PREF, HM_ATT_SEQSHFT_ALLOW_REVERSE, 0, YesNo, 0, 0, 1 },
         { "Levier en H relâché = point mort", 0, PREF, HM_ATT_REL_BUT_NEUTRAL, 0, YesNo, 0, 0, 1 }
     };
     static const Option steer[] =

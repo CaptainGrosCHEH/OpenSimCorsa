@@ -54,6 +54,9 @@ static double lastTime = -1000.0, lastFlush = 0.0;
 static float gx, gy, gz;         // accelerations without the vibrations
 static float fps = 0.0f;
 static double lastFrame = 0.0;
+static float systemVolume = -1.0f; // of the game in the mixer of Windows
+static double lastVolume = -10.0;
+static bool volumeTold = false;
 
 struct GPoint { double t; float x, y; };
 static std::deque<GPoint> trail;
@@ -256,7 +259,7 @@ void RmTelemetryUpdate(tSituation *s)
         }
     }
 
-    if (GfuiTelemetryToggled())
+    if (GfuiRequested(GFUI_REQ_TELEMETRY))
         setShown(!shown);
 
     const tCarElt *car = playerCar(s);
@@ -308,6 +311,7 @@ void RmTelemetryStop()
     closeFile();
     trail.clear();
     lastTime = -1000.0;
+    volumeTold = false;
 }
 
 /* ---- Drawing: the screen is 900 units high, and y goes up ---- */
@@ -319,6 +323,7 @@ static const float Red[4] = { 1.0f, 0.25f, 0.20f, 1.0f };
 static const float Blue[4] = { 0.35f, 0.65f, 1.0f, 1.0f };
 static const float Yellow[4] = { 1.0f, 0.82f, 0.20f, 1.0f };
 static const float Orange[4] = { 1.0f, 0.55f, 0.15f, 1.0f };
+static const float Black[4] = { 0.02f, 0.03f, 0.04f, 1.0f };
 static const float Dark[4] = { 0.20f, 0.22f, 0.25f, 1.0f };
 
 static void box(float x, float y, float w, float h, const float *c, float alpha = 1.0f)
@@ -372,45 +377,8 @@ static void circle(float x, float y, float r)
     glEnd();
 }
 
-void RmTelemetryDraw(tSituation *s)
+static void drawPanel(const tSituation *s, const tCarElt *car, float W)
 {
-    const double now = GfTimeClock();
-
-    if (now > lastFrame)
-        fps += ((float)(1.0 / (now - lastFrame)) - fps) * 0.05f;
-    lastFrame = now;
-
-    const tCarElt *car = s ? playerCar(s) : NULL;
-
-    if (!shown || !car)
-        return;
-
-    int sw, sh, vw, vh;
-
-    GfScrGetSize(&sw, &sh, &vw, &vh);
-    if (vh <= 0)
-        return;
-
-    const float W = 900.0f * vw / vh;
-
-    glPushAttrib(GL_ALL_ATTRIB_BITS);
-    glMatrixMode(GL_PROJECTION);
-    glPushMatrix();
-    glLoadIdentity();
-    glOrtho(0, W, 0, 900, -1, 1);
-    glMatrixMode(GL_MODELVIEW);
-    glPushMatrix();
-    glLoadIdentity();
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_LIGHTING);
-    glDisable(GL_CULL_FACE);
-    glDisable(GL_FOG);
-    glDisable(GL_ALPHA_TEST);
-    glDisable(GL_TEXTURE_2D);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-    static const float Black[4] = { 0.02f, 0.03f, 0.04f, 1.0f };
     const float x = W - 410;
     char buf[64];
     float y = 802;
@@ -418,8 +386,13 @@ void RmTelemetryDraw(tSituation *s)
     box(W - 420, 302, 412, 526, Black, 0.84f);
 
     // Time first: it lines the videos up with the file.
-    text(x, y, 19, Yellow, GFUI_ALIGN_HL, "TÉLÉMÉTRIE");
-    text(x + 262, y, 19, White, GFUI_ALIGN_HR, "t = %.2f s", s->currentTime);
+    static const char *Modes[] = { "", "auto", "palettes", "manuel" };
+    const int mode = car->ctrl.shiftMode;
+
+    text(x + 112, y, 19, White, GFUI_ALIGN_HR, "t = %.2f s", s->currentTime);
+    text(x + 126, y, 19, car->ctrl.absOff ? Red : Green, GFUI_ALIGN_HL, "ABS");
+    text(x + 172, y, 19, car->ctrl.tcs < 0 ? Red : Green, GFUI_ALIGN_HL, "TCS");
+    text(x + 218, y, 19, Yellow, GFUI_ALIGN_HL, "%s", Modes[mode >= 0 && mode < 4 ? mode : 0]);
     text(x + 390, y, 19, Grey, GFUI_ALIGN_HR, "%.0f i/s", fps);
 
     y -= 36;
@@ -497,7 +470,10 @@ void RmTelemetryDraw(tSituation *s)
 
     soundState(&level, &volume);
     text(x + 146, ly, 19, Grey, GFUI_ALIGN_HL, "Son");
-    if (level > 0.0f)
+    if (level > 0.0f && systemVolume >= 0.0f)
+        text(x + 390, ly, 19, systemVolume < 0.5f ? Red : White, GFUI_ALIGN_HR, "%.0f dB  Windows %.0f %%",
+             20.0f * log10f(level), systemVolume * 100.0f);
+    else if (level > 0.0f)
         text(x + 390, ly, 19, White, GFUI_ALIGN_HR, "%.0f dB (volume %.0f %%)", 20.0f * log10f(level), volume);
     else
         text(x + 390, ly, 19, volume > 5.0f && level < 0.0f ? White : Red, GFUI_ALIGN_HR, "volume %.0f %%", volume);
@@ -536,6 +512,76 @@ void RmTelemetryDraw(tSituation *s)
 
     for (int i = 0; i < 9; i++, y -= 20)
         text(x, y, 19, Grey, GFUI_ALIGN_HL, "%s", Rows[i]);
+}
+
+void RmTelemetryDraw(tSituation *s)
+{
+    const double now = GfTimeClock();
+
+    if (now > lastFrame)
+        fps += ((float)(1.0 / (now - lastFrame)) - fps) * 0.05f;
+    lastFrame = now;
+
+    const tCarElt *car = s ? playerCar(s) : NULL;
+
+    if (now - lastVolume > 1.0 && LegacyMenu::self().soundEngine())
+    {
+        lastVolume = now;
+        systemVolume = LegacyMenu::self().soundEngine()->getSystemVolume();
+        if (!volumeTold && s && s->currentTime > 0.0)
+        {
+            volumeTold = true;
+            GfLogInfo("Volume of the game in the mixer of the system: %.2f\n", systemVolume);
+            if (systemVolume >= 0.0f && systemVolume < 0.5f)
+            {
+                char msg[160];
+
+                snprintf(msg, sizeof(msg), "Windows baisse le son du jeu à %.0f %% : Ctrl + flèche haut pour le remonter",
+                         systemVolume * 100.0f);
+                GfuiNotice(msg);
+            }
+        }
+    }
+
+    const char *notice = GfuiCurrentNotice();
+
+    if ((!shown && !notice) || !car)
+        return;
+
+    int sw, sh, vw, vh;
+
+    GfScrGetSize(&sw, &sh, &vw, &vh);
+    if (vh <= 0)
+        return;
+
+    const float W = 900.0f * vw / vh;
+
+    glPushAttrib(GL_ALL_ATTRIB_BITS);
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0, W, 0, 900, -1, 1);
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_LIGHTING);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_FOG);
+    glDisable(GL_ALPHA_TEST);
+    glDisable(GL_TEXTURE_2D);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    if (shown)
+        drawPanel(s, car, W);
+    if (notice)
+    {
+        const float w = GfuiTextWidth(notice, 30) + 40;
+
+        box((W - w) / 2, 640, w, 48, Black, 0.8f);
+        text(W / 2, 649, 30, White, GFUI_ALIGN_HC, "%s", notice);
+    }
 
     glMatrixMode(GL_PROJECTION);
     glPopMatrix();

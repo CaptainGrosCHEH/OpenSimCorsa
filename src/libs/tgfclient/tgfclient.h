@@ -513,9 +513,17 @@ TGFCLIENT_API void GfuiDrawString(const char* text, float* fgColor, int font,
 TGFCLIENT_API float GfuiTextWidth(const char *text, float height);
 TGFCLIENT_API void GfuiText(const char *text, const float *color, float x, float y, float height, int hAlign = GFUI_ALIGN_HL);
 
-/* On-screen telemetry: requested by the keyboard or a button of the wheel */
-TGFCLIENT_API void GfuiTelemetryToggle();
-TGFCLIENT_API bool GfuiTelemetryToggled(); // true once after each request
+/* Requests made with the keyboard or a button of the wheel, for another part of the game */
+#define GFUI_REQ_TELEMETRY 0
+#define GFUI_REQ_ABS 1
+#define GFUI_REQ_TCS 2
+#define GFUI_REQ_NB 3
+TGFCLIENT_API void GfuiRequest(int what);
+TGFCLIENT_API bool GfuiRequested(int what); // true once after each request
+
+/* Short message shown for a few seconds on the race screen (UTF-8) */
+TGFCLIENT_API void GfuiNotice(const char *text);
+TGFCLIENT_API const char *GfuiCurrentNotice(); // NULL if none
 
 /* Labels */
 TGFCLIENT_API int GfuiLabelCreate(void* scr, const char* text,

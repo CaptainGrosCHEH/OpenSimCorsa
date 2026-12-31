@@ -101,6 +101,8 @@ if w:
     # On-screen telemetry
     key(0x49, 0x17)
     time.sleep(12)
+    # Traction control off
+    key(0x54, 0x14)
     shot('3-course-lancee')
     # Leave by the menu, as a player does
     key(0x1B, 0x01)

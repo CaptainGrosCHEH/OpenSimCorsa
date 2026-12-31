@@ -47,8 +47,8 @@ static const Command Commands[] =
     // The assistant stops here : the others are set one by one.
     { Button, "Marche arrière", "Appuie sur le bouton voulu.", HM_ATT_GEAR_R, 0, 0, 0 },
     { Button, "Point mort", "Appuie sur le bouton voulu.", HM_ATT_GEAR_N, 0, 0, 0 },
-    { Button, "ABS", "Appuie sur le bouton voulu.", HM_ATT_ABS_CMD, 0, 0, 0 },
-    { Button, "Antipatinage", "Appuie sur le bouton voulu.", HM_ATT_ASR_CMD, 0, 0, 0 },
+    { Button, "ABS : marche / arrêt (touche A)", "Appuie sur le bouton voulu.", HM_ATT_ABS_CMD, 0, 0, 0 },
+    { Button, "TCS : marche / arrêt (touche T)", "Appuie sur le bouton voulu.", HM_ATT_ASR_CMD, 0, 0, 0 },
     { Button, "Limiteur des stands", "Appuie sur le bouton voulu.", HM_ATT_SPDLIM_CMD, 0, 0, 0 },
     { Button, "Télémétrie (touche I)", "Appuie sur le bouton voulu.", HM_ATT_TELEMETRY_CMD, 0, 0, 0 },
     { Button, "Phares", "Appuie sur le bouton voulu.", HM_ATT_LIGHT1_CMD, 0, 0, 0 },
@@ -455,7 +455,7 @@ void wheelSection()
         const Command &c = Commands[i];
         if (i == NbGuided)
         {
-            if (!ImGui::TreeNodeEx("Autres boutons", ImGuiTreeNodeFlags_NoTreePushOnOpen))
+            if (!ImGui::TreeNodeEx("Autres boutons", ImGuiTreeNodeFlags_NoTreePushOnOpen | ImGuiTreeNodeFlags_DefaultOpen))
                 break;
         }
 

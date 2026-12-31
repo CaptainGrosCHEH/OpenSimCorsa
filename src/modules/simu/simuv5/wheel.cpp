@@ -608,6 +608,55 @@ void SimWheelUpdateRide(tCar *car, int index)
 // ABS: regulate the brake torque of each wheel around the slip of maximum grip.
 // In a corner, part of the slip is used by the side force, and the wheel is
 // braked less, so that the car can still be steered.
+static bool driven(const tCar *car, int index)
+{
+    const int type = car->transmission.type;
+
+    return type == TRANS_4WD || (type == TRANS_RWD ? index >= 2 : index < 2);
+}
+
+// Traction control of the player: it holds the driven wheels around the slip that
+// gives the most grip, and leaves less of it when they already hold the car sideways.
+static void SimWheelUpdateTcs(tCar *car, int index, tdble sx, tdble sy)
+{
+    static const tdble ReleaseTime = 0.05f; // s, for a slip twice the target
+    static const tdble ApplyTime = 0.25f;   // s
+
+    if (car->ctrl->tcs <= 0)
+    {
+        car->tcsFactor = 1.0f;
+        car->tcsExcess = -1.0f;
+        return;
+    }
+
+    const tWheel *wheel = &(car->wheel[index]);
+
+    if (driven(car, index) && wheel->forces.z > 0.0f)
+    {
+        const int kind = wheel->trkPos.seg->surface->kind;
+        // Wheels dig their way through loose ground.
+        const tdble loose = kind == TR_KIND_ASPHALT || kind == TR_KIND_KERB || kind == TR_KIND_ICE ? 1.0f : 2.5f;
+        const tdble side = MIN(0.95f, (tdble)fabs(sy) / (wheel->slipOpt * loose));
+        const tdble target = 0.80f * loose * wheel->slipOpt / 1.25f * MAX(0.35f, (tdble)sqrt(1.0f - side * side));
+
+        // sx is relative to the speed of the car: without this, no start is possible.
+        const tdble v = fabs(wheel->bodyVel.x);
+        const tdble slip = (car->transmission.gearbox.gear < 0 ? sx : -sx) * MIN(1.0f, v / 4.0f);
+
+        car->tcsExcess = MAX(car->tcsExcess, (slip - target) / target);
+    }
+
+    if (index == 3)
+    {
+        if (car->tcsExcess > 0.0f)
+            car->tcsFactor -= MIN(3.0f, car->tcsExcess) * SimDeltaTime / ReleaseTime;
+        else
+            car->tcsFactor += MIN(1.0f, -2.0f * car->tcsExcess) * SimDeltaTime / ApplyTime;
+        car->tcsFactor = MAX(0.08f, MIN(1.0f, car->tcsFactor));
+        car->tcsExcess = -1.0f;
+    }
+}
+
 static void SimWheelUpdateAbs(tCar *car, int index, tdble sx, tdble sy, tdble v)
 {
     static const tdble ReleaseTime = 0.015f; // s, for a slip twice the target
@@ -935,8 +984,10 @@ void SimWheelUpdateForce(tCar *car, int index)
         SimWheelUpdateTire(car, index);
     }
 
+    SimWheelUpdateTcs(car, index, sx, sy);
+
     // Option TCL ...
-    if (car->features & FEAT_TCLINSIMU)
+    if ((car->features & FEAT_TCLINSIMU) && car->ctrl->tcs == 0)
     {
         //tdble TCL_SlipScale = 1.00f;	// Make it be a parameter later
         //tdble TCL_AccelScale = 0.9f;	// Make it be a parameter later
@@ -994,9 +1045,7 @@ void SimWheelUpdateRotation(tCar *car)
 
         // This cancels the slip of the wheel, hence any force: not for the wheels that
         // the engine holds back, or it does not slow the car down at all.
-        const int transmission = car->transmission.type;
-        const bool driven = transmission == TRANS_4WD || (transmission == TRANS_RWD ? i >= 2 : i < 2);
-        const bool held = driven && car->transmission.gearbox.gear != 0
+        const bool held = driven(car, i) && car->transmission.gearbox.gear != 0
             && car->transmission.clutch.transferValue > 0.05f && fabs(wheel->bodyVel.x) > 2.0f;
 
         if ( (car->features & FEAT_SLOWGRIP) && (wheel->brake.Tq <= 1.0) && (car->ctrl->accelCmd * car->transmission.clutch.transferValue < 0.05) && !held )

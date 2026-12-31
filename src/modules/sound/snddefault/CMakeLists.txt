@@ -73,6 +73,10 @@ ADD_SDLIB_LIBRARY(snddefault portability tgf tgfclient robottools)
 
 ADD_OPENAL_LIBRARY(snddefault)
 
+IF(WIN32)
+    TARGET_LINK_LIBRARIES(snddefault ole32 uuid)
+ENDIF(WIN32)
+
 IF(OPENGL_FOUND)
     TARGET_LINK_LIBRARIES(snddefault ${OPENGL_LIBRARY})
 ENDIF(OPENGL_FOUND)
