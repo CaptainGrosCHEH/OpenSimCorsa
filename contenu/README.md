@@ -23,9 +23,15 @@ organisé de la même façon.
 - `outils/voitures.py` : fabrique, à partir de la Cavallo 360 d'origine, sa version réglable au
   garage et la variante GT2.
 - `outils/peinture.py` : dessine la peinture de la variante GT2.
+- `outils/boxer.py` : fabrique le modèle 3D, les peintures et le tableau de bord de la Boxer RS, à partir
+  de `outils/boxer/` (la Boxer 96 RSR de Speed Dreams). Sa physique est dans `voitures.py`.
+- `outils/apercu.py <voiture> [peinture ...]` : dessine les images d'aperçu du launcher.
 
-Les réglages de `voitures.py` réécrivent les `.xml` de la Cavallo 360 et de la GT2 : changer le
-script, pas ces deux fichiers.
+Les réglages de `voitures.py` réécrivent les `.xml` de la Cavallo 360, de la GT2 et de la Boxer RS :
+changer le script, pas ces fichiers.
+
+Pièges : une image nommée `<voiture>-<mot>.png` est prise pour une peinture ; et les limites de la
+catégorie (`min`, `max`) l'emportent sur le fichier de la voiture, chercher `insertParamMerge` dans le journal.
 
 ## Ajouter une voiture
 

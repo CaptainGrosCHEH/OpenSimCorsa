@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate, from the base Cavallo 360 :
  - the same car with ranges on its settings, so that it can be tuned in the garage ;
- - the GT2 variant, for races with several classes.
+ - the GT2 variant, for races with several classes ;
+ - the Boxer RS, a track car for the road with a flat six behind the rear axle (its model : boxer.py).
 Usage, from the root of the repository : python3 contenu/outils/voitures.py"""
 import re
 
@@ -119,3 +120,110 @@ for w in WHEELS:
         gt.scale(s, d, 1.6)
 ranges(gt, (60, 260), 160, 24, (60, 110))
 write(gt, 'contenu/variantes/gt2-cavallo-360/gt2-cavallo-360.xml')
+
+
+# Boxer RS. Aims at the published figures of a modern car of this kind : 1450 kg, 525 hp at 8500 rpm,
+# 465 N.m at 6300 rpm, 7 gears, 0 to 100 km/h in 3.2 s, 0 to 200 in 10.6 s, 296 km/h, 860 kg of downforce at 285 km/h.
+def section(text, name, new, indent='\t'):
+    """Replace a whole section, given by its name and its indentation."""
+    pattern = r'\n%s<section name="%s">.*?\n%s</section>' % (indent, name, indent)
+    text, n = re.subn(pattern, lambda m: '\n' + new, text, flags=re.S)
+    assert n == 1, (name, n)
+    return text
+
+
+def points(curve):
+    out = ['\t\t<section name="data points">']
+    for i, (rpm, tq) in enumerate(curve, 1):
+        out += ['\t\t\t<section name="%d">' % i, '\t\t\t\t<attnum name="rpm" unit="rpm" val="%d"/>' % rpm,
+                '\t\t\t\t<attnum name="Tq" unit="N.m" val="%.1f"/>' % tq, '\t\t\t</section>']
+    return '\n'.join(out + ['\t\t</section>'])
+
+
+def lights(places):
+    out = ['\t\t<section name="Light">']
+    for i, (kind, x, y, z, size) in enumerate([(k, x, s * y, z, l) for k, x, y, z, l in places for s in (1, -1)], 1):
+        out += ['\t\t\t<section name="%d">' % i, '\t\t\t\t<attstr name="type" val="%s"/>' % kind]
+        out += ['\t\t\t\t<attnum name="%s" val="%s"/>' % v for v in (('xpos', x), ('ypos', y), ('zpos', z), ('size', size))]
+        out.append('\t\t\t</section>')
+    return '\n'.join(out + ['\t\t</section>'])
+
+
+text = base.replace('sc-cavallo-360', 'sc-boxer-rs').replace('name="Cavallo 360"', 'name="Boxer RS"')
+text = section(text, 'data points', points([
+    (0, 200), (1000, 270), (2000, 335), (3000, 385), (4000, 405), (5000, 435), (6300, 465), (7500, 452), (8500, 434),
+    (9000, 405), (9500, 250)]), '\t\t')
+text = section(text, 'Light', lights([
+    ('head1', 1.82, 0.63, 0.60, 0.25), ('head2', 1.96, 0.52, 0.53, 0.18), ('rear', -2.17, 0.60, 0.59, 0.18),
+    ('brake', -2.17, 0.66, 0.59, 0.20), ('brake', -1.66, 0.06, 0.87, 0.06)]), '\t\t')
+sixth = re.search(r'\n\t\t\t<section name="6">\s*<attnum name="ratio" val="0.85"/>.*?</section>', text, re.S)[0]
+text = text.replace(sixth, sixth + sixth.replace('name="6"', 'name="7"'))
+# Place of the driver, of the steering wheel and of the needle in this cabin
+a, b = text.index('<section name="Steer Wheel">'), text.index('<section name="Light">')
+cabin = text[a:b].replace('name="xpos" val="0.20"', 'name="xpos" val="0.14"') \
+    .replace('name="ypos" val="0.37"', 'name="ypos" val="0.2924"').replace('name="zpos" val="0.13"', 'name="zpos" val="0.155"')
+text = text[:a] + cabin + text[b:]
+text = re.sub(r'\s*<section name="Speedometer Needle">.*?</section>', '', text, flags=re.S)
+
+rs = Car(text)
+rs.set('Bonnet', 'xpos', 0.95)
+rs.set('Bonnet', 'zpos', 1.05)
+rs.set('Driver', 'xpos', -0.02)
+rs.set('Driver', 'ypos', 0.2924)
+rs.set('Driver', 'zpos', 0.90)
+rs.set('Graphic Objects/Steer Wheel', 'xpos', 0.70)
+rs.set('Graphic Objects/Steer Wheel', 'zpos', 0.575)
+rs.set('Graphic Objects/Tachometer Needle', 'xpos', 0.447)
+rs.set('Graphic Objects/Tachometer Needle', 'ypos', 0.2924)
+rs.set('Graphic Objects/Tachometer Needle', 'zpos', 0.7275)
+rs.set('Sound', 'engine model', 'Air-cooled Flat-six')
+rs.set('Sound', 'engine sample', 'boxer.wav')
+rs.set('Car', 'category', 'Supercars-RS')
+for k, v in (('body length', 4.58), ('overall length', 4.58), ('body width', 1.92), ('overall width', 1.98), ('body height', 1.32),
+             ('mass', 1490), ('GC height', 0.44), ('front-rear weight repartition', 0.39), ('mass repartition coefficient', 0.85),
+             ('fuel tank', 64)):
+    rs.set('Car', k, v)
+rs._attr('Car', 'initial fuel', lambda l: '\t\t<attnum name="initial fuel" unit="l" min="1.0" max="64.0" val="64.0"/>')
+for i, y in ((1, -0.12), (2, 0.12)):
+    rs.set('Exhaust/%d' % i, 'xpos', -2.28)
+    rs.set('Exhaust/%d' % i, 'ypos', y)
+    rs.set('Exhaust/%d' % i, 'zpos', 0.20)
+rs.set('Aerodynamics', 'Cx', 0.405)
+rs.set('Aerodynamics', 'front area', 2.15)
+rs.set('Aerodynamics', 'front Clift', 0.25)
+rs.set('Aerodynamics', 'rear Clift', 0.50)
+for k, v in (('capacity', 4.0), ('cylinders', 6), ('shape', 'h'), ('position', 'rear'), ('inertia', 0.10),
+             ('revs maxi', 9500), ('revs limiter', 9000)):
+    rs.set('Engine', k, v)
+rs.set('Clutch', 'inertia', 0.10)
+rs.set('Gearbox', 'shift time', 0.1)
+for i, r in enumerate((3.75, 2.38, 1.72, 1.34, 1.11, 0.96, 0.84), 1):
+    rs.set('Gearbox/gears/%d' % i, 'ratio', r)
+rs.set('Rear Differential', 'ratio', 4.10)
+rs.set('Rear Differential', 'locking input torque', 50)
+rs.set('Steer', 'steer lock', 34)
+rs.set('Steer', 'steering wheel rotation', 900)
+rs.set('Brake System', 'max pressure', 17000)
+rs.set('Brake System', 'front-rear brake repartition', 0.52)
+rs.set('Front Axle', 'xpos', 1.249)
+rs.set('Rear Axle', 'xpos', -1.207)
+rs.set('Front Anti-Roll Bar', 'spring', 45)
+rs.set('Rear Anti-Roll Bar', 'spring', 20)
+for w in WHEELS:
+    front = w.startswith('Front')
+    side = -1 if 'Right' in w else 1
+    s = w + ' Wheel'
+    for k, v in (('ypos', side * (0.785 if front else 0.79)), ('rim diameter', 20.0 if front else 21.0),
+                 ('tire width', 275 if front else 335), ('tire height-width ratio', 0.29 if front else 0.235),
+                 ('ride height', 90), ('camber', -2.0 if front else -1.7), ('mu', 1.15 if front else 1.24),
+                 ('stiffness', 24.0), ('operating load', 3400 if front else 4600), ('optimal temperature', 75.0), ('wear', 1.2)):
+        rs.set(s, k, v)
+    s = w + ' Suspension'
+    rs.set(s, 'spring', 85 if front else 125)
+    rs.set(s, 'suspension course', 0.13)
+    for k, v in zip(('slow bump', 'slow rebound', 'fast bump', 'fast rebound'), (3.6, 6.6, 2.3, 4.0) if front else (5.0, 9.4, 3.1, 5.6)):
+        rs.set(s, k, v)
+    rs.set(w + ' Brake', 'disk diameter', 408 if front else 390)
+ranges(rs, (40, 220), 120, 20, (65, 120))
+rs.range('Gearbox/gears/7', 'ratio', 0.55, 1.15)
+write(rs, 'contenu/cars/models/sc-boxer-rs/sc-boxer-rs.xml')
