@@ -1,6 +1,6 @@
 name: Essai sur Windows
 
-# Essaie sur une vraie machine Windows le jeu compile, depose (jeu.tar.xz) dans la branche
+# Essaie sur une vraie machine Windows le jeu compile, depose (jeu.tar.xz.aa, .ab) dans la branche
 # temporaire "essai-binaires". Captures et journaux : branche temporaire "essai-resultat".
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           git clone -q --depth 1 -b essai-binaires "https://github.com/$GITHUB_REPOSITORY" bin-essai
-          mkdir "essai win" && tar xJf bin-essai/jeu.tar.xz -C "essai win"
+          mkdir "essai win" && cat bin-essai/jeu.tar.xz.* | tar xJf - -C "essai win"
           gh release download -R pal1000/mesa-dist-win -p '*release-msvc.7z' -O mesa.7z
           7z x -y -omesa mesa.7z > /dev/null
           ls mesa mesa/x86
