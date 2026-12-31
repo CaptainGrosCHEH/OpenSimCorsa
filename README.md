@@ -18,6 +18,8 @@ commit `a365c27` du 26 décembre 2026. Instructions de compilation :
   sèche, les adversaires changent de pneus.
 - **Rallye** : spéciales chronométrées avec départ et arrivée séparés, sans copilote.
 - **Contenu ajouté** : import d'un dossier ou d'un .zip depuis le launcher.
+- **Volant** : assistant dans le launcher ; chaque appareil est reconnu par son nom, quel que
+  soit l'ordre donné par Windows. La souris ne pilote pas.
 - **Retour de force** : calcul à 500 Hz, envoi au volant par un thread dédié, effets de
   sous-virage, de bosses, de blocage des roues et de résistance à l'arrêt, profils par
   type de volant.

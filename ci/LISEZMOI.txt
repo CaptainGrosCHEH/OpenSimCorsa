@@ -10,10 +10,12 @@ Le launcher prepare la course, puis PILOTER lance le jeu. A la fin de la course,
 ou si tu abandonnes, tu reviens au launcher.
 "Menus du jeu" ouvre les anciens menus, qui restent complets.
 
-TU VIENS DE L'ANCIENNE VERSION
-Cette version a son propre dossier de reglages. Pour retrouver ton volant :
-page PILOTAGE, "Reprendre les reglages de volant de l'ancienne version".
-Verifie ensuite les pedales et la force avant de rouler.
+REGLER LE VOLANT
+Page PILOTAGE, "Regler mon volant et mes pedales". Mets le volant droit, relache
+tout, puis bouge chaque commande quand elle est demandee. Tout est enregistre
+seul. Les barres doivent suivre tes mouvements : sinon, "Changer" ou "Inverser".
+Chaque appareil est reconnu par son nom, meme si Windows en change l'ordre.
+La souris ne pilote jamais la voiture.
 
 LE LAUNCHER
 COURSE       partie rapide, week-end (essais, qualifications, course), essais
@@ -45,7 +47,7 @@ D'autres se telechargent depuis les menus du jeu.
 PREMIER ESSAI AVEC UN VOLANT
 1. Dans le pilote du volant, regle la force au minimum et garde les mains hors
    des rayons.
-2. Dans le jeu, choisis ton volant dans les controles du joueur.
+2. Regle le volant dans le launcher (voir plus haut).
 3. En course : Echap, puis "Ajuster retour haptique".
    - Le volant part dans le mauvais sens : coche "Inverser le sens".
    - Il oscille : augmente l'amortissement (20, puis 30).
@@ -72,11 +74,6 @@ SONS
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
 craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
 
-PEDALES INVERSEES
-Dans les controles, en bas a droite, chaque pedale affiche son enfoncement.
-Elle doit etre a 0 % relachee et monter a 100 % en appuyant. Sinon, clique sur
-la valeur pour l'inverser, puis valide.
-
 ROTATION DU VOLANT
 Le volant tourne du meme angle que celui de la voiture (972 degres pour la
 Cavallo 360), sans rien regler d'une voiture a l'autre. Il faut seulement que
@@ -93,3 +90,4 @@ REGLAGES DU JEU
 Ils sont en general dans Documents\OpenSimCorsa.settings (Linux : ~/.opensimcorsa),
 avec les resultats, les profils et le contenu ajoute. En cas de souci au
 demarrage, renomme ce dossier : le jeu en recreera un neuf.
+Le fichier journal.txt y raconte la derniere partie : utile pour signaler un souci.
