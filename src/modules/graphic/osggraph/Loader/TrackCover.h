@@ -17,6 +17,7 @@
 #include <string>
 #include <vector>
 #include <osg/Image>
+#include <osg/Texture2D>
 #include <track.h>
 
 class TrackCover
@@ -34,6 +35,8 @@ public:
 
     // Follow the wetness of the ground. To be called at each frame.
     static void update(float wetness);
+    // Tell that a texture shows an image, which is ignored if it is not some ground.
+    static void use(const osg::Image *image, osg::Texture2D *texture);
 
 private:
     static int state;
@@ -43,6 +46,7 @@ private:
     struct Ground
     {
         osg::ref_ptr<osg::Image> image;
+        std::vector<osg::observer_ptr<osg::Texture2D> > textures;
         std::vector<unsigned char> dry;
         int channels;
         bool road;

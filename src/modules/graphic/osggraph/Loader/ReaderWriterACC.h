@@ -256,6 +256,10 @@ public:
 
         mTexture2DRepeat->setImage(mImage.get());
         mTexture2DClamp->setImage(mImage.get());
+
+        // Wet ground is repainted during the race.
+        TrackCover::use(mImage.get(), mTexture2DRepeat.get());
+        TrackCover::use(mImage.get(), mTexture2DClamp.get());
         mTranslucent = mImage->isImageTranslucent();
 
         if (bBlockTransparent)

@@ -76,6 +76,21 @@ void TrackCover::paint(const Ground &g, float wet)
     }
 
     g.image->dirty();
+
+    // The textures forget their image once it is in the graphics card.
+    for (size_t i = 0; i < g.textures.size(); i++)
+    {
+        osg::ref_ptr<osg::Texture2D> texture;
+        if (g.textures[i].lock(texture))
+            texture->setImage(g.image.get());
+    }
+}
+
+void TrackCover::use(const osg::Image *image, osg::Texture2D *texture)
+{
+    for (size_t i = 0; i < grounds.size(); i++)
+        if (grounds[i].image.get() == image)
+            grounds[i].textures.push_back(texture);
 }
 
 void TrackCover::update(float now)

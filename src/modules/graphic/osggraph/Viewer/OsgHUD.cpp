@@ -1358,6 +1358,12 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
             const size_t dash = cat.rfind('-');
             if (dash != std::string::npos && dash + 1 < cat.size())
                 cat = cat.substr(dash + 1);
+            else if (cat.size() > 3)
+            {
+                cat = cat.substr(0, 3);
+                for (char &c : cat)
+                    c = toupper(c);
+            }
             shown = std::string("P") + std::to_string((*car)->_classPos) + " " + cat.substr(0, 4)
                 + "  " + (*car)->_sname;
         }
