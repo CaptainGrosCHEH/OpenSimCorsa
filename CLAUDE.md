@@ -66,7 +66,7 @@ Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` su
 - Sous Windows, ne pas nommer une variable `near` ou `far`.
 - Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
   réglages dépendent de la physique : après un changement de physique ou une nouvelle voiture, faire
-  `outils/course-ia.sh` et vérifier qu'ils finissent sans dégâts. Référence sur Jarama avec la
+  `outils/course-ia.sh` et vérifier qu'ils finissent sans dégâts. Référence sur Jarama (`laps=3`) avec la
   Cavallo 360 : axiom 2 min 01,6 ; simplix 2 min 07,5.
 - Joueur : la touche I affiche la télémétrie et l'enregistre dans
   `Documents\OpenSimCorsa.settings\telemetrie\*.csv`. Lui demander ce fichier avec une vidéo ;

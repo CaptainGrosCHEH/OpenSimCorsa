@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Change les reglages du launcher pour les essais.
 Usage : reglages.py <dossier de reglages> [--volant] [nom=valeur ...]"""
+import os
 import re
+import shutil
 import sys
 
 root = sys.argv[1]
 path = root + '/config/launcher.xml'
+if not os.path.exists(path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'launcher.xml'), path)
 text = open(path, encoding='utf-8').read()
 
 for arg in sys.argv[2:]:
@@ -29,6 +34,10 @@ if '--volant' in sys.argv:
         'up shift': 'BTN5-1', 'down shift': 'BTN6-1',
     }
     path = root + '/drivers/human/preferences.xml'
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 '../speed-dreams-data/data/drivers/human/preferences.xml'), path)
     text = open(path, encoding='utf-8').read()
     start = text.index('<section name="1">', text.index('<section name="Drivers">')) + len('<section name="1">')
     end = text.index('</section>', start)

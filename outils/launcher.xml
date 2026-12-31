@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE params SYSTEM "params.dtd">
+
+
+<params name="OpenSimCorsa race">
+  <section name="Race">
+    <attnum name="mode" val="0"/>
+    <attstr name="track" val="jarama"/>
+    <attstr name="car" val="sc-cavallo-360"/>
+  </section>
+
+  <section name="Length">
+    <attnum name="practice" val="1"/>
+    <attnum name="practice minutes" val="3"/>
+    <attnum name="qualif" val="1"/>
+    <attnum name="qualif minutes" val="3"/>
+    <attnum name="timed" val="0"/>
+    <attnum name="laps" val="3"/>
+    <attnum name="minutes" val="10"/>
+  </section>
+
+  <section name="Conditions">
+    <attnum name="time" val="3"/>
+    <attnum name="clouds" val="5"/>
+    <attnum name="rain" val="0"/>
+    <attnum name="state" val="0"/>
+    <attnum name="season" val="1"/>
+    <attnum name="scenario" val="0"/>
+    <attnum name="change at" val="0"/>
+    <attnum name="real weather" val="0"/>
+  </section>
+
+  <section name="Opponents">
+    <attnum name="number" val="2"/>
+    <attnum name="level" val="95"/>
+    <attnum name="spread" val="2"/>
+    <attnum name="aggression" val="50"/>
+    <attnum name="grid" val="0"/>
+    <attstr name="robots" val="simplix;axiom;dandroid;shadow;usr"/>
+    <attstr name="classes" val="Supercars=50;"/>
+  </section>
+
+  <section name="Rules">
+    <attnum name="damage" val="100"/>
+    <attnum name="fuel" val="100"/>
+    <attnum name="tyres" val="100"/>
+    <attnum name="cut penalty" val="1"/>
+    <attnum name="cut invalid" val="1"/>
+    <attnum name="wall invalid" val="1"/>
+  </section>
+
+  <section name="Rally">
+    <attnum name="start" val="4"/>
+    <attnum name="length" val="6"/>
+    <attnum name="interval" val="10"/>
+  </section>
+
+  <section name="Network">
+    <attnum name="host" val="1"/>
+    <attstr name="address" val="127.0.0.1"/>
+    <attnum name="port" val="28500"/>
+  </section>
+
+</params>
