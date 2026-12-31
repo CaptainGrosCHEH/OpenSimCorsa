@@ -1,6 +1,8 @@
+diff --git a/src/modules/sound/snddefault/CarSoundData.cpp b/src/modules/sound/snddefault/CarSoundData.cpp
+index f1af4a7c..564fad37 100644
 --- a/src/modules/sound/snddefault/CarSoundData.cpp
 +++ b/src/modules/sound/snddefault/CarSoundData.cpp
-@@ -76,6 +76,7 @@
+@@ -81,6 +81,7 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
      attenuation = 0.0f;
      cameraDistance = 0.0f;
      synthGear = 0;
@@ -8,7 +10,7 @@
      base_frequency = 0.0f;
  }
  
-@@ -232,11 +233,15 @@
+@@ -238,11 +239,15 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
      synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN));
      synth.rpm = car->_enginerpm * 60.0f / (2.0f * (float)PI);
      synth.gas = car->ctrl.accelCmd;
@@ -24,19 +26,23 @@
          synthGear = car->_gear;
          synth.gearChanges++;
      }
+diff --git a/src/modules/sound/snddefault/CarSoundData.h b/src/modules/sound/snddefault/CarSoundData.h
+index c272b672..5c4d8bb7 100644
 --- a/src/modules/sound/snddefault/CarSoundData.h
 +++ b/src/modules/sound/snddefault/CarSoundData.h
-@@ -72,6 +72,7 @@
+@@ -74,6 +74,7 @@ public:
  	QSoundChar skid_metal;
  	int prev_gear;
  	int synthGear;
 +	float synthFoot;  // throttle, held for a moment
  
- 	bool gear_changing;
- 	bool bottom_crash;
+ 	int backfires;       ///< flames already heard
+ 	float backfire_pop;  ///< strength of the flame to be heard now, or 0
+diff --git a/src/modules/sound/snddefault/EngineSynth.cpp b/src/modules/sound/snddefault/EngineSynth.cpp
+index 66c20304..abebbf9b 100644
 --- a/src/modules/sound/snddefault/EngineSynth.cpp
 +++ b/src/modules/sound/snddefault/EngineSynth.cpp
-@@ -53,11 +53,12 @@
+@@ -53,11 +53,12 @@ namespace fo {
  
  static const int Frames = 480;       // per buffer: 10 ms
  static const int NbBuffers = 6;
@@ -50,7 +56,7 @@
  {
      pos[0] = pos[1] = pos[2] = 0.0f;
  }
-@@ -74,12 +75,14 @@
+@@ -74,13 +75,15 @@ struct Voice
      int car;          // -1: none
      float fade;
      int gearChanges;
@@ -59,14 +65,15 @@
      bool stereo;
      double wind[4];
      double windGain;
+     double boost;     // extra level of an engine that coasts
      uint32_t seed;
  
 -    Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), stereo(false),
 +    Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), upShifts(0), cut(0), stereo(false),
-         windGain(0.0), seed(12345)
+         windGain(0.0), boost(0.0), seed(12345)
      {
          std::fill(wind, wind + 4, 0.0);
-@@ -128,10 +131,38 @@
+@@ -129,10 +132,38 @@ struct EngineSynth::Private
      bool fill(Voice &v, const Wanted &w, bool silent, ALuint buffer);
  };
  
@@ -106,7 +113,7 @@
      std::string name = GfParmGetStr(handle, "Sound", "engine model", "");
      const float redline = GfParmGetNum(handle, SECT_ENGINE, PRM_REVSLIM, NULL, 800.0f) * 60.0f / (2.0f * (float)PI);
      const float idle = GfParmGetNum(handle, SECT_ENGINE, PRM_TICKOVER, NULL, 100.0f) * 60.0f / (2.0f * (float)PI);
-@@ -328,6 +359,8 @@
+@@ -329,6 +360,8 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
              v.car = w.car;
              v.stereo = w.stereo;
              v.gearChanges = w.in.gearChanges;
@@ -115,7 +122,7 @@
          }
      }
  
-@@ -343,7 +376,20 @@
+@@ -344,7 +377,20 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
          // An engine that idles is fed a little: with the throttle shut, it died away.
          const float idle = std::max(0.0f, std::min(1.0f, (1500.0f - w.in.rpm) / 400.0f)) * 0.08f;
  
@@ -137,9 +144,11 @@
  
          if (v.gearChanges != w.in.gearChanges)
          {
+diff --git a/src/modules/sound/snddefault/EngineSynth.h b/src/modules/sound/snddefault/EngineSynth.h
+index 960c4ad6..c617ab84 100644
 --- a/src/modules/sound/snddefault/EngineSynth.h
 +++ b/src/modules/sound/snddefault/EngineSynth.h
-@@ -33,6 +33,7 @@
+@@ -33,6 +33,7 @@ struct SynthInput
      bool on;         // false: engine off, or car out of the race
      bool limiter;    // ignition cut by the rev limiter
      int gearChanges; // counter

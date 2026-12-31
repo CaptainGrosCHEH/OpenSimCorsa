@@ -19,9 +19,10 @@ La discussion « contenu » n'a rien changé dans `src/`.
 
 ## 2. Rétrogradage demandé un peu trop tôt
 
-- **Vu** : « Trop vite pour rétrograder » au moins 6 fois en 2 tours, souvent à quelques km/h près.
+- **Vu** : la palette est refusée au moins 6 fois en 2 tours, souvent à quelques km/h près. Le message est enlevé depuis
+  a2e4ec7c : le refus n'a maintenant plus aucun signe pour le joueur.
 - **Où** : `downshiftAllowed()`, `rthumandriver.cpp`.
-- **Demande** : garder la demande 0,5 s et passer le rapport dès que c'est permis. Le message ne s'affiche que si le délai est écoulé.
+- **Demande** : garder la demande 0,5 s et passer le rapport dès que c'est permis. Au-delà, l'oublier.
 
 ## 3. Le vernis de carrosserie est appliqué à l'habitacle
 
@@ -33,13 +34,9 @@ La discussion « contenu » n'a rien changé dans `src/`.
   objets dont le nom commence par `HABITACLE`, `DASH`, `INTRUBBER` ou `INTUPPER`. Les matériaux de la Boxer RS sont déjà
   justes : « tissu » (aucun reflet) et « satin » (0,22, 40).
 
-## 4. Son de la vue capot
+## 4. Son de la vue capot : fait (a2e4ec7c)
 
-- **Vu** : la vue capot a le son de la vue extérieure (mêmes fréquences dans la vidéo), au même niveau.
-- **Où** : `EngineSynth.cpp`, `v.studio->mic` : `Bonnet` et `Outside` donnent tous deux 0. `synth.place` est juste.
-- **Demande** : un son propre au capot, selon la place du moteur (`Engine`, `position` : `front`, `mid`, `rear`...).
-  Moteur arrière : échappement plus faible (environ -5 dB) et moins d'aigus, vent plus fort qu'à l'extérieur, bruit de
-  roulement. Moteur avant : admission et mécanique au premier plan. Garder des niveaux différents entre les vues.
+Rien d'autre à faire.
 
 ## 5. Retour de force en virage rapide
 
@@ -81,15 +78,20 @@ x 0.191, y 0, z 1.062, taille 0.216 x 0.052.
 
 ## 7. Son du moteur et claquement au passage des rapports
 
-`git apply contenu/propositions/son-boxer-rs.patch` (`firing-order` reste
-intact). Il ajoute deux choses, essayées en jeu :
-1. le moteur `GT Flat-six 4.0` : le six à plat existant est refroidi par air, 3,6 L, coupé à 7600 tr/min ;
+`git apply contenu/propositions/son-boxer-rs.patch`, refait pour `launcher` à 9b393338. `firing-order` reste intact.
+Cette version du correctif compile, mais elle n'a pas été écoutée en jeu ; la première, sur l'ancien moteur, l'a été :
+Sébastien l'a dans son jeu actuel (« on est pas mal »). Il ajoute :
+1. le moteur `GT Flat-six 4.0` : le six à plat existant est refroidi par air, 3,6 L ;
 2. le claquement à la montée des rapports : allumage coupé 60 ms, gaz ouverts, et le mélange non brûlé explose à
    l'échappement. Pour toutes les voitures dont le moteur a `shiftTime` sous 0,1 s.
-Une fois fait, mettre `GT Flat-six 4.0` dans `contenu/outils/voitures.py` (réglage `engine model`) et relancer
-ce script. Pas avant : un nom inconnu donne le Muscle V8.
 
-Sébastien l'a essayé : « on est pas mal ». Le correctif est aussi recopié à la fin du fichier qu'il transmet.
+- **Attention, double claquement** : depuis 7f18f9dd, `SimEngineBackfire` déclenche aussi un claquement enregistré
+  (`backfire_pop`) à chaque montée. Pour ces moteurs, n'en garder qu'un : garder la flamme, et ne pas jouer
+  `backfire_pop` pendant la coupure d'allumage. Ou l'inverse, à l'oreille.
+- **Nom inconnu** : `specOf` donne `engines[0]`, le Muscle V8. Choisir plutôt selon le régime, comme quand le nom est vide.
+- **À faire avant la prochaine version pour Sébastien** : la Boxer RS qu'il installe par la page CONTENU demande
+  `GT Flat-six 4.0`, et elle passe avant celle du jeu. Sans le correctif, elle aurait le son du Muscle V8.
+- Une fois fait, le dire ici : la discussion « contenu » mettra ce nom dans `contenu/outils/voitures.py`.
 
 ## 8. Physique et outils
 
@@ -105,5 +107,3 @@ Sébastien l'a essayé : « on est pas mal ». Le correctif est aussi recopié �
   5500 tr/min et l'accélération latérale sous 0,9 g ; traînée augmentée au freinage à plus de 100 km/h.
 - **roues arrière directrices** (Boxer RS) : environ 2 degrés, à l'opposé de l'avant sous 50 km/h,
   dans le même sens au-dessus de 80 km/h.
-- `outils/preparer.sh` n'installe pas `libutf8proc-dev`. Sur une machine neuve, cmake s'arrête
-  sur « Could NOT find utf8proc ». L'ajouter à la liste des paquets.
