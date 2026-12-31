@@ -1,6 +1,7 @@
 name: Essai sur Windows
 
-# Essaie le paquet de la preversion "launcher-essai" sur une vraie machine Windows.
+# Essaie sur une vraie machine Windows le jeu compile, depose (jeu.tar.xz) dans la branche
+# temporaire "essai-binaires". Captures et journaux : branche temporaire "essai-resultat".
 on:
   push:
     branches: [launcher]
@@ -20,23 +21,24 @@ jobs:
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
-      - name: Paquet et OpenGL logiciel
+      - name: Jeu et OpenGL logiciel
         shell: bash
         run: |
-          gh release download launcher-essai -p OpenSimCorsa-Windows.zip
-          mkdir "essai win" && 7z x -y "-oessai win" OpenSimCorsa-Windows.zip > /dev/null
+          git clone -q --depth 1 -b essai-binaires "https://github.com/$GITHUB_REPOSITORY" bin-essai
+          mkdir "essai win" && tar xJf bin-essai/jeu.tar.xz -C "essai win"
           gh release download -R pal1000/mesa-dist-win -p '*release-msvc.7z' -O mesa.7z
           7z x -y -omesa mesa.7z > /dev/null
+          ls mesa mesa/x86
           cp mesa/x86/opengl32.dll mesa/x86/libgallium_wgl.dll "essai win/OpenSimCorsa/bin/"
           pip install -q pyautogui pygetwindow pillow
       - name: Essai
         shell: bash
         run: python ci/essai_windows.py "essai win/OpenSimCorsa" sortie 2>&1 | tee essai.txt; exit ${PIPESTATUS[0]}
-      - name: Captures
+      - name: Captures et journaux
         if: always()
         shell: bash
         run: |
           mkdir -p sortie; cp essai.txt sortie/ || true
-          find ~ -path '*OpenSimCorsa.settings*' -name '*.log' -exec cp {} sortie/ \; 2>/dev/null || true
-          7z a captures.zip ./sortie/* > /dev/null
-          gh release upload launcher-essai captures.zip --clobber
+          cd sortie; git init -q -b essai-resultat; git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Essai de $GITHUB_SHA"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" essai-resultat
