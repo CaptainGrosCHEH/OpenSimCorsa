@@ -64,6 +64,13 @@ def direct():
 
 direct()
 
+# No music here: SDL writes the sound to a file that only one output can open.
+for f in glob.glob(os.path.join(os.path.expanduser('~'), 'Documents', 'OpenSimCorsa.settings', 'config', 'sound.xml')):
+    xml = open(f, encoding='utf-8', newline='').read()
+    xml = re.sub(r'(name="(?:music|menusfx) state"[^>]*val=")enabled', r'\1disabled', xml)
+    open(f, 'w', encoding='utf-8', newline='').write(xml)
+    print('Musique coupee', flush=True)
+
 # From the .bat, like a player.
 subprocess.run(['cmd', '/c', os.path.join(game, 'Lancer OpenSimCorsa.bat')])
 time.sleep(25)
