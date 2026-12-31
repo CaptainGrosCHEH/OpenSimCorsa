@@ -134,6 +134,10 @@ if files:
     levels = [float(x['son_db']) for x in rows]
     print('Telemetrie :', len(rows), 'lignes, son de', min(levels), 'a', max(levels), 'dB', flush=True)
     check(max(levels) > -35, 'on entend la voiture')
+for f in glob.glob(os.path.join(game, '**', 'sdlaudio.raw'), recursive=True) + glob.glob('sdlaudio.raw'):
+    data = open(f, 'rb').read()
+    print('Son enregistre :', f, len(data), flush=True)
+    open(os.path.join(out, 'son.raw'), 'wb').write(data[-20 * 48000 * 8:])
 journal = os.path.join(out, 'journal.txt')
 check(os.path.exists(journal) and 'stereo output through SDL' in open(journal, errors='replace').read(),
       'son des voitures par SDL')

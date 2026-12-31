@@ -412,6 +412,11 @@ int SDLCALL EngineSynth::Private::run(void *data)
     fo::flushDenormals();
     SDL_SetThreadPriority(SDL_THREAD_PRIORITY_HIGH);
 
+    // For the log: load of this thread, and times when a voice ran out of sound
+    Uint32 reported = SDL_GetTicks();
+    Uint64 busy = 0;
+    int gaps = 0, reports = 0;
+
     while (!SDL_AtomicGet(&p.quit))
     {
         SDL_Delay(3);
@@ -423,6 +428,8 @@ int SDLCALL EngineSynth::Private::run(void *data)
         // Nothing new for a while: the race is stopped, or a menu is open
         const bool silent = p.muted || SDL_GetTicks() - p.lastUpdate > 400;
         SDL_UnlockMutex(p.lock);
+
+        const Uint64 start = SDL_GetPerformanceCounter();
 
         for (int i = 0; i < NbVoices; i++)
         {
@@ -465,9 +472,25 @@ int SDLCALL EngineSynth::Private::run(void *data)
 
             // (Re)start with some advance, also after an underrun
             if (state != AL_PLAYING && (queued >= NbBuffers - 2 || (queued > 0 && v.fade <= 0.0f)))
+            {
+                if (v.fade > 0.5f)
+                    gaps++;
                 alSourcePlay(v.source);
+            }
 
             alGetError();
+        }
+
+        busy += SDL_GetPerformanceCounter() - start;
+        if (SDL_GetTicks() - reported > 10000)
+        {
+            if (++reports <= 6 || gaps > 0)
+                GfLogInfo("Engine sounds: %.0f %% of a processor, %d gaps%s, voice 1: car %d, fade %.2f, gain %.2f\n",
+                    100.0 * busy / SDL_GetPerformanceFrequency() / ((SDL_GetTicks() - reported) / 1000.0),
+                    gaps, silent ? ", silent" : "", p.voices[0].car, p.voices[0].fade, wanted[0].in.gain);
+            reported = SDL_GetTicks();
+            busy = 0;
+            gaps = 0;
         }
     }
 
