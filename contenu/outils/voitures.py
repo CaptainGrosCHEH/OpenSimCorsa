@@ -149,13 +149,26 @@ def lights(places):
     return '\n'.join(out + ['\t\t</section>'])
 
 
+FAR = 30              # pixels for a metre : below, some 20 metres away, the lighter model is shown
 text = base.replace('sc-cavallo-360', 'sc-boxer-rs').replace('name="Cavallo 360"', 'name="Boxer RS"')
 text = section(text, 'data points', points([
     (0, 200), (1000, 270), (2000, 335), (3000, 385), (4000, 405), (5000, 435), (6300, 465), (7500, 452), (8500, 434),
     (9000, 405), (9500, 250)]), '\t\t')
 text = section(text, 'Light', lights([
-    ('head1', 1.82, 0.63, 0.60, 0.25), ('head2', 1.96, 0.52, 0.53, 0.18), ('rear', -2.17, 0.60, 0.59, 0.18),
+    ('head1', 1.87, 0.64, 0.61, 0.22), ('head2', 2.00, 0.55, 0.53, 0.16), ('rear', -2.17, 0.60, 0.59, 0.18),
     ('brake', -2.17, 0.66, 0.59, 0.20), ('brake', -1.66, 0.06, 0.87, 0.06)]), '\t\t')
+text = section(text, 'Ranges', '''\t\t<section name="Ranges">
+\t\t\t<section name="1">
+\t\t\t\t<attnum name="threshold" val="%s"/>
+\t\t\t\t<attstr name="car" val="sc-boxer-rs.acc"/>
+\t\t\t\t<attstr name="wheels" val="yes"/>
+\t\t\t</section>
+\t\t\t<section name="2">
+\t\t\t\t<attnum name="threshold" val="0"/>
+\t\t\t\t<attstr name="car" val="sc-boxer-rs-loin.acc"/>
+\t\t\t\t<attstr name="wheels" val="yes"/>
+\t\t\t</section>
+\t\t</section>''' % FAR, '\t\t')
 sixth = re.search(r'\n\t\t\t<section name="6">\s*<attnum name="ratio" val="0.85"/>.*?</section>', text, re.S)[0]
 text = text.replace(sixth, sixth + sixth.replace('name="6"', 'name="7"'))
 # Place of the driver, of the steering wheel and of the needle in this cabin
@@ -163,13 +176,15 @@ a, b = text.index('<section name="Steer Wheel">'), text.index('<section name="Li
 cabin = text[a:b].replace('name="xpos" val="0.20"', 'name="xpos" val="0.14"') \
     .replace('name="ypos" val="0.37"', 'name="ypos" val="0.2924"').replace('name="zpos" val="0.13"', 'name="zpos" val="0.155"')
 text = text[:a] + cabin + text[b:]
+text = re.sub(r'(<section name="Tachometer Needle">\s*<attstr name="model" val=")speedometer', r'\1aiguille', text)
 text = re.sub(r'(<section name="Speedometer Needle">\s*<attstr name="model" val=")speedometer', r'\1aiguille-vitesse', text)
 
 # Fuel is added by the game : 1450 kg with 90 % of the 64 litres, less 43 kg of fuel, plus a driver of 75 kg
 RS_MASS = 1482
 # GC height : the game adds the ride height to it, 0.37 gives a centre of gravity at 0.46 m
 RS_LIFT = 0.77        # measured on a test track : 409 kg of downforce at 200 km/h, 890 at 285, 30 % of it in front
-RS_MU = 1.38, 1.40    # measured too, on warm tyres : 200 to 0 in 98 m, 1.5 g in slow corners, 1.8 g at 215 km/h
+RS_OPEN = 0.97        # drag with the wing open
+RS_MU = 1.38, 1.46    # measured too, on warm tyres : 200 to 0 in 98 m, 1.5 g in slow corners, 1.8 g at 215 km/h
 # The game looks for this feature with an s ; without it, the downforce is applied too far back
 text = text.replace('<attstr name="shifting aero coordinate" in="yes" val="yes"/>', '<attstr name="shifting aero coordinates" in="yes" val="yes"/>')
 rs = Car(text)
@@ -179,12 +194,12 @@ rs.set('Driver', 'xpos', -0.02)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
 rs.set('Graphic Objects/Steer Wheel', 'xpos', 0.70)
-rs.set('Graphic Objects/Steer Wheel', 'zpos', 0.575)
-rs.set('Graphic Objects/Speedometer Needle', 'xpos', 0.447)
-rs.set('Graphic Objects/Speedometer Needle', 'ypos', 0.1714)
+rs.set('Graphic Objects/Steer Wheel', 'zpos', 0.597)
+rs.set('Graphic Objects/Speedometer Needle', 'xpos', 0.4495)
+rs.set('Graphic Objects/Speedometer Needle', 'ypos', 0.1519)
 rs.set('Graphic Objects/Speedometer Needle', 'zpos', 0.7275)
 rs.set('Graphic Objects', 'speedometer max value', 350)
-rs.set('Graphic Objects/Tachometer Needle', 'xpos', 0.447)
+rs.set('Graphic Objects/Tachometer Needle', 'xpos', 0.4495)
 rs.set('Graphic Objects/Tachometer Needle', 'ypos', 0.2924)
 rs.set('Graphic Objects/Tachometer Needle', 'zpos', 0.7275)
 rs.set('Sound', 'engine model', 'Air-cooled Flat-six')
@@ -195,10 +210,13 @@ for k, v in (('body length', 4.572), ('overall length', 4.572), ('body width', 1
              ('fuel tank', 64)):
     rs.set('Car', k, v)
 rs._attr('Car', 'initial fuel', lambda l: '\t\t<attnum name="initial fuel" unit="l" min="1.0" max="64.0" val="64.0"/>')
-for i, y in ((1, -0.12), (2, 0.12)):
-    rs.set('Exhaust/%d' % i, 'xpos', -2.28)
+# One pipe on each side, as on the model
+for i, y in ((1, -0.485), (2, 0.485)):
+    rs.set('Exhaust/%d' % i, 'xpos', -2.31)
     rs.set('Exhaust/%d' % i, 'ypos', y)
-    rs.set('Exhaust/%d' % i, 'zpos', 0.20)
+    rs.set('Exhaust/%d' % i, 'zpos', 0.135)
+# Its own wheels, and a lighter model for the cars that are far
+rs.add('Graphic Objects', '<attstr name="3d wheel" val="roue-rs"/>')
 # Published : 0.39. A little more here, for the losses that the game does not count, to stop at 296 km/h
 rs.set('Aerodynamics', 'Cx', 0.41)
 rs.set('Aerodynamics', 'front area', 2.21)
@@ -221,17 +239,18 @@ rs.set('Rear Differential', 'locking input torque', 50)
 # 14.1 : 1, and a turning circle of 10.5 m
 rs.set('Steer', 'steer lock', 28.5)
 rs.set('Steer', 'steering wheel rotation', 804)
-rs.set('Brake System', 'max pressure', 17000)
+rs.set('Brake System', 'max pressure', 16400)
 # With the size of the discs, 68 % of the braking is in front. At 0.52, braking into a corner spun the car
-rs.set('Brake System', 'front-rear brake repartition', 0.57)
+rs.set('Brake System', 'front-rear brake repartition', 0.58)
 rs.set('Front Axle', 'xpos', 1.249)
 rs.set('Rear Axle', 'xpos', -1.208)
 # The downforce of each end is applied at the place of its wing : over the axles, to get the real balance
 rs.set('Front Wing', 'xpos', 1.249)
 rs.set('Rear Wing', 'xpos', -1.208)
-# Soft enough behind to be caught when the throttle is lifted in a corner ; stiffer behind : livelier
-rs.set('Front Anti-Roll Bar', 'spring', 35)
-rs.set('Rear Anti-Roll Bar', 'spring', 30)
+# A stiffer front bar lifts the inner front wheel out of slow corners, and the car runs wide.
+# Below 8 in front, or above 14 behind, lifting the throttle at 90 km/h makes it slide.
+rs.set('Front Anti-Roll Bar', 'spring', 9)
+rs.set('Rear Anti-Roll Bar', 'spring', 14)
 for w in WHEELS:
     front = w.startswith('Front')
     side = -1 if 'Right' in w else 1
@@ -242,18 +261,30 @@ for w in WHEELS:
                  ('toe', -side * (0.05 if front else 0.2)), ('mu', RS_MU[0] if front else RS_MU[1]),
                  ('stiffness', 24.0), ('operating load', 4500 if front else 6000),
                  ('inertia', 1.35 if front else 1.95), ('mass', 23 if front else 29), ('optimal temperature', 75.0), ('wear', 1.2),
-                 # In the video of a first drive, the rear tyres stayed at 95-100 degrees, 15 too many
-                 ('hysteresis', 1.0 if front else 0.82)):
+                 # In the videos of the first drives, the rear tyres stayed at 95-100 degrees, 15 too many,
+                 # then the front left one at 105-115
+                 ('hysteresis', 0.85 if front else 0.82)):
         rs.set(s, k, v)
     # Wide tyres loose less grip under load than the default ones of the game
     rs.add(s, '<attnum name="load factor min" val="0.85"/>\n\t\t<attnum name="load factor max" val="1.25"/>')
     # Rate at the wheel : springs of 140-160 and 180-215 N/mm, less the leverage of the arms (estimated)
     s = w + ' Suspension'
+    # Free enough in rebound, and at high speed, for the wheels to follow the kerbs
     rs.set(s, 'spring', 85 if front else 125)
     rs.set(s, 'suspension course', 0.13)
-    for k, v in zip(('slow bump', 'slow rebound', 'fast bump', 'fast rebound'), (3.6, 6.6, 2.3, 4.0) if front else (5.0, 9.4, 3.1, 5.6)):
+    for k, v in zip(('slow bump', 'slow rebound', 'fast bump', 'fast rebound'), (3.6, 5.2, 1.9, 3.0) if front else (5.0, 7.6, 2.6, 4.2)):
         rs.set(s, k, v)
     rs.set(w + ' Brake', 'disk diameter', 408 if front else 380)
+# The wing lies down on the straights and stands up to help the brakes ; the rear wheels steer by 2 degrees
+rs.text = rs.text.replace('\t<section name="Aerodynamics">', '''\t<section name="Active Aerodynamics">
+\t\t<attnum name="open drag factor" val="%s"/>
+\t\t<attnum name="open front lift factor" val="0.7"/>
+\t\t<attnum name="open rear lift factor" val="0.7"/>
+\t\t<attnum name="brake drag factor" val="1.15"/>
+\t</section>
+
+\t<section name="Aerodynamics">''' % RS_OPEN, 1)
+rs.add('Steer', '<attnum name="rear steer lock" unit="deg" val="2.0"/>')
 ranges(rs, (40, 220), 120, 20, (65, 120))
 rs.range('Gearbox/gears/7', 'ratio', 0.55, 1.15)
 write(rs, 'contenu/cars/models/sc-boxer-rs/sc-boxer-rs.xml')

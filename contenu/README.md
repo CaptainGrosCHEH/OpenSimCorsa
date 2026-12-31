@@ -23,10 +23,10 @@ organisé de la même façon.
 - `outils/voitures.py` : fabrique, à partir de la Cavallo 360 d'origine, sa version réglable au
   garage et la variante GT2.
 - `outils/peinture.py` : dessine la peinture de la variante GT2.
-- `outils/boxer.py` : fabrique le modèle 3D, les peintures et le tableau de bord de la Boxer RS, à partir
-  de `outils/boxer/` (la Boxer 96 RSR de Speed Dreams). Sa physique est dans `voitures.py`.
-- `outils/cockpit.py` : l'habitacle de la Boxer RS (formes, matières, ombres), appelé par `boxer.py`. Le calcul des
-  ombres prend 5 minutes quand une forme change ; `RAYONS=20` devant la commande pour un essai plus rapide.
+- `outils/boxer-rs/` : fabrique la Boxer RS (carrosserie, roues, cockpit, instruments) avec Blender ; `fabriquer.sh` donne
+  l'ordre, compter une demi-heure. `depart.acc` est la carrosserie d'origine, `outils/boxer/` sa source (Boxer 96 RSR de
+  Speed Dreams). Sa physique est dans `voitures.py`.
+- `outils/cockpit.py` : première version de l'habitacle ; les sièges, l'arceau et les matières en viennent encore.
 - `outils/apercu.py <voiture> [peinture ...]` : dessine les images d'aperçu du launcher.
 
 Les réglages de `voitures.py` réécrivent les `.xml` de la Cavallo 360, de la GT2 et de la Boxer RS :

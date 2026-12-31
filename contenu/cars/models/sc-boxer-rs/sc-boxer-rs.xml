@@ -55,6 +55,7 @@
 	</section>
 
 	<section name="Graphic Objects">
+		<attstr name="3d wheel" val="roue-rs"/>
 		<attstr name="env" val="sc-boxer-rs.acc"/>
 		<attstr name="shadow texture" val="shadow.png"/>
 		<attstr name="tachometer texture" val="sc-boxer-rs-rpm.png"/>
@@ -66,8 +67,13 @@
 
 		<section name="Ranges">
 			<section name="1">
-				<attnum name="threshold" val="0"/>
+				<attnum name="threshold" val="30"/>
 				<attstr name="car" val="sc-boxer-rs.acc"/>
+				<attstr name="wheels" val="yes"/>
+			</section>
+			<section name="2">
+				<attnum name="threshold" val="0"/>
+				<attstr name="car" val="sc-boxer-rs-loin.acc"/>
 				<attstr name="wheels" val="yes"/>
 			</section>
 		</section>
@@ -77,22 +83,22 @@
 			<attstr name="hi res model" val="steerhr.acc"/>
 			<attnum name="xpos" val="0.7"/>
 			<attnum name="ypos" val="0.2924"/>
-			<attnum name="zpos" val="0.575"/>
+			<attnum name="zpos" val="0.597"/>
 			<attnum name="angle" val="12.0"/>
 		</section>
 
 
         <section name="Speedometer Needle">
 	        <attstr name="model" val="aiguille-vitesse.acc"/>
-	        <attnum name="xpos" val="0.447"/>
-	        <attnum name="ypos" val="0.1714"/>
+	        <attnum name="xpos" val="0.4495"/>
+	        <attnum name="ypos" val="0.1519"/>
 	        <attnum name="zpos" val="0.7275"/>
 	        <attnum name="angle" val="0.0"/>
         </section>
 
         <section name="Tachometer Needle">
-	        <attstr name="model" val="speedometer.acc"/>
-	        <attnum name="xpos" val="0.447"/>
+	        <attstr name="model" val="aiguille.acc"/>
+	        <attnum name="xpos" val="0.4495"/>
 	        <attnum name="ypos" val="0.2924"/>
 	        <attnum name="zpos" val="0.7275"/>
 	        <attnum name="angle" val="0.0"/>
@@ -209,31 +215,31 @@
 		<section name="Light">
 			<section name="1">
 				<attstr name="type" val="head1"/>
-				<attnum name="xpos" val="1.82"/>
-				<attnum name="ypos" val="0.63"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.25"/>
+				<attnum name="xpos" val="1.87"/>
+				<attnum name="ypos" val="0.64"/>
+				<attnum name="zpos" val="0.61"/>
+				<attnum name="size" val="0.22"/>
 			</section>
 			<section name="2">
 				<attstr name="type" val="head1"/>
-				<attnum name="xpos" val="1.82"/>
-				<attnum name="ypos" val="-0.63"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.25"/>
+				<attnum name="xpos" val="1.87"/>
+				<attnum name="ypos" val="-0.64"/>
+				<attnum name="zpos" val="0.61"/>
+				<attnum name="size" val="0.22"/>
 			</section>
 			<section name="3">
 				<attstr name="type" val="head2"/>
-				<attnum name="xpos" val="1.96"/>
-				<attnum name="ypos" val="0.52"/>
+				<attnum name="xpos" val="2.0"/>
+				<attnum name="ypos" val="0.55"/>
 				<attnum name="zpos" val="0.53"/>
-				<attnum name="size" val="0.18"/>
+				<attnum name="size" val="0.16"/>
 			</section>
 			<section name="4">
 				<attstr name="type" val="head2"/>
-				<attnum name="xpos" val="1.96"/>
-				<attnum name="ypos" val="-0.52"/>
+				<attnum name="xpos" val="2.0"/>
+				<attnum name="ypos" val="-0.55"/>
 				<attnum name="zpos" val="0.53"/>
-				<attnum name="size" val="0.18"/>
+				<attnum name="size" val="0.16"/>
 			</section>
 			<section name="5">
 				<attstr name="type" val="rear"/>
@@ -304,15 +310,22 @@
 		<!-- for flames -->
 		<attnum name="power" val="1.5"/>
 		<section name="1">
-			<attnum name="xpos" val="-2.28"/>
-			<attnum name="ypos" val="-0.12"/>
-			<attnum name="zpos" val="0.2"/>
+			<attnum name="xpos" val="-2.31"/>
+			<attnum name="ypos" val="-0.485"/>
+			<attnum name="zpos" val="0.135"/>
 		</section>
 		<section name="2">
-			<attnum name="xpos" val="-2.28"/>
-			<attnum name="ypos" val="0.12"/>
-			<attnum name="zpos" val="0.2"/>
+			<attnum name="xpos" val="-2.31"/>
+			<attnum name="ypos" val="0.485"/>
+			<attnum name="zpos" val="0.135"/>
 		</section>
+	</section>
+
+	<section name="Active Aerodynamics">
+		<attnum name="open drag factor" val="0.97"/>
+		<attnum name="open front lift factor" val="0.7"/>
+		<attnum name="open rear lift factor" val="0.7"/>
+		<attnum name="brake drag factor" val="1.15"/>
 	</section>
 
 	<section name="Aerodynamics">
@@ -456,14 +469,15 @@
 	</section>
 
 	<section name="Steer">
+		<attnum name="rear steer lock" unit="deg" val="2.0"/>
 		<attnum name="steer lock" unit="deg" min="1" max="45" val="28.5"/>
 		<attnum name="steering wheel rotation" unit="deg" min="5.092958" max="1200" val="804"/>
 		<attnum name="max steer speed" unit="deg/s" val="120"/>
 	</section>
 
 	<section name="Brake System">
-		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.57"/>
-		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="17000"/>
+		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.58"/>
+		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="16400"/>
 		<attnum name="emergency brake pressure" unit="kPa" val="5000"/>
 	</section>
 
@@ -513,7 +527,7 @@
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
-		<attnum name="hysteresis" val="1.0"/>
+		<attnum name="hysteresis" val="0.85"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
 		<attnum name="lateral mu heat factor" val="0.5"/>
 		<attnum name="longitudinal mu heat factor" val="0.5"/>
@@ -543,7 +557,7 @@
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
-		<attnum name="hysteresis" val="1.0"/>
+		<attnum name="hysteresis" val="0.85"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
 		<attnum name="lateral mu heat factor" val="0.5"/>
 		<attnum name="longitudinal mu heat factor" val="0.5"/>
@@ -569,7 +583,7 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="6000"/>
-		<attnum name="mu" val="1.4"/>
+		<attnum name="mu" val="1.46"/>
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
@@ -599,7 +613,7 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="6000"/>
-		<attnum name="mu" val="1.4"/>
+		<attnum name="mu" val="1.46"/>
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
@@ -613,13 +627,13 @@
 	</section>
 
 	<section name="Front Anti-Roll Bar">
-		<attnum name="spring" unit="kN/m" min="0" max="120" val="35"/>
+		<attnum name="spring" unit="kN/m" min="0" max="120" val="9"/>
 		<attnum name="suspension course" unit="m" val="0.0"/>
 		<attnum name="bellcrank" val="1.0"/>
 	</section>
 
 	<section name="Rear Anti-Roll Bar">
-		<attnum name="spring" unit="kN/m" min="0" max="120" val="30"/>
+		<attnum name="spring" unit="kN/m" min="0" max="120" val="14"/>
 		<attnum name="suspension course" unit="m" val="0.0"/>
 		<attnum name="bellcrank" val="1.0"/>
 	</section>
@@ -630,9 +644,9 @@
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" min="0" max="40" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="3.6"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="6.6"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.3"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="4.0"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.2"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="1.9"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.0"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
@@ -642,9 +656,9 @@
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" min="0" max="40" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="3.6"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="6.6"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.3"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="4.0"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.2"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="1.9"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.0"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
@@ -654,9 +668,9 @@
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" min="0" max="40" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="5.0"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="9.4"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="3.1"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="5.6"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="7.6"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.6"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="4.2"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
@@ -666,9 +680,9 @@
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" min="0" max="40" val="0"/>
 		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="5.0"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="9.4"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="3.1"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="5.6"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="7.6"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.6"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="4.2"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
