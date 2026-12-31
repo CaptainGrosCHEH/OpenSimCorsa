@@ -74,9 +74,14 @@ public:
 	QSoundChar skid_metal;
 	int prev_gear;
 	int synthGear;
+	float synthFoot;     ///< throttle, held for a moment
 
 	int backfires;       ///< flames already heard
 	float backfire_pop;  ///< strength of the flame to be heard now, or 0
+	Sound* own_backfire;    ///< sounds of this car only, see son.xml, or NULL
+	Sound* own_gear_change;
+	float backfire_volume;
+	float gear_change_volume;
 	bool gear_changing;
 	bool bottom_crash;
 	bool bang;

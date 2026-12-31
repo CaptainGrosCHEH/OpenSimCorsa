@@ -57,6 +57,60 @@ static int SimNbCars = 0;
 #define MEANNB 0
 #define MEANW  1
 
+/* What the instruments of the cockpit show. The temperatures have no effect on the engine,
+ * unless the option which breaks an overheated engine is on: then its own one is shown. */
+static void
+updateInstruments(tCar *car)
+{
+    tPrivCar *priv = &(car->carElt->priv);
+    const tCarCtrl *ctrl = car->ctrl;
+    const tEngine *engine = &(car->engine);
+    const tdble air = K2C(Tair);
+
+    if (priv->oilTemp <= 0.0f)
+    {
+        // The cars come warm to the grid
+        priv->waterTemp = 80.0f;
+        priv->oilTemp = 78.0f;
+    }
+
+    // Share of the maximum power, and air through the radiators
+    const tdble power = engine->rads > 0.0f && engine->Tq > 0.0f ?
+        MIN(1.0f, engine->Tq * engine->rads / MAX(1000.0f, car->carElt->_engineMaxPw)) : 0.0f;
+    const tdble wind = 1.0f - exp(-fabs(car->DynGC.vel.x) / 12.0f);
+    const tdble holed = MIN(1.0f, car->dammage / 8000.0f); // damaged radiators
+    const tdble water = 87.0f + 9.0f * power + 7.0f * (1.0f - wind) * (0.5f + power)
+        + 0.15f * (air - 20.0f) + 28.0f * holed;
+    const tdble oil = 90.0f + 34.0f * power + 0.25f * (air - 20.0f) + 10.0f * (1.0f - wind) * power + 30.0f * holed;
+
+    priv->waterTemp += (water - priv->waterTemp) * SimDeltaTime / 35.0f;
+    priv->oilTemp += (oil - priv->oilTemp) * SimDeltaTime / 80.0f;
+    if (car->options->engine_temperature)
+        priv->waterTemp = engine->temp_water;
+
+    int aids = 0;
+
+    if (ctrl->absOff)
+        aids |= RM_AID_ABS_OFF;
+    else
+        for (int i = 0; i < 4; i++)
+            if (car->wheel[i].brake.pressure > 0.0f && car->wheel[i].brake.ABS < 0.97f)
+                aids |= RM_AID_ABS;
+    if (ctrl->tcs < 0)
+        aids |= RM_AID_TCS_OFF;
+    else if (ctrl->tcs > 0 && car->tcsFactor < 0.97f && ctrl->accelCmd > 0.05f)
+        aids |= RM_AID_TCS;
+    if (ctrl->singleWheelBrakeMode == 1
+        && fabs(ctrl->brakeFrontLeftCmd - ctrl->brakeFrontRightCmd) > 0.03f)
+        aids |= RM_AID_ESP;
+    if (engine->rads >= 0.99f * engine->revsLimiter)
+        aids |= RM_AID_LIMITER;
+    if (car->aero.active)
+        aids |= RM_AID_AERO;
+    priv->aids = aids;
+    priv->aeroFlap = car->aero.active ? car->aero.flap : 0.0f;
+}
+
 /*
  * Check the input control from robots
  */
@@ -738,6 +792,7 @@ SimUpdate(tSituation *s, double deltaTime)
 
         carElt->_steerTqCenter = -car->ctrl->steer;
         carElt->_steerTqAlign = car->wheel[FRNT_RGT].torqueAlign + car->wheel[FRNT_LFT].torqueAlign;
+        updateInstruments(car);
     }
 }
 

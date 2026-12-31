@@ -564,34 +564,37 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			bottom_crash_sound->start();
 		}
 
-		if (sound_data->backfire_pop > 0.0f && backfire_sound) {
+		// The engine computes the noise of a quick gear change by itself: once is enough.
+		Sound* pop = sound_data->own_backfire ? sound_data->own_backfire : backfire_sound;
+		if (sound_data->backfire_pop > 0.0f && pop && !(sound_data->gear_changing && synth && synth->cracks(id))) {
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
-			backfire_sound->setSource (p, u);
-			backfire_sound->setVolume (0.35f + 0.65f * sound_data->backfire_pop);
+			pop->setSource (p, u);
+			pop->setVolume (sound_data->backfire_volume * (0.35f + 0.65f * sound_data->backfire_pop));
 			// Never twice the same, and lower when it is stronger
-			backfire_sound->setPitch (1.15f - 0.45f * sound_data->backfire_pop + 0.1f * (rand() % 100) / 100.0f);
-			backfire_sound->update();
-			backfire_sound->start();
+			pop->setPitch (1.15f - 0.45f * sound_data->backfire_pop + 0.1f * (rand() % 100) / 100.0f);
+			pop->update();
+			pop->start();
 		}
 
-		if (sound_data->gear_changing && !(synth && synth->plays(id))) {
+		Sound* change = sound_data->own_gear_change ? sound_data->own_gear_change : gear_change_sound;
+		if (sound_data->gear_changing && (sound_data->own_gear_change || !(synth && synth->plays(id)))) {
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
-			gear_change_sound->setSource (p, u);
-			gear_change_sound->setReferenceDistance (1.0f);
-			gear_change_sound->setVolume (1.0f); // Will be automatically scaled down by the global gain.
-			gear_change_sound->setPitch (1.0f);
-			gear_change_sound->update();
-			gear_change_sound->start();
+			change->setSource (p, u);
+			change->setReferenceDistance (1.0f);
+			change->setVolume (sound_data->gear_change_volume); // Will be automatically scaled down by the global gain.
+			change->setPitch (1.0f);
+			change->update();
+			change->start();
 		}
 	}
 }
 
-void OpenalSoundInterface::addEngine(int car, void *carHandle)
+void OpenalSoundInterface::addEngine(int car, const char *carName, void *carHandle, void *soundFile)
 {
 	if (synth) {
-		synth->addCar(car, carHandle);
+		synth->addCar(car, carName, carHandle, soundFile);
 	}
 }
 

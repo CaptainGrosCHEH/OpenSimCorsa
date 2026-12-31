@@ -122,7 +122,7 @@ class SoundInterface {
 	virtual void setNCars(int n_cars) = 0;
 
 	/// Prepare the simulated engine of a car, if supported
-	virtual void addEngine(int /* car */, void * /* carHandle */) {}
+	virtual void addEngine(int /* car */, const char * /* carName */, void * /* carHandle */, void * /* soundFile */) {}
 
 	/// Add a new sample - must be defined in children classes
 	virtual Sound* addSample(const char* filename,

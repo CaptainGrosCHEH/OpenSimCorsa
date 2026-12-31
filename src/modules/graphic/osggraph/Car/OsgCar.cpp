@@ -1026,7 +1026,10 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
 
     if (_wing3)
     {
-        if ((wingangle > 0.0) && (wingangle < 10.0))
+        // Active aerodynamics: open, brake or normal
+        if (car->priv.aids & RM_AID_AERO)
+            this->DRMSelector2->setSingleChildOn(car->priv.aeroFlap > 0.5f ? 0 : car->priv.aeroFlap < -0.5f ? 2 : 1);
+        else if ((wingangle > 0.0) && (wingangle < 10.0))
             this->DRMSelector2->setSingleChildOn(0);
         else if ((wingangle > 10.0) && (wingangle < 35.0))
             this->DRMSelector2->setSingleChildOn(1);

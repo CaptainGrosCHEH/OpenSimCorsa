@@ -497,6 +497,17 @@ typedef struct
     float   smoke;
     int     backfires;              /**< number of flames shot by the exhaust since the start */
     float   backfirePower;          /**< strength of the last one, 0 to 1 */
+    float   waterTemp;              /**< deg C, for the instruments */
+    float   oilTemp;                /**< deg C, for the instruments */
+    float   aeroFlap;               /**< active aerodynamics: 1 open (less drag), 0 normal, -1 air brake */
+    int     aids;                   /**< what the electronics of the car are doing, RM_AID_* */
+#define RM_AID_ABS          0x01    /**< the ABS holds a wheel */
+#define RM_AID_ABS_OFF      0x02    /**< switched off by the driver */
+#define RM_AID_TCS          0x04    /**< the traction control cuts the engine */
+#define RM_AID_TCS_OFF      0x08    /**< switched off by the driver */
+#define RM_AID_ESP          0x10    /**< a side of the car is braked more than the other */
+#define RM_AID_LIMITER      0x20    /**< the engine is at its limiter */
+#define RM_AID_AERO         0x40    /**< the car has active aerodynamics */
     t3Dd	normal;
     t3Dd	collpos;                /**< Collision position, useful for sound ; Simu V2 only */
     int		dammage;
@@ -934,6 +945,27 @@ typedef struct CarElt
 #define PRM_SMN_MODEL        "model"
 #define PRM_SMN_ANGLE        "angle"
 
+#define SECT_COCKPITDISPLAYS       "Cockpit Displays"
+
+/* Active aerodynamics, for the cars that have this section */
+#define SECT_ACTIVEAERO            "Active Aerodynamics"
+#define PRM_AA_OPENDRAG            "open drag factor"
+#define PRM_AA_OPENFRONT           "open front lift factor"
+#define PRM_AA_OPENREAR            "open rear lift factor"
+#define PRM_AA_BRAKEDRAG           "brake drag factor"
+#define PRM_AA_BRAKEFRONT          "brake front lift factor"
+#define PRM_AA_BRAKEREAR           "brake rear lift factor"
+#define PRM_AA_MINTHROTTLE         "min throttle"
+#define PRM_AA_MINRPM              "min engine speed"
+#define PRM_AA_MAXLATERAL          "max lateral acceleration"
+#define PRM_AA_MINBRAKESPEED       "min brake speed"
+#define PRM_AA_MOVETIME            "move time"
+
+/* Rear wheel steering, in the Steer section */
+#define PRM_REARSTEERLOCK          "rear steer lock"
+#define PRM_REARSTEERLOW           "rear steer low speed"
+#define PRM_REARSTEERHIGH          "rear steer high speed"
+
 #define SECT_TACHOMETERNEEDLE      "Tachometer Needle"
 #define PRM_TMN_MIN_ANGLE   "min angle"
 #define PRM_TMN_MAX_ANGLE   "max angle"
@@ -1127,6 +1159,7 @@ typedef enum
 
 /* features */
 #define PRM_AEROTOCG            "shifting aero coordinates"
+#define PRM_AEROTOCG2           "shifting aero coordinate"  // what the files of the cars say
 #define PRM_SLOWGRIP            "fixed low speed grip"
 #define PRM_REALGEARCHANGE      "realistic gear change"
 #define PRM_REVLIMIT            "realistic rev limiter"

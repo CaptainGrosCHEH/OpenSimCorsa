@@ -39,6 +39,7 @@
 
 namespace fo {
 #include "firing-order/firing-order.cpp"
+#include "EngineFile.h"
 }
 
 #include <SDL.h>
@@ -53,11 +54,13 @@ namespace fo {
 
 static const int Frames = 480;       // per buffer: 10 ms
 static const int NbBuffers = 6;
+static const double QuickShift = 0.1; // s, gearboxes that change faster cut the ignition
+static const int QuickShiftCut = 6;  // buffers: 60 ms
 static const float FadeTime = 0.12f; // s, when a voice changes
 
 SynthInput::SynthInput() :
     rpm(0.0f), gas(0.0f), speed(0.0f), pitch(1.0f), gain(0.0f), on(false),
-    limiter(false), gearChanges(0), place(Outside)
+    limiter(false), gearChanges(0), upShifts(0), place(Outside)
 {
     pos[0] = pos[1] = pos[2] = 0.0f;
 }
@@ -74,13 +77,15 @@ struct Voice
     int car;          // -1: none
     float fade;
     int gearChanges;
+    int upShifts;
+    int cut;          // buffers left without ignition, during a quick gear change
     bool stereo;
     double wind[4];
     double windGain;
     double boost;     // extra level of an engine that coasts
     uint32_t seed;
 
-    Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), stereo(false),
+    Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), upShifts(0), cut(0), stereo(false),
         windGain(0.0), boost(0.0), seed(12345)
     {
         std::fill(wind, wind + 4, 0.0);
@@ -129,15 +134,97 @@ struct EngineSynth::Private
     bool fill(Voice &v, const Wanted &w, bool silent, ALuint buffer);
 };
 
-// The engine described in the file of the car, else the closest one.
-static fo::EngineSpec specOf(void *handle)
+// Everything about the sound of a car is in the son.xml of its own folder, so that no change
+// to a car, nor to the library, is heard in another one.
+static bool readSpec(void *h, fo::EngineSpec &spec)
 {
+    static const char Sect[] = "Engine Sound";
+
+    if (!GfParmExistsSection(h, Sect))
+        return false;
+
+    const auto choice = [h](const char *key, const char *const *names, int nb)
+    {
+        const std::string val = GfParmGetStr(h, Sect, key, names[0]);
+
+        for (int i = 0; i < nb; i++)
+            if (val == names[i])
+                return i;
+        GfLogError("son.xml: unknown %s '%s'\n", key, val.c_str());
+        return 0;
+    };
+
+    spec = fo::EngineSpec();
+    spec.name = GfParmGetStr(h, Sect, "name", "?");
+    spec.kind = (fo::Kind)choice("kind", fo::KindNames, 3);
+    spec.blown = (fo::Blown)choice("blown", fo::BlownNames, 3);
+    spec.bov = (fo::Valve)choice("bov", fo::ValveNames, 3);
+#define NUMBER(field) spec.field = GfParmGetNum(h, Sect, #field, NULL, (tdble)spec.field);
+    ENGINE_NUMBERS(NUMBER)
+#undef NUMBER
+#define SWITCH(field) spec.field = !strcmp(GfParmGetStr(h, Sect, #field, spec.field ? "yes" : "no"), "yes");
+    ENGINE_SWITCHES(SWITCH)
+#undef SWITCH
+    spec.crossAfter = (int)GfParmGetNum(h, Sect, "crossAfter", NULL, (tdble)spec.crossAfter);
+    spec.gears = (int)GfParmGetNum(h, Sect, "gears", NULL, (tdble)spec.gears);
+    spec.propBlades = (int)GfParmGetNum(h, Sect, "propBlades", NULL, (tdble)spec.propBlades);
+    for (int i = 0; i < 3; i++)
+        spec.block[i] = GfParmGetNum(h, Sect, ("block " + std::to_string(i + 1)).c_str(), NULL, (tdble)spec.block[i]);
+
+    const std::string cylinders = std::string(Sect) + "/Cylinders", exhaust = std::string(Sect) + "/Exhaust";
+
+    for (int i = 1; i <= GfParmGetEltNb(h, cylinders.c_str()); i++)
+    {
+        const std::string path = cylinders + "/" + std::to_string(i);
+        fo::CylSpec c;
+
+        c.fireDeg = GfParmGetNum(h, path.c_str(), "fireDeg", NULL, 0.0f);
+        c.bank = std::max(0, (int)GfParmGetNum(h, path.c_str(), "bank", NULL, 0.0f));
+        c.headerLen = GfParmGetNum(h, path.c_str(), "headerLen", NULL, 0.5f);
+        c.header = (int)GfParmGetNum(h, path.c_str(), "header", NULL, -1.0f);
+        spec.cyl.push_back(c);
+    }
+    for (int i = 1; i <= GfParmGetEltNb(h, exhaust.c_str()); i++)
+    {
+        const std::string path = exhaust + "/" + std::to_string(i);
+        fo::PipeSpec e;
+
+        e.len = GfParmGetNum(h, path.c_str(), "len", NULL, 1.0f);
+        e.dia = GfParmGetNum(h, path.c_str(), "dia", NULL, 0.06f);
+        e.lossHz = GfParmGetNum(h, path.c_str(), "lossHz", NULL, 11000.0f);
+        e.gain = GfParmGetNum(h, path.c_str(), "gain", NULL, 0.98f);
+        spec.exhaust.push_back(e);
+    }
+    if (spec.cyl.empty() || spec.exhaust.empty())
+    {
+        GfLogError("son.xml: cylinders or exhaust missing\n");
+        return false;
+    }
+
+    return true;
+}
+
+// The engine of the car: from its own file, else from the library, as its file or its
+// category tell.
+static fo::EngineSpec specOf(void *handle, void *soundFile)
+{
+    fo::EngineSpec own;
+    const bool hasOwn = soundFile && readSpec(soundFile, own);
+
     const std::vector<fo::EngineSpec> engines = fo::makeEngines();
     std::string name = GfParmGetStr(handle, "Sound", "engine model", "");
     const float redline = GfParmGetNum(handle, SECT_ENGINE, PRM_REVSLIM, NULL, 800.0f) * 60.0f / (2.0f * (float)PI);
     const float idle = GfParmGetNum(handle, SECT_ENGINE, PRM_TICKOVER, NULL, 100.0f) * 60.0f / (2.0f * (float)PI);
     const std::string category = GfParmGetStr(handle, SECT_CAR, PRM_CATEGORY, "");
     const bool turbo = !strcmp(GfParmGetStr(handle, SECT_ENGINE, PRM_TURBO, "false"), "true");
+
+    // A name of an engine that we do not have: choose as if there was none.
+    if (!hasOwn && !name.empty()
+        && std::none_of(engines.begin(), engines.end(), [&name](const fo::EngineSpec &e) { return e.name == name; }))
+    {
+        GfLogError("Unknown engine model '%s'\n", name.c_str());
+        name.clear();
+    }
 
     if (name.empty())
     {
@@ -157,10 +244,10 @@ static fo::EngineSpec specOf(void *handle)
 
     for (size_t i = 0; i < engines.size(); i++)
     {
-        if (engines[i].name != name)
+        if (!hasOwn && engines[i].name != name)
             continue;
 
-        fo::EngineSpec spec = engines[i];
+        fo::EngineSpec spec = hasOwn ? own : engines[i];
 
         // Levels are calibrated up to the redline: use the one of the car.
         if (redline > 2000.0f && redline < 25000.0f)
@@ -170,7 +257,6 @@ static fo::EngineSpec specOf(void *handle)
         return spec;
     }
 
-    GfLogError("Unknown engine model '%s'\n", name.c_str());
     return engines[0];
 }
 
@@ -225,27 +311,34 @@ EngineSynth::~EngineSynth()
     delete p;
 }
 
-void EngineSynth::addCar(int index, void *carHandle)
+void EngineSynth::addCar(int index, const char *carName, void *carHandle, void *soundFile)
 {
     if (!p->ready || p->thread)
         return;
 
-    const fo::EngineSpec spec = specOf(carHandle);
+    const fo::EngineSpec spec = specOf(carHandle, soundFile);
     std::ostringstream key;
 
-    key << spec.name << ' ' << (int)spec.redline << ' ' << (int)spec.idle;
+    key << carName << ": " << spec.name << ' ' << (int)spec.redline << ' ' << (int)spec.idle;
 
-    // Calibration takes time: once per kind of engine
+    // Calibration takes time: once per model of car. Two models never share an engine.
     std::unique_ptr<fo::Engine> &model = p->cache[key.str()];
 
     if (!model)
     {
-        GfLogInfo("Engine sound of car %d: %s\n", index, key.str().c_str());
+        GfLogInfo("Engine sound of car %d, from %s: %s\n", index, soundFile ? "its own file" : "the library", key.str().c_str());
         model.reset(new fo::Engine(spec));
         model->warmStart();
     }
 
     p->models[index].reset(new fo::Engine(*model));
+}
+
+bool EngineSynth::cracks(int car) const
+{
+    const std::map<int, std::unique_ptr<fo::Engine> >::const_iterator it = p->models.find(car);
+
+    return it != p->models.end() && it->second->spec.shiftTime < QuickShift && plays(car);
 }
 
 bool EngineSynth::plays(int car) const
@@ -329,6 +422,8 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
             v.car = w.car;
             v.stereo = w.stereo;
             v.gearChanges = w.in.gearChanges;
+            v.upShifts = w.in.upShifts;
+            v.cut = 0;
         }
     }
 
@@ -344,7 +439,20 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
         // An engine that idles is fed a little: with the throttle shut, it died away.
         const float idle = std::max(0.0f, std::min(1.0f, (1500.0f - w.in.rpm) / 400.0f)) * 0.08f;
 
-        v.engine->hold(w.in.rpm, std::max(w.in.gas, idle), w.in.limiter, w.in.on, 0.03);
+        // A gearbox with paddles changes up with the throttle open: the ignition is cut for a
+        // moment, and the unburnt mixture goes off in the hot exhaust. That is the crack heard.
+        if (v.upShifts != w.in.upShifts)
+        {
+            v.upShifts = w.in.upShifts;
+            if (v.engine->spec.shiftTime < QuickShift && w.in.rpm > 0.5 * v.engine->spec.redline)
+                v.cut = QuickShiftCut;
+        }
+
+        const bool cut = v.cut > 0;
+
+        if (cut)
+            v.cut--;
+        v.engine->hold(w.in.rpm, cut ? 1.0 : std::max(w.in.gas, idle), cut || w.in.limiter, w.in.on, 0.03);
 
         if (v.gearChanges != w.in.gearChanges)
         {

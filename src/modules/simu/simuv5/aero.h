@@ -30,6 +30,13 @@ typedef struct
     tdble	Clift[2];	/* front & rear lift due to body not wings */
     tdble	Cd;		    /* for aspiration, value updated depending on wing angles */
     tdble	CdBody;	    /* for aspiration, value without wings, for variable wing angles */
+
+    /* active aerodynamics, see SimAeroActive */
+    int		active;
+    tdble	flap;		    /* 1: open, 0: normal, -1: air brake */
+    tdble	openDrag, openLift[2];
+    tdble	brakeDrag, brakeLift[2];
+    tdble	minThrottle, minRads, maxLateral, minBrakeSpeed, moveTime;
 } tAero;
 
 

@@ -25,6 +25,8 @@ typedef struct
     tdble	maxSpeed;	/* in rad/s */
     tdble	steer;		/* current steer value */
     tdble	steerWheelRot;	/* in rad */
+    tdble	rearLock;	/* in rad, 0 if the rear wheels do not steer */
+    tdble	rearLow, rearHigh;	/* m/s: opposite to the front wheels below, same side above */
 
 } tSteer;
 

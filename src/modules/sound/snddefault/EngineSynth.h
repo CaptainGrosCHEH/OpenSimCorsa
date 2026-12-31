@@ -33,6 +33,7 @@ struct SynthInput
     bool on;         // false: engine off, or car out of the race
     bool limiter;    // ignition cut by the rev limiter
     int gearChanges; // counter
+    int upShifts;     // gears changed up with the throttle open
     Place place;
 
     SynthInput();
@@ -47,7 +48,8 @@ public:
     ~EngineSynth();
 
     // Prepare the engine of a car. Slow (a fraction of a second).
-    void addCar(int index, void *carHandle);
+    void addCar(int index, const char *carName, void *carHandle, void *soundFile);
+    bool cracks(int car) const; ///< the engine itself makes the noise of a quick gear change
 
     // Cars to be heard, most important first. The first one is the one the
     // camera follows if followed is true: it is then heard in stereo.
