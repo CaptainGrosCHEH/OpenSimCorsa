@@ -5,11 +5,11 @@
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd); T=${TRAVAIL:-$R/.travail}; mkdir -p "$T"; cd "$R"
 [ -f speed-dreams-data/CMakeLists.txt ] || git submodule update --init --depth 1
-if ! command -v i686-w64-mingw32-g++-posix >/dev/null || ! command -v cmake >/dev/null; then
+if ! command -v i686-w64-mingw32-g++-posix >/dev/null || [ ! -f /usr/i686-w64-mingw32/lib/libz.a ] || ! command -v cmake >/dev/null; then
     S=$([ "$(id -u)" = 0 ] || echo sudo)
     $S apt-get update -qq
     $S env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends cmake make g++ pkg-config \
-        g++-mingw-w64-i686-posix python3 zip unzip xz-utils >/dev/null
+        g++-mingw-w64-i686-posix libz-mingw-w64-dev python3 zip unzip xz-utils >/dev/null
 fi
 export BIBLIOTHEQUES=/tmp/bibliotheques-windows PKG_CONFIG_LIBDIR=/none
 if [ ! -f $BIBLIOTHEQUES/complet ]; then
@@ -20,10 +20,15 @@ if [ ! -f $BIBLIOTHEQUES/complet ]; then
     rm -rf "$T/bib"; touch $BIBLIOTHEQUES/complet
 fi
 B=$BIBLIOTHEQUES
+G=$(dirname "$(i686-w64-mingw32-g++-posix -print-file-name=libstdc++-6.dll)")
 [ -f "$T/windows/CMakeCache.txt" ] || cmake -S . -B "$T/windows" -DCMAKE_BUILD_TYPE=Release -DOPTION_TRACKEDITOR=OFF \
+    -Dlibstdcxx_path="$G/libstdc++-6.dll" -Dlibgcc_path="$G/libgcc_s_dw2-1.dll" \
+    -Dlibwinpthread_path=/usr/i686-w64-mingw32/lib/libwinpthread-1.dll \
+    -DCMAKE_CXX_FLAGS=-DUTF8PROC_STATIC -DZLIB_LIBRARY=/usr/i686-w64-mingw32/lib/libz.a \
+    "-Dminizip_LIBRARIES=$B/lib/libminizip.a;/usr/i686-w64-mingw32/lib/libz.a" \
     -DOPTION_CUSTOM_3RDPARTY=ON -DCMAKE_PREFIX_PATH=$B -DCMAKE_TOOLCHAIN_FILE="$R/outils/windows.cmake" \
     "-DCMAKE_CXX_STANDARD_LIBRARIES=-L$B/lib -lfreetype -lws2_32 -lwldap32 -lcrypt32 -lbcrypt -liphlpapi -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -lplibul -lwinmm" \
-    > "$T/cmake-windows.txt" 2>&1 || { tail -30 "$T/cmake-windows.txt"; exit 1; }
+    > "$T/cmake-windows.txt" 2>&1 || { tail -30 "$T/cmake-windows.txt"; rm -f "$T/windows/CMakeCache.txt"; exit 1; }
 cmake --build "$T/windows" -j"$(nproc)" > "$T/compilation-windows.txt" 2>&1 \
     || { grep -E "error|undefined|\*\*\*" "$T/compilation-windows.txt" | head -30; exit 1; }
 

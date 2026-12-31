@@ -4,9 +4,6 @@ name: Essai sur Windows
 # temporaire "essai-binaires". Captures et journaux : branche temporaire "essai-resultat".
 on:
   workflow_dispatch:
-  push:
-    branches: [launcher]
-    paths: ['ci/essai_windows.py', '.github/workflows/essai-windows.yml']
 
 permissions:
   contents: write

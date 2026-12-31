@@ -15,7 +15,7 @@ if ! dpkg -s libopenscenegraph-dev libplib-dev xdotool xvfb >/dev/null 2>&1; the
         xvfb xdotool imagemagick libgl1-mesa-dri python3 python3-pil zip xz-utils >/dev/null
 fi
 [ -f "$T/linux/CMakeCache.txt" ] || cmake -S . -B "$T/linux" -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-    -DCMAKE_INSTALL_PREFIX="$T/jeu" -DOPTION_TRACKEDITOR=OFF > "$T/cmake.txt" 2>&1 || { tail -30 "$T/cmake.txt"; exit 1; }
+    -DCMAKE_INSTALL_PREFIX="$T/jeu" -DOPTION_TRACKEDITOR=OFF > "$T/cmake.txt" 2>&1 || { tail -30 "$T/cmake.txt"; rm -f "$T/linux/CMakeCache.txt"; exit 1; }
 cmake --build "$T/linux" -j"$(nproc)" > "$T/compilation.txt" 2>&1 || { grep -E "error|\*\*\*" "$T/compilation.txt" | head -30; exit 1; }
 cmake --install "$T/linux" > /dev/null
 gcc -shared -fPIC -o "$T/faux-volant.so" outils/faux-volant.c
