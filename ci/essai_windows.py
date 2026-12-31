@@ -151,4 +151,3 @@ except subprocess.TimeoutExpired:
     print('Course sans affichage : trop longue', flush=True)
 
 sys.exit(1 if errors else 0)
-

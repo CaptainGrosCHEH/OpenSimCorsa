@@ -71,7 +71,10 @@ SndDefault::~SndDefault()
 void SndDefault::init(Situation* s){
     grInitSound(s,s->_ncars);
 }
+static void waitVolume();
+
 void SndDefault::shutdown(){
+	waitVolume();
     grShutdownSound();
 }
 void SndDefault::refresh(Situation *s, Camera	*camera){
@@ -150,12 +153,49 @@ static float mixerVolume(float)
 }
 #endif
 
+// Asking Windows may take a while: done aside, or the picture would jerk.
+#include <atomic>
+#include <SDL2/SDL.h>
+
+static std::atomic<float> systemVolume(-1.0f), wantedVolume(-1.0f);
+static std::atomic<bool> asking(false);
+static SDL_Thread *asker = NULL;
+
+static int SDLCALL askVolume(void *)
+{
+	systemVolume = mixerVolume(wantedVolume.exchange(-1.0f));
+	asking = false;
+
+	return 0;
+}
+
+static void waitVolume()
+{
+	if (asker)
+		SDL_WaitThread(asker, NULL);
+	asker = NULL;
+}
+
+// The last known value. Each call starts a new reading.
 float SndDefault::getSystemVolume() const
 {
-	return mixerVolume(-1.0f);
+#ifdef _WIN32
+	if (!asking)
+	{
+		waitVolume();
+		asking = true;
+		asker = SDL_CreateThread(askVolume, "volume", NULL);
+		if (!asker)
+			asking = false;
+	}
+#endif
+
+	return systemVolume;
 }
 
 void SndDefault::setSystemVolume(float vol)
 {
-	mixerVolume(vol < 0.0f ? 0.0f : vol);
+	wantedVolume = vol < 0.0f ? 0.0f : vol > 1.0f ? 1.0f : vol;
+	systemVolume = (float)wantedVolume;
+	getSystemVolume();
 }

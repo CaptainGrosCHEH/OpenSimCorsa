@@ -528,7 +528,7 @@ void RmTelemetryDraw(tSituation *s)
     {
         lastVolume = now;
         systemVolume = LegacyMenu::self().soundEngine()->getSystemVolume();
-        if (!volumeTold && s && s->currentTime > 0.0)
+        if (!volumeTold && s && s->currentTime > 4.0)
         {
             volumeTold = true;
             GfLogInfo("Volume of the game in the mixer of the system: %.2f\n", systemVolume);
