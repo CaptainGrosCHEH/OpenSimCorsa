@@ -1,0 +1,42 @@
+name: Essai sur Windows
+
+# Essaie le paquet de la preversion "launcher-essai" sur une vraie machine Windows.
+on:
+  push:
+    branches: [launcher]
+    paths: ['ci/essai_windows.py', '.github/workflows/essai-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  essai:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SDL_AUDIODRIVER: dummy
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paquet et OpenGL logiciel
+        shell: bash
+        run: |
+          gh release download launcher-essai -p OpenSimCorsa-Windows.zip
+          mkdir "essai win" && 7z x -y "-oessai win" OpenSimCorsa-Windows.zip > /dev/null
+          gh release download -R pal1000/mesa-dist-win -p '*release-msvc.7z' -O mesa.7z
+          7z x -y -omesa mesa.7z > /dev/null
+          cp mesa/x86/opengl32.dll mesa/x86/libgallium_wgl.dll "essai win/OpenSimCorsa/bin/"
+          pip install -q pyautogui pygetwindow pillow
+      - name: Essai
+        shell: bash
+        run: python ci/essai_windows.py "essai win/OpenSimCorsa" sortie 2>&1 | tee essai.txt; exit ${PIPESTATUS[0]}
+      - name: Captures
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p sortie; cp essai.txt sortie/ || true
+          find ~ -path '*OpenSimCorsa.settings*' -name '*.log' -exec cp {} sortie/ \; 2>/dev/null || true
+          7z a captures.zip ./sortie/* > /dev/null
+          gh release upload launcher-essai captures.zip --clobber

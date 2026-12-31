@@ -9,6 +9,15 @@ commit `a365c27` du 26 décembre 2026. Instructions de compilation :
 
 ## Ce qui change
 
+- **Launcher** : application à part (`src/launcher`) qui règle la voiture, le circuit, la météo,
+  les adversaires, le pilotage et l'affichage, lance la course et montre les résultats. Les
+  menus du jeu restent complets.
+- **Courses** : week-end complet, course au tour ou au temps, plusieurs catégories dans la même
+  course avec classement par catégorie, niveau des adversaires, réseau (hébergée ou rejointe).
+- **Météo changeante** : la pluie arrive, s'arrête ou va et vient ; la piste se mouille et
+  sèche, les adversaires changent de pneus.
+- **Rallye** : spéciales chronométrées avec départ et arrivée séparés, sans copilote.
+- **Contenu ajouté** : import d'un dossier ou d'un .zip depuis le launcher.
 - **Retour de force** : calcul à 500 Hz, envoi au volant par un thread dédié, effets de
   sous-virage, de bosses, de blocage des roues et de résistance à l'arrêt, profils par
   type de volant.
@@ -25,7 +34,21 @@ commit `a365c27` du 26 décembre 2026. Instructions de compilation :
   inversables dans le menu avec affichage de leur position.
 - **Stabilité** : deux plantages possibles corrigés.
 
-État : testé avec la physique du jeu et un volant simulé, pas encore avec un vrai volant.
+État : le retour de force fonctionne sur un Thrustmaster T300RS. Le réseau n'a été essayé
+qu'entre deux jeux sur la même machine.
+
+## Organisation
+
+| Partie | Dossiers |
+| --- | --- |
+| Launcher | `src/launcher` |
+| Moteur | le reste de `src` |
+| Contenu | `contenu` (ajouts de ce dépôt) et `speed-dreams-data` (données d'origine) |
+
+Le launcher écrit `config/raceman/launcher.xml` dans le dossier du joueur puis lance
+`speed-dreams-2 --startrace launcher --oneshot`. Il ne partage avec le moteur que ces fichiers.
+Le dossier du joueur est `Documents\OpenSimCorsa.settings` sous Windows et `~/.opensimcorsa`
+sous Linux. Pour ajouter du contenu : [contenu/README.md](contenu/README.md).
 
 ## Code écrit avec une IA
 

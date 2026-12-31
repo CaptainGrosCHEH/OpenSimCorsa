@@ -3,13 +3,44 @@ Licence GPL v2 ou ulterieure (voir LICENSE), et licences libres des donnees.
 Sources : https://github.com/CaptainGrosCHEH/OpenSimCorsa
 
 LANCER
-1. Dezippe tout le dossier.
+1. Dezippe tout le dossier (l'ancienne version peut rester a cote).
 2. Ouvre "Lancer OpenSimCorsa.bat".
 Windows peut afficher un avertissement, car le programme n'est pas signe.
+Le launcher prepare la course, puis PILOTER lance le jeu. A la fin de la course,
+ou si tu abandonnes, tu reviens au launcher.
+"Menus du jeu" ouvre les anciens menus, qui restent complets.
 
-CONTENU
-Une voiture et un circuit (Jarama) sont fournis. Les autres se telechargent
-depuis le jeu, dans le menu des telechargements.
+TU VIENS DE L'ANCIENNE VERSION
+Cette version a son propre dossier de reglages. Pour retrouver ton volant :
+page PILOTAGE, "Reprendre les reglages de volant de l'ancienne version".
+Verifie ensuite les pedales et la force avant de rouler.
+
+LE LAUNCHER
+COURSE       partie rapide, week-end (essais, qualifications, course), essais
+             libres ou rallye ; en tours ou en minutes ; degats, essence, usure.
+VOITURE      choix, peinture, reglages.
+CIRCUIT      etat du sol, heure, saison, meteo. "Evolution" : la pluie peut
+             arriver, s'arreter ou aller et venir pendant la course.
+ADVERSAIRES  nombre, niveau, une ou plusieurs categories dans la meme course.
+RESEAU       heberger ou rejoindre.
+PROFILS      garde tout un choix de course sous un nom.
+
+RALLYE
+Les voitures partent une par une et courent contre la montre, du depart (bandeau
+vert) a l'arrivee (damier). Le jeu annonce la distance restante. Pas de
+copilote. Les seuls trajets pour l'instant sont ceux du circuit fourni.
+
+RESEAU
+L'hote choisit la course et lance ; les autres entrent son adresse. Chacun doit
+avoir un nom different et la meme version du jeu, avec le meme contenu.
+Sur internet, l'hote doit ouvrir le port UDP 28500 de sa box.
+L'invite coche "Ready to race", puis l'hote clique "Force Start".
+Il n'y a pas d'adversaires de l'ordinateur en reseau.
+
+AJOUTER DES VOITURES ET DES CIRCUITS
+Page CONTENU : glisse un .zip ou un dossier dans la fenetre. Le contenu fourni
+est une voiture (Cavallo 360, aussi en version GT2) et un circuit (Jarama).
+D'autres se telechargent depuis les menus du jeu.
 
 PREMIER ESSAI AVEC UN VOLANT
 1. Dans le pilote du volant, regle la force au minimum et garde les mains hors
@@ -59,6 +90,6 @@ Options, affichage, "Full-screen". En jeu, Alt+Entree bascule entre plein ecran
 et fenetre. Le plein ecran utilise toujours la resolution du bureau.
 
 REGLAGES DU JEU
-Ils sont en general dans Documents\speed-dreams-2.settings, et partages avec
-Speed Dreams s'il est installe. En cas de souci au demarrage, renomme ce
-dossier : le jeu en recreera un neuf.
+Ils sont en general dans Documents\OpenSimCorsa.settings (Linux : ~/.opensimcorsa),
+avec les resultats, les profils et le contenu ajoute. En cas de souci au
+demarrage, renomme ce dossier : le jeu en recreera un neuf.

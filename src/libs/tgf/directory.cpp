@@ -116,13 +116,13 @@ bool GfDirExists(const char* pszName)
 		// TODO: Take of the possible _multiple_ trailing (anti-)slashes ...
 		char* pszNameNoTrailSlash = strdup(pszName);
 		pszNameNoTrailSlash[strlen(pszName)-1] = 0;
-		const bool bAnswer = (stat(pszNameNoTrailSlash, &st) ? false : true);
+		const bool bAnswer = !stat(pszNameNoTrailSlash, &st) && (st.st_mode & S_IFMT) == S_IFDIR;
 		free(pszNameNoTrailSlash);
 		return bAnswer;
 	}
 	else
 #endif
-		return stat(pszName, &st) ? false : true;
+		return !stat(pszName, &st) && (st.st_mode & S_IFMT) == S_IFDIR;
 }
 
 /** Create a directory and the parents if needed

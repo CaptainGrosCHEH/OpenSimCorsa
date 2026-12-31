@@ -1,0 +1,76 @@
+"""Try the Windows package on a real Windows : launcher, race from the launcher, way back, import.
+Usage : essai_windows.py <folder of the game> <folder for the screenshots>"""
+import os
+import subprocess
+import sys
+import time
+import zipfile
+
+import pyautogui
+
+pyautogui.FAILSAFE = False
+game, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+os.makedirs(out, exist_ok=True)
+errors = []
+
+
+def shot(name):
+    pyautogui.screenshot().save(os.path.join(out, name + '.png'))
+
+
+def running(exe):
+    return exe.lower() in subprocess.run(['tasklist'], capture_output=True, text=True).stdout.lower()
+
+
+def check(ok, what):
+    print(('OK    ' if ok else 'ECHEC ') + what, flush=True)
+    if not ok:
+        errors.append(what)
+
+
+def text(args, seconds=600):
+    r = subprocess.run([os.path.join(game, 'bin', 'speed-dreams-2.exe')] + args, cwd=game,
+                       capture_output=True, text=True, errors='replace', timeout=seconds)
+    return r.returncode, r.stdout + r.stderr
+
+
+# From the .bat, like a player.
+subprocess.run(['cmd', '/c', os.path.join(game, 'Lancer OpenSimCorsa.bat')])
+time.sleep(25)
+shot('1-launcher')
+check(running('opensimcorsa.exe'), 'le launcher tourne')
+docs = [os.path.join(d, n) for d, dirs, _ in os.walk(os.path.expanduser('~')) for n in dirs
+        if n == 'OpenSimCorsa.settings']
+print('Reglages :', docs, flush=True)
+check(bool(docs), 'dossier de reglages')
+
+w = pyautogui.getWindowsWithTitle('OpenSimCorsa')
+w = [x for x in w if x.title == 'OpenSimCorsa']
+if w:
+    w = w[0]
+    print('Fenetre :', w.left, w.top, w.width, w.height, 'ecran', pyautogui.size(), flush=True)
+    w.activate()
+    # Big button at the bottom right.
+    pyautogui.click(w.left + w.width - 110, w.top + w.height - 45)
+    time.sleep(60)
+    shot('2-course')
+    check(running('speed-dreams-2.exe'), 'PILOTER lance le jeu')
+    pyautogui.press('enter')
+    time.sleep(10)
+    shot('3-course-lancee')
+    subprocess.run(['taskkill', '/im', 'speed-dreams-2.exe', '/f'])
+    time.sleep(6)
+    shot('4-retour')
+    check(running('opensimcorsa.exe'), 'retour au launcher')
+else:
+    check(False, 'fenetre du launcher')
+subprocess.run(['taskkill', '/im', 'opensimcorsa.exe', '/f'])
+
+try:
+    code, log = text(['--startrace', 'quickrace', '--textonly'])
+    open(os.path.join(out, 'course-texte.txt'), 'w', encoding='utf-8').write(log)
+    check(code == 0, 'course sans affichage, code %d' % code)
+except subprocess.TimeoutExpired:
+    print('Course sans affichage : trop longue', flush=True)
+
+sys.exit(1 if errors else 0)

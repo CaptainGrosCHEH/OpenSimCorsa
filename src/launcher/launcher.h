@@ -157,6 +157,9 @@ void launchMenus();
 /** Install the cars and tracks found in a folder or a .zip file. @return what was done. */
 std::string contentInstall(const std::string &path, bool &ok);
 
+/** Same thing for a path in UTF-8 given by the player, who then sees the result. */
+void contentDrop(const char *file);
+
 /** List the names in a folder ("folders" : only sub-folders, else only files). */
 std::vector<std::string> listDir(const std::string &path, bool folders);
 

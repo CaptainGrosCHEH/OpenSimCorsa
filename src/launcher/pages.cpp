@@ -926,7 +926,9 @@ void pageResults()
             if (i)
                 ImGui::SameLine();
             ImGui::PushStyleColor(ImGuiCol_Button, (int)i == resultSession ? Red : ImGui::GetStyle().Colors[ImGuiCol_Button]);
-            if (ImGui::Button(result.sessions[i].name.c_str()))
+            // Names are plain ASCII in the files, since the game writes them on its own screens too.
+            const std::string &name = result.sessions[i].name;
+            if (ImGui::Button(name == "Speciale" ? "Spéciale" : name == "Online Race" ? "Course en réseau" : name.c_str()))
                 resultSession = (int)i;
             ImGui::PopStyleColor();
         }
@@ -1069,6 +1071,20 @@ void pageContent()
     ImGui::SameLine();
     if (ImGui::Button("Relire les voitures et circuits"))
         dataReload();
+
+    static char given[1024];
+    ImGui::SetNextItemWidth(560);
+    ImGui::InputTextWithHint("##path", "Ou colle ici le chemin du .zip ou du dossier", given, sizeof(given));
+    ImGui::SameLine();
+    if (ImGui::Button("Installer") && given[0])
+    {
+        // Windows copies a path between quotes.
+        std::string p = given;
+        if (p.size() > 2 && p[0] == '"' && p[p.size() - 1] == '"')
+            p = p.substr(1, p.size() - 2);
+        contentDrop(p.c_str());
+        given[0] = 0;
+    }
 
     part("INSTALLÉ");
     if (ImGui::BeginTable("content", 3, ImGuiTableFlags_RowBg))

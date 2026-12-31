@@ -270,7 +270,7 @@ static void firstRun()
     Cfg::save();
 }
 
-static void dropped(char *file)
+void contentDrop(const char *file)
 {
     std::string path = file;
 #ifdef _WIN32
@@ -354,7 +354,7 @@ int main(int argc, char *argv[])
             else if (e.type == SDL_DROPFILE)
             {
                 if (!playing)
-                    dropped(e.drop.file);
+                    contentDrop(e.drop.file);
                 SDL_free(e.drop.file);
             }
         }
