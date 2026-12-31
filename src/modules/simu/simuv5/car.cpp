@@ -89,7 +89,8 @@ SimCarConfig(tCar *car)
     car->ABS_SlipScale = 0.1f;
     car->ABS_BrakeScale = 1.0f;
 
-    enabling = GfParmGetStr(hdle, SECT_FEATURES, PRM_AEROTOCG, VAL_NO);
+    enabling = GfParmGetStr(hdle, SECT_FEATURES, PRM_AEROTOCG,
+        GfParmGetStr(hdle, SECT_FEATURES, PRM_AEROTOCG2, VAL_NO));
     if (strcmp(enabling, VAL_YES) == 0)
     {
         car->features = car->features | FEAT_AEROTOCG;
@@ -678,7 +679,8 @@ SimCarUpdateForces(tCar *car)
     F.F.z += car->wing[i].forces.z + car->aero.lift[i];
     F.F.x += car->wing[i].forces.x;
     /* moments */
-    F.M.y -= (car->wing[i].forces.z + car->aero.lift[i]) * car->wing[i].staticPos.x +
+    // The positions are those from the centre of gravity: the drag of a high wing lifts the nose.
+    F.M.y -= (car->wing[i].forces.z + car->aero.lift[i]) * car->wing[i].staticPos.x -
         car->wing[i].forces.x * car->wing[i].staticPos.z;
     }
 

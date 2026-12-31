@@ -23,7 +23,7 @@ for arg in sys.argv[2:]:
 open(path, 'w', encoding='utf-8').write(text)
 
 if '--volant' in sys.argv:
-    # The fake wheel of faux-volant.c : pedals, wheel, handbrake. Paddles : buttons 5 (up) and 6 (down).
+    # The fake wheel of faux-volant.c : pedals, wheel, handbrake. Paddles : buttons 5 (up) and 6 (down). Handbrake : button 3.
     controls = {
         'transmission': 'auto', 'auto reverse': 'no',
         'left steer': 'AXIS0-1', 'left steer min': 0, 'left steer max': 1, 'left steer power': -1,
@@ -31,7 +31,7 @@ if '--volant' in sys.argv:
         'throttle': 'AXIS0-0', 'throttle min': 1, 'throttle max': -1, 'throttle power': 1,
         'brake': 'AXIS1-0', 'brake min': 1, 'brake max': -1, 'brake power': 1,
         'clutch': 'AXIS2-0', 'clutch min': 1, 'clutch max': -1, 'clutch power': 1,
-        'up shift': 'BTN5-1', 'down shift': 'BTN6-1',
+        'up shift': 'BTN5-1', 'down shift': 'BTN6-1', 'ebrake cmd': 'BTN3-1',
     }
     path = root + '/drivers/human/preferences.xml'
     if not os.path.exists(path):

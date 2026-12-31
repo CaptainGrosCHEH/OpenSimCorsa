@@ -37,6 +37,7 @@ SET(OSGGRAPH_HEADERS Utils/OsgVectorArrayAdapter.h
 
                      Car/OsgCar.h
                      Car/OsgCarLight.h
+                     Car/OsgCockpit.h
                      Car/OsgWheel.h
                      Car/OsgBrake.h
                      #Car/OsgCarShadow.h
@@ -80,6 +81,7 @@ SET(OSGGRAPH_SOURCES Utils/OsgLightTransform.cpp
 
                      Car/OsgCar.cpp
                      Car/OsgCarLight.cpp
+                     Car/OsgCockpit.cpp
                      Car/OsgWheel.cpp
                      Car/OsgBrake.cpp
                      #Car/OsgCarShadow.cpp

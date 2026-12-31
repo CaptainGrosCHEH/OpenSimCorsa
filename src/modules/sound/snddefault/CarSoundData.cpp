@@ -81,6 +81,9 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
     attenuation = 0.0f;
     cameraDistance = 0.0f;
     synthGear = 0;
+    synthFoot = 0.0f;
+    own_backfire = own_gear_change = NULL;
+    backfire_volume = gear_change_volume = 1.0f;
     base_frequency = 0.0f;
 }
 
@@ -238,11 +241,15 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
     synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN));
     synth.rpm = car->_enginerpm * 60.0f / (2.0f * (float)PI);
     synth.gas = car->ctrl.accelCmd;
+    // The automatic clutch closes the throttle as the gear changes: remember it for a moment
+    synthFoot = MAX(car->ctrl.accelCmd, 0.85f * synthFoot);
     synth.speed = car->_speed_xy;
     synth.limiter = car->_enginerpmRedLine > 0.0f
         && car->_enginerpm > 0.995f * car->_enginerpmRedLine && car->ctrl.accelCmd > 0.2f;
 
     if (car->_gear != synthGear) {
+        if (car->_gear > synthGear && synthGear >= 1 && synthFoot > 0.4f)
+            synth.upShifts++;
         synthGear = car->_gear;
         synth.gearChanges++;
     }

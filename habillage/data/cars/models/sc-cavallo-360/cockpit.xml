@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Instruments du cockpit de cette voiture. Explications : habillage/COCKPIT.md -->
+<!DOCTYPE params SYSTEM "../../../params.dtd">
+<params name="Cockpit" type="template">
+	<section name="Cockpit Displays">
+		<!-- Eau -->
+		<section name="1">
+			<attstr name="type" val="gauge"/>
+			<attstr name="signal" val="water temperature"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.5075"/>
+			<attnum name="zpos" val="0.674"/>
+			<attnum name="width" val="0.047"/>
+			<attnum name="min" val="50"/>
+			<attnum name="max" val="130"/>
+			<attnum name="count" val="9"/>
+		</section>
+		<!-- Huile -->
+		<section name="2">
+			<attstr name="type" val="gauge"/>
+			<attstr name="signal" val="oil temperature"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.4605"/>
+			<attnum name="zpos" val="0.704"/>
+			<attnum name="width" val="0.047"/>
+			<attnum name="min" val="50"/>
+			<attnum name="max" val="170"/>
+			<attnum name="count" val="9"/>
+		</section>
+		<!-- Essence -->
+		<section name="3">
+			<attstr name="type" val="gauge"/>
+			<attstr name="signal" val="fuel"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.4595"/>
+			<attnum name="zpos" val="0.643"/>
+			<attnum name="width" val="0.047"/>
+			<attnum name="min" val="0"/>
+			<attnum name="max" val="100"/>
+			<attnum name="count" val="9"/>
+			<attnum name="warning" val="8"/>
+		</section>
+		<!-- Rapport engage, au bas du compte-tours -->
+		<section name="4">
+			<attstr name="type" val="gear"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.3785"/>
+			<attnum name="zpos" val="0.655"/>
+			<attnum name="width" val="0.016"/>
+			<attnum name="height" val="0.017"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- Frein a main -->
+		<section name="5">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="handbrake"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.4620"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- ABS -->
+		<section name="6">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="abs"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.4423"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- ESP et antipatinage -->
+		<section name="7">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="esp"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.4226"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- Moteur -->
+		<section name="8">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="engine"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.4029"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- Huile trop chaude -->
+		<section name="9">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="oil temperature"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.3832"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- Eau trop chaude -->
+		<section name="10">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="water temperature"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.3635"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- Essence -->
+		<section name="11">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="fuel"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.3438"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+			<attnum name="warning" val="8"/>
+		</section>
+		<!-- Feux -->
+		<section name="12">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="lights"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.3241"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+		<!-- Limiteur -->
+		<section name="13">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="limiter"/>
+			<attnum name="xpos" val="0.6236"/>
+			<attnum name="ypos" val="0.3044"/>
+			<attnum name="zpos" val="0.614"/>
+			<attnum name="width" val="0.0162"/>
+			<attstr name="background" val="#0b0c0e"/>
+		</section>
+	</section>
+</params>

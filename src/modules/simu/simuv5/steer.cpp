@@ -37,6 +37,11 @@ SimSteerConfig(tCar *car)
 	setupStWheelRot->stepsize = DEG2RAD(1.0);
 
 	car->steer.maxSpeed  = GfParmGetNum(hdle, SECT_STEER, PRM_STEERSPD, (char*)NULL, 1.0f);
+
+	car->steer.rearLock = GfParmGetNum(hdle, SECT_STEER, PRM_REARSTEERLOCK, (char*)NULL, 0.0f);
+	car->steer.rearLow = GfParmGetNum(hdle, SECT_STEER, PRM_REARSTEERLOW, (char*)NULL, 50.0f / 3.6f);
+	car->steer.rearHigh = MAX(car->steer.rearLow + 1.0f,
+		GfParmGetNum(hdle, SECT_STEER, PRM_REARSTEERHIGH, (char*)NULL, 80.0f / 3.6f));
 }
 
 
@@ -97,5 +102,15 @@ SimSteerUpdate(tCar *car)
 		car->wheel[FRNT_LFT].torques.x =
 		car->wheel->cosax * (-steer2 - car->wheel[FRNT_LFT].steer) * car->wheel[FRNT_LFT].prespinVel * car->wheel[FRNT_LFT].I / SimDeltaTime;
 		car->wheel[FRNT_LFT].steer = -steer2;
+	}
+
+	/* Rear wheels: to the other side at low speed, to turn shorter, to the same side at
+	   high speed, for stability. Little by little in between. */
+	if (car->steer.rearLock > 0.0f && car->steer.steerLock > 0.0f) {
+		const tdble v = fabs(car->DynGC.vel.x);
+		const tdble way = (2.0f * v - car->steer.rearLow - car->steer.rearHigh) / (car->steer.rearHigh - car->steer.rearLow);
+
+		car->wheel[REAR_RGT].steer = car->wheel[REAR_LFT].steer =
+			car->steer.rearLock * steer / car->steer.steerLock * MAX(-1.0f, MIN(1.0f, way));
 	}
 }

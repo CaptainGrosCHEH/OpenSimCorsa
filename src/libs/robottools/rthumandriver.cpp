@@ -92,6 +92,8 @@ typedef struct HumanContext
     tdble		distToStart;
     float		clutchTime;
     float		maxClutchTime;
+    float		blipTime;	// s left to bring the engine to the speed of a lower gear
+    int			blipGear;
     float		clutchdelay;
     float		antiLock;
     float		antiSlip;
@@ -279,6 +281,12 @@ void HumanDriver::shutdown(const int index)
     HCtx[idx] = 0;
 
     resume_keybd = true;
+}
+
+// Speed of the engine (rad/s) that the car would impose in this gear
+static float engineSpeedIn(const tCarElt *car, int gear)
+{
+    return fabs(car->_speed_x) * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2);
 }
 
 /*
@@ -718,6 +726,7 @@ void HumanDriver::new_race(int index, tCarElt* car, tSituation *s)
     tControlCmd	*cmd = HCtx[idx]->cmdControl;
     HCtx[idx]->autoClutch = true;
 
+    HCtx[idx]->blipTime = 0.0f;
     HCtx[idx]->maxClutchTime = GfParmGetNum(car->_carHandle, SECT_GEARBOX, PRM_SHIFTTIME, (char*)NULL, 0.2f);
     switch (car->_skillLevel) {
     case ARCADE:
@@ -1772,8 +1781,21 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     if (HCtx[idx]->clutchTime > 0.0f)
         HCtx[idx]->clutchTime -= s->deltaTime;
 
+    // Down a gear, the engine must turn faster: the clutch stays open and the throttle is
+    // blipped until it does. Else the driven wheels do it, and slide.
+    if (HCtx[idx]->blipTime > 0.0f)
+    {
+        const float wanted = MIN(engineSpeedIn(car, HCtx[idx]->blipGear), 0.98f * car->_enginerpmRedLine);
+
+        HCtx[idx]->blipTime -= s->deltaTime;
+        if (car->_enginerpm >= 0.96f * wanted || car->_speed_x < 5.0f || !HCtx[idx]->autoClutch)
+            HCtx[idx]->blipTime = 0.0f;
+        else
+            car->_accelCmd = MAX(car->_accelCmd, MIN(1.0f, 0.25f + 6.0f * (wanted - car->_enginerpm) / car->_enginerpmRedLine));
+    }
+
     // automatically adjust throttle when auto-shifting
-    if (HCtx[idx]->clutchTime > 0.0f && HCtx[idx]->autoClutch && car->_gear >= 1 && car->_speed_xy > 10) {
+    else if (HCtx[idx]->clutchTime > 0.0f && HCtx[idx]->autoClutch && car->_gear >= 1 && car->_speed_xy > 10) {
         // Match the speed of the engine. Above it, the throttle pushes the car while braking.
         double rpm = 1.01 * car->_speed_xy * car->_gearRatio[car->_gear + car->_gearOffset] / car->_wheelRadius(2);
 
@@ -1943,19 +1965,6 @@ static void common_brake(const int idx, tCarElt* car, tSituation *s)
 /*
  * Changes from original: none
  */
-// Speed of the engine (rad/s) that the car would impose in this gear
-static float engineSpeedIn(const tCarElt *car, int gear)
-{
-    return fabs(car->_speed_x) * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2);
-}
-
-// Electronic protection of sequential gearboxes: no gear that would break the engine.
-// Nothing is said on the screen: the player asked for it
-static bool downshiftAllowed(const tCarElt *car)
-{
-    return car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmRedLine * 0.98f;
-}
-
 // Paddle pulled down in first gear, neutral or reverse: neutral if it is allowed,
 // then reverse, once the car has nearly stopped.
 static int downFromFirst(const tCarElt *car, bool neutral)
@@ -1973,6 +1982,8 @@ static int downFromFirst(const tCarElt *car, bool neutral)
     return car->_gear;
 }
 
+static const float MaxBlipTime = 0.35f; // s
+
 static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
 {
     tdble ret = 0.0f;
@@ -1981,6 +1992,17 @@ static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
     {
         if (newGear != gear)
             HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime;
+
+        if (newGear >= 1 && newGear < gear && car->_speed_x > 5.0f)
+        {
+            HCtx[idx]->blipTime = MaxBlipTime;
+            HCtx[idx]->blipGear = newGear;
+        }
+        if (HCtx[idx]->blipTime > 0.0f)
+        {
+            HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime;
+            return 1.0f;
+        }
 
         if (gear == 1 && car->_speed_xy < 10 && HCtx[idx]->clutchTime > 0)
             // Hold clutch at 1/2 to allow a faster launch from stationary
@@ -2039,9 +2061,7 @@ void HumanDriver::drive_mt(int index, tCarElt* car, tSituation *s)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_DN_SHFT].val)].edgeUp)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_DN_SHFT].deadZone == 1))
         {
-            if (!downshiftAllowed(car))
-                ; // refused
-            else if (car->_gear > 1)
+            if (car->_gear > 1)
                 car->_gearCmd--;
             else
                 car->_gearCmd = downFromFirst(car, HCtx[idx]->seqShftAllowNeutral);
@@ -2260,9 +2280,7 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_DN_SHFT].val)].edgeUp)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_DN_SHFT].deadZone == 1))
         {
-            if (!downshiftAllowed(car))
-                ; // refused
-            else if (car->_gear > 1)
+            if (car->_gear > 1)
             {
                 car->_gearCmd--;
                 HCtx[idx]->manual = true;

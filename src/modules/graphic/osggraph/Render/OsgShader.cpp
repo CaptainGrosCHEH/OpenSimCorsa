@@ -30,7 +30,79 @@
 #include "OsgCar.h"
 #include "OsgSky.h"
 
+#include <osg/Geode>
+#include <osgDB/FileNameUtils>
+#include <osg/Material>
+#include <osg/NodeVisitor>
+#include <osg/Texture>
+
 namespace osggraph {
+
+namespace {
+
+// Paint and its varnish are for the body. What is inside the car, or has a dull material,
+// shines as its material says: the sun made white bands on the dashboard.
+class DullParts : public osg::NodeVisitor
+{
+public:
+    DullParts() : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN) {}
+
+    virtual void apply(osg::Node &node)
+    {
+        if (osg::StateSet *set = dull(node.getStateSet()))
+            node.setStateSet(set);
+        traverse(node);
+    }
+
+    virtual void apply(osg::Geode &geode)
+    {
+        if (osg::StateSet *set = dull(geode.getStateSet()))
+            geode.setStateSet(set);
+        for (unsigned int i = 0; i < geode.getNumDrawables(); i++)
+            if (osg::StateSet *set = dull(geode.getDrawable(i)->getStateSet()))
+                geode.getDrawable(i)->setStateSet(set);
+    }
+
+private:
+    static osg::StateSet *dull(const osg::StateSet *set)
+    {
+        if (!set || set->getUniform("smoothness"))
+            return NULL;
+
+        const osg::Texture *texture = dynamic_cast<const osg::Texture *>
+            (set->getTextureAttribute(0, osg::StateAttribute::TEXTURE));
+        const osg::Image *image = texture ? texture->getImage(0) : NULL;
+        const std::string name = image ? osgDB::getSimpleFileName(image->getFileName()) : "";
+        const bool inside = name.find("-int.") != std::string::npos || name.compare(0, 9, "habitacle") == 0;
+        const osg::Material *material = dynamic_cast<const osg::Material *>
+            (set->getAttribute(osg::StateAttribute::MATERIAL));
+
+        if (!inside && !material)
+            return NULL;
+
+        const osg::Vec4 specular = material ? material->getSpecular(osg::Material::FRONT) : osg::Vec4(0.1f, 0.1f, 0.1f, 1.0f);
+        const float shine = material ? material->getShininess(osg::Material::FRONT) : 40.0f;
+        float level = std::max(specular[0], std::max(specular[1], specular[2]));
+
+        if (!inside && !(shine <= 48.0f && level <= 0.3f))
+            return NULL;
+
+        // The shader multiplies by the smoothness
+        const float smoothness = std::max(1.0f, std::min(shine, 60.0f));
+
+        level = std::min(level, 0.22f) / smoothness;
+
+        osg::StateSet *own = new osg::StateSet(*set, osg::CopyOp::SHALLOW_COPY);
+
+        own->addUniform(new osg::Uniform("specularColor", osg::Vec4(level, level, level, 1.0f)));
+        own->addUniform(new osg::Uniform("smoothness", smoothness));
+        own->addUniform(new osg::Uniform("reflectionMappingMethod", 0));
+
+        return own;
+    }
+};
+
+} // namespace
 
 SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
 {
@@ -68,6 +140,9 @@ SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
     stateset->addUniform(reflectionMappingMethod);
     stateset->addUniform(reflectionMap2DSampler);
     stateset->addUniform(reflectionMapCube);
+
+    DullParts dull;
+    car->accept(dull);
 }
 
 void SDCarShader::update(const osg::Matrixf &view)

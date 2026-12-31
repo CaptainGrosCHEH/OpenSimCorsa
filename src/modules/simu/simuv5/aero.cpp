@@ -93,6 +93,25 @@ SimAeroConfig(tCar *car)
     car->aero.Clift[0] *= aero_factor; // 4.0f;
     car->aero.Clift[1] *= aero_factor; // 4.0f;
 
+    tAero *aero = &(car->aero);
+
+    aero->active = GfParmExistsSection(hdle, SECT_ACTIVEAERO);
+    aero->flap = 0.0f;
+    if (aero->active)
+    {
+        aero->openDrag = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_OPENDRAG, (char*)NULL, 0.85f);
+        aero->openLift[0] = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_OPENFRONT, (char*)NULL, 0.6f);
+        aero->openLift[1] = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_OPENREAR, (char*)NULL, 0.6f);
+        aero->brakeDrag = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_BRAKEDRAG, (char*)NULL, 1.15f);
+        aero->brakeLift[0] = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_BRAKEFRONT, (char*)NULL, 1.0f);
+        aero->brakeLift[1] = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_BRAKEREAR, (char*)NULL, 1.0f);
+        aero->minThrottle = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_MINTHROTTLE, (char*)NULL, 0.95f);
+        aero->minRads = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_MINRPM, (char*)NULL, 576.0f); // 5500 rpm
+        aero->maxLateral = G * GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_MAXLATERAL, (char*)NULL, 0.9f); // in g
+        aero->minBrakeSpeed = GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_MINBRAKESPEED, (char*)NULL, 27.8f); // 100 km/h
+        aero->moveTime = MAX(0.02f, GfParmGetNum(hdle, SECT_ACTIVEAERO, PRM_AA_MOVETIME, (char*)NULL, 0.3f));
+    }
+
     car->aero.CdBody = 0.645f * Cx * FrntArea;
     car->aero.Cd = car->aero.CdBody;
 
@@ -141,9 +160,45 @@ SimAeroConfig(tCar *car)
 }
 
 
+// Active aerodynamics: the flaps open on the straights, for less drag, and stand up to
+// help the brakes. As soon as one of the conditions is lost, they come back.
+static void
+SimAeroActive(tCar *car)
+{
+    tAero *aero = &(car->aero);
+    const tdble v = car->DynGC.vel.x;
+    tdble target = 0.0f;
+
+    if (!aero->active)
+        return;
+
+    if (car->ctrl->brakeCmd > 0.05f)
+        target = v > aero->minBrakeSpeed ? -1.0f : 0.0f;
+    else if (car->ctrl->accelCmd >= aero->minThrottle && car->engine.rads >= aero->minRads
+             && fabs(v * car->DynGC.vel.az) < aero->maxLateral)
+        target = 1.0f;
+
+    const tdble step = SimDeltaTime / aero->moveTime;
+
+    aero->flap += MAX(-step, MIN(step, target - aero->flap));
+}
+
+static tdble
+activeFactor(const tCar *car, tdble open, tdble brake)
+{
+    if (!car->aero.active)
+        return 1.0f;
+
+    const tdble flap = car->aero.flap;
+
+    return flap >= 0.0f ? 1.0f + (open - 1.0f) * flap : 1.0f - (brake - 1.0f) * flap;
+}
+
 void
 SimAeroUpdate(tCar *car, tSituation *s)
 {
+    SimAeroActive(car);
+
     tdble	hm;
     int		i;
     tCar	*otherCar;
@@ -218,8 +273,10 @@ SimAeroUpdate(tCar *car, tSituation *s)
     hm = hm*hm;
     hm = hm*hm;
     hm = 2 * exp(-3.0f*hm);
-    car->aero.lift[0] = - car->aero.Clift[0] * v2 * hm;
-    car->aero.lift[1] = - car->aero.Clift[1] * v2 * hm;
+    car->aero.drag *= activeFactor(car, car->aero.openDrag, car->aero.brakeDrag);
+    for (i = 0; i < 2; i++)
+        car->aero.lift[i] = - car->aero.Clift[i] * v2 * hm
+            * activeFactor(car, car->aero.openLift[i], car->aero.brakeLift[i]);
 }
 
 static const char *WingSect[2] = {SECT_FRNTWING, SECT_REARWING};
@@ -558,4 +615,7 @@ SimWingUpdate(tCar *car, int index, tSituation* s)
     }
     else
         wing->forces.x = wing->forces.z = 0.0f;
+
+    wing->forces.x *= activeFactor(car, car->aero.openDrag, car->aero.brakeDrag);
+    wing->forces.z *= activeFactor(car, car->aero.openLift[index], car->aero.brakeLift[index]);
 }

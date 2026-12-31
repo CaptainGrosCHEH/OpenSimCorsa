@@ -344,7 +344,9 @@ SimDifferentialUpdate(tCar *car, tDifferential *differential, int first)
                 rate = 1.0f - exp(-propTq*propTq);
 
                 float pressure = tanh(rate*(spinVel1-spinVel0));
-                float bias = (DrTq >= 0 ? differential->dSlipMax : differential->dCoastSlipMax) * 0.5f* pressure;
+                // Under power, more torque goes to the slower wheel. When the engine brakes, it is
+                // the faster one that must be braked more: in both cases, their speeds get closer.
+                float bias = (DrTq >= 0 ? differential->dSlipMax : -differential->dCoastSlipMax) * 0.5f* pressure;
                 float open = 1.0f;// - rate;
                 DrTq0 = DrTq*(0.5f+bias) + spiderTq*open;
                 DrTq1 = DrTq*(0.5f-bias) - spiderTq*open;

@@ -39,6 +39,20 @@ static const char *soundDisabledStr = SND_ATT_SOUND_STATE_DISABLED;
 static const char *soundOpenALStr = SND_ATT_SOUND_STATE_OPENAL;
 static const char *soundPlibStr = SND_ATT_SOUND_STATE_PLIB;
 
+// A sample which belongs to one car, in its folder. NULL if there is none.
+static Sound* grCarSample(const std::string& folder, const char* name)
+{
+	if (!*name)
+		return NULL;
+
+	const std::string file = folder + name;
+
+	if (GfFileExists((std::string(GfLocalDir()) + file).c_str()) || GfFileExists((std::string(GfDataDir()) + file).c_str()))
+		return sound_interface->addSample(file.c_str(), ACTIVE_VOLUME | ACTIVE_PITCH, false);
+	GfLogError("No sound %s\n", file.c_str());
+	return NULL;
+}
+
 void grInitSound(tSituation* s, int ncars)
 {
 	char buf[256];
@@ -135,7 +149,23 @@ void grInitSound(tSituation* s, int ncars)
 		car_sound_data[i]->setTurboParameters (turbo_on, turbo_rpm, turbo_lag);
 		car_sound_data[i]->backfire = !strcmp(backfire, "true");
 		car_sound_data[i]->gear = !strcmp(gear, "true");
-		sound_interface->addEngine(car->index, handle);
+
+		// The sounds of this car only
+		const std::string folder = std::string("cars/models/") + car->_carName + "/";
+		void *soundFile = NULL;
+		if (GfFileExists((std::string(GfLocalDir()) + folder + "son.xml").c_str())
+			|| GfFileExists((std::string(GfDataDir()) + folder + "son.xml").c_str()))
+			soundFile = GfParmReadFileBoth(folder + "son.xml", GFPARM_RMODE_STD);
+		if (soundFile) {
+			CarSoundData* data = car_sound_data[car->index];
+			data->own_backfire = grCarSample(folder, GfParmGetStr(soundFile, "Samples", "backfire", ""));
+			data->own_gear_change = grCarSample(folder, GfParmGetStr(soundFile, "Samples", "gear change", ""));
+			data->backfire_volume = GfParmGetNum(soundFile, "Samples", "backfire volume", NULL, 1.0f);
+			data->gear_change_volume = GfParmGetNum(soundFile, "Samples", "gear change volume", NULL, 1.0f);
+		}
+		sound_interface->addEngine(car->index, car->_carName, handle, soundFile);
+		if (soundFile)
+			GfParmReleaseHandle(soundFile);
 	}
 
 	sound_interface->setSkidSound("data/sound/skid_tyres.wav");

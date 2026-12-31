@@ -63,7 +63,7 @@ class OpenalSoundInterface : public SoundInterface
 	void updateSynth(CarSoundData** car_sound_data, int n_cars);
 
  public:
-	virtual void addEngine(int car, void *carHandle);
+	virtual void addEngine(int car, const char *carName, void *carHandle, void *soundFile);
 
 	OpenalSoundInterface(float sampling_rate, int n_channels);
 	OpenalSoundInterface(const OpenalSoundInterface &); // = delete;

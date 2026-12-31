@@ -98,6 +98,17 @@ glissement ; poussiere, cailloux et ornieres dans le gravier ; etincelles contre
 un mur ; flammes et petarades a l'echappement quand tu leves le pied a haut
 regime ou passes un rapport.
 
+COCKPIT
+Cavallo 360 et GT2 : aiguilles d'eau, d'huile et d'essence, rapport engage, et
+voyants frein a main, ABS, ESP, moteur, huile, eau, essence, feux, limiteur.
+ABS et ESP clignotent quand ils agissent, et restent allumes si tu les as coupes.
+Les autres voitures seront equipees peu a peu.
+
+RETROGRADER
+La palette est toujours obeie, meme trop tot. Un coup de gaz automatique aide a
+passer sans blocage, mais tres au-dessus du regime maximal, les roues motrices
+glissent quand meme.
+
 PENALITE
 Couper un virage limite l'accelerateur a 20 % quelques secondes : un message en
 haut de l'ecran donne le temps restant. Pour ne plus en avoir : launcher, page
