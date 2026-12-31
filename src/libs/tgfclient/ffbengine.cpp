@@ -38,10 +38,11 @@ static void lowpass(float &state, float x, float dt, float tau)
     state += (x - state) * (tau > 0.0f ? 1.0f - std::exp(-dt / tau) : 1.0f);
 }
 
-// Linear up to 75 %, then progressive, so that details survive near the limit.
+// Linear up to 45 %, then progressive, so that details survive near the limit.
+// Early and long: near the limit of the tyres, there must be room left to feel it coming.
 static float softclip(float x)
 {
-    const float knee = 0.75f, room = 1.0f - knee;
+    const float knee = 0.45f, room = 1.0f - knee;
     const float a = std::fabs(x);
 
     if (a <= knee)

@@ -79,8 +79,8 @@ updateInstruments(tCar *car)
         MIN(1.0f, engine->Tq * engine->rads / MAX(1000.0f, car->carElt->_engineMaxPw)) : 0.0f;
     const tdble wind = 1.0f - exp(-fabs(car->DynGC.vel.x) / 12.0f);
     const tdble holed = MIN(1.0f, car->dammage / 8000.0f); // damaged radiators
-    const tdble water = 87.0f + 9.0f * power + 7.0f * (1.0f - wind) * (0.5f + power)
-        + 0.15f * (air - 20.0f) + 28.0f * holed;
+    const tdble water = car->engine.max_temp_water - 11.0f + 7.0f * power + 2.0f * (1.0f - wind) * (0.5f + power)
+        + 0.1f * (air - 20.0f) + 28.0f * holed;
     const tdble oil = 90.0f + 34.0f * power + 0.25f * (air - 20.0f) + 10.0f * (1.0f - wind) * power + 30.0f * holed;
 
     priv->waterTemp += (water - priv->waterTemp) * SimDeltaTime / 35.0f;

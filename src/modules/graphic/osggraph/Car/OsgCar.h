@@ -40,6 +40,7 @@ class SDCarShader;
 class SDReflectionMapping;
 class SDWheels;
 class SDBackFire;
+class SDCockpit;
 //class SDCarLight;
 
 class SDCar
@@ -82,6 +83,7 @@ private :
     //SDWheels    wheels;
     SDCarShader *shader;
     SDReflectionMapping *reflectionMapping;
+    SDCockpit *cockpit;
     //SDBackFire *backfire;
 
     int reflectionMappingMethod;

@@ -40,6 +40,7 @@
 #include <robottools.h>
 
 #include "OsgLoader.h"
+#include "OsgCockpit.h"
 #include "OsgCar.h"
 #include "OsgMath.h"
 #include "OsgScreens.h"
@@ -126,6 +127,7 @@ SDCar::SDCar(void) :
     car(NULL),
     shader(NULL),
     reflectionMapping(NULL),
+    cockpit(NULL),
     reflectionMappingMethod(REFLECTIONMAPPING_OFF)
 {
     _cockpit = false;
@@ -160,6 +162,7 @@ SDCar::~SDCar(void)
 
     delete shader;
     delete reflectionMapping;
+    delete cockpit;
 }
 
 void SDCar::loadCarLights()
@@ -821,6 +824,10 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
     if(_tachometer && TachometerSelector)
         gCar->addChild(TachometerSelector.get());
 
+    this->cockpit = new SDCockpit(car);
+    if (!this->cockpit->empty())
+        gCar->addChild(this->cockpit->getNode());
+
     pBody->addChild(gCar.get(), true);
     pBody->setSingleChildOn(1);
 
@@ -1125,6 +1132,8 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
         osg::Matrix rotation = osg::Matrix::rotate(tachometerNeedleAngle, osg::X_AXIS);
         this->TachometerRot->setMatrix(rotation);
     }
+
+    this->cockpit->update(car == CurCar && !driver && current, s->currentTime);
 
     if(_steer && SteerSelector)
     {

@@ -25,7 +25,7 @@ Règles :
 1. La discussion « contenu » ne modifie que `contenu/`. S'il lui faut un changement dans `src/`,
    elle le note dans `contenu/DEMANDES.md` avec un cas précis ; la discussion « moteur » le fait.
 2. La discussion « moteur » ne modifie pas `contenu/`, sauf ce fichier de demandes et un réglage que
-   la physique impose (elle le dit alors dans le message du commit).
+   la physique impose (elle le dit alors dans le message du commit). Elle répond dans `contenu/REPONSES.md`.
 3. Avant de commencer, puis avant de pousser : `git pull --rebase`. Jamais de `push --force`.
    La discussion « contenu » récupère le moteur par `git merge origin/launcher`.
 4. Petits commits en français, qui disent ce qui change pour le joueur.
@@ -38,12 +38,15 @@ Règles :
   nom dans `contenu/` le remplace.
 - `habillage/` : nom, logo, icône et textes du jeu, appliqués aux données à l'installation (avant `contenu/`).
   `habillage/logo/dessiner.py` redessine tout. Les auteurs et licences d'origine restent.
+- `habillage/COCKPIT.md` : ce qu'une voiture peut déclarer dans son dossier (instruments `cockpit.xml`, son `son.xml`, aéro active,
+  roues arrière directrices). Un son ou un instrument ne se met jamais dans `src/` pour une seule voiture.
 - `src/launcher/` : launcher (Dear ImGui). `src/modules/simu/simuv5/` : physique (500 Hz).
   `src/modules/graphic/osggraph/` : image. `src/modules/sound/snddefault/` : sons, moteur simulé.
   `src/libs/robottools/rthumandriver.cpp` : commandes du joueur, boîte. `src/libs/tgfclient/` :
   volant, retour de force. `src/modules/userinterface/legacymenu/racescreens/telemetry.cpp` : télémétrie.
 - `src/libs/tgfclient/french.cpp` : textes français de ce que les données n'ont qu'en anglais.
   `src/modules/graphic/osggraph/Render/OsgParticles.cpp` : fumée, poussière, traces de pneus, flammes.
+  `src/modules/graphic/osggraph/Car/OsgCockpit.cpp` : instruments du cockpit.
 - `ci/LISEZMOI.txt` : notice livrée au joueur, à tenir à jour (touches, réglages).
 
 ## Compiler et essayer (Ubuntu 24.04)
