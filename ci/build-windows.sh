@@ -42,5 +42,6 @@ cp $deps/bin/libosg{Sim,Terrain,Volume}.dll $out/bin/
 find $out -name '*.dll.a' -delete
 find $out \( -name '*.dll' -o -name '*.exe' \) -exec i686-w64-mingw32-strip --strip-unneeded {} + || true
 cp /src/ci/LISEZMOI.txt /src/LICENSE $out/
-printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" "bin\\speed-dreams-2.exe"\r\n' > "$out/Lancer OpenSimCorsa.bat"
+cp /src/src/launcher/imgui/LICENSE.txt $out/LICENSE-imgui.txt
+printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" "bin\\opensimcorsa.exe"\r\n' > "$out/Lancer OpenSimCorsa.bat"
 python3 /src/ci/check-dlls.py $out

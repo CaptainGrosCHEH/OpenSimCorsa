@@ -3,9 +3,6 @@ name: Essai sur Windows
 # Essaie sur une vraie machine Windows le jeu compile, depose (jeu.tar.xz.aa, .ab) dans la branche
 # temporaire "essai-binaires". Captures et journaux : branche temporaire "essai-resultat".
 on:
-  push:
-    branches: [launcher]
-    paths: ['ci/essai_windows.py', '.github/workflows/essai-windows.yml']
   workflow_dispatch:
 
 permissions:
