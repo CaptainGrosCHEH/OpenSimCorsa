@@ -35,6 +35,7 @@ struct SynthInput
     int gearChanges; // counter
     int upShifts;     // gears changed up with the throttle open
     Place place;
+    bool muffled;    // another car, heard from inside a closed cabin
 
     SynthInput();
 };

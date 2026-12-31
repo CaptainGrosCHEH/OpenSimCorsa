@@ -56,6 +56,7 @@ static const char *const Texts[][2] =
     { "Rear wing", "Aileron arrière" },
     { "Tyre compound", "Gomme" },
     { "Speed", "Vitesse" },
+    { "Next view", "Vue suivante" },
     { "ForceFeedback", "Retour de force" },
     { "Inputs", "Commandes" },
     { "Time", "Temps" },

@@ -91,6 +91,7 @@ public:
 	SynthInput synth; ///< for engines which are not a recorded sample
 	float cameraDistance;
 	Camera::Place listener_place;
+	int listener_car;     ///< the one the camera follows, -1: not known
 
 public:
 
@@ -103,7 +104,9 @@ public:
 	void setCarSpeed (sgVec3 u);
 	void getCarPosition (sgVec3 p) const;
 	void getCarSpeed (sgVec3 u) const;
-	void setListenerPosition (sgVec3 p, Camera::Place place = Camera::Unknown);
+	void setListenerPosition (sgVec3 p, Camera::Place place = Camera::Unknown, int car = -1);
+	/// Level of what comes from this car: lower for the others, from inside a cabin.
+	float throughBody () const { return synth.muffled ? 0.35f : 1.0f; }
 	void update (tCarElt* car);
 };
 

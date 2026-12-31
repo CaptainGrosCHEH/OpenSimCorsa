@@ -142,9 +142,10 @@ void CarSoundData::getCarSpeed (sgVec3 u) const
 	}
 }
 
-void CarSoundData::setListenerPosition (sgVec3 p, Camera::Place place)
+void CarSoundData::setListenerPosition (sgVec3 p, Camera::Place place, int car)
 {
     listener_place = place;
+    listener_car = car;
 	for (int i=0; i<3; i++) {
 		listener_position[i] = p[i];
 	}
@@ -280,6 +281,8 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
         synth.place = SynthInput::Bonnet;
     else
         synth.place = SynthInput::Outside;
+
+    synth.muffled = listener_place == Camera::InCabin && listener_car >= 0 && listener_car != car->index;
 }
 
 /// Calculate the frequency and amplitude of a looped backfiring sound.

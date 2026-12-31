@@ -54,11 +54,21 @@ PREMIER ESSAI AVEC UN VOLANT
    - Trop faible ou trop fort : change la force generale.
 Monte ensuite la force progressivement.
 
+CE QUE TU SENS DANS LE VOLANT
+Launcher, page PILOTAGE, "Ce que tu sens dans le volant" :
+- "Finesse des details" : le grain de la route et des pneus, surtout en appui.
+  Monte pour en sentir plus, baisse si le volant gresille.
+- "A-coup en montant un rapport" et "A-coup en retrogradant" : un coup sec en
+  montant, plus doux et plus long en descendant. 0 : rien.
+
 PAS DE RETOUR DE FORCE ?
 Echap, "Ajuster retour haptique", "Tester le volant" : le volant doit bouger, et
 une ligne jaune donne le resultat ou l'erreur renvoyee par Windows.
 
 VUES
+E : vue suivante (pilote, capot, pare-chocs, derriere, derriere plus loin).
+Pour un bouton du volant ou une autre touche : launcher, page PILOTAGE, "Autres
+boutons", "Changer de vue".
 F2 : pilote. V : capot, et retour a la vue pilote.
 W : affiche ou cache le volant dans le cockpit.
 
@@ -88,6 +98,7 @@ terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
 froids, trop chauds ou uses adherent moins, les freins chauffent.
 
 SONS
+En vue pilote, le bruit des autres voitures est etouffe par l'habitacle.
 Ctrl + fleche haut / bas : volume des voitures en course. Une fois a 100 %, le
 volume du jeu dans le melangeur de Windows est remonte a son tour.
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son

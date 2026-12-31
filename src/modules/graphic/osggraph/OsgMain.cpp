@@ -148,6 +148,11 @@ static void SDDriverView(void *)
     SDSelectCamera(0);
 }
 
+static void SDNextView(void *)
+{
+    screens->nextView();
+}
+
 static void SDBonnetView(void *)
 {
     screens->toggleBonnetCamera();
@@ -373,6 +378,7 @@ int initView(int x, int y, int width, int height, int /* flag */, void *screen)
 
     GfuiAddKey(screen, GFUIK_F2,       tr(h, "views/1stperson"),      NULL, SDDriverView, NULL);
     GfuiAddKey(screen, 'v',            tr(h, "views/bonnet"),         NULL, SDBonnetView, NULL);
+    GfuiAddKey(screen, 'e',            "Next view", NULL, SDNextView, NULL);
     GfuiAddKey(screen, 'w',            tr(h, "views/steeringwheel"),  NULL, SDToggleSteeringWheel, NULL);
     GfuiAddKey(screen, GFUIK_F3,       tr(h, "views/3rdperson"),         NULL, SDCarView, NULL);
     GfuiAddKey(screen, GFUIK_F4,       tr(h, "views/sidecar"),    NULL, SDSideCarView, NULL);
@@ -514,6 +520,10 @@ int refresh(tSituation *s)
 
     scenery->reposition(X, Y, Z );
     scenery->update_tracklights(s->currentTime, s->_totTime, s->_raceType);
+
+    // Button of the wheel, or key chosen in the launcher
+    if (GfuiRequested(GFUI_REQ_CAMERA))
+        screens->nextView();
 
     screens->update(s, &frameInfo, osg::Vec4f(render->getFogColor(),1.0f));
 

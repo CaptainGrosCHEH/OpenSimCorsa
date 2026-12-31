@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 
 #include <playerpref.h>
 #include <tgfclient.h>
@@ -51,6 +52,7 @@ static const Command Commands[] =
     { Button, "TCS : marche / arrêt (touche T)", "Appuie sur le bouton voulu.", HM_ATT_ASR_CMD, 0, 0, 0 },
     { Button, "Limiteur des stands", "Appuie sur le bouton voulu.", HM_ATT_SPDLIM_CMD, 0, 0, 0 },
     { Button, "Télémétrie (touche I)", "Appuie sur le bouton voulu.", HM_ATT_TELEMETRY_CMD, 0, 0, 0 },
+    { Button, "Changer de vue (touche E)", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_CAMERA_CMD, 0, 0, 0 },
     { Button, "Phares", "Appuie sur le bouton voulu.", HM_ATT_LIGHT1_CMD, 0, 0, 0 },
     { Button, "Regarder à gauche", "Appuie sur le bouton voulu.", HM_ATT_LEFTGLANCE, 0, 0, 0 },
     { Button, "Regarder à droite", "Appuie sur le bouton voulu.", HM_ATT_RIGHTGLANCE, 0, 0, 0 },
@@ -73,6 +75,8 @@ static bool held[NbButtons];
 static int moved = -1;          ///< axis that the player moves
 static float peak, last;
 static Uint32 still, doneAt;
+static bool reveal = false;     ///< what is asked may be out of sight, higher in the page
+static bool refused = false;    ///< a key already used was pressed
 static std::string done;        ///< what was found, shown for a moment
 static std::vector<int> taken;  ///< axes given during this assistant
 
@@ -104,6 +108,8 @@ static void wheelOpen()
 static void begin(int command)
 {
     step = command;
+    refused = false;
+    reveal = true;
     moved = -1;
     done.clear();
     std::copy(joy->ax, joy->ax + NbAxes, rest);
@@ -243,6 +249,32 @@ static void next()
     }
 }
 
+// Letters that the game does not use by itself: the others would do two things at once.
+static const char FreeKeys[] = "bdfghjklmnrsuxyz";
+
+// The camera may also be changed with a key of the keyboard.
+static bool watchKeyboard(const Command &c)
+{
+    for (int k = SDLK_a; k <= SDLK_z; k++)
+    {
+        if (!ImGui::IsKeyPressed((ImGuiKey)(ImGuiKey_A + k - SDLK_a), false))
+            continue;
+        refused = !strchr(FreeKeys, k);
+        for (int i = 0; i < NbCommands; i++)
+        {
+            const tCtrlRef ref = assigned(Commands[i].att);
+            if (&Commands[i] != &c && ref.type == GFCTRL_TYPE_KEYBOARD && ref.index == k)
+                refused = true;
+        }
+        if (refused)
+            continue;
+        Cfg::setStr(HM_PREF_FILE, Sect, c.att, std::string(1, (char)k));
+        found(describe(assigned(c.att)));
+        return true;
+    }
+    return false;
+}
+
 static void watch()
 {
     if (step < 0)
@@ -261,6 +293,8 @@ static void watch()
     // A button
     if (c.kind == Button || c.kind == Hand)
     {
+        if (!strcmp(c.att, HM_ATT_CAMERA_CMD) && watchKeyboard(c))
+            return;
         for (int i = 0; i < NbButtons; i++)
         {
             const bool on = joy->levelup[i] != 0;
@@ -371,6 +405,9 @@ static void assistant()
 {
     const Command &c = Commands[step];
 
+    if (reveal)
+        ImGui::SetScrollHereY(0.3f);
+    reveal = false;
     ImGui::Dummy(ImVec2(0, 6 * ui));
     if (guided)
         ImGui::TextColored(Grey, "Étape %d sur %d", step + 1, NbGuided);
@@ -380,6 +417,8 @@ static void assistant()
     else
         ImGui::TextColored(ImVec4(0.35f, 0.85f, 0.45f, 1), "C'est bon : %s", done.c_str());
     ImGui::PopFont();
+    if (refused && done.empty())
+        ImGui::TextColored(Red, "Cette touche sert déjà dans le jeu, choisis-en une autre.");
 
     if (done.empty() && moved >= 0 && c.kind != Steer)
         bar(std::min(1.0f, std::fabs(joy->ax[moved] - rest[moved]) / 2), false, 400 * ui);

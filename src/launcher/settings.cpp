@@ -178,6 +178,10 @@ void pageControls()
         { "Bosses et vibreurs", 0, FFA, "bumps", "", 0, 0, 200, 100, "%d %%" },
         { "Frottement des pneus", 0, FFA, "detail", "", 0, 0, 200, 60, "%d %%" },
         { "Blocage et ABS", 0, FFA, "lockup", "", 0, 0, 200, 100, "%d %%" },
+        { "Finesse des détails", "Les petites variations des pneus et du sol, roue par roue.\nPlus haut : plus de grain. 0 : volant plus lisse.",
+          FFA, "fine", "", 0, 0, 200, 100, "%d %%" },
+        { "À-coup en montant un rapport", 0, FFA, "shiftUp", "", 0, 0, 200, 100, "%d %%" },
+        { "À-coup en rétrogradant", 0, FFA, "shiftDown", "", 0, 0, 200, 100, "%d %%" },
         { "Moteur", 0, FFA, "engine", "", 0, 0, 200, 20, "%d %%" },
         { "Direction lourde à l'arrêt", 0, FFA, "parking", "", 0, 0, 200, 50, "%d %%" }
     };

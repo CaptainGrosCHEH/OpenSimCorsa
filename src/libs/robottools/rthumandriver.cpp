@@ -241,6 +241,7 @@ static const tControlCmd CmdControlRef[] = {
     {HM_ATT_DASHB_DEC  ,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_DASHB_DEC_MIN,  0.0, 0.0, HM_ATT_DASHB_DEC_MAX,  0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_CAM_LOOKBACK,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAM_LOOKBACK_MIN, 0.0, 0.0, HM_ATT_CAM_LOOKBACK_MAX, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_TELEMETRY_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_TELEMETRY_MIN, 0.0, 0.0, HM_ATT_TELEMETRY_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_CAMERA_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAMERA_MIN, 0.0, 0.0, HM_ATT_CAMERA_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
 };
 
 static const int NbCmdControl = sizeof(CmdControlRef) / sizeof(CmdControlRef[0]);
@@ -1238,6 +1239,13 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
             || (cmd[CMD_TELEMETRY].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_TELEMETRY].deadZone == 1))
     {
         GfuiRequest(GFUI_REQ_TELEMETRY);
+    }
+
+    if ((cmd[CMD_CAMERA].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_CAMERA].val])
+            || (cmd[CMD_CAMERA].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_CAMERA].val)].edgeUp)
+            || (cmd[CMD_CAMERA].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_CAMERA].deadZone == 1))
+    {
+        GfuiRequest(GFUI_REQ_CAMERA);
     }
 
     if ((cmd[CMD_LIGHT1].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_LIGHT1].val])

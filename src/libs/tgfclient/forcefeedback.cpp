@@ -137,6 +137,9 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
     advanced["parking"] = 50;
     advanced["engine"] = 20;
     advanced["road"] = 100;
+    advanced["fine"] = 100;
+    advanced["shiftUp"] = 100;
+    advanced["shiftDown"] = 100;
 
     //read the default configuration (this should always exist)
     this->readConfigurationFromFileSection(configFileUrl, effectsSectionPathDefault);
@@ -324,6 +327,9 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     set.road = getLevel("advanced", "road", 100);
     set.parking = getLevel("advanced", "parking", 50);
     set.engine = getLevel("advanced", "engine", 20);
+    set.fine = getLevel("advanced", "fine", 100);
+    set.shiftUp = getLevel("advanced", "shiftUp", 100);
+    set.shiftDown = getLevel("advanced", "shiftDown", 100);
 
     if (state.configured)
         return;
@@ -439,8 +445,21 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
 
     in.abs = car->ctrl.absOff || car->_brakeCmd <= 0.0f ? 0.0f
         : clampf((in.lockSlip - 0.06f) / 0.05f, 0.0f, 1.0f);
-    in.kick = state.gear != car->_gear && state.gear > 0 ? 0.4f + 0.6f * car->_accelCmd : 0.0f;
-    state.gear = car->_gear;
+    // Some gearboxes go through neutral: compare with the last gear engaged
+    in.shiftUp = in.shiftDown = 0.0f;
+    if (car->_gear > 0 && car->_gear != state.gear)
+    {
+        const float revs = car->_enginerpmRedLine > 0.0f
+            ? clampf(car->_enginerpm / car->_enginerpmRedLine, 0.0f, 1.0f) : 0.5f;
+
+        if (state.gear > 0 && car->_gear > state.gear)
+            in.shiftUp = 0.35f + 0.65f * car->_accelCmd * revs;
+        else if (state.gear > 0)
+            in.shiftDown = 0.35f + 0.65f * revs;
+        state.gear = car->_gear;
+    }
+    else if (car->_gear < 0)
+        state.gear = 0;
     in.impact = 0.0f;
 
     if (car->_dammage > state.damage)

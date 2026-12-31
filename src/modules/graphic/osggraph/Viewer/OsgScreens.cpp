@@ -241,16 +241,39 @@ void SDScreens::toggleBonnetCamera()
     int camList, camNum;
 
     getActiveView()->getCameras()->getIntSelectedListAndCamera(&camList, &camNum);
-    camNum = camList == 0 && camNum == 2 ? 0 : 2; // see SDCameras
+    selectCamera(0, camList == 0 && camNum == 2 ? 0 : 2); // see SDCameras
+}
 
+// One key for the views to drive with: driver, bonnet, bumper, behind, further behind.
+void SDScreens::nextView()
+{
+    static const int Views[][2] = { {0, 0}, {0, 2}, {0, 3}, {1, 0}, {1, 1} };
+    static const int NbViews = sizeof(Views) / sizeof(Views[0]);
+    int camList, camNum, next = 0;
+
+    getActiveView()->getCameras()->getIntSelectedListAndCamera(&camList, &camNum);
+
+    // The other view from the driver's seat
+    if (camList == 0 && camNum == 1)
+        camNum = 0;
+    // Any other view: back to the driver's
+    for (int i = 0; i < NbViews; i++)
+        if (Views[i][0] == camList && Views[i][1] == camNum)
+            next = (i + 1) % NbViews;
+
+    selectCamera(Views[next][0], Views[next][1]);
+}
+
+void SDScreens::selectCamera(int camList, int camNum)
+{
     if (m_SpanSplit && getActiveView()->getViewOffset())
     {
         for (int i = 0; i < m_NbActiveScreens; i++)
             if (Screens[i]->getViewOffset())
-                Screens[i]->getCameras()->selectCamera(0, camNum);
+                Screens[i]->getCameras()->selectCamera(camList, camNum);
     }
     else
-        getActiveView()->getCameras()->selectCamera(0, camNum);
+        getActiveView()->getCameras()->selectCamera(camList, camNum);
 }
 
 int prevCamList=0;
