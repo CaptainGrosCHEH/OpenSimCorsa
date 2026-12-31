@@ -39,6 +39,11 @@ s'entend que dans cette voiture, et `engine model` ne sert plus. La section `Sam
 `backfire` (pétarade) et `gear change` (passage de rapport). `shiftTime` sous 0.1 : claquement au passage des rapports,
 allumage coupé, à la place de la pétarade enregistrée.
 
+Section `Afterfire`, `kind` : pétarades et flammes. `street` : voiture de série avec catalyseurs, presque rien. `sport` (valeur par
+défaut) : quelques crépitements au lever franc, un claquement de temps en temps à la montée des rapports. `race` : échappement
+libre, claquements et flammes. Il faut toujours un échappement très chaud, donc une ou deux secondes de plein gaz avant.
+`crackle` ne sert plus qu'au claquement des boîtes rapides (`shiftTime` sous 0.1).
+
 ## Physique, si la vraie voiture l'a
 
 - Appui : `shifting aero coordinate` (avec ou sans s) est maintenant lu : les positions des ailerons partent du milieu de la

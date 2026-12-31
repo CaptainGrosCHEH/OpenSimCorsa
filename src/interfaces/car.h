@@ -497,6 +497,8 @@ typedef struct
     float   smoke;
     int     backfires;              /**< number of flames shot by the exhaust since the start */
     float   backfirePower;          /**< strength of the last one, 0 to 1 */
+    int     backfireFlame;          /**< 1 if a flame comes out of the pipe with the last one */
+    float   exhaustTemp;            /**< deg C, gas at the end of the headers */
     float   waterTemp;              /**< deg C, for the instruments */
     float   oilTemp;                /**< deg C, for the instruments */
     float   aeroFlap;               /**< active aerodynamics: 1 open (less drag), 0 normal, -1 air brake */

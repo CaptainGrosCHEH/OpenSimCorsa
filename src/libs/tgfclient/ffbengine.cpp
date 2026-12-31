@@ -38,11 +38,10 @@ static void lowpass(float &state, float x, float dt, float tau)
     state += (x - state) * (tau > 0.0f ? 1.0f - std::exp(-dt / tau) : 1.0f);
 }
 
-// Linear up to 45 %, then progressive, so that details survive near the limit.
-// Early and long: near the limit of the tyres, there must be room left to feel it coming.
+// Linear up to 70 %, then progressive, so that details survive near the limit.
 static float softclip(float x)
 {
-    const float knee = 0.45f, room = 1.0f - knee;
+    const float knee = 0.70f, room = 1.0f - knee;
     const float a = std::fabs(x);
 
     if (a <= knee)
@@ -73,7 +72,7 @@ FfbEngine::FfbEngine()
 void FfbEngine::reset()
 {
     first = true;
-    age = torqueSlow = loadSlow = prevSteer = rate1 = rate2 = 0.0f;
+    age = torqueBase = torqueSlow = loadSlow = prevSteer = rate1 = rate2 = 0.0f;
     prevBeyond = beyondRate = 0.0f;
     lockPhase = enginePhase = scrubPhase = absPhase = filtered = output = 0.0f;
     kickLeft = impactLeft = jitter = 0.0f;
@@ -128,7 +127,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
 
     if (first)
     {
-        torqueSlow = torque;
+        torqueSlow = torqueBase = torque;
         loadSlow = load;
         prevSteer = in.steer;
         prevBeyond = in.beyond;
@@ -136,6 +135,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     }
 
     lowpass(torqueSlow, torque, dt, 0.030f);
+    lowpass(torqueBase, torque, dt, 0.050f);
     float force = torque + set.detail * (torque - torqueSlow);
 
     // Bumps and kerbs: sudden load difference between left and right.
@@ -199,9 +199,11 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
 
     lowpass(filtered, force, dt, set.smoothing);
 
-    // Bring out the small forces, those of driving below the limit.
-    float target = filtered * set.gain;
-    target = std::copysign(std::pow(std::fabs(target), 0.85f), target);
+    // The torque of the tyres grows with the cornering: light on the straights, then more
+    // and more up to the limit. What the road adds is left as it is, on top.
+    const float base = torqueBase * set.gain;
+    float target = std::copysign(1.15f * std::pow(std::fabs(base), 1.4f), base)
+        + 1.15f * (filtered * set.gain - base);
     target = softclip(target);
 
     // Compensate for the friction of the motor. Ramped around zero, as a step

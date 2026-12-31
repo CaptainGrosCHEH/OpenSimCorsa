@@ -76,6 +76,7 @@ private:
     bool first;
     float age;          // s since reset, for the fade-in
     float torqueSlow;
+    float torqueBase;
     float loadSlow;
     float prevSteer;
     float rate1, rate2; // filtered steering speed

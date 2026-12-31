@@ -570,7 +570,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
 			pop->setSource (p, u);
-			pop->setVolume (sound_data->backfire_volume * (0.35f + 0.65f * sound_data->backfire_pop));
+			pop->setVolume (sound_data->backfire_volume * (0.08f + 0.92f * sound_data->backfire_pop));
 			// Never twice the same, and lower when it is stronger
 			pop->setPitch (1.15f - 0.45f * sound_data->backfire_pop + 0.1f * (rand() % 100) / 100.0f);
 			pop->update();

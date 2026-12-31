@@ -345,7 +345,9 @@ void SDFlames::update(double now)
     if (pipes.empty())
         return;
 
-    if (car->priv.backfires != seen)
+    if (car->priv.backfires != seen && !car->priv.backfireFlame)
+        seen = car->priv.backfires; // heard, not seen
+    else if (car->priv.backfires != seen)
     {
         seen = car->priv.backfires;
         power = car->priv.backfirePower;

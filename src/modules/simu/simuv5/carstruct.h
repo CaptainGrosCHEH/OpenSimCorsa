@@ -88,10 +88,17 @@ typedef struct
 
     /* enabling features */
     int     features;
-    tdble   popTime;        /* s, unburnt fuel is still in the exhaust */
-    tdble   popWait;        /* s, before the next flame */
-    tdble   popAccel;       /* throttle, a moment ago */
-    int     popGear;
+    /* noises and flames of the exhaust, see SimEngineBackfire */
+    int     popKind;        /* POP_STREET, POP_SPORT, POP_RACE */
+    int     popLeft;        /* crackles still to come */
+    int     popGear;        /* last gear engaged */
+    tdble   popWait;        /* s, before the next one */
+    tdble   popAge;         /* s, since the throttle was released */
+    tdble   popRads;        /* engine speed, a moment ago */
+    tdble   sinceShift;     /* s */
+    tdble   inLimiter;      /* s */
+    tdble   fullLoad;       /* 0 to 1 after more than a second at full throttle */
+    tdble   liftLoad;       /* the same, when the throttle was released */
     tdble   tcsFactor;      /* part of the engine torque left by the traction control */
     tdble   tcsExcess;      /* slip of the driven wheels beyond the target, 0 at the target */
     tdble   TCL_BrakeScale;

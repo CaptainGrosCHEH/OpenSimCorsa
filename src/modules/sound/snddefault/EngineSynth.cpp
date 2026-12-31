@@ -83,10 +83,11 @@ struct Voice
     double wind[4];
     double windGain;
     double boost;     // extra level of an engine that coasts
+    double crackle;   // of the engine, as its file says
     uint32_t seed;
 
     Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), upShifts(0), cut(0), stereo(false),
-        windGain(0.0), boost(0.0), seed(12345)
+        windGain(0.0), boost(0.0), crackle(0.0), seed(12345)
     {
         std::fill(wind, wind + 4, 0.0);
         std::fill(buffers, buffers + NbBuffers, 0);
@@ -417,7 +418,10 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
                 return false;
 
             if (v.car != w.car || !v.engine)
+            {
                 v.engine.reset(new fo::Engine(*it->second));
+                v.crackle = v.engine->spec.crackle;
+            }
             v.studio.reset(new fo::Studio);
             v.car = w.car;
             v.stereo = w.stereo;
@@ -449,6 +453,10 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
         }
 
         const bool cut = v.cut > 0;
+
+        // The physics of the exhaust says when it pops: the library had its own idea of it,
+        // and both were heard. It only makes the crack of a quick gear change.
+        v.engine->spec.crackle = cut ? v.crackle : 0.0;
 
         if (cut)
             v.cut--;

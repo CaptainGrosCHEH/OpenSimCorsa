@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Son de cette voiture, et d'elle seule. Point de depart : "Challenge V8" (firing-order, licence MIT).
+     Chaque reglage est explique dans contenu/README.md ou firing-order.cpp, "struct EngineSpec". -->
+<!DOCTYPE params SYSTEM "../../../params.dtd">
+<params name="Sound" type="template">
+	<section name="Engine Sound">
+		<attstr name="name" val="Cavallo 360 GT2"/>
+		<attstr name="kind" in="four-stroke,two-stroke,rotary" val="four-stroke"/>
+		<attstr name="blown" in="none,turbo,roots" val="none"/>
+		<attstr name="bov" in="none,blow-off,flutter" val="none"/>
+		<attstr name="diesel" in="yes,no" val="no"/>
+		<attstr name="reductionStart" in="yes,no" val="yes"/>
+		<attstr name="fadeCrank" in="yes,no" val="no"/>
+		<attstr name="spragStart" in="yes,no" val="no"/>
+		<attstr name="pumpInjector" in="yes,no" val="no"/>
+		<attstr name="flap" in="yes,no" val="no"/>
+		<attstr name="plain" in="yes,no" val="no"/>
+		<attstr name="propeller" in="yes,no" val="no"/>
+		<attnum name="startLoud" val="2.5"/>
+		<attnum name="startClatter" val="0"/>
+		<attnum name="starterGear" val="1"/>
+		<attnum name="starterDull" val="0"/>
+		<attnum name="starterDecay" val="0"/>
+		<attnum name="caseLevel" val="1"/>
+		<attnum name="coldTurns" val="0"/>
+		<attnum name="startOpen" val="1"/>
+		<attnum name="startBypass" val="0"/>
+		<attnum name="bypassRev" val="0"/>
+		<attnum name="bypassHold" val="2"/>
+		<attnum name="bypassClose" val="0"/>
+		<attnum name="startHiss" val="1"/>
+		<attnum name="hissBack" val="1.5"/>
+		<attnum name="startFast" val="500"/>
+		<attnum name="startFlare" val="0.9"/>
+		<attnum name="litres" val="3.586"/>
+		<attnum name="boreStroke" val="1.07595"/>
+		<attnum name="compression" val="11"/>
+		<attnum name="rodRatio" val="1.7"/>
+		<attnum name="idle" val="1050"/>
+		<attnum name="redline" val="8500"/>
+		<attnum name="inertia" val="0.12"/>
+		<attnum name="breath" val="1.25"/>
+		<attnum name="evo" val="120"/>
+		<attnum name="evc" val="382"/>
+		<attnum name="ivo" val="338"/>
+		<attnum name="ivc" val="602"/>
+		<attnum name="walls" val="1"/>
+		<attnum name="friction" val="1"/>
+		<attnum name="burnVar" val="0.03"/>
+		<attnum name="topVar" val="1"/>
+		<attnum name="burnDur" val="52"/>
+		<attnum name="headerDia" val="0.042"/>
+		<attnum name="crossMix" val="0.48"/>
+		<attnum name="steep" val="1.28"/>
+		<attnum name="topRasp" val="1"/>
+		<attnum name="exNoise" val="1"/>
+		<attnum name="idleHiss" val="1"/>
+		<attnum name="intakeHiss" val="1"/>
+		<attnum name="turboHiss" val="1"/>
+		<attnum name="idleEdge" val="0"/>
+		<attnum name="airHz" val="11000"/>
+		<attnum name="stackSpacing" val="0"/>
+		<attnum name="deep" val="1"/>
+		<attnum name="puffs" val="1"/>
+		<attnum name="chatter" val="0"/>
+		<attnum name="runnerLen" val="0.22"/>
+		<attnum name="plenum" val="3"/>
+		<attnum name="ductLen" val="0.45"/>
+		<attnum name="runnerLoss" val="0"/>
+		<attnum name="boostBar" val="0"/>
+		<attnum name="spool" val="1"/>
+		<attnum name="whistle" val="1"/>
+		<attnum name="bare" val="0"/>
+		<attnum name="crackle" val="0.65"/>
+		<attnum name="brakeCrackle" val="1"/>
+		<attnum name="catalyst" val="0"/>
+		<attnum name="exLevel" val="1"/>
+		<attnum name="inLevel" val="0.38"/>
+		<attnum name="mechLevel" val="0.18"/>
+		<attnum name="gearWhine" val="0"/>
+		<attnum name="dryClutch" val="0"/>
+		<attnum name="mass" val="1170"/>
+		<attnum name="vmax" val="295"/>
+		<attnum name="spread" val="4"/>
+		<attnum name="shiftTime" val="0.15"/>
+		<attnum name="grip" val="1.1"/>
+		<attnum name="squeal" val="1"/>
+		<attnum name="pedalTime" val="0.13"/>
+		<attnum name="propGear" val="1"/>
+		<attnum name="propLevel" val="0.5"/>
+		<attnum name="crossAfter" val="0"/>
+		<attnum name="gears" val="6"/>
+		<attnum name="propBlades" val="3"/>
+		<attnum name="block 1" val="850"/>
+		<attnum name="block 2" val="1900"/>
+		<attnum name="block 3" val="3600"/>
+		<section name="Cylinders">
+			<section name="1">
+				<attnum name="fireDeg" val="0"/>
+				<attnum name="bank" val="0"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="2">
+				<attnum name="fireDeg" val="90"/>
+				<attnum name="bank" val="1"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="3">
+				<attnum name="fireDeg" val="180"/>
+				<attnum name="bank" val="0"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="4">
+				<attnum name="fireDeg" val="270"/>
+				<attnum name="bank" val="1"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="5">
+				<attnum name="fireDeg" val="360"/>
+				<attnum name="bank" val="0"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="6">
+				<attnum name="fireDeg" val="450"/>
+				<attnum name="bank" val="1"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="7">
+				<attnum name="fireDeg" val="540"/>
+				<attnum name="bank" val="0"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+			<section name="8">
+				<attnum name="fireDeg" val="630"/>
+				<attnum name="bank" val="1"/>
+				<attnum name="headerLen" val="0.56"/>
+				<attnum name="header" val="-1"/>
+			</section>
+		</section>
+		<section name="Exhaust">
+			<section name="1">
+				<attnum name="len" val="0.84"/>
+				<attnum name="dia" val="0.06"/>
+				<attnum name="lossHz" val="13000"/>
+				<attnum name="gain" val="0.99"/>
+			</section>
+			<section name="2">
+				<attnum name="len" val="0.46"/>
+				<attnum name="dia" val="0.06"/>
+				<attnum name="lossHz" val="13000"/>
+				<attnum name="gain" val="0.99"/>
+			</section>
+		</section>
+	</section>
+
+	<!-- Petarades et flammes : street (catalyseurs, presque rien), sport ou race. -->
+	<section name="Afterfire">
+		<attstr name="kind" in="street,sport,race" val="race"/>
+	</section>
+
+	<!-- Fichiers .wav de cette voiture, dans son dossier. Sans eux, les sons communs du jeu.
+	<section name="Samples">
+		<attstr name="backfire" val="petarade.wav"/>
+		<attnum name="backfire volume" val="1.0"/>
+		<attstr name="gear change" val="rapport.wav"/>
+		<attnum name="gear change volume" val="1.0"/>
+	</section> -->
+</params>

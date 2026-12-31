@@ -1969,8 +1969,9 @@ static void common_brake(const int idx, tCarElt* car, tSituation *s)
 // then reverse, once the car has nearly stopped.
 static int downFromFirst(const tCarElt *car, bool neutral)
 {
+    // While driving, one pull too many must not leave the car without drive.
     if (car->_gear == 1 && neutral)
-        return 0;
+        return fabs(car->_speed_x) < 6.0f ? 0 : 1;
     if (car->_gear >= 0 && fabs(car->_speed_x) < 3.0f)
     {
         GfuiNotice("Marche arri\xC3\xA8re");
@@ -2692,7 +2693,8 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
 
     prm = GfParmGetStr(PrefHdle, defaultSettings, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, Yn[HCtx[idx]->seqShftAllowNeutral].c_str());
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, prm);
-    HCtx[idx]->seqShftAllowNeutral = (prm == Yn[0]);
+    // R - N - 1, always. The setting of the former versions was off for everybody.
+    HCtx[idx]->seqShftAllowNeutral = true;
 
     prm = GfParmGetStr(PrefHdle, defaultSettings, HM_ATT_SEQSHFT_ALLOW_REVERSE, Yn[HCtx[idx]->seqShftAllowReverse].c_str());
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_SEQSHFT_ALLOW_REVERSE, prm);
