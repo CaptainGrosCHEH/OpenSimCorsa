@@ -1,5 +1,6 @@
 """Try the Windows package on a real Windows : launcher, race from the launcher, way back, import.
 Usage : essai_windows.py <folder of the game> <folder for the screenshots>"""
+import ctypes
 import os
 import re
 import subprocess
@@ -74,9 +75,10 @@ if w:
     shot('2-course')
     check(running('speed-dreams-2.exe'), 'PILOTER lance le jeu')
     print('Au premier plan :', pyautogui.getActiveWindowTitle(), flush=True)
-    pyautogui.keyDown('enter')
+    # With the scan code of a real keyboard : SDL needs it, and pyautogui does not give it.
+    ctypes.windll.user32.keybd_event(0x0D, 0x1C, 0, 0)
     time.sleep(0.5)
-    pyautogui.keyUp('enter')
+    ctypes.windll.user32.keybd_event(0x0D, 0x1C, 2, 0)
     time.sleep(15)
     shot('3-course-lancee')
     subprocess.run(['taskkill', '/im', 'speed-dreams-2.exe', '/f'])
