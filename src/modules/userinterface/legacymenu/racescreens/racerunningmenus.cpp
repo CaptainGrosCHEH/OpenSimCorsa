@@ -194,6 +194,8 @@ static void
 rmUpdateRaceEngine(unsigned ms, void *)
 {
     LmRaceEngine().updateState(ms);
+    if (LmRaceEngine().outData() && LmRaceEngine().outData()->s)
+        RmTelemetryUpdate(LmRaceEngine().outData()->s);
 }
 
 /**************************************************************************
@@ -391,6 +393,10 @@ rmRedisplay()
 	if (bUpdateGraphics || rmbMenuChanged)
 		GfuiRedraw();
 
+	// On top of everything, so that it is always readable in the videos.
+	if (bUpdateGraphics)
+		RmTelemetryDraw(LmRaceEngine().outData()->s);
+
 	// Really do the display work.
 	if (bUpdateGraphics || rmbMenuChanged)
 		GfuiSwapBuffers();
@@ -546,6 +552,12 @@ rmVolumeMod (int cmd)
 }
 
 static void
+rmTelemetry(void *)
+{
+	GfuiTelemetryToggle();
+}
+
+static void
 rmVolumeUp(void *)
 {
 	rmVolumeMod(1);
@@ -693,8 +705,13 @@ rmAddKeys()
     GfuiAddKey(rmScreenHandle, 'q', GFUIM_ALT, tr(h, "menu/race/quit"), NULL,       rmStateExit, NULL);
     GfuiAddKey(rmScreenHandle, ' ', tr(h, "menu/race/skipprestart"),    (void*)0,   rmSkipPreStart, NULL);
 
-    GfuiAddKey(rmScreenHandle, '>', tr(h, "menu/volumeup"),    NULL,  rmVolumeUp, NULL);
-    GfuiAddKey(rmScreenHandle, '<', tr(h, "menu/volumedown"),  NULL,  rmVolumeDown, NULL);
+    // Not '<' and '>' alone: the key is next to W on many keyboards, and the
+    // sound was lowered by mistake without any message.
+    GfuiAddKey(rmScreenHandle, '>', GFUIM_CTRL, tr(h, "menu/volumeup"),    NULL,  rmVolumeUp, NULL);
+    GfuiAddKey(rmScreenHandle, '<', GFUIM_CTRL, tr(h, "menu/volumedown"),  NULL,  rmVolumeDown, NULL);
+    GfuiAddKey(rmScreenHandle, GFUIK_UP, GFUIM_CTRL, tr(h, "menu/volumeup"), NULL, rmVolumeUp, NULL);
+    GfuiAddKey(rmScreenHandle, GFUIK_DOWN, GFUIM_CTRL, tr(h, "menu/volumedown"), NULL, rmVolumeDown, NULL);
+    GfuiAddKey(rmScreenHandle, 'i', "Telemetry", NULL, rmTelemetry, NULL);
     //GfuiAddKey(rmScreenHandle, '?', "Toggle Sound FX",     (void*)0, rmToggleSound, NULL);
 
 	// WARNING: Sure this won't work with multi-threading On/Auto ...
@@ -1070,6 +1087,7 @@ RmScreenShutdown()
 		menuXMLDescHdle = 0;
 	}
 
+	RmTelemetryStop();
 	rmStrCurMsg.clear();
 	rmStrCurBigMsg.clear();
 	rmCars.clear();

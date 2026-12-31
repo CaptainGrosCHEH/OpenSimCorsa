@@ -992,7 +992,14 @@ void SimWheelUpdateRotation(tCar *car)
         /*update rotation*/
         wheel->spinVel = wheel->in.spinVel;
 
-        if ( (car->features & FEAT_SLOWGRIP) && (wheel->brake.Tq <= 1.0) && (car->ctrl->accelCmd * car->transmission.clutch.transferValue < 0.05) )
+        // This cancels the slip of the wheel, hence any force: not for the wheels that
+        // the engine holds back, or it does not slow the car down at all.
+        const int transmission = car->transmission.type;
+        const bool driven = transmission == TRANS_4WD || (transmission == TRANS_RWD ? i >= 2 : i < 2);
+        const bool held = driven && car->transmission.gearbox.gear != 0
+            && car->transmission.clutch.transferValue > 0.05f && fabs(wheel->bodyVel.x) > 2.0f;
+
+        if ( (car->features & FEAT_SLOWGRIP) && (wheel->brake.Tq <= 1.0) && (car->ctrl->accelCmd * car->transmission.clutch.transferValue < 0.05) && !held )
         {
             /* prevent wheelspin value oscillating around wheel tangential velocity */
             tdble waz = wheel->steer + wheel->staticPos.az;

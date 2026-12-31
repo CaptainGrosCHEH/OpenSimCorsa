@@ -77,6 +77,10 @@ def write(car, path):
 
 
 base = open(BASE, encoding='utf-8').read().replace('\r\n', '\n')
+# Engine braking: some 45 N.m at idle speed, 80 at the red line, as a 3.6 litre V8
+engine = Car(base)
+engine.set('Engine', 'brake coefficient', 0.12)
+base = engine.text
 
 road = Car(base)
 ranges(road, (20, 120), 80, 14, (70, 140))

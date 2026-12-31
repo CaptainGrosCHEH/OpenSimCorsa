@@ -17,7 +17,13 @@
  ***************************************************************************/
 
 #include <algorithm>
+#include <algorithm>
+#include <atomic>
+#include <cmath>
 #include <cstring>
+
+#include <SDL2/SDL.h>
+#include <AL/alext.h>
 
 #include <sound.h>
 
@@ -44,12 +50,106 @@ int sortSndPriority(const void* a, const void* b)
 	}
 }
 
+// OpenAL only computes the sound, and SDL plays it in stereo as it does for the
+// music. When OpenAL drives the sound card by itself, it follows the layout of
+// the speakers declared in the system, and a car heard in front goes to the
+// centre one: with a headset said to be 7.1, or in a video recorded in stereo,
+// it is nearly silent.
+static LPALCRENDERSAMPLESSOFT renderSamples = NULL;
+static std::atomic<float> outputLevel(-1.0f);
+
+static void SDLCALL play(void *device, Uint8 *stream, int len)
+{
+	const int n = len / (int)sizeof(float);
+	float *samples = (float *)stream;
+
+	renderSamples((ALCdevice *)device, samples, n / 2);
+
+	double sum = 0.0;
+
+	for (int i = 0; i < n; i++)
+	{
+		// Loud moments are rounded off, instead of crackling
+		const float x = fabsf(samples[i]);
+
+		if (x > 0.7f)
+			samples[i] = copysignf(0.7f + 0.3f * tanhf((x - 0.7f) / 0.3f), samples[i]);
+		sum += samples[i] * samples[i];
+	}
+
+	// Average over 0.3 s or so
+	const float level = outputLevel, now = (float)(sum / std::max(1, n));
+	const float k = std::min(1.0f, n / 2 / 48000.0f / 0.3f);
+
+	outputLevel = level < 0.0f ? sqrtf(now) : sqrtf(level * level + (now - level * level) * k);
+}
+
+bool OpenalSoundInterface::openLoopback()
+{
+	if (!alcIsExtensionPresent(NULL, "ALC_SOFT_loopback"))
+		return false;
+
+	const LPALCLOOPBACKOPENDEVICESOFT openDevice =
+		(LPALCLOOPBACKOPENDEVICESOFT)alcGetProcAddress(NULL, "alcLoopbackOpenDeviceSOFT");
+	const LPALCISRENDERFORMATSUPPORTEDSOFT supported =
+		(LPALCISRENDERFORMATSUPPORTEDSOFT)alcGetProcAddress(NULL, "alcIsRenderFormatSupportedSOFT");
+
+	renderSamples = (LPALCRENDERSAMPLESSOFT)alcGetProcAddress(NULL, "alcRenderSamplesSOFT");
+	if (!openDevice || !supported || !renderSamples)
+		return false;
+
+	dev = openDevice(NULL);
+	if (!dev)
+		return false;
+
+	const ALCint attributes[] = { ALC_FORMAT_CHANNELS_SOFT, ALC_STEREO_SOFT, ALC_FORMAT_TYPE_SOFT, ALC_FLOAT_SOFT,
+		ALC_FREQUENCY, 48000, ALC_HRTF_SOFT, ALC_FALSE, 0 };
+
+	if (supported(dev, 48000, ALC_STEREO_SOFT, ALC_FLOAT_SOFT))
+		cc = alcCreateContext(dev, attributes);
+	else
+		cc = NULL;
+
+	if (cc)
+	{
+		SDL_AudioSpec want;
+
+		memset(&want, 0, sizeof(want));
+		want.freq = 48000;
+		want.format = AUDIO_F32SYS;
+		want.channels = 2;
+		want.samples = 1024;
+		want.callback = play;
+		want.userdata = dev;
+
+		if (SDL_WasInit(SDL_INIT_AUDIO) || SDL_InitSubSystem(SDL_INIT_AUDIO) == 0)
+			output = SDL_OpenAudioDevice(NULL, 0, &want, NULL, 0);
+		if (output)
+			return true;
+		GfLogError("OpenAL: SDL cannot play the sound (%s)\n", SDL_GetError());
+		alcDestroyContext(cc);
+		cc = NULL;
+	}
+
+	alcCloseDevice(dev);
+	dev = NULL;
+
+	return false;
+}
+
+float OpenalSoundInterface::getLevel() const
+{
+	return output ? (float)outputLevel : -1.0f;
+}
+
 OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 : SoundInterface(sampling_rate, n_channels)
 {
 	int error;
 	car_src = NULL;
 	sourcepool = NULL;
+	output = 0;
+	outputLevel = -1.0f;
 
 	ALfloat far_away[] = { 0.0f, 0.0f,  1000.0f };
 	ALfloat zeroes[] = { 0.0f, 0.0f,  0.0f };
@@ -57,6 +157,7 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 
 	originalcontext = alcGetCurrentContext();
 	if(originalcontext == NULL){
+	if (!openLoopback()) {
 	dev = alcOpenDevice( NULL );
 	if( dev == NULL ) {
 		GfLogError("OpenAL: Could not open device (alcOpenDevice failed)\n");
@@ -70,6 +171,7 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 		alcCloseDevice( dev );
 		GfLogError("OpenAL: Could not create context (alcCreateContext failed)\n");
 		throw ("Could not create context.");
+	}
 	}
 
 	alcMakeContextCurrent( cc );
@@ -148,6 +250,11 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 
 	OSI_MAX_BUFFERS = buffers;
 
+	if (output) {
+		SDL_PauseAudioDevice(output, 0);
+		GfLogInfo("OpenAL: stereo output through SDL (%s)\n", SDL_GetCurrentAudioDriver());
+	} else
+		GfLogInfo("OpenAL: drives the sound card by itself\n");
 	GfLogInfo("OpenAL backend info:\n");
 	GfLogInfo("  Vendor: %s\n", alGetString(AL_VENDOR));
 	GfLogInfo("  Renderer: %s\n", alGetString(AL_RENDERER));
@@ -205,6 +312,9 @@ OpenalSoundInterface::~OpenalSoundInterface()
 	delete [] engpri;
 
 if(originalcontext == NULL){
+	// First: it calls OpenAL from its own thread.
+	if (output)
+		SDL_CloseAudioDevice(output);
 	alcMakeContextCurrent(0);
 	alcDestroyContext(cc);
 

@@ -193,6 +193,9 @@ void SimSurfaceInit(tTrack *track)
         }
 
         surf->kind = kindOf(surf->material);
+        // Most tracks say 0.001, ten times less than a tyre really loses
+        if (surf->kind == TR_KIND_ASPHALT || surf->kind == TR_KIND_KERB)
+            surf->kRollRes = MAX(surf->kRollRes, 0.010f);
         cover(surf, state);
     }
 

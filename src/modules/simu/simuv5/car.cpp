@@ -689,11 +689,8 @@ SimCarUpdateForces(tCar *car)
         R += car->wheel[i].rollRes;
     }
     if (v > 0.00001) {
-        if (v > 10.0) {
-            Rv = R / v;
-        } else {
-            Rv = (tdble) (R / 10.0);
-        }
+        // The same force at any speed, but for the last metres
+        Rv = R / MAX(v, 0.5f);
         if ((Rv * minv * SimDeltaTime) > v) {
             Rv = v * m / SimDeltaTime;
         }

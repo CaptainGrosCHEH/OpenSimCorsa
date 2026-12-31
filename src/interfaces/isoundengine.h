@@ -31,6 +31,8 @@ public:
     virtual void mute(bool bOn = true) = 0;
     virtual float getVolume() const = 0;
     virtual void setVolume(float g) = 0;
+    // Level of what is really sent to the sound card (0 to 1), or -1 if unknown.
+    virtual float getLevel() const { return -1.0f; }
 };
 
  #endif // __ISOUNDENGINE__H__

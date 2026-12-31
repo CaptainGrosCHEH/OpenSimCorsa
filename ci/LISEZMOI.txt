@@ -62,6 +62,14 @@ VUES
 F2 : pilote. V : capot, et retour a la vue pilote.
 W : affiche ou cache le volant dans le cockpit.
 
+TELEMETRIE
+I : affiche ou cache la telemetrie en course (pedales, volant, retour de force,
+forces G, puis pour chaque roue : suspension, charge, glissement, derive, pneu,
+frein, usure). Un bouton du volant peut aussi etre choisi dans le launcher, page
+Pilotage, "Autres boutons". Le choix est garde d'une course a l'autre.
+Tant qu'elle est affichee, tout est aussi enregistre 50 fois par seconde dans
+Documents\OpenSimCorsa.settings\telemetrie (les 10 derniers fichiers).
+
 PNEUS ET SOL
 "Piste et meteo", puis options : "Sol / humidite" regle l'etat de la piste (sec,
 humide, mouille, detrempe, terre, neige, glace). La piste se mouille quand il
@@ -71,6 +79,7 @@ terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
 froids, trop chauds ou uses adherent moins, les freins chauffent.
 
 SONS
+Ctrl + fleche haut / bas : volume des voitures en course.
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
 craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
 

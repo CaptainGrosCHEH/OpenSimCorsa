@@ -30,6 +30,8 @@ commit `a365c27` du 26 décembre 2026. Instructions de compilation :
 - **Pneus et sols** : sept types de pneus, température de la gomme et de la carcasse, usure,
   asphalte, terre, neige et glace, humidité qui évolue et aquaplaning, freins qui chauffent,
   ABS par roue.
+- **Télémétrie** : touche I ou bouton du volant, à l'écran et dans un fichier CSV (pédales, G, suspensions,
+  charge, glissement, températures)
 - **Sons** : moteur simulé en direct avec [firing-order](https://github.com/Meenic/firing-order)
   de Meenic (licence MIT, voir `src/modules/sound/snddefault/firing-order`).
 - **Volant et pédales** : rotation accordée à celle de la voiture avec butée, pédales

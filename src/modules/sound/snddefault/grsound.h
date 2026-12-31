@@ -28,6 +28,7 @@ extern void grShutdownSound();
 extern void grRefreshSound(tSituation *s, Camera *camera);
 extern void grMuteSound(bool bOn = true);
 extern float grGetVolume();
+extern float grGetLevel();
 extern void grSetVolume(float vol);
 
 #endif /* _GRSOUND_H_ */

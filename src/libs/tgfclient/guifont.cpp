@@ -54,6 +54,8 @@ GfuiFontClass *gfuiFont[GFUI_FONT_NB];
 const char *keySize[4] = { "size big", "size large", "size medium", "size small" };
 
 
+static void gfuiReleaseAtlas();
+
 #if !defined(_WIN32) && !defined(__HAIKU__)
 #if BYTE_ORDER == BIG_ENDIAN
 void swap32(unsigned int *p, unsigned int size)
@@ -80,6 +82,7 @@ void gfuiFreeFonts(void)
 		delete font;
 	}
 
+	gfuiReleaseAtlas();
 	TTF_Quit();
 }
 
@@ -246,4 +249,168 @@ int GfuiFontClass::drawString(int X, int Y, const char* text,
 	SDL_FreeSurface(surface);
 	SDL_FreeSurface(psurface);
 	return 0;
+}
+
+/* Text drawn in quantity: one texture with all the characters */
+static const int AtlasSize = 1024;
+static const int AtlasPx = 48;
+static GLuint atlas = 0;
+static bool atlasFailed = false;
+static struct { float u0, v0, u1, v1, w, adv; } glyphs[256];
+
+static void gfuiReleaseAtlas()
+{
+	// The OpenGL context may already be gone, along with its textures.
+	atlas = 0;
+	atlasFailed = false;
+}
+
+static bool gfuiMakeAtlas()
+{
+	if (atlas || atlasFailed)
+		return atlas != 0;
+
+	char path[1024];
+	snprintf(path, sizeof(path), "%sdata/fonts/LiberationSans/LiberationSans-Bold.ttf", GfDataDir());
+	TTF_Font *font = TTF_OpenFont(path, AtlasPx - 8);
+	SDL_Surface *page = SDL_CreateRGBSurfaceWithFormat(0, AtlasSize, AtlasSize, 32, SDL_PIXELFORMAT_RGBA32);
+
+	atlasFailed = !font || !page;
+
+	if (!atlasFailed)
+	{
+		int x = 1, y = 1;
+		const SDL_Color white = { 255, 255, 255, 255 };
+		const int line = TTF_FontHeight(font) + 2;
+
+		SDL_FillRect(page, NULL, SDL_MapRGBA(page->format, 255, 255, 255, 0));
+		memset(glyphs, 0, sizeof(glyphs));
+
+		for (int c = 32; c < 256; c++)
+		{
+			int adv = 0;
+
+			if ((c >= 127 && c < 160) || TTF_GlyphMetrics(font, c, NULL, NULL, NULL, NULL, &adv))
+				continue;
+
+			SDL_Surface *g = TTF_RenderGlyph_Blended(font, c, white);
+
+			if (!g)
+				continue;
+			if (x + g->w + 2 > AtlasSize)
+			{
+				x = 1;
+				y += line;
+			}
+			if (y + g->h <= AtlasSize)
+			{
+				SDL_Rect to = { x, y, g->w, g->h };
+
+				SDL_SetSurfaceBlendMode(g, SDL_BLENDMODE_NONE);
+				SDL_BlitSurface(g, NULL, page, &to);
+				glyphs[c].u0 = (float)x / AtlasSize;
+				glyphs[c].u1 = (float)(x + g->w) / AtlasSize;
+				glyphs[c].v0 = (float)y / AtlasSize;
+				glyphs[c].v1 = (float)(y + g->h) / AtlasSize;
+				glyphs[c].w = (float)g->w / g->h;
+				glyphs[c].adv = (float)adv / g->h;
+			}
+			x += g->w + 2;
+			SDL_FreeSurface(g);
+		}
+
+		glGenTextures(1, &atlas);
+		glBindTexture(GL_TEXTURE_2D, atlas);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+		glTexParameteri(GL_TEXTURE_2D, 0x8191 /* GL_GENERATE_MIPMAP */, GL_TRUE);
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, AtlasSize, AtlasSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, page->pixels);
+	}
+	else
+		GfLogError("Fast text: no font or no memory (%s)\n", path);
+
+	if (font)
+		TTF_CloseFont(font);
+	if (page)
+		SDL_FreeSurface(page);
+
+	return atlas != 0;
+}
+
+// Next character, '?' beyond U+00FF
+static int gfuiNextChar(const char *&p)
+{
+	int c = (unsigned char)*p++;
+
+	if (c < 0x80)
+		return c;
+	if ((c & 0xE0) == 0xC0 && (*p & 0xC0) == 0x80)
+	{
+		c = ((c & 0x1F) << 6) | (*p++ & 0x3F);
+		return c < 256 ? c : '?';
+	}
+	while ((*p & 0xC0) == 0x80)
+		p++;
+
+	return '?';
+}
+
+float GfuiTextWidth(const char *text, float height)
+{
+	float w = 0.0f;
+
+	if (gfuiMakeAtlas())
+		while (*text)
+			w += glyphs[gfuiNextChar(text)].adv;
+
+	return w * height;
+}
+
+void GfuiText(const char *text, const float *color, float x, float y, float height, int hAlign)
+{
+	if (!gfuiMakeAtlas())
+		return;
+
+	if ((hAlign & GFUI_ALIGN_HMASK) == GFUI_ALIGN_HR)
+		x -= GfuiTextWidth(text, height);
+	else if ((hAlign & GFUI_ALIGN_HMASK) == GFUI_ALIGN_HC)
+		x -= GfuiTextWidth(text, height) / 2.0f;
+
+	glEnable(GL_TEXTURE_2D);
+	glBindTexture(GL_TEXTURE_2D, atlas);
+	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+	glColor4fv(color);
+	glBegin(GL_QUADS);
+	while (*text)
+	{
+		const int c = gfuiNextChar(text);
+		const float w = glyphs[c].w * height;
+
+		glTexCoord2f(glyphs[c].u0, glyphs[c].v0); glVertex2f(x, y + height);
+		glTexCoord2f(glyphs[c].u0, glyphs[c].v1); glVertex2f(x, y);
+		glTexCoord2f(glyphs[c].u1, glyphs[c].v1); glVertex2f(x + w, y);
+		glTexCoord2f(glyphs[c].u1, glyphs[c].v0); glVertex2f(x + w, y + height);
+		x += glyphs[c].adv * height;
+	}
+	glEnd();
+	glDisable(GL_TEXTURE_2D);
+}
+
+static bool telemetryToggled = false;
+
+void GfuiTelemetryToggle()
+{
+	telemetryToggled = true;
+}
+
+bool GfuiTelemetryToggled()
+{
+	const bool toggled = telemetryToggled;
+
+	telemetryToggled = false;
+
+	return toggled;
 }

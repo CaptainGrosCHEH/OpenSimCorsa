@@ -243,6 +243,11 @@ float grGetVolume()
     return sound_interface->getVolume();
 }
 
+float grGetLevel()
+{
+	return sound_mode == DISABLED || !soundInitialized ? -1.0f : sound_interface->getLevel();
+}
+
 void grSetVolume(float vol)
 {
     if (sound_mode == DISABLED) {

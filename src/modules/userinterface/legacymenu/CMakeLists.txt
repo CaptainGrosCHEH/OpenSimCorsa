@@ -71,6 +71,7 @@ SET(RACESCREENS_SOURCES ${RS}/humanselect.cpp
                         ${RS}/trackselect.cpp ${RS}/driverselect.cpp ${RS}/garagemenu.cpp
                         ${RS}/raceparamsmenu.cpp ${RS}/carsetupmenu.cpp
                         ${RS}/raceloadingmenu.cpp ${RS}/racerunningmenus.cpp
+                        ${RS}/telemetry.cpp
                         ${RS}/raceoptimizationmenu.cpp
                         ${RS}/racestopmenu.cpp ${RS}/racestartmenu.cpp ${RS}/racepitmenu.cpp
                         ${RS}/raceresultsmenus.cpp ${RS}/racenexteventmenu.cpp)
@@ -158,6 +159,7 @@ set_target_properties(legacymenu PROPERTIES CXX_STANDARD 11 CXX_EXTENSIONS OFF)
 
 ADD_PLIB_LIBRARY(legacymenu sg)
 ADD_SDL2_LIBRARY(legacymenu)
+ADD_OPENGL_LIBRARY(legacymenu)
 ADD_ENET_LIBRARY(legacymenu)
 ADD_CURL_LIBRARY(legacymenu)
 ADD_CJSON_LIBRARY(legacymenu)

@@ -222,4 +222,9 @@ class RmProgressiveTimeModifier
 
 };
 
+// Telemetry on the race screen (telemetry.cpp)
+extern void RmTelemetryUpdate(struct Situation *s);
+extern void RmTelemetryDraw(struct Situation *s);
+extern void RmTelemetryStop();
+
 #endif /* __RACESCREENS_H__ */

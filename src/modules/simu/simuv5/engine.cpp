@@ -262,9 +262,10 @@ SimEngineUpdateTq(tCar *car)
         engine->Tq = Tq_cur;
         engine->Tq -= EngBrkK;
 
-        if (alpha <= 1e-6)
+        // Closed throttle. Not a test against exactly 0, that no real pedal gives.
+        if (alpha < 0.1f)
         {
-            engine->Tq -= engine->brakeCoeff;
+            engine->Tq -= engine->brakeCoeff * (1.0f - 10.0f * alpha);
         }
 
         tdble cons = Tq_cur * 0.75f;

@@ -50,6 +50,7 @@ static const Command Commands[] =
     { Button, "ABS", "Appuie sur le bouton voulu.", HM_ATT_ABS_CMD, 0, 0, 0 },
     { Button, "Antipatinage", "Appuie sur le bouton voulu.", HM_ATT_ASR_CMD, 0, 0, 0 },
     { Button, "Limiteur des stands", "Appuie sur le bouton voulu.", HM_ATT_SPDLIM_CMD, 0, 0, 0 },
+    { Button, "Télémétrie (touche I)", "Appuie sur le bouton voulu.", HM_ATT_TELEMETRY_CMD, 0, 0, 0 },
     { Button, "Phares", "Appuie sur le bouton voulu.", HM_ATT_LIGHT1_CMD, 0, 0, 0 },
     { Button, "Regarder à gauche", "Appuie sur le bouton voulu.", HM_ATT_LEFTGLANCE, 0, 0, 0 },
     { Button, "Regarder à droite", "Appuie sur le bouton voulu.", HM_ATT_RIGHTGLANCE, 0, 0, 0 },

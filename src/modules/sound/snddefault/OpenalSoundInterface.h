@@ -48,6 +48,8 @@ class OpenalSoundInterface : public SoundInterface
 	ALCcontext* originalcontext;
 	ALCcontext* cc;
 	ALCdevice* dev;
+	unsigned output;       ///< stereo output of SDL, or 0 when OpenAL drives the sound card
+	bool openLoopback();
 	int OSI_MAX_BUFFERS;
 	int OSI_MAX_SOURCES;
 	int OSI_MAX_STATIC_SOURCES;
@@ -78,6 +80,7 @@ class OpenalSoundInterface : public SoundInterface
 	virtual SharedSourcePool* getSourcePool(void);
 
 	virtual void mute(bool bOn = true);
+	virtual float getLevel() const;
 };
 
 struct sharedSource {

@@ -86,6 +86,10 @@ float SndDefault::getVolume() const
 {
 	return grGetVolume();
 }
+float SndDefault::getLevel() const
+{
+	return grGetLevel();
+}
 void SndDefault::setVolume(float vol)
 {
 	::grSetVolume(vol);

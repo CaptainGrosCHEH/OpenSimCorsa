@@ -719,6 +719,9 @@ SimUpdate(tSituation *s, double deltaTime)
             carElt->priv.wheel[i].relPos = car->wheel[i].relPos;
             carElt->_wheelSeg(i) = car->wheel[i].trkPos.seg;
             carElt->_brakeTemp(i) = car->wheel[i].brake.temp;
+            carElt->priv.wheel[i].brakeTq = car->wheel[i].brake.Tq;
+            carElt->priv.wheel[i].suspRange = car->wheel[i].susp.spring.xMax - car->wheel[i].susp.spring.packers;
+            carElt->priv.wheel[i].suspTravel = car->wheel[i].susp.spring.xMax - car->wheel[i].susp.x / car->wheel[i].susp.spring.bellcrank;
             carElt->pub.corner[i] = car->corner[i].pos;
         }
 
@@ -854,6 +857,9 @@ SimUpdateSingleCar(int index, double deltaTime,tSituation *s)
         carElt->priv.wheel[i].relPos = car->wheel[i].relPos;
         carElt->_wheelSeg(i) = car->wheel[i].trkPos.seg;
         carElt->_brakeTemp(i) = car->wheel[i].brake.temp;
+        carElt->priv.wheel[i].brakeTq = car->wheel[i].brake.Tq;
+        carElt->priv.wheel[i].suspRange = car->wheel[i].susp.spring.xMax - car->wheel[i].susp.spring.packers;
+        carElt->priv.wheel[i].suspTravel = car->wheel[i].susp.spring.xMax - car->wheel[i].susp.x / car->wheel[i].susp.spring.bellcrank;
         carElt->pub.corner[i] = car->corner[i].pos;
     }
     carElt->_gear = car->transmission.gearbox.gear;

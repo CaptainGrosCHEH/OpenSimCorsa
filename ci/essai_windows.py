@@ -1,8 +1,8 @@
 """Try the Windows package on a real Windows : launcher, race from the launcher, way back, import.
 Usage : essai_windows.py <folder of the game> <folder for the screenshots>"""
-import array
+import csv
 import ctypes
-import math
+import glob
 import os
 import re
 import shutil
@@ -39,16 +39,6 @@ def key(vk, scan, extended=0):
     time.sleep(0.4)
     ctypes.windll.user32.keybd_event(vk, scan, extended | 2, 0)
     time.sleep(0.6)
-
-
-def loudness(wav):
-    """Level of each second of a 32-bit float stereo recording, in dB."""
-    data = open(wav, 'rb').read()
-    data = data[data.find(b'data') + 8:]
-    a = array.array('f', data[:len(data) // 4 * 4])
-    n = 2 * 48000
-    return [round(10 * math.log10(sum(x * x for x in a[i:i + n:7]) / (n / 7) + 1e-12))
-            for i in range(0, len(a) - n, n)]
 
 
 def text(args, seconds=600):
@@ -101,6 +91,9 @@ if w:
     print('Au premier plan :', pyautogui.getActiveWindowTitle(), flush=True)
     key(0x0D, 0x1C)
     time.sleep(15)
+    # On-screen telemetry
+    key(0x49, 0x17)
+    time.sleep(12)
     shot('3-course-lancee')
     # Leave by the menu, as a player does
     key(0x1B, 0x01)
@@ -123,10 +116,18 @@ else:
 subprocess.run(['taskkill', '/im', 'opensimcorsa.exe', '/f'])
 if docs and os.path.exists(os.path.join(docs[0], 'journal.txt')):
     shutil.copy(os.path.join(docs[0], 'journal.txt'), out)
-if os.path.exists('jeu.wav'):
-    levels = loudness('jeu.wav')
-    print('Niveau du son :', levels, flush=True)
-    check(max(levels[-15:] or [-99]) > -35, 'on entend la voiture')
+files = glob.glob(os.path.join(docs[0], 'telemetrie', '*.csv')) if docs else []
+check(bool(files), 'telemetrie enregistree')
+if files:
+    shutil.copy(files[-1], os.path.join(out, 'telemetrie.csv'))
+    lines = [x for x in open(files[-1], encoding='utf-8') if x[0] != '#']
+    rows = list(csv.DictReader(lines))
+    levels = [float(x['son_db']) for x in rows]
+    print('Telemetrie :', len(rows), 'lignes, son de', min(levels), 'a', max(levels), 'dB', flush=True)
+    check(max(levels) > -35, 'on entend la voiture')
+journal = os.path.join(out, 'journal.txt')
+check(os.path.exists(journal) and 'stereo output through SDL' in open(journal, errors='replace').read(),
+      'son des voitures par SDL')
 
 try:
     # The opponents alone (nobody can drive without a window), in the race prepared by the launcher.

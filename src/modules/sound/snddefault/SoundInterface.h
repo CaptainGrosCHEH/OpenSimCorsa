@@ -161,6 +161,7 @@ class SoundInterface {
 	virtual void setGlobalGain(float g);
 
 	virtual float getVolume() const;
+	virtual float getLevel() const { return -1.0f; } ///< of the output, or -1 if unknown
 
 	virtual void setVolume(float vol);
 

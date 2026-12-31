@@ -4,6 +4,9 @@ name: Essai sur Windows
 # temporaire "essai-binaires". Captures et journaux : branche temporaire "essai-resultat".
 on:
   workflow_dispatch:
+  push:
+    branches: [launcher]
+    paths: ['ci/essai_windows.py', '.github/workflows/essai-windows.yml']
 
 permissions:
   contents: write
@@ -14,7 +17,7 @@ jobs:
     timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
-      SDL_AUDIODRIVER: dummy
+      SDL_AUDIODRIVER: disk
       GALLIUM_DRIVER: llvmpipe
       PYTHONIOENCODING: utf-8
     steps:
@@ -31,10 +34,7 @@ jobs:
           pip install -q pyautogui pygetwindow pillow
       - name: Essai
         shell: bash
-        # The sound of the game is recorded in a file.
         run: |
-          printf '[general]\ndrivers = wave\n[wave]\nfile = %s\n' "$(cygpath -m "$PWD")/jeu.wav" > alsoft.ini
-          export ALSOFT_CONF="$(cygpath -w "$PWD/alsoft.ini")"
           python ci/essai_windows.py "essai win/OpenSimCorsa" sortie 2>&1 | tee essai.txt; exit ${PIPESTATUS[0]}
       - name: Captures et journaux
         if: always()

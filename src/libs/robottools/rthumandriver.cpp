@@ -101,6 +101,8 @@ typedef struct HumanContext
     float		paccel;
     float		pbrake;
     bool		manual;
+    double		shiftTime;      // of the last gear change of the automatic gearbox
+    double		revLimitTime;   // since when the engine is at its limit, or -1
     tGearChangeMode	transmission;
     int			nbPitStopProg;
     bool		paramAsr;
@@ -235,6 +237,7 @@ static const tControlCmd CmdControlRef[] = {
     {HM_ATT_DASHB_INC  ,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_DASHB_INC_MIN,  0.0, 0.0, HM_ATT_DASHB_INC_MAX,  0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_DASHB_DEC  ,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_DASHB_DEC_MIN,  0.0, 0.0, HM_ATT_DASHB_DEC_MAX,  0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_CAM_LOOKBACK,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAM_LOOKBACK_MIN, 0.0, 0.0, HM_ATT_CAM_LOOKBACK_MAX, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_TELEMETRY_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_TELEMETRY_MIN, 0.0, 0.0, HM_ATT_TELEMETRY_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
 };
 
 static const int NbCmdControl = sizeof(CmdControlRef) / sizeof(CmdControlRef[0]);
@@ -573,7 +576,10 @@ void HumanDriver::init_track(int index,
     speedLimit = curTrack->pits.speedLimit;
 
     // simuV4 ...
-    HCtx[idx]->absInCar = !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_ABSINSIMU, VAL_NO), VAL_YES);
+    // The parameters of the player hold his settings only, the car has its own file:
+    // without it, a second and rough ABS released the four brakes together.
+    HCtx[idx]->absInCar = !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_ABSINSIMU,
+        GfParmGetStr(carHandle, SECT_FEATURES, PRM_ABSINSIMU, VAL_NO)), VAL_YES);
     HCtx[idx]->brakeRep = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKREP, (char*)NULL, 0.5);
     HCtx[idx]->brakeCorr = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKCOR_FR, (char*)NULL, 0.0f);
     HCtx[idx]->useESP = HCtx[idx]->brakeCorr != 0;
@@ -1208,6 +1214,14 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
 
     sprintf(car->_msgCmd[1], "Speed Limiter %s", (speedLimiter ? "On" : "Off"));
 
+    // The display itself belongs to the user interface.
+    if ((cmd[CMD_TELEMETRY].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_TELEMETRY].val])
+            || (cmd[CMD_TELEMETRY].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_TELEMETRY].val)].edgeUp)
+            || (cmd[CMD_TELEMETRY].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_TELEMETRY].deadZone == 1))
+    {
+        GfuiTelemetryToggle();
+    }
+
     if ((cmd[CMD_LIGHT1].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_LIGHT1].val])
             || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->edgeup[cmd[CMD_LIGHT1].val])
             || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_LIGHT1].val)].edgeUp)
@@ -1749,8 +1763,8 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
 
     // automatically adjust throttle when auto-shifting
     if (HCtx[idx]->clutchTime > 0.0f && HCtx[idx]->autoClutch && car->_gear > 1 && car->_speed_xy > 10) {
-        // Target RPMs slightly above ideal match
-        double rpm = 1.1 * car->_speed_xy * car->_gearRatio[car->_gear + car->_gearOffset] / car->_wheelRadius(2);
+        // Match the speed of the engine. Above it, the throttle pushes the car while braking.
+        double rpm = 1.01 * car->_speed_xy * car->_gearRatio[car->_gear + car->_gearOffset] / car->_wheelRadius(2);
 
         car->_accelCmd += (rpm - car->_enginerpm) * 4 / car->_enginerpmRedLine;
         //GfOut("Desired rpms for gear %d = %f\n", car->_gear, rpm * 9.54);
@@ -1973,6 +1987,18 @@ static void common_brake(const int idx, tCarElt* car, tSituation *s)
 /*
  * Changes from original: none
  */
+// Speed of the engine (rad/s) that the car would impose in this gear
+static float engineSpeedIn(const tCarElt *car, int gear)
+{
+    return fabs(car->_speed_x) * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2);
+}
+
+// Electronic protection of sequential gearboxes: no gear that would break the engine
+static bool downshiftAllowed(const tCarElt *car)
+{
+    return car->_gear <= 1 || engineSpeedIn(car, car->_gear - 1) < car->_enginerpmMax * 1.01f;
+}
+
 static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
 {
     tdble ret = 0.0f;
@@ -1987,6 +2013,17 @@ static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
             HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
 
         ret = HCtx[idx]->clutchTime / HCtx[idx]->maxClutchTime;
+
+        // The clutch opens before the engine is slower than its idle speed,
+        // instead of pushing the car, and closes again with the throttle.
+        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < 115.0f)
+        {
+            if (car->_accelCmd < 0.02f)
+            {
+                HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
+                ret = 1.0f;
+            }
+        }
     }//if newGear
 
     return ret;
@@ -2028,7 +2065,9 @@ void HumanDriver::drive_mt(int index, tCarElt* car, tSituation *s)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_DN_SHFT].val)].edgeUp)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_DN_SHFT].deadZone == 1))
         {
-            if (car->_gear > 1)
+            if (!downshiftAllowed(car))
+                ; // refused
+            else if (car->_gear > 1)
                 car->_gearCmd--;
             else if (HCtx[idx]->seqShftAllowNeutral && car->_gear == 1)
                 car->_gearCmd = 0;
@@ -2158,6 +2197,60 @@ void HumanDriver::drive_mt(int index, tCarElt* car, tSituation *s)
     common_brake(idx, car, s);
 }
 
+// Automatic gearbox. Nothing is decided while a gear is being engaged: the car
+// is then in neutral, and several gears used to be skipped in a row.
+void HumanDriver::auto_shift(int idx, tCarElt *car, const tSituation *s)
+{
+    const double now = s->currentTime;
+    const int gear = car->_gear;
+
+    if (car->_gearCmd <= 0)
+    {
+        car->_gearCmd = 1;
+        HCtx[idx]->shiftTime = now;
+        return;
+    }
+
+    if (now < HCtx[idx]->shiftTime)     // new race
+        HCtx[idx]->shiftTime = HCtx[idx]->revLimitTime = -1.0;
+    if (car->_gearCmd != gear || now - HCtx[idx]->shiftTime < 0.25)
+        return;
+
+    const float redLine = car->_enginerpmRedLine;
+    const bool braking = car->_brakeCmd > 0.05f;
+
+    // Up: at the best moment for the acceleration, or when the wheels spin
+    if (car->_enginerpm < redLine * 0.97f)
+        HCtx[idx]->revLimitTime = -1.0;
+    else if (HCtx[idx]->revLimitTime < 0.0)
+        HCtx[idx]->revLimitTime = now;
+
+    if (gear + 1 < car->_gearNb && !braking && now - HCtx[idx]->shiftTime > 0.5
+        && (car->_speed_x > HCtx[idx]->shiftThld[gear + car->_gearOffset]
+            || (HCtx[idx]->revLimitTime >= 0.0 && now - HCtx[idx]->revLimitTime > 0.4)))
+    {
+        car->_gearCmd = gear + 1;
+        HCtx[idx]->shiftTime = now;
+        HCtx[idx]->revLimitTime = -1.0;
+        return;
+    }
+
+    // Down: one gear at a time, when the engine has room for it
+    if (gear > 1)
+    {
+        float room = braking || car->_accelCmd > 0.8f ? 0.80f : car->_accelCmd > 0.3f ? 0.65f : 0.45f;
+
+        if (gear == 2) // the first gear would lock the driven wheels
+            room = std::min(room, 0.50f);
+
+        if (engineSpeedIn(car, gear - 1) < redLine * room)
+        {
+            car->_gearCmd = gear - 1;
+            HCtx[idx]->shiftTime = now;
+        }
+    }
+}
+
 /*
  * Changes from original: none
  */
@@ -2168,11 +2261,6 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
     tControlCmd *cmd = HCtx[idx]->cmdControl;
 
     common_drive(index, car, s);
-
-    /* shift */
-    int gear = car->_gear;
-    gear += car->_gearOffset;
-    //can it be left out? car->_gearCmd = car->_gear;
 
     if (!HCtx[idx]->autoReverse) {
         /* manual shift */
@@ -2198,7 +2286,9 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_DN_SHFT].val)].edgeUp)
                 || (cmd[CMD_DN_SHFT].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_DN_SHFT].deadZone == 1))
         {
-            if (car->_gear > 1)
+            if (!downshiftAllowed(car))
+                ; // refused
+            else if (car->_gear > 1)
             {
                 car->_gearCmd--;
                 HCtx[idx]->manual = true;
@@ -2271,16 +2361,7 @@ void HumanDriver::drive_at(int index, tCarElt* car, tSituation *s)
     /* auto shift */
     if (!HCtx[idx]->manual && !HCtx[idx]->autoReverseEngaged)
     {
-        if (car->_speed_x > HCtx[idx]->shiftThld[gear]) {
-            car->_gearCmd++;
-        }
-        else if ((car->_gearCmd > 1) && (car->_speed_x < (HCtx[idx]->shiftThld[gear-1] - 4.0)))
-        {
-            car->_gearCmd--;
-        }
-
-        if (car->_gearCmd <= 0)
-            car->_gearCmd++;
+        auto_shift(idx, car, s);
     }//if !manual && !autoReverse
 
     /* Automatic Reverse Gear Mode */

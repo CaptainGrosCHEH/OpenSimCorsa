@@ -450,6 +450,7 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     const float result = state.engine.step(in, state.settings);
 
     this->force = (int)(result * 32767.0f);
+    car->priv.steerForce = result;
     gfctrlJoyForceSample(index, result, dt, state.rate);
 }
 

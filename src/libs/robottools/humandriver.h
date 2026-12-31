@@ -40,6 +40,7 @@ public:
     void physics_step(int index, tCarElt* car, tSituation *s);
     void drive_mt(int index, tCarElt* car, tSituation *s);
     void drive_at(int index, tCarElt* car, tSituation *s);
+    void auto_shift(int idx, tCarElt *car, const tSituation *s);
     int pit_cmd(int index, tCarElt* car, tSituation *s);
     virtual void read_prefs(int index);
     bool uses_at(int index);

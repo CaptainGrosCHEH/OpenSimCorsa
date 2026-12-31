@@ -507,6 +507,16 @@ TGFCLIENT_API int  GfuiFontWidth(int font, const char* text);
 TGFCLIENT_API void GfuiDrawString(const char* text, float* fgColor, int font,
                                   int x, int y, int width = 0, int hAlign = GFUI_ALIGN_HL);
 
+/* Small text drawn many times per frame: all the characters are kept in one texture.
+ * y is the bottom of the line and height its height. UTF-8 text, up to U+00FF.
+ */
+TGFCLIENT_API float GfuiTextWidth(const char *text, float height);
+TGFCLIENT_API void GfuiText(const char *text, const float *color, float x, float y, float height, int hAlign = GFUI_ALIGN_HL);
+
+/* On-screen telemetry: requested by the keyboard or a button of the wheel */
+TGFCLIENT_API void GfuiTelemetryToggle();
+TGFCLIENT_API bool GfuiTelemetryToggled(); // true once after each request
+
 /* Labels */
 TGFCLIENT_API int GfuiLabelCreate(void* scr, const char* text,
                                   int font, int x, int y, int width, int hAlign, int maxlen,

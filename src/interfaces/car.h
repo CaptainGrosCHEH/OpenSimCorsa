@@ -361,6 +361,8 @@ typedef struct {
     tdble         temp_opt;                       /**< optimal tire temperature */
     tdble         condition;      	            /**< tire condition, between 0 and 1 */
     tdble         treadDepth;     	            /**< tread depth, between 0 and 1 */
+    tdble         suspTravel, suspRange;          /**< compression of the suspension, 0 when fully extended, and its maximum (m) */
+    tdble         brakeTq;                        /**< braking torque (N.m) */
     tdble         slipNorm; 		                /**< normalized slip, the variable of Magic Formula */
     tdble         slipOpt;		                /**< the value of slipNorm giving maximal grip */
     tdble         slipSide;
@@ -503,6 +505,7 @@ typedef struct
     tMemPoolCar	memoryPool;
     tdble       driveSkill;          /**< Skill level for robots: 0.0 means as fast as possible; 10.0 means at a slower speed so players can easier win */
     tdble       steerTqCenter;       /**< torques on steering wheel for force feedback, this is the centering torque, linear with steering angle */
+    tdble	steerForce;		     /**< force sent to the steering wheel of the player, -1 to 1 */
     tdble	steerTqAlign;		     /**< force feedback torque: tire aligning torque from magic formula */
     tDashboardItem dashboardInstant[NR_DI_INSTANT];
     int		dashboardInstantNb;	     /**< number and list of immediately changing items in dashboard */

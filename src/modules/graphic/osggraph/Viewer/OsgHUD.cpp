@@ -1481,7 +1481,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
 
         if (currCar->_currentSector == 0)
         {
-            hudTextElements["laptime-last-time"]->setText(formatLaptime(currCar->_lastLapTime,0));
+            hudTextElements["laptime-last-time"]->setText(currCar->_lastLapTime > 0 ? formatLaptime(currCar->_lastLapTime,0) : std::string("--:--.---"));
 
             if (currCar->_lastLapTime == currCar->_bestLapTime)
             {
@@ -1545,12 +1545,12 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         //on the last sector show the total lap time
         if (currCar->_currentSector == currCar->_nbSectors-1)
         {
-            hudTextElements["laptime-best-time"]->setText(formatLaptime(currCar->_bestLapTime,0));
+            hudTextElements["laptime-best-time"]->setText(currCar->_bestLapTime > 0 ? formatLaptime(currCar->_bestLapTime,0) : std::string("--:--.---"));
         }
         else
         {
             tdble bestSplitTime = currCar->_bestSplitTime[currCar->_currentSector]; // the best split time of the sector we are in this moment
-            hudTextElements["laptime-best-time"]->setText(formatLaptime(bestSplitTime,0));
+            hudTextElements["laptime-best-time"]->setText(bestSplitTime > 0 ? formatLaptime(bestSplitTime,0) : std::string("--:--.---"));
         }
     }
 
@@ -2344,8 +2344,8 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         hudTextElements["driverinfo-carclass"]->setText(currCar->_category);
         hudTextElements["driverinfo-carmodel"]->setText(GetCarName(currCar));
 
-        hudTextElements["driverinfo-bestlap"]->setText(formatLaptime(currCar->_bestLapTime,0));
-        hudTextElements["driverinfo-lastlap"]->setText(formatLaptime(currCar->_lastLapTime,0));
+        hudTextElements["driverinfo-bestlap"]->setText(currCar->_bestLapTime > 0 ? formatLaptime(currCar->_bestLapTime,0) : std::string("--:--.---"));
+        hudTextElements["driverinfo-lastlap"]->setText(currCar->_lastLapTime > 0 ? formatLaptime(currCar->_lastLapTime,0) : std::string("--:--.---"));
 
         if( s->_ncars > 1 ){
 			//if we are not first
