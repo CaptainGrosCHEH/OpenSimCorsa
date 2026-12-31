@@ -14,6 +14,8 @@ Reglages (.xml) : d'apres celui de la Cavallo 360, licence GPL v2 ou ulterieure.
 Valeurs de reference : fiche technique d une sportive de 525 ch du commerce (masse, moteur, boite, pneus,
 freins, appui). Reglages mesures sur piste d essai, voir voitures.py.
 
+Habitacle, matieres et cadrans : crees pour OpenSimCorsa, 2026 (contenu/outils/cockpit.py).
+
 Modifications pour OpenSimCorsa, 2026 : proportions, aileron, ailettes, ouies, tableau de bord,
 peintures, roues et physique (contenu/outils/boxer.py et voitures.py).
 

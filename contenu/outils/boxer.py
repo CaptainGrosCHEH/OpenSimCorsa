@@ -7,6 +7,7 @@ import math
 import os
 import re
 
+import cockpit
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -50,7 +51,7 @@ class Mesh:
             p, q = outline[i], outline[(i + 1) % n]
             self.quad((*p, z0), (*q, z0), (*q, z1), (*p, z1), (p[0] * k, 0), (q[0] * k, 0), (q[0] * k, .02), (p[0] * k, .02))
 
-    def text(self):
+    def text(self, mat=0):
         out = ['OBJECT poly', 'name "%s"' % self.name]
         out += ['texture "%s" %s' % (self.texture, t) for t in ('base', 'tiled', 'skids', 'shad')]
         out.append('numvert %d' % len(self.v))
@@ -61,7 +62,7 @@ class Mesh:
             out += ['%.5f %.5f %.5f %.4f %.4f %.4f' % (*p, *n) for p in (a, b, c)]
         out.append('numsurf %d' % len(self.t))
         for t in self.t:
-            out += ['SURF 0x14', 'mat 0', 'refs 3']
+            out += ['SURF 0x14', 'mat %d' % mat, 'refs 3']
             out += ['%d ' % i + ' '.join(['%.5f %.5f' % uv] * 4) for i, uv in t]
         return out + ['kids 0']
 
@@ -119,6 +120,38 @@ def wing_span(mesh, profile, at, angle, width, paint=None):
             mesh.quad(p[0], p[3], p[2], p[1], uv(p[0], i), uv(p[3], i), uv(p[2], i + 1), uv(p[1], i + 1))
 
 
+def triangles(o):
+    """Triangles of the roof lining, which keeps the sky from the cabin."""
+    if not o[1].startswith('name "INTUPPER'):
+        return None
+    i = next(i for i, l in enumerate(o) if l.startswith('numvert'))
+    n = int(o[i].split()[1])
+    v = [[float(x) for x in l.split()[:3]] for l in o[i + 1:i + 1 + n]]
+    t = []
+    while i < len(o):
+        if o[i].startswith('refs'):
+            r = [int(l.split()[0]) for l in o[i + 1:i + 1 + int(o[i].split()[1])]]
+            t += [[v[a], v[b], v[c]] for a, b, c in zip(r, r[1:], r[2:]) if len({a, b, c}) == 3]
+        i += 1
+    return np.array(t)
+
+
+def cloth(o):
+    """Give the lining of the roof and of the pillars its cloth, laid by their position."""
+    o[:] = [l.replace(ID + '.png', 'garniture.png').replace('mat 0', 'mat 1') for l in o]
+    i = next(i for i, l in enumerate(o) if l.startswith('numvert'))
+    n = int(o[i].split()[1])
+    v = [[float(x) for x in l.split()[:3]] for l in o[i + 1:i + 1 + n]]
+    while i < len(o):
+        if o[i].startswith('refs'):
+            k = int(o[i].split()[1])
+            for j in range(i + 1, i + 1 + k):
+                p = v[int(o[j].split()[0])]
+                o[j] = '%s %.4f %.4f' % (o[j].split()[0], p[0] * 3.3, (p[1] + p[2]) * 3.3)
+            i += k
+        i += 1
+
+
 def model():
     lines = open(SRC + 'ls2-boxer-96rsr.acc', encoding='latin1').read().replace('\r', '').split('\n')
     first = next(i for i, l in enumerate(lines) if l == 'OBJECT poly')
@@ -130,7 +163,8 @@ def model():
         cur.append(l)
     # Replaced : the wing, and the driver and steering wheel, which are animated here
     drop = ('DRIVER', 'DRIVERHAND', 'HEAD_', 'STEERINGWHE', '1REARWING', '3REARWING', '8REARWING', '9REARWING',
-            '11WINGLET', 'RWINGHOLDER', 'ANTENNA', 'WIPER')
+            '11WINGLET', 'RWINGHOLDER', 'ANTENNA', 'WIPER',
+            'CABINCELL', 'CONSOLEFRON', 'CONSOLETOP', 'ROLLBAR', 'SEATLEFT', 'STENGTHENER', 'INNERFRAME')
     out = []
     for o in objects:
         name = re.search('"(.*)"', o[1])[1]
@@ -184,19 +218,44 @@ def model():
             fins.quad(a, d, up(d), up(a), *uv)
             fins.quad(d, c, up(c), up(d), *uv)
     out.append(fins.text())
-    # Instruments : a panel just in front of the one of the RSR
+    # The whole cabin, and the panel of its instruments
+    roof = np.concatenate([o for o in map(triangles, out) if o is not None])
+    out += cockpit.make(OUT + 'habitacle.png', 'habitacle.png', roof)
     dash = Mesh('DASH_s_0', 'cadran.png')
-    x, x2, y0, y1, z = .4395, .4625, .640, .815, .2924
-    dash.quad((x, y0, -z - .175), (x, y0, -z + .175), (x2, y1, -z + .175), (x2, y1, -z - .175), (0, 0), (1, 0), (1, 1), (0, 1))
-    dash.quad((x2, y1, -z - .175), (x2, y1, -z + .175), (x, y0, -z + .175), (x, y0, -z - .175), (0, 0), (0, 0), (0, 0), (0, 0))
-    out.append(dash.text())
+    c = cockpit.CLUSTER
+    uv = lambda z, y: ((z - cockpit.DZ) / (2 * c['half']) + .5, (y - c['y0']) / (c['y1'] - c['y0']))
+    shape = cockpit.cluster_shape()
+    for (z, a, b), (z2, a2, b2) in zip(shape, shape[1:]):
+        dash.quad(*[(cockpit.cluster_x(y), y, q) for q, y in ((z, a), (z2, a2), (z2, b2), (z, b))], *[uv(*q) for q in ((z, a), (z2, a2), (z2, b2), (z, b))])
+    out.append(dash.text(1))
+    # The strip at the top of the windscreen : black, it was seen in the colour of the car from inside
+    cockpit.lining(OUT + 'garniture.png')
+    for o in out:
+        if o[1].startswith('name "SUNSHADE'):
+            o[:] = [l.replace(ID + '.png', 'carbone.png') for l in o]
+        if o[1].startswith(('name "INTRUBBER', 'name "INTUPPER')):
+            cloth(o)
 
-    head = ['AC3Db', lines[1], 'OBJECT world', 'kids %d' % len(out)]
+    # Cloth and leather do not shine, carbon and metal a little
+    dull = 'MATERIAL "tissu" rgb 1 1 1 amb 0.6 0.6 0.6 emis 0.16 0.16 0.16 spec 0 0 0 shi 0 trans 0 '
+    satin = 'MATERIAL "satin" rgb 1 1 1 amb 0.6 0.6 0.6 emis 0.14 0.14 0.14 spec 0.22 0.22 0.22 shi 40 trans 0 '
+    head = ['AC3Db', lines[1], dull, satin, 'OBJECT world', 'kids %d' % len(out)]
     text = '\n'.join(head + ['\n'.join(o) for o in out]) + '\n'
     open(OUT + ID + '.acc', 'w', encoding='latin1', newline='\n').write(text)
 
     # Animated parts, taken from the Cavallo
     parts = [f for f in os.listdir(CAV) if re.fullmatch(r'(driver([LR]\d)?|steer[hl]r|speedometer)\.acc', f)]
+    # A shorter needle for the speedometer
+    t = open(CAV + 'speedometer.acc', encoding='latin1').read().replace('\r', '').split('\n')
+    n = 0
+    for i, l in enumerate(t):
+        if l.startswith('numvert'):
+            n = int(l.split()[1])
+        elif n:
+            p = l.split()
+            t[i] = ' '.join(['%.6f' % (float(x) * q) for x, q in zip(p[:3], (.8, .80, .80))] + p[3:])
+            n -= 1
+    open(OUT + 'aiguille-vitesse.acc', 'w', encoding='latin1', newline='\n').write('\n'.join(t))
     for f in parts:
         t = open(CAV + f, encoding='latin1', newline='').read()
         open(OUT + f, 'w', encoding='latin1', newline='').write(t.replace('sc-cavallo-360', ID))
@@ -294,32 +353,46 @@ def carbon():
 
 
 def dashboard():
-    """Rev counter in the middle, two small screens. 1 px = 0.35 / 1024 m."""
-    k = 2
-    W, H = 1024 * k, 512 * k
-    img = Image.new('RGBA', (W, H), (10, 11, 13, 255))
+    """Three dials : name, rev counter, speedometer. The game turns the needles of the last two."""
+    c, k = cockpit.CLUSTER, 2
+    W = 1024 * k
+    m = W / (2 * c['half'])                                    # pixels for a metre
+    H = int(m * math.hypot(c['x1'] - c['x0'], c['y1'] - c['y0']))
+    img = Image.new('RGB', (W, H), (9, 9, 11))
     d = ImageDraw.Draw(img)
-    f = lambda s: ImageFont.truetype(FONT2, s * k)
-    cx, cy, r = W // 2, H // 2, 235 * k
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(18, 19, 22), outline=(150, 152, 158), width=5 * k)
-    for i in range(0, 101):
-        a = math.radians(225 - 270 * i / 100)
-        red = i >= 90
-        long = i % 10 == 0
-        r0, r1 = (.80 if long else .86) * r, .94 * r
-        d.line([(cx + r0 * math.cos(a), cy - r0 * math.sin(a)), (cx + r1 * math.cos(a), cy - r1 * math.sin(a))],
-               fill=(225, 40, 30) if red else (235, 235, 235), width=(7 if long else 3) * k)
-        if long:
-            d.text((cx + .66 * r * math.cos(a), cy - .66 * r * math.sin(a)), str(i // 10), font=f(44), anchor='mm',
-                   fill=(235, 235, 235))
-    d.text((cx, cy + .36 * r), 'RS', font=f(46), anchor='mm', fill=(150, 215, 40))
-    d.text((cx, cy + .60 * r), 'x1000 tr/min', font=f(20), anchor='mm', fill=(170, 170, 175))
-    # Decoration only : nothing here that could be taken for a measure
-    for x0, title, rows in ((24, 'BOXER', ('RS', '4.0')), (W // k - 24 - 226, 'FLAT-6', ('9000', 'tr/min'))):
-        d.rounded_rectangle((x0 * k, 110 * k, (x0 + 226) * k, 402 * k), 18 * k, fill=(4, 8, 12), outline=(60, 64, 70), width=3 * k)
-        d.text(((x0 + 113) * k, 160 * k), title, font=f(36), anchor='mm', fill=(150, 215, 40))
-        d.text(((x0 + 113) * k, 250 * k), rows[0], font=f(60), anchor='mm', fill=(225, 225, 230))
-        d.text(((x0 + 113) * k, 335 * k), rows[1], font=f(36), anchor='mm', fill=(150, 152, 158))
+    f = lambda s, font=FONT2: ImageFont.truetype(font, int(s * k))
+    green, white = (150, 215, 40), (236, 236, 236)
+    mid = W / 2, H / 2
+
+    def dial(x, r, last, step, small, red, size, label):
+        cx, cy, r = mid[0] + x * m, mid[1], r * m
+        for q in range(40):                                    # a soft light in the middle
+            t = q / 40
+            d.ellipse((cx - r * (1 - t), cy - r * (1 - t), cx + r * (1 - t), cy + r * (1 - t)), fill=tuple(int(14 + 13 * t + e) for e in (0, 0, 2)))
+        n = last // small
+        for i in range(n + 1):
+            v = i * small
+            a = math.radians(225 - 270 * v / last)
+            big = v % step == 0
+            col = (228, 38, 28) if red and v >= red else white
+            r0, r1 = (.83 if big else .89) * r, .965 * r
+            d.line([(cx + r0 * math.cos(a), cy - r0 * math.sin(a)), (cx + r1 * math.cos(a), cy - r1 * math.sin(a))], fill=col, width=(6 if big else 2) * k)
+            if big:
+                d.text((cx + .70 * r * math.cos(a), cy - .70 * r * math.sin(a)), str(label(v)), font=f(size), anchor='mm', fill=col)
+        return cx, cy, r
+
+    cx, cy, r = dial(0, .0640, 10000, 1000, 200, 9000, 25, lambda v: v // 1000)
+    if True:                                                   # red zone
+        d.arc((cx - r * .985, cy - r * .985, cx + r * .985, cy + r * .985), 225 - 180 + 180 - 180 - 27 + 0, 45, fill=(228, 38, 28), width=5 * k)
+    d.text((cx, cy + .33 * r), 'RS', font=f(34, FONT), anchor='mm', fill=green)
+    d.text((cx, cy + .56 * r), 'tr/min x1000', font=f(10), anchor='mm', fill=(165, 165, 170))
+    cx, cy, r = dial(.121, .0462, 350, 50, 10, 0, 16, lambda v: v)
+    d.text((cx, cy + .52 * r), 'km/h', font=f(13), anchor='mm', fill=(165, 165, 170))
+    cx, cy, r = mid[0] - .121 * m, mid[1], .0462 * m
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(16, 16, 19))
+    d.text((cx, cy - .34 * r), 'BOXER', font=f(24, FONT), anchor='mm', fill=white)
+    d.text((cx, cy + .06 * r), 'RS', font=f(46, FONT), anchor='mm', fill=green)
+    d.text((cx, cy + .50 * r), 'FLAT-6  4.0', font=f(13), anchor='mm', fill=(165, 165, 170))
     img.resize((W // k, H // k), Image.LANCZOS).save(OUT + 'cadran.png', optimize=True)
 
 

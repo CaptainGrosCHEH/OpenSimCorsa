@@ -163,7 +163,7 @@ a, b = text.index('<section name="Steer Wheel">'), text.index('<section name="Li
 cabin = text[a:b].replace('name="xpos" val="0.20"', 'name="xpos" val="0.14"') \
     .replace('name="ypos" val="0.37"', 'name="ypos" val="0.2924"').replace('name="zpos" val="0.13"', 'name="zpos" val="0.155"')
 text = text[:a] + cabin + text[b:]
-text = re.sub(r'\s*<section name="Speedometer Needle">.*?</section>', '', text, flags=re.S)
+text = re.sub(r'(<section name="Speedometer Needle">\s*<attstr name="model" val=")speedometer', r'\1aiguille-vitesse', text)
 
 # Fuel is added by the game : 1450 kg with 90 % of the 64 litres, less 43 kg of fuel, plus a driver of 75 kg
 RS_MASS = 1482
@@ -180,6 +180,10 @@ rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
 rs.set('Graphic Objects/Steer Wheel', 'xpos', 0.70)
 rs.set('Graphic Objects/Steer Wheel', 'zpos', 0.575)
+rs.set('Graphic Objects/Speedometer Needle', 'xpos', 0.447)
+rs.set('Graphic Objects/Speedometer Needle', 'ypos', 0.1714)
+rs.set('Graphic Objects/Speedometer Needle', 'zpos', 0.7275)
+rs.set('Graphic Objects', 'speedometer max value', 350)
 rs.set('Graphic Objects/Tachometer Needle', 'xpos', 0.447)
 rs.set('Graphic Objects/Tachometer Needle', 'ypos', 0.2924)
 rs.set('Graphic Objects/Tachometer Needle', 'zpos', 0.7275)
@@ -218,7 +222,8 @@ rs.set('Rear Differential', 'locking input torque', 50)
 rs.set('Steer', 'steer lock', 28.5)
 rs.set('Steer', 'steering wheel rotation', 804)
 rs.set('Brake System', 'max pressure', 17000)
-rs.set('Brake System', 'front-rear brake repartition', 0.52)
+# With the size of the discs, 68 % of the braking is in front. At 0.52, braking into a corner spun the car
+rs.set('Brake System', 'front-rear brake repartition', 0.57)
 rs.set('Front Axle', 'xpos', 1.249)
 rs.set('Rear Axle', 'xpos', -1.208)
 # The downforce of each end is applied at the place of its wing : over the axles, to get the real balance
@@ -236,7 +241,9 @@ for w in WHEELS:
                  ('ride height', 90), ('camber', -2.0 if front else -1.7),
                  ('toe', -side * (0.05 if front else 0.2)), ('mu', RS_MU[0] if front else RS_MU[1]),
                  ('stiffness', 24.0), ('operating load', 4500 if front else 6000),
-                 ('inertia', 1.35 if front else 1.95), ('mass', 23 if front else 29), ('optimal temperature', 75.0), ('wear', 1.2)):
+                 ('inertia', 1.35 if front else 1.95), ('mass', 23 if front else 29), ('optimal temperature', 75.0), ('wear', 1.2),
+                 # In the video of a first drive, the rear tyres stayed at 95-100 degrees, 15 too many
+                 ('hysteresis', 1.0 if front else 0.82)):
         rs.set(s, k, v)
     # Wide tyres loose less grip under load than the default ones of the game
     rs.add(s, '<attnum name="load factor min" val="0.85"/>\n\t\t<attnum name="load factor max" val="1.25"/>')

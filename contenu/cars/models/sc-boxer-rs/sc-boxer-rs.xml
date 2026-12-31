@@ -62,7 +62,7 @@
 		<attnum name="tachometer max value" val="10000" unit="rpm"/>
 		<attstr name="speedometer texture" val="sc-boxer-rs-speed.png"/>
 		<attnum name="speedometer min value" val="0" unit="km/h"/>
-		<attnum name="speedometer max value" val="360" unit="km/h"/>
+		<attnum name="speedometer max value" val="350" unit="km/h"/>
 
 		<section name="Ranges">
 			<section name="1">
@@ -80,6 +80,15 @@
 			<attnum name="zpos" val="0.575"/>
 			<attnum name="angle" val="12.0"/>
 		</section>
+
+
+        <section name="Speedometer Needle">
+	        <attstr name="model" val="aiguille-vitesse.acc"/>
+	        <attnum name="xpos" val="0.447"/>
+	        <attnum name="ypos" val="0.1714"/>
+	        <attnum name="zpos" val="0.7275"/>
+	        <attnum name="angle" val="0.0"/>
+        </section>
 
         <section name="Tachometer Needle">
 	        <attstr name="model" val="speedometer.acc"/>
@@ -453,7 +462,7 @@
 	</section>
 
 	<section name="Brake System">
-		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.52"/>
+		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.57"/>
 		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="17000"/>
 		<attnum name="emergency brake pressure" unit="kPa" val="5000"/>
 	</section>
@@ -504,7 +513,7 @@
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
-		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="hysteresis" val="1.0"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
 		<attnum name="lateral mu heat factor" val="0.5"/>
 		<attnum name="longitudinal mu heat factor" val="0.5"/>
@@ -534,7 +543,7 @@
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
-		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="hysteresis" val="1.0"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
 		<attnum name="lateral mu heat factor" val="0.5"/>
 		<attnum name="longitudinal mu heat factor" val="0.5"/>
@@ -564,7 +573,7 @@
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
-		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="hysteresis" val="0.82"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
 		<attnum name="lateral mu heat factor" val="0.5"/>
 		<attnum name="longitudinal mu heat factor" val="0.5"/>
@@ -594,7 +603,7 @@
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75.0"/>
-		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="hysteresis" val="0.82"/>
 		<attnum name="tire cooling factor" val="0.000075"/>
 		<attnum name="lateral mu heat factor" val="0.5"/>
 		<attnum name="longitudinal mu heat factor" val="0.5"/>
