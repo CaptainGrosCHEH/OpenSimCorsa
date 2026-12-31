@@ -340,7 +340,10 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
     // While fading out, the input may be the one of another car
     if (v.car == w.car)
     {
-        v.engine->hold(w.in.rpm, w.in.gas, w.in.limiter, w.in.on, 0.03);
+        // An engine that idles is fed a little: with the throttle shut, it died away.
+        const float idle = std::max(0.0f, std::min(1.0f, (1500.0f - w.in.rpm) / 400.0f)) * 0.08f;
+
+        v.engine->hold(w.in.rpm, std::max(w.in.gas, idle), w.in.limiter, w.in.on, 0.03);
 
         if (v.gearChanges != w.in.gearChanges)
         {
@@ -449,6 +452,12 @@ int SDLCALL EngineSynth::Private::run(void *data)
                     break;
                 v.available.push_back(buffer);
             }
+
+            // What is queued on a stopped source counts as already played, and was taken
+            // back at once: after a gap, the engine stayed silent for the whole race.
+            alGetSourcei(v.source, AL_SOURCE_STATE, &state);
+            if (state == AL_STOPPED)
+                alSourceRewind(v.source);
 
             // Formats cannot be mixed in a queue: let it run dry first
             if (v.fade <= 0.0f && v.stereo != wanted[i].stereo
