@@ -18,6 +18,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       SDL_AUDIODRIVER: dummy
+      GALLIUM_DRIVER: llvmpipe
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4

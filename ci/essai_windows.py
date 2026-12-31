@@ -1,6 +1,7 @@
 """Try the Windows package on a real Windows : launcher, race from the launcher, way back, import.
 Usage : essai_windows.py <folder of the game> <folder for the screenshots>"""
 import os
+import re
 import subprocess
 import sys
 import time
@@ -84,7 +85,12 @@ else:
 subprocess.run(['taskkill', '/im', 'opensimcorsa.exe', '/f'])
 
 try:
-    code, log = text(['--startrace', 'quickrace', '--textonly'])
+    # The opponents alone (nobody can drive without a window), in the race prepared by the launcher.
+    settings = os.path.join(docs[0], 'config')
+    race = os.path.join(settings, 'raceman', 'launcher.xml')
+    xml = open(race, encoding='utf-8').read()
+    print('Pilotes :', re.findall(r'"module"[^>]*val="(\w+)"', xml), flush=True)
+    code, log = text(['--startrace', 'launcher', '--textonly', '--oneshot'], 400)
     open(os.path.join(out, 'course-texte.txt'), 'w', encoding='utf-8').write(log)
     check(code == 0, 'course sans affichage, code %d' % code)
 except subprocess.TimeoutExpired:

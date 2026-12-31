@@ -77,5 +77,10 @@ ROBOT_MODULE(NAME ${ROBOT_NAME} VERSION 3.3.0 SOVERSION 1.0.0
 
 find_package(cJSON REQUIRED)
 target_link_libraries(${ROBOT_NAME} ${CJSON_LIBRARY})
+if(MINGW)
+    # cJSON marks its functions as exported, and then the linker only exports those : without this,
+    # the entry point of the module is missing and simplix never drives on Windows.
+    target_link_libraries(${ROBOT_NAME} -Wl,--export-all-symbols)
+endif()
 # For data associated to the ubiquitous robot module and its clones,
 # see data/drivers/simplix*/CMakeLists.txt
