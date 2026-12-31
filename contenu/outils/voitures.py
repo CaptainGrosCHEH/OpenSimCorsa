@@ -195,19 +195,21 @@ for i, y in ((1, -0.12), (2, 0.12)):
     rs.set('Exhaust/%d' % i, 'xpos', -2.28)
     rs.set('Exhaust/%d' % i, 'ypos', y)
     rs.set('Exhaust/%d' % i, 'zpos', 0.20)
-rs.set('Aerodynamics', 'Cx', 0.39)
+# Published : 0.39. A little more here, for the losses that the game does not count, to stop at 296 km/h
+rs.set('Aerodynamics', 'Cx', 0.41)
 rs.set('Aerodynamics', 'front area', 2.21)
 rs.set('Aerodynamics', 'front Clift', RS_LIFT * 0.30)
 rs.set('Aerodynamics', 'rear Clift', RS_LIFT * 0.70)
-for k, v in (('capacity', 4.0), ('cylinders', 6), ('shape', 'h'), ('position', 'rear'), ('inertia', 0.07),
+for k, v in (('capacity', 4.0), ('cylinders', 6), ('shape', 'h'), ('position', 'rear'), ('inertia', 0.13),
              ('revs maxi', 9500), ('revs limiter', 9000)):
     rs.set('Engine', k, v)
-rs.set('Clutch', 'inertia', 0.05)
+# With less inertia, the engine nearly stalls when the automatic clutch bites
+rs.set('Clutch', 'inertia', 0.11)
 rs.set('Gearbox', 'shift time', 0.05)
 for i, r in enumerate((3.75, 2.38, 1.72, 1.34, 1.11, 0.96, 0.84), 1):
     rs.set('Gearbox/gears/%d' % i, 'ratio', r)
 rs.set('Rear Differential', 'ratio', 4.27)
-rs.set('Rear Differential', 'efficiency', 0.95)
+rs.set('Rear Differential', 'efficiency', 0.98)
 for i in range(1, 8):
     rs.set('Gearbox/gears/%d' % i, 'efficiency', 0.98)
 rs.set('Gearbox/gears/r', 'ratio', -3.42)
