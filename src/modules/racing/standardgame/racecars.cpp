@@ -36,6 +36,7 @@
 #include <replay.h>
 #include <webserver.h>
 #include <track.h>
+#include <translation.h>
 
 #include "standardgame.h"
 
@@ -210,7 +211,7 @@ static bool reCarsPenaltyEnabled(const tCarElt *car, int penalty)
 static void
 reCarsApplyRaceRules(tCarElt *car, double deltaTime)
 {
-    char msg[64];
+    char msg[128];
     tCarPenalty		*penalty;
     tTrack          *track = ReInfo->track;
     tRmCarRules		*rules = &(ReInfo->rules[car->index]);
@@ -251,10 +252,8 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
             && ((ReInfo->raceRules.enabled & RmRaceRules::WALL_HIT_TIME_INVALIDATE)
                 && reCarsPenaltyEnabled(car, RM_PENALTY_WALLHIT_TIME_INVALIDATE)))
         {
-            const char *tr = ReSituation::self().tr("penalty/hitwall");
-
             car->_commitBestLapTime = false;
-            snprintf(msg, sizeof(msg), "%s %s", car->_name, tr);
+            snprintf(msg, sizeof(msg), "%s: %s", car->_name, GfuiTranslate("Lap time cancelled: wall hit"));
             msg[sizeof(msg)-1] = 0; // Some snprintf implementations fail to do so.
             ReSituation::self().setRaceMessage(msg, 5);
         }
@@ -311,6 +310,7 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
     }
 
     penalty = GF_TAILQ_LAST(&(car->_penaltyList), CarPenaltyHead);
+    const bool human = car->_driverType == RM_DRV_HUMAN;
     bool lastPenaltyIsSlowdown = penalty && penalty->penalty == RM_PENALTY_SLOWDOWN;
     tdble cuttinglimit = car->_dimension_y*0.7f;
     if (toborder < -cuttinglimit)
@@ -345,13 +345,11 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
             //  multiply the penalty by its factor.
             // If threshold 2 is already active, threshold 1 is ignored.
             if (!penalty->thr2 && penalty->accum_thr2 > RM_SLOW_THRESHOLD_2_TIME) {
-                const char *tr = ReSituation::self().tr("penalty/slowdown/forgiven");
-
                 penalty->thr2 = true;
                 penalty->timeToClear = penalty->timeToClear*penaltyFactor(penalty);
 
-                snprintf(msg, sizeof(msg), "%s: %s", car->_name, tr);
-                ReSituation::self().setRaceMessage(msg, 5);
+                if (human)
+                    ReSituation::self().setRaceMessage(GfuiTranslate("Penalty reduced, you slowed down"), 3);
             }
             if (!penalty->thr2 && !penalty->thr1 && penalty->accum_thr1 > RM_SLOW_THRESHOLD_1_TIME) {
                 penalty->thr1 = true;
@@ -362,12 +360,10 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
             double maxPenalty = 15*penaltyFactor(penalty);
             if (penalty->timeToClear > maxPenalty) penalty->timeToClear = maxPenalty;
 
-            if (penalty->timeToClear > 0.1 && ((int)(penalty->timeToClear*10) % 5) == 0) {
-                const char *tr = ReSituation::self().tr("penalty/slowdown/start");
-
-                //Only refresh penalty message if the accrued time has a decimal digit of .5 or .0
-                snprintf(msg, sizeof(msg), "%s: %s (%0.1fs)", car->_name, tr, penalty->timeToClear);
-                ReSituation::self().setRaceMessage(msg, 5);
+            if (human && penalty->timeToClear > 0.1) {
+                snprintf(msg, sizeof(msg), GfuiTranslate("Track limits: %.0f s of penalty"),
+                         MAX(3.0, ceil(penalty->timeToClear)));
+                ReSituation::self().setRaceMessage(msg, 2);
             }
         } else if (reCarsPenaltyEnabled(car, RM_PENALTY_SLOWDOWN)) {
             car->_commitBestLapTime = false;
@@ -377,22 +373,21 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
     } else if (lastPenaltyIsSlowdown){
         if (penalty->clearing == false) {
             if (penalty->timeToClear > 0.1 && penalty->timeToClear < 3)  penalty->timeToClear = 3;
-            const char *tr = ReSituation::self().tr("penalty/slowdown/clearing");
-
-            snprintf(msg, sizeof(msg), "%s: %s (%0.1fs)",
-                                        car->_name, tr, penalty->timeToClear);
-            ReSituation::self().setRaceMessage(msg, penalty->timeToClear);
             penalty->clearing = true;
         } else if (penalty->clearing == true) {
             if (penalty->timeToClear <= 0) {
-                const char *tr = ReSituation::self().tr("penalty/slowdown/cleared");
-
                 penalty->timeToClear = 0;
-                snprintf(msg, sizeof(msg), "%s: %s", car->_name, tr);
-                ReSituation::self().setRaceMessage(msg, 5);
+                if (human)
+                    ReSituation::self().setRaceMessage(GfuiTranslate("Penalty over, full throttle is back"), 3);
                 reCarsRemovePenalty(car, penalty);
                 GfLogInfo("%s should get its slowdown penalty cleared.\n", car->_name);
             } else {
+                // The player must know why the car does not accelerate any more, and until when.
+                if (human) {
+                    snprintf(msg, sizeof(msg), GfuiTranslate("Penalty %.0f s: throttle limited to 20 %%"),
+                             ceil(penalty->timeToClear));
+                    ReSituation::self().setRaceMessage(msg, 1);
+                }
                 if (car->ctrl.accelCmd > 0.2) car->ctrl.accelCmd = 0.2;
                 penalty->timeToClear -= deltaTime;
             }
@@ -614,7 +609,7 @@ ReCarsSendLap(const tCarElt *car)
 void
 ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
 {
-    char msg[64];
+    char msg[128];
     int i;
     int xx;
     tTrackSeg *sseg;
@@ -1097,7 +1092,7 @@ ReCarsSortCars(void)
     int		xx;
     tCarElt	*car;
     tSituation	*s = ReInfo->s;
-    char msg[64];
+    char msg[128];
 
     // Check cars are driving the right way around track
     for (i = 0; i < s->_ncars; i++) {

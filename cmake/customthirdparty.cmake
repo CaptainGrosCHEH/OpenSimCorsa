@@ -407,7 +407,7 @@ MACRO(SD_INSTALL_CUSTOM_3RDPARTY TARGET_NAME)
 		ENDIF()
 
 		IF(libssp_path STREQUAL "libssp_path-NOTFOUND")
-			MESSAGE(STATUS "Could not find libssp. speed-dreams-2 might be unable to run.")
+			MESSAGE(STATUS "Could not find libssp. opensimracing-game might be unable to run.")
 		ELSE()
 			SET(_COMPILER_DLL_PATHNAMES "${libssp_path}")
 		ENDIF()

@@ -19,6 +19,9 @@
 #include "SoundInterface.h"
 #include "CarSoundData.h"
 
+static const float SkidLevel = 0.30f;
+static const float ScrubLevel = 0.10f;
+
 CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
 {
     engine_sound = nullptr;
@@ -53,6 +56,8 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
     skid_metal.f = 0.0f;
     prev_gear = 0;
     gear_changing = false;
+    backfires = 0;
+    backfire_pop = 0.0f;
     bottom_crash = false;
     bang = false;
     crash = false;
@@ -267,6 +272,11 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
 /// Calculate the frequency and amplitude of a looped backfiring sound.
 void CarSoundData::calculateBackfireSound (tCarElt* car)
 {
+    // One pop for each flame that is seen
+    backfire_pop = backfire && car->priv.backfires != backfires ? car->priv.backfirePower : 0.0f;
+    backfires = car->priv.backfires;
+
+    // The engines computed in real time do the rest.
     if (!backfire) {
         engine_backfire.a = engine_backfire.f = 0.0f;
         return;
@@ -347,6 +357,8 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
             continue;
         } else {
             s = car->priv.wheel[i].seg->surface->material;
+            if (car->priv.wheel[i].seg->surface->kind == TR_KIND_GRAVEL)
+                s = "gravel"; // some are called "grass..."
             roughness = car->priv.wheel[i].seg->surface->kRoughness;
             roughnessFreq = (tdble)(2.0*EX_PI * car->priv.wheel[i].seg->surface->kRoughWaveLen);
             if (roughnessFreq>2.0f) {
@@ -412,9 +424,11 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
                 const float slip = optimum > 0.0f ? car->_wheelSlipNorm(i) / optimum : 0.0f;
                 const float squeal = MAX(0.0f, MIN(1.0f, (slip - 0.65f) / 0.9f));
 
-                wheel[i].skid.a = squeal * squeal * (3.0f - 2.0f * squeal)
+                // Up to eight of them add up: they must stay below the engine.
+                const float slide = squeal * squeal * (3.0f - 2.0f * squeal)
                     * MIN(1.0f, car->_reaction[i] / 4000.0f) * MIN(1.0f, tmpvol * 12.0f);
-				wheel[i].scrub.a = MAX(0.0f, MIN((0.5f - wheel[i].skid.a), wheel[i].skid.a)) * 4;
+                wheel[i].skid.a = SkidLevel * slide;
+                wheel[i].scrub.a = ScrubLevel * MAX(0.0f, MIN(0.5f - slide, slide)) * 4.0f;
                 float wsa = tanh((car->_wheelSlipAccel(i)+10.0f)*0.01f);
                 wheel[i].skid.f = (0.3f - 0.3f*wsa + 0.3f*roughnessFreq)/(1.0f+0.5f*tanh(car->_reaction[i]*0.0001f));
 				wheel[i].scrub.f = wheel[i].skid.f;

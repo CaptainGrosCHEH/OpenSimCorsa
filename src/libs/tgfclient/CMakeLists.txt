@@ -16,7 +16,7 @@ find_package(SDL2 REQUIRED)
 find_package(SDL2_ttf REQUIRED)
 
 SET(_SOURCES control.cpp glfeatures.cpp guibutton.cpp guifont.cpp
-            guiimage.cpp guimenu.cpp guiscrollbar.cpp guitexture.cpp
+            guiimage.cpp french.cpp guimenu.cpp guiscrollbar.cpp guitexture.cpp
             tgfclient.cpp gui.cpp guiedit.cpp guihelp.cpp
             guilabel.cpp guiobject.cpp guiscrollist.cpp
             guicombobox.cpp guicheckbox.cpp guiprogresbar.cpp

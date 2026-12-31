@@ -27,15 +27,15 @@ ENDIF(NOT _ALREADY_DONE)
 
 # Determine the default value of the user settings folder.
 IF(WIN32)
-  SET(SD_LOCALDIR "~/OpenSimCorsa.settings" CACHE STRING "Where the user settings files should go")
+  SET(SD_LOCALDIR "~/OpenSimRacing.settings" CACHE STRING "Where the user settings files should go")
 ELSEIF(HAIKU)
   SET(SD_LOCALDIR "~/config/settings/speed-dreams" CACHE STRING "Where the user settings files should go")
 ELSE(WIN32) #UNIX
-  SET(SD_LOCALDIR "~/.opensimcorsa" CACHE STRING "Where the user settings files should go")
+  SET(SD_LOCALDIR "~/.opensimracing" CACHE STRING "Where the user settings files should go")
 ENDIF(WIN32)
 
 # Determine the default value of the tools executable file prefix.
-SET(SD_TOOLS_EXECPREFIX "sd2-" CACHE STRING "Prefix for the tools executable names")
+SET(SD_TOOLS_EXECPREFIX "opensimracing-" CACHE STRING "Prefix for the tools executable names")
 MARK_AS_ADVANCED(SD_TOOLS_EXECPREFIX)
 
 IF(WIN32)
@@ -44,8 +44,8 @@ ELSE()
   SET(SD_BINDIR games CACHE PATH "Place where the executables should go")
 ENDIF()
 
-SET(SD_LIBDIR ${CMAKE_INSTALL_LIBDIR}/games/speed-dreams-2 CACHE PATH "Place where the libraries should go")
-SET(SD_INCLUDEDIR ${CMAKE_INSTALL_INCLUDEDIR}/speed-dreams-2 CACHE PATH "Place where the include files should go")
+SET(SD_LIBDIR ${CMAKE_INSTALL_LIBDIR}/games/opensimracing CACHE PATH "Place where the libraries should go")
+SET(SD_INCLUDEDIR ${CMAKE_INSTALL_INCLUDEDIR}/opensimracing CACHE PATH "Place where the include files should go")
 SET(SD_MANDIR ${CMAKE_INSTALL_MANDIR} CACHE PATH "Place where the manual pages should go")
 
 STRING(REGEX REPLACE "^(.*[^/])/*$" "\\1" SD_LOCALDIR_TMP ${SD_LOCALDIR})

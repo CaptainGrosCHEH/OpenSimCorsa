@@ -2,7 +2,7 @@
 <!DOCTYPE params SYSTEM "params.dtd">
 
 
-<params name="OpenSimCorsa race">
+<params name="OpenSimRacing race">
   <section name="Race">
     <attnum name="mode" val="0"/>
     <attstr name="track" val="jarama"/>

@@ -22,6 +22,11 @@
 */
 
 
+#ifdef WIN32
+#include <windows.h>
+#endif
+#include <cstdlib>
+#include <cstring>
 #include <portability.h>
 
 #include <cstdio>
@@ -32,6 +37,7 @@
 #include <iostream>
 #include <stdexcept>
 
+#include "french.h"
 #include "musicplayer.h"
 #include "tgfclient.h"
 #include "translation.h"
@@ -359,30 +365,73 @@ gfuiShutdownLanguage()
 }
 
 
+// The language of the player : the chosen one or, if none is, the one of the system.
+std::string
+GfuiLanguage()
+{
+    if (!langParam)
+        langParam = GfParmReadFileLocal("config/language" PARAMEXT, GFPARM_RMODE_STD);
+
+    const char *chosen = langParam ? GfParmGetStr(langParam, "Language", "language", "") : "";
+
+    if (chosen && *chosen)
+        return chosen;
+
+    static std::string system;
+    static bool known = false;
+
+    if (!known)
+    {
+        known = true;
+#ifdef WIN32
+        switch (PRIMARYLANGID(GetUserDefaultUILanguage()))
+        {
+        case LANG_FRENCH: system = "fra"; break;
+        case LANG_SPANISH: system = "spa"; break;
+        case LANG_CATALAN: system = "cat"; break;
+        }
+#else
+        const char *names[] = { "LC_ALL", "LC_MESSAGES", "LANG" };
+
+        for (int i = 0; i < 3 && system.empty(); i++)
+        {
+            const char *value = getenv(names[i]);
+
+            if (!value || !*value)
+                continue;
+            if (!strncmp(value, "fr", 2))
+                system = "fra";
+            else if (!strncmp(value, "es", 2))
+                system = "spa";
+            else if (!strncmp(value, "ca", 2))
+                system = "cat";
+            break;
+        }
+#endif
+    }
+
+    return system;
+}
+
+const char *GfuiTranslate(const char *english)
+{
+    return GfuiLanguage() == "fra" ? gfuiFrench(english) : english;
+}
+
 const char *GfuiGetTranslatedText(void* hparm, const char* pszPath,
     const char* pszKey, const char* pszDefault)
 {
-    const char *ret = pszDefault, *lang;
-    std::string key;
+    const std::string lang = GfuiLanguage();
+    const char *ret = nullptr;
 
-    if (!langParam)
+    if (!lang.empty())
+        ret = GfParmGetStr(hparm, pszPath, (std::string(pszKey) + "-" + lang).c_str(), nullptr);
+    if (!ret)
     {
-        const char *path = "config/language" PARAMEXT;
-
-        langParam = GfParmReadFileLocal(path, GFPARM_RMODE_STD);
-    }
-
-    lang = GfParmGetStr(langParam, "Language", "language", nullptr);
-    key = pszKey;
-
-    if (lang)
-    {
-        key += "-";
-        key += lang;
-    }
-
-    if (!(ret = GfParmGetStr(hparm, pszPath, key.c_str(), nullptr)))
         ret = GfParmGetStr(hparm, pszPath, pszKey, pszDefault);
+        if (lang == "fra")
+            ret = gfuiFrench(ret);
+    }
 
     return ret;
 }

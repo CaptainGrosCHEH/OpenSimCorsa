@@ -1,7 +1,7 @@
 /***************************************************************************
 
     file                 : telemetry.cpp
-    copyright            : (C) 2026 OpenSimCorsa
+    copyright            : (C) 2026 OpenSimRacing
 
  ***************************************************************************/
 
@@ -100,7 +100,7 @@ struct Wheel
 
 static Wheel wheelData(const tCarElt *car, int i)
 {
-    static const char *Grounds[] = { "piste", "vibreur", "herbe", "terre", "neige", "glace" };
+    static const char *Grounds[] = { "piste", "vibreur", "herbe", "terre", "neige", "glace", "gravier" };
     const tWheelState &w = car->priv.wheel[i];
     Wheel d;
 
@@ -125,7 +125,7 @@ static Wheel wheelData(const tCarElt *car, int i)
 
     const int kind = w.seg && w.seg->surface ? w.seg->surface->kind : 0;
 
-    d.ground = w.Fz <= 0.0f ? "en l'air" : Grounds[kind >= 0 && kind < 6 ? kind : 0];
+    d.ground = w.Fz <= 0.0f ? "en l'air" : Grounds[kind >= 0 && kind < 7 ? kind : 0];
 
     return d;
 }

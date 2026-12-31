@@ -1,6 +1,6 @@
 /***************************************************************************
     file      : pages.cpp
-    copyright : (C) 2026 OpenSimCorsa
+    copyright : (C) 2026 OpenSimRacing
     license   : GNU General Public License, version 2 or later
  ***************************************************************************/
 

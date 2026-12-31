@@ -1,9 +1,9 @@
 #CMAKE_MINIMUM_REQUIRED(VERSION 2.8.12 FATAL_ERROR)
 CMAKE_MINIMUM_REQUIRED(VERSION 3.12 FATAL_ERROR)
 
-# Speed Dreams project
-PROJECT(speed-dreams-2 VERSION 2.4.2
-   HOMEPAGE_URL "https://www.speed-dreams.net/"
+# OpenSimRacing, based on Speed Dreams
+PROJECT(opensimracing-game VERSION 2.4.2
+   HOMEPAGE_URL "https://github.com/CaptainGrosCHEH/OpenSimCorsa"
 )
 
 IF(UNIX)
@@ -56,14 +56,16 @@ set(CMAKE_INSTALL_RPATH
 set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 
 if(SD_ASSUME_DATADIR)
-   set(SD_DATADIR ${CMAKE_INSTALL_DATADIR}/games/speed-dreams-2)
-   set(SD_DATADIR_INSTALL_PREFIX ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/games/speed-dreams-2)
+   set(SD_DATADIR ${CMAKE_INSTALL_DATADIR}/games/opensimracing)
+   set(SD_DATADIR_INSTALL_PREFIX ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/games/opensimracing)
    set(SD_DATADIR_ABS ${SD_DATADIR_INSTALL_PREFIX})
    message(STATUS "Data directory: ${SD_DATADIR_ABS} (assumed)")
 elseif(EXISTS ${CMAKE_CURRENT_LIST_DIR}/speed-dreams-data/CMakeLists.txt)
+   # The base data come from Speed Dreams, and are installed under our name.
+   set(datadir ${CMAKE_INSTALL_DATADIR}/games/opensimracing CACHE PATH "Data folder" FORCE)
    add_subdirectory(speed-dreams-data)
-   set(SD_DATADIR ${CMAKE_INSTALL_DATADIR}/games/speed-dreams-2)
-   set(SD_DATADIR_INSTALL_PREFIX ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/games/speed-dreams-2)
+   set(SD_DATADIR ${CMAKE_INSTALL_DATADIR}/games/opensimracing)
+   set(SD_DATADIR_INSTALL_PREFIX ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/games/opensimracing)
    set(SD_DATADIR_ABS ${CMAKE_CURRENT_SOURCE_DIR}/speed-dreams-data/data)
    message(STATUS "Data directory: ${SD_DATADIR_ABS} (in-tree)")
 else()
@@ -167,7 +169,8 @@ ENDIF()
 # Sub-dirs to build ...
 ADD_SUBDIRECTORY(src)
 
-# Cars, tracks and races of OpenSimCorsa, on top of the base data.
+# Cars, tracks and races of OpenSimRacing, on top of the base data.
+ADD_SUBDIRECTORY(habillage)
 ADD_SUBDIRECTORY(contenu)
 
 IF(MSVC)

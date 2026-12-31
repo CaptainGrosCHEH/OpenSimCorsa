@@ -1,0 +1,34 @@
+# Run at install time : the texts shown by the menus. Comments, hence copyrights, are not changed :
+# only what is between quotes after val= is.
+FILE(GLOB _FILES ${DATA_DIR}/data/menu/*.xml ${DATA_DIR}/config/*.xml ${DATA_DIR}/config/raceman/*.xml)
+
+FOREACH(_FILE ${_FILES})
+	FILE(READ ${_FILE} _TEXT)
+	SET(_BEFORE "${_TEXT}")
+
+	STRING(REPLACE "All people behind Speed Dreams" "The people behind this game" _TEXT "${_TEXT}")
+	STRING(REPLACE "Tous les gens derrière Speed Dreams" "Les auteurs du jeu" _TEXT "${_TEXT}")
+	STRING(REPLACE " Come and join us!" "" _TEXT "${_TEXT}")
+	STRING(REPLACE " ¡Ven y únete a nosotros!" "" _TEXT "${_TEXT}")
+	STRING(REPLACE " Apunteu-vos-hi!" "" _TEXT "${_TEXT}")
+	STRING(REPLACE " Присоединяйтесь к нам!" "" _TEXT "${_TEXT}")
+
+	SET(_LAST "")
+	WHILE(NOT _LAST STREQUAL _TEXT)
+		SET(_LAST "${_TEXT}")
+		STRING(REGEX REPLACE "(val=\"[^\"<>]*)[lL]'Speed[ -]Dreams" "\\1OpenSimRacing" _TEXT "${_TEXT}")
+		STRING(REGEX REPLACE "(val=\"[^\"<>]*)Speed[ -]Dreams" "\\1OpenSimRacing" _TEXT "${_TEXT}")
+	ENDWHILE()
+	STRING(REPLACE "data/img/sd-logo" "data/img/logo" _TEXT "${_TEXT}")
+
+	IF(NOT _BEFORE STREQUAL _TEXT)
+		FILE(WRITE ${_FILE} "${_TEXT}")
+	ENDIF()
+ENDFOREACH()
+
+# Whose work the game is made of
+FILE(READ ${DATA_DIR}/data/credits.xml _TEXT)
+STRING(REPLACE "val=\"Development team\"" "val=\"Based on Speed Dreams and TORCS - Speed Dreams team\"" _TEXT "${_TEXT}")
+FILE(WRITE ${DATA_DIR}/data/credits.xml "${_TEXT}")
+
+FILE(REMOVE ${DATA_DIR}/data/img/sd-logo.png ${DATA_DIR}/data/img/sd-logo-big.png ${DATA_DIR}/data/icons/icon.xpm)

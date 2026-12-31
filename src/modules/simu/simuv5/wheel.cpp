@@ -934,6 +934,10 @@ void SimWheelUpdateForce(tCar *car, int index)
 #endif
 
     wheel->rollRes = wheel->forces.z * wheel->trkPos.seg->surface->kRollRes;
+    // Wheels plough through a gravel trap: the faster, the more stones they push away.
+    // Slowly, the car can still get out by itself.
+    if (wheel->trkPos.seg->surface->kind == TR_KIND_GRAVEL)
+        wheel->rollRes = wheel->forces.z * (0.11f + 0.30f * MIN(1.0f, v / 14.0f));
     car->carElt->priv.wheel[index].rollRes = wheel->rollRes;
 
     if (s > 0.000001f)

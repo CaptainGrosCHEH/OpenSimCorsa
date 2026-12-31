@@ -14,279 +14,622 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
-#include <osgDB/Registry>
-#include <osg/Group>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
 
-#include <tgf.h>
+#include <osg/BlendFunc>
+#include <osg/Depth>
+#include <osg/PolygonOffset>
+#include <osg/Texture2D>
+#include <osgDB/ReadFile> // before car.h, which defines _name
+#include <osgParticle/AccelOperator>
+#include <osgParticle/Particle>
 
+#include <robottools.h>
+#include <track.h>
+
+#include "Car/OsgCar.h"
 #include "OsgMain.h"
-#include "OsgCar.h"
 #include "OsgRender.h"
 #include "OsgParticles.h"
 
 namespace osggraph {
 
-//particle systems, this will serve as a base for our particle effects
-SDParticleSystem::SDParticleSystem(osg::Group *mySceneRoot, osg::Group *myAttachToObj){
-    sceneRoot = mySceneRoot;
-    attachToObj = myAttachToObj;
-    initialize();
-};
-SDParticleSystem::~SDParticleSystem(void){};
-
-void SDParticleSystem::initialize(){
-    //create our own default template
-    this->ptemplate.setLifeTime(1.5); // in seconds
-
-    // the following ranges set the envelope of the respective
-    // graphical properties in time.
-    this->ptemplate.setSizeRange(osgParticle::rangef(0.1f, 1.5f));
-    this->ptemplate.setAlphaRange(osgParticle::rangef(0.8f, 0.0f));
-    this->ptemplate.setColorRange(osgParticle::rangev4(
-        osg::Vec4(0.0f, 0.0f, 0.0f, 1.0f),
-        osg::Vec4(1.0f, 1.0f, 1.0f, 1.0f)));
-
-    //assign a texture
-    this->particleSystem->setDefaultAttributes("data/textures/smoke2.png", false, false);
-
-    // assign the particle template to the system.
-    this->particleSystem->setDefaultParticleTemplate(this->ptemplate);
-    this->emitter->setParticleSystem(this->particleSystem);
-    this->randomRateCounter->setRateRange(0, 0);
-
-    //setup the placer
-    this->placer->setCenter(-1.5, 1.0, 0);
-    this->placer->setRadiusRange(0.05, 0.1);
-    this->placer->setPhiRange(0, 2 * osg::PI); // 360 angle to make a circle
-    this->emitter->setPlacer(this->placer);
-
-    //attach the emitter to the desired already existing graphical object (ex: wheels/cars)
-    //so that the emitter will follow that position
-    this->attachToObj->addChild(this->emitter);
-
-    // now let's setup the shooter; we use a RadialShooter but we set the
-    // nb(setup the shooting angles)
-    this->shooter->setInitialSpeedRange(1.5, 5.0);
-    this->shooter->setInitialRotationalSpeedRange(osgParticle::rangev3(
-        osg::Vec3(0, 0, -1),
-        osg::Vec3(0, 0, 1)));
-    this->emitter->setShooter(shooter);
-
-    //attach the geode to the main scene
-    this->geode->addDrawable( this->particleSystem);
-    this->sceneRoot->addChild(this->geode);
-};
-void SDParticleSystem::startEmitting(){
-    this->isActive = true;
-    this->randomRateCounter->setRateRange(100, 300);
-};
-void SDParticleSystem::stopEmitting(){
-    this->isActive = false;
-    this->randomRateCounter->setRateRange(0, 0);
+static float clamp01(float v)
+{
+    return std::max(0.0f, std::min(1.0f, v));
 }
 
-void SDParticleSystem::setEmissionType(std::string groundMaterialType){
-    if (groundMaterialType.find("sparks")!=std::string::npos){
-        this->particleSystem->setDefaultAttributes("", true, false);
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(0.3);
-        newTemplate.setSizeRange(osgParticle::rangef(0.015f, 0.025f));
-        newTemplate.setAlphaRange(osgParticle::rangef(1.0f, 0.9f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-        osg::Vec4(1.0f, 0.22f, 0.0f, 0.9f),
-        osg::Vec4(1.0f, 0.57f, 0.0f, 0.5f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-        this->particleSystem->setDefaultAttributes("", false, false);
+static float random01()
+{
+    return rand() / (float)RAND_MAX;
+}
 
-        //set the shooting angle
-        // Theta is the angle between the velocity vector and Z axis
-        this->shooter->setThetaRange( osg::PI_2 - 0.01f, osg::PI_2 + 0.01f );//negatives value on the first parameter mean wider on the top of the car
-                                                                            //positive value on the second parameter mean wider on the bottom of the car
-        // Phi is the angle between X axis and the velocity vector projected
-        // onto the XOY plane
-        this->shooter->setPhiRange( -0.2f, 0.2f );//negatives value on the first parameter mean wider on the right
-                                                  //positive value on the second parameter mean wider on the left
-        this->shooter->setInitialSpeedRange(0.2, 0.5);
+static float random11()
+{
+    return 2.0f * random01() - 1.0f;
+}
 
-    }else if (groundMaterialType.find("sand")!=std::string::npos){
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(3.0);
-        newTemplate.setSizeRange(osgParticle::rangef(0.5f, 2.5f));
-        newTemplate.setAlphaRange(osgParticle::rangef(0.4f, 0.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-        osg::Vec4(0.85f, 0.62f, 0.28f, 0.7f),
-        osg::Vec4(0.85f, 0.62f, 0.28f, 0.1f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-        this->shooter->setInitialSpeedRange(1.5, 5.0);
-    }else if(groundMaterialType.find("dirt")!=std::string::npos){
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(1.5);
-        newTemplate.setSizeRange(osgParticle::rangef(0.1f, 1.5f));
-        newTemplate.setAlphaRange(osgParticle::rangef(0.8f, 0.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-            osg::Vec4(0.38f, 0.29f, 0.15f, 1.0f),
-            osg::Vec4(0.38f, 0.29f, 0.15f, 0.1f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-    }else if(groundMaterialType.find("mud")!=std::string::npos){
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(1.5);
-        newTemplate.setSizeRange(osgParticle::rangef(0.1f, 1.5f));
-        newTemplate.setAlphaRange(osgParticle::rangef(0.8f, 0.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-            osg::Vec4(0.38f, 0.29f, 0.15f, 1.0f),
-            osg::Vec4(0.38f, 0.29f, 0.15f, 0.1f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-    }else if(groundMaterialType.find("gravel")!=std::string::npos){
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(1.5);
-        newTemplate.setSizeRange(osgParticle::rangef(0.1f, 1.5f));
-        newTemplate.setAlphaRange(osgParticle::rangef(0.8f, 0.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-            osg::Vec4(0.85f, 0.62f, 0.28f, 1.0f),
-            osg::Vec4(0.85f, 0.62f, 0.28f, 0.1f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-    }else if(groundMaterialType.find("grass")!=std::string::npos){
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(1.5);
-        newTemplate.setMass(1.0f);
-        newTemplate.setSizeRange(osgParticle::rangef(0.03f, 0.05f));
-        newTemplate.setAlphaRange(osgParticle::rangef(1.0f, 1.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-            osg::Vec4(0.19, 0.1, 0, 1.0f),
-            osg::Vec4(0.19, 0.1, 0, 1.0f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-        this->shooter->setInitialSpeedRange(-0.5,-0.9); // meters/second
-        this->shooter->setThetaRange( osg::PI_2 - 0.01f, osg::PI_2 + 0.01f );
-    }else if(groundMaterialType.find("snow")!=std::string::npos){
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(1.5);
-        newTemplate.setSizeRange(osgParticle::rangef(0.1f, 1.5f));
-        newTemplate.setAlphaRange(osgParticle::rangef(0.8f, 0.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-            osg::Vec4(1.0f, 1.0f, 1.0f, 1.0f),
-            osg::Vec4(1.0f, 1.0f, 1.0f, 0.1f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-    }else{ //default if no other material match found
-           //asphalt)
-        osgParticle::Particle newTemplate;
-        newTemplate.setLifeTime(1.5);
-        newTemplate.setSizeRange(osgParticle::rangef(0.1f, 0.8f));
-        newTemplate.setAlphaRange(osgParticle::rangef(0.8f, 0.0f));
-        newTemplate.setColorRange(osgParticle::rangev4(
-            osg::Vec4(0.8f, 0.8f, 0.8f, 1.0f),
-            osg::Vec4(1.0f, 1.0f, 1.0f, 0.1f)));
-        this->particleSystem->setDefaultParticleTemplate(newTemplate);
-        this->shooter->setInitialSpeedRange(1.5, 5.0);
-        this->shooter->setThetaRange( osg::PI_2 - 0.01f, osg::PI_2 + 0.01f );
+// A soft and uneven puff: the pictures of the game have visible square borders.
+static osg::Texture2D *puffTexture(bool round)
+{
+    static const int Size = 64;
+    osg::ref_ptr<osg::Image> image = new osg::Image;
+
+    image->allocateImage(Size, Size, 1, GL_RGBA, GL_UNSIGNED_BYTE);
+    for (int y = 0; y < Size; y++)
+        for (int x = 0; x < Size; x++)
+        {
+            const float u = (x + 0.5f) / Size * 2.0f - 1.0f, v = (y + 0.5f) / Size * 2.0f - 1.0f;
+            const float r = sqrtf(u * u + v * v);
+            const float uneven = round ? 0.0f : 0.16f * sinf(5.0f * u + 2.0f) * cosf(6.0f * v - 1.0f)
+                + 0.10f * sinf(11.0f * v + 7.0f * u);
+            float a = clamp01((1.0f - r) * (round ? 4.0f : 1.35f) + (1.0f - r) * uneven);
+            unsigned char *p = image->data(x, y);
+
+            a = r >= 1.0f ? 0.0f : a * a * (3.0f - 2.0f * a);
+            p[0] = p[1] = p[2] = 255;
+            p[3] = (unsigned char)(255.0f * a);
+        }
+
+    osg::Texture2D *texture = new osg::Texture2D(image.get());
+
+    texture->setWrap(osg::Texture2D::WRAP_S, osg::Texture2D::CLAMP_TO_EDGE);
+    texture->setWrap(osg::Texture2D::WRAP_T, osg::Texture2D::CLAMP_TO_EDGE);
+
+    return texture;
+}
+
+/* ---- Marks on the ground ---- */
+
+static const size_t MarksPerBlock = 512;
+static const size_t NbBlocks = 24;
+static const float MarkLength = 0.22f; // m
+
+osg::Node *SDSkidMarks::create(int nWheels)
+{
+    osg::ref_ptr<osg::Geode> geode = new osg::Geode;
+
+    wheels.assign(nWheels, Wheel());
+    blocks.clear();
+    next = 0;
+
+    for (size_t b = 0; b < NbBlocks; b++)
+    {
+        Block block;
+
+        block.vertices = new osg::Vec3Array(4 * MarksPerBlock);
+        block.colors = new osg::Vec4Array(4 * MarksPerBlock);
+        block.texCoords = new osg::Vec2Array(4 * MarksPerBlock);
+        block.geometry = new osg::Geometry;
+        block.geometry->setDataVariance(osg::Object::DYNAMIC);
+        block.geometry->setUseDisplayList(false);
+        block.geometry->setUseVertexBufferObjects(true);
+        block.geometry->setVertexArray(block.vertices.get());
+        block.geometry->setColorArray(block.colors.get(), osg::Array::BIND_PER_VERTEX);
+        block.geometry->setTexCoordArray(0, block.texCoords.get());
+        block.geometry->addPrimitiveSet(new osg::DrawArrays(GL_QUADS, 0, 4 * MarksPerBlock));
+        block.geometry->setCullingActive(false);
+        block.dirty = false;
+        geode->addDrawable(block.geometry.get());
+        blocks.push_back(block);
     }
 
-};
+    // Rubber is not laid evenly: streaks along the mark, softer on its borders
+    osg::ref_ptr<osg::Image> image = new osg::Image;
 
+    image->allocateImage(32, 64, 1, GL_RGBA, GL_UNSIGNED_BYTE);
+    for (int y = 0; y < 64; y++)
+        for (int x = 0; x < 32; x++)
+        {
+            const float u = (x + 0.5f) / 32.0f;
+            const float border = clamp01(std::min(u, 1.0f - u) * 7.0f);
+            const float streak = 0.80f + 0.20f * sinf(u * 47.0f) * sinf(u * 23.0f + 1.0f);
+            unsigned char *p = image->data(x, y);
 
-//particle systems, manager: this will take care of create and enabling the particles systems (effects) when needed
-SDParticleSystemManager::SDParticleSystemManager(void){};
-SDParticleSystemManager::~SDParticleSystemManager(void){};
+            p[0] = p[1] = p[2] = 255;
+            p[3] = (unsigned char)(255.0f * border * streak * (0.86f + 0.14f * random01()));
+        }
 
-void SDParticleSystemManager::initialize(tSituation *s){
-    //one for each of the 4 wheels of a car
-    this->tiresSmokeParticleSystems.resize(s->_ncars * 4);
-    //one for each car
-    this->sparksParticleSystems.resize(s->_ncars);
+    osg::Texture2D *texture = new osg::Texture2D(image.get());
+    osg::StateSet *state = geode->getOrCreateStateSet();
 
-    //get the root node of the scene
-    SDRender * renderer = getRender();
-    osg::ref_ptr<osg::Group> root = renderer->getRoot();
+    texture->setWrap(osg::Texture2D::WRAP_S, osg::Texture2D::CLAMP_TO_EDGE);
+    texture->setWrap(osg::Texture2D::WRAP_T, osg::Texture2D::REPEAT);
+    texture->setMaxAnisotropy(8);
+    state->setTextureAttributeAndModes(0, texture, osg::StateAttribute::ON);
+    state->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
+    state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF);
+    state->setMode(GL_BLEND, osg::StateAttribute::ON);
+    state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA), osg::StateAttribute::ON);
+    state->setAttributeAndModes(new osg::Depth(osg::Depth::LEQUAL, 0.0, 1.0, false), osg::StateAttribute::ON);
+    state->setAttributeAndModes(new osg::PolygonOffset(-2.0f, -8.0f), osg::StateAttribute::ON);
+    state->setRenderBinDetails(3, "RenderBin"); // over the track
+    geode->setCullingActive(false);
+    geode->setDataVariance(osg::Object::DYNAMIC);
 
-    //add the particle system updater
-    osgParticle::ParticleSystemUpdater *psu = new osgParticle::ParticleSystemUpdater;
+    return geode.release();
+}
 
-    SDCars *cars = getCars();
+void SDSkidMarks::add(int index, const osg::Vec3 &pos, float width, const osg::Vec3 &color, float strength)
+{
+    Wheel &w = wheels[index];
 
-    for (int h = 0; h < s->_ncars; h++){
-        tCarElt* curCar = s->cars[h];
-        osg::ref_ptr<osg::Group> carRoot = cars->getCar(curCar)->getCarOsgGroup();
+    if (strength <= 0.01f && w.alpha <= 0.01f)
+    {
+        w.drawing = false;
+        w.alpha = 0.0f;
+        return;
+    }
+    if (!w.drawing)
+    {
+        w.drawing = true;
+        w.last = pos;
+        w.left = w.right = pos;
+        w.alpha = -1.0f; // the direction is not known yet
+        return;
+    }
 
-        //add a sparks emitter for each car ??
-        this->sparksParticleSystems[h] = new SDParticleSystem(root,carRoot);
-        this->sparksParticleSystems[h]->setEmissionType("sparks");
-        psu->addParticleSystem(sparksParticleSystems[h]->particleSystem);
+    osg::Vec3 way = pos - w.last;
+    const float length = way.normalize();
 
-         // for each wheel of this car
-        for (int i = 0; i <= 3; i++){
-            int index = h*4+i;
-            this->tiresSmokeParticleSystems[index] = new SDParticleSystem(root,carRoot);
-            this->tiresSmokeParticleSystems[index]->placer->setCenter(curCar->priv.wheel[i].relPos.x, curCar->priv.wheel[i].relPos.y, curCar->priv.wheel[i].relPos.z);
+    if (length < MarkLength)
+        return;
+    if (length > 4.0f) // moved by hand, or too few frames per second
+    {
+        w.drawing = false;
+        w.alpha = 0.0f;
+        return;
+    }
 
-            //GfLogInfo("wheel %i x:%f y:%f z:%f\n", i, curCar->priv.wheel[i].relPos.x, curCar->priv.wheel[i].relPos.y, curCar->priv.wheel[i].relPos.z);
+    const osg::Vec3 across = osg::Vec3(-way.y(), way.x(), 0.0f) * (width * 0.5f);
+    const osg::Vec3 left = pos + across, right = pos - across;
 
-            psu->addParticleSystem(tiresSmokeParticleSystems[index]->particleSystem);
+    if (w.alpha < 0.0f)
+    {
+        w.left = w.last + across;
+        w.right = w.last - across;
+        w.alpha = 0.0f;
+    }
+
+    Block &block = blocks[next / MarksPerBlock];
+    const size_t v = 4 * (next % MarksPerBlock);
+    const float along = w.along + length;
+
+    (*block.vertices)[v] = w.left;
+    (*block.vertices)[v + 1] = w.right;
+    (*block.vertices)[v + 2] = right;
+    (*block.vertices)[v + 3] = left;
+    (*block.colors)[v] = (*block.colors)[v + 1] = osg::Vec4(color, w.alpha);
+    (*block.colors)[v + 2] = (*block.colors)[v + 3] = osg::Vec4(color, strength);
+    (*block.texCoords)[v] = osg::Vec2(0.0f, w.along);
+    (*block.texCoords)[v + 1] = osg::Vec2(1.0f, w.along);
+    (*block.texCoords)[v + 2] = osg::Vec2(1.0f, along);
+    (*block.texCoords)[v + 3] = osg::Vec2(0.0f, along);
+    block.dirty = true;
+    next = (next + 1) % (MarksPerBlock * NbBlocks);
+
+    w.left = left;
+    w.right = right;
+    w.last = pos;
+    w.alpha = strength;
+    w.along = fmodf(along, 64.0f);
+}
+
+void SDSkidMarks::flush()
+{
+    for (size_t b = 0; b < blocks.size(); b++)
+        if (blocks[b].dirty)
+        {
+            blocks[b].vertices->dirty();
+            blocks[b].colors->dirty();
+            blocks[b].texCoords->dirty();
+            blocks[b].dirty = false;
+        }
+}
+
+/* ---- Exhaust ---- */
+
+// A flame seen from the side, its root on the right, or from behind: a yellow heart in an
+// orange body with ragged borders, blue at the end of the pipe.
+static osg::StateSet *flameState(bool side)
+{
+    static const int Size = 64;
+    osg::ref_ptr<osg::Image> image = new osg::Image;
+
+    image->allocateImage(Size, Size, 1, GL_RGBA, GL_UNSIGNED_BYTE);
+    for (int y = 0; y < Size; y++)
+        for (int x = 0; x < Size; x++)
+        {
+            const float u = (x + 0.5f) / Size, v = (y + 0.5f) / Size * 2.0f - 1.0f;
+            float r, root = 0.0f;
+
+            if (side)
+            {
+                const float d = 1.0f - u; // 0 at the pipe, 1 at the tip
+                const float half = 0.16f + 1.5f * d * (1.0f - d) * (1.0f - 0.45f * d)
+                    + 0.06f * sinf(19.0f * d) + 0.04f * sinf(41.0f * d + 2.0f);
+
+                r = fabsf(v) / std::max(0.05f, half * 1.4f) + 0.55f * d * d * d;
+                root = clamp01(1.0f - d * 4.0f);
+            }
+            else
+            {
+                const float w = u * 2.0f - 1.0f, angle = atan2f(v, w);
+
+                r = sqrtf(w * w + v * v) * (1.08f + 0.10f * sinf(5.0f * angle) + 0.07f * sinf(9.0f * angle + 1.0f));
+            }
+
+            const float body = clamp01((1.0f - r) * 1.6f), heart = clamp01((0.55f - r) * 2.4f);
+            unsigned char *p = image->data(x, y);
+
+            p[0] = (unsigned char)(255.0f * (1.0f - 0.70f * root));
+            p[1] = (unsigned char)(255.0f * clamp01(0.36f * (1.0f - 0.2f * root) + 0.52f * heart));
+            p[2] = (unsigned char)(255.0f * clamp01(0.05f + 0.40f * heart * heart + 0.90f * root));
+            p[3] = (unsigned char)(255.0f * body * body * (3.0f - 2.0f * body));
+        }
+
+    osg::Texture2D *texture = new osg::Texture2D(image.get());
+    osg::StateSet *state = new osg::StateSet;
+
+    texture->setWrap(osg::Texture2D::WRAP_S, osg::Texture2D::CLAMP_TO_EDGE);
+    texture->setWrap(osg::Texture2D::WRAP_T, osg::Texture2D::CLAMP_TO_EDGE);
+    state->setTextureAttributeAndModes(0, texture, osg::StateAttribute::ON);
+    // Light adds up
+    state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE), osg::StateAttribute::ON);
+    state->setAttributeAndModes(new osg::Depth(osg::Depth::LEQUAL, 0.0, 1.0, false), osg::StateAttribute::ON);
+    state->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
+    state->setMode(GL_FOG, osg::StateAttribute::OFF);
+    state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF);
+    state->setRenderBinDetails(12, "DepthSortedBin");
+
+    return state;
+}
+
+static osg::Geometry *quad(const osg::Vec3 &corner, const osg::Vec3 &u, const osg::Vec3 &v, osg::StateSet *state)
+{
+    osg::Geometry *geometry = osg::createTexturedQuadGeometry(corner, u, v);
+    osg::ref_ptr<osg::Vec4Array> white = new osg::Vec4Array;
+
+    white->push_back(osg::Vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    geometry->setColorArray(white.get(), osg::Array::BIND_OVERALL);
+    geometry->setStateSet(state);
+
+    return geometry;
+}
+
+void SDFlames::create(tCarElt *c, osg::Group *carRoot, osg::StateSet *side, osg::StateSet *front)
+{
+    car = c;
+    seen = car->priv.backfires;
+    end = -1.0;
+    power = 0.0f;
+    pipes.clear();
+    places.clear();
+    visible = new osg::Switch;
+
+    // One flame, 1 m long towards the back, seen from the side, from above and from behind.
+    osg::ref_ptr<osg::Geode> flame = new osg::Geode;
+
+    flame->addDrawable(quad(osg::Vec3(-1.0f, 0.0f, -0.32f), osg::Vec3(1.0f, 0.0f, 0.0f), osg::Vec3(0.0f, 0.0f, 0.64f), side));
+    flame->addDrawable(quad(osg::Vec3(-1.0f, -0.32f, 0.0f), osg::Vec3(1.0f, 0.0f, 0.0f), osg::Vec3(0.0f, 0.64f, 0.0f), side));
+    flame->addDrawable(quad(osg::Vec3(-0.35f, -0.36f, -0.36f), osg::Vec3(0.0f, 0.72f, 0.0f), osg::Vec3(0.0f, 0.0f, 0.72f), front));
+
+    const int nb = std::min(2, (int)GfParmGetEltNb(car->_carHandle, SECT_EXHAUST));
+
+    for (int i = 0; i < nb; i++)
+    {
+        char path[64];
+
+        snprintf(path, sizeof(path), "%s/%d", SECT_EXHAUST, i + 1);
+
+        const osg::Matrix place = osg::Matrix::translate(
+            GfParmGetNum(car->_carHandle, path, PRM_XPOS, NULL, -car->_dimension_x / 2.0f),
+            -GfParmGetNum(car->_carHandle, path, PRM_YPOS, NULL, 0.0f),
+            GfParmGetNum(car->_carHandle, path, PRM_ZPOS, NULL, 0.1f));
+        osg::ref_ptr<osg::MatrixTransform> pipe = new osg::MatrixTransform(place);
+
+        pipe->setDataVariance(osg::Object::DYNAMIC);
+        pipe->addChild(flame.get());
+        visible->addChild(pipe.get());
+        pipes.push_back(pipe);
+        places.push_back(place);
+    }
+    visible->setAllChildrenOff();
+    carRoot->addChild(visible.get());
+}
+
+void SDFlames::update(double now)
+{
+    if (pipes.empty())
+        return;
+
+    if (car->priv.backfires != seen)
+    {
+        seen = car->priv.backfires;
+        power = car->priv.backfirePower;
+        end = now + 0.05 + 0.06 * power;
+
+        for (size_t i = 0; i < pipes.size(); i++)
+        {
+            const float length = (0.22f + 0.50f * power) * sqrtf(std::max(0.3f, (float)car->_exhaustPower))
+                * (0.75f + 0.5f * random01());
+            const float width = length * (0.75f + 0.4f * random01());
+
+            pipes[i]->setMatrix(osg::Matrix::scale(length, width, random01() < 0.5f ? width : -width)
+                * places[i]);
+            visible->setValue(i, power > 0.45f || random01() < 0.7f);
+        }
+    }
+    else if (now > end || now < end - 1.0)
+        visible->setAllChildrenOff();
+}
+
+/* ---- All of them ---- */
+
+void SDParticleSystemManager::initialize(tSituation *s, const tTrack *t)
+{
+    shutdown();
+    track = t;
+
+    node = new osg::Group;
+    node->setDataVariance(osg::Object::DYNAMIC);
+
+    osg::ref_ptr<osgParticle::ParticleSystemUpdater> updater = new osgParticle::ParticleSystemUpdater;
+    osg::ref_ptr<osg::Geode> geode = new osg::Geode;
+    osg::ref_ptr<osg::Texture2D> soft = puffTexture(false), round = puffTexture(true);
+
+    geode->setCullingActive(false);
+
+    for (int e = 0; e < NbEffects; e++)
+    {
+        osgParticle::ParticleSystem *system = new osgParticle::ParticleSystem;
+        const bool solid = e == Stones || e == Clods;
+        osg::StateSet *state;
+
+        system->setDefaultAttributes("", e == Sparks, false);
+        state = system->getOrCreateStateSet();
+        state->setTextureAttributeAndModes(0, e == Smoke || e == Dust ? soft.get() : round.get(), osg::StateAttribute::ON);
+        state->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
+        state->setRenderBinDetails(11, "DepthSortedBin");
+        system->setFreezeOnCull(false);
+        system->setDataVariance(osg::Object::DYNAMIC);
+        systems[e] = system;
+        geode->addDrawable(system);
+        updater->addParticleSystem(system);
+
+        // Stones and sparks fall down
+        if (solid || e == Sparks)
+        {
+            osg::ref_ptr<osgParticle::ModularProgram> program = new osgParticle::ModularProgram;
+            osg::ref_ptr<osgParticle::AccelOperator> gravity = new osgParticle::AccelOperator;
+
+            gravity->setAcceleration(osg::Vec3(0.0f, 0.0f, -9.81f));
+            program->setParticleSystem(system);
+            program->setReferenceFrame(osgParticle::ParticleProcessor::ABSOLUTE_RF);
+            program->addOperator(gravity.get());
+            program->setCullingActive(false);
+            node->addChild(program.get());
         }
     }
 
-    // add the updater node to the scene graph
-    root->addChild(psu);
-};
+    node->addChild(marks.create(4 * s->_ncars));
+    node->addChild(geode.get());
+    node->addChild(updater.get());
 
-void SDParticleSystemManager::update(tSituation *s){
-    //update the particle systems for each car and wheel
-    for (int h = 0; h < s->_ncars; h++){
-        tCarElt* car = s->cars[h];
-        for (int i = 0; i <= 3; i++){
+    osg::ref_ptr<osg::StateSet> side = flameState(true), front = flameState(false);
 
-            //get the ParticleSystems index for this specific wheel
-            //we must use the position of the car as index because indexs get changed at runtime
-            int wheelIndex = car->_startRank * 4 + i;
-            //get reference of the main scene root node
-            SDRender * renderer = getRender();
-            osg::ref_ptr<osg::Group> root = renderer->getRoot();
+    pending.assign(NbEffects * 4 * s->_ncars, 0.0f);
+    flames.assign(s->_ncars, SDFlames());
+    for (int i = 0; i < s->_ncars; i++)
+        flames[i].create(s->cars[i], getCars()->getCar(s->cars[i])->getCarOsgGroup().get(), side.get(), front.get());
 
-            //set the particle emission type depending on what surface the wheel is touching
-            //know surface at the time of this implementation are (sand,dirt,mud,gravel,grass,snow)
-            std::string groundMaterialType = car->priv.wheel[i].seg->surface->material;
-            this->tiresSmokeParticleSystems[wheelIndex]->setEmissionType(groundMaterialType);
+    last = s->currentTime;
+}
 
-            //determine if the car/wheel is skidding/sliding
-            bool wheelIsSlidng = (MAX(0.0, ((car->_wheelSpinVel(i) * car->_wheelRadius(i)) - fabs(car->_speed_x)) - 9.0)) > 0.0;
-            bool wheelIsSkidding =  (car->_skid[i]  > 0.4);
+void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, const osg::Vec3 &pos,
+    const osg::Vec3 &velocity, float size, float strength, const osg::Vec3 &color)
+{
+    float &due = pending[NbEffects * wheel + effect];
 
-            //if so emit smoke/sand/dirt (always depending on the surface we are on)
-            if(wheelIsSlidng || wheelIsSkidding){
-                if(!this->tiresSmokeParticleSystems[wheelIndex]->isActive){
-                    this->tiresSmokeParticleSystems[wheelIndex]->startEmitting();
+    due += rate * dt;
+
+    for (int n = 0; due >= 1.0f && n < 12; due -= 1.0f, n++)
+    {
+        osgParticle::Particle model;
+        osg::Vec3 v = velocity;
+        const float shade = 0.90f + 0.10f * random01();
+        const osg::Vec3 c = color * shade;
+
+        switch (effect)
+        {
+        case Smoke:
+            model.setLifeTime(1.0f + 1.6f * strength + 0.6f * random01());
+            model.setSizeRange(osgParticle::rangef(0.35f * size, (1.6f + 1.8f * strength) * size));
+            model.setAlphaRange(osgParticle::rangef(0.07f + 0.15f * strength, 0.0f));
+            v += osg::Vec3(0.7f * random11(), 0.7f * random11(), 0.4f + 0.8f * random01());
+            break;
+        case Dust:
+            model.setLifeTime(1.2f + 1.2f * random01());
+            model.setSizeRange(osgParticle::rangef(0.35f * size, (1.8f + 1.4f * strength) * size));
+            model.setAlphaRange(osgParticle::rangef(0.10f + 0.16f * strength, 0.0f));
+            v += osg::Vec3(0.9f * random11(), 0.9f * random11(), 0.4f + 1.0f * random01());
+            break;
+        case Stones:
+        case Clods:
+            model.setLifeTime(0.55f + 0.35f * random01());
+            model.setSizeRange(osgParticle::rangef(size, size));
+            model.setAlphaRange(osgParticle::rangef(1.0f, 0.9f));
+            v += osg::Vec3(1.2f * random11(), 1.2f * random11(), 1.6f + 2.2f * random01());
+            break;
+        default:
+            model.setLifeTime(0.25f + 0.35f * random01());
+            model.setSizeRange(osgParticle::rangef(size, size * 0.6f));
+            model.setAlphaRange(osgParticle::rangef(1.0f, 0.3f));
+            v += osg::Vec3(2.5f * random11(), 2.5f * random11(), 0.5f + 2.5f * random01());
+            break;
+        }
+        model.setColorRange(osgParticle::rangev4(osg::Vec4(c, 1.0f), osg::Vec4(c, 1.0f)));
+
+        osgParticle::Particle *particle = systems[effect]->createParticle(&model);
+
+        if (!particle)
+            break;
+        particle->setPosition(pos + osg::Vec3(0.12f * random11(), 0.12f * random11(), 0.04f));
+        particle->setVelocity(v);
+        particle->setAngle(osg::Vec3(0.0f, 0.0f, 6.28f * random01()));
+        particle->setAngularVelocity(osg::Vec3(0.0f, 0.0f, effect <= Dust ? random11() : 0.0f));
+    }
+    if (due >= 1.0f)
+        due = 0.0f;
+}
+
+void SDParticleSystemManager::update(tSituation *s)
+{
+    static const osg::Vec3 White(0.86f, 0.87f, 0.89f), Sand(0.74f, 0.62f, 0.45f), Earth(0.42f, 0.33f, 0.22f),
+        Snow(0.95f, 0.96f, 1.0f), Rubber(0.035f, 0.035f, 0.04f), Furrow(0.33f, 0.25f, 0.16f),
+        Spark(1.0f, 0.62f, 0.18f), Pebble(0.55f, 0.47f, 0.36f), Clod(0.20f, 0.14f, 0.07f);
+
+    if (!node)
+        return;
+    // Not before: the scene is optimized before the first picture, which merges and copies
+    // the arrays of the marks.
+    if (node->getNumParents() == 0)
+        getRender()->getRoot()->addChild(node.get());
+
+    const float dt = (float)(s->currentTime - last);
+
+    last = s->currentTime;
+    for (size_t i = 0; i < flames.size(); i++)
+        flames[i].update(s->currentTime);
+    if (dt <= 0.0f || dt > 0.5f)
+        return;
+
+    for (int i = 0; i < s->_ncars; i++)
+    {
+        tCarElt *car = s->cars[i];
+
+        if (car->_state & RM_CAR_STATE_NO_SIMU || car->index < 0 || car->index >= (int)flames.size())
+            continue;
+
+        const float cosY = cosf(car->_yaw), sinY = sinf(car->_yaw);
+
+        for (int k = 0; k < 4; k++)
+        {
+            const tWheelState &w = car->priv.wheel[k];
+            const int wheel = 4 * car->index + k;
+
+            if (!w.seg || !w.seg->surface || !car->_trkPos.seg)
+                continue;
+
+            const int kind = w.seg->surface->kind;
+            const float x = car->_pos_X + w.relPos.x * cosY - w.relPos.y * sinY;
+            const float y = car->_pos_Y + w.relPos.x * sinY + w.relPos.y * cosY;
+            const osg::Vec3 ground(x, y, RtTrackHeightG(car->_trkPos.seg, x, y) + 0.015f);
+
+            // How fast the tread slides on the ground
+            const float vx = car->_speed_x - car->_yaw_rate * w.relPos.y;
+            const float vy = car->_speed_y + car->_yaw_rate * w.relPos.x;
+            const float cosW = cosf(w.relPos.az), sinW = sinf(w.relPos.az);
+            const float along = vx * cosW + vy * sinW, across = -vx * sinW + vy * cosW;
+            const float spin = w.spinVel * car->_wheelRadius(k);
+            const float slide = sqrtf((spin - along) * (spin - along) + across * across);
+            const float speed = sqrtf(vx * vx + vy * vy);
+            const float load = clamp01(w.Fz / 3500.0f);
+            const float excess = w.slipOpt > 0.0f ? w.slipNorm / w.slipOpt : 0.0f; // 1 at the limit
+            const bool touching = w.Fz > 50.0f;
+
+            // What is thrown goes the way of the tread
+            const float back = (spin - along) * 0.25f;
+            const osg::Vec3 thrown(-(cosY * cosW - sinY * sinW) * back + 0.15f * car->_speed_X,
+                                   -(sinY * cosW + cosY * sinW) * back + 0.15f * car->_speed_Y, 0.0f);
+
+            // Marks: as wide as the tyre is, or as long as its contact when it slides sideways
+            const float sideways = speed > 0.5f ? fabsf(across) / (fabsf(along) + fabsf(across) + 0.01f) : 0.0f;
+            const float width = car->_tireWidth(k) * (1.0f - 0.35f * sideways);
+            osg::Vec3 color = Rubber;
+            float strength = 0.0f;
+
+            if (touching && kind <= TR_KIND_KERB)
+            {
+                const float wet = clamp01(track->local.wetness * 2.0f);
+
+                // Grip is lost beyond 1: this is where rubber is torn off.
+                if (slide > 0.8f && excess > 1.15f)
+                    strength = (0.12f + 0.62f * clamp01((excess - 1.15f) / 2.2f)) * (0.35f + 0.65f * load) * (1.0f - wet);
+
+                const float heat = clamp01((slide - 2.0f) / 9.0f) * clamp01((excess - 1.3f) / 1.5f) * (0.3f + 0.7f * load);
+
+                if (heat > 0.02f)
+                    emit(Smoke, wheel, (8.0f + 34.0f * heat) * (1.0f - 0.8f * wet), dt, ground, thrown,
+                         0.45f + 0.35f * heat, heat, White);
+            }
+            else if (touching && kind == TR_KIND_GRAVEL)
+            {
+                color = Furrow;
+                strength = speed > 0.4f || slide > 0.6f ? 0.30f + 0.25f * load : 0.0f;
+
+                const float churn = clamp01(std::max(speed / 22.0f, slide / 9.0f)) * (0.4f + 0.6f * load);
+
+                if (speed > 1.5f || slide > 1.5f)
+                {
+                    emit(Dust, wheel, 6.0f + 34.0f * churn, dt, ground, thrown, 0.5f + 0.5f * churn, churn, Sand);
+                    emit(Stones, wheel, 10.0f + 110.0f * churn, dt, ground, thrown * 1.6f, 0.006f + 0.009f * random01(), 1.0f, Pebble);
                 }
-            }else{
-                if(this->tiresSmokeParticleSystems[wheelIndex]->isActive){
-                    this->tiresSmokeParticleSystems[wheelIndex]->stopEmitting();
-                }
             }
+            else if (touching && (kind == TR_KIND_GRASS || kind == TR_KIND_DIRT))
+            {
+                const float churn = clamp01(slide / 8.0f) * (0.4f + 0.6f * load);
+                const bool dirt = kind == TR_KIND_DIRT;
+
+                color = dirt ? Furrow : Clod;
+                strength = 0.45f * clamp01((slide - 0.8f) / 4.0f);
+                if (dirt && speed > 4.0f)
+                    emit(Dust, wheel, 6.0f + 50.0f * std::max(churn, clamp01(speed / 45.0f)), dt, ground, thrown,
+                         0.6f, std::max(churn, 0.3f), Earth);
+                if (slide > 1.5f)
+                    emit(Clods, wheel, 60.0f * churn, dt, ground, thrown * 1.4f, 0.009f + 0.012f * random01(), 1.0f, Clod);
+            }
+            else if (touching && kind == TR_KIND_SNOW)
+            {
+                const float churn = clamp01(std::max(slide / 8.0f, speed / 40.0f));
+
+                color = osg::Vec3(0.55f, 0.57f, 0.62f);
+                strength = speed > 0.5f ? 0.35f : 0.0f;
+                if (churn > 0.1f)
+                    emit(Dust, wheel, 60.0f * churn, dt, ground, thrown, 0.5f, churn, Snow);
+            }
+
+            marks.add(wheel, ground, width, color, strength);
         }
 
-        //if a collision is happening emit sparks
-        //nb the collision position passed be the simuEngine is not good yet, I should rework that
-        int carIndex = car->_startRank;
-        if(car->priv.collision){
-                //get the ParticleSystems index for this specific wheel
-                //we must use the position of the car as index because indexs get changed at runtime
-                tCollisionState* collision_state = &car->priv.collision_state;
-            if(!sparksParticleSystems[carIndex]->isActive){
-                std::string material;
-                material = "sparks";
-                this->sparksParticleSystems[carIndex]->setEmissionType(material);
-                this->sparksParticleSystems[carIndex]->placer->setCenter(collision_state->pos[0], collision_state->pos[1], collision_state->pos[2]);//front/rear ** right/left ** down/up of the car
-                this->sparksParticleSystems[carIndex]->startEmitting();
-            }
-        }else{
-            if(this->sparksParticleSystems[carIndex]->isActive){
-                this->sparksParticleSystems[carIndex]->stopEmitting();
-            }
+        // Metal against a wall
+        if (car->priv.collision && car->_speed_xy > 2.0f)
+        {
+            const float *hit = car->priv.collision_state.pos;
+            const float hx = hit[0], hy = hit[1];
+
+            if (fabsf(hx) < car->_dimension_x && fabsf(hy) < car->_dimension_y)
+                emit(Sparks, 4 * car->index, 25.0f * std::min(6.0f, (float)car->_speed_xy), dt,
+                     osg::Vec3(car->_pos_X + hx * cosY - hy * sinY, car->_pos_Y + hx * sinY + hy * cosY,
+                               car->_pos_Z - 0.1f),
+                     osg::Vec3(0.5f * car->_speed_X, 0.5f * car->_speed_Y, 0.5f), 0.014f, 1.0f, Spark);
         }
     }
-};
+    marks.flush();
+}
 
-void SDParticleSystemManager::shutdown(){
-    //empty these vectors (the will be resized if needed at the next race start anyway)
-    this->tiresSmokeParticleSystems.resize(0);
-    this->sparksParticleSystems.resize(0);
-};
+void SDParticleSystemManager::shutdown()
+{
+    if (node)
+        while (node->getNumParents() > 0)
+            node->getParent(0)->removeChild(node.get());
+    node = NULL;
+    for (int e = 0; e < NbEffects; e++)
+        systems[e] = NULL;
+    flames.clear();
+    pending.clear();
+}
 
 } // namespace osggraph

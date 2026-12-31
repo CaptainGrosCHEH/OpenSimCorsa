@@ -10,16 +10,16 @@
 #   outils/telemetrie.py                ce que la voiture a fait
 # Journal du jeu : .travail/jeu.txt
 R=$(cd "$(dirname "$0")/.." && pwd); T=${TRAVAIL:-$R/.travail}
-export HOME=$T/reglages DISPLAY=:61 LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=$T/son.raw
+export LANG=fr_FR.UTF-8 HOME=$T/reglages DISPLAY=:61 LIBGL_ALWAYS_SOFTWARE=1 SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=$T/son.raw
 mkdir -p "$HOME"
-[ -e /tmp/.X11-unix/X61 ] || { setsid Xvfb :61 -screen 0 1600x900x24 >/dev/null 2>&1 & sleep 2; }
+xdotool getmouselocation >/dev/null 2>&1 || { rm -f /tmp/.X11-unix/X61 /tmp/.X61-lock; setsid Xvfb :61 -screen 0 1600x900x24 >/dev/null 2>&1 & sleep 2; }
 pkill -f "startrace launche[r]"; sleep 1
 echo "1 1 1 0 -1" > /tmp/axes; echo -1 > /tmp/btn
 cd "$T/jeu"
-C=$HOME/.opensimcorsa/config
-[ -f $C/launcher.xml ] || ./games/opensimcorsa --prepare > "$T/launcher.txt" 2>&1
-python3 "$R/outils/reglages.py" "$HOME/.opensimcorsa" --volant "$@" || exit 1
-./games/opensimcorsa --prepare > "$T/launcher.txt" 2>&1 || { tail "$T/launcher.txt"; exit 1; }
-LD_PRELOAD=$T/faux-volant.so setsid ./games/speed-dreams-2 --startrace launcher --oneshot > "$T/jeu.txt" 2>&1 &
+C=$HOME/.opensimracing/config
+[ -f $C/launcher.xml ] || ./games/opensimracing --prepare > "$T/launcher.txt" 2>&1
+python3 "$R/outils/reglages.py" "$HOME/.opensimracing" --volant "$@" || exit 1
+./games/opensimracing --prepare > "$T/launcher.txt" 2>&1 || { tail "$T/launcher.txt"; exit 1; }
+LD_PRELOAD=$T/faux-volant.so setsid ./games/opensimracing-game --startrace launcher --oneshot > "$T/jeu.txt" 2>&1 &
 for i in $(seq 90); do sleep 1; grep -q "PRE RACE PAUSE\|now in RACE state" "$T/jeu.txt" && break; done
 sleep 4; xdotool key Return; sleep 3

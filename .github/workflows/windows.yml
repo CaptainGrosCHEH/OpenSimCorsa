@@ -57,12 +57,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          (cd dist && zip -qr -9 ../OpenSimCorsa-Windows.zip OpenSimCorsa)
-          ls -la OpenSimCorsa-Windows.zip | tee logs/4-paquet.txt
+          (cd dist && zip -qr -9 ../OpenSimRacing-Windows.zip OpenSimRacing)
+          ls -la OpenSimRacing-Windows.zip | tee logs/4-paquet.txt
           gh release delete derniere-version --yes --cleanup-tag 2>/dev/null || true
-          gh release create derniere-version OpenSimCorsa-Windows.zip \
+          gh release create derniere-version OpenSimRacing-Windows.zip \
             --target "$GITHUB_SHA" --prerelease --title "Derniere version (Windows)" \
-            --notes "Dezippez, puis ouvrez \"Lancer OpenSimCorsa.bat\". Construit depuis $GITHUB_SHA."
+            --notes "Dezippez, puis ouvrez \"Lancer OpenSimRacing.bat\". Construit depuis $GITHUB_SHA."
 
       - name: Journaux
         if: always()

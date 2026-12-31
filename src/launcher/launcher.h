@@ -1,11 +1,11 @@
 /***************************************************************************
     file      : launcher.h
-    copyright : (C) 2026 OpenSimCorsa
+    copyright : (C) 2026 OpenSimRacing
     license   : GNU General Public License, version 2 or later
  ***************************************************************************/
 
 /** @file
-    OpenSimCorsa launcher.
+    OpenSimRacing launcher.
 
     The launcher never touches the game itself : it writes the same XML settings files
     as the menus of the game, plus the race to run (config/raceman/launcher.xml),

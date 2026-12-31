@@ -14,50 +14,90 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
-#include <osgParticle/ModularEmitter>
-#include <osgParticle/Particle>
+#include <osg/Geode>
+#include <osg/Geometry>
+#include <osg/MatrixTransform>
+#include <osg/Switch>
+#include <osgParticle/ModularProgram>
 #include <osgParticle/ParticleSystem>
 #include <osgParticle/ParticleSystemUpdater>
-#include <osgParticle/RadialShooter>
-#include <osgParticle/RandomRateCounter>
-#include <osgParticle/SectorPlacer>
+
+#include <vector>
+
+#include <car.h>
+#include <raceman.h>
+#include <track.h>
 
 namespace osggraph {
 
-class SDParticleSystem
+/** What the tyres leave on the ground. One pool for all the cars: the oldest marks go first. */
+class SDSkidMarks
 {
 public:
-    SDParticleSystem(osg::Group *MySceneRoot, osg::Group *myAttachToObj);
-    ~SDParticleSystem(void);
+    osg::Node *create(int nWheels);
+    void add(int wheel, const osg::Vec3 &pos, float width, const osg::Vec3 &color, float strength);
+    void flush(); ///< to be called once per frame, after all the wheels
 
-    osgParticle::Particle ptemplate;
-    osgParticle::ParticleSystem *particleSystem = new osgParticle::ParticleSystem;
-    osgParticle::ModularEmitter *emitter = new osgParticle::ModularEmitter;
-    osgParticle::SectorPlacer *placer = new osgParticle::SectorPlacer;
-    osgParticle::RadialShooter *shooter = new osgParticle::RadialShooter;
-    osgParticle::RandomRateCounter *randomRateCounter = static_cast<osgParticle::RandomRateCounter *>(emitter->getCounter());
-    osg::ref_ptr<osg::Geode> geode = new osg::Geode;
-    osg::Group *sceneRoot;
-    osg::Group *attachToObj;
-    bool isActive=false;
+private:
+    struct Wheel
+    {
+        Wheel() : drawing(false), alpha(0.0f), along(0.0f) {}
+        bool drawing;
+        osg::Vec3 last, left, right;
+        float alpha, along;
+    };
+    struct Block
+    {
+        osg::ref_ptr<osg::Geometry> geometry;
+        osg::ref_ptr<osg::Vec3Array> vertices;
+        osg::ref_ptr<osg::Vec4Array> colors;
+        osg::ref_ptr<osg::Vec2Array> texCoords;
+        bool dirty;
+    };
 
-    void initialize();
-    void startEmitting();
-    void stopEmitting();
-    void setEmissionType(std::string groundMaterialType);
+    std::vector<Wheel> wheels;
+    std::vector<Block> blocks;
+    size_t next;
 };
 
+/** Flames at the end of the exhaust pipes of a car. */
+class SDFlames
+{
+public:
+    void create(tCarElt *car, osg::Group *carRoot, osg::StateSet *side, osg::StateSet *front);
+    void update(double now);
+
+private:
+    tCarElt *car;
+    int seen;
+    double end;
+    float power;
+    std::vector<osg::ref_ptr<osg::MatrixTransform> > pipes;
+    std::vector<osg::Matrix> places;
+    osg::ref_ptr<osg::Switch> visible;
+};
+
+/** Smoke, dust, stones, sparks, tyre marks and exhaust flames of all the cars. */
 class SDParticleSystemManager
 {
 public:
-    SDParticleSystemManager(void);
-    ~SDParticleSystemManager(void);
-    std::vector <SDParticleSystem*> tiresSmokeParticleSystems;
-    std::vector <SDParticleSystem*> sparksParticleSystems;
-
-    void initialize(tSituation *s);
+    void initialize(tSituation *s, const tTrack *track);
     void update(tSituation *s);
     void shutdown();
+
+private:
+    enum { Smoke, Dust, Stones, Clods, Sparks, NbEffects };
+
+    void emit(int effect, int wheel, float rate, float dt, const osg::Vec3 &pos, const osg::Vec3 &velocity,
+              float size, float strength, const osg::Vec3 &color);
+
+    osg::ref_ptr<osg::Group> node;
+    osg::ref_ptr<osgParticle::ParticleSystem> systems[NbEffects];
+    std::vector<float> pending;
+    std::vector<SDFlames> flames;
+    SDSkidMarks marks;
+    const tTrack *track;
+    double last;
 };
 
 } // namespace osggraph

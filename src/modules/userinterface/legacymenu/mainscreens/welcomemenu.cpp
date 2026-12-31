@@ -157,8 +157,13 @@ WelcomeMenu::WelcomeMenu(bool (*next)()) :
     if (LanguageConfig::get_languages(languages))
         throw std::runtime_error("LanguageConfig::get_languages failed");
 
+    const std::string preferred = GfuiLanguage();
+
     for (const auto &lang : languages)
         GfuiComboboxAddText(hscr, combo, lang.name.c_str());
+    for (size_t i = 0; i < languages.size(); i++)
+        if (languages.at(i).code == preferred)
+            GfuiComboboxSetSelectedIndex(hscr, combo, i);
 
     GfuiMenuDefaultKeysAdd(hscr);
 

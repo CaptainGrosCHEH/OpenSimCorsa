@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compile le jeu pour Windows et fait l'archive a donner au joueur (Ubuntu 24.04, 10 a 20 minutes).
-# Usage : outils/windows.sh        Resultat : .travail/OpenSimCorsa-Windows.zip
+# Usage : outils/windows.sh        Resultat : .travail/OpenSimRacing-Windows.zip
 # Les bibliotheques deja compilees viennent de la branche "bibliotheques-windows" du depot.
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd); T=${TRAVAIL:-$R/.travail}; mkdir -p "$T"; cd "$R"
@@ -21,6 +21,8 @@ if [ ! -f $BIBLIOTHEQUES/complet ]; then
 fi
 B=$BIBLIOTHEQUES
 G=$(dirname "$(i686-w64-mingw32-g++-posix -print-file-name=libstdc++-6.dll)")
+# The game changed its name: a former configuration is not valid any more.
+grep -qs "speed-dreams-2" "$T/windows/CMakeCache.txt" && rm -rf "$T/windows" "$T/paquet"
 [ -f "$T/windows/CMakeCache.txt" ] || cmake -S . -B "$T/windows" -DCMAKE_BUILD_TYPE=Release -DOPTION_TRACKEDITOR=OFF \
     -Dlibstdcxx_path="$G/libstdc++-6.dll" -Dlibgcc_path="$G/libgcc_s_dw2-1.dll" \
     -Dlibwinpthread_path=/usr/i686-w64-mingw32/lib/libwinpthread-1.dll \
@@ -32,7 +34,7 @@ G=$(dirname "$(i686-w64-mingw32-g++-posix -print-file-name=libstdc++-6.dll)")
 cmake --build "$T/windows" -j"$(nproc)" > "$T/compilation-windows.txt" 2>&1 \
     || { grep -E "error|undefined|\*\*\*" "$T/compilation-windows.txt" | head -30; exit 1; }
 
-P=$T/paquet/OpenSimCorsa; rm -rf "$T/paquet"
+P=$T/paquet/OpenSimRacing; rm -rf "$T/paquet"
 cmake --install "$T/windows" --prefix "$P" > /dev/null
 rm -rf "$P/include"; find "$P" -name '*.dll.a' -delete
 cp $B/bin/libosg{Sim,Terrain,Volume}.dll $B/bin/SDL2.dll "$P/bin/"
@@ -40,8 +42,8 @@ find "$P" \( -name '*.dll' -o -name '*.exe' \) -exec i686-w64-mingw32-strip {} +
 cp ci/LISEZMOI.txt LICENSE "$P/"
 cp src/launcher/imgui/LICENSE.txt "$P/LICENSE-imgui.txt"
 cp src/modules/sound/snddefault/firing-order/LICENSE "$P/LICENSE-firing-order.txt"
-printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" "bin\\opensimcorsa.exe"\r\n' > "$P/Lancer OpenSimCorsa.bat"
+printf '@echo off\r\ncd /d "%%~dp0"\r\nstart "" "bin\\opensimracing.exe"\r\n' > "$P/Lancer OpenSimRacing.bat"
 python3 ci/check-dlls.py "$P" | tail -4
 python3 outils/verifier-symboles.py "$P"
-(cd "$T/paquet" && rm -f ../OpenSimCorsa-Windows.zip && zip -qr9 ../OpenSimCorsa-Windows.zip OpenSimCorsa)
-ls -la "$T/OpenSimCorsa-Windows.zip"
+(cd "$T/paquet" && rm -f ../OpenSimRacing-Windows.zip && zip -qr9 ../OpenSimRacing-Windows.zip OpenSimRacing)
+ls -la "$T/OpenSimRacing-Windows.zip"

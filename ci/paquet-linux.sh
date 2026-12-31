@@ -2,7 +2,7 @@
 # Archive Linux a decompresser et lancer.
 # Usage : ci/paquet-linux.sh <dossier de compilation, deja installe> <prefixe de cette installation> <sortie>
 set -e
-O=$3/OpenSimCorsa; rm -rf $O; mkdir -p $O
+O=$3/OpenSimRacing; rm -rf $O; mkdir -p $O
 cmake --install $1 --prefix $O >/dev/null
 rm -rf $O/include $O/lib/cmake
 mkdir -p $O/lib; cp $2/lib/lib*.so $O/lib/
@@ -10,7 +10,7 @@ S=$(dirname "$(readlink -f "$0")")/..
 mkdir $O/lib/externes
 P=$(dirname $(find /usr/lib -name "osgdb_ac.so" | head -1)); mkdir -p $O/lib/externes/$(basename $P)
 for p in ac dds freetype glsl ive jpeg osg osga osgshadow osgtgz png rgb serializers_osg serializers_osgshadow; do cp $P/osgdb_$p.so $O/lib/externes/$(basename $P)/ 2>/dev/null || echo "sans $p"; done
-export LD_LIBRARY_PATH=$O/lib:$O/lib/games/speed-dreams-2/lib
+export LD_LIBRARY_PATH=$O/lib:$O/lib/games/opensimracing/lib
 # Libraries of the system which must stay those of the player's computer.
 python3 - "$O" <<'Y'
 import re,subprocess,sys,shutil,pathlib
@@ -29,15 +29,15 @@ while todo:
 print('embarquees :',' '.join(sorted(p.name for p in ext.iterdir()))); print('du systeme :',' '.join(sorted(system)))
 Y
 find $O -type f \( -name "*.so*" -o -path "*/bin/*" -o -path "*/games/*" \) -not -path "*/share/*" -exec strip --strip-unneeded {} + 2>/dev/null || true
-cat > "$O/lancer-opensimcorsa.sh" <<'X'
+cat > "$O/lancer-opensimracing.sh" <<'X'
 #!/bin/sh
-# Lance OpenSimCorsa depuis ce dossier, sans installation.
+# Lance OpenSimRacing depuis ce dossier, sans installation.
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 D=$PWD
-export LD_LIBRARY_PATH="$D/lib:$D/lib/games/speed-dreams-2/lib:$D/lib/externes${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH="$D/lib:$D/lib/games/opensimracing/lib:$D/lib/externes${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export OSG_LIBRARY_PATH="$D/lib/externes"
-exec ./games/opensimcorsa "$@"
+exec ./games/opensimracing "$@"
 X
-chmod +x "$O/lancer-opensimcorsa.sh"
-sed 's/2. Ouvre "Lancer OpenSimCorsa.bat"./2. Ouvre "lancer-opensimcorsa.sh" (ou ".\/lancer-opensimcorsa.sh" dans un terminal)./; /^Windows peut afficher/d' $S/ci/LISEZMOI.txt > $O/LISEZMOI.txt
+chmod +x "$O/lancer-opensimracing.sh"
+sed 's/2. Ouvre "Lancer OpenSimRacing.bat"./2. Ouvre "lancer-opensimracing.sh" (ou ".\/lancer-opensimracing.sh" dans un terminal)./; /^Windows peut afficher/d' $S/ci/LISEZMOI.txt > $O/LISEZMOI.txt
 cp $S/LICENSE $O/; cp $S/src/launcher/imgui/LICENSE.txt $O/LICENSE-imgui.txt; cp $S/src/modules/sound/snddefault/firing-order/LICENSE $O/LICENSE-firing-order.txt

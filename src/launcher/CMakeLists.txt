@@ -1,8 +1,8 @@
 INCLUDE(../../cmake/macros.cmake)
 
-# OpenSimCorsa launcher : a separate application, which only writes the settings files
+# OpenSimRacing launcher : a separate application, which only writes the settings files
 # read by the game, and then runs it.
-SET(_TARGET_NAME opensimcorsa)
+SET(_TARGET_NAME opensimracing)
 
 SET(_IMGUI imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp
            imgui/imgui_widgets.cpp imgui/imgui_impl_sdl2.cpp imgui/imgui_impl_opengl2.cpp)
@@ -11,9 +11,9 @@ SET(_SOURCES main.cpp config.cpp race.cpp pages.cpp settings.cpp wheel.cpp proce
 SET(_HEADERS launcher.h)
 
 IF(WIN32)
-	configure_file(${CMAKE_SOURCE_DIR}/cmake/speed-dreams-2.rc.in.cmake
-		${CMAKE_CURRENT_BINARY_DIR}/opensimcorsa.rc)
-	SET(_SOURCES ${_SOURCES} ${CMAKE_CURRENT_BINARY_DIR}/opensimcorsa.rc)
+	configure_file(${CMAKE_SOURCE_DIR}/cmake/opensimracing-game.rc.in.cmake
+		${CMAKE_CURRENT_BINARY_DIR}/opensimracing.rc)
+	SET(_SOURCES ${_SOURCES} ${CMAKE_CURRENT_BINARY_DIR}/opensimracing.rc)
 ENDIF(WIN32)
 
 ADD_INTERFACE_INCLUDEDIR()

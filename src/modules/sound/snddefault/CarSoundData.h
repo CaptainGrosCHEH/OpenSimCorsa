@@ -73,6 +73,8 @@ public:
 	int prev_gear;
 	int synthGear;
 
+	int backfires;       ///< flames already heard
+	float backfire_pop;  ///< strength of the flame to be heard now, or 0
 	bool gear_changing;
 	bool bottom_crash;
 	bool bang;

@@ -1,8 +1,8 @@
 .TH "Speed Dreams 2 translation tool" "6" "December 2025" "Speed Dreams 2.x" "Games"
 .SH NAME
-sd2-translate \- Translation tool for Speed Dreams 2
+opensimracing-translate \- Translation tool for Speed Dreams 2
 .SH SYNOPSIS
-\fBsd2-translate\fP  [-v|--version] [-h|--help]
+\fBopensimracing-translate\fP  [-v|--version] [-h|--help]
               [-l|--localdir <dir path>] [-L|--libdir <dir path>]
               [-B|--bindir <dir path>] [-D|--datadir <dir path>]
               [-e|--tracelevel <integer>] [-t|--tracestream stdout|stderr|<file name>]
@@ -11,16 +11,16 @@ sd2-translate \- Translation tool for Speed Dreams 2
               [-r|--ref <ref=cat>] [-i|--input <infile>] [-o|--output <outfile>]
 
 .SH DESCRIPTION
-\fBsd2-translate\fP is a command-line translation tool, specifically tailored
+\fBopensimracing-translate\fP is a command-line translation tool, specifically tailored
 for Speed Dreams 2. It cannot be used as a generic translation tool for other
 applications since it is designed to perform several heuristics required by
 Speed Dreams' design.
 
-By default, \fBsd2-translate\fP runs in interactive mode, which means the
+By default, \fBopensimracing-translate\fP runs in interactive mode, which means the
 user shall be prompted with strings to translate, and the tool shall then
 read the translated strings over standard input, one per line.
 
-The example below shows \fBsd2-translate\fP asking for a translation of the
+The example below shows \fBopensimracing-translate\fP asking for a translation of the
 string \fBLaps\fP:
 
 .PP
@@ -56,19 +56,19 @@ reported again.
 A session ends when either all strings have been translated or the user decides
 to exit by inserting an end-of-file character over standard input. On Unix-like
 systems, this can be achieved by pressing \fBCtrl+D\fP, or \fBEnter\fP and then
-\fBCtrl+Z\fP on Windows systems. When a session ends, \fBsd2-translate\fP
+\fBCtrl+Z\fP on Windows systems. When a session ends, \fBopensimracing-translate\fP
 automatically updates any required parameter files inside the data prefix,
 and inserts the language code/name pair into \fBdata/menu/languagemenu.xml\fP
 if not already present.
 
-Perhaps more interestingly, \fBsd2-translate\fP can be also used
+Perhaps more interestingly, \fBopensimracing-translate\fP can be also used
 non-interactively. In other words, it can read a line-separated list of
 translated entries over standard input, with a reference list provided via the
 \fB-i|--input\fP flag. A reference list can be obtained via the
 \fB-o|--output\fP flag.
 
 This makes it easier to perform translations with automatic tools, such as
-Apertium. This flag tells \fBsd2-translate\fP to read another
+Apertium. This flag tells \fBopensimracing-translate\fP to read another
 line-separated list of translated entries over standard input. For example,
 assuming the following list of untranslated entries:
 
@@ -98,12 +98,12 @@ Vueltas
 .in
 .PP
 
-Apart from translations, \fBsd2-translate\fP also takes care of other low-level
+Apart from translations, \fBopensimracing-translate\fP also takes care of other low-level
 details required by the engine, such as bumping version numbers on parameter
 files inside the \fBconfig/\fP directory. Also, it avoids changing the layout
 and comments in parameter files, as a way to keep diffs small and readable.
 
-In order to achieve this, \fBsd2-translate\fP implements a limited and
+In order to achieve this, \fBopensimracing-translate\fP implements a limited and
 somewhat naive XML parser that injects XML nodes while respecting the original
 indentation, since traditional XML parsers would instead rewrite the file
 entirely to their own liking.
@@ -159,7 +159,7 @@ Required unless \fB-o\fP, \fB--output\fP is used.
 \fB-r\fP, \fB--ref\fP
 Sets the reference language code, defaults to \fBcat\fP. This is required since
 Speed Dreams does not provide a list of translatable strings, and therefore
-\fBsd2-translate\fP must rely on a previous translation (Catalan being the most
+\fBopensimracing-translate\fP must rely on a previous translation (Catalan being the most
 complete as of the time of this writing) to perform heuristics and determine
 which strings are translatable.
 .TP
@@ -168,12 +168,12 @@ Sets the input file to a line-separated list of untranslated entries, as
 previously returned by the \fB-o|--output\fP flag.
 .TP
 \fB-o\fP, \fB--output\fP
-Tells \fBsd2-translate\fP not to translate any entries and, instead, sets the
+Tells \fBopensimracing-translate\fP not to translate any entries and, instead, sets the
 output file to a line-separated list of untranslated entries, that can be later
 fed as \fB-i|--input\fP.
 
 .SH LICENSE
-\fBsd2-translate\fP is licensed under the GNU General Public License,
+\fBopensimracing-translate\fP is licensed under the GNU General Public License,
 version 2 or later.
 .SH COPYRIGHT
 Copyright (C) 2025 Xavier Del Campo Romero
@@ -200,4 +200,4 @@ ISO 639-3: https://en.wikipedia.org/wiki/ISO_639-3
 .br
 Apertium: https://apertium.org/
 .br
-speed-dreams-2(6), sd2-trackgen(6), sd2-accc(6), sd2-nfs2ac(6), sd2-nfsperf(6)
+speed-dreams-2(6), opensimracing-trackgen(6), opensimracing-accc(6), opensimracing-nfs2ac(6), opensimracing-nfsperf(6)

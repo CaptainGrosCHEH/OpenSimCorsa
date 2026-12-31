@@ -143,9 +143,9 @@ main(int argc, char *argv[])
 	// Create and initialize the application (graphical or text-only UI).
 	GfApplication* pApp;
 	if (bTextOnly)
-		pApp = new GfApplication("Speed Dreams", VERSION_LONG, "an Open Motorsport Sim");
+		pApp = new GfApplication("OpenSimRacing", VERSION_LONG, "simulateur de course");
 	else
-		pApp = new GfuiApplication("Speed Dreams", VERSION_LONG, "an Open Motorsport Sim");
+		pApp = new GfuiApplication("OpenSimRacing", VERSION_LONG, "simulateur de course");
 	pApp->initialize(/*bLoggingEnabled=*/true, argc, argv);
 
 	// Register app. specific options and help text.

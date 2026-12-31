@@ -1991,15 +1991,13 @@ static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
 
         ret = HCtx[idx]->clutchTime / HCtx[idx]->maxClutchTime;
 
-        // The clutch opens before the engine is slower than its idle speed,
-        // instead of pushing the car, and closes again with the throttle.
-        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < 115.0f)
+        // Below its idle speed, the engine gives nothing: the clutch opens when the
+        // throttle is released, instead of pushing the car, and slips as long as needed
+        // when it is pressed. Without this, no start in a gravel trap or in reverse.
+        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < 120.0f)
         {
-            if (car->_accelCmd < 0.02f)
-            {
-                HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
-                ret = 1.0f;
-            }
+            HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
+            ret = car->_accelCmd < 0.02f ? 1.0f : 0.5f;
         }
     }//if newGear
 

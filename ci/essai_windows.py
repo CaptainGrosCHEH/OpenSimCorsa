@@ -42,7 +42,7 @@ def key(vk, scan, extended=0):
 
 
 def text(args, seconds=600):
-    r = subprocess.run([os.path.join(game, 'bin', 'speed-dreams-2.exe')] + args, cwd=game,
+    r = subprocess.run([os.path.join(game, 'bin', 'opensimracing-game.exe')] + args, cwd=game,
                        capture_output=True, text=True, errors='replace', timeout=seconds)
     return r.returncode, r.stdout + r.stderr
 
@@ -50,7 +50,7 @@ def text(args, seconds=600):
 def direct():
     """Run the launcher with its log, and tell where it stops."""
     log = open(os.path.join(out, 'launcher.txt'), 'wb')
-    p = subprocess.Popen([os.path.join(game, 'bin', 'opensimcorsa.exe')], cwd=game, stdout=log, stderr=log)
+    p = subprocess.Popen([os.path.join(game, 'bin', 'opensimracing.exe')], cwd=game, stdout=log, stderr=log)
     try:
         code = p.wait(20)
         print('Arret du launcher, code', hex(code & 0xffffffff), flush=True)
@@ -65,24 +65,24 @@ def direct():
 direct()
 
 # No music here: SDL writes the sound to a file that only one output can open.
-for f in glob.glob(os.path.join(os.path.expanduser('~'), 'Documents', 'OpenSimCorsa.settings', 'config', 'sound.xml')):
+for f in glob.glob(os.path.join(os.path.expanduser('~'), 'Documents', 'OpenSimRacing.settings', 'config', 'sound.xml')):
     xml = open(f, encoding='utf-8', newline='').read()
     xml = re.sub(r'(name="(?:music|menusfx) state"[^>]*val=")enabled', r'\1disabled', xml)
     open(f, 'w', encoding='utf-8', newline='').write(xml)
     print('Musique coupee', flush=True)
 
 # From the .bat, like a player.
-subprocess.run(['cmd', '/c', os.path.join(game, 'Lancer OpenSimCorsa.bat')])
+subprocess.run(['cmd', '/c', os.path.join(game, 'Lancer OpenSimRacing.bat')])
 time.sleep(25)
 shot('1-launcher')
-check(running('opensimcorsa.exe'), 'le launcher tourne')
+check(running('opensimracing.exe'), 'le launcher tourne')
 docs = [os.path.join(d, n) for d, dirs, _ in os.walk(os.path.expanduser('~')) for n in dirs
-        if n == 'OpenSimCorsa.settings']
+        if n == 'OpenSimRacing.settings']
 print('Reglages :', docs, flush=True)
 check(bool(docs), 'dossier de reglages')
 
-w = pyautogui.getWindowsWithTitle('OpenSimCorsa')
-w = [x for x in w if x.title == 'OpenSimCorsa']
+w = pyautogui.getWindowsWithTitle('OpenSimRacing')
+w = [x for x in w if x.title == 'OpenSimRacing']
 if w:
     w = w[0]
     print('Fenetre :', w.left, w.top, w.width, w.height, 'ecran', pyautogui.size(), flush=True)
@@ -94,7 +94,7 @@ if w:
     pyautogui.click(w.left + w.width - 110, w.top + w.height - 45)
     time.sleep(60)
     shot('2-course')
-    check(running('speed-dreams-2.exe'), 'PILOTER lance le jeu')
+    check(running('opensimracing-game.exe'), 'PILOTER lance le jeu')
     print('Au premier plan :', pyautogui.getActiveWindowTitle(), flush=True)
     key(0x0D, 0x1C)
     time.sleep(15)
@@ -115,14 +115,14 @@ if w:
     shot('3-quitter')
     key(0x0D, 0x1C)
     time.sleep(15)
-    check(not running('speed-dreams-2.exe'), 'le jeu se ferme')
-    subprocess.run(['taskkill', '/im', 'speed-dreams-2.exe', '/f'])
+    check(not running('opensimracing-game.exe'), 'le jeu se ferme')
+    subprocess.run(['taskkill', '/im', 'opensimracing-game.exe', '/f'])
     time.sleep(6)
     shot('4-retour')
-    check(running('opensimcorsa.exe'), 'retour au launcher')
+    check(running('opensimracing.exe'), 'retour au launcher')
 else:
     check(False, 'fenetre du launcher')
-subprocess.run(['taskkill', '/im', 'opensimcorsa.exe', '/f'])
+subprocess.run(['taskkill', '/im', 'opensimracing.exe', '/f'])
 if docs and os.path.exists(os.path.join(docs[0], 'journal.txt')):
     shutil.copy(os.path.join(docs[0], 'journal.txt'), out)
 files = glob.glob(os.path.join(docs[0], 'telemetrie', '*.csv')) if docs else []

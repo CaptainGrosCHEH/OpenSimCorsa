@@ -51,3 +51,11 @@ if '--volant' in sys.argv:
     path = root + '/config/telemetry.xml'
     open(path, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE params SYSTEM "params.dtd">\n'
         '<params name="Telemetry">\n  <section name="Telemetry">\n    <attstr name="shown" val="yes"/>\n  </section>\n</params>\n')
+
+    # The rules of the race (track limits, walls) only exist from this level
+    path = root + '/drivers/human/human.xml'
+    if not os.path.exists(path):
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 '../speed-dreams-data/data/drivers/human/human.xml'), path)
+    text = open(path, encoding='utf-8').read()
+    open(path, 'w', encoding='utf-8').write(re.sub(r'(name="skill level"[^>]*? val=")[^"]*', r'\1pro', text))

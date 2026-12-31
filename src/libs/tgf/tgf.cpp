@@ -963,6 +963,47 @@ const char* GfSetLocalDir(const char *pszPath)
 	return gfLocalDir;
 }
 
+// The game was called OpenSimCorsa: its settings are taken over, by renaming their folder.
+const char* GfSetDefaultLocalDir()
+{
+#ifdef _WIN32
+	static const char *pszFormer = "~/OpenSimCorsa.settings";
+#else
+	static const char *pszFormer = "~/.opensimcorsa";
+#endif
+	char *pszNew = makeRunTimeDirPath(SD_LOCALDIR);
+	char *pszOld = makeRunTimeDirPath(pszFormer);
+	const char *pszUsed = SD_LOCALDIR;
+
+	if (pszNew && pszOld && !GfDirExists(pszNew) && GfDirExists(pszOld))
+	{
+		std::string strNew(pszNew), strOld(pszOld);
+
+		while (!strNew.empty() && (strNew.back() == '/' || strNew.back() == '\\'))
+			strNew.pop_back();
+		while (!strOld.empty() && (strOld.back() == '/' || strOld.back() == '\\'))
+			strOld.pop_back();
+
+		// If a file is open, try again next time.
+		if (rename(strOld.c_str(), strNew.c_str()) == 0)
+		{
+			GfLogInfo("Settings taken over from %s\n", strOld.c_str());
+			// The former version wrote English there without being asked to.
+			remove((strNew + "/config/language.xml").c_str());
+		}
+		else
+		{
+			GfLogError("Cannot rename %s: %s\n", strOld.c_str(), strerror(errno));
+			pszUsed = pszFormer;
+		}
+	}
+
+	free(pszNew);
+	free(pszOld);
+
+	return GfSetLocalDir(pszUsed);
+}
+
 const char* GfLibDir(void)
 {
 	return gfLibDir;

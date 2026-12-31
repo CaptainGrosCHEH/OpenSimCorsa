@@ -77,10 +77,12 @@ static int kindOf(const char *material)
     // of which the friction of the track file already takes account.
     if (strstr(material, "asphalt") || strstr(material, "road") || strstr(material, "concrete"))
         return TR_KIND_ASPHALT;
+    // Gravel traps, "grasssnd" on some tracks: the sand comes first. They are deep.
+    if (strstr(material, "gravel") || strstr(material, "sand") || strstr(material, "snd"))
+        return TR_KIND_GRAVEL;
     if (strstr(material, "grass"))
         return TR_KIND_GRASS;
-    if (strstr(material, "dirt") || strstr(material, "sand") || strstr(material, "gravel")
-        || strstr(material, "mud"))
+    if (strstr(material, "dirt") || strstr(material, "mud"))
         return TR_KIND_DIRT;
     return TR_KIND_ASPHALT;
 }
@@ -193,6 +195,21 @@ void SimSurfaceInit(tTrack *track)
         }
 
         surf->kind = kindOf(surf->material);
+        if (surf->kind == TR_KIND_GRAVEL)
+        {
+            // The road itself may be of sand or gravel: it is packed then.
+            const tTrackSeg *seg = track->seg;
+
+            do
+            {
+                if (seg->surface == surf)
+                    surf->kind = TR_KIND_DIRT;
+                seg = seg->next;
+            }
+            while (seg != track->seg);
+            if (surf->kind == TR_KIND_GRAVEL)
+                surf->kFrictionDry = MAX(surf->kFrictionDry, 0.60f);
+        }
         // Most tracks say 0.001, ten times less than a tyre really loses
         if (surf->kind == TR_KIND_ASPHALT || surf->kind == TR_KIND_KERB)
             surf->kRollRes = MAX(surf->kRollRes, 0.010f);
@@ -266,6 +283,7 @@ tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble spe
     switch (surface->kind)
     {
     case TR_KIND_DIRT:
+    case TR_KIND_GRAVEL:
         // Mud when it rains
         g.grip = surface->kFrictionDry * Loose[compound][0] * (1.0f - 0.30f * SimWetness);
         g.stiffness *= 0.55f;
