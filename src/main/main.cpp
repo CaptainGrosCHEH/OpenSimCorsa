@@ -22,6 +22,11 @@
 #include <iostream>
 #include <sstream>
 
+#ifdef _WIN32
+#include <windows.h>
+#include <cstdio>
+#endif
+
 #include <portability.h>
 #include <tgfclient.h>
 #include <tgfdata.h>
@@ -296,5 +301,15 @@ main(int argc, char *argv[])
 	#endif
 	// ... Use new Memory Manager
 
-	return (piUserItf && piRaceEngine) ? 0 : 1;
+	const int code = (piUserItf && piRaceEngine) ? 0 : 1;
+
+#ifdef _WIN32
+	// Everything is saved and closed. Libraries (drivers, graphics, sound) are still to be
+	// unloaded, in an order which nobody controls: some crash there, and an honest end of
+	// game was reported as an error.
+	fflush(NULL);
+	TerminateProcess(GetCurrentProcess(), code);
+#endif
+
+	return code;
 }

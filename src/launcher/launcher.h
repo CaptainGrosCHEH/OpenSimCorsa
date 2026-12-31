@@ -137,6 +137,12 @@ void pageControls();
 void pageDisplay();
 void resultsLatest();         ///< show the results of the race that was just run
 
+// ---------------------------------------------------------------- wheel.cpp
+
+void wheelSection();          ///< wheel, pedals and buttons, in the driving page
+bool wheelActive();           ///< the devices are open : keep drawing
+void wheelClose();            ///< leave the devices to the game
+
 void title(const char *text);
 void help(const char *text);
 bool combo(const char *label, int *value, const char *const *items, int n);

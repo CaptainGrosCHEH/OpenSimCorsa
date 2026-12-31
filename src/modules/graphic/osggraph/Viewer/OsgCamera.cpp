@@ -1921,7 +1921,7 @@ SDCameras::SDCameras(SDView *c, int ncars)
                                                         75.5f,  /* fovy */
                                                         10.0f,	/* fovymin */
                                                         95.0f,	/* fovymax */
-                                                        0.03f,	/* near */
+                                                        0.08f,	/* near */
                                                         fixedFar ? fixedFar : 600.0 * fovFactor,	/* far */
                                                         fixedFar ? fixedFar/2 : 300.0 * fovFactor,	/* fogstart */
                                                         fixedFar ? fixedFar : 600.0 * fovFactor	/* fogend */
@@ -1936,7 +1936,7 @@ SDCameras::SDCameras(SDView *c, int ncars)
                                                      75.5f,	/* fovy */
                                                      10.0f,	/* fovymin */
                                                      95.0f,	/* fovymax */
-                                                     0.03f,	/* near */
+                                                     0.08f,	/* near */
                                                      fixedFar ? fixedFar : 600.0 * fovFactor,	/* far */
                                                      fixedFar ? fixedFar/2 : 300.0 * fovFactor,	/* fogstart */
                                                      fixedFar ? fixedFar : 600.0 * fovFactor	/* fogend */

@@ -370,7 +370,7 @@ int main(int argc, char *argv[])
             awake = 5;
             if (gameExitCode())
             {
-                notice = "Le jeu s'est arrêté sur une erreur (code " + std::to_string(gameExitCode()) + ").";
+                notice = "Le jeu s'est arrêté sur une erreur (code " + std::to_string(gameExitCode()) + "). Détails dans journal.txt, dossier des réglages.";
                 noticeBad = true;
             }
             else
@@ -378,7 +378,12 @@ int main(int argc, char *argv[])
         }
         playing = running;
 
+        // Bars which follow the wheel have to be drawn all the time.
+        if (playing || page != PgControls)
+            wheelClose();
         frame(playing);
+        if (wheelActive())
+            awake = 2;
         if (!playing && !ImGui::IsAnyItemActive())
             Cfg::save();
     }

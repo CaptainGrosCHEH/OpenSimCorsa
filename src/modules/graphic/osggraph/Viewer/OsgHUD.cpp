@@ -56,6 +56,35 @@ namespace osggraph {
 //string constants for dashboard
 static std::string strEmpty;
 static std::string strBrakeRep("brakerep");
+
+// Name of a driver as it fits the board : letters which the font lacks are replaced, and
+// long names get an initial, as the gaps are written on the same line.
+static std::string boardName(const char *name)
+{
+    static const char *const lacking[][2] = {
+        { "\xc4\x8d", "c" }, { "\xc4\x87", "c" }, { "\xc4\x81", "a" },
+        { "\xc4\x8c", "C" }, { "\xc4\x86", "C" }, { "\xc4\x80", "A" }
+    };
+    std::string s = name;
+
+    for (size_t i = 0; i < sizeof(lacking) / sizeof(lacking[0]); i++)
+        for (size_t at; (at = s.find(lacking[i][0])) != std::string::npos; )
+            s.replace(at, 2, lacking[i][1]);
+
+    const size_t space = s.find(' ');
+
+    if (s.size() > 13 && space != std::string::npos && space > 1)
+    {
+        // The first letter may take several bytes
+        size_t n = 1;
+        while (n < space && ((unsigned char)s[n] & 0xc0) == 0x80)
+            n++;
+        s = s.substr(0, n) + "." + s.substr(space);
+    }
+
+    return s;
+}
+
 static std::string strFrontARB("Front ARB");
 static std::string strRearARB("Rear ARB");
 static std::string strFDiffMSB("F Pow Max Slip");
@@ -1350,7 +1379,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         //update board names texts
         mapKey.str("");
         mapKey << "board-player" << id << "-name";
-        std::string shown = (*car)->_name;
+        std::string shown = boardName((*car)->_name);
         if ((*car)->_classPos > 0)
         {
             // Several categories: short name, category and place inside it.
@@ -2309,7 +2338,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         temp.str("");
         temp << currCar->_pos;
         hudTextElements["driverinfo-position"]->setText(temp.str());
-        hudTextElements["driverinfo-name"]->setText(currCar->_name);
+        hudTextElements["driverinfo-name"]->setText(boardName(currCar->_name), encoding);
         hudTextElements["driverinfo-team"]->setText(currCar->_teamname);
 
         hudTextElements["driverinfo-carclass"]->setText(currCar->_category);

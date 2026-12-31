@@ -46,15 +46,14 @@ static void *PrevScrHandle = NULL;
 static void *PrefHdle = NULL;
 static int  SaveOnExit = 0;
 
-static tCtrlMouseInfo MouseInfo;
 static char CurrentSection[256];
 
 /* Control command information */
 static tCmdInfo Cmd[] = {
-    {HM_ATT_LEFTSTEER,  {1,  GFCTRL_TYPE_MOUSE_AXIS},   0, 0, HM_ATT_LEFTSTEER_MIN,  0, HM_ATT_LEFTSTEER_MAX,  0, HM_ATT_LEFTSTEER_POW,  1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
-    {HM_ATT_RIGHTSTEER, {2,  GFCTRL_TYPE_MOUSE_AXIS},   0, 0, HM_ATT_RIGHTSTEER_MIN, 0, HM_ATT_RIGHTSTEER_MAX, 0, HM_ATT_RIGHTSTEER_POW, 1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
-    {HM_ATT_THROTTLE,   {1,  GFCTRL_TYPE_MOUSE_BUT},    0, 0, HM_ATT_THROTTLE_MIN,   0, HM_ATT_THROTTLE_MAX,   0, HM_ATT_THROTTLE_POW,   1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
-    {HM_ATT_BRAKE,      {2,  GFCTRL_TYPE_MOUSE_BUT},    0, 0, HM_ATT_BRAKE_MIN,      0, HM_ATT_BRAKE_MAX,      0, HM_ATT_BRAKE_POW,      1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
+    {HM_ATT_LEFTSTEER,  {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_LEFTSTEER_MIN,  0, HM_ATT_LEFTSTEER_MAX,  0, HM_ATT_LEFTSTEER_POW,  1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
+    {HM_ATT_RIGHTSTEER, {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_RIGHTSTEER_MIN, 0, HM_ATT_RIGHTSTEER_MAX, 0, HM_ATT_RIGHTSTEER_POW, 1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
+    {HM_ATT_THROTTLE,   {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_THROTTLE_MIN,   0, HM_ATT_THROTTLE_MAX,   0, HM_ATT_THROTTLE_POW,   1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
+    {HM_ATT_BRAKE,      {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_BRAKE_MIN,      0, HM_ATT_BRAKE_MAX,      0, HM_ATT_BRAKE_POW,      1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
     {HM_ATT_CLUTCH,     {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_CLUTCH_MIN,     0, HM_ATT_CLUTCH_MAX,     0, HM_ATT_CLUTCH_POW,     1.0, 1, HM_ATT_JOY_PREF_AXIS, 0},
     {HM_ATT_ABS_CMD,    {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_ABS_MIN,        0, HM_ATT_ABS_MAX,        0, 0, 0, 1, HM_ATT_JOY_REQ_BUT, 0},
     {HM_ATT_ASR_CMD,    {-1, GFCTRL_TYPE_NOT_AFFECTED}, 0, 0, HM_ATT_ASR_MIN,        0, HM_ATT_ASR_MAX,        0, 0, 0, 1, HM_ATT_JOY_REQ_BUT, 0},
@@ -423,6 +422,7 @@ static int CurrentCmd;
 
 // Type of device of the current command before it was reassigned.
 static int PushedType = GFCTRL_TYPE_NOT_AFFECTED;
+static tCtrlRef PushedRef = {-1, GFCTRL_TYPE_NOT_AFFECTED};
 
 static int
 onKeyAction(int key, int /* modifier */, int state)
@@ -519,39 +519,6 @@ IdleWaitForInput(void)
     const char  *str;
     int     axis;
 
-    GfctrlMouseGetCurrentState(&MouseInfo);
-
-    /* Check for a mouse button pressed */
-    for (i = 0; i < GFCTRL_MOUSE_MAX_BUTTONS; i++) {
-        if (MouseInfo.edgedn[i]) {
-            AcceptMouseClicks = 0;
-            GfuiApp().eventLoop().setRecomputeCB(0);
-            InputWaited = 0;
-            str = GfctrlGetNameByRef(GFCTRL_TYPE_MOUSE_BUT, i);
-            Cmd[CurrentCmd].ref.index = i;
-            Cmd[CurrentCmd].ref.type = GFCTRL_TYPE_MOUSE_BUT;
-            GfuiButtonSetText (ScrHandle, Cmd[CurrentCmd].Id, str);
-            GfuiApp().eventLoop().postRedisplay();
-            updateButtonText();
-            return;
-        }
-    }
-
-    /* Check for a mouse axis moved */
-    for (i = 0; i < GFCTRL_MOUSE_MAX_AXES; i++) {
-        if (MouseInfo.ax[i] > 20.0) {
-            GfuiApp().eventLoop().setRecomputeCB(0);
-            InputWaited = 0;
-            str = GfctrlGetNameByRef(GFCTRL_TYPE_MOUSE_AXIS, i);
-            Cmd[CurrentCmd].ref.index = i;
-            Cmd[CurrentCmd].ref.type = GFCTRL_TYPE_MOUSE_AXIS;
-            GfuiButtonSetText (ScrHandle, Cmd[CurrentCmd].Id, str);
-            GfuiApp().eventLoop().postRedisplay();
-            updateButtonText();
-            return;
-        }
-    }
-
     /* Check for a Joystick button pressed */
     GfctrlJoyGetCurrentStates(&joyInfo);
     for (index = 0; index < GFCTRL_JOY_NUMBER; index++) {
@@ -635,6 +602,17 @@ configure_for_joy_axis:
 
             Cmd[CurrentCmd].ref.index = axis;
             setAxisRange(Cmd[CurrentCmd], axis);
+
+            /* A wheel turns both ways: the other side comes with this one */
+            if (CurrentCmd <= 1 && Cmd[CurrentCmd].ref.type == GFCTRL_TYPE_JOY_AXIS) {
+                tCmdInfo &other = Cmd[1 - CurrentCmd];
+
+                other.ref = Cmd[CurrentCmd].ref;
+                other.min = Cmd[CurrentCmd].min;
+                other.max = -Cmd[CurrentCmd].max;
+                other.pow = -Cmd[CurrentCmd].pow;
+            }
+
             str = GfctrlGetNameByRef(GFCTRL_TYPE_JOY_AXIS, axis);
             GfuiButtonSetText (ScrHandle, Cmd[CurrentCmd].Id, str);
             GfuiApp().eventLoop().postRedisplay();
@@ -656,6 +634,21 @@ onPush(void *vi)
         return;
     }
 
+    /* Another command was awaited: it keeps what it had */
+    if (InputWaited) {
+        Cmd[CurrentCmd].ref = PushedRef;
+        const char *str = GfctrlGetNameByRef(PushedRef.type, PushedRef.index);
+        GfuiButtonSetText(ScrHandle, Cmd[CurrentCmd].Id, str ? str : "---");
+
+        /* Same button again: the player gives up */
+        if (cmd == &Cmd[CurrentCmd]) {
+            InputWaited = 0;
+            GfuiApp().eventLoop().setRecomputeCB(0);
+            updateButtonText();
+            return;
+        }
+    }
+
     /* Selected given command as the currently awaited one */
     CurrentCmd = cmd - Cmd;
 
@@ -664,17 +657,13 @@ onPush(void *vi)
 
     /* Reset selected command action */
     PushedType = cmd->ref.type;
+    PushedRef = cmd->ref;
     cmd->ref.index = -1;
     cmd->ref.type = GFCTRL_TYPE_NOT_AFFECTED;
 
     /* State that a keyboard action is awaited */
     if (cmd->keyboardPossible)
         InputWaited = 1;
-
-    /* Read initial mouse status */
-    GfctrlMouseInitCenter();
-    memset(&MouseInfo, 0, sizeof(MouseInfo));
-    GfctrlMouseGetCurrentState(&MouseInfo);
 
     /* Read initial joysticks status */
     GfctrlJoyGetCurrentStates(&joyInfo);
@@ -713,6 +702,9 @@ onActivate(void * /* dummy */)
                 GfuiVisibilitySet(ScrHandle, Cmd[cmdInd].Id, GFUI_INVISIBLE);
             }
         }
+    } else {
+        /* Back from the calibration: nobody should lose it by leaving with the wrong button */
+        ControlPutSettings();
     }
 
     updateButtonText();

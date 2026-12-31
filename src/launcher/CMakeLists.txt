@@ -7,7 +7,7 @@ SET(_TARGET_NAME opensimcorsa)
 SET(_IMGUI imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp
            imgui/imgui_widgets.cpp imgui/imgui_impl_sdl2.cpp imgui/imgui_impl_opengl2.cpp)
 
-SET(_SOURCES main.cpp config.cpp race.cpp pages.cpp settings.cpp process.cpp content.cpp ${_IMGUI})
+SET(_SOURCES main.cpp config.cpp race.cpp pages.cpp settings.cpp wheel.cpp process.cpp content.cpp ${_IMGUI})
 SET(_HEADERS launcher.h)
 
 IF(WIN32)

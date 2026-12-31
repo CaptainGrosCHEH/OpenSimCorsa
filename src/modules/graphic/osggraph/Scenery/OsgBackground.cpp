@@ -16,6 +16,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <osg/Depth>
 #include <osg/MatrixTransform>
 #include <osgDB/ReadFile>
 #include <osgDB/WriteFile>
@@ -74,6 +75,9 @@ void SDBackground::build(int X, int Y, int Z, const std::string& TrackPath)
 
     osg::ref_ptr<osg::StateSet> bgstate = _backgroundTransform->getOrCreateStateSet();
     bgstate->setRenderBinDetails(-1, "RenderBin");
+    // Behind everything else, whatever the distance
+    bgstate->setAttributeAndModes(new osg::Depth(osg::Depth::ALWAYS, 0.0, 1.0, false),
+                                  osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
     bgstate->setMode(GL_LIGHTING, osg::StateAttribute::ON);
     bgstate->setMode(GL_FOG, osg::StateAttribute::ON);
 

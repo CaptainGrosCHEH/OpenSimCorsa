@@ -351,7 +351,8 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
         v.studio->mic = !v.stereo || w.in.place == SynthInput::Outside ? 0 :
             w.in.place == SynthInput::Cabin ? 2 : 0;
         // Less automatic level: full throttle must be louder than coasting
-        v.studio->levelControl = 0.75;
+        v.studio->levelControl = 0.8;
+        v.studio->volume = 1.15;
     }
 
     float out[2 * Frames];
@@ -435,7 +436,9 @@ int SDLCALL EngineSynth::Private::run(void *data)
                 ALuint buffer = 0;
 
                 alSourceUnqueueBuffers(v.source, 1, &buffer);
-                if (alGetError() != AL_NO_ERROR)
+                // Not alGetError(): the other thread may have raised the error, and the
+                // buffer would be lost. Without buffers, the engine falls silent.
+                if (!buffer)
                     break;
                 v.available.push_back(buffer);
             }

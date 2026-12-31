@@ -3,6 +3,9 @@ name: Essai sur Windows
 # Essaie sur une vraie machine Windows le jeu compile, depose (jeu.tar.xz.aa, .ab) dans la branche
 # temporaire "essai-binaires". Captures et journaux : branche temporaire "essai-resultat".
 on:
+  push:
+    branches: [launcher]
+    paths: ['ci/essai_windows.py', '.github/workflows/essai-windows.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,7 +34,11 @@ jobs:
           pip install -q pyautogui pygetwindow pillow
       - name: Essai
         shell: bash
-        run: python ci/essai_windows.py "essai win/OpenSimCorsa" sortie 2>&1 | tee essai.txt; exit ${PIPESTATUS[0]}
+        # The sound of the game is recorded in a file.
+        run: |
+          printf '[general]\ndrivers = wave\n[wave]\nfile = %s\n' "$(cygpath -m "$PWD")/jeu.wav" > alsoft.ini
+          export ALSOFT_CONF="$(cygpath -w "$PWD/alsoft.ini")"
+          python ci/essai_windows.py "essai win/OpenSimCorsa" sortie 2>&1 | tee essai.txt; exit ${PIPESTATUS[0]}
       - name: Captures et journaux
         if: always()
         shell: bash

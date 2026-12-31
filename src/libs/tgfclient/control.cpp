@@ -27,6 +27,7 @@
 #include <cstdlib>
 #include <cstdio>
 #include <cstring>
+#include <vector>
 
 #include "tgfclient.h"
 #include "SDL_haptic.h"
@@ -177,17 +178,19 @@ GfctrlGetRefByName(const char *name)
 	    return &ref;
 	}
     }
+    // The mouse does not drive. Settings which still name it, like the default ones, get
+    // the arrows of the keyboard to steer, and nothing else.
     for (i = 0; i < gfmaxMouseButton; i++) {
 	if (strcmp(name, GfMouseBtn[i]) == 0) {
-	    ref.index = i;
-	    ref.type = GFCTRL_TYPE_MOUSE_BUT;
+	    ref.index = -1;
+	    ref.type = GFCTRL_TYPE_NOT_AFFECTED;
 	    return &ref;
 	}
     }
     for (i = 0; i < gfmaxMouseAxis; i++) {
 	if (strcmp(name, GfMouseAxis[i]) == 0) {
-	    ref.index = i;
-	    ref.type = GFCTRL_TYPE_MOUSE_AXIS;
+	    ref.index = i == 0 ? GFUIK_LEFT : i == 1 ? GFUIK_RIGHT : -1;
+	    ref.type = i < 2 ? GFCTRL_TYPE_KEYBOARD : GFCTRL_TYPE_NOT_AFFECTED;
 	    return &ref;
 	}
     }
@@ -303,6 +306,100 @@ gfctrlHapticOpen(int index)
     return haptic;
 }
 
+// The system may number the devices differently each time they are plugged in, or the
+// computer started. Settings only know them by number (AXIS0-1 is axis 0 of device 1): so
+// each device is given a number the first time it is seen, and keeps it.
+static const char *const JoySlotsFile = "config/joysticks.xml";
+
+static std::string
+gfctrlDeviceId(int device)
+{
+    const char *name = SDL_JoystickNameForIndex(device);
+    char id[256];
+
+    snprintf(id, sizeof(id), "%04x:%04x %s", SDL_JoystickGetDeviceVendor(device),
+             SDL_JoystickGetDeviceProduct(device), name ? name : "");
+
+    // This goes to an XML file
+    for (char *c = id; *c; c++)
+        if ((unsigned char)*c < 32 || strchr("<>&\"'", *c))
+            *c = ' ';
+
+    return id;
+}
+
+// Fill 'devices' with the device of each number, -1 if it is not connected.
+// Returns how many numbers are in use.
+static int
+gfctrlJoySlots(int nbDevices, int *devices)
+{
+    std::string known[GFCTRL_JOY_NUMBER];
+    std::vector<int> remaining;
+    char path[32];
+    bool changed = false;
+    int used = 0;
+
+    void *params = GfParmReadFileLocal(JoySlotsFile, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
+
+    for (int i = 0; i < GFCTRL_JOY_NUMBER; i++)
+    {
+        devices[i] = -1;
+        snprintf(path, sizeof(path), "Devices/%d", i + 1);
+        if (params)
+            known[i] = GfParmGetStr(params, path, "id", "");
+    }
+
+    // Same devices as before. Twins are told apart by their order only.
+    for (int d = 0; d < nbDevices; d++)
+    {
+        const std::string id = gfctrlDeviceId(d);
+        int slot = 0;
+
+        while (slot < GFCTRL_JOY_NUMBER && (devices[slot] >= 0 || known[slot] != id))
+            slot++;
+
+        if (slot < GFCTRL_JOY_NUMBER)
+            devices[slot] = d;
+        else
+            remaining.push_back(d);
+    }
+
+    // New ones: a number which was never used, else the one of an absent device
+    for (size_t k = 0; k < remaining.size(); k++)
+    {
+        int slot = 0;
+
+        while (slot < GFCTRL_JOY_NUMBER && !known[slot].empty())
+            slot++;
+
+        if (slot >= GFCTRL_JOY_NUMBER)
+            for (slot = 0; slot < GFCTRL_JOY_NUMBER && devices[slot] >= 0; slot++) {}
+
+        if (slot >= GFCTRL_JOY_NUMBER)
+            break;
+
+        devices[slot] = remaining[k];
+        known[slot] = gfctrlDeviceId(remaining[k]);
+        snprintf(path, sizeof(path), "Devices/%d", slot + 1);
+        if (params)
+            GfParmSetStr(params, path, "id", known[slot].c_str());
+        changed = true;
+    }
+
+    if (params)
+    {
+        if (changed)
+            GfParmWriteFile(NULL, params, "joysticks");
+        GfParmReleaseHandle(params);
+    }
+
+    for (int i = 0; i < GFCTRL_JOY_NUMBER; i++)
+        if (devices[i] >= 0)
+            used = i + 1;
+
+    return used;
+}
+
 // First time (lazy) initialization.
 void
 gfctrlJoyInit(void)
@@ -323,12 +420,18 @@ gfctrlJoyInit(void)
     // Ignore the joystick events, we will poll directly as it is faster
     SDL_JoystickEventState(SDL_IGNORE);
     gfctrlJoyPresent = SDL_NumJoysticks();
-    if (gfctrlJoyPresent > GFCTRL_JOY_NUMBER) gfctrlJoyPresent = GFCTRL_JOY_NUMBER;
+
+    int devices[GFCTRL_JOY_NUMBER];
+    gfctrlJoyPresent = gfctrlJoySlots(gfctrlJoyPresent, devices);
 
     GfLogInfo("%d Joysticks found\n", gfctrlJoyPresent);
     for (int index = 0; index < gfctrlJoyPresent; index++) {
+		// Known, but not connected
+		if (devices[index] < 0)
+			continue;
+
 		if (!Joysticks[index]) {
-			Joysticks[index] = SDL_JoystickOpen(index);
+			Joysticks[index] = SDL_JoystickOpen(devices[index]);
 		}
 
         // Don't configure the joystick if it doesn't work
@@ -833,17 +936,24 @@ gfctrlJoyShutdown(void)
       for (int index = 0; index < gfctrlJoyPresent; index++)
       {
 			ffbStreams[index].active = false;
-			SDL_JoystickClose(Joysticks[index]);
-			Joysticks[index] = NULL;
 
-            if (Haptics[index])
-            {
+			// Before the joystick it belongs to
+			if (Haptics[index])
+			{
+				if (id[index] >= 0)
+					SDL_HapticDestroyEffect(Haptics[index], id[index]);
 				SDL_HapticClose(Haptics[index]);
 				Haptics[index] = NULL;
 			}
+			id[index] = -1;
+
+			if (Joysticks[index])
+				SDL_JoystickClose(Joysticks[index]);
+			Joysticks[index] = NULL;
 		}
 
       gfctrlJoyPresent = GFCTRL_JOY_UNTESTED;
+      SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_HAPTIC);
    }
 }
 

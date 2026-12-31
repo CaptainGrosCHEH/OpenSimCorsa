@@ -33,6 +33,7 @@ class OpenalSoundInterface;
 
 class OpenalSound : public Sound {
 protected:
+	bool hasSource(); ///< is the source ours for now?
 	ALuint buffer = 0; ///< buffer id
 	ALuint source = 0; ///< source id
 	ALfloat source_position[3] = { 0.0f, 0.0f, 0.0f }; ///< source position

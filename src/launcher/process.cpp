@@ -9,6 +9,7 @@
 #include <shellapi.h>
 #else
 #include <cerrno>
+#include <fcntl.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -19,6 +20,7 @@
 #include "launcher.h"
 
 static int exitCode = 0;
+static const char *const Journal = "journal.txt"; ///< in the user folder
 
 #ifdef _WIN32
 static HANDLE process = NULL;
@@ -40,7 +42,20 @@ bool gameStart(const std::vector<std::string> &args)
     std::vector<char> line(cmd.begin(), cmd.end());
     line.push_back('\0');
 
-    if (!CreateProcessA(exe.c_str(), &line[0], NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi))
+    // No console window : what the game says goes to a file, to look into problems.
+    SECURITY_ATTRIBUTES inherit = { sizeof(inherit), NULL, TRUE };
+    HANDLE log = CreateFileA((std::string(GfLocalDir()) + Journal).c_str(), GENERIC_WRITE, FILE_SHARE_READ,
+                             &inherit, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (log != INVALID_HANDLE_VALUE)
+    {
+        si.dwFlags = STARTF_USESTDHANDLES;
+        si.hStdOutput = si.hStdError = log;
+    }
+
+    const BOOL ok = CreateProcessA(exe.c_str(), &line[0], NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, NULL, &si, &pi);
+    if (log != INVALID_HANDLE_VALUE)
+        CloseHandle(log);
+    if (!ok)
     {
         GfLogError("Launcher : could not start %s (error %lu)\n", exe.c_str(), GetLastError());
         return false;
@@ -75,7 +90,7 @@ void openFolder(const std::string &path)
 #else
 static pid_t process = 0;
 
-static pid_t spawn(const std::string &exe, const std::vector<std::string> &args)
+static pid_t spawn(const std::string &exe, const std::vector<std::string> &args, const std::string &log = "")
 {
     std::vector<char *> argv;
     argv.push_back(const_cast<char *>(exe.c_str()));
@@ -86,6 +101,12 @@ static pid_t spawn(const std::string &exe, const std::vector<std::string> &args)
     const pid_t pid = fork();
     if (!pid)
     {
+        const int f = log.empty() ? -1 : open(log.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (f >= 0)
+        {
+            dup2(f, 1);
+            dup2(f, 2);
+        }
         execvp(exe.c_str(), &argv[0]);
         _exit(127);
     }
@@ -101,7 +122,7 @@ bool gameStart(const std::vector<std::string> &args)
         GfLogError("Launcher : %s not found\n", exe.c_str());
         return false;
     }
-    process = spawn(exe, args);
+    process = spawn(exe, args, std::string(GfLocalDir()) + Journal);
     return process > 0;
 }
 
@@ -133,6 +154,7 @@ int gameExitCode() { return exitCode; }
 static void start(const std::vector<std::string> &args)
 {
     Cfg::save();
+    wheelClose();
     if (!gameStart(args))
     {
         notice = "Le jeu n'a pas pu démarrer : le fichier speed-dreams-2 est introuvable ou bloqué.";

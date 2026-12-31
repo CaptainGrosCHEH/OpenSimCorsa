@@ -188,10 +188,8 @@ void pageControls()
     importSettings();
 
     part("VOLANT ET PÉDALES");
-    ImGui::TextWrapped("L'assignation des axes et des touches, le calibrage et l'inversion des pédales se font "
-                       "dans le jeu : Options, Joueurs, Contrôles.");
-    if (ImGui::Button("Ouvrir les menus du jeu"))
-        launchMenus();
+    wheelSection();
+    ImGui::Dummy(ImVec2(0, 4 * ui));
     DRAW(steer);
 
     part("CONDUITE");

@@ -29,6 +29,9 @@
 #include <osg/BlendFunc>
 #include <osg/Material>
 #include <osg/Depth>
+#include <osg/Geode>
+#include <osg/Texture>
+#include <osgDB/FileNameUtils>
 #include <osg/Camera>
 #include <osgDB/ReadFile>
 #include <osgDB/WriteFile>
@@ -54,6 +57,48 @@ namespace osggraph {
 class SDRender;
 
 bool SDCar::showSteeringWheel = true;
+
+namespace {
+
+/// Remove what is painted with the texture of the driver.
+class HideArms : public osg::NodeVisitor
+{
+public:
+    HideArms() : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN) {}
+
+    virtual void apply(osg::Node &node)
+    {
+        if (isDriver(node.getStateSet()))
+            node.setNodeMask(0);
+        else
+            traverse(node);
+    }
+
+    virtual void apply(osg::Geode &geode)
+    {
+        if (isDriver(geode.getStateSet()))
+        {
+            geode.setNodeMask(0);
+            return;
+        }
+
+        for (unsigned int i = geode.getNumDrawables(); i-- > 0; )
+            if (isDriver(geode.getDrawable(i)->getStateSet()))
+                geode.removeDrawables(i);
+    }
+
+private:
+    static bool isDriver(const osg::StateSet *set)
+    {
+        const osg::Texture *texture = !set ? NULL : dynamic_cast<const osg::Texture *>
+            (set->getTextureAttribute(0, osg::StateAttribute::TEXTURE));
+        const osg::Image *image = texture ? texture->getImage(0) : NULL;
+
+        return image && osgDB::getSimpleFileName(image->getFileName()).compare(0, 6, "driver") == 0;
+    }
+};
+
+} // namespace
 
 SDCar::SDCar(void) :
     carTransform(NULL),
@@ -541,6 +586,11 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
                     GfLogError("Failed to load: %s\n", buf);
                     steerEntityHi = new osg::Node;
                 }
+                // The arms of the driver are drawn with the wheel and would turn with it as
+                // a single block, right in front of the eyes.
+                HideArms hide;
+                steerEntityHi->accept(hide);
+
                 this->nSteer = 2;
 
                 steerbranch = new osg::Group;

@@ -490,7 +490,7 @@ void OpenalSoundInterface::updateSynth(CarSoundData** car_sound_data, int n_cars
 
 		in = data->synth;
 		in.pitch = car_src[id].f;
-		in.gain = 0.75f; // leaves room for the tyres and the other cars
+		in.gain = 0.9f; // leaves room for the tyres and the other cars
 
 		if (in.on && data->cameraDistance < 250.0f) {
 			// Favour those already heard, not to swap them all the time

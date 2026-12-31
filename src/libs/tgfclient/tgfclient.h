@@ -782,6 +782,7 @@ TGFCLIENT_API void GfctrlJoySetAxis(int joy, int axis, float value);
 TGFCLIENT_API void GfctrlJoySetButton(int joy, int button, int value);
 TGFCLIENT_API std::string & GfctrlJoyName(int joy);
 TGFCLIENT_API int GfctrlJoyNumber(void);
+TGFCLIENT_API void gfctrlJoyShutdown(void);
 
 /** Mouse information structure */
 typedef struct

@@ -428,7 +428,6 @@ extern void gfuiInitScrollList(void);
 extern void gfctrlJoyInit(void);
 
 extern void gfuiShutdown(void);
-extern void gfctrlJoyShutdown(void);
 
 extern void gfuiReleaseObject(tGfuiObject *curObject);
 

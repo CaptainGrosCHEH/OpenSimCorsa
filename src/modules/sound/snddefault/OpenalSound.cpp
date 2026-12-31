@@ -168,7 +168,8 @@ OpenalSound::OpenalSound(const char* filename, OpenalSoundInterface* sitf,
 
 OpenalSound::~OpenalSound()
 {
-	if (alIsSource(source)) {
+	// The others belong to the pool
+	if (static_pool && source && alIsSource(source)) {
 		alSourceStop (source);
 		alDeleteSources(1, &source);
 	}
@@ -285,11 +286,26 @@ void OpenalSound::stop()
 	}
 }
 
+bool OpenalSound::hasSource()
+{
+	if (static_pool) {
+		return is_enabled && source;
+	}
+	return itf->getSourcePool() && itf->getSourcePool()->isSourceActive(this, &poolindex);
+}
+
 void OpenalSound::resume()
 {
 	if (paused) {
 		paused = false;
-		alSourcePlay (source);
+		// Only what was being heard, on a source which is still ours
+		ALint state = 0;
+		if (hasSource()) {
+			alGetSourcei(source, AL_SOURCE_STATE, &state);
+		}
+		if (state == AL_PAUSED) {
+			alSourcePlay (source);
+		}
 	}
 }
 
@@ -298,7 +314,9 @@ void OpenalSound::pause()
 {
 	if (!paused) {
 		paused = true;
-		alSourcePause (source);
+		if (hasSource()) {
+			alSourcePause (source);
+		}
 	}
 }
 

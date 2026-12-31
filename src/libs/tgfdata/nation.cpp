@@ -21,6 +21,8 @@ std::string NationPath(const char *nation, const char *dir)
     std::string uk = "uk";
     if (nationname == uk){
         nationname = "gb";
+    } else if (nationname == "cro") {
+        nationname = "hr";
     }
     return "data/img/flags/" + std::string(dir) + '/' + nationname + ".png";
 }

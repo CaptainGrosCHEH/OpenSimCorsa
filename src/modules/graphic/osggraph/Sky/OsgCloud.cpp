@@ -31,6 +31,7 @@
 #include <osg/Texture2D>
 #include <osg/TexMat>
 #include <osg/Fog>
+#include <osg/Depth>
 #include <osgDB/ReadFile>
 #include <osgDB/WriteFile>
 
@@ -94,8 +95,9 @@ SDMakeState(const std::string &path, const char* colorTexture, const char* norma
 
     stateSet->setAttributeAndModes(StandardBlendFunc.get());
     stateSet->setMode(GL_FOG, osg::StateAttribute::OFF);
-    stateSet->setMode(GL_DEPTH_TEST, osg::StateAttribute::ON);
-    stateSet->setMode(GL_LIGHTING, osg::StateAttribute::ON);
+    stateSet->setMode(GL_DEPTH_TEST, osg::StateAttribute::OFF);
+    // Their colour already is the one of the light of the moment
+    stateSet->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
     stateSet->setMode(GL_LIGHT0, osg::StateAttribute::OFF);
 
     return stateSet;
@@ -131,7 +133,11 @@ SDCloudLayer::SDCloudLayer( const string &tex_path ) :
 
     osg::ref_ptr<osg::StateSet> rootSet = new osg::StateSet;
     rootSet = layer_root->getOrCreateStateSet();
-    rootSet->setRenderBinDetails( 9, "DepthSortedBin");
+    // Part of the sky: after the dome and the sun, before the hills on the horizon.
+    // Sorting it by depth at such distances left the choice to the rounding errors
+    // of the graphics card, and the clouds were cut above the horizon.
+    rootSet->setRenderBinDetails( -4, "RenderBin");
+    rootSet->setAttributeAndModes(new osg::Depth(osg::Depth::ALWAYS, 0.0, 1.0, false));
     rootSet->setTextureAttribute(0, new osg::TexMat);
     rootSet->setMode(GL_CULL_FACE, osg::StateAttribute::ON);
     // Combiner for fog color and cloud alpha

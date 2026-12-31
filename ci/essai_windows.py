@@ -1,8 +1,11 @@
 """Try the Windows package on a real Windows : launcher, race from the launcher, way back, import.
 Usage : essai_windows.py <folder of the game> <folder for the screenshots>"""
+import array
 import ctypes
+import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -28,6 +31,24 @@ def check(ok, what):
     print(('OK    ' if ok else 'ECHEC ') + what, flush=True)
     if not ok:
         errors.append(what)
+
+
+def key(vk, scan, extended=0):
+    # With the scan code of a real keyboard : SDL needs it, and pyautogui does not give it.
+    ctypes.windll.user32.keybd_event(vk, scan, extended, 0)
+    time.sleep(0.4)
+    ctypes.windll.user32.keybd_event(vk, scan, extended | 2, 0)
+    time.sleep(0.6)
+
+
+def loudness(wav):
+    """Level of each second of a 32-bit float stereo recording, in dB."""
+    data = open(wav, 'rb').read()
+    data = data[data.find(b'data') + 8:]
+    a = array.array('f', data[:len(data) // 4 * 4])
+    n = 2 * 48000
+    return [round(10 * math.log10(sum(x * x for x in a[i:i + n:7]) / (n / 7) + 1e-12))
+            for i in range(0, len(a) - n, n)]
 
 
 def text(args, seconds=600):
@@ -69,18 +90,30 @@ if w:
     w = w[0]
     print('Fenetre :', w.left, w.top, w.width, w.height, 'ecran', pyautogui.size(), flush=True)
     w.activate()
+    pyautogui.click(w.left + 80, w.top + 366)
+    time.sleep(3)
+    shot('1-pilotage')
     # Big button at the bottom right.
     pyautogui.click(w.left + w.width - 110, w.top + w.height - 45)
     time.sleep(60)
     shot('2-course')
     check(running('speed-dreams-2.exe'), 'PILOTER lance le jeu')
     print('Au premier plan :', pyautogui.getActiveWindowTitle(), flush=True)
-    # With the scan code of a real keyboard : SDL needs it, and pyautogui does not give it.
-    ctypes.windll.user32.keybd_event(0x0D, 0x1C, 0, 0)
-    time.sleep(0.5)
-    ctypes.windll.user32.keybd_event(0x0D, 0x1C, 2, 0)
+    key(0x0D, 0x1C)
     time.sleep(15)
     shot('3-course-lancee')
+    # Leave by the menu, as a player does
+    key(0x1B, 0x01)
+    time.sleep(4)
+    for _ in range(5):
+        key(0x28, 0x50, 1)
+    shot('3-menu')
+    key(0x0D, 0x1C)
+    time.sleep(3)
+    shot('3-quitter')
+    key(0x0D, 0x1C)
+    time.sleep(15)
+    check(not running('speed-dreams-2.exe'), 'le jeu se ferme')
     subprocess.run(['taskkill', '/im', 'speed-dreams-2.exe', '/f'])
     time.sleep(6)
     shot('4-retour')
@@ -88,6 +121,12 @@ if w:
 else:
     check(False, 'fenetre du launcher')
 subprocess.run(['taskkill', '/im', 'opensimcorsa.exe', '/f'])
+if docs and os.path.exists(os.path.join(docs[0], 'journal.txt')):
+    shutil.copy(os.path.join(docs[0], 'journal.txt'), out)
+if os.path.exists('jeu.wav'):
+    levels = loudness('jeu.wav')
+    print('Niveau du son :', levels, flush=True)
+    check(max(levels[-15:] or [-99]) > -35, 'on entend la voiture')
 
 try:
     # The opponents alone (nobody can drive without a window), in the race prepared by the launcher.
