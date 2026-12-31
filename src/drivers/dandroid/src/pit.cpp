@@ -261,7 +261,7 @@ void Pit::update(double fromstart)
     mFromStart = fromstart;
     if (mypit != NULL)
     {
-        int remainingLaps = car->_remainingLaps - car->_lapsBehindLeader;
+        int remainingLaps = car->_lapsLeft - car->_lapsBehindLeader;
 
         if (isBetween(mFromStart))
         {
@@ -345,7 +345,7 @@ void Pit::update(double fromstart)
                 setPitstop(true);
             }
 
-            if(tyreTreadDepth() < 15.0)
+            if(tyreTreadDepth() < 15.0 || RtWantsTyres(car))
                 setPitstop(true);
 
             if (pitForPenalty())
@@ -359,7 +359,7 @@ void Pit::update(double fromstart)
 // Computes the amount of fuel
 double Pit::getFuel()
 {
-    double laps = car->_remainingLaps + (track->length - mFromStart) / track->length;
+    double laps = car->_lapsLeft + (track->length - mFromStart) / track->length;
     double fueltoend = (laps - car->_lapsBehindLeader) * avgfuelperlap;
     int pitstops = int(floor(fueltoend / car->_tank));
     double stintfuel = fueltoend / (pitstops + 1) + 2.0;
@@ -378,7 +378,7 @@ double Pit::getFuel()
 // Computes how much damage to repair
 int Pit::getRepair()
 {
-    if ((car->_remainingLaps - car->_lapsBehindLeader) * track->length < MAX_DAMAGE_DIST)
+    if ((car->_lapsLeft - car->_lapsBehindLeader) * track->length < MAX_DAMAGE_DIST)
     {
         return (int)(0.5 * car->_dammage);
     }
@@ -499,7 +499,7 @@ void Pit::pitCommand()
         lastpitfuel = getFuel();
         car->_pitFuel = (tdble) lastpitfuel;
 
-        if ((HASTYC && car->_pitFuel && ((avgwearperlap - 100) * car->_remainingLaps) > tyreTreadDepth()) || tyreTreadDepth() < 15.0)
+        if ((HASTYC && car->_pitFuel && ((avgwearperlap - 100) * car->_lapsLeft) > tyreTreadDepth()) || tyreTreadDepth() < 15.0)
         {
             car->pitcmd.tireChange	= tCarPitCmd::ALL;
 

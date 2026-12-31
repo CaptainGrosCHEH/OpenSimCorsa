@@ -1242,7 +1242,7 @@ double CarParams::slipRear() const
 
 double CarParams::filterTCLSideSlip(double accel) const
 {
-    if (mCar->_remainingLaps < 5 && mWheels.wear() < 0.8)
+    if (mCar->_lapsLeft < 5 && mWheels.wear() < 0.8)
     {
         double slipQualy = MAX(mSideSlipTCL, mSideSlipTCLQualy);
 

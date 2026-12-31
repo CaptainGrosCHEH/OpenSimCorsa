@@ -122,7 +122,7 @@ void Driver::InitTrack(tTrack* track, void* carHandle, void** carParmHandle,
     mDataDir = mData;
 
     if (GfDirExists((mData + "qualif/").c_str())
-        && (situation->raceInfo.type == RM_TYPE_QUALIF || situation->_totLaps == 3))
+        && (situation->raceInfo.type == RM_TYPE_QUALIF || situation->_lapsPlanned == 3))
         mDataDir = mData+"qualif/";
     else if (GfDirExists((mData + "race/").c_str()))
         mDataDir = mData+"race/";
@@ -185,7 +185,7 @@ void Driver::InitTrack(tTrack* track, void* carHandle, void** carParmHandle,
         GfParmReleaseHandle(skillHandle);
     }
 
-    SkillGlobal = MAX(0.5, 1.0 - 0.5 * SkillGlobal / 10.0);
+    SkillGlobal = RtDriverPace(mDriverName, INDEX);
 
     LogAXIOM.debug(" # Global Skill: %.3f\n", SkillGlobal);
 
@@ -247,9 +247,9 @@ void Driver::InitTrack(tTrack* track, void* carHandle, void** carParmHandle,
     // Init my track
     mTrack.init(track, mSegLen);
 
-    int laps = situation->_totLaps;
+    int laps = situation->_lapsPlanned;
     GfLogInfo("# AXIOM total laps = %i\n", laps);
-    double distance = 1.05 * situation->_totLaps * mTrack.length();
+    double distance = 1.05 * situation->_lapsPlanned * mTrack.length();
     mCar.readPrivateSection(param, qualif, mRain);
     mCar.readVarSpecs(param);
     mCar.readConstSpecs(carHandle);
@@ -259,18 +259,18 @@ void Driver::InitTrack(tTrack* track, void* carHandle, void** carParmHandle,
     double startfuel = 0.0;
     mFuelPerLap = mCar.calcFuel2(1.03 * mTrack.length());
 
-    if (situation->_totLaps == 3)
+    if (situation->_lapsPlanned == 3)
         startfuel = mCar.calcFuel2(distance);
     else
         startfuel = mCar.calcFuel(distance);
 
     double initFuel = param.getNum("private", "max fuel");
 
-    if(situation->_totLaps <= 2.0)
+    if(situation->_lapsPlanned <= 2.0)
         initFuel = mCar.Fuel330KM();
-    else if(situation->_totLaps == 5.0)
+    else if(situation->_lapsPlanned == 5.0)
         initFuel = mCar.Fuel5Laps();
-    else if (situation->_totLaps == 10.0)
+    else if (situation->_lapsPlanned == 10.0)
         initFuel = mCar.Fuel10Laps();
     else if (distance < 90000.00 )
         initFuel = mCar.Fuel80KM();
@@ -1752,7 +1752,7 @@ void Driver::calcMaxspeed()
     }
     }
 
-    mMaxspeed *= SkillGlobal;
+    mMaxspeed *= SkillGlobal * RtWeatherPace(mCar.car());
 }
 
 double Driver::getSteerAngle(double steerlock)

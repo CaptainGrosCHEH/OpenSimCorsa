@@ -276,6 +276,13 @@ SimReConfig(tCarElt *carElt)
     carElt->setup.reqRepair.desired_value = 0.0;
     carElt->_airtemp = Tair;
 
+    // Robots do not all think of the weather: give them the right tyres.
+    if (carElt->_driverType != RM_DRV_HUMAN && carElt->_tyreAdvice > 0)
+    {
+        carElt->pitcmd.tireChange = tCarPitCmd::ALL;
+        carElt->pitcmd.tiresetChange = (tCarPitCmd::TireSetChange)carElt->_tyreAdvice;
+    }
+
     if (carElt->pitcmd.tireChange == tCarPitCmd::ALL)
     {
         for(i=0; i<4; i++)
@@ -573,6 +580,7 @@ SimUpdate(tSituation *s, double deltaTime)
 
     SimAtmosphereUpdate(s);
     SimSurfaceUpdate(deltaTime);
+    SimSurfaceAdvise(s);
 
     for (ncar = 0; ncar < s->_ncars; ncar++)
     {

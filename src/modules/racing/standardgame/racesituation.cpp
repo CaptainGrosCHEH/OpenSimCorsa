@@ -44,6 +44,7 @@
 
 #include "racecars.h"
 #include "racesituation.h"
+#include "raceweather.h"
 
 #include "raceresults.h"
 #include "racemessage.h"
@@ -278,6 +279,8 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
         }
     } else
         s->accelTime = s->currentTime;
+
+    ReWeatherUpdate();
 
     GfProfStartProfile("rbDrive*");
     GfSchedBeginEvent("raceupdate", "robots");

@@ -15,6 +15,7 @@
 #define _SURFACE_H_
 
 #include <track.h>
+#include <raceman.h>
 
 // Tyre compounds, as numbered in the car setup.
 enum
@@ -49,6 +50,9 @@ void SimSurfaceInit(tTrack *track);
 
 // Rain and drying.
 void SimSurfaceUpdate(double dt);
+
+// Tell the drivers what the weather changes for them.
+void SimSurfaceAdvise(tSituation *s);
 
 // ownDry: whether the mu of the tyre is already the one of its compound.
 tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry);

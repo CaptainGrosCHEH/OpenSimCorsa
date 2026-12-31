@@ -2437,9 +2437,7 @@ static void SetFuelAtRaceStart(tTrack* track, void *carHandle, void **carParmHan
         const tdble fuel_cons_factor =
             GfParmGetNum(carHandle, SECT_ENGINE, PRM_FUELCONS, NULL, 1.0f);
         tdble fuel_per_lap = track->length * MaxFuelPerMeter * fuel_cons_factor;
-        tdble fuel_for_race = fuel_per_lap * (s->_totLaps + 1.0f);// + FuelReserve;
-        // aimed at timed sessions:
-        fuel_for_race +=  fuel_per_lap / 60.0 * MAX(s->_totTime, 0);
+        tdble fuel_for_race = fuel_per_lap * (s->_lapsPlanned + 1.0f);// + FuelReserve;
         // divide qty by planned pitstops:
         fuel_for_race /= (1.0 + ((tdble)HCtx[idx]->nbPitStopProg));
         // add some reserve:

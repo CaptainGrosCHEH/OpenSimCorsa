@@ -46,6 +46,7 @@
 #include "teammanager.h"
 
 #include "racemain.h"
+#include "raceweather.h"
 
 // Initialise state
 bool NoCleanupNeeded = true;
@@ -117,7 +118,7 @@ void ReRaceAbandon()
     }
 
     // Return to race configuration step
-    ReStateApply(RE_STATE_CONFIG);
+    ReStateApply(ReStateAfterRace());
 }
 
 void ReRaceAbort()
@@ -148,7 +149,7 @@ void ReRaceAbort()
     NoCleanupNeeded = true;
 
     // Return to race configuration step
-    ReStateApply(RE_STATE_CONFIG);
+    ReStateApply(ReStateAfterRace());
 }
 
 void ReRaceSkipSession()
@@ -521,6 +522,12 @@ RePreRace(void)
         ReInfo->s->_totLaps = 0;
     }
 
+    // What the drivers may count on, for their fuel and their tyres.
+    ReInfo->s->_lapTime = ReInfo->track->length / 38.0;
+    ReInfo->s->_lapsPlanned = ReInfo->s->_totLaps;
+    if (ReInfo->s->_totTime > 0)
+        ReInfo->s->_lapsPlanned += (int)ceil(ReInfo->s->_totTime / ReInfo->s->_lapTime);
+
     GfLogInfo("Race length : time=%.0fs, laps=%d (extra=%d)\n",
               ReInfo->s->_totTime, ReInfo->s->_totLaps, ReInfo->s->_extraLaps);
 
@@ -811,6 +818,9 @@ ReRaceRealStart(void)
     {
         ReInfo->_displayMode &= ~RM_DISP_MODE_SIMU_SIMU;
     }
+
+    // What the weather is going to be
+    ReWeatherInit();
 
     // Initialize & place cars
     // Note: if SimuSimu display mode, robot->rbNewTrack isn't called. This is a lot faster.

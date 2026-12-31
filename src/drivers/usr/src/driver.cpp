@@ -211,7 +211,7 @@ void Driver::InitTrack(tTrack* Track, void* carHandle, void** carParmHandle, tSi
     if (mPitTest > 0)
         distance = mTrack.length() * 2 + 0.3;
     else
-        distance = 1.05 * situation->_totLaps * mTrack.length();
+        distance = 1.05 * situation->_lapsPlanned * mTrack.length();
 
     LogUSR.info("distance fuel = %.3f\n", distance);
 
@@ -230,7 +230,7 @@ void Driver::InitTrack(tTrack* Track, void* carHandle, void** carParmHandle, tSi
     {
         tdble temp = track->local.airtemperature;
 
-        if (temp < 15.0 && situation->_totLaps * (double)track->length < 57800.0)
+        if (temp < 15.0 && situation->_lapsPlanned * (double)track->length < 57800.0)
         {
             if (handle)
                 GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 1);
@@ -238,7 +238,7 @@ void Driver::InitTrack(tTrack* Track, void* carHandle, void** carParmHandle, tSi
             mCar.setTireMu(1);
             LogUSR.info("STRATEGY 15C SPRINT: Compounds choice SOFT !!!\n");
         }
-        else if (temp < 15.0 && situation->_totLaps * (double)track->length < 171000.0)
+        else if (temp < 15.0 && situation->_lapsPlanned * (double)track->length < 171000.0)
         {
             if (handle)
                 GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 2);
@@ -252,37 +252,37 @@ void Driver::InitTrack(tTrack* Track, void* carHandle, void** carParmHandle, tSi
             mCar.setTireMu(2);
             LogUSR.info("STRATEGY 15C LONG: Compounds choice MEDIUM !!!\n");
         }
-        else if (temp < 25.0 && situation->_totLaps * (double)track->length < 25000.0)
+        else if (temp < 25.0 && situation->_lapsPlanned * (double)track->length < 25000.0)
         {
             GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 1);
             mCar.setTireMu(1);
             LogUSR.info("STRATEGY 25C HOTLAP: Compounds choice SOFT !!!\n");
         }
-        else if (temp < 25.0 && situation->_totLaps * (double)track->length < 57800.0)
+        else if (temp < 25.0 && situation->_lapsPlanned * (double)track->length < 57800.0)
         {
             GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 2);
             mCar.setTireMu(2);
             LogUSR.info("STRATEGY 25C SPRINT: Compounds choice MEDIUM !!!\n");
         }
-        else if (temp < 25.0 && situation->_totLaps * (double)track->length < 171000.0)
+        else if (temp < 25.0 && situation->_lapsPlanned * (double)track->length < 171000.0)
         {
             GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 2);
             mCar.setTireMu(2);
             LogUSR.info("STRATEGY 25C GP: Compounds choice MEDIUM !!!\n");
         }
-        else if (temp >= 25.0 && situation->_totLaps * (double)track->length < 25000.0)
+        else if (temp >= 25.0 && situation->_lapsPlanned * (double)track->length < 25000.0)
         {
             GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 2);
             mCar.setTireMu(2);
             LogUSR.info("STRATEGY HOT HOTLAP: Compounds choice MEDIUM !!!\n");
         }
-        else if (temp >= 25.0 && situation->_totLaps * (double)track->length < 57800.0)
+        else if (temp >= 25.0 && situation->_lapsPlanned * (double)track->length < 57800.0)
         {
             GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 2);
             mCar.setTireMu(2);
             LogUSR.info("STRATEGY HOT SPRINT: Compounds choice MEDIUM !!!\n");
         }
-        else if (temp >= 25.0 && situation->_totLaps * (double)track->length < 171000.0)
+        else if (temp >= 25.0 && situation->_lapsPlanned * (double)track->length < 171000.0)
         {
             GfParmSetNum(handle, SECT_TIRESET, PRM_COMPOUNDS_SET, nullptr, 3);
             mCar.setTireMu(3);
@@ -332,7 +332,7 @@ void Driver::InitTrack(tTrack* Track, void* carHandle, void** carParmHandle, tSi
         GfParmReleaseHandle(skillHandle);
     }
 
-    SkillGlobal = MAX(0.7, 1.0 - 0.5 * SkillGlobal / 10.0);
+    SkillGlobal = RtDriverPace(mDriverName, INDEX);
 
     LogUSR.info(" # Global Skill: %.3f\n", SkillGlobal);
 
@@ -1743,7 +1743,7 @@ void Driver::calcMaxspeed()
     }
     }
 
-    mMaxspeed *= SkillGlobal;
+    mMaxspeed *= SkillGlobal * RtWeatherPace(mCar.car());
 }
 
 double Driver::getSteerAngle(double steerlock)

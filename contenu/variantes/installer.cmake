@@ -1,0 +1,35 @@
+# Run at install time : a variant of a car is a folder with only what differs from its base.
+#   <id>/base.txt : id of the base car
+# The files of the base car are copied under the name of the variant, then those of the variant.
+FILE(GLOB _VARIANTS RELATIVE ${VARIANTS_DIR} ${VARIANTS_DIR}/*)
+FOREACH(_ID ${_VARIANTS})
+	IF(EXISTS ${VARIANTS_DIR}/${_ID}/base.txt)
+		FILE(STRINGS ${VARIANTS_DIR}/${_ID}/base.txt _BASE LIMIT_COUNT 1)
+		SET(_FROM ${MODELS_DIR}/${_BASE})
+		SET(_TO ${MODELS_DIR}/${_ID})
+		MESSAGE(STATUS "Variant : ${_TO} from ${_BASE}")
+		FILE(REMOVE_RECURSE ${_TO})
+		FILE(MAKE_DIRECTORY ${_TO})
+		FILE(GLOB _FILES RELATIVE ${_FROM} ${_FROM}/*)
+		FOREACH(_FILE ${_FILES})
+			STRING(REPLACE "${_BASE}" "${_ID}" _NEW "${_FILE}")
+			IF(_FILE MATCHES "-src\\.ac$|\\.bz2$|\\.xcf$"
+			   OR (_FILE MATCHES "^${_BASE}-[a-z]+(-preview)?\\.(png|jpg)$"
+			       AND NOT _FILE MATCHES "^${_BASE}-(int|rpm|speed|preview)\\.(png|jpg)$"))
+				# Sources, and liveries of the base car : not for the variant.
+			ELSEIF(_FILE MATCHES "\\.acc?$")
+				FILE(READ ${_FROM}/${_FILE} _TEXT)
+				STRING(REPLACE "${_BASE}" "${_ID}" _TEXT "${_TEXT}")
+				FILE(WRITE ${_TO}/${_NEW} "${_TEXT}")
+			ELSE()
+				CONFIGURE_FILE(${_FROM}/${_FILE} ${_TO}/${_NEW} COPYONLY)
+			ENDIF()
+		ENDFOREACH()
+		FILE(GLOB _FILES RELATIVE ${VARIANTS_DIR}/${_ID} ${VARIANTS_DIR}/${_ID}/*)
+		FOREACH(_FILE ${_FILES})
+			IF(NOT _FILE STREQUAL "base.txt")
+				CONFIGURE_FILE(${VARIANTS_DIR}/${_ID}/${_FILE} ${_TO}/${_FILE} COPYONLY)
+			ENDIF()
+		ENDFOREACH()
+	ENDIF()
+ENDFOREACH()

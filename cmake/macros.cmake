@@ -27,11 +27,11 @@ ENDIF(NOT _ALREADY_DONE)
 
 # Determine the default value of the user settings folder.
 IF(WIN32)
-  SET(SD_LOCALDIR "~/speed-dreams-2.settings" CACHE STRING "Where the user settings files should go")
+  SET(SD_LOCALDIR "~/OpenSimCorsa.settings" CACHE STRING "Where the user settings files should go")
 ELSEIF(HAIKU)
   SET(SD_LOCALDIR "~/config/settings/speed-dreams" CACHE STRING "Where the user settings files should go")
 ELSE(WIN32) #UNIX
-  SET(SD_LOCALDIR "~/.speed-dreams-2" CACHE STRING "Where the user settings files should go")
+  SET(SD_LOCALDIR "~/.opensimcorsa" CACHE STRING "Where the user settings files should go")
 ENDIF(WIN32)
 
 # Determine the default value of the tools executable file prefix.

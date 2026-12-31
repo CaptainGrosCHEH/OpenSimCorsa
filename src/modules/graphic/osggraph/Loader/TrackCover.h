@@ -15,6 +15,7 @@
 #define _TRACKCOVER_H_
 
 #include <string>
+#include <vector>
 #include <osg/Image>
 #include <track.h>
 
@@ -31,9 +32,28 @@ public:
     // Repaint an image if its name is the one of a ground or a tree.
     static void apply(osg::Image *image, const std::string &fileName);
 
+    // Follow the wetness of the ground. To be called at each frame.
+    static void update(float wetness);
+
 private:
     static int state;
     static float wetness;
+
+    // An image of the ground, with its colours when dry
+    struct Ground
+    {
+        osg::ref_ptr<osg::Image> image;
+        std::vector<unsigned char> dry;
+        int channels;
+        bool road;
+    };
+
+    static void paint(const Ground &ground, float wetness);
+
+    static std::vector<Ground> grounds;
+    static size_t toPaint;
+    static float painted;
+    static double lastPaint;
 };
 
 #endif // _TRACKCOVER_H_

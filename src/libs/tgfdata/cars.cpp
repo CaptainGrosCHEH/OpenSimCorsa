@@ -107,6 +107,10 @@ void GfCars::list(const std::string &path)
 		// Open the XML file of the car.
 		const char* pszCarId = pFolder->name;
 
+		// The user folder comes first: a car installed there replaces ours.
+		if (_pPrivate->mapCarsById.count(pszCarId))
+			continue;
+
 		std::ostringstream ossCarFileName;
 		ossCarFileName << path << '/' << pszCarId << '/' << pszCarId << PARAMEXT;
 		void* hparmCar = GfParmReadFile(ossCarFileName.str(), GFPARM_RMODE_STD);
@@ -126,7 +130,7 @@ void GfCars::list(const std::string &path)
 			// Little optimization : don't load category file if same as the previous car's.
 			std::ostringstream ossCatFileName;
 			ossCatFileName << "cars/categories/" << strCatId << PARAMEXT;
-			void* hparmCat = GfParmReadFile(ossCatFileName.str(), GFPARM_RMODE_STD);
+			void* hparmCat = GfParmReadFileBoth(ossCatFileName.str(), GFPARM_RMODE_STD);
 			if (!hparmCat)
 			{
 				GfLogError("Ignoring car %s (category file %s not %s)\n",

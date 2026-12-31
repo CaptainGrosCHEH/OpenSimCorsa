@@ -169,7 +169,7 @@ void	Strategy::Process( CarElt* pCar, TeamInfo::Item* pTeamInfo )
     //	decide if we want to pit.
     //
 
-    int		raceLaps = pCar->_laps + pCar->_remainingLaps;
+    int		raceLaps = pCar->_laps + pCar->_lapsLeft;
     double	trackLen = m_track.GetLength();
     double	distToRace = trackLen * raceLaps - pCar->_distRaced;
     double	fuelForRace = 1.2 * fuelPerM * distToRace - pCar->_fuel;
@@ -211,7 +211,7 @@ void	Strategy::Process( CarElt* pCar, TeamInfo::Item* pTeamInfo )
     m_pitType = PT_NORMAL;
     bool	likeToPit = pitAvailable && (pCar->_dammage >= repairLimit ||
              (raceLaps > 20 && pTeamInfo->lapsUntilPit < minPitLaps)
-             || tyreWear < m_warnTyreLimit
+             || tyreWear < m_warnTyreLimit || RtWantsTyres(pCar)
              || (pCar->_fuel < fuelPerLap * 2));
 
 #if defined(DEV) && 0  // don't want to leave this in the code by mistake for TRB races.
@@ -221,7 +221,7 @@ void	Strategy::Process( CarElt* pCar, TeamInfo::Item* pTeamInfo )
 
     // pitting on the last lap is a silly thing to do (think about it!).
     //	DEBUGF( "******* remaining laps %d\n", pCar->race.remainingLaps );
-    int	remainingLaps = pCar->race.remainingLaps + 1;
+    int	remainingLaps = pCar->_lapsLeft + 1;
     if( remainingLaps <= 2 )
         likeToPit = false;
 
@@ -352,7 +352,7 @@ void	Strategy::Process( CarElt* pCar, TeamInfo::Item* pTeamInfo )
 
                 if (m_HasTPC)
                 {
-                    int	remainingLaps = pCar->race.remainingLaps + 1;
+                    int	remainingLaps = pCar->_lapsLeft + 1;
 
                     if (remainingLaps <= 10 && m_Rain < 1)
                     {
@@ -458,7 +458,7 @@ double	Strategy::WearPerM( const CarElt* pCar ) const
 double Strategy::calcRefuel(CarElt* pCar) const
 {
     double	trackLen = m_track.GetLength();
-    double laps = pCar->_remainingLaps + (trackLen - pCar->_distFromStartLine) / trackLen;
+    double laps = pCar->_lapsLeft + (trackLen - pCar->_distFromStartLine) / trackLen;
 
     // Calc fuel pitstops
     double AvgFuelPerLap = FuelPerM(pCar) * trackLen;
@@ -490,7 +490,7 @@ double Strategy::calcRefuel(CarElt* pCar) const
     double tiresdist = disttoend / tyreWearPerM;
     double stintdist = stintfuel * (trackLen / AvgFuelPerLap);
 
-    if (tiresdist < stintdist || (m_lastTyreWear > 0.85 - ((double)pCar->_remainingLaps / 10)))
+    if (tiresdist < stintdist || (m_lastTyreWear > 0.85 - ((double)pCar->_lapsLeft / 10)))
     {
         pCar->pitcmd.tireChange	= tCarPitCmd::NONE;;
     }

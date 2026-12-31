@@ -91,11 +91,13 @@ static tdble interpolate(const tdble v[3], tdble wet)
         : v[1] + (v[2] - v[1]) * (wet - 0.5f) * 2.0f;
 }
 
-static tdble rainWetness(int rain)
+static tdble rainWetness(tdble rain)
 {
     static const tdble Levels[] = {0.0f, 0.35f, 0.6f, 0.95f};
+    const tdble level = MAX(0.0f, MIN(3.0f, rain));
+    const int i = MIN(2, (int)level);
 
-    return Levels[MAX(0, MIN(3, rain))];
+    return Levels[i] + (Levels[i + 1] - Levels[i]) * (level - i);
 }
 
 // Robots plan their speed with the friction of the surface: give them the one
@@ -166,7 +168,7 @@ void SimSurfaceInit(tTrack *track)
     case TR_STATE_DAMP:    SimWetness = 0.25f; break;
     case TR_STATE_WET:     SimWetness = 0.55f; break;
     case TR_STATE_FLOODED: SimWetness = 1.0f;  break;
-    default:               SimWetness = rainWetness(track->local.water); break;
+    default:               SimWetness = rainWetness((tdble)track->local.water); break;
     }
 
     for (tTrackSurface *surf = track->surfaces; surf; surf = surf->next)
@@ -195,25 +197,56 @@ void SimSurfaceInit(tTrack *track)
     }
 
     refreshFriction();
+    track->local.wetness = SimWetness;
     GfLogInfo("Track state %d, wetness %.2f, best tyre %d\n", state, SimWetness,
               SimSurfaceBestCompound());
 }
 
 void SimSurfaceUpdate(double dt)
 {
-    // Rain wets the track in a couple of minutes, it takes longer to dry.
-    const tdble target = rainWetness((int)SimRain);
-    const tdble tau = target > SimWetness ? 120.0f : 800.0f;
+    // Rain wets the track in a couple of minutes, it takes longer to dry. The cars
+    // help: with a changing weather, a dry line comes back during the race.
+    SimRain = Track->local.rainLevel;
+    const tdble target = rainWetness(SimRain);
+    const tdble tau = target > SimWetness ? 120.0f : Track->local.changing ? 300.0f : 800.0f;
 
     if (Track->local.state != TR_STATE_FLOODED || target > 0.0f || SimWetness > 0.0f)
         SimWetness += (target - SimWetness) * (tdble)(dt / tau);
 
-    SinceRefresh += dt;
+    // The friction of the surfaces, which the robots planned their lines and speeds with,
+    // is left alone : see SimSurfaceAdvise.
+    Track->local.wetness = SimWetness;
+}
 
-    if (SinceRefresh > 5.0)
+void SimSurfaceAdvise(tSituation *s)
+{
+    if ((SinceRefresh += SimDeltaTime) < 1.0)
+        return;
+    SinceRefresh = 0.0;
+
+    tTrackSurface road;
+    memset(&road, 0, sizeof(road));
+    road.kFrictionDry = Track->seg->surface->kFrictionDry;
+    road.kind = Track->seg->surface->kind;
+
+    const tdble start = Track->seg->surface->kFriction;
+    const int best = SimSurfaceBestCompound();
+    const tdble bestGrip = SimSurfaceGrip(&road, best, 45.0f, false).grip;
+
+    for (int i = 0; i < s->_ncars; i++)
     {
-        SinceRefresh = 0.0;
-        refreshFriction();
+        const tCar *car = &SimCarTable[s->cars[i]->index];
+        const tdble grip = SimSurfaceGrip(&road, car->wheel[0].tireSet, 45.0f, false).grip;
+
+        // Robots need some margin when the ground does not forgive.
+        tdble margin = 1.0f - 0.25f * MIN(1.0f, 2.0f * SimWetness);
+        if (road.kind == TR_KIND_SNOW || road.kind == TR_KIND_ICE)
+            margin = 0.70f;
+        else if (road.kind == TR_KIND_DIRT)
+            margin *= 0.85f;
+
+        s->cars[i]->_gripChange = (start > 0.0f ? grip / start : 1.0f) * margin;
+        s->cars[i]->_tyreAdvice = bestGrip > 1.10f * grip ? best : 0;
     }
 }
 

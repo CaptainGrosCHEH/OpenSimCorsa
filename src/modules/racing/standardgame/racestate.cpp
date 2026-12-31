@@ -41,6 +41,14 @@ ReStateInit(void *prevMenu)
 }
 
 
+// After the race (or an error): back to the race menu, or quit if the game was
+// only started for this race.
+int
+ReStateAfterRace()
+{
+	return GfApp().hasOption("oneshot") ? RE_STATE_EXIT : RE_STATE_CONFIG;
+}
+
 // State Automaton Management
 void
 ReStateManage(unsigned ms)
@@ -176,7 +184,7 @@ ReStateManage(unsigned ms)
 			case RE_STATE_SHUTDOWN:
 				GfLogInfo("%s now in SHUTDOWN state\n", ReInfo->_reName);
 				// Back to the race manager menu
-				ReInfo->_reState = RE_STATE_CONFIG;
+				ReInfo->_reState = ReStateAfterRace();
 				mode = RM_SYNC;
 				break;
 
@@ -188,7 +196,7 @@ ReStateManage(unsigned ms)
 				// only having it in the console window!
 				GfLogInfo("%s now in ERROR state\n", ReInfo->_reName);
 				// Back to race manager menu
-				ReInfo->_reState = RE_STATE_CONFIG;
+				ReInfo->_reState = ReStateAfterRace();
 				mode = RM_SYNC;
 				break;
 

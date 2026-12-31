@@ -79,12 +79,16 @@ typedef struct {
 #define RM_FEATURE_TIMEDSESSION 0x02 /**< A robot with this feature implements timed sessions */
 #define RM_FEATURE_WETTRACK	    0x04 /**< A robot with this feature can handle wet track conditions */
 #define RM_FEATURE_REALWEATHER  0x08 /**< A robot with this feature can handle with dynamic weather */
+    int			lapsPlanned;	/**< laps of the race, estimated in timed sessions */
+    double		lapTime;	/**< expected lap time (s), for these estimations */
 } tRaceAdmInfo;
 
 #define _ncars		raceInfo.ncars
 #define _totLaps	raceInfo.totLaps
 #define _extraLaps	raceInfo.extraLaps
 #define _totTime	raceInfo.totTime
+#define _lapsPlanned	raceInfo.lapsPlanned
+#define _lapTime	raceInfo.lapTime
 #define _raceState	raceInfo.state
 #define _raceType	raceInfo.type
 #define _maxDammage	raceInfo.maxDammage
@@ -319,6 +323,15 @@ typedef struct RmInfo
 #define RM_ATTR_CLOUDS	    "clouds"
 #define RM_ATTR_RAIN        "rain"
 #define RM_ATTR_TRACKSTATE  "track state"
+/* How the weather changes during a session, and when (% of the session).
+   With a changing weather, "rain" is the strength of the heaviest shower. */
+#define RM_ATTR_SCENARIO    "weather scenario"
+#define RM_ATTR_SCENARIO_AT "weather change at"
+/* Special stage: a part of the track (% of its length), driven once. */
+#define RM_ATTR_STAGE       "special stage"
+#define RM_ATTR_STAGE_START "stage start"
+#define RM_ATTR_STAGE_LENGTH "stage length"
+#define RM_ATTR_STAGE_INTERVAL "start interval"
 #define RM_ATTR_SEASON      "season"
 #define RM_ATTR_TIME_OF_DAY	"time of day"
 #define RM_ATTR_WEATHER     "weather"
@@ -430,6 +443,9 @@ typedef struct RmInfo
 
 #define RM_VALS_TRACKSTATE { "state auto", "state dry", "state damp", "state wet", "state flooded", "state dirt", "state snow", "state ice" }
 #define RM_NB_TRACKSTATE 8
+
+#define RM_VALS_SCENARIO { "steady", "rain coming", "clearing", "showers", "unsettled" }
+enum { RM_SCENARIO_STEADY, RM_SCENARIO_RAIN, RM_SCENARIO_CLEAR, RM_SCENARIO_SHOWERS, RM_SCENARIO_UNSETTLED, RM_NB_SCENARIO };
 
 #define RM_VAL_SPRING           "spring"
 #define RM_VAL_SUMMER           "summer"
@@ -550,6 +566,8 @@ typedef struct RmInfo
 #define RE_ATTR_BOT_SPEED	"bottom speed"
 #define RE_ATTR_DAMMAGES	"damages"
 #define RE_ATTR_NB_PIT_STOPS	"pit stops"
+#define RE_ATTR_CATEGORY	"category"
+#define RE_ATTR_CLASSPOS	"class position"
 #define RE_ATTR_POINTS		"points"
 #define RE_ATTR_PENALTYTIME	"penaltytime"
 

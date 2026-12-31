@@ -311,7 +311,7 @@ void Pit::update()
     double fs = fabs(mCar->_distFromStartLine); // TORCS problem with negative _distFromStartLine
     updateInPitLane(fs);
     updateFuel(fs);
-    int remaininglaps = mCar->_remainingLaps - mCar->_lapsBehindLeader;
+    int remaininglaps = mCar->_lapsLeft - mCar->_lapsBehindLeader;
 
     if (mPitstop || remaininglaps == 0)
     {
@@ -340,7 +340,7 @@ void Pit::update()
         {
             setPitstop(true);
         }
-        else if (pitfuel || pitdamage || pittyres)
+        else if (pitfuel || pitdamage || pittyres || RtWantsTyres(mCar))
         {
             setPitstop(true);
         }
@@ -458,7 +458,7 @@ void Pit::updateFuel(double fromstart)
 
 double Pit::calcRefuel()
 {
-    double laps = mCar->_remainingLaps + (mTrack->length - mCar->_distFromStartLine) / mTrack->length;
+    double laps = mCar->_lapsLeft + (mTrack->length - mCar->_distFromStartLine) / mTrack->length;
 
     // Calc fuel pitstops
     double fueltoend = (laps - mCar->_lapsBehindLeader) * mAvgFuelPerLap;
@@ -487,7 +487,7 @@ double Pit::calcRefuel()
     double tiresdist = mMyCar->tires()->distLeft() - 1000.0;
     double stintdist = stintfuel * (mTrack->length / mAvgFuelPerLap);
 
-    if (tiresdist < stintdist || (mMyCar->tires()->TyreTreadDepth() > (mTireWearDanger * 2) - ((double)mCar->_remainingLaps / 10)))
+    if (tiresdist < stintdist || (mMyCar->tires()->TyreTreadDepth() > (mTireWearDanger * 2) - ((double)mCar->_lapsLeft / 10)))
     {
         mTireChange = false;
     }
@@ -507,7 +507,7 @@ double Pit::calcRefuel()
 
 int Pit::calcRepair() const
 {
-    if ((mCar->_remainingLaps - mCar->_lapsBehindLeader) * mTrack->length < mMaxDamageDist)
+    if ((mCar->_lapsLeft - mCar->_lapsBehindLeader) * mTrack->length < mMaxDamageDist)
     {
         return (int)(0.5 * mCar->_dammage);
     }

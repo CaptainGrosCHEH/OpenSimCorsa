@@ -333,7 +333,7 @@ void	Driver::InitTrack(
         GfParmReleaseHandle(skillHandle);
     }
 
-    globalskill = MAX(0.7, 1.0 - 0.5 * globalskill / 10.0);
+    globalskill = RtDriverPace(MyBotName, INDEX);
 
     LogSHADOW.info(" # Global Skill: %.3f\n", globalskill);
 
@@ -437,13 +437,13 @@ void	Driver::InitTrack(
         {
             tdble temp = pTrack->local.airtemperature;
 
-            if (temp < 13.0 /*|| pS->_totLaps * (double)pTrack->length < 57800.0*/)
+            if (temp < 13.0 /*|| pS->_lapsPlanned * (double)pTrack->length < 57800.0*/)
             {
                 GfParmSetNum(hCarParm, SECT_TIRESET, PRM_COMPOUNDS_SET, (char*)NULL, 1);
                 m_cm[p].COMPOUNDS = 1;
                 LogSHADOW.info("Compounds choice SOFT !!!\n");
             }
-            else if (temp < 25.0 /*|| pS->_totLaps * (double)pTrack->length < 171000.0*/)
+            else if (temp < 25.0 /*|| pS->_lapsPlanned * (double)pTrack->length < 171000.0*/)
             {
                 GfParmSetNum(hCarParm, SECT_TIRESET, PRM_COMPOUNDS_SET, (char*)NULL, 2);
                 m_cm[p].COMPOUNDS = 2;
@@ -593,7 +593,7 @@ void	Driver::InitTrack(
 
     // setup initial fuel for race.
     double  wearPerM        = SafeParmGetNum(hCarParm, SECT_PRIV, "wear per m", 0, 0.00008f);
-    double distance         = pS->_totLaps * (double)pTrack->length;
+    double distance         = pS->_lapsPlanned * (double)pTrack->length;
     double tiredist         = distance / wearPerM;
     LogSHADOW.info("Tire distance : %.7f\n", tiredist);
     double mindist = MIN(distance, tiredist);
@@ -602,7 +602,7 @@ void	Driver::InitTrack(
     double	maxFuel			= SafeParmGetNum(hCarParm, SECT_CAR, PRM_TANK, (char*)NULL, 120.0f);
     int pittest             = SafeParmGetNum(hCarParm, SECT_PRIV, PRV_PIT_TEST_STOP, (char*)NULL, 0);
     LogSHADOW.info(" # Pit test stop = %i\n", pittest);
-    double	fullRaceFuel	= 1.05 * pS->_totLaps * (double)pTrack->length * fuelPerM;
+    double	fullRaceFuel	= 1.05 * pS->_lapsPlanned * (double)pTrack->length * fuelPerM;
     double	fuel			= fullRaceFuel;
 
     if( raceType == RM_TYPE_PRACTICE )
@@ -2694,7 +2694,7 @@ void	Driver::Drive( int, tCarElt* car, tSituation* s )
     targetSpd = avoidTargetSpd;
     targetAcc = avoidTargetAcc;
 
-    targetSpd *= globalskill;
+    targetSpd *= globalskill * RtWeatherPace(car);
     targetAcc *= driverskill;
 
     //

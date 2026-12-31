@@ -59,6 +59,14 @@ typedef struct ReStandings
 } tReStandings;
 
 
+// Category of a car, and its place in it when there are several ones.
+static void
+reSaveClass(void *results, const char *path, const tCarElt *car)
+{
+    GfParmSetStr(results, path, RE_ATTR_CATEGORY, car->_category);
+    GfParmSetNum(results, path, RE_ATTR_CLASSPOS, NULL, (tdble)car->_classPos);
+}
+
 void
 ReInitResults(void)
 {
@@ -300,6 +308,7 @@ ReStoreRaceResults(const char *race)
                 GfParmSetNum(results, path, RE_ATTR_BEST_LAP_TIME, NULL, (tdble)car->_bestLapTime);
                 GfParmSetNum(results, path, RE_ATTR_TOP_SPEED, NULL, car->_topSpeed);
                 GfParmSetNum(results, path, RE_ATTR_DAMMAGES, NULL, (tdble)car->_dammage);
+                reSaveClass(results, path, car);
                 GfParmSetNum(results, path, RE_ATTR_NB_PIT_STOPS, NULL, (tdble)car->_nbPitStops);
                 GfParmSetNum(results, path, RE_ATTR_DNF, NULL, !!(car->_state & RM_CAR_STATE_DNF));
 
@@ -447,6 +456,7 @@ ReStoreRaceResults(const char *race)
                     GfParmSetNum(results, path, RE_ATTR_BEST_LAP_TIME, NULL, (tdble)car->_bestLapTime);
                     GfParmSetNum(results, path, RE_ATTR_TOP_SPEED, NULL, car->_topSpeed);
                     GfParmSetNum(results, path, RE_ATTR_DAMMAGES, NULL, (tdble)car->_dammage);
+                reSaveClass(results, path, car);
                     GfParmSetNum(results, path, RE_ATTR_NB_PIT_STOPS, NULL, (tdble)car->_nbPitStops);
                     GfParmSetNum(results, path, RE_ATTR_DNF, NULL, !!(car->_state & RM_CAR_STATE_DNF));
 
@@ -842,5 +852,6 @@ ReSavePracticeLap(tCarElt *car)
     GfParmSetNum(results, path, RE_ATTR_TOP_SPEED, NULL, info->topSpd);
     GfParmSetNum(results, path, RE_ATTR_BOT_SPEED, NULL, info->botSpd);
     GfParmSetNum(results, path, RE_ATTR_DAMMAGES, NULL, (tdble)car->_dammage);
+                reSaveClass(results, path, car);
     GfParmSetNum(results, path, RE_ATTR_DNF, NULL, !!(car->_state & RM_CAR_STATE_DNF));
 }

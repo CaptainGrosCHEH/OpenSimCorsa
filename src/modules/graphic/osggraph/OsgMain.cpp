@@ -54,6 +54,7 @@ SDScreens *screens = 0;
 SDCamera *cam = 0;
 
 int Rain, Clouds = 0;
+static const tTrack *shownTrack = NULL;
 tdble TimeOfDay = 0.0f;
 
 SDHUD *hud;
@@ -517,6 +518,8 @@ int refresh(tSituation *s)
     screens->update(s, &frameInfo, osg::Vec4f(render->getFogColor(),1.0f));
 
     //refresh the hud
+    if (shownTrack)
+        Rain = shownTrack->local.rain;
     hud->Refresh(s, &frameInfo, curCar, Clouds, Rain, TimeOfDay);
 
     //update particles
@@ -575,6 +578,7 @@ int initTrack(tTrack *track)
 
     render->Init(track);
 
+    shownTrack = track;
     Clouds = track->local.clouds;
     Rain = track->local.rain;
     TimeOfDay = track->local.timeofday;

@@ -1,0 +1,135 @@
+/***************************************************************************
+    file      : raceweather.cpp
+    copyright : (C) 2026 OpenSimCorsa
+ ***************************************************************************/
+
+/***************************************************************************
+ *                                                                         *
+ *   This program is free software; you can redistribute it and/or modify  *
+ *   it under the terms of the GNU General Public License as published by  *
+ *   the Free Software Foundation; either version 2 of the License, or     *
+ *   (at your option) any later version.                                   *
+ *                                                                         *
+ ***************************************************************************/
+
+#include <cstdlib>
+#include <cstring>
+
+#include <portability.h>
+#include <raceman.h>
+#include <tgf.h>
+#include <track.h>
+
+#include "standardgame.h"
+#include "racesituation.h"
+#include "raceweather.h"
+
+static const char *const Scenarios[] = RM_VALS_SCENARIO;
+static const char *const Rains[] = RM_VALS_RAIN;
+
+// How long the rain takes to get one level stronger or weaker.
+static const double SecondsPerLevel = 40.0;
+
+static int scenario = RM_SCENARIO_STEADY;
+static double peak = 0.0;       // level of the heaviest rain
+static double changeAt = 0.0;   // s
+static double duration = 0.0;   // s, expected
+static double lastUpdate = 0.0; // s
+static double target = 0.0;     // level the rain is going to
+static double nextTarget = 0.0; // s, "unsettled" only
+
+static double random01()
+{
+    return rand() / (RAND_MAX + 1.0);
+}
+
+static double wanted(double t)
+{
+    switch (scenario)
+    {
+    case RM_SCENARIO_RAIN:
+        return t < changeAt ? 0.0 : peak;
+    case RM_SCENARIO_CLEAR:
+        return t < changeAt ? peak : 0.0;
+    case RM_SCENARIO_SHOWERS:
+    {
+        // Two or three showers, not shorter than what can be noticed.
+        const double period = MAX(240.0, duration / 2.5), phase = fmod(t, period) / period;
+        return phase > 0.3 && phase < 0.65 ? peak : 0.0;
+    }
+    case RM_SCENARIO_UNSETTLED:
+        if (t >= nextTarget)
+        {
+            nextTarget = t + 60.0 + 180.0 * random01();
+            target = random01() < 0.45 ? 0.0 : peak * (0.3 + 0.7 * random01());
+        }
+        return target;
+    default:
+        return ReInfo->track->local.rainLevel;
+    }
+}
+
+static void publish(double level)
+{
+    tTrackLocalInfo *local = &ReInfo->track->local;
+
+    local->rainLevel = (tdble)level;
+    local->rain = (int)(level + 0.5);
+}
+
+void ReWeatherInit()
+{
+    tTrackLocalInfo *local = &ReInfo->track->local;
+    void *params = ReInfo->params;
+    const char *session = ReInfo->_reRaceName;
+    const char *name = GfParmGetStr(params, session, RM_ATTR_SCENARIO,
+        GfParmGetStr(params, RM_VAL_ANYRACE, RM_ATTR_SCENARIO, Scenarios[RM_SCENARIO_STEADY]));
+
+    scenario = RM_SCENARIO_STEADY;
+    for (int i = 0; i < RM_NB_SCENARIO; i++)
+        if (!strcmp(name, Scenarios[i]))
+            scenario = i;
+
+    // Rain cannot do anything to these grounds.
+    if (local->state >= TR_STATE_SNOW)
+        scenario = RM_SCENARIO_STEADY;
+
+    local->changing = scenario != RM_SCENARIO_STEADY;
+    if (!local->changing)
+    {
+        local->rainLevel = (tdble)local->rain;
+        return;
+    }
+
+    const char *rain = GfParmGetStr(params, session, RM_ATTR_RAIN, RM_VAL_RAIN_MEDIUM);
+    peak = 2.0;
+    for (int i = TR_RAIN_LITTLE; i <= TR_RAIN_HEAVY; i++)
+        if (!strcmp(rain, Rains[i]))
+            peak = i;
+
+    duration = ReInfo->s->_totTime > 0 ? ReInfo->s->_totTime : ReInfo->s->_totLaps * ReInfo->s->_lapTime;
+    changeAt = duration * GfParmGetNum(params, session, RM_ATTR_SCENARIO_AT, NULL, 30.0f) / 100.0;
+    lastUpdate = 0.0;
+    nextTarget = 0.0;
+
+    publish(scenario == RM_SCENARIO_CLEAR ? peak : 0.0);
+    local->water = local->rain;
+    if (local->clouds < TR_CLOUDS_BROKEN)
+        local->clouds = TR_CLOUDS_BROKEN;
+
+    GfLogInfo("Weather scenario : %s, peak %.0f, change at %.0f s of %.0f s\n", name, peak, changeAt, duration);
+}
+
+void ReWeatherUpdate()
+{
+    const double t = ReInfo->s->currentTime;
+
+    if (!ReInfo->track->local.changing || t < lastUpdate + 0.2)
+        return;
+
+    const double step = MIN(5.0, t - lastUpdate) / SecondsPerLevel;
+    const double level = ReInfo->track->local.rainLevel, goal = wanted(t);
+
+    lastUpdate = t;
+    publish(goal > level ? MIN(goal, level + step) : MAX(goal, level - step));
+}

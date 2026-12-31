@@ -162,6 +162,9 @@ bool TSimpleStrategy::NeedPitStop()
         oTireLimitRear	= TdR;
     }
 
+    if (RtWantsTyres(oCar))
+        Result = true;
+
     if (oDriver->oTestPitStop)					 // If	defined, try
         Result	= true;								  //	  to stop in pit
 
@@ -266,7 +269,7 @@ double TSimpleStrategy::SetFuelAtRaceStart
 
     oTrackLength = oTrack->length;				 //	L�nge der Strecke merken
     oRaceDistance	=								 // Gesamtl�nge des Rennens
-            oTrackLength *	Situation->_totLaps;		  //	 berechnen
+            oTrackLength *	Situation->_lapsPlanned;		  //	 berechnen
     oRemainingDistance =							 // Restliche Strecke des
             oRaceDistance + oReserve;					  //	  Rennens ermitteln
     Fuel = (float)

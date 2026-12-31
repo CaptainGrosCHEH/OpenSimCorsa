@@ -854,6 +854,12 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
                         ++s->_totLaps;
                     }
 
+                    // Laps still to go, estimated from the pace of this car in timed sessions.
+                    car->_lapsLeft = MAX(0, car->_remainingLaps);
+                    if (s->_totTime > s->currentTime)
+                        car->_lapsLeft += (int)ceil((s->_totTime - s->currentTime)
+                            / (car->_bestLapTime > 0 ? car->_bestLapTime : s->_lapTime));
+
                     car->_currentSector = 0;
                     if (car->_laps > 1)
                     {
@@ -1114,8 +1120,11 @@ ReCarsSortCars(void)
     for (i = 1; i < s->_ncars; i++) {
     j = i;
     while (j > 0) {
-        if (!(s->cars[j]->_state & RM_CAR_STATE_FINISH)) {
-        allfinish = 0;
+        const bool finished = (s->cars[j]->_state & RM_CAR_STATE_FINISH) != 0;
+        if (!finished)
+            allfinish = 0;
+        // In practice and qualifying, the best lap may well be the last one.
+        if (!finished || s->_raceType != RM_TYPE_RACE) {
         if ((ReInfo->s->_raceType == RM_TYPE_RACE && s->cars[j]->_distRaced > s->cars[j-1]->_distRaced) ||
             (ReInfo->s->_raceType != RM_TYPE_RACE && s->cars[j]->_bestLapTime > 0.0f && ( s->cars[j]->_bestLapTime < s->cars[j-1]->_bestLapTime ||
                                                                                           s->cars[j-1]->_bestLapTime <= 0.0f))) {
@@ -1157,6 +1166,19 @@ ReCarsSortCars(void)
         j = 0;
     }
     }
+    // Places inside each category.
+    bool classes = false;
+    for (i = 1; i < s->_ncars && !classes; i++)
+        classes = strcmp(s->cars[i]->_category, s->cars[0]->_category) != 0;
+    for (i = 0; i < s->_ncars; i++)
+    {
+        int place = classes ? 1 : 0;
+        for (j = 0; classes && j < i; j++)
+            if (!strcmp(s->cars[j]->_category, s->cars[i]->_category))
+                place++;
+        s->cars[i]->_classPos = place;
+    }
+
     if (allfinish) {
     ReInfo->s->_raceState = RM_RACE_ENDED;
     //GfLogDebug("ReCarsSortCars: Race completed.\n");

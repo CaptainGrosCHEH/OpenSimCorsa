@@ -1350,7 +1350,18 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         //update board names texts
         mapKey.str("");
         mapKey << "board-player" << id << "-name";
-        hudTextElements[mapKey.str()]->setText((*car)->_name, encoding);
+        std::string shown = (*car)->_name;
+        if ((*car)->_classPos > 0)
+        {
+            // Several categories: short name, category and place inside it.
+            std::string cat = (*car)->_category;
+            const size_t dash = cat.rfind('-');
+            if (dash != std::string::npos && dash + 1 < cat.size())
+                cat = cat.substr(dash + 1);
+            shown = std::string("P") + std::to_string((*car)->_classPos) + " " + cat.substr(0, 4)
+                + "  " + (*car)->_sname;
+        }
+        hudTextElements[mapKey.str()]->setText(shown, encoding);
         hudTextElements[mapKey.str()]->setNodeMask(NODE_MASK_ALL);
 
         //update time diff texts
@@ -1410,7 +1421,17 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
 
 //laps box
     temp.str("");
-    temp << s->_totLaps;
+    if (s->_totTime > s->currentTime)
+    {
+        // Timed session: time left
+        const int left = (int)(s->_totTime - MAX(0.0, s->currentTime));
+        if (left >= 3600)
+            temp << left / 3600 << "h" << std::setw(2) << std::setfill('0') << left / 60 % 60;
+        else
+            temp << left / 60 << ":" << std::setw(2) << std::setfill('0') << left % 60;
+    }
+    else if (s->_totLaps > 0)
+        temp << s->_totLaps;
     hudTextElements["lap-container-totallaps"]->setText(temp.str());
     temp.str("");
     temp << currCar->_laps;

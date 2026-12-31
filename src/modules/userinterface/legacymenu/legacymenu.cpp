@@ -130,7 +130,11 @@ const char *LegacyMenu::tr(const char *key) const
     void *param = LmRaceEngine().inData()->raceEngineInfo.param;
     std::string s = std::string("Translatable/") + key;
 
-    return GfuiGetTranslatedText(param, s.c_str(), "text", "");
+    // Races and sessions may have any name: those without a translation are shown as is.
+    static const char mode[] = "racemode/";
+    const size_t n = sizeof(mode) - 1;
+
+    return GfuiGetTranslatedText(param, s.c_str(), "text", strncmp(key, mode, n) ? "" : key + n);
 }
 
 bool LegacyMenu::startRace()

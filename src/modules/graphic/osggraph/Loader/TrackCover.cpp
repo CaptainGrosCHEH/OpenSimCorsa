@@ -15,10 +15,16 @@
 #include <cctype>
 #include <cmath>
 #include <cstdio>
+#include <tgf.h>
 #include "TrackCover.h"
 
 int TrackCover::state = TR_STATE_AUTO;
 float TrackCover::wetness = 0.0f;
+
+std::vector<TrackCover::Ground> TrackCover::grounds;
+size_t TrackCover::toPaint = 0;
+float TrackCover::painted = 0.0f;
+double TrackCover::lastPaint = 0.0;
 
 void TrackCover::begin(const tTrack *track)
 {
@@ -35,6 +41,64 @@ void TrackCover::begin(const tTrack *track)
     case TR_STATE_FLOODED: wetness = 1.0f;  break;
     default: wetness = Rain[std::max(0, std::min(3, track->local.water))]; break;
     }
+
+    // Images kept from a former race
+    for (size_t i = 0; i < grounds.size() && state < TR_STATE_DIRT; i++)
+        paint(grounds[i], wetness);
+    painted = wetness;
+    toPaint = (size_t)-1;
+}
+
+// How dark wet ground is
+static float darkness(bool road, float wetness)
+{
+    return 1.0f - (road ? 0.45f : 0.22f) * std::min(1.0f, 1.6f * wetness);
+}
+
+void TrackCover::paint(const Ground &g, float wet)
+{
+    const float dark = darkness(g.road, wet);
+    unsigned char lut[256];
+
+    for (int i = 0; i < 256; i++)
+        lut[i] = (unsigned char)(i * dark);
+
+    const int w = g.image->s(), h = g.image->t();
+    size_t from = 0;
+
+    for (int y = 0; y < h; y++)
+    {
+        unsigned char *p = g.image->data(0, y);
+
+        for (int x = 0; x < w; x++, p += g.channels, from += 3)
+            for (int c = 0; c < 3; c++)
+                p[c] = lut[g.dry[from + c]];
+    }
+
+    g.image->dirty();
+}
+
+void TrackCover::update(float now)
+{
+    if (grounds.empty())
+        return;
+
+    // The images are redone one after the other, twice a second, so that it is not noticed.
+    const double t = GfTimeClock();
+
+    if (toPaint >= grounds.size())
+    {
+        if (std::fabs(now - painted) < 0.03f)
+            return;
+        painted = now;
+        toPaint = 0;
+    }
+
+    if (std::fabs(t - lastPaint) < 0.5)
+        return;
+
+    lastPaint = t;
+    paint(grounds[toPaint++], painted);
 }
 
 void TrackCover::end()
@@ -45,8 +109,8 @@ void TrackCover::end()
 
 std::string TrackCover::suffix()
 {
-    if (state < TR_STATE_DIRT && wetness <= 0.0f)
-        return "";
+    if (state < TR_STATE_DIRT)
+        return "|wet"; // the same images all along, see update()
 
     char buf[32];
     snprintf(buf, sizeof(buf), "|%d|%.2f", state, wetness);
@@ -85,7 +149,7 @@ static float noise(float u, float v, int period)
 
 void TrackCover::apply(osg::Image *image, const std::string &fileName)
 {
-    if (!image || image->getDataType() != GL_UNSIGNED_BYTE || (state < TR_STATE_DIRT && wetness <= 0.0f))
+    if (!image || image->getDataType() != GL_UNSIGNED_BYTE)
         return;
 
     std::string name = fileName;
@@ -117,7 +181,7 @@ void TrackCover::apply(osg::Image *image, const std::string &fileName)
     }
 
     // Colour the ground is covered with, and how much of it still shows
-    float cover[3] = {0.0f, 0.0f, 0.0f}, amount = 0.0f, dark = 1.0f, relief = 0.0f;
+    float cover[3] = {0.0f, 0.0f, 0.0f}, amount = 0.0f, relief = 0.0f;
 
     if (state == TR_STATE_SNOW || (state == TR_STATE_ICE && !road))
     {
@@ -140,7 +204,23 @@ void TrackCover::apply(osg::Image *image, const std::string &fileName)
         relief = 46.0f;
     }
     else if (road || ground)
-        dark = 1.0f - (road ? 0.45f : 0.22f) * std::min(1.0f, 1.6f * wetness);
+    {
+        // May change during the race
+        Ground g;
+        g.image = image;
+        g.road = road;
+        g.channels = channels;
+        g.dry.reserve((size_t)image->s() * image->t() * 3);
+        for (int y = 0; y < image->t(); y++)
+        {
+            const unsigned char *p = image->data(0, y);
+            for (int x = 0; x < image->s(); x++, p += channels)
+                g.dry.insert(g.dry.end(), p, p + 3);
+        }
+        grounds.push_back(g);
+        paint(grounds.back(), wetness);
+        return;
+    }
     else
         return;
 
@@ -168,7 +248,7 @@ void TrackCover::apply(osg::Image *image, const std::string &fileName)
             for (int c = 0; c < 3; c++)
             {
                 const float old = p[index[c]];
-                const float now = (old + (cover[c] + grain - old) * amount) * dark;
+                const float now = old + (cover[c] + grain - old) * amount;
 
                 p[index[c]] = (unsigned char)std::max(0.0f, std::min(255.0f, now));
             }

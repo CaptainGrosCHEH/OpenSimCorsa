@@ -62,6 +62,19 @@ tRaceCall	RmNextRace;
 tRaceCall	RmPrevRace;
 
 
+// Name of the car, with its place in its category if there are several ones.
+static std::string
+rmCarName(void *results, const char *path)
+{
+    std::string name = GfParmGetStr(results, path, RE_ATTR_CAR, "");
+    const int place = (int)GfParmGetNum(results, path, RE_ATTR_CLASSPOS, NULL, 0);
+
+    if (place > 0)
+        name += std::string(" (") + GfParmGetStr(results, path, RE_ATTR_CATEGORY, "") + " P" + std::to_string(place) + ")";
+
+    return name;
+}
+
 static void
 rmReplayRace(void * /* dummy */)
 {
@@ -355,7 +368,7 @@ rmRaceResults(void *prevHdle, tRmInfo *info, int start)
 
         //Car
         GfuiMenuCreateLabelControl(rmScrHdle, hmenu, "CarModel", true, // From template.
-                                   GfParmGetStr(results, path, RE_ATTR_CAR, ""), GFUI_TPL_X, y);
+                                   rmCarName(results, path).c_str(), GFUI_TPL_X, y);
 
         //Nation
         const char *nation =  GfParmGetStr(results, path, RE_ATTR_NATION, "");
@@ -519,7 +532,7 @@ rmQualifResults(void *prevHdle, tRmInfo *info, const char* pszTitle, int start)
 
         //Car
         GfuiMenuCreateLabelControl(rmScrHdle, hmenu, "CarModel", true, // From template.
-                                   GfParmGetStr(results, path, RE_ATTR_CAR, ""), GFUI_TPL_X, y);
+                                   rmCarName(results, path).c_str(), GFUI_TPL_X, y);
 
 
         //Best lap
@@ -646,7 +659,7 @@ RmShowStandings(void *prevHdle, tRmInfo *info, int start)
 
         //Car
         GfuiMenuCreateLabelControl(rmScrHdle, hmenu, "CarModel", true, // From template.
-                                   GfParmGetStr(results, path, RE_ATTR_CAR, ""), GFUI_TPL_X, y);
+                                   rmCarName(results, path).c_str(), GFUI_TPL_X, y);
 
 
         //Points

@@ -629,7 +629,7 @@ double MyCar::slipRear() const
 
 double MyCar::filterTCLSideSlip(double accel) const
 {
-    if (HASTYC == true && mCar->_remainingLaps < 5 && mTires.wear() < 0.8)
+    if (HASTYC == true && mCar->_lapsLeft < 5 && mTires.wear() < 0.8)
     {
         double slipQualy = MAX(mSideSlipTCL, mSideSlipTCLQualy);
 

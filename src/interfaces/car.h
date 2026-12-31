@@ -216,7 +216,11 @@ typedef struct
     int			bestLap;
     int			nbPitStops;
     int			remainingLaps;
+    int                 lapsLeft;	/**< remaining laps, estimated in timed sessions */
     int			pos;
+    tdble		gripChange;	/**< grip on the road with the tyres in use, compared with the start (weather, tyres) */
+    int			tyreAdvice;	/**< compound that would clearly be better now, 0 if none */
+    int			classPos;	/**< position among the cars of the same category, 0 if there is only one category */
     double		timeBehindLeader;
     int			lapsBehindLeader;
     double		timeBehindPrev;
@@ -253,7 +257,11 @@ typedef struct
 #define _bestLap                race.bestLap
 #define _nbPitStops             race.nbPitStops
 #define _remainingLaps		race.remainingLaps
+#define _lapsLeft	race.lapsLeft
 #define _pos                    race.pos
+#define _classPos	race.classPos
+#define _gripChange	race.gripChange
+#define _tyreAdvice	race.tyreAdvice
 #define _timeBehindLeader	race.timeBehindLeader
 #define _lapsBehindLeader	race.lapsBehindLeader
 #define _timeBehindPrev		race.timeBehindPrev

@@ -39,6 +39,7 @@
 
 #include "OsgMain.h"
 #include "OsgRender.h"
+#include "TrackCover.h"
 #include "OsgSky.h"
 #include "OsgScenery.h"
 #include "OsgMath.h"
@@ -335,10 +336,14 @@ void SDRender::Init(const tTrack *track)
     m_CarRoot = new osg::Group;
     m_CarLightsRoot = new osg::Group;
 
-    osg::ref_ptr<osgParticle::PrecipitationEffect> precipitationEffect = new osgParticle::PrecipitationEffect;
-
-    if (SDRain > 0)
-        m_Root->addChild(precipitationEffect.get());
+    // Without rain now but a changing weather, it is ready to be shown.
+    precipitation = NULL;
+    shownRain = -1.0f;
+    if (SDRain > 0 || track->local.changing)
+    {
+        precipitation = new osgParticle::PrecipitationEffect;
+        m_Root->addChild(precipitation.get());
+    }
 
     osg::ref_ptr<osg::Group> scene = new osg::Group;
     osg::ref_ptr<osg::Group> cargroup = new osg::Group;
@@ -437,8 +442,8 @@ void SDRender::Init(const tTrack *track)
     m_Root->addChild(sunLight.get());
     m_Root->addChild(thesky->getCloudRoot());
 
-    if (SDRain > 0)
-        precipitationEffect->setFog(m_Fog.get());
+    if (precipitation.valid())
+        precipitation->setFog(m_Fog.get());
 
     //m_ShadowRoot->addChild(sunLight.get());
 
@@ -449,6 +454,7 @@ void SDRender::Init(const tTrack *track)
     stateSet2->setMode(GL_DEPTH_TEST, osg::StateAttribute::ON);
     //stateSet2->setMode(GL_FOG, osg::StateAttribute::ON);
     this->track = track;
+    UpdateRain();
 }//SDRender::Init
 
 void SDRender::ShadowedScene()
@@ -545,15 +551,11 @@ void SDRender::UpdateLight(const tTrack *track)
     sky_brightness = thesky->get_brightness();
     float light_source_brightness = std::max(MIN_MAIN_LIGHT_BRIGHTNESS, sky_brightness);
 
-    if (track->local.rain > 0)
-    {
-        BaseFogColor = osg::Vec3f(0.42f, 0.44f, 0.50f);
-        sky_brightness = (float)pow(sky_brightness, 0.5f);
-    }
-    else
-    {
-        BaseFogColor = osg::Vec3f(0.84f, 0.87f, 1.00f);
-    }
+    // Grey and darker with the rain, little by little.
+    const float grey = std::max(0.0f, std::min(1.0f, track->local.rainLevel));
+
+    BaseFogColor = osg::Vec3f(0.84f, 0.87f, 1.00f) * (1.0f - grey) + osg::Vec3f(0.42f, 0.44f, 0.50f) * grey;
+    sky_brightness = (float)pow(sky_brightness, 1.0f - 0.5f * grey);
 
     SkyColor = BaseSkyColor * sky_brightness;
 
@@ -762,6 +764,7 @@ void SDRender::UpdateSky(double currentTime, double accelTime, double X, double 
     }
 
     // 3) Update scene color and light
+    UpdateRain();
     UpdateLight(track);
 
     sunLight->getLight()->setAmbient(SceneAmbiant);
@@ -788,6 +791,49 @@ void SDRender::UpdateSky(double currentTime, double accelTime, double X, double 
     sunLight->getLight()->setDirection(ls_direction);
 
 }//grUpdateSky
+
+double SDRender::rainVisibility(const tTrack *track) const
+{
+    // Seen from a car: heavy rain hides what is far, but not the next corner.
+    const double seen[] = {std::max(2500.0, (double)track->local.visibility), 2500.0, 500.0, 260.0};
+    const double level = std::max(0.0, std::min(3.0, (double)track->local.rainLevel));
+    const int i = std::min(2, (int)level);
+
+    return exp(log(seen[i]) + (log(seen[i + 1]) - log(seen[i])) * (level - i));
+}
+
+void SDRender::UpdateRain()
+{
+    const float level = track->local.rainLevel;
+
+    TrackCover::update(track->local.wetness);
+
+    // Building the drops takes time: not at each frame.
+    if (!precipitation.valid() || (fabs(level - shownRain) < 0.2f && (level > 0.0f) == (shownRain > 0.0f)))
+        return;
+
+    const bool first = shownRain < 0.0f;
+    shownRain = level;
+
+    if (level > 0.05f)
+    {
+        precipitation->rain(std::min(1.0f, 0.12f + 0.25f * level));
+        precipitation->setFog(m_Fog.get());
+        precipitation->setNodeMask(~0u);
+    }
+    else
+        precipitation->setNodeMask(0);
+
+    if (track->local.changing || first)
+    {
+        SDVisibility = SDRain > 1 || track->local.changing ? rainVisibility(track) : SDVisibility;
+        thesky->set_visibility(SDVisibility);
+        m_Fog->setDensity(sqrt(-log(0.01)) / SDVisibility);
+    }
+
+    if (m_Fog.valid())
+        m_Fog->setColor(osg::Vec4f(FogColor, 1.0f));
+}
 
 void SDRender::weather(const tTrack *track)
 {
@@ -818,11 +864,11 @@ void SDRender::weather(const tTrack *track)
         SDRain = 1;
         break;
     case TR_RAIN_MEDIUM:
-        SDVisibility = 200.0;
+        SDVisibility = rainVisibility(track);
         SDRain = 2;
         break;
     case TR_RAIN_HEAVY:
-        SDVisibility = 120.0;
+        SDVisibility = rainVisibility(track);
         SDRain = 3;
         break;
     default:
@@ -832,7 +878,7 @@ void SDRender::weather(const tTrack *track)
         break;
     }//switch Rain
 
-    if (SDRain > 1)
+    if (SDRain > 1 || track->local.changing)
     {
         SDCloudLayer *layer = new SDCloudLayer(datapath);
         layer->setCoverage(layer->SD_CLOUD_OVERCAST);

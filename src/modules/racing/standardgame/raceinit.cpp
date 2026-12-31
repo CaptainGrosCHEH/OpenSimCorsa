@@ -665,6 +665,9 @@ static tCarElt* reLoadSingleCar( int carindex, int listindex, int modindex, int 
         elt->_startRank  = carindex;
         elt->_pos        = carindex+1;
         elt->_remainingLaps = ReInfo->s->_totLaps;
+        elt->_lapsLeft = ReInfo->s->_lapsPlanned;
+        elt->_gripChange = 1.0f;
+        elt->_tyreAdvice = 0;
 
         elt->_newTrackMemPool = NULL;
         elt->_newRaceMemPool = NULL;
@@ -712,7 +715,7 @@ static tCarElt* reLoadSingleCar( int carindex, int listindex, int modindex, int 
             elt->_category[MAX_NAME_LEN - 1] = 0;
             /* Read Car Category specifications */
             snprintf(buf2, sizeof(buf2), "cars/categories/%s.xml", elt->_category);
-            cathdle = GfParmReadFile(buf2, GFPARM_RMODE_STD | GFPARM_RMODE_CREAT);
+            cathdle = GfParmReadFileBoth(buf2, GFPARM_RMODE_STD);
             int errorcode = 0;
 
             if ((errorcode = GfParmCheckHandle(cathdle, carhdle)))

@@ -302,19 +302,8 @@ void Pit::update()
     double fs = fabs(mCar->_distFromStartLine); // TORCS problem with negative _distFromStartLine
     updateInPitLane(fs);
     updateFuel(fs);
-    int remaininglaps = mCar->_remainingLaps - mCar->_lapsBehindLeader;
+    int remaininglaps = mCar->_lapsLeft - mCar->_lapsBehindLeader;
 
-    if (mSituation->_totTime > mSituation->currentTime)
-    {
-        if (mCar->_laps > 2)
-            remaininglaps += ( mSituation->_totTime - mSituation->currentTime ) / mCar->_bestLapTime;
-        else
-        {
-            // It has a pit stop in the first two laps. Normally we don't want to refuel.
-            // This will cause for at least sufficient fuel.
-            remaininglaps += 1;
-        }
-    }
 
     if (mPitstop || remaininglaps == 0)
     {
@@ -338,6 +327,9 @@ void Pit::update()
             pittyres = false;
     }
 
+    if (RtWantsTyres(mCar))
+        pittyres = true;
+
     LogAXIOM.debug(" # Tyre depth = %.2f Pit Tyres change = %i\n", mMyCar->wheels()->TyreTreadDepth(), pittyres);
 
     if ((fs > mPitEntry - mEntryMargin - mPreEntryMargin - 3.0) && (fs < mPitEntry - mEntryMargin - mPreEntryMargin) && !mStopChecked)
@@ -354,7 +346,7 @@ void Pit::update()
             LogAXIOM.debug(" # Tyre depth = %.2f Pit Tyres change = %i\n", mMyCar->wheels()->TyreTreadDepth(), pittyres);
             LogAXIOM.debug(" # Pit Damage = %i\n", pitdamage);
             LogAXIOM.debug(" # Pit Fuel = %.2f - Fuel Per Meters = %.5f - Fuel per Lap = %.2f - Remaning Lap = %i - AVG Fuel = %.2f\n",
-                          mAvgFuelPerLap + 2.0, mAvgFuelPerMeter, mAvgFuelPerLap, mCar->_remainingLaps, mAvgFuelPerLap * mCar->_remainingLaps * 1.1);
+                          mAvgFuelPerLap + 2.0, mAvgFuelPerMeter, mAvgFuelPerLap, mCar->_lapsLeft, mAvgFuelPerLap * mCar->_lapsLeft * 1.1);
         }
         else if (pitForPenalty())
         {
@@ -489,19 +481,8 @@ void Pit::updateFuel(double fromstart)
 
 double Pit::calcRefuel()
 {
-    double laps = mCar->_remainingLaps + (mTrack->length - mCar->_distFromStartLine) / mTrack->length;
+    double laps = mCar->_lapsLeft + (mTrack->length - mCar->_distFromStartLine) / mTrack->length;
 
-    if (mSituation->_totTime > mSituation->currentTime)
-    {
-        if (mCar->_laps > 2)
-            laps += ( mSituation->_totTime - mSituation->currentTime ) / mCar->_bestLapTime;
-        else
-        {
-            // It has a pit stop in the first two laps. Normally we don't want to refuel.
-            // This will cause for at least sufficient fuel.
-            laps += 1;
-        }
-    }
 
     // Calc fuel pitstops
     double fueltoend = (laps - mCar->_lapsBehindLeader) * mAvgFuelPerLap;
@@ -560,7 +541,7 @@ double Pit::calcRefuel()
 
 int Pit::calcRepair() const
 {
-    if ((mCar->_remainingLaps - mCar->_lapsBehindLeader) * mTrack->length < mMaxDamageDist)
+    if ((mCar->_lapsLeft - mCar->_lapsBehindLeader) * mTrack->length < mMaxDamageDist)
     {
         return (int)(0.5 * mCar->_dammage);
     }

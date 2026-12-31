@@ -145,6 +145,10 @@ void GfTracks::list(const std::string &path)
 			if (strcmp(pszTrackId, "CMakeLists.txt") == 0)
 				continue;
 
+			// The user folder comes first: a track installed there replaces ours.
+			if (_pPrivate->mapTracksById.count(pszTrackId))
+				continue;
+
 			std::ostringstream ossFileName;
 			ossFileName << path << pszCatId << '/' << pszTrackId
 						<< '/' << pszTrackId << '.' << TRKEXT;

@@ -499,7 +499,7 @@ void GfRace::load(GfRaceManager* pRaceMan, bool bKeepHumans, void* hparmResults)
             // We are no more consistent with the race params (in memory).
             _pPrivate->bIsDirty = true;
 
-            break;
+            continue;
         }
 
         // We've got it and can keep it for the race => make it a competitor

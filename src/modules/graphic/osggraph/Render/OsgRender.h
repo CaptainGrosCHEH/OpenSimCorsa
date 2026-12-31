@@ -19,6 +19,7 @@
 #ifndef _OSGRENDER_H_
 #define _OSGRENDER_H_
 
+#include <osgParticle/PrecipitationEffect>
 #include <osg/Group>
 #include <osg/Fog>
 
@@ -83,6 +84,8 @@ private:
     float SDMax_Visibility;
     double SDVisibility;
     unsigned int SDRain;
+    float shownRain;        ///< level of the rain now drawn
+    osg::ref_ptr<osgParticle::PrecipitationEffect> precipitation;
     unsigned ShadowIndex;
     unsigned TexSizeIndex;
     unsigned QualityIndex;
@@ -114,6 +117,8 @@ public:
     void UpdateSky(double currentTime, double accelTime, double X, double Y);
     void ShadowedScene(void);
     void weather(const tTrack *track);
+    double rainVisibility(const tTrack *track) const;
+    void UpdateRain();
 
     inline SDSky * getSky() { return thesky; }
     inline int getShader() const { return carsShader; }

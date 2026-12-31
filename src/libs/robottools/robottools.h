@@ -215,4 +215,16 @@ ROBOTTOOLS_API void RtTelemShutdown(void);
 ROBOTTOOLS_API void RtGetCarindexString(int index, const char *bot_dname, char careerMode,
 										char *result, int resultLength);
 
+/** Pace of an AI driver, as a factor on its target speeds.
+    Common to all the robots, so that a difficulty level means the same for all of them:
+    1 % of speed per level point (config/raceman/extra/skill.xml, 0 = pro ... 30 = rookie),
+    combined with the individual "pace" (drivers/<module>/<index>/skill.xml, 1 = full pace). */
+ROBOTTOOLS_API double RtDriverPace(const char *module, int index);
+
+/** Factor on the target speeds for the grip lost or won since the start of the race. */
+ROBOTTOOLS_API double RtWeatherPace(const tCarElt *car);
+
+/** Is it worth stopping for other tyres ? */
+ROBOTTOOLS_API bool RtWantsTyres(const tCarElt *car);
+
 #endif /* _ROBOTTOOLS_H_ */

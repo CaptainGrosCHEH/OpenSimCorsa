@@ -146,14 +146,17 @@ main(int argc, char *argv[])
 	// Register app. specific options and help text.
 	pApp->registerOption("s", "startrace", /* nHasValue = */ true);
 	pApp->registerOption("x", "textonly", /* nHasValue = */ false);
+	pApp->registerOption("o", "oneshot", /* nHasValue = */ false);
 
-	pApp->addOptionsHelpSyntaxLine("[-s|--startrace <race name> [-x|--textonly] ]");
+	pApp->addOptionsHelpSyntaxLine("[-s|--startrace <race name> [-x|--textonly] [-o|--oneshot] ]");
 	pApp->addOptionsHelpExplainLine
 	 	("- race name : Name without extension of the selected raceman file,");
 	pApp->addOptionsHelpExplainLine
 	 	("              among the .xml files in <user settings>/config/raceman (no default)");
 	pApp->addOptionsHelpExplainLine
 	 	("- text-only : Run the specified race without any GUI (suitable for a headless computer)");
+	pApp->addOptionsHelpExplainLine
+	 	("- oneshot   : Quit after the specified race, instead of going back to the menus");
 
 	// Parse the command line for registered options.
     if (!pApp->parseOptions())

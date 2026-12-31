@@ -28,4 +28,7 @@ extern void ReStateInit(void *prevMenu);
 extern void ReStateManage(unsigned ms = 0);
 extern void ReStateApply(int state);
 
+// The state that follows the end of the race: the race menu, or exit in "one shot" mode.
+extern int ReStateAfterRace();
+
 #endif /* _RACESTATE_H_ */

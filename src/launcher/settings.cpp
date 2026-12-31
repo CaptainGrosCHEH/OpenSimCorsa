@@ -1,0 +1,396 @@
+/***************************************************************************
+    file      : settings.cpp
+    copyright : (C) 2026 OpenSimCorsa
+    license   : GNU General Public License, version 2 or later
+ ***************************************************************************/
+
+/** @file
+    Settings of the game itself, described by tables : adding one is adding a line. */
+
+#include <cmath>
+#include <cstdio>
+#include <fstream>
+
+#include <forcefeedback.h>
+#include <graphic.h>
+#include <guiscreen.h>
+#include <playerpref.h>
+#include <raceman.h>
+#include <robot.h>
+#include <sound.h>
+#include <tgf.h>
+
+#include "launcher.h"
+
+struct Choice { const char *value, *name; };
+
+struct Option
+{
+    const char *label, *help;
+    const char *file, *sect, *att, *unit;
+    const Choice *choices;      ///< NULL for a number
+    float min, max, def;        ///< number, or index of the default choice
+    const char *format;         ///< number ; "%d" for an integer
+    float scale;                ///< displayed = stored * scale
+};
+
+static const float Column = 330;
+
+static void draw(const Option *o, int n)
+{
+    for (int i = 0; i < n; i++, o++)
+    {
+        ImGui::PushID(o);
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(o->label);
+        if (o->help)
+            help(o->help);
+        ImGui::SameLine(Column * ui);
+        ImGui::SetNextItemWidth(300 * ui);
+
+        if (o->choices)
+        {
+            const std::string cur = Cfg::str(o->file, o->sect, o->att, o->choices[(int)o->def].value);
+            const char *name = cur.c_str();
+            for (const Choice *c = o->choices; c->value; c++)
+                if (cur == c->value)
+                    name = c->name;
+            if (ImGui::BeginCombo("##v", name))
+            {
+                for (const Choice *c = o->choices; c->value; c++)
+                    if (ImGui::Selectable(c->name, cur == c->value))
+                        Cfg::setStr(o->file, o->sect, o->att, c->value);
+                ImGui::EndCombo();
+            }
+        }
+        else
+        {
+            const float stored = Cfg::num(o->file, o->sect, o->att, o->unit, o->def);
+            const float scale = o->scale ? o->scale : 1.0f;
+            float v = stored * scale;
+            if (std::string(o->format).find('d') != std::string::npos)
+            {
+                int k = (int)floor(v + 0.5f);
+                if (ImGui::SliderInt("##v", &k, (int)o->min, (int)o->max, o->format, ImGuiSliderFlags_AlwaysClamp))
+                    Cfg::setNum(o->file, o->sect, o->att, o->unit, k / scale);
+            }
+            else if (ImGui::SliderFloat("##v", &v, o->min, o->max, o->format, ImGuiSliderFlags_AlwaysClamp))
+                Cfg::setNum(o->file, o->sect, o->att, o->unit, v / scale);
+        }
+        ImGui::PopID();
+    }
+}
+
+#define DRAW(t) draw(t, sizeof(t) / sizeof(t[0]))
+
+static void part(const char *text)
+{
+    ImGui::Dummy(ImVec2(0, 6 * ui));
+    ImGui::PushFont(fontBig);
+    ImGui::TextColored(Red, "%s", text);
+    ImGui::PopFont();
+    ImGui::Separator();
+}
+
+static const Choice YesNo[] = { {"yes", "Oui"}, {"no", "Non"}, {0, 0} };
+static const Choice OnOff[] = { {"on", "Oui"}, {"off", "Non"}, {0, 0} };
+static const Choice Enabled[] = { {"enabled", "Oui"}, {"disabled", "Non"}, {0, 0} };
+
+#define PREF HM_PREF_FILE, "Preferences/Drivers/1"
+#define DRV HM_DRV_FILE, "Robots/index/1"
+#define FFG HM_PREF_FILE, "forceFeedback/default/effectsConfig/globalEffect"
+#define FFA HM_PREF_FILE, "forceFeedback/default/effectsConfig/advanced"
+
+// ---------------------------------------------------------------- driving
+
+static void importSettings()
+{
+    // Settings of a former version, kept in another folder.
+    static std::string found = "?";
+    if (found == "?")
+    {
+        found.clear();
+#ifdef _WIN32
+        static const char *const names[] = { "../speed-dreams-2.settings/" };
+#else
+        static const char *const names[] = { "../.speed-dreams-2/" };
+#endif
+        for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); i++)
+            if (GfFileExists((std::string(GfLocalDir()) + names[i] + HM_PREF_FILE).c_str()))
+                found = std::string(GfLocalDir()) + names[i];
+    }
+    if (found.empty())
+        return;
+
+    if (ImGui::Button("Reprendre les réglages de volant de l'ancienne version"))
+    {
+        static const char *const files[] = { HM_PREF_FILE };
+        bool ok = true;
+        Cfg::reload();
+        for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
+        {
+            const std::string to = std::string(GfLocalDir()) + files[i];
+            ok = GfFileCopy((found + files[i]).c_str(), to.c_str()) && ok;
+        }
+        notice = ok ? "Volant, pédales, touches et retour de force repris." : "La copie a échoué.";
+        noticeBad = !ok;
+    }
+    help("Copie le volant, les pédales, les touches et le retour de force déjà réglés dans la version d'avant.\n"
+         "L'ancienne version n'est pas modifiée.");
+}
+
+void pageControls()
+{
+    static const Choice gears[] = { {"auto", "Automatique"}, {"sequential", "Séquentielle (palettes)"},
+        {"grid", "En H, par boutons"}, {"hbox", "En H, par axes"}, {0, 0} };
+    static const Choice skills[] = { {"arcade", "Arcade"}, {"rookie", "Débutant"}, {"amateur", "Amateur"},
+        {"semi-pro", "Semi-pro"}, {"pro", "Pro"}, {0, 0} };
+    static const Option car[] =
+    {
+        { "Boîte de vitesses", 0, PREF, HM_ATT_TRANS, 0, gears, 0, 0, 0 },
+        { "Marche arrière automatique", "En boîte automatique seulement.", PREF, HM_ATT_AUTOREVERSE, 0, YesNo, 0, 0, 0 },
+        { "ABS au départ", "Se coupe aussi en course.", PREF, HM_ATT_ABS, 0, YesNo, 0, 0, 0 },
+        { "Antipatinage au départ", "Se coupe aussi en course.", PREF, HM_ATT_ASR, 0, YesNo, 0, 0, 0 },
+        { "Niveau du pilote", "La physique est la même à tous les niveaux.\nLe niveau change les dégâts subis et la sévérité des règles.",
+          DRV, ROB_ATTR_LEVEL, 0, skills, 0, 0, 1 },
+        { "Arrêts au stand prévus", "Sert à calculer l'essence au départ.", PREF, HM_ATT_NBPITS, 0, 0, 0, 10, 0, "%d" },
+        { "Point mort en séquentielle", 0, PREF, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, 0, YesNo, 0, 0, 1 },
+        { "Marche arrière en séquentielle", 0, PREF, HM_ATT_SEQSHFT_ALLOW_REVERSE, 0, YesNo, 0, 0, 1 },
+        { "Levier en H relâché = point mort", 0, PREF, HM_ATT_REL_BUT_NEUTRAL, 0, YesNo, 0, 0, 1 }
+    };
+    static const Option steer[] =
+    {
+        { "Sensibilité de la direction", 0, PREF, HM_ATT_STEER_SENS, 0, 0, 0.1f, 2, 0.6f, "%.2f" },
+        { "Zone morte", "0 pour un volant.", PREF, HM_ATT_STEER_DEAD, 0, 0, 0, 0.3f, 0, "%.3f" },
+        { "Durcissement avec la vitesse", "0 pour un volant.", PREF, HM_ATT_STEER_SPD, 0, 0, 0, 2, 0, "%.2f" }
+    };
+    static const Option ffb[] =
+    {
+        { "Force générale", 0, FFG, "multiplier", "", 0, 0, 300, 100, "%d %%" },
+        { "Rotation du volant", "L'angle réglé dans le pilote du volant.\n0 : utiliser la plage calibrée.",
+          FFG, "rotation", "", 0, 0, 1080, 900, "%d°" },
+        { "Force minimale", "-1 : automatique selon le volant.", FFG, "minimumForce", "", 0, -1, 30, -1, "%d %%" },
+        { "Amortissement", "-1 : automatique selon le volant.", FFG, "damping", "", 0, -1, 100, -1, "%d %%" }
+    };
+    static const Option feel[] =
+    {
+        { "Retour au centre", "Le poids de la direction, donné par les pneus.", FFA, "align", "", 0, 0, 200, 100, "%d %%" },
+        { "Allègement en sous-virage", 0, FFA, "understeer", "", 0, 0, 100, 50, "%d %%" },
+        { "Texture de la route", 0, FFA, "road", "", 0, 0, 200, 100, "%d %%" },
+        { "Bosses et vibreurs", 0, FFA, "bumps", "", 0, 0, 200, 100, "%d %%" },
+        { "Frottement des pneus", 0, FFA, "detail", "", 0, 0, 200, 60, "%d %%" },
+        { "Blocage et ABS", 0, FFA, "lockup", "", 0, 0, 200, 100, "%d %%" },
+        { "Moteur", 0, FFA, "engine", "", 0, 0, 200, 20, "%d %%" },
+        { "Direction lourde à l'arrêt", 0, FFA, "parking", "", 0, 0, 200, 50, "%d %%" }
+    };
+
+    title("Pilotage");
+    importSettings();
+
+    part("VOLANT ET PÉDALES");
+    ImGui::TextWrapped("L'assignation des axes et des touches, le calibrage et l'inversion des pédales se font "
+                       "dans le jeu : Options, Joueurs, Contrôles.");
+    if (ImGui::Button("Ouvrir les menus du jeu"))
+        launchMenus();
+    DRAW(steer);
+
+    part("CONDUITE");
+    char name[32];
+    snprintf(name, sizeof(name), "%s", Cfg::str(HM_DRV_FILE, "Robots/index/1", ROB_ATTR_NAME, "Player").c_str());
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Nom du pilote");
+    ImGui::SameLine(Column * ui);
+    ImGui::SetNextItemWidth(300 * ui);
+    if (ImGui::InputText("##name", name, sizeof(name)) && name[0])
+    {
+        Cfg::setStr(HM_DRV_FILE, "Robots/index/1", ROB_ATTR_NAME, name);
+        Cfg::setStr(HM_DRV_FILE, "Robots/index/1", ROB_ATTR_SNAME, name);
+    }
+    DRAW(car);
+
+    part("RETOUR DE FORCE");
+    bool on = Cfg::num(HM_PREF_FILE, "forceFeedback/default/effectsConfig/globalEffect", "enabled", "", 1) != 0;
+    if (ImGui::Checkbox("Activé", &on))
+        Cfg::setNum(HM_PREF_FILE, "forceFeedback/default/effectsConfig/globalEffect", "enabled", "", on);
+    bool rev = Cfg::num(HM_PREF_FILE, "forceFeedback/default/effectsConfig/globalEffect", "reverse", "", 0) != 0;
+    ImGui::SameLine();
+    if (ImGui::Checkbox("Sens inversé", &rev))
+        Cfg::setNum(HM_PREF_FILE, "forceFeedback/default/effectsConfig/globalEffect", "reverse", "", rev);
+    help("À cocher seulement si le volant part tout seul sur le côté.");
+    DRAW(ffb);
+    ImGui::Dummy(ImVec2(0, 4 * ui));
+    ImGui::TextColored(Grey, "Ce que tu sens dans le volant");
+    DRAW(feel);
+    ImGui::TextColored(Grey, "Un réglage fait en jeu pour une voiture précise passe avant ceux-ci.");
+}
+
+// ---------------------------------------------------------------- display and sound
+
+static void screen()
+{
+    static const char *const sect = GFSCR_SECT_VALIDPROPS;
+    const char *file = GFSCR_CONF_FILE;
+    const int nd = SDL_GetNumVideoDisplays();
+    int disp = (int)Cfg::num(file, sect, GFSCR_ATT_STARTUPDISPLAY, 0, 0);
+    if (disp < 0 || disp >= nd)
+        disp = 0;
+
+    // A test pending from the menus of the game would replace what is chosen here.
+    if (GfParmExistsSection(Cfg::open(file), GFSCR_SECT_INTESTPROPS))
+        GfParmRemoveSection(Cfg::open(file), GFSCR_SECT_INTESTPROPS);
+
+    if (nd > 1)
+    {
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted("Écran");
+        ImGui::SameLine(Column * ui);
+        ImGui::SetNextItemWidth(300 * ui);
+        if (ImGui::BeginCombo("##disp", (std::to_string(disp + 1) + " : " + SDL_GetDisplayName(disp)).c_str()))
+        {
+            for (int i = 0; i < nd; i++)
+                if (ImGui::Selectable((std::to_string(i + 1) + " : " + SDL_GetDisplayName(i)).c_str(), i == disp))
+                    Cfg::setNum(file, sect, GFSCR_ATT_STARTUPDISPLAY, 0, (float)i);
+            ImGui::EndCombo();
+        }
+    }
+
+    const int w = (int)Cfg::num(file, sect, GFSCR_ATT_WIN_X, 0, 1280), h = (int)Cfg::num(file, sect, GFSCR_ATT_WIN_Y, 0, 720);
+    char cur[64];
+    snprintf(cur, sizeof(cur), "%d x %d", w, h);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Résolution");
+    ImGui::SameLine(Column * ui);
+    ImGui::SetNextItemWidth(300 * ui);
+    if (ImGui::BeginCombo("##res", cur))
+    {
+        int lw = 0, lh = 0;
+        for (int i = 0; i < SDL_GetNumDisplayModes(disp); i++)
+        {
+            SDL_DisplayMode m;
+            if (SDL_GetDisplayMode(disp, i, &m) || (m.w == lw && m.h == lh) || m.w < 800)
+                continue;
+            lw = m.w;
+            lh = m.h;
+            snprintf(cur, sizeof(cur), "%d x %d", m.w, m.h);
+            if (ImGui::Selectable(cur, m.w == w && m.h == h))
+            {
+                Cfg::setNum(file, sect, GFSCR_ATT_WIN_X, 0, (float)m.w);
+                Cfg::setNum(file, sect, GFSCR_ATT_WIN_Y, 0, (float)m.h);
+            }
+        }
+        ImGui::EndCombo();
+    }
+}
+
+static void choiceNum(const char *label, const char *tip, const char *file, const char *sect, const char *att,
+                      const int *values, const char *const *names, int n, int def)
+{
+    ImGui::PushID(label);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(label);
+    if (tip)
+        help(tip);
+    ImGui::SameLine(Column * ui);
+    ImGui::SetNextItemWidth(300 * ui);
+    const int cur = (int)Cfg::num(file, sect, att, 0, (float)def);
+    const char *name = "?";
+    for (int i = 0; i < n; i++)
+        if (values[i] == cur)
+            name = names[i];
+    if (ImGui::BeginCombo("##v", name))
+    {
+        for (int i = 0; i < n; i++)
+            if (ImGui::Selectable(names[i], values[i] == cur))
+                Cfg::setNum(file, sect, att, 0, (float)values[i]);
+        ImGui::EndCombo();
+    }
+    ImGui::PopID();
+}
+
+void pageDisplay()
+{
+    static const char Selected[] = "OpenGL Selected Features";
+    static const Choice units[] = { {"kph", "km/h"}, {"mph", "mph"}, {0, 0} };
+    static const Choice quality[] = { {GR_ATT_AGR_LITTLE, "Basse"}, {GR_ATT_AGR_MEDIUM, "Moyenne"},
+        {GR_ATT_AGR_FULL, "Haute"}, {0, 0} };
+    static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
+    static const Choice shadowOf[] = { {GR_ATT_AGR_NULL, "Voitures"}, {GR_ATT_AGR_LITTLE, "Voitures et piste"},
+        {GR_ATT_AGR_FULL, "Tout"}, {0, 0} };
+    static const Choice monitors[] = { {GR_VAL_MONITOR_NONE, "Automatique"}, {GR_VAL_MONITOR_16BY9, "16:9"},
+        {GR_VAL_MONITOR_21BY9, "21:9"}, {GR_VAL_MONITOR_4BY3, "4:3"}, {0, 0} };
+    static const Choice sounds[] = { {"openal", "Activé"}, {"disabled", "Coupé"}, {0, 0} };
+    static const Choice synth[] = { {"yes", "Simulé"}, {"no", "Enregistrement d'origine"}, {0, 0} };
+    static const Choice replays[] = { {"0", "Non"}, {"2", "Faible"}, {"10", "Normal"}, {"30", "Élevé"}, {"100", "Parfait"}, {0, 0} };
+    static const Choice languages[] = { {"", "Celle du système"}, {"fra", "Français"}, {"eng", "English"},
+        {"spa", "Español"}, {"cat", "Català"}, {0, 0} };
+
+    static const Option disp[] =
+    {
+        { "Plein écran", 0, GFSCR_CONF_FILE, GFSCR_SECT_VALIDPROPS, GFSCR_ATT_FSCR, 0, YesNo, 0, 0, 0 },
+        { "Limite d'images par seconde", 0, GFSCR_CONF_FILE, GFSCR_SECT_VALIDPROPS, GFSCR_ATT_MAXREFRESH, 0, 0, 30, 360, 60, "%d" }
+    };
+    static const Option multi[] =
+    {
+        { "Type d'écran", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MONITOR, 0, monitors, 0, 0, 0 },
+        { "Répartir sur plusieurs écrans", "Une vue par écran, pour trois écrans autour de toi.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SPANSPLIT, 0, YesNo, 0, 0, 1 },
+        { "Compensation des bords", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_BEZELCOMP, "%", 0, 80, 150, 110, "%.0f %%" },
+        { "Distance à l'écran", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCREENDIST, 0, 0, 0.3f, 3, 1, "%.2f" },
+        { "Courbure des écrans", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_ARCRATIO, 0, 0, 0, 2, 1, "%.2f" }
+    };
+    static const Option gfx[] =
+    {
+        { "Qualité des effets", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADERS, 0, quality, 0, 0, 0 },
+        { "Ombres", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADOW_TYPE, 0, shadows, 0, 0, 1 },
+        { "Ombres sur", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
+        { "Volant visible en cockpit", "Touche W en course.", GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_STEERWHEEL, 0, YesNo, 0, 0, 0 },
+        { "Densité de la pluie", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_PRECIPDENSITY, "%", 0, 0, 100, 20, "%.0f %%" },
+        { "Fumée des pneus", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SMOKENB, 0, 0, 0, 600, 0, "%d" },
+        { "Traces de pneus par roue", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MAXSTRIPBYWHEEL, 0, 0, 0, 50, 0, "%d" },
+        { "Vitesse affichée en", 0, "config/osghudconfig.xml", "settings/speed", "unit", 0, units, 0, 0, 0 }
+    };
+    static const Option snd[] =
+    {
+        { "Son", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SOUND_STATE, 0, sounds, 0, 0, 0 },
+        { "Volume", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SOUND_VOLUME, "%", 0, 0, 100, 100, "%.0f %%" },
+        { "Bruit des moteurs", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ENGINE_SYNTH, 0, synth, 0, 0, 0 },
+        { "Musique des menus", 0, SND_PARAM_FILE, SND_SCT_MUSIC, SND_ATT_MUSIC_STATE, 0, Enabled, 0, 0, 0 },
+        { "Volume de la musique", 0, SND_PARAM_FILE, SND_SCT_MUSIC, SND_ATT_MUSIC_VOLUME, "%", 0, 0, 100, 40, "%.0f %%" },
+        { "Sons des menus", 0, SND_PARAM_FILE, SND_SCT_MENUSFX, SND_ATT_MENUSFX_STATE, 0, Enabled, 0, 0, 0 },
+        { "Volume des sons de menu", 0, SND_PARAM_FILE, SND_SCT_MENUSFX, SND_ATT_MENUSFX_VOLUME, "%", 0, 0, 100, 50, "%.0f %%" }
+    };
+    static const Option game[] =
+    {
+        { "Langue du jeu", 0, "config/language.xml", "Language", "language", 0, languages, 0, 0, 0 },
+        { "Attendre avant le départ", "La course ne démarre que quand tu appuies sur Entrée.",
+          RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_STARTPAUSED, 0, OnOff, 0, 0, 0 },
+        { "Rouler après l'arrivée", 0, RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_COOLDOWN, 0, OnOff, 0, 0, 0 },
+        { "Enregistrer un replay", 0, RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_REPLAY_RATE, 0, replays, 0, 0, 0 }
+    };
+
+    title("Affichage et son");
+
+    part("ÉCRAN");
+    screen();
+    DRAW(disp);
+    DRAW(multi);
+
+    part("GRAPHISMES");
+    static const int aa[] = { 1, 2, 4, 8, 16 }, tex[] = { 1024, 2048, 4096, 8192, 16384 },
+        sh[] = { 512, 1024, 2048, 4096, 8192 }, an[] = { 0, 1, 2 };
+    static const char *const aan[] = { "Non", "2x", "4x", "8x", "16x" },
+        *const texn[] = { "1024", "2048", "4096", "8192", "16384" },
+        *const shn[] = { "512", "1024", "2048", "4096", "8192" },
+        *const ann[] = { "Non", "Bilinéaire", "Trilinéaire" };
+    choiceNum("Anticrénelage", "Si le jeu ne démarre plus, remets Non.", GFSCR_CONF_FILE, Selected, "multi-sampling samples", aa, aan, 5, 1);
+    choiceNum("Taille des textures", 0, GFSCR_CONF_FILE, Selected, "max texture size", tex, texn, 5, 1024);
+    choiceNum("Filtrage des textures", "Rend la route nette au loin.", GFSCR_CONF_FILE, Selected, "anisotropic filtering", an, ann, 3, 1);
+    choiceNum("Finesse des ombres", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, sh, shn, 5, 1024);
+    DRAW(gfx);
+
+    part("SON");
+    DRAW(snd);
+
+    part("JEU");
+    DRAW(game);
+}

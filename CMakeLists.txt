@@ -167,6 +167,9 @@ ENDIF()
 # Sub-dirs to build ...
 ADD_SUBDIRECTORY(src)
 
+# Cars, tracks and races of OpenSimCorsa, on top of the base data.
+ADD_SUBDIRECTORY(contenu)
+
 IF(MSVC)
    INSTALL(FILES ${CMAKE_CURRENT_SOURCE_DIR}/doc/faq/faq.html DESTINATION ./doc)
    INSTALL(FILES ${CMAKE_CURRENT_SOURCE_DIR}/doc/userman/how_to_drive.html DESTINATION ./doc)

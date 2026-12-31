@@ -222,7 +222,7 @@ void TDriver::InitTrack(PTrack Track, PCarHandle CarHandle, PCarSettings* CarPar
     readConstSpecs(CarHandle);
 
     // Set initial fuel
-    double distance = Situation->_totLaps * mTrack->length;
+    double distance = Situation->_lapsPlanned * mTrack->length;
     mFuelStart = getFuel(distance);
 
     if (mLearning)
@@ -232,7 +232,7 @@ void TDriver::InitTrack(PTrack Track, PCarHandle CarHandle, PCarSettings* CarPar
     }
 
     if(mHASCPD)
-        mTiresStart = getTires(CarHandle, Situation->_totLaps);
+        mTiresStart = getTires(CarHandle, Situation->_lapsPlanned);
 
     GfParmSetNum(*CarParmHandle, SECT_CAR, PRM_FUEL, (char*)NULL, (tdble)mFuelStart);
 
@@ -246,7 +246,7 @@ void TDriver::InitTrack(PTrack Track, PCarHandle CarHandle, PCarSettings* CarPar
         GfParmReleaseHandle(handle);
     }
 
-    mSkillGlobal = MAX(0.7, 1.0 - 0.5 * globalskill / 10.0);
+    mSkillGlobal = RtDriverPace(MyBotName, mCarIndex);
     //load the driver skill level, range 0 - 1
 
     sprintf(buffer, "drivers/%s/%d/skill.xml", MyBotName, mCarIndex);
@@ -2334,7 +2334,7 @@ void TDriver::learnSpeedFactors()
     }
 
     // Setup for the next lap
-    if (mFromStart > 6.0 && mFromStart < 9.0 && oCar->_laps < oSituation->_totLaps && !mLearnLap)
+    if (mFromStart > 6.0 && mFromStart < 9.0 && oCar->_laps < oSituation->_lapsPlanned && !mLearnLap)
     {
         // Increase speed factors
         if (oCar->_laps >= 4)
@@ -2668,7 +2668,7 @@ void TDriver::calcMaxspeed()
             }
         }
 
-        mMaxspeed = mSkillGlobal * mMaxspeed;
+        mMaxspeed = mSkillGlobal * RtWeatherPace(oCar) * mMaxspeed;
 
         if(mHASTYC)
         {

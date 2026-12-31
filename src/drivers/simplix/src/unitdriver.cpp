@@ -1199,31 +1199,7 @@ void TDriver::GetSkillingParameters
 
         void*	SkillHandle	= NULL;
 
-        SkillHandle =	GfParmReadFile
-                ("config/raceman/extra/skill" PARAMEXT, GFPARM_RMODE_REREAD);
-
-        if (SkillHandle)
-        {
-            oSkillGlobal	= MAX(0.0,MIN(10.0,GfParmGetNum(SkillHandle,
-                                                         "skill",	"level", (char *) NULL,	10.0)));
-            oSkillGlobal	= MAX(0.7, 1.0 - 0.5 * oSkillGlobal	/ 10.0);
-            LogSimplix.debug("#LocalDir:	SkillGlobal: %g\n",	oSkillGlobal);
-            GfParmReleaseHandle(SkillHandle);
-        }
-        else
-        {
-            SkillHandle = GfParmReadFile("config/raceman/extra/skill" PARAMEXT,
-                GFPARM_RMODE_REREAD);
-
-            if (SkillHandle)
-            {
-                oSkillGlobal = MAX(0.0,MIN(10.0,GfParmGetNum(SkillHandle,
-                                                             "skill", "level", (char	*) NULL, 10.0)));
-                oSkillGlobal = MAX(0.7,	1.0	- 0.5 *	oSkillGlobal / 10.0);
-                LogSimplix.debug("#DataDir:	SkillGlobal: %g\n",	oSkillGlobal);
-                GfParmReleaseHandle(SkillHandle);
-            }
-        }
+        oSkillGlobal = RtDriverPace(MyBotName, oIndex);
 
         std::string path = TDriver::ROBOT_DIR;
 
@@ -4598,7 +4574,7 @@ double TDriver::CalcSkill(double TargetSpeed)
         }
         LogSimplix.debug("#TS: %g	DAP: %g	(%g)",
                          TargetSpeed,oDecelAdjustPerc,(1 - oDecelAdjustPerc/10));
-        TargetSpeed *= oSkillGlobal;
+        TargetSpeed *= oSkillGlobal * RtWeatherPace(oCar);
         LogSimplix.debug("#TS: %g\n",TargetSpeed);
 
         LogSimplix.debug("#%g	%g\n",oDecelAdjustPerc,(1 -	oDecelAdjustPerc/10));
