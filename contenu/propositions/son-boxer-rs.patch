@@ -1,0 +1,149 @@
+--- a/src/modules/sound/snddefault/CarSoundData.cpp
++++ b/src/modules/sound/snddefault/CarSoundData.cpp
+@@ -76,6 +76,7 @@
+     attenuation = 0.0f;
+     cameraDistance = 0.0f;
+     synthGear = 0;
++    synthFoot = 0.0f;
+     base_frequency = 0.0f;
+ }
+ 
+@@ -232,11 +233,15 @@
+     synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN));
+     synth.rpm = car->_enginerpm * 60.0f / (2.0f * (float)PI);
+     synth.gas = car->ctrl.accelCmd;
++    // The automatic clutch closes the throttle as the gear changes: remember it for a moment
++    synthFoot = MAX(car->ctrl.accelCmd, 0.85f * synthFoot);
+     synth.speed = car->_speed_xy;
+     synth.limiter = car->_enginerpmRedLine > 0.0f
+         && car->_enginerpm > 0.995f * car->_enginerpmRedLine && car->ctrl.accelCmd > 0.2f;
+ 
+     if (car->_gear != synthGear) {
++        if (car->_gear > synthGear && synthGear >= 1 && synthFoot > 0.4f)
++            synth.upShifts++;
+         synthGear = car->_gear;
+         synth.gearChanges++;
+     }
+--- a/src/modules/sound/snddefault/CarSoundData.h
++++ b/src/modules/sound/snddefault/CarSoundData.h
+@@ -72,6 +72,7 @@
+ 	QSoundChar skid_metal;
+ 	int prev_gear;
+ 	int synthGear;
++	float synthFoot;  // throttle, held for a moment
+ 
+ 	bool gear_changing;
+ 	bool bottom_crash;
+--- a/src/modules/sound/snddefault/EngineSynth.cpp
++++ b/src/modules/sound/snddefault/EngineSynth.cpp
+@@ -53,11 +53,12 @@
+ 
+ static const int Frames = 480;       // per buffer: 10 ms
+ static const int NbBuffers = 6;
++static const int QuickShiftCut = 6;  // buffers: 60 ms
+ static const float FadeTime = 0.12f; // s, when a voice changes
+ 
+ SynthInput::SynthInput() :
+     rpm(0.0f), gas(0.0f), speed(0.0f), pitch(1.0f), gain(0.0f), on(false),
+-    limiter(false), gearChanges(0), place(Outside)
++    limiter(false), gearChanges(0), upShifts(0), place(Outside)
+ {
+     pos[0] = pos[1] = pos[2] = 0.0f;
+ }
+@@ -74,12 +75,14 @@
+     int car;          // -1: none
+     float fade;
+     int gearChanges;
++    int upShifts;
++    int cut;          // buffers left without ignition, during a quick gear change
+     bool stereo;
+     double wind[4];
+     double windGain;
+     uint32_t seed;
+ 
+-    Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), stereo(false),
++    Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), upShifts(0), cut(0), stereo(false),
+         windGain(0.0), seed(12345)
+     {
+         std::fill(wind, wind + 4, 0.0);
+@@ -128,10 +131,38 @@
+     bool fill(Voice &v, const Wanted &w, bool silent, ALuint buffer);
+ };
+ 
++// Engines of our cars, beside those that come with firing-order.
++static std::vector<fo::EngineSpec> allEngines()
++{
++    std::vector<fo::EngineSpec> engines = fo::makeEngines();
++    fo::EngineSpec s;
++
++    // Bore, stroke, compression and speeds are the published ones. Valve timing and pipes are tuned
++    // so that the simulated torque has the shape of the real one: 465 N.m at 6300 rpm, 386 kW at 8500.
++    s.name = "GT Flat-six 4.0";
++    s.blurb = "4.0 L water-cooled flat-six, six throttles, 9000 rpm";
++    s.reductionStart = true; s.startFast = 300; s.startFlare = 1.1; s.startOpen = 1; s.startBypass = 0.4; s.startLoud = 2.8;
++    s.cyl = fo::layout(fo::even(6), {0, 1}, {0.455, 0.458, 0.452, 0.460, 0.454, 0.457});
++    s.litres = 3.996; s.boreStroke = 102.0 / 81.5; s.compression = 13.3;
++    s.idle = 900; s.redline = 9000; s.inertia = 0.12;
++    s.breath = 1.435; s.evo = 123; s.evc = 392; s.ivo = 330; s.ivc = 601;
++    s.friction = 0.62; s.burnDur = 56; s.burnVar = 0.025; s.walls = 0.91;
++    s.headerDia = 0.047;
++    s.exhaust = {{0.53, 0.0584, 12000, 0.98}, {0.45, 0.125, 5500, 0.95}, {0.39, 0.0631, 11000, 0.98}};
++    s.crossAfter = 1; s.crossMix = 0.5; s.steep = 1.2; s.crackle = 0.5; s.catalyst = 0.3;
++    s.runnerLen = 0.319; s.plenum = 6; s.inLevel = 0.50; s.mechLevel = 0.22; s.gearWhine = 0.15;
++    s.block = {{1150, 2500, 4500}};
++    s.mass = 1450; s.vmax = 296; s.gears = 7; s.spread = 4.46; s.shiftTime = 0.08;
++    s.grip = 1.15; s.pedalTime = 0.10;
++    engines.push_back(s);
++
++    return engines;
++}
++
+ // The engine described in the file of the car, else the closest one.
+ static fo::EngineSpec specOf(void *handle)
+ {
+-    const std::vector<fo::EngineSpec> engines = fo::makeEngines();
++    const std::vector<fo::EngineSpec> engines = allEngines();
+     std::string name = GfParmGetStr(handle, "Sound", "engine model", "");
+     const float redline = GfParmGetNum(handle, SECT_ENGINE, PRM_REVSLIM, NULL, 800.0f) * 60.0f / (2.0f * (float)PI);
+     const float idle = GfParmGetNum(handle, SECT_ENGINE, PRM_TICKOVER, NULL, 100.0f) * 60.0f / (2.0f * (float)PI);
+@@ -328,6 +359,8 @@
+             v.car = w.car;
+             v.stereo = w.stereo;
+             v.gearChanges = w.in.gearChanges;
++            v.upShifts = w.in.upShifts;
++            v.cut = 0;
+         }
+     }
+ 
+@@ -343,7 +376,20 @@
+         // An engine that idles is fed a little: with the throttle shut, it died away.
+         const float idle = std::max(0.0f, std::min(1.0f, (1500.0f - w.in.rpm) / 400.0f)) * 0.08f;
+ 
+-        v.engine->hold(w.in.rpm, std::max(w.in.gas, idle), w.in.limiter, w.in.on, 0.03);
++        // A gearbox with paddles changes up with the throttle open: the ignition is cut for a
++        // moment, and the unburnt mixture goes off in the hot exhaust. That is the crack heard.
++        if (v.upShifts != w.in.upShifts)
++        {
++            v.upShifts = w.in.upShifts;
++            if (v.engine->spec.shiftTime < 0.1 && w.in.rpm > 0.5 * v.engine->spec.redline)
++                v.cut = QuickShiftCut;
++        }
++
++        const bool cut = v.cut > 0;
++
++        if (cut)
++            v.cut--;
++        v.engine->hold(w.in.rpm, cut ? 1.0 : std::max(w.in.gas, idle), cut || w.in.limiter, w.in.on, 0.03);
+ 
+         if (v.gearChanges != w.in.gearChanges)
+         {
+--- a/src/modules/sound/snddefault/EngineSynth.h
++++ b/src/modules/sound/snddefault/EngineSynth.h
+@@ -33,6 +33,7 @@
+     bool on;         // false: engine off, or car out of the race
+     bool limiter;    // ignition cut by the rev limiter
+     int gearChanges; // counter
++    int upShifts;     // gears changed up with the throttle open
+     Place place;
+ 
+     SynthInput();
