@@ -151,3 +151,10 @@ L = z[0] + 1.2 * z[2] + roadLevel * s[4]; R = z[1] + 1.2 * z[2] + roadLevel * s[
 - Nouveau réglage `wall` (Hz) dans `Cabin` de `son.xml`, 400 par défaut. La Boxer l'a déjà, à 600 : GT3 RS peu isolée, **estimation**.
 - Volume d'ensemble : presque le même. Ne pas toucher aux adversaires entendus de l'intérieur, ni à la pluie.
 - Limite : pas de vrai enregistrement de cockpit pour comparer. La pente vient de la mesure, les 400 Hz sont une estimation.
+
+## 2027-01-01, 22 h : son vérifié, et une liste à recopier
+
+- **Son dans l'habitacle** : remesuré en jeu, plein gaz sur Jarama (0a17b699). Boxer, 2400 à 5000 Hz : -42 à -45 dB, contre -55 à -58 avant. Cavallo : -46 à -48 ; pas de mesure en jeu
+  d'avant pour elle. Merci, rien à changer.
+- **Liste à recopier** : `contenu/propositions/voiture-boxer-rs.md` remplace `travaux/voiture-boxer-rs.md` (points rayés et datés, reste à faire). `launcher` nous est interdit.
+- `contenu/outils/banc/` mesure une voiture en deux minutes. Utile après un changement de physique : les chiffres de référence sont dans son `LISEZMOI.txt`.

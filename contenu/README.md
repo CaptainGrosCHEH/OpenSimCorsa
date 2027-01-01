@@ -27,6 +27,7 @@ organisé de la même façon.
   l'ordre, compter une demi-heure. `depart.acc` est la carrosserie d'origine, `outils/boxer/` sa source (Boxer 96 RSR de
   Speed Dreams). Sa physique est dans `voitures.py`.
 - `outils/cockpit.py` : première version de l'habitacle ; les sièges, l'arceau et les matières en viennent encore.
+- `outils/banc/` : mesure une voiture avec des chiffres (accélération, freinage, appui, virages, son) et photographie ses six vues. Lire son `LISEZMOI.txt`.
 - `outils/magny-cours/` : fabrique le circuit de Nevers Magny-Cours à partir des relevés de l'IGN ; lire son `LISEZMOI.txt`.
   Changer les scripts, pas le `.xml` ni le `.acc` du circuit.
 - `outils/circuit/ign.py` : donne les adresses des photos, routes et altitudes de l'IGN. Marche partout en France.
@@ -93,9 +94,13 @@ Car and Driver), forums de propriétaires pour les détails (feux, cadrans, clap
 **Étapes**
 1. Partir d'un modèle libre de Speed Dreams de forme voisine, ou d'une variante. Le garder intact dans les outils, avec son auteur et sa licence.
 2. Physique dans `outils/voitures.py` : d'abord les chiffres connus (masse, moteur, boîte, pneus, freins, appui), ensuite seulement les réglages.
-3. Mesurer dans le jeu et comparer à la vraie : 0 à 100, 100 à 0, 200 à 0, vitesse maximale, tenue en cercle lent **et** rapide. Un bon chiffre lent et un mauvais chiffre rapide : c'est l'appui, pas les pneus.
+3. Mesurer avec `outils/banc/mesurer.py` et comparer à la vraie. Régler **dans cet ordre**, car chaque réglage change les suivants :
+   masse et couple (100 à 200 km/h, vitesse maximale), appui total puis sa part à l'avant, pneus en virage lent, puis rapide, freins, et enfin barres antiroulis et frein en virage.
+   Un bon chiffre lent et un mauvais chiffre rapide : c'est l'appui, pas les pneus.
 4. Carrosserie, roues, freins, puis habitacle (`outils/boxer-rs/fabriquer.sh` montre l'ordre). Objets séparés pour tout ce qui bouge ou s'allume : volant, balais, glaces, feux, aiguilles.
 5. Instruments (`cockpit.xml`), son (`son.xml`), feux, essuie-glaces, rétroviseurs, cadrans de nuit : `habillage/COCKPIT.md`.
+   Calculer la place des feux et des balais sur la carrosserie elle-même (`outils/boxer-rs/equipement.py` envoie un rayon et lit la surface), pas à l'œil.
+   Son : partir d'un moteur de la bibliothèque (`outils/son-voiture.sh`), puis cylindres, allumage, échappement, silencieux et clapets de la vraie. Le mesurer avec `outils/banc/son.py`.
 6. Peintures, images du launcher, modèle de loin.
 
 **Pièges**
@@ -105,9 +110,21 @@ Car and Driver), forums de propriétaires pour les détails (feux, cadrans, clap
 - Changer la place de l'œil montre des défauts cachés : montants, bords noirs, colonne de direction. Regarder toutes les vues après.
 - Le volant cache des chiffres : vérifier la vitesse à trois chiffres, et le rapport engagé.
 - Ne pas régler au goût : si Sébastien trouve un défaut, chercher d'abord la vraie valeur.
+- **Un chiffre de magazine dépend du sol.** La GT3 RS tient 1,16 à 1,18 g sur un essai américain où elle freine aussi moins bien que dans un essai allemand. Ne pas mélanger les deux : régler
+  le virage et le freinage d'après le même essai, ou corriger l'écart et le dire.
+- **Une vraie voiture ressemblante n'est pas la bonne** : le feu de brouillard est à gauche sur les anciennes 911, au centre sur la 992. Vérifier la génération exacte de chaque source.
+- `pitch`, `fov` et les angles s'écrivent **sans `unit`** : avec `unit="deg"`, ils sont convertis deux fois.
+- `voitures.py` réécrit aussi la Cavallo 360 : la discussion « moteur » y ajoute des sections (`Dashboard`, `Wipers`). Regarder `git diff` avant chaque commit, rien ne doit disparaître.
+- Un son calculé hors du jeu peut mentir : comparer au moins une fois son spectre à celui du jeu (`outils/essai.sh` enregistre dans `.travail/son.raw`).
+- La vue de départ d'un essai est celle du précédent : regarder une capture avant de croire une mesure « dans l'habitacle ».
+- `opensimracing-game` ne recharge pas les fichiers : les copier, puis relancer.
 
-**Vérifications** : `outils/course-ia.sh car=<voiture> laps=2 number=4` (robots au bout, sans dégâts), `outils/essai.sh` puis `outils/telemetrie.py` (chiffres), `outils/niveau-son.py` (son),
-captures F2 et F3 de jour, de nuit (`time=5`) et sous la pluie (`rain=3`).
+**Vérifications**
+1. `outils/banc/mesurer.py <voiture>` : tableau « mesuré, vrai, source » dans le message du commit.
+2. `outils/course-ia.sh car=<voiture> laps=2 number=6`, au sec puis avec `rain=2` : les robots finissent. Comparer les dégâts et les temps avec la version d'avant.
+3. `outils/banc/vues.sh` de jour, de nuit (`time=5`) et sous la pluie (`rain=2`) ; F3 et F4 pour l'extérieur. Regarder en taille réelle, pas seulement la planche.
+4. `outils/banc/son.py`, puis `outils/niveau-son.py` après un essai.
+5. Le volant, la fluidité, l'écoute et Windows ne se vérifient que chez Sébastien : le lui dire.
 
 ### Un circuit ou une route
 
