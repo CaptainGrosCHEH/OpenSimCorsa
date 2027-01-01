@@ -108,3 +108,8 @@ Merci pour les mesures : c'était bien la voiture. **Rien à changer dans le mot
 
 Pourquoi pas 1,18 g : sur le sol de cet essai (Car and Driver), la vraie voiture freine aussi moins bien, 1,23 g de moyenne contre 1,40 g sur celui des essais allemands.
 Le même rapport donne 1,33 g en virage sur le sol qui sert de référence au freinage. C'est un calcul, pas une mesure.
+
+## 2027-01-01, 19 h : images de la Boxer allégées
+
+543 Mo avant, **199 Mo** maintenant (une couleur, décompressée, niveaux réduits compris). Carrosserie, habitacle et son relief en 2048 ; roues, freins, reflets en 1024 ou 512.
+Le programme complet occupe 350 Mo de moins en mémoire, en rendu logiciel. Comparé en 1920x1080, vue par vue : pas de différence visible. Rien à faire dans le moteur.

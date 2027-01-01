@@ -86,7 +86,14 @@ base = engine.text
 
 road = Car(base)
 ranges(road, (20, 120), 80, 14, (70, 140))
-write(road, 'contenu/cars/models/sc-cavallo-360/sc-cavallo-360.xml')
+# The no-wheel view and the wipers are added to this file by habillage/cavallo-360/equiper.py : keep them
+ROAD = 'contenu/cars/models/sc-cavallo-360/sc-cavallo-360.xml'
+now = open(ROAD, encoding='utf-8').read()
+for pat, before in ((r'(?:\t<!-- Vue sans volant[^\n]*\n)?\t<section name="Dashboard">\n.*?\n\t</section>\n\n?', '\t<section name="Sound">\n'),
+                    (r'\t\t<section name="Wipers">\n.*?\n\t\t</section>\n\n?', '\t\t<section name="Steer Wheel">\n')):
+    m = re.search(pat, now, re.S)
+    if m: road.text = road.text.replace(before, m[0] + before, 1)
+write(road, ROAD)
 
 gt = Car(base.replace('sc-cavallo-360', 'gt2-cavallo-360').replace('name="Cavallo 360"', 'name="Cavallo 360 GT2"'))
 gt.set('Car', 'category', 'LS-GT2')
@@ -214,12 +221,12 @@ rs.set('Bonnet', 'zpos', 1.05)
 rs.set('Driver', 'xpos', -0.11)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
-# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : high and close, the warning lamps just above the bottom of the screen
+# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : high, 57 cm from the dials, the warning lamps just above the bottom of the screen
 rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
-\t\t<attnum name="xpos" unit="m" val="-0.035"/>
+\t\t<attnum name="xpos" unit="m" val="-0.12"/>
 \t\t<attnum name="ypos" unit="m" val="0.2924"/>
-\t\t<attnum name="zpos" unit="m" val="0.92"/>
-\t\t<attnum name="pitch" val="-2.5"/>
+\t\t<attnum name="zpos" unit="m" val="0.955"/>
+\t\t<attnum name="pitch" val="-1.7"/>
 		<attnum name="fov" val="55"/>
 \t</section>
 
