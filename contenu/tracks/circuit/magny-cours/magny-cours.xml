@@ -200,6 +200,7 @@
   <section name="Starting Grid">
     <attnum name="rows" val="2" />
     <attstr name="pole position side" val="right" />
+    <attstr name="pole position side rolling" val="left" />
     <attnum name="distance to start" unit="m" val="8.0" />
     <attnum name="distance between columns" unit="m" val="16.0" />
     <attnum name="offset within a column" unit="m" val="8.0" />
@@ -251,15 +252,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.25535" />
-          <attnum name="end width" unit="m" val="4.28607" />
+          <attnum name="start width" unit="m" val="5.45535" />
+          <attnum name="end width" unit="m" val="5.48607" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.30521" />
+          <attnum name="width" unit="m" val="1.10521" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -297,15 +303,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.38668" />
-          <attnum name="end width" unit="m" val="4.40574" />
+          <attnum name="start width" unit="m" val="5.58668" />
+          <attnum name="end width" unit="m" val="5.60574" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.2046" />
+          <attnum name="width" unit="m" val="1.0046" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -343,15 +354,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.481" />
-          <attnum name="end width" unit="m" val="4.49412" />
+          <attnum name="start width" unit="m" val="5.681" />
+          <attnum name="end width" unit="m" val="5.69412" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.12934" />
+          <attnum name="width" unit="m" val="0.929344" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -389,15 +405,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.56188" />
-          <attnum name="end width" unit="m" val="4.61951" />
+          <attnum name="start width" unit="m" val="5.76188" />
+          <attnum name="end width" unit="m" val="5.81951" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.06158" />
+          <attnum name="width" unit="m" val="0.861584" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -436,15 +457,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.6246" />
-          <attnum name="end width" unit="m" val="4.64263" />
+          <attnum name="start width" unit="m" val="5.8246" />
+          <attnum name="end width" unit="m" val="5.84263" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.0565" />
+          <attnum name="width" unit="m" val="0.856497" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -482,15 +508,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.74845" />
-          <attnum name="end width" unit="m" val="4.85756" />
+          <attnum name="start width" unit="m" val="5.94845" />
+          <attnum name="end width" unit="m" val="6.05756" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.95068" />
+          <attnum name="width" unit="m" val="0.750681" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -529,15 +560,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.96693" />
-          <attnum name="end width" unit="m" val="5.0828" />
+          <attnum name="start width" unit="m" val="6.16693" />
+          <attnum name="end width" unit="m" val="6.2828" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.8413" />
+          <attnum name="width" unit="m" val="0.641305" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -710,6 +746,11 @@
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
         </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="2.03252" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
+        </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
           <attnum name="height" unit="m" val="3" />
@@ -756,6 +797,11 @@
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="5.75839" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -804,6 +850,11 @@
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
         </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="7.34168" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
+        </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
           <attnum name="height" unit="m" val="3" />
@@ -841,15 +892,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="14.4268" />
-          <attnum name="end width" unit="m" val="14.5199" />
+          <attnum name="start width" unit="m" val="15.6268" />
+          <attnum name="end width" unit="m" val="15.7199" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.64462" />
+          <attnum name="width" unit="m" val="0.444625" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -888,15 +944,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="14.5614" />
-          <attnum name="end width" unit="m" val="14.7447" />
+          <attnum name="start width" unit="m" val="15.7614" />
+          <attnum name="end width" unit="m" val="15.9447" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.6031" />
+          <attnum name="width" unit="m" val="0.403101" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -935,15 +996,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="14.6211" />
-          <attnum name="end width" unit="m" val="15.0437" />
+          <attnum name="start width" unit="m" val="15.8211" />
+          <attnum name="end width" unit="m" val="16.2437" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.72663" />
+          <attnum name="width" unit="m" val="0.526629" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -982,15 +1048,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="14.9593" />
-          <attnum name="end width" unit="m" val="14.9114" />
+          <attnum name="start width" unit="m" val="16.1593" />
+          <attnum name="end width" unit="m" val="16.1114" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.81107" />
+          <attnum name="width" unit="m" val="0.611067" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -1039,6 +1110,11 @@
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
         </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="9.95337" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
+        </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
           <attnum name="height" unit="m" val="3" />
@@ -1085,6 +1161,11 @@
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="9.63991" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -1544,15 +1625,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="7.96821" />
-          <attnum name="end width" unit="m" val="7.77087" />
+          <attnum name="start width" unit="m" val="13.3741" />
+          <attnum name="end width" unit="m" val="13.1768" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="6.60594" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="5.40594" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="grass" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -1591,15 +1677,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="7.21435" />
-          <attnum name="end width" unit="m" val="7.57476" />
+          <attnum name="start width" unit="m" val="13.1768" />
+          <attnum name="end width" unit="m" val="13.5372" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="7.16246" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="5.96246" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="grass" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5533,15 +5624,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="7.1862" />
-          <attnum name="end width" unit="m" val="4.14172" />
+          <attnum name="start width" unit="m" val="8.3862" />
+          <attnum name="end width" unit="m" val="5.34172" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.58566" />
+          <attnum name="width" unit="m" val="0.38566" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5610,15 +5706,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="14.153" />
-          <attnum name="end width" unit="m" val="14.2507" />
+          <attnum name="start width" unit="m" val="15.353" />
+          <attnum name="end width" unit="m" val="15.4507" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.53381" />
+          <attnum name="width" unit="m" val="0.33381" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5657,15 +5758,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="13.9668" />
-          <attnum name="end width" unit="m" val="14.2785" />
+          <attnum name="start width" unit="m" val="15.1668" />
+          <attnum name="end width" unit="m" val="15.4785" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.81775" />
+          <attnum name="width" unit="m" val="0.617747" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5704,15 +5810,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="13.8845" />
-          <attnum name="end width" unit="m" val="16.1518" />
+          <attnum name="start width" unit="m" val="15.0845" />
+          <attnum name="end width" unit="m" val="17.3518" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.21181" />
+          <attnum name="width" unit="m" val="1.01181" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5751,15 +5862,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="1.2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="15.6141" />
-          <attnum name="end width" unit="m" val="19.9543" />
+          <attnum name="start width" unit="m" val="16.8141" />
+          <attnum name="end width" unit="m" val="21.1543" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.74943" />
+          <attnum name="width" unit="m" val="1.54943" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5815,15 +5931,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="1.31909" />
-          <attnum name="end width" unit="m" val="1.31909" />
+          <attnum name="start width" unit="m" val="2.51909" />
+          <attnum name="end width" unit="m" val="2.51909" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.67853" />
+          <attnum name="width" unit="m" val="0.478532" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5862,15 +5983,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="0.774869" />
-          <attnum name="end width" unit="m" val="0.774869" />
+          <attnum name="start width" unit="m" val="1.97487" />
+          <attnum name="end width" unit="m" val="1.97487" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.22276" />
+          <attnum name="width" unit="m" val="1.02276" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5909,15 +6035,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="0.574114" />
-          <attnum name="end width" unit="m" val="0.574114" />
+          <attnum name="start width" unit="m" val="1.77411" />
+          <attnum name="end width" unit="m" val="1.77411" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.42351" />
+          <attnum name="width" unit="m" val="1.22351" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -5956,15 +6087,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="0.496217" />
-          <attnum name="end width" unit="m" val="0.496217" />
+          <attnum name="start width" unit="m" val="1.69622" />
+          <attnum name="end width" unit="m" val="1.69622" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.50141" />
+          <attnum name="width" unit="m" val="1.30141" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6003,15 +6139,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="0.46265" />
-          <attnum name="end width" unit="m" val="0.46265" />
+          <attnum name="start width" unit="m" val="1.66265" />
+          <attnum name="end width" unit="m" val="1.66265" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.53498" />
+          <attnum name="width" unit="m" val="1.33498" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6050,15 +6191,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="0.748814" />
-          <attnum name="end width" unit="m" val="1.37895" />
+          <attnum name="start width" unit="m" val="1.94881" />
+          <attnum name="end width" unit="m" val="2.57895" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.24881" />
+          <attnum name="width" unit="m" val="1.04881" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6080,15 +6226,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="1.2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="24.7633" />
-          <attnum name="end width" unit="m" val="24.8026" />
+          <attnum name="start width" unit="m" val="25.9633" />
+          <attnum name="end width" unit="m" val="26.0026" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="7.31502" />
+          <attnum name="width" unit="m" val="6.11502" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6097,15 +6248,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="1.55821" />
-          <attnum name="end width" unit="m" val="1.98699" />
+          <attnum name="start width" unit="m" val="2.75821" />
+          <attnum name="end width" unit="m" val="3.18699" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.06955" />
+          <attnum name="width" unit="m" val="0.869549" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6127,15 +6283,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="25.3274" />
-          <attnum name="end width" unit="m" val="24.2567" />
+          <attnum name="start width" unit="m" val="26.5274" />
+          <attnum name="end width" unit="m" val="25.4567" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="6.79018" />
+          <attnum name="width" unit="m" val="5.59018" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6144,15 +6305,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="1.59187" />
-          <attnum name="end width" unit="m" val="2.55649" />
+          <attnum name="start width" unit="m" val="2.79187" />
+          <attnum name="end width" unit="m" val="3.75649" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.46467" />
+          <attnum name="width" unit="m" val="1.26467" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6174,15 +6340,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="25.5387" />
-          <attnum name="end width" unit="m" val="25.5379" />
+          <attnum name="start width" unit="m" val="26.7387" />
+          <attnum name="end width" unit="m" val="26.7379" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="5.50822" />
+          <attnum name="width" unit="m" val="4.30822" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6191,15 +6362,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="1.99619" />
-          <attnum name="end width" unit="m" val="2.00373" />
+          <attnum name="start width" unit="m" val="3.19619" />
+          <attnum name="end width" unit="m" val="3.20373" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="3.02497" />
+          <attnum name="width" unit="m" val="1.82497" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6221,15 +6397,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="26.202" />
-          <attnum name="end width" unit="m" val="25.781" />
+          <attnum name="start width" unit="m" val="27.402" />
+          <attnum name="end width" unit="m" val="26.981" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="4.84414" />
+          <attnum name="width" unit="m" val="3.64414" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6238,15 +6419,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="1.79572" />
-          <attnum name="end width" unit="m" val="4.70217" />
+          <attnum name="start width" unit="m" val="2.99572" />
+          <attnum name="end width" unit="m" val="5.90217" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="3.23297" />
+          <attnum name="width" unit="m" val="2.03297" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6268,15 +6454,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="26.5898" />
-          <attnum name="end width" unit="m" val="26.0293" />
+          <attnum name="start width" unit="m" val="27.7898" />
+          <attnum name="end width" unit="m" val="27.2293" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="4.03534" />
+          <attnum name="width" unit="m" val="2.83534" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6315,15 +6506,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="26.6348" />
-          <attnum name="end width" unit="m" val="26.3317" />
+          <attnum name="start width" unit="m" val="27.8348" />
+          <attnum name="end width" unit="m" val="27.5317" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="3.42992" />
+          <attnum name="width" unit="m" val="2.22992" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6503,15 +6699,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="26.0464" />
-          <attnum name="end width" unit="m" val="25.4715" />
+          <attnum name="start width" unit="m" val="27.2464" />
+          <attnum name="end width" unit="m" val="26.6715" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.12929" />
+          <attnum name="width" unit="m" val="0.929291" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -6550,15 +6751,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="25.8757" />
-          <attnum name="end width" unit="m" val="22.2206" />
+          <attnum name="start width" unit="m" val="27.0757" />
+          <attnum name="end width" unit="m" val="23.4206" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.72511" />
+          <attnum name="width" unit="m" val="0.525115" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -8376,15 +8582,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="10.9561" />
-          <attnum name="end width" unit="m" val="17.8343" />
+          <attnum name="start width" unit="m" val="13.4893" />
+          <attnum name="end width" unit="m" val="20.3676" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.98127" />
+          <attnum name="width" unit="m" val="0.448044" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="2.53322" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="road1" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -8611,15 +8822,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="13.8251" />
-          <attnum name="end width" unit="m" val="14.4191" />
+          <attnum name="start width" unit="m" val="35.0564" />
+          <attnum name="end width" unit="m" val="35.6503" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="22.4312" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="21.2312" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -8658,15 +8874,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="11.0022" />
-          <attnum name="end width" unit="m" val="11.3325" />
+          <attnum name="start width" unit="m" val="35.6503" />
+          <attnum name="end width" unit="m" val="35.9807" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="25.8482" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="24.6482" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -8705,15 +8926,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="11.9776" />
-          <attnum name="end width" unit="m" val="12.1321" />
+          <attnum name="start width" unit="m" val="35.9807" />
+          <attnum name="end width" unit="m" val="36.1352" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="25.2031" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="24.0031" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -8752,15 +8978,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="13.6231" />
-          <attnum name="end width" unit="m" val="12.8885" />
+          <attnum name="start width" unit="m" val="36.1352" />
+          <attnum name="end width" unit="m" val="35.4005" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="23.712" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="22.512" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -12125,15 +12356,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="19.9889" />
-          <attnum name="end width" unit="m" val="23.3947" />
+          <attnum name="start width" unit="m" val="25.5214" />
+          <attnum name="end width" unit="m" val="28.9272" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="6.73251" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="5.53251" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -12172,15 +12408,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="21.0532" />
-          <attnum name="end width" unit="m" val="24.7667" />
+          <attnum name="start width" unit="m" val="28.9272" />
+          <attnum name="end width" unit="m" val="32.6407" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="9.07401" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="7.87401" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -12219,15 +12460,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="18.5927" />
-          <attnum name="end width" unit="m" val="24.9788" />
+          <attnum name="start width" unit="m" val="32.6407" />
+          <attnum name="end width" unit="m" val="39.0269" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="15.248" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="14.048" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -12266,15 +12512,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="21.3225" />
-          <attnum name="end width" unit="m" val="21.5058" />
+          <attnum name="start width" unit="m" val="39.0269" />
+          <attnum name="end width" unit="m" val="39.2102" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="18.9043" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="17.7043" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -12689,15 +12940,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="18.2203" />
-          <attnum name="end width" unit="m" val="14.1123" />
+          <attnum name="start width" unit="m" val="23.9467" />
+          <attnum name="end width" unit="m" val="19.8387" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="6.9264" />
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
+          <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="5.7264" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="road1" />
-          <attstr name="style" val="plan" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -13206,15 +13462,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="19.3789" />
-          <attnum name="end width" unit="m" val="12.9055" />
+          <attnum name="start width" unit="m" val="20.5789" />
+          <attnum name="end width" unit="m" val="14.1055" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.51584" />
+          <attnum name="width" unit="m" val="0.315837" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -13488,15 +13749,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="6.77789" />
-          <attnum name="end width" unit="m" val="6.43799" />
+          <attnum name="start width" unit="m" val="7.97789" />
+          <attnum name="end width" unit="m" val="7.63799" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.67012" />
+          <attnum name="width" unit="m" val="0.470121" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -13552,15 +13818,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.49111" />
-          <attnum name="end width" unit="m" val="3.4093" />
+          <attnum name="start width" unit="m" val="5.69111" />
+          <attnum name="end width" unit="m" val="4.6093" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.87755" />
+          <attnum name="width" unit="m" val="0.677552" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -13599,15 +13870,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="3.57773" />
-          <attnum name="end width" unit="m" val="3.58527" />
+          <attnum name="start width" unit="m" val="4.77773" />
+          <attnum name="end width" unit="m" val="4.78527" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.70911" />
+          <attnum name="width" unit="m" val="0.509114" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -15942,15 +16218,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.51505" />
-          <attnum name="end width" unit="m" val="4.59952" />
+          <attnum name="start width" unit="m" val="5.71505" />
+          <attnum name="end width" unit="m" val="5.79952" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.34221" />
+          <attnum name="width" unit="m" val="1.14221" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -15989,15 +16270,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="5.11865" />
-          <attnum name="end width" unit="m" val="5.25402" />
+          <attnum name="start width" unit="m" val="6.31865" />
+          <attnum name="end width" unit="m" val="6.45402" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="1.82308" />
+          <attnum name="width" unit="m" val="0.623078" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16234,6 +16520,11 @@
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
         </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="5.62161" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
+        </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
           <attnum name="height" unit="m" val="1.1" />
@@ -16280,6 +16571,11 @@
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="5.61278" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16328,6 +16624,11 @@
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
         </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="8.8937" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
+        </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
           <attnum name="height" unit="m" val="1.1" />
@@ -16375,6 +16676,11 @@
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
         </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="9.75098" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
+        </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
           <attnum name="height" unit="m" val="1.1" />
@@ -16395,15 +16701,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="33.4738" />
-          <attnum name="end width" unit="m" val="31.3376" />
+          <attnum name="start width" unit="m" val="34.6738" />
+          <attnum name="end width" unit="m" val="32.5376" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.16391" />
+          <attnum name="width" unit="m" val="0.963906" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16421,6 +16732,11 @@
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="10.1842" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16442,15 +16758,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="31.2317" />
-          <attnum name="end width" unit="m" val="29.2785" />
+          <attnum name="start width" unit="m" val="32.4317" />
+          <attnum name="end width" unit="m" val="30.4785" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.26982" />
+          <attnum name="width" unit="m" val="1.06982" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16468,6 +16789,11 @@
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="10.1294" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16489,15 +16815,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="29.3001" />
-          <attnum name="end width" unit="m" val="25.2086" />
+          <attnum name="start width" unit="m" val="30.5001" />
+          <attnum name="end width" unit="m" val="26.4086" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.24826" />
+          <attnum name="width" unit="m" val="1.04826" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16515,6 +16846,11 @@
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="10.0506" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="grass" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16536,15 +16872,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="25.4454" />
-          <attnum name="end width" unit="m" val="23.9227" />
+          <attnum name="start width" unit="m" val="26.6454" />
+          <attnum name="end width" unit="m" val="25.1227" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="2.01147" />
+          <attnum name="width" unit="m" val="0.811473" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16583,15 +16924,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="24.0165" />
-          <attnum name="end width" unit="m" val="21.8891" />
+          <attnum name="start width" unit="m" val="25.2165" />
+          <attnum name="end width" unit="m" val="23.0891" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.91763" />
+          <attnum name="width" unit="m" val="0.717628" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16630,15 +16976,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="4" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="22.1529" />
-          <attnum name="end width" unit="m" val="20.0191" />
+          <attnum name="start width" unit="m" val="23.3529" />
+          <attnum name="end width" unit="m" val="21.2191" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.6538" />
+          <attnum name="width" unit="m" val="0.453798" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -16818,15 +17169,20 @@
         <attstr name="surface" val="asphalt" />
         <attnum name="profil steps length" unit="m" val="1.2" />
         <section name="Left Side">
-          <attnum name="start width" unit="m" val="14.077" />
-          <attnum name="end width" unit="m" val="13.6537" />
+          <attnum name="start width" unit="m" val="15.277" />
+          <attnum name="end width" unit="m" val="14.8537" />
           <attstr name="surface" val="gravel" />
         </section>
         <section name="Left Border">
-          <attnum name="width" unit="m" val="1.88956" />
+          <attnum name="width" unit="m" val="0.68956" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Left Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Left Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17446,15 +17802,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="16.8178" />
-          <attnum name="end width" unit="m" val="17.6418" />
+          <attnum name="start width" unit="m" val="18.0178" />
+          <attnum name="end width" unit="m" val="18.8418" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.68083" />
+          <attnum name="width" unit="m" val="1.48083" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17492,15 +17853,20 @@
           <attstr name="style" val="fence" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="17.4727" />
-          <attnum name="end width" unit="m" val="17.4707" />
+          <attnum name="start width" unit="m" val="18.6727" />
+          <attnum name="end width" unit="m" val="18.6707" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.85" />
+          <attnum name="width" unit="m" val="1.65" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17538,15 +17904,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="17.4707" />
-          <attnum name="end width" unit="m" val="15.2324" />
+          <attnum name="start width" unit="m" val="18.6707" />
+          <attnum name="end width" unit="m" val="16.4324" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.85" />
+          <attnum name="width" unit="m" val="1.65" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17584,15 +17955,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="15.2324" />
-          <attnum name="end width" unit="m" val="11.5082" />
+          <attnum name="start width" unit="m" val="16.4324" />
+          <attnum name="end width" unit="m" val="12.7082" />
           <attstr name="surface" val="grass" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.85" />
+          <attnum name="width" unit="m" val="1.65" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17630,15 +18006,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="11.5082" />
-          <attnum name="end width" unit="m" val="11.4403" />
+          <attnum name="start width" unit="m" val="12.7082" />
+          <attnum name="end width" unit="m" val="12.6403" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.85" />
+          <attnum name="width" unit="m" val="1.65" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17676,15 +18057,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="11.5547" />
-          <attnum name="end width" unit="m" val="11.3019" />
+          <attnum name="start width" unit="m" val="12.7547" />
+          <attnum name="end width" unit="m" val="12.5019" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.73559" />
+          <attnum name="width" unit="m" val="1.53559" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17722,15 +18108,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="11.3875" />
-          <attnum name="end width" unit="m" val="11.2644" />
+          <attnum name="start width" unit="m" val="12.5875" />
+          <attnum name="end width" unit="m" val="12.4644" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.65" />
+          <attnum name="width" unit="m" val="1.45" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17768,15 +18159,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="11.2839" />
-          <attnum name="end width" unit="m" val="10.2349" />
+          <attnum name="start width" unit="m" val="12.4839" />
+          <attnum name="end width" unit="m" val="11.4349" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.6305" />
+          <attnum name="width" unit="m" val="1.4305" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17814,15 +18210,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="10.4062" />
-          <attnum name="end width" unit="m" val="8.35985" />
+          <attnum name="start width" unit="m" val="11.6062" />
+          <attnum name="end width" unit="m" val="9.55985" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.45928" />
+          <attnum name="width" unit="m" val="1.25928" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17860,15 +18261,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="8.47727" />
-          <attnum name="end width" unit="m" val="6.43105" />
+          <attnum name="start width" unit="m" val="9.67727" />
+          <attnum name="end width" unit="m" val="7.63105" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.34185" />
+          <attnum name="width" unit="m" val="1.14185" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17906,15 +18312,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="6.43236" />
-          <attnum name="end width" unit="m" val="4.47175" />
+          <attnum name="start width" unit="m" val="7.63236" />
+          <attnum name="end width" unit="m" val="5.67175" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.34054" />
+          <attnum name="width" unit="m" val="1.14054" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17952,15 +18363,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.54576" />
-          <attnum name="end width" unit="m" val="4.46038" />
+          <attnum name="start width" unit="m" val="5.74576" />
+          <attnum name="end width" unit="m" val="5.66038" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.26653" />
+          <attnum name="width" unit="m" val="1.06653" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -17998,15 +18414,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.38607" />
-          <attnum name="end width" unit="m" val="4.41825" />
+          <attnum name="start width" unit="m" val="5.58607" />
+          <attnum name="end width" unit="m" val="5.61825" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.14085" />
+          <attnum name="width" unit="m" val="0.940848" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -18044,15 +18465,20 @@
           <attstr name="style" val="wall" />
         </section>
         <section name="Right Side">
-          <attnum name="start width" unit="m" val="4.33245" />
-          <attnum name="end width" unit="m" val="4.33391" />
+          <attnum name="start width" unit="m" val="5.53245" />
+          <attnum name="end width" unit="m" val="5.53391" />
           <attstr name="surface" val="road1" />
         </section>
         <section name="Right Border">
-          <attnum name="width" unit="m" val="2.22665" />
+          <attnum name="width" unit="m" val="1.02665" />
           <attnum name="height" unit="m" val="0" />
           <attstr name="surface" val="asphalt" />
           <attstr name="style" val="plan" />
+        </section>
+        <section name="Right Kerb">
+          <attnum name="width" unit="m" val="1.2" />
+          <attnum name="height" unit="m" val="0" />
+          <attstr name="surface" val="curb-magny" />
         </section>
         <section name="Right Barrier">
           <attnum name="width" unit="m" val="0.1" />
@@ -18333,9 +18759,9 @@
         <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="593.431" />
-        <attnum name="y" unit="m" val="631.529" />
-        <attnum name="z" unit="m" val="10.843" />
+        <attnum name="x" unit="m" val="593.868" />
+        <attnum name="y" unit="m" val="630.812" />
+        <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
     <section name="15">
@@ -18347,14 +18773,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="593.442" />
-        <attnum name="y" unit="m" val="631.512" />
+        <attnum name="x" unit="m" val="593.005" />
+        <attnum name="y" unit="m" val="632.229" />
         <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="593.868" />
         <attnum name="y" unit="m" val="630.812" />
-        <attnum name="z" unit="m" val="10.843" />
+        <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
     <section name="16">
@@ -18368,11 +18794,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="593.005" />
         <attnum name="y" unit="m" val="632.229" />
-        <attnum name="z" unit="m" val="10.823" />
+        <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="593.286" />
-        <attnum name="y" unit="m" val="631.768" />
+        <attnum name="x" unit="m" val="593.868" />
+        <attnum name="y" unit="m" val="630.812" />
         <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
@@ -18385,13 +18811,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="593.296" />
-        <attnum name="y" unit="m" val="631.751" />
-        <attnum name="z" unit="m" val="10.823" />
+        <attnum name="x" unit="m" val="593.005" />
+        <attnum name="y" unit="m" val="632.229" />
+        <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="593.577" />
-        <attnum name="y" unit="m" val="631.290" />
+        <attnum name="x" unit="m" val="593.868" />
+        <attnum name="y" unit="m" val="630.812" />
         <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
@@ -18404,9 +18830,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="593.588" />
-        <attnum name="y" unit="m" val="631.273" />
-        <attnum name="z" unit="m" val="10.823" />
+        <attnum name="x" unit="m" val="593.005" />
+        <attnum name="y" unit="m" val="632.229" />
+        <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="593.868" />
@@ -18428,9 +18854,9 @@
         <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="723.624" />
-        <attnum name="y" unit="m" val="744.391" />
-        <attnum name="z" unit="m" val="6.385" />
+        <attnum name="x" unit="m" val="724.244" />
+        <attnum name="y" unit="m" val="743.825" />
+        <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
     <section name="20">
@@ -18442,14 +18868,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.638" />
-        <attnum name="y" unit="m" val="744.378" />
+        <attnum name="x" unit="m" val="723.018" />
+        <attnum name="y" unit="m" val="744.944" />
         <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="724.244" />
         <attnum name="y" unit="m" val="743.825" />
-        <attnum name="z" unit="m" val="6.385" />
+        <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
     <section name="21">
@@ -18463,11 +18889,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="723.018" />
         <attnum name="y" unit="m" val="744.944" />
-        <attnum name="z" unit="m" val="6.365" />
+        <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="723.417" />
-        <attnum name="y" unit="m" val="744.580" />
+        <attnum name="x" unit="m" val="724.244" />
+        <attnum name="y" unit="m" val="743.825" />
         <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
@@ -18480,13 +18906,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.432" />
-        <attnum name="y" unit="m" val="744.566" />
-        <attnum name="z" unit="m" val="6.365" />
+        <attnum name="x" unit="m" val="723.018" />
+        <attnum name="y" unit="m" val="744.944" />
+        <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="723.830" />
-        <attnum name="y" unit="m" val="744.202" />
+        <attnum name="x" unit="m" val="724.244" />
+        <attnum name="y" unit="m" val="743.825" />
         <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
@@ -18499,9 +18925,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.845" />
-        <attnum name="y" unit="m" val="744.189" />
-        <attnum name="z" unit="m" val="6.365" />
+        <attnum name="x" unit="m" val="723.018" />
+        <attnum name="y" unit="m" val="744.944" />
+        <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="724.244" />
@@ -18523,9 +18949,9 @@
         <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.370" />
-        <attnum name="y" unit="m" val="813.910" />
-        <attnum name="z" unit="m" val="3.993" />
+        <attnum name="x" unit="m" val="831.142" />
+        <attnum name="y" unit="m" val="813.102" />
+        <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
     <section name="25">
@@ -18537,14 +18963,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.365" />
-        <attnum name="y" unit="m" val="813.891" />
+        <attnum name="x" unit="m" val="831.594" />
+        <attnum name="y" unit="m" val="814.699" />
         <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="831.142" />
         <attnum name="y" unit="m" val="813.102" />
-        <attnum name="z" unit="m" val="3.993" />
+        <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
     <section name="26">
@@ -18558,11 +18984,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="831.594" />
         <attnum name="y" unit="m" val="814.699" />
-        <attnum name="z" unit="m" val="3.973" />
+        <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.447" />
-        <attnum name="y" unit="m" val="814.179" />
+        <attnum name="x" unit="m" val="831.142" />
+        <attnum name="y" unit="m" val="813.102" />
         <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
@@ -18575,13 +19001,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.441" />
-        <attnum name="y" unit="m" val="814.160" />
-        <attnum name="z" unit="m" val="3.973" />
+        <attnum name="x" unit="m" val="831.594" />
+        <attnum name="y" unit="m" val="814.699" />
+        <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.294" />
-        <attnum name="y" unit="m" val="813.641" />
+        <attnum name="x" unit="m" val="831.142" />
+        <attnum name="y" unit="m" val="813.102" />
         <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
@@ -18594,9 +19020,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.289" />
-        <attnum name="y" unit="m" val="813.621" />
-        <attnum name="z" unit="m" val="3.973" />
+        <attnum name="x" unit="m" val="831.594" />
+        <attnum name="y" unit="m" val="814.699" />
+        <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="831.142" />
@@ -18618,9 +19044,9 @@
         <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="932.405" />
-        <attnum name="y" unit="m" val="729.294" />
-        <attnum name="z" unit="m" val="8.032" />
+        <attnum name="x" unit="m" val="931.677" />
+        <attnum name="y" unit="m" val="728.874" />
+        <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
     <section name="30">
@@ -18632,14 +19058,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.387" />
-        <attnum name="y" unit="m" val="729.284" />
+        <attnum name="x" unit="m" val="933.115" />
+        <attnum name="y" unit="m" val="729.704" />
         <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="931.677" />
         <attnum name="y" unit="m" val="728.874" />
-        <attnum name="z" unit="m" val="8.032" />
+        <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
     <section name="31">
@@ -18653,11 +19079,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="933.115" />
         <attnum name="y" unit="m" val="729.704" />
-        <attnum name="z" unit="m" val="8.012" />
+        <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="932.647" />
-        <attnum name="y" unit="m" val="729.434" />
+        <attnum name="x" unit="m" val="931.677" />
+        <attnum name="y" unit="m" val="728.874" />
         <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
@@ -18670,13 +19096,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.630" />
-        <attnum name="y" unit="m" val="729.424" />
-        <attnum name="z" unit="m" val="8.012" />
+        <attnum name="x" unit="m" val="933.115" />
+        <attnum name="y" unit="m" val="729.704" />
+        <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="932.162" />
-        <attnum name="y" unit="m" val="729.154" />
+        <attnum name="x" unit="m" val="931.677" />
+        <attnum name="y" unit="m" val="728.874" />
         <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
@@ -18689,9 +19115,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.145" />
-        <attnum name="y" unit="m" val="729.144" />
-        <attnum name="z" unit="m" val="8.012" />
+        <attnum name="x" unit="m" val="933.115" />
+        <attnum name="y" unit="m" val="729.704" />
+        <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="931.677" />
@@ -18713,9 +19139,9 @@
         <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.966" />
-        <attnum name="y" unit="m" val="566.465" />
-        <attnum name="z" unit="m" val="11.661" />
+        <attnum name="x" unit="m" val="881.133" />
+        <attnum name="y" unit="m" val="566.571" />
+        <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
     <section name="35">
@@ -18727,14 +19153,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="881.947" />
-        <attnum name="y" unit="m" val="566.468" />
+        <attnum name="x" unit="m" val="882.780" />
+        <attnum name="y" unit="m" val="566.362" />
         <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="881.133" />
         <attnum name="y" unit="m" val="566.571" />
-        <attnum name="z" unit="m" val="11.661" />
+        <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
     <section name="36">
@@ -18748,11 +19174,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="882.780" />
         <attnum name="y" unit="m" val="566.362" />
-        <attnum name="z" unit="m" val="11.641" />
+        <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="882.244" />
-        <attnum name="y" unit="m" val="566.430" />
+        <attnum name="x" unit="m" val="881.133" />
+        <attnum name="y" unit="m" val="566.571" />
         <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
@@ -18765,13 +19191,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="882.224" />
-        <attnum name="y" unit="m" val="566.432" />
-        <attnum name="z" unit="m" val="11.641" />
+        <attnum name="x" unit="m" val="882.780" />
+        <attnum name="y" unit="m" val="566.362" />
+        <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.689" />
-        <attnum name="y" unit="m" val="566.501" />
+        <attnum name="x" unit="m" val="881.133" />
+        <attnum name="y" unit="m" val="566.571" />
         <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
@@ -18784,9 +19210,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="881.669" />
-        <attnum name="y" unit="m" val="566.503" />
-        <attnum name="z" unit="m" val="11.641" />
+        <attnum name="x" unit="m" val="882.780" />
+        <attnum name="y" unit="m" val="566.362" />
+        <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="881.133" />
@@ -18808,9 +19234,9 @@
         <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="667.177" />
-        <attnum name="y" unit="m" val="320.922" />
-        <attnum name="z" unit="m" val="18.763" />
+        <attnum name="x" unit="m" val="666.687" />
+        <attnum name="y" unit="m" val="321.604" />
+        <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
     <section name="40">
@@ -18822,14 +19248,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.165" />
-        <attnum name="y" unit="m" val="320.939" />
+        <attnum name="x" unit="m" val="667.656" />
+        <attnum name="y" unit="m" val="320.256" />
         <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="666.687" />
         <attnum name="y" unit="m" val="321.604" />
-        <attnum name="z" unit="m" val="18.763" />
+        <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
     <section name="41">
@@ -18843,11 +19269,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="667.656" />
         <attnum name="y" unit="m" val="320.256" />
-        <attnum name="z" unit="m" val="18.743" />
+        <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="667.341" />
-        <attnum name="y" unit="m" val="320.695" />
+        <attnum name="x" unit="m" val="666.687" />
+        <attnum name="y" unit="m" val="321.604" />
         <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
@@ -18860,13 +19286,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.329" />
-        <attnum name="y" unit="m" val="320.711" />
-        <attnum name="z" unit="m" val="18.743" />
+        <attnum name="x" unit="m" val="667.656" />
+        <attnum name="y" unit="m" val="320.256" />
+        <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="667.014" />
-        <attnum name="y" unit="m" val="321.150" />
+        <attnum name="x" unit="m" val="666.687" />
+        <attnum name="y" unit="m" val="321.604" />
         <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
@@ -18879,9 +19305,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.002" />
-        <attnum name="y" unit="m" val="321.166" />
-        <attnum name="z" unit="m" val="18.743" />
+        <attnum name="x" unit="m" val="667.656" />
+        <attnum name="y" unit="m" val="320.256" />
+        <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="666.687" />
@@ -18903,9 +19329,9 @@
         <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="567.138" />
-        <attnum name="y" unit="m" val="180.163" />
-        <attnum name="z" unit="m" val="23.291" />
+        <attnum name="x" unit="m" val="566.463" />
+        <attnum name="y" unit="m" val="180.664" />
+        <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
     <section name="45">
@@ -18917,14 +19343,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.121" />
-        <attnum name="y" unit="m" val="180.175" />
+        <attnum name="x" unit="m" val="567.796" />
+        <attnum name="y" unit="m" val="179.675" />
         <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="566.463" />
         <attnum name="y" unit="m" val="180.664" />
-        <attnum name="z" unit="m" val="23.291" />
+        <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
     <section name="46">
@@ -18938,11 +19364,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="567.796" />
         <attnum name="y" unit="m" val="179.675" />
-        <attnum name="z" unit="m" val="23.271" />
+        <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="567.362" />
-        <attnum name="y" unit="m" val="179.996" />
+        <attnum name="x" unit="m" val="566.463" />
+        <attnum name="y" unit="m" val="180.664" />
         <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
@@ -18955,13 +19381,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.346" />
-        <attnum name="y" unit="m" val="180.008" />
-        <attnum name="z" unit="m" val="23.271" />
+        <attnum name="x" unit="m" val="567.796" />
+        <attnum name="y" unit="m" val="179.675" />
+        <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="566.913" />
-        <attnum name="y" unit="m" val="180.330" />
+        <attnum name="x" unit="m" val="566.463" />
+        <attnum name="y" unit="m" val="180.664" />
         <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
@@ -18974,9 +19400,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="566.897" />
-        <attnum name="y" unit="m" val="180.342" />
-        <attnum name="z" unit="m" val="23.271" />
+        <attnum name="x" unit="m" val="567.796" />
+        <attnum name="y" unit="m" val="179.675" />
+        <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="566.463" />
@@ -18998,9 +19424,9 @@
         <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="373.266" />
-        <attnum name="y" unit="m" val="38.993" />
-        <attnum name="z" unit="m" val="29.771" />
+        <attnum name="x" unit="m" val="372.596" />
+        <attnum name="y" unit="m" val="39.499" />
+        <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
     <section name="50">
@@ -19012,14 +19438,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.250" />
-        <attnum name="y" unit="m" val="39.005" />
+        <attnum name="x" unit="m" val="373.921" />
+        <attnum name="y" unit="m" val="38.499" />
         <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="372.596" />
         <attnum name="y" unit="m" val="39.499" />
-        <attnum name="z" unit="m" val="29.771" />
+        <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
     <section name="51">
@@ -19033,11 +19459,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="373.921" />
         <attnum name="y" unit="m" val="38.499" />
-        <attnum name="z" unit="m" val="29.751" />
+        <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="373.490" />
-        <attnum name="y" unit="m" val="38.824" />
+        <attnum name="x" unit="m" val="372.596" />
+        <attnum name="y" unit="m" val="39.499" />
         <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
@@ -19050,13 +19476,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.474" />
-        <attnum name="y" unit="m" val="38.836" />
-        <attnum name="z" unit="m" val="29.751" />
+        <attnum name="x" unit="m" val="373.921" />
+        <attnum name="y" unit="m" val="38.499" />
+        <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="373.043" />
-        <attnum name="y" unit="m" val="39.162" />
+        <attnum name="x" unit="m" val="372.596" />
+        <attnum name="y" unit="m" val="39.499" />
         <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
@@ -19069,9 +19495,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.027" />
-        <attnum name="y" unit="m" val="39.174" />
-        <attnum name="z" unit="m" val="29.751" />
+        <attnum name="x" unit="m" val="373.921" />
+        <attnum name="y" unit="m" val="38.499" />
+        <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="372.596" />
@@ -19093,9 +19519,9 @@
         <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.060" />
-        <attnum name="y" unit="m" val="121.373" />
-        <attnum name="z" unit="m" val="28.409" />
+        <attnum name="x" unit="m" val="333.895" />
+        <attnum name="y" unit="m" val="121.276" />
+        <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
     <section name="55">
@@ -19107,14 +19533,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="333.080" />
-        <attnum name="y" unit="m" val="121.371" />
+        <attnum name="x" unit="m" val="332.246" />
+        <attnum name="y" unit="m" val="121.468" />
         <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="333.895" />
         <attnum name="y" unit="m" val="121.276" />
-        <attnum name="z" unit="m" val="28.409" />
+        <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
     <section name="56">
@@ -19128,11 +19554,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="332.246" />
         <attnum name="y" unit="m" val="121.468" />
-        <attnum name="z" unit="m" val="28.389" />
+        <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="332.782" />
-        <attnum name="y" unit="m" val="121.406" />
+        <attnum name="x" unit="m" val="333.895" />
+        <attnum name="y" unit="m" val="121.276" />
         <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
@@ -19145,13 +19571,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="332.802" />
-        <attnum name="y" unit="m" val="121.403" />
-        <attnum name="z" unit="m" val="28.389" />
+        <attnum name="x" unit="m" val="332.246" />
+        <attnum name="y" unit="m" val="121.468" />
+        <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.339" />
-        <attnum name="y" unit="m" val="121.341" />
+        <attnum name="x" unit="m" val="333.895" />
+        <attnum name="y" unit="m" val="121.276" />
         <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
@@ -19164,9 +19590,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="333.358" />
-        <attnum name="y" unit="m" val="121.339" />
-        <attnum name="z" unit="m" val="28.389" />
+        <attnum name="x" unit="m" val="332.246" />
+        <attnum name="y" unit="m" val="121.468" />
+        <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="333.895" />
@@ -19188,9 +19614,9 @@
         <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="490.659" />
-        <attnum name="y" unit="m" val="291.851" />
-        <attnum name="z" unit="m" val="22.407" />
+        <attnum name="x" unit="m" val="491.419" />
+        <attnum name="y" unit="m" val="291.493" />
+        <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
     <section name="60">
@@ -19202,14 +19628,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.677" />
-        <attnum name="y" unit="m" val="291.842" />
+        <attnum name="x" unit="m" val="489.918" />
+        <attnum name="y" unit="m" val="292.201" />
         <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="491.419" />
         <attnum name="y" unit="m" val="291.493" />
-        <attnum name="z" unit="m" val="22.407" />
+        <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
     <section name="61">
@@ -19223,11 +19649,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="489.918" />
         <attnum name="y" unit="m" val="292.201" />
-        <attnum name="z" unit="m" val="22.387" />
+        <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="490.406" />
-        <attnum name="y" unit="m" val="291.970" />
+        <attnum name="x" unit="m" val="491.419" />
+        <attnum name="y" unit="m" val="291.493" />
         <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
@@ -19240,13 +19666,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.424" />
-        <attnum name="y" unit="m" val="291.962" />
-        <attnum name="z" unit="m" val="22.387" />
+        <attnum name="x" unit="m" val="489.918" />
+        <attnum name="y" unit="m" val="292.201" />
+        <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="490.913" />
-        <attnum name="y" unit="m" val="291.731" />
+        <attnum name="x" unit="m" val="491.419" />
+        <attnum name="y" unit="m" val="291.493" />
         <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
@@ -19259,9 +19685,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.931" />
-        <attnum name="y" unit="m" val="291.723" />
-        <attnum name="z" unit="m" val="22.387" />
+        <attnum name="x" unit="m" val="489.918" />
+        <attnum name="y" unit="m" val="292.201" />
+        <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="491.419" />
@@ -19283,9 +19709,9 @@
         <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.126" />
-        <attnum name="y" unit="m" val="425.588" />
-        <attnum name="z" unit="m" val="17.839" />
+        <attnum name="x" unit="m" val="646.616" />
+        <attnum name="y" unit="m" val="424.906" />
+        <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
     <section name="65">
@@ -19297,14 +19723,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="646.137" />
-        <attnum name="y" unit="m" val="425.571" />
+        <attnum name="x" unit="m" val="645.646" />
+        <attnum name="y" unit="m" val="426.253" />
         <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="646.616" />
         <attnum name="y" unit="m" val="424.906" />
-        <attnum name="z" unit="m" val="17.839" />
+        <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
     <section name="66">
@@ -19318,11 +19744,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="645.646" />
         <attnum name="y" unit="m" val="426.253" />
-        <attnum name="z" unit="m" val="17.819" />
+        <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="645.962" />
-        <attnum name="y" unit="m" val="425.815" />
+        <attnum name="x" unit="m" val="646.616" />
+        <attnum name="y" unit="m" val="424.906" />
         <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
@@ -19335,13 +19761,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="645.974" />
-        <attnum name="y" unit="m" val="425.799" />
-        <attnum name="z" unit="m" val="17.819" />
+        <attnum name="x" unit="m" val="645.646" />
+        <attnum name="y" unit="m" val="426.253" />
+        <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.289" />
-        <attnum name="y" unit="m" val="425.360" />
+        <attnum name="x" unit="m" val="646.616" />
+        <attnum name="y" unit="m" val="424.906" />
         <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
@@ -19354,9 +19780,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="646.301" />
-        <attnum name="y" unit="m" val="425.344" />
-        <attnum name="z" unit="m" val="17.819" />
+        <attnum name="x" unit="m" val="645.646" />
+        <attnum name="y" unit="m" val="426.253" />
+        <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="646.616" />
@@ -19378,9 +19804,9 @@
         <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.010" />
-        <attnum name="y" unit="m" val="519.557" />
-        <attnum name="z" unit="m" val="14.288" />
+        <attnum name="x" unit="m" val="727.649" />
+        <attnum name="y" unit="m" val="519.012" />
+        <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
     <section name="70">
@@ -19392,14 +19818,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="727.025" />
-        <attnum name="y" unit="m" val="519.544" />
+        <attnum name="x" unit="m" val="726.386" />
+        <attnum name="y" unit="m" val="520.089" />
         <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="727.649" />
         <attnum name="y" unit="m" val="519.012" />
-        <attnum name="z" unit="m" val="14.288" />
+        <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
     <section name="71">
@@ -19413,11 +19839,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="726.386" />
         <attnum name="y" unit="m" val="520.089" />
-        <attnum name="z" unit="m" val="14.268" />
+        <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="726.797" />
-        <attnum name="y" unit="m" val="519.739" />
+        <attnum name="x" unit="m" val="727.649" />
+        <attnum name="y" unit="m" val="519.012" />
         <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
@@ -19430,13 +19856,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="726.812" />
-        <attnum name="y" unit="m" val="519.726" />
-        <attnum name="z" unit="m" val="14.268" />
+        <attnum name="x" unit="m" val="726.386" />
+        <attnum name="y" unit="m" val="520.089" />
+        <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.223" />
-        <attnum name="y" unit="m" val="519.375" />
+        <attnum name="x" unit="m" val="727.649" />
+        <attnum name="y" unit="m" val="519.012" />
         <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
@@ -19449,9 +19875,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="727.238" />
-        <attnum name="y" unit="m" val="519.362" />
-        <attnum name="z" unit="m" val="14.268" />
+        <attnum name="x" unit="m" val="726.386" />
+        <attnum name="y" unit="m" val="520.089" />
+        <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="727.649" />
@@ -19473,9 +19899,9 @@
         <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="835.710" />
-        <attnum name="y" unit="m" val="680.886" />
-        <attnum name="z" unit="m" val="9.584" />
+        <attnum name="x" unit="m" val="836.481" />
+        <attnum name="y" unit="m" val="680.552" />
+        <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
     <section name="75">
@@ -19487,14 +19913,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.728" />
-        <attnum name="y" unit="m" val="680.878" />
+        <attnum name="x" unit="m" val="834.957" />
+        <attnum name="y" unit="m" val="681.211" />
         <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="836.481" />
         <attnum name="y" unit="m" val="680.552" />
-        <attnum name="z" unit="m" val="9.584" />
+        <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
     <section name="76">
@@ -19508,11 +19934,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="834.957" />
         <attnum name="y" unit="m" val="681.211" />
-        <attnum name="z" unit="m" val="9.564" />
+        <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="835.453" />
-        <attnum name="y" unit="m" val="680.997" />
+        <attnum name="x" unit="m" val="836.481" />
+        <attnum name="y" unit="m" val="680.552" />
         <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
@@ -19525,13 +19951,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.471" />
-        <attnum name="y" unit="m" val="680.989" />
-        <attnum name="z" unit="m" val="9.564" />
+        <attnum name="x" unit="m" val="834.957" />
+        <attnum name="y" unit="m" val="681.211" />
+        <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="835.967" />
-        <attnum name="y" unit="m" val="680.774" />
+        <attnum name="x" unit="m" val="836.481" />
+        <attnum name="y" unit="m" val="680.552" />
         <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
@@ -19544,9 +19970,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.985" />
-        <attnum name="y" unit="m" val="680.766" />
-        <attnum name="z" unit="m" val="9.564" />
+        <attnum name="x" unit="m" val="834.957" />
+        <attnum name="y" unit="m" val="681.211" />
+        <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="836.481" />
@@ -19568,9 +19994,9 @@
         <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.819" />
-        <attnum name="y" unit="m" val="600.322" />
-        <attnum name="z" unit="m" val="11.654" />
+        <attnum name="x" unit="m" val="697.187" />
+        <attnum name="y" unit="m" val="600.876" />
+        <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
     <section name="80">
@@ -19582,14 +20008,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="697.804" />
-        <attnum name="y" unit="m" val="600.336" />
+        <attnum name="x" unit="m" val="698.436" />
+        <attnum name="y" unit="m" val="599.782" />
         <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="697.187" />
         <attnum name="y" unit="m" val="600.876" />
-        <attnum name="z" unit="m" val="11.654" />
+        <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
     <section name="81">
@@ -19603,11 +20029,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="698.436" />
         <attnum name="y" unit="m" val="599.782" />
-        <attnum name="z" unit="m" val="11.634" />
+        <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="698.030" />
-        <attnum name="y" unit="m" val="600.138" />
+        <attnum name="x" unit="m" val="697.187" />
+        <attnum name="y" unit="m" val="600.876" />
         <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
@@ -19620,13 +20046,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="698.015" />
-        <attnum name="y" unit="m" val="600.151" />
-        <attnum name="z" unit="m" val="11.634" />
+        <attnum name="x" unit="m" val="698.436" />
+        <attnum name="y" unit="m" val="599.782" />
+        <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.608" />
-        <attnum name="y" unit="m" val="600.507" />
+        <attnum name="x" unit="m" val="697.187" />
+        <attnum name="y" unit="m" val="600.876" />
         <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
@@ -19639,9 +20065,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="697.593" />
-        <attnum name="y" unit="m" val="600.520" />
-        <attnum name="z" unit="m" val="11.634" />
+        <attnum name="x" unit="m" val="698.436" />
+        <attnum name="y" unit="m" val="599.782" />
+        <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="697.187" />
@@ -19663,9 +20089,9 @@
         <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.629" />
-        <attnum name="y" unit="m" val="411.641" />
-        <attnum name="z" unit="m" val="17.739" />
+        <attnum name="x" unit="m" val="554.843" />
+        <attnum name="y" unit="m" val="411.938" />
+        <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
     <section name="85">
@@ -19677,14 +20103,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="555.610" />
-        <attnum name="y" unit="m" val="411.648" />
+        <attnum name="x" unit="m" val="556.396" />
+        <attnum name="y" unit="m" val="411.351" />
         <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="554.843" />
         <attnum name="y" unit="m" val="411.938" />
-        <attnum name="z" unit="m" val="17.739" />
+        <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
     <section name="86">
@@ -19698,11 +20124,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="556.396" />
         <attnum name="y" unit="m" val="411.351" />
-        <attnum name="z" unit="m" val="17.719" />
+        <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.891" />
-        <attnum name="y" unit="m" val="411.542" />
+        <attnum name="x" unit="m" val="554.843" />
+        <attnum name="y" unit="m" val="411.938" />
         <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
@@ -19715,13 +20141,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="555.872" />
-        <attnum name="y" unit="m" val="411.549" />
-        <attnum name="z" unit="m" val="17.719" />
+        <attnum name="x" unit="m" val="556.396" />
+        <attnum name="y" unit="m" val="411.351" />
+        <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.367" />
-        <attnum name="y" unit="m" val="411.740" />
+        <attnum name="x" unit="m" val="554.843" />
+        <attnum name="y" unit="m" val="411.938" />
         <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
@@ -19734,9 +20160,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="555.348" />
-        <attnum name="y" unit="m" val="411.747" />
-        <attnum name="z" unit="m" val="17.719" />
+        <attnum name="x" unit="m" val="556.396" />
+        <attnum name="y" unit="m" val="411.351" />
+        <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="554.843" />
@@ -19758,9 +20184,9 @@
         <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="425.202" />
-        <attnum name="y" unit="m" val="246.752" />
-        <attnum name="z" unit="m" val="23.937" />
+        <attnum name="x" unit="m" val="424.426" />
+        <attnum name="y" unit="m" val="247.074" />
+        <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
     <section name="90">
@@ -19772,14 +20198,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.184" />
-        <attnum name="y" unit="m" val="246.760" />
+        <attnum name="x" unit="m" val="425.959" />
+        <attnum name="y" unit="m" val="246.437" />
         <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="424.426" />
         <attnum name="y" unit="m" val="247.074" />
-        <attnum name="z" unit="m" val="23.937" />
+        <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
     <section name="91">
@@ -19793,11 +20219,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="425.959" />
         <attnum name="y" unit="m" val="246.437" />
-        <attnum name="z" unit="m" val="23.917" />
+        <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="425.461" />
-        <attnum name="y" unit="m" val="246.644" />
+        <attnum name="x" unit="m" val="424.426" />
+        <attnum name="y" unit="m" val="247.074" />
         <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
@@ -19810,13 +20236,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.442" />
-        <attnum name="y" unit="m" val="246.652" />
-        <attnum name="z" unit="m" val="23.917" />
+        <attnum name="x" unit="m" val="425.959" />
+        <attnum name="y" unit="m" val="246.437" />
+        <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="424.944" />
-        <attnum name="y" unit="m" val="246.859" />
+        <attnum name="x" unit="m" val="424.426" />
+        <attnum name="y" unit="m" val="247.074" />
         <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
@@ -19829,9 +20255,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="424.925" />
-        <attnum name="y" unit="m" val="246.867" />
-        <attnum name="z" unit="m" val="23.917" />
+        <attnum name="x" unit="m" val="425.959" />
+        <attnum name="y" unit="m" val="246.437" />
+        <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="424.426" />
@@ -19853,9 +20279,9 @@
         <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="284.554" />
-        <attnum name="y" unit="m" val="143.010" />
-        <attnum name="z" unit="m" val="29.984" />
+        <attnum name="x" unit="m" val="283.752" />
+        <attnum name="y" unit="m" val="143.260" />
+        <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
     <section name="95">
@@ -19867,14 +20293,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="284.535" />
-        <attnum name="y" unit="m" val="143.016" />
+        <attnum name="x" unit="m" val="285.336" />
+        <attnum name="y" unit="m" val="142.766" />
         <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="283.752" />
         <attnum name="y" unit="m" val="143.260" />
-        <attnum name="z" unit="m" val="29.984" />
+        <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
     <section name="96">
@@ -19888,11 +20314,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="285.336" />
         <attnum name="y" unit="m" val="142.766" />
-        <attnum name="z" unit="m" val="29.964" />
+        <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="284.821" />
-        <attnum name="y" unit="m" val="142.927" />
+        <attnum name="x" unit="m" val="283.752" />
+        <attnum name="y" unit="m" val="143.260" />
         <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
@@ -19905,13 +20331,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="284.802" />
-        <attnum name="y" unit="m" val="142.933" />
-        <attnum name="z" unit="m" val="29.964" />
+        <attnum name="x" unit="m" val="285.336" />
+        <attnum name="y" unit="m" val="142.766" />
+        <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="284.286" />
-        <attnum name="y" unit="m" val="143.094" />
+        <attnum name="x" unit="m" val="283.752" />
+        <attnum name="y" unit="m" val="143.260" />
         <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
@@ -19924,9 +20350,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="284.267" />
-        <attnum name="y" unit="m" val="143.100" />
-        <attnum name="z" unit="m" val="29.964" />
+        <attnum name="x" unit="m" val="285.336" />
+        <attnum name="y" unit="m" val="142.766" />
+        <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="283.752" />
@@ -19948,9 +20374,9 @@
         <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.717" />
-        <attnum name="y" unit="m" val="50.117" />
-        <attnum name="z" unit="m" val="33.005" />
+        <attnum name="x" unit="m" val="208.997" />
+        <attnum name="y" unit="m" val="50.550" />
+        <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
     <section name="100">
@@ -19962,14 +20388,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="209.700" />
-        <attnum name="y" unit="m" val="50.128" />
+        <attnum name="x" unit="m" val="210.419" />
+        <attnum name="y" unit="m" val="49.695" />
         <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="208.997" />
         <attnum name="y" unit="m" val="50.550" />
-        <attnum name="z" unit="m" val="33.005" />
+        <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
     <section name="101">
@@ -19983,11 +20409,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="210.419" />
         <attnum name="y" unit="m" val="49.695" />
-        <attnum name="z" unit="m" val="32.985" />
+        <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.957" />
-        <attnum name="y" unit="m" val="49.973" />
+        <attnum name="x" unit="m" val="208.997" />
+        <attnum name="y" unit="m" val="50.550" />
         <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
@@ -20000,13 +20426,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="209.940" />
-        <attnum name="y" unit="m" val="49.983" />
-        <attnum name="z" unit="m" val="32.985" />
+        <attnum name="x" unit="m" val="210.419" />
+        <attnum name="y" unit="m" val="49.695" />
+        <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.477" />
-        <attnum name="y" unit="m" val="50.262" />
+        <attnum name="x" unit="m" val="208.997" />
+        <attnum name="y" unit="m" val="50.550" />
         <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
@@ -20019,9 +20445,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="209.460" />
-        <attnum name="y" unit="m" val="50.272" />
-        <attnum name="z" unit="m" val="32.985" />
+        <attnum name="x" unit="m" val="210.419" />
+        <attnum name="y" unit="m" val="49.695" />
+        <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="208.997" />
@@ -20043,9 +20469,9 @@
         <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="135.447" />
-        <attnum name="y" unit="m" val="166.343" />
-        <attnum name="z" unit="m" val="30.677" />
+        <attnum name="x" unit="m" val="136.231" />
+        <attnum name="y" unit="m" val="166.643" />
+        <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
     <section name="105">
@@ -20057,14 +20483,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="135.465" />
-        <attnum name="y" unit="m" val="166.351" />
+        <attnum name="x" unit="m" val="134.680" />
+        <attnum name="y" unit="m" val="166.051" />
         <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="136.231" />
         <attnum name="y" unit="m" val="166.643" />
-        <attnum name="z" unit="m" val="30.677" />
+        <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
     <section name="106">
@@ -20078,11 +20504,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="134.680" />
         <attnum name="y" unit="m" val="166.051" />
-        <attnum name="z" unit="m" val="30.657" />
+        <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="135.185" />
-        <attnum name="y" unit="m" val="166.244" />
+        <attnum name="x" unit="m" val="136.231" />
+        <attnum name="y" unit="m" val="166.643" />
         <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
@@ -20095,13 +20521,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="135.204" />
-        <attnum name="y" unit="m" val="166.251" />
-        <attnum name="z" unit="m" val="30.657" />
+        <attnum name="x" unit="m" val="134.680" />
+        <attnum name="y" unit="m" val="166.051" />
+        <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="135.708" />
-        <attnum name="y" unit="m" val="166.443" />
+        <attnum name="x" unit="m" val="136.231" />
+        <attnum name="y" unit="m" val="166.643" />
         <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
@@ -20114,9 +20540,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="135.727" />
-        <attnum name="y" unit="m" val="166.450" />
-        <attnum name="z" unit="m" val="30.657" />
+        <attnum name="x" unit="m" val="134.680" />
+        <attnum name="y" unit="m" val="166.051" />
+        <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="136.231" />
@@ -20138,9 +20564,9 @@
         <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.269" />
-        <attnum name="y" unit="m" val="420.217" />
-        <attnum name="z" unit="m" val="20.399" />
+        <attnum name="x" unit="m" val="117.043" />
+        <attnum name="y" unit="m" val="420.544" />
+        <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
     <section name="110">
@@ -20152,14 +20578,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="116.287" />
-        <attnum name="y" unit="m" val="420.225" />
+        <attnum name="x" unit="m" val="115.514" />
+        <attnum name="y" unit="m" val="419.898" />
         <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="117.043" />
         <attnum name="y" unit="m" val="420.544" />
-        <attnum name="z" unit="m" val="20.399" />
+        <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
     <section name="111">
@@ -20173,11 +20599,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="115.514" />
         <attnum name="y" unit="m" val="419.898" />
-        <attnum name="z" unit="m" val="20.379" />
+        <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.011" />
-        <attnum name="y" unit="m" val="420.108" />
+        <attnum name="x" unit="m" val="117.043" />
+        <attnum name="y" unit="m" val="420.544" />
         <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
@@ -20190,13 +20616,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="116.029" />
-        <attnum name="y" unit="m" val="420.116" />
-        <attnum name="z" unit="m" val="20.379" />
+        <attnum name="x" unit="m" val="115.514" />
+        <attnum name="y" unit="m" val="419.898" />
+        <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.527" />
-        <attnum name="y" unit="m" val="420.326" />
+        <attnum name="x" unit="m" val="117.043" />
+        <attnum name="y" unit="m" val="420.544" />
         <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
@@ -20209,9 +20635,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="116.545" />
-        <attnum name="y" unit="m" val="420.334" />
-        <attnum name="z" unit="m" val="20.379" />
+        <attnum name="x" unit="m" val="115.514" />
+        <attnum name="y" unit="m" val="419.898" />
+        <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="117.043" />
@@ -20233,9 +20659,9 @@
         <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="12.811" />
-        <attnum name="y" unit="m" val="617.227" />
-        <attnum name="z" unit="m" val="14.242" />
+        <attnum name="x" unit="m" val="13.555" />
+        <attnum name="y" unit="m" val="617.615" />
+        <attnum name="z" unit="m" val="13.642" />
       </section>
     </section>
     <section name="115">
@@ -20247,14 +20673,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.828" />
-        <attnum name="y" unit="m" val="617.236" />
+        <attnum name="x" unit="m" val="12.084" />
+        <attnum name="y" unit="m" val="616.848" />
         <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="13.555" />
         <attnum name="y" unit="m" val="617.615" />
-        <attnum name="z" unit="m" val="14.242" />
+        <attnum name="z" unit="m" val="13.642" />
       </section>
     </section>
     <section name="116">
@@ -20268,11 +20694,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="12.084" />
         <attnum name="y" unit="m" val="616.848" />
-        <attnum name="z" unit="m" val="14.222" />
+        <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="12.562" />
-        <attnum name="y" unit="m" val="617.097" />
+        <attnum name="x" unit="m" val="13.555" />
+        <attnum name="y" unit="m" val="617.615" />
         <attnum name="z" unit="m" val="13.642" />
       </section>
     </section>
@@ -20285,13 +20711,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.580" />
-        <attnum name="y" unit="m" val="617.107" />
-        <attnum name="z" unit="m" val="14.222" />
+        <attnum name="x" unit="m" val="12.084" />
+        <attnum name="y" unit="m" val="616.848" />
+        <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="13.059" />
-        <attnum name="y" unit="m" val="617.356" />
+        <attnum name="x" unit="m" val="13.555" />
+        <attnum name="y" unit="m" val="617.615" />
         <attnum name="z" unit="m" val="13.642" />
       </section>
     </section>
@@ -20304,9 +20730,9 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="13.077" />
-        <attnum name="y" unit="m" val="617.366" />
-        <attnum name="z" unit="m" val="14.222" />
+        <attnum name="x" unit="m" val="12.084" />
+        <attnum name="y" unit="m" val="616.848" />
+        <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="13.555" />
@@ -20328,9 +20754,9 @@
         <attnum name="z" unit="m" val="14.524" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.536" />
-        <attnum name="y" unit="m" val="615.265" />
-        <attnum name="z" unit="m" val="13.944" />
+        <attnum name="x" unit="m" val="103.641" />
+        <attnum name="y" unit="m" val="614.431" />
+        <attnum name="z" unit="m" val="13.344" />
       </section>
     </section>
     <section name="120">
@@ -20342,14 +20768,14 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.539" />
-        <attnum name="y" unit="m" val="615.245" />
+        <attnum name="x" unit="m" val="103.434" />
+        <attnum name="y" unit="m" val="616.078" />
         <attnum name="z" unit="m" val="14.524" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="103.641" />
         <attnum name="y" unit="m" val="614.431" />
-        <attnum name="z" unit="m" val="13.944" />
+        <attnum name="z" unit="m" val="13.344" />
       </section>
     </section>
     <section name="121">
@@ -20363,11 +20789,11 @@
       <section name="topleft">
         <attnum name="x" unit="m" val="103.434" />
         <attnum name="y" unit="m" val="616.078" />
-        <attnum name="z" unit="m" val="13.924" />
+        <attnum name="z" unit="m" val="14.524" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.501" />
-        <attnum name="y" unit="m" val="615.543" />
+        <attnum name="x" unit="m" val="103.641" />
+        <attnum name="y" unit="m" val="614.431" />
         <attnum name="z" unit="m" val="13.344" />
       </section>
     </section>
@@ -20380,13 +20806,13 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.504" />
-        <attnum name="y" unit="m" val="615.523" />
-        <attnum name="z" unit="m" val="13.924" />
+        <attnum name="x" unit="m" val="103.434" />
+        <attnum name="y" unit="m" val="616.078" />
+        <attnum name="z" unit="m" val="14.524" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.571" />
-        <attnum name="y" unit="m" val="614.987" />
+        <attnum name="x" unit="m" val="103.641" />
+        <attnum name="y" unit="m" val="614.431" />
         <attnum name="z" unit="m" val="13.344" />
       </section>
     </section>
@@ -20399,15 +20825,47 @@
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.574" />
-        <attnum name="y" unit="m" val="614.967" />
-        <attnum name="z" unit="m" val="13.924" />
+        <attnum name="x" unit="m" val="103.434" />
+        <attnum name="y" unit="m" val="616.078" />
+        <attnum name="z" unit="m" val="14.524" />
       </section>
       <section name="bottomright">
         <attnum name="x" unit="m" val="103.641" />
         <attnum name="y" unit="m" val="614.431" />
         <attnum name="z" unit="m" val="13.344" />
       </section>
+    </section>
+  </section>
+  <section name="Track Lamps">
+    <section name="1">
+      <attnum name="x" val="187.04" />
+      <attnum name="y" val="648.48" />
+      <attnum name="z" val="34.52" />
+      <attnum name="height" val="23.10" />
+    </section>
+    <section name="2">
+      <attnum name="x" val="281.79" />
+      <attnum name="y" val="650.52" />
+      <attnum name="z" val="33.54" />
+      <attnum name="height" val="23.10" />
+    </section>
+    <section name="3">
+      <attnum name="x" val="389.57" />
+      <attnum name="y" val="650.52" />
+      <attnum name="z" val="32.81" />
+      <attnum name="height" val="23.10" />
+    </section>
+    <section name="4">
+      <attnum name="x" val="469.65" />
+      <attnum name="y" val="634.49" />
+      <attnum name="z" val="32.26" />
+      <attnum name="height" val="23.10" />
+    </section>
+    <section name="5">
+      <attnum name="x" val="164.58" />
+      <attnum name="y" val="642.17" />
+      <attnum name="z" val="34.78" />
+      <attnum name="height" val="23.10" />
     </section>
   </section>
   <section name="Cameras">

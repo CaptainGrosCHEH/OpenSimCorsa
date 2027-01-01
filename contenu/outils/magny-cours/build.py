@@ -125,8 +125,9 @@ def loc(P):
     P=np.atleast_2d(np.asarray(P,float))-R0;return np.c_[P[:,0]*ca-P[:,1]*sa,P[:,0]*sa+P[:,1]*ca]
 STEP=4.0;pas=lambda k:1.2 if abs(k)>.04 else 2. if abs(k)>.012 else 4.;HK=float(os.environ.get('HK','.02'))
 mat={'a':'road1','g':'grass','v':'gravel','p':'road1-pits'}
+VU={}
 def xml():
-    o=[];pits={}
+    o=[];pits={};VU.clear()
     def num(n,v,u=None,ind=8): o.append(' '*ind+f'<attnum name="{n}"'+(f' unit="{u}"' if u else '')+f' val="{v:.6g}" />' if n not in('lg','arc','radius') else ' '*ind+f'<attnum name="{n}" unit="{u}" val="{v:.9g}" />')
     def st_(n,v,ind=8): o.append(' '*ind+f'<attstr name="{n}" val="{v}" />')
     for i,(a,b,k) in enumerate(segs):
@@ -145,14 +146,25 @@ def xml():
         for side,T,KT,nn in ((1,Z.G,Z.KG,'Left'),(-1,Z.D,Z.KD,'Right')):
             z=zone(T,m);bw,_=side_vals(side,z,m);s1=side_vals(side,z,max(a%LT,z[0]))[1];bb=b%LT if b%LT>a%LT else LT;s2=side_vals(side,z,bb-1e-6)[1]
             e=ext(side,m);large=zval(z,m)[0]>3;kr=inr(KT,m) and z[2]!='w';plus=e>.3 and z[2]!='w';kerb=kr and not large and not plus
-            if kerb: bw=1.2
-            elif plus: bw=max(e+(1.2 if kr else 0),bw if large and z[2]=='a' else 0)
-            o.append(f'        <section name="{nn} Side">');num('start width',max(s1-bw,.4),'m',10);num('end width',max(s2-bw,.4),'m',10);st_('surface',mat[z[5]],10);o.append('        </section>')
-            o.append(f'        <section name="{nn} Border">');num('width',bw,'m',10)
-            if kerb: num('height',HK,'m',10);st_('surface','curb-magny',10);st_('style','curb',10)
-            elif z[2]=='w': num('height',1.0,'m',10);st_('surface','wall',10);st_('style','wall',10)
-            else: num('height',0,'m',10);st_('surface','asphalt' if plus else mat[z[2]],10);st_('style','plan',10)
-            o.append('        </section>')
+            # bande principale, bordure, quatrieme bande (Left Kerb / Right Kerb), bas-cote : voir travaux/accords-circuit.md
+            # la bordure en "asphalt" va jusqu'a la ligne blanche ; un degagement est en "road1", sinon il compterait comme piste
+            qu=None;deg=large and z[2]!=z[5]
+            if z[2]=='w': B_=(bw,1.,'wall','wall')
+            elif plus:
+                B_=(e,0,'asphalt','plan')
+                if deg and (z[2]=='a' or not kr): qu=(bw-e,mat[z[2]])
+                elif kr: qu=(1.2,'curb-magny')
+            elif kerb: B_=(1.2,HK,'curb-magny','curb')
+            elif kr: # vibreur a plat devant un degagement
+                B_=(1.2,0,'curb-magny','plan')
+                if deg: qu=(bw-1.2,mat[z[2]])
+            else: B_=(bw,0,mat[z[2]],'plan')
+            bw=B_[0];w1,w2=max(s1-bw,.4),max(s2-bw,.4)
+            if qu: qu=(min(qu[0],w1,w2),qu[1]);VU[qu[1]]=VU.get(qu[1],0)+b-a
+            if kr and not (B_[2]=='curb-magny' or qu and qu[1]=='curb-magny'): VU['vibreur seulement peint']=VU.get('vibreur seulement peint',0)+b-a
+            o.append(f'        <section name="{nn} Side">');num('start width',w1,'m',10);num('end width',w2,'m',10);st_('surface',mat[z[5]],10);o.append('        </section>')
+            o.append(f'        <section name="{nn} Border">');num('width',bw,'m',10);num('height',B_[1],'m',10);st_('surface',B_[2],10);st_('style',B_[3],10);o.append('        </section>')
+            if qu: o.append(f'        <section name="{nn} Kerb">');num('width',qu[0],'m',10);num('height',0,'m',10);st_('surface',qu[1],10);o.append('        </section>')
             br=z[8];o.append(f'        <section name="{nn} Barrier">');num('width',.1,'m',10);num('height',3. if br in 'fcx' else 1.1,'m',10);st_('surface','tire-wall' if br=='t' else 'wall' if br in 'cx' else 'barrier',10);st_('style','wall' if br in 'cx' else 'fence',10);o.append('        </section>')
         o.append('      </section>')
     seg='\n'.join(o)
@@ -230,6 +242,7 @@ def xml():
   <section name="Starting Grid">
     <attnum name="rows" val="2" />
     <attstr name="pole position side" val="right" />
+    <attstr name="pole position side rolling" val="left" />
     <attnum name="distance to start" unit="m" val="8.0" />
     <attnum name="distance between columns" unit="m" val="16.0" />
     <attnum name="offset within a column" unit="m" val="8.0" />
@@ -479,3 +492,4 @@ from PIL import Image,ImageDraw
 c2=np.array([axe(s)[0] for s in np.arange(0,LT,2)]);mn,mx=c2.min(0),c2.max(0);sc=430/(mx-mn).max();pp2=(c2-mn)*sc;pp2+= (512-(mx-mn)*sc)/2;pp2[:,1]=512-pp2[:,1]
 im=Image.new('RGBA',(1024,1024),(0,0,0,0));d=ImageDraw.Draw(im);q2=[tuple(p*2) for p in pp2];d.line(q2+q2[:2],fill=(20,20,20,255),width=30,joint='curve');d.line(q2+q2[:2],fill=(255,255,255,255),width=18,joint='curve')
 i=int(S0/2);d.line([tuple(pp2[i]*2+[-9,-14]),tuple(pp2[i]*2+[9,14])],fill=(220,40,40,255),width=9);im.resize((512,512),Image.LANCZOS).save(f'{OUT}/outline.png')
+print('quatrieme bande (m)',{k:round(v) for k,v in VU.items()})

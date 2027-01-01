@@ -119,19 +119,17 @@ for s,sd in((250,1),(420,-1),(600,-1),(740,1),(905,1),(1230,-1),(1400,1),(1640,1
     # vise 70 m avant le poste
     w_=off3(s-70,0)-q_;w_=w_/np.hypot(*w_);r_=np.array([-w_[1],w_[0]]);c_=(*q_,zb_+2.7);np_+=1
     boitier(c_,r_,-w_,1.76,1.28,ck=f'L{int(s)}',pied=zb_)
-    # Le moteur cache une lampe allumee derriere les lampes eteintes de la meme place (DEMANDES.md) : une case par couleur en attendant.
-    # Quand ce sera corrige : ENSEMBLE=True, et chaque couleur prend tout le panneau.
-    ENSEMBLE=False;u_=np.array(UPZ)
-    for ro,f_,dx,dz,l_,h_ in(('yellow','jaune',-.42,.3,.82,.58),('blue','bleu',.42,.3,.82,.58),('green','vert',-.56,-.3,.54,.58),('white','blanc',0,-.3,.54,.58),('red','rouge',.56,-.3,.54,.58)):
-        if ENSEMBLE: dx=dz=0;l_,h_=1.66,1.18
-        lampe(np.array(c_)+np.r_[r_,0]*dx+u_*dz,r_,l_,h_,'post_'+ro,np_,f'nm-panneau-{f_}.png','nm-panneau-eteint.png')
+    # une lampe par couleur, toutes au meme endroit : le moteur n'en montre qu'une
+    for ro,f_ in(('yellow','jaune'),('blue','bleu'),('green','vert'),('white','blanc'),('red','rouge')): lampe(c_,r_,1.66,1.18,'post_'+ro,np_,f'nm-panneau-{f_}.png','nm-panneau-eteint.png')
 print('postes',np_)
 # --- mats d'eclairage : blancs, hauts, aux stands et au paddock (places approchees d'apres la video de 2021 et la photo)
-def mat_(p,h=24.):
+MATS=[] # tetes des mats allumes la nuit : stands et paddock seulement
+def mat_(p,h=24.,lampe_=False):
     g_=gz_(*p)
     if CO.distance(Point(p))<.0 or g_!=g_: return
+    if lampe_: MATS.append((p[0],p[1],g_+h-.9,h-.9))
     ck=f'M{int(p[0]//250)}';box(p,a_,.45,.45,g_-.5,h+.5,'nm-blanc.png','nm-blanc.png',chunk=ck,below=0);box(p,a_,2.6,.5,g_+h-.9,1.1,'nm-noir.png','nm-noir.png',chunk=ck,below=0);box(p,a_,.5,2.6,g_+h-2.3,1.1,'nm-noir.png','nm-noir.png',chunk=ck,below=0)
-for s,o in((4291,HW+44),(4385,HW+46),(30,HW+46),(110,HW+30),(4240,HW+45)): mat_(off3(s,o))
+for s,o in((4291,HW+44),(4385,HW+46),(30,HW+46),(110,HW+30),(4240,HW+45)): mat_(off3(s,o),lampe_=True)
 # pylones en treillis vus derriere les grillages (Nurburgring, 180)
 for x,y in((700,905),(655,452)):
     c=wl(x,y)
@@ -210,4 +208,6 @@ def feux():
         c={'st_red':(1,1,1)}.get(ro,(1,1,1));o.append(f'    <section name="{i}">\n      <attstr name="role" val="{ro}" />\n      <attnum name="index" val="{rg_}" />\n      <attstr name="texture on" val="{on}" />\n      <attstr name="texture off" val="{off}" />\n      <attnum name="red" val="1" />\n      <attnum name="green" val="1" />\n      <attnum name="blue" val="1" />')
         for nm,p in(('topleft',a),('bottomright',b)): o.append(f'      <section name="{nm}">\n'+''.join(f'        <attnum name="{k}" unit="m" val="{p["xyz".index(k)]+SH["xyz".index(k)]:.3f}" />\n' for k in 'xyz')+'      </section>')
         o.append('    </section>')
-    o.append('  </section>');f_=f'{OUT}/{NAME}.xml';x=open(f_,encoding='utf-8').read().replace('<!--FEUX-->','\n'.join(o));open(f_,'w',encoding='utf-8').write(x);print('feux',len(LUM))
+    o.append('  </section>');o.append('  <section name="Track Lamps">')
+    for i,(x_,y_,z_,h_) in enumerate(MATS,1): o.append(f'    <section name="{i}">\n'+''.join(f'      <attnum name="{k}" val="{v:.2f}" />\n' for k,v in(('x',x_+SH[0]),('y',y_+SH[1]),('z',z_+SH[2]),('height',h_)))+'    </section>')
+    o.append('  </section>');print('mats allumes',len(MATS));f_=f'{OUT}/{NAME}.xml';x=open(f_,encoding='utf-8').read().replace('<!--FEUX-->','\n'.join(o));open(f_,'w',encoding='utf-8').write(x);print('feux',len(LUM))

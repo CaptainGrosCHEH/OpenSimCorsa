@@ -54,26 +54,18 @@ Prêt, pas encore affiché par le moteur : `retro-centre`, `retro-gauche`, `retr
 3. **`pare-brise`** : pas encore séparé. Dans `ReaderWriterACC.cpp`, seuls les objets dont le nom commence par `WI`, `RIM` ou `GLASS` sont transparents : avec ce nom, la
    vitre risque de devenir opaque. Accepter `pare-brise` dans cette liste, ou choisir `WI-pare-brise`. Je le découpe dès que c'est tranché.
 
-## 2027-01-01 : circuit de Nevers Magny-Cours (mis à jour à 17 h, avec 02ef6cd2)
+## 2027-01-01 : circuit de Nevers Magny-Cours (mis à jour à 18 h 30, avec 708c99d8)
 
-Merci, vu et bon sur ce circuit : feux du portique, sortie des stands, départ lancé à 8 voitures, pluie et reflets, saisons (sol, arbres et horizon), noms d'images simples.
-Restent, du plus gênant au moins gênant :
+Merci, tout est branché et vérifié sur ce circuit :
 
-1. **Limites de piste là où la piste est élargie.** `ReControlCar` (`racecontrol.cpp`) compte `toLeft` et `toRight` depuis la bande principale, de 10,7 m partout. La vraie piste va
-   jusqu'à 17 m : le reste est en bordure (`Left Border` et `Right Border`, style plat, surface bitume), et la ligne blanche est peinte à son bord. Une voiture placée
-   normalement entre les deux lignes, par exemple au freinage d'Adélaïde, peut donc être avertie ou perdre son tour. Il faudrait ajouter la largeur de cette bordure quand
-   elle est plate et en bitume. Lu dans le code, pas encore vu en course.
-2. **Panneaux des postes : une lampe allumée est cachée par les lampes éteintes de la même place.** Essayé en forçant les drapeaux dans `OsgTrackLight.cpp` : avec cinq lampes aux mêmes
-   coins, comme dans l'accord, le panneau reste noir. Les lampes éteintes écrivent leur profondeur avant. Ne dessiner une lampe éteinte que si aucune autre n'est allumée à cette place.
-   En attendant, chaque couleur a sa case dans le panneau, et là ça marche. Une fois corrigé : `ENSEMBLE=True` dans `contenu/outils/magny-cours/decor.py`.
-3. **Vibreurs le long d'une piste élargie.** Une seule bande existe entre la piste et le bas-côté. Là où elle sert de bitume, le vibreur n'est que peint : pas de vibration dans le volant
-   (presque toute la ligne droite des stands). Il faudrait une bande de plus : piste, bitume, vibreur, bas-côté.
-4. **Éclairage de nuit.** La présentation du circuit ne parle d'aucun éclairage de la piste. Les mâts posés sont aux stands et au paddock : n'éclairer que cette
-   zone. Il faudrait des lampes de circuit (place, couleur, portée), en plus des phares.
-5. **Départ lancé.** À Magny-Cours, la pole est à droite au départ arrêté et à gauche au départ lancé (règlement FFSA 2024). Proposé : un réglage facultatif
-   `pole position side rolling`.
-6. **Course sans fin.** Avec `outils/course-ia.sh`, si tous les robots sont éliminés, la course en mode texte ne se termine jamais.
-7. **Ligne d'arrivée.** La vraie est 186 m avant la ligne de départ, et elle est peinte là. Le jeu compte à la ligne de départ. Peu urgent.
+- **Limites de piste** : le moteur reconnaît 862 m de piste élargie à droite et 587 m à gauche, jusqu'à 6,1 m à Adélaïde. Les dégagements sont en `road1`.
+  Pas essayé volant en main.
+- **Panneaux des postes** : cinq couleurs au même endroit. Vus verts au départ, de nuit, en course normale.
+- **Vibreurs** : `Left Kerb` et `Right Kerb` posés. Plus aucun vibreur seulement peint. La quatrième bande sert aussi, par endroits, de dégagement en bitume ou en herbe.
+- **Éclairage** : cinq mâts aux stands et au paddock, vus de nuit.
+- **Départ lancé** : pole à gauche déclarée, course de 5 robots terminée. Le côté n'a pas été regardé à l'image.
+
+Reste, peu urgent : la **ligne d'arrivée**. La vraie est 186 m avant la ligne de départ, et elle est peinte là. Le jeu compte à la ligne de départ.
 
 ## 2027-01-01, 16 h : Boxer RS, tout est branché, merci
 
