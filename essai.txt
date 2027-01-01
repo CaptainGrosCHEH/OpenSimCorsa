@@ -1,0 +1,18 @@
+Musique coupee
+OK    le launcher tourne
+Reglages : ['C:\\Users\\runneradmin\\Documents\\OpenSimRacing.settings', 'C:\\Users\\runneradmin\\My Documents\\OpenSimRacing.settings']
+OK    dossier de reglages
+Fenetre : -8 13 1040 719 ecran Size(width=1024, height=768)
+OK    PILOTER lance le jeu
+Au premier plan : OpenSimRacing v2.4.2
+OK    le jeu se ferme
+ERROR: The process "opensimracing-game.exe" not found.
+OK    retour au launcher
+SUCCESS: The process "opensimracing.exe" with PID 7608 has been terminated.
+OK    telemetrie enregistree
+Telemetrie : 2 lignes, son de -25.3 a -23.4 dB
+OK    on entend la voiture
+Son enregistre : D:\a\OpenSimRacing\OpenSimRacing\essai win\OpenSimRacing\share\games\opensimracing\sdlaudio.raw 33996800
+OK    son des voitures par SDL
+Pilotes : ['shadow', 'axiom', 'simplix', 'dandroid', 'shadow', 'human']
+OK    course sans affichage, code 0

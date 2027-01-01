@@ -1,0 +1,871 @@
+Checking type of SIMU
+Get private test line 0 <<<<< Check if this parameter should be 0
+Get private message on 0 <<<<< Check if this parameter should be 0
+Get private data log on 0 <<<<< Check if this parameter should be 0
+Get private pitdamage 5000
+Get private pitgripfactor 0 <<<<< Check if this parameter should be 0
+Get private pitleft 0 <<<<< Check if this parameter should be 0
+Get private pitright 0 <<<<< Check if this parameter should be 0
+Get private pitentrymargin 100
+Get private pitexitmargin 0 <<<<< Check if this parameter should be 0
+Get private pitentryspeed 50
+Get private pitexitspeed 50
+Get private pittest 0 <<<<< Check if this parameter should be 0
+Get private seglen 4
+Get private clothoidfactor 1.013
+Get private vmaxk 0.00183
+Get private vmaxkfactor 0 <<<<< Check if this parameter should be 0
+Get private ABS slip 14
+Get private brake mu factor 0.86
+Get private brake mu factor cold 0 <<<<< Check if this parameter should be 0
+Get private brake pit mu factor 0 <<<<< Check if this parameter should be 0
+Get private mu scale 0.88
+Get private LR mu scale 0.86
+Get private bump speed factor 1000
+Get private pathl 0 <<<<< Check if this parameter should be 0
+Get private pathr 0 <<<<< Check if this parameter should be 0
+Get private fuel per meter 0.0007
+Get private fuel weight factor 1
+Get private tire wear per meter 1e-05
+Get private TCL side slip 25
+Get private TCL side slip qualy 40
+Get private TCL side slip factor 0.03
+Get private max fuel 63
+Get Rear Wing angle 0 <<<<< Check if this parameter should be 0
+Get strategy fuel fuel 5 laps 0 <<<<< Check if this parameter should be 0
+Get strategy fuel fuel 10 laps 0 <<<<< Check if this parameter should be 0
+Get strategy fuel fuel 80 km 0 <<<<< Check if this parameter should be 0
+Get strategy fuel fuel 160 km 0 <<<<< Check if this parameter should be 0
+Get strategy fuel fuel 320 km 0 <<<<< Check if this parameter should be 0
+Get strategy fuel fuel others 0 <<<<< Check if this parameter should be 0
+Get strategy 35 pressure FR 0 <<<<< Check if this parameter should be 0
+Get strategy 35 pressure FL 0 <<<<< Check if this parameter should be 0
+Get strategy 35 pressure RR 0 <<<<< Check if this parameter should be 0
+Get strategy 35 pressure RL 0 <<<<< Check if this parameter should be 0
+Get strategy 35 camber FR 0 <<<<< Check if this parameter should be 0
+Get strategy 35 camber FL 0 <<<<< Check if this parameter should be 0
+Get strategy 35 camber RR 0 <<<<< Check if this parameter should be 0
+Get strategy 35 camber RL 0 <<<<< Check if this parameter should be 0
+Get strategy 35 num arrets 0 <<<<< Check if this parameter should be 0
+Get private max fuel 63
+Get private pittest 0 <<<<< Check if this parameter should be 0
+Set Car initial fuel 16.3361
+Set Front Right Wheel pressure 0
+Set Front Left Wheel pressure 0
+Set Rear Right Wheel pressure 0
+Set Rear Left Wheel pressure 0
+Set Front Right Wheel camber 0
+Set Front Left Wheel camber 0
+Set Rear Right Wheel camber 0
+Set Rear Left Wheel camber 0
+Get private 1 from 0 <<<<< Check if this parameter should be 0
+Get private 1 mufactor 0 <<<<< Check if this parameter should be 0
+Get private 1 mufactor 8 0 <<<<< Check if this parameter should be 0
+Get private 1 mufactor 15 0 <<<<< Check if this parameter should be 0
+Get private 1 mufactor 20 0 <<<<< Check if this parameter should be 0
+Get private 1 mufactor 25 0 <<<<< Check if this parameter should be 0
+Get private 1 brakemufactor 0 <<<<< Check if this parameter should be 0
+Get private 1 brakemufactor 8 0 <<<<< Check if this parameter should be 0
+Get private 1 brakemufactor 15 0 <<<<< Check if this parameter should be 0
+Get private 1 brakemufactor 20 0 <<<<< Check if this parameter should be 0
+Get private 1 brakemufactor 25 0 <<<<< Check if this parameter should be 0
+Get private 1 from margins 0 <<<<< Check if this parameter should be 0
+Get private 1 left 0 <<<<< Check if this parameter should be 0
+Get private 1 right 0 <<<<< Check if this parameter should be 0
+00:00:00.000 Default  Info    Logger 'Default' created : Level threshold Debug:5
+00:00:00.000 Default  Info    Date and time : 2027/01/01 18:52:35
+00:00:00.000 Default  Info    Built on Windows-7.0
+00:00:00.000 Default  Info      with CMake 3.28.3, 'Unix Makefiles' generator
+00:00:00.000 Default  Info      with GNU 13.0.0 compiler ('Release' configuration)
+00:00:00.000 Default  Info    Current OS is Windows  (build 9200) (R6.2, 64 bits)
+00:00:00.000 Default  Info    Compiled against SDL version 2.30.0 
+00:00:00.000 Default  Info    Linking against SDL version 2.30.0.
+00:00:00.000 Default  Info    OpenSimRacing v2.4.2 (simulateur de course)
+00:00:00.000 Default  Info    Install dir is D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/ (from executable D:\a\OpenSimRacing\OpenSimRacing\essai win\OpenSimRacing\bin\opensimracing-game.exe)
+00:00:00.000 Default  Info    Parsing command line args (4)
+00:00:00.000 Default  Info      --startrace launcher : option 'startrace'
+00:00:00.000 Default  Info      --textonly : option 'textonly'
+00:00:00.000 Default  Info      --oneshot : option 'oneshot'
+00:00:00.025 Default  Info    User settings in C:/Users/runneradmin/Documents/OpenSimRacing.settings/ (from ~/OpenSimRacing.settings/)
+00:00:00.025 Default  Info    Libraries in D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/ (from lib/games/opensimracing/)
+00:00:00.025 Default  Info    Executables in D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/bin/ (from bin/)
+00:00:00.025 Default  Info    Data in D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/ (from share/games/opensimracing/)
+00:00:00.025 Default  Info    Initializing random number generator for 'true randomness'
+00:00:00.026 Default  Trace   Loaded config/logging.xml (01f7ef80)
+00:00:00.026 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/logging.xml (040f6568)
+00:00:00.026 Default  Trace   Loaded config/raceengine.xml (040f60e8)
+00:00:00.027 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceengine.xml (04115dd8)
+00:00:00.028 Default  Trace   Loaded config/screen.xml (0412baa0)
+00:00:00.028 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/screen.xml (04128dc8)
+00:00:00.029 Default  Trace   Loaded config/graph.xml (040f2bb8)
+00:00:00.029 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/graph.xml (040f3cc8)
+00:00:00.030 Default  Trace   Loaded config/sound.xml (04109688)
+00:00:00.030 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/sound.xml (04109348)
+00:00:00.034 Default  Trace   Loaded config/osghudconfig.xml (04109948)
+00:00:00.038 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/osghudconfig.xml (041b5160)
+00:00:00.039 Default  Trace   Loaded config/downloadservers.xml (0424e810)
+00:00:00.039 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/downloadservers.xml (0424e5d0)
+00:00:00.039 Default  Trace   Loaded config/language.xml (0424e590)
+00:00:00.039 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/language.xml (0424e250)
+00:00:00.039 Default  Trace   Loaded config/webserver.xml (0424e2d0)
+00:00:00.039 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/webserver.xml (0424e950)
+00:00:00.040 Default  Trace   Loaded config/raceman/championship-24h.xml (0424e750)
+00:00:00.040 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-24h.xml (0424f390)
+00:00:00.040 Default  Trace   Loaded config/raceman/championship-36gp.xml (04250790)
+00:00:00.040 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-36gp.xml (04251850)
+00:00:00.041 Default  Trace   Loaded config/raceman/championship-67gp.xml (042529d0)
+00:00:00.041 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-67gp.xml (04254650)
+00:00:00.042 Default  Trace   Loaded config/raceman/championship-ls-gt1.xml (041a7d10)
+00:00:00.042 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-ls-gt1.xml (040f4350)
+00:00:00.043 Default  Trace   Loaded config/raceman/championship-mp1.xml (0424d028)
+00:00:00.043 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mp1.xml (0417a920)
+00:00:00.044 Default  Trace   Loaded config/raceman/championship-mp5.xml (040f7a78)
+00:00:00.044 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mp5.xml (040f4ee0)
+00:00:00.045 Default  Trace   Loaded config/raceman/championship-mpa11.xml (0424dd38)
+00:00:00.045 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mpa11.xml (040f4498)
+00:00:00.046 Default  Trace   Loaded config/raceman/championship-mpa1.xml (0424b2a0)
+00:00:00.046 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mpa1.xml (0424a310)
+00:00:00.047 Default  Trace   Loaded config/raceman/championship-online.xml (040f5728)
+00:00:00.047 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-online.xml (0424bda0)
+00:00:00.048 Default  Trace   Loaded config/raceman/championship-supercars.xml (04249988)
+00:00:00.048 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-supercars.xml (0424b420)
+00:00:00.049 Default  Trace   Loaded config/raceman/championship-trb1.xml (041a4f30)
+00:00:00.049 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-trb1.xml (04249748)
+00:00:00.050 Default  Trace   Loaded config/raceman/championship.xml (04122ee8)
+00:00:00.050 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship.xml (041a4df0)
+00:00:00.051 Default  Trace   Loaded config/raceman/netclient.xml (04124980)
+00:00:00.051 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/netclient.xml (041244c0)
+00:00:00.051 Default  Trace   Loaded config/raceman/netserver.xml (041a4ff0)
+00:00:00.051 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/netserver.xml (041a42b0)
+00:00:00.052 Default  Trace   Loaded config/raceman/netwatcher.xml (041217d8)
+00:00:00.052 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/netwatcher.xml (041216d8)
+00:00:00.052 Default  Trace   Loaded config/raceman/networkrace.xml (041a42b0)
+00:00:00.052 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/networkrace.xml (041a4a70)
+00:00:00.053 Default  Trace   Loaded config/raceman/optimizationMT.xml (041217d8)
+00:00:00.053 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/optimizationMT.xml (0417b4f8)
+00:00:00.053 Default  Trace   Loaded config/raceman/practice.xml (040f57b8)
+00:00:00.054 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/practice.xml (040f63f8)
+00:00:00.054 Default  Trace   Loaded config/raceman/quickrace.xml (04120fd8)
+00:00:00.054 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/quickrace.xml (04121ad8)
+00:00:00.054 Default  Trace   Loaded config/raceman/singleevent-36gp.xml (040f6578)
+00:00:00.054 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-36gp.xml (041210d8)
+00:00:00.055 Default  Trace   Loaded config/raceman/singleevent-challenge.xml (040f6800)
+00:00:00.055 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-challenge.xml (040f87e0)
+00:00:00.055 Default  Trace   Loaded config/raceman/singleevent-endurance.xml (040f4ae0)
+00:00:00.056 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-endurance.xml (040f6cc0)
+00:00:00.056 Default  Trace   Loaded config/raceman/singleevent-ls-gt1.xml (040f8f18)
+00:00:00.057 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-ls-gt1.xml (041230f8)
+00:00:00.057 Default  Trace   Loaded config/raceman/singleevent-mp5.xml (04252a08)
+00:00:00.058 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-mp5.xml (04121c20)
+00:00:00.058 Default  Trace   Loaded config/raceman/singleevent-mpa1.xml (0424a450)
+00:00:00.059 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-mpa1.xml (04252808)
+00:00:00.059 Default  Trace   Loaded config/raceman/extra/skill.xml (040f4cd8)
+00:00:00.059 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/extra/skill.xml (040f4c18)
+00:00:00.059 Default  Trace   Loaded drivers/human/car.xml (040f4b58)
+00:00:00.059 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/car.xml (040f4758)
+00:00:00.059 Default  Trace   Loaded drivers/human/human.xml (040f4858)
+00:00:00.059 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/human.xml (040f4cd8)
+00:00:00.060 Default  Warning Param 'brake max' drivers/human/preferences.xml at line 202 : Loaded value (1.200000) > max (1.000000); fixing the max
+00:00:00.060 Default  Trace   Loaded drivers/human/preferences.xml (040f46d8)
+00:00:00.060 Default  Warning Param 'brake max' C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/preferences.xml at line 202 : Loaded value (1.200000) > max (1.000000); fixing the max
+00:00:00.060 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/preferences.xml (04122228)
+00:00:00.061 Default  Trace   Loaded drivers/networkhuman/car.xml (0424ff10)
+00:00:00.061 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/car.xml (042501d0)
+00:00:00.061 Default  Trace   Loaded drivers/networkhuman/networkhuman.xml (04250410)
+00:00:00.061 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/networkhuman.xml (04250210)
+00:00:00.061 Default  Warning Param 'brake max' drivers/networkhuman/preferences.xml at line 189 : Loaded value (1.200000) > max (1.000000); fixing the max
+00:00:00.061 Default  Trace   Loaded drivers/networkhuman/preferences.xml (0424fe50)
+00:00:00.062 Default  Warning Param 'brake max' C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/preferences.xml at line 189 : Loaded value (1.200000) > max (1.000000); fixing the max
+00:00:00.062 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/preferences.xml (040f4598)
+00:00:00.062 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/logging.xml (040f9450)
+00:00:00.062 Default  Trace   Logger 'Default' settings : stream=stderr, threshold=info, columns=time:level:logger
+00:00:00.062 Default  Info    Changing trace level threshold to Info:3 (was Debug:5)
+00:00:00.062 Optim    Info    Date and time : 2027/01/01 18:52:35
+00:00:00.062 Optim    Info    Current trace level threshold : Info
+00:00:00.062 Optim    Info    Logger 'Optim' created : Level threshold Info:3
+00:00:00.062 DANDROID Info    Date and time : 2027/01/01 18:52:35
+00:00:00.062 DANDROID Info    Current trace level threshold : Info
+00:00:00.062 DANDROID Info    Logger 'DANDROID' created : Level threshold Info:3
+00:00:00.062 SHADOW   Info    Date and time : 2027/01/01 18:52:35
+00:00:00.062 SHADOW   Info    Current trace level threshold : Info
+00:00:00.062 SHADOW   Info    Logger 'SHADOW' created : Level threshold Info:3
+00:00:00.062 Simplix  Info    Date and time : 2027/01/01 18:52:35
+00:00:00.062 Simplix  Info    Current trace level threshold : Info
+00:00:00.062 Simplix  Info    Logger 'Simplix' created : Level threshold Info:3
+00:00:00.062 USR      Info    Date and time : 2027/01/01 18:52:35
+00:00:00.062 USR      Info    Current trace level threshold : Info
+00:00:00.062 USR      Info    Logger 'USR' created : Level threshold Info:3
+00:00:00.367 AXIOM    Info    Logger 'AXIOM' created : Level threshold Debug:5
+00:00:00.367 AXIOM    Info    Changing trace level threshold to Info:3 (was Debug:5)
+00:00:00.367 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll (maxItf=4)
+00:00:00.367 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll
+00:00:00.368 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll (maxItf=3)
+00:00:00.368 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll
+00:00:00.368 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/human/human.dll (maxItf=1)
+00:00:00.368 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/human/human.dll
+00:00:00.369 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/networkhuman/networkhuman.dll (maxItf=1)
+00:00:00.369 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/networkhuman/networkhuman.dll
+00:00:00.392 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll (maxItf=5)
+00:00:00.393 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll
+00:00:00.401 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll (maxItf=2)
+00:00:00.401 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll
+00:00:00.402 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/usr/usr.dll (maxItf=4)
+00:00:00.402 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/usr/usr.dll
+00:00:00.421 Default  Info    No skin at all found for 'networkhuman/1/sc-lynx-220' : adding dummy 'standard' one
+00:00:00.421 Default  Warning No preview file cars/models/sc-lynx-220/sc-lynx-220-preview.jpg found for dummy 'standard' skin
+00:00:00.421 Default  Warning Changing 'networkhuman' driver 'Player' (#1) 's car to sc-cavallo-360 (default one 'sc-lynx-220' not available)
+00:00:00.437 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//axiom/axiom.dll (maxItf=4)
+00:00:00.437 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//axiom/axiom.dll
+00:00:00.438 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//dandroid/dandroid.dll (maxItf=3)
+00:00:00.438 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//dandroid/dandroid.dll
+00:00:00.438 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//human/human.dll (maxItf=1)
+00:00:00.438 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//human/human.dll
+00:00:00.439 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//networkhuman/networkhuman.dll (maxItf=1)
+00:00:00.439 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//networkhuman/networkhuman.dll
+00:00:00.462 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//shadow/shadow.dll (maxItf=5)
+00:00:00.462 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//shadow/shadow.dll
+00:00:00.473 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//simplix/simplix.dll (maxItf=2)
+00:00:00.474 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//simplix/simplix.dll
+00:00:00.475 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//usr/usr.dll (maxItf=4)
+00:00:00.475 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//usr/usr.dll
+00:00:00.476 Default  Info    Skipping category without any cars: TRB1
+00:00:00.477 Default  Info    Skipping category without any cars: 22MP1
+00:00:00.478 Default  Info    Skipping category without any cars: 23MP1
+00:00:00.479 Default  Info    Skipping category without any cars: 36GP
+00:00:00.481 Default  Info    Skipping category without any cars: 67GP
+00:00:00.482 Default  Info    Skipping category without any cars: 86mp1
+00:00:00.482 Default  Info    Skipping category without any cars: 92MP1
+00:00:00.483 Default  Info    Skipping category without any cars: Fun-Racer
+00:00:00.484 Default  Info    Skipping category without any cars: LS-GT1
+00:00:00.485 Default  Info    Skipping category without any cars: LS-GT1v41
+00:00:00.487 Default  Info    Skipping category without any cars: LS-P1
+00:00:00.487 Default  Info    Skipping category without any cars: LS-P2
+00:00:00.488 Default  Info    Skipping category without any cars: MP1
+00:00:00.489 Default  Info    Skipping category without any cars: MP10
+00:00:00.490 Default  Info    Skipping category without any cars: MP3
+00:00:00.491 Default  Info    Skipping category without any cars: MP5
+00:00:00.492 Default  Info    Skipping category without any cars: MPA1
+00:00:00.493 Default  Info    Skipping category without any cars: MPA11
+00:00:00.494 Default  Info    Skipping category without any cars: MPA12
+00:00:00.495 Default  Info    Skipping category without any cars: MPE
+00:00:00.496 Default  Info    Skipping category without any cars: Nascar
+00:00:00.496 Default  Info    Skipping category without any cars: free
+00:00:00.497 Default  Info    Skipping category without any cars: Raid-T1
+00:00:00.498 Default  Info    Skipping category without any cars: References
+00:00:00.499 Default  Info    Skipping category without any cars: RS
+00:00:00.500 Default  Info    Skipping category without any cars: SD-GTP
+00:00:00.501 Default  Info    Skipping category without any cars: SRW
+00:00:00.501 Default  Info    Skipping category without any cars: Stock
+00:00:00.504 Default  Info    Skipping category without any cars: SuperCup
+00:00:00.505 Default  Info    Skipping category without any cars: SuperTour2
+00:00:00.505 Default  Info    Skipping category without any cars: TA50
+00:00:00.513 Default  Info    Resetting StandardGame race engine.
+00:00:00.514 Default  Info    Loading 'trackv1' track loader ...
+00:00:00.514 Default  Info    Ignoring 'Player' (human' #1) : humans excluded from this race
+00:00:00.516 Default  Info    Launcher now in EVENT_INIT state
+00:00:00.516 Default  Info    Starting new event (Course session)
+00:00:00.516 Default  Info    GfParmGetFileName=C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/launcher.xml
+00:00:00.516 Default  Info    GfParmGetFileName=C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/launcher.xml
+00:00:00.516 Default  Info    GfParmGetFileName=C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/launcher.xml
+00:00:00.516 Default  Info    GfParmGetFileName=C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/launcher.xml
+00:00:00.516 Default  Info    GfParmGetFileName=C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/launcher.xml
+00:00:00.575 Default  Info    PitEntry: s347
+00:00:00.575 Default  Info    PitExit: s008
+00:00:00.575 Default  Info    PitStart: stands-debut
+00:00:00.575 Default  Info    PitBuildingStart: stands-debut
+00:00:00.575 Default  Info    PitEnd: stands-fin
+00:00:00.575 Default  Info    PitBuildingsEnd: stands-fin
+00:00:00.575 Default  Info    track4:: Pit style: 1
+00:00:00.577 Default  Info    # RaceTrack Init Weather latitude = 0.82 - longitude = 0.06
+00:00:00.577 Default  Info     # Track Init Config weather month = 8 - day = 222
+00:00:00.577 Default  Info     val = 210.00 - min = 0.00 - max = 0.36 - return sinusoidal = 0.33588
+00:00:00.577 Default  Info     val = 210.00 - min = 0.86 - max = 1.00 - return sinusoidal = 0.99062
+00:00:00.577 Default  Info    ### val = 1.00 - min = 0.34 - max = 0.99 - diff = 0.65 - Return Linear = 0.99
+00:00:00.577 Default  Info    # Month = 8 - hour = 15 - raceTrack config humidity = 0.99 - hmin = 0.34 - hmax = 0.99
+00:00:00.577 Default  Info     val = 210.00 - min = -8.00 - max = 22.00 - return sinusoidal = 19.99038
+00:00:00.577 Default  Info     val = 210.00 - min = 3.00 - max = 35.00 - return sinusoidal = 32.85641
+00:00:00.577 Default  Info     val = 210.00 - min = 8.00 - max = 28.50 - return sinusoidal = 27.12676
+00:00:00.577 Default  Info     val = 420.00 - min = 50.00 - max = 140.00 - return sinusoidal = 72.50000
+00:00:00.577 Default  Info     val = 0.99 - min = 65.00 - max = 95.00 - return sinusoidal = 65.00224
+00:00:00.577 Default  Info    # temperature night = 19.99 - temperature day = 32.86
+00:00:00.577 Default  Info    ### val = 1.00 - min = 19.99 - max = 32.86 - diff = 12.87 - Return Linear = 32.86
+00:00:00.577 Default  Info    ### val = 1.00 - min = 19.99 - max = 32.86 - diff = 12.87 - Return Linear = 32.86
+00:00:00.577 Default  Info    ## TEMPERATE Temperature = 32.86 - Humidity = 65.00 - Precipitation = 72.50
+00:00:00.577 Default  Info    ### val = 0.97 - min = 0.00 - max = 90.00 - diff = 90.00 - Return Linear = 87.55
+00:00:00.577 Default  Info    Wind direction > 0 = 87.55 - Code = 9
+00:00:00.577 Default  Info    ### val = 0.01 - min = 3.00 - max = 5.00 - diff = 2.00 - Return Triangular = 3.01
+00:00:00.577 Default  Info     val = 210.00 - min = 3.00 - max = 3.01 - return sinusoidal = 3.00980
+00:00:00.577 Default  Info    Wind direction > 0 = 87.55
+00:00:00.577 Default  Info    Visibility = 10000.000
+00:00:00.577 Default  Info    Wind Speed = 3.010
+00:00:00.577 Default  Info    Wind direction = 87.546
+00:00:00.577 Default  Info    Air Temperature = 32.856
+00:00:00.577 Default  Info    Dew point = 5.000
+00:00:00.577 Default  Info    Air pressure = 101300.000
+00:00:00.577 Default  Info    Rain = 0
+00:00:00.577 Default  Info    Snow = 0
+00:00:00.577 Default  Info    Hail = 0
+00:00:00.577 Default  Info    Relative Humidity = 65.002
+00:00:00.578 Default  Info    ++++++++++++ Track ++++++++++++
+00:00:00.578 Default  Info    Name     = Nevers Magny-Cours
+00:00:00.578 Default  Info    Authors  = Sebastien et Claude, donnees IGN
+00:00:00.578 Default  Info    Filename = tracks/circuit/magny-cours/magny-cours.xml
+00:00:00.578 Default  Info    Model3D  = magny-cours.acc
+00:00:00.578 Default  Info    NSeg     = 1433
+00:00:00.578 Default  Info    Version  = 4
+00:00:00.578 Default  Info    Length   = 4445.198730 m
+00:00:00.578 Default  Info    Width    = 10.700000 m
+00:00:00.578 Default  Info    XSize    = 953.092957 m
+00:00:00.578 Default  Info    YSize    = 884.536133 m
+00:00:00.578 Default  Info    ZSize    = 30.754387 m
+00:00:00.578 Default  Info    Max Pits = 20
+00:00:00.578 Default  Info    Pits     = present on track side
+00:00:00.578 Default  Info    TimeOfDay= 15:00:00
+00:00:00.578 Default  Info    Sun asc. = 50.0 d
+00:00:00.578 Default  Info    Clouds   = 5 (0=none, 1=cirrus, 2=few, 3=many, 7=full)
+00:00:00.578 Default  Info    Rain     = 0 (0=none, 1=little, 2=medium, 3=heavy)
+00:00:00.578 Default  Info    Water    = 0 (0=none, 1=some, 2=more, 3=swampy)
+00:00:00.578 Default  Info    Launcher now in PRE_RACE state
+00:00:00.578 Default  Info    Race length : time=-60s, laps=5 (extra=5)
+00:00:00.578 Default  Info    Launcher now in RACE_START state
+00:00:00.578 Default  Info    Starting Launcher Course session at Nevers Magny-Cours
+00:00:00.602 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll (maxItf=5)
+00:00:00.602 Default  Info    Module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll loaded
+00:00:00.602 Default  Info    Driver's name: Henry Bauer
+00:00:00.606 SHADOW   Info     #Shadow carName: 'sc-cavallo-360'
+00:00:00.606 SHADOW   Info     # Shadow trackName: 'magny-cours'
+00:00:00.606 SHADOW   Info     # Shadow weather code = 0
+
+00:00:00.607 Default  Info    AI pace of shadow #3 : 0.900
+00:00:00.607 SHADOW   Info     # Global Skill: 0.900
+00:00:00.607 SHADOW   Info     # Random Seed = 1018897798
+00:00:00.607 SHADOW   Info     # Global skill = 0.90 - driver skill: 1.00011861 - driver agression: -0.10
+00:00:00.607 SHADOW   Info     # Loaded default = D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/shadow/sc-cavallo-360/default.xml 
+00:00:00.607 SHADOW   Info     # Loaded = D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/shadow/sc-cavallo-360/magny-cours.xml 
+00:00:00.607 SHADOW   Info    #Car has TYC yes
+00:00:00.607 SHADOW   Info    #Car has Tire Compound no
+00:00:00.607 SHADOW   Info    #Car has ABS yes
+00:00:00.607 SHADOW   Info    #Car has ESP yes
+00:00:00.607 SHADOW   Info    #Car has TCL yes
+00:00:00.607 SHADOW   Info    CA 0.257591   CA_FW 0   CA_RW 0   CA_GE 0.257591
+00:00:00.607 SHADOW   Info    Tyre MU Front 0.955   Tyre MU Rear 0.99   Tyre MU 0.99
+00:00:00.608 SHADOW   Info    TARGET_SLIP=0.159  MAX_SLIP=0.226
+00:00:00.608 SHADOW   Info    *** FLAGS             : 0x0A
+00:00:00.608 SHADOW   Info     *** FUEL PER METER    : 0.00068000
+00:00:00.608 SHADOW   Info    *** BRAKE_MU_SCALE[0]: 0.950
+00:00:00.608 SHADOW   Info    *** MU_SCALE[0]      : 1.000
+00:00:00.608 SHADOW   Info    *** KZ_SCALE[0]      : 0.166
+00:00:00.608 SHADOW   Info    *** KV_SCALE[0]      : 1.000
+
+00:00:00.608 SHADOW   Info    *** FLAGS             : 0x0A
+00:00:00.608 SHADOW   Info     *** FUEL PER METER    : 0.00068000
+00:00:00.608 SHADOW   Info    *** BRAKE_MU_SCALE[1]: 0.950
+00:00:00.608 SHADOW   Info    *** MU_SCALE[1]      : 1.000
+00:00:00.608 SHADOW   Info    *** KZ_SCALE[1]      : 0.166
+00:00:00.608 SHADOW   Info    *** KV_SCALE[1]      : 1.000
+
+00:00:00.608 SHADOW   Info    *** FLAGS             : 0x0A
+00:00:00.608 SHADOW   Info     *** FUEL PER METER    : 0.00068000
+00:00:00.608 SHADOW   Info    *** BRAKE_MU_SCALE[2]: 0.950
+00:00:00.608 SHADOW   Info    *** MU_SCALE[2]      : 1.000
+00:00:00.608 SHADOW   Info    *** KZ_SCALE[2]      : 0.166
+00:00:00.608 SHADOW   Info    *** KV_SCALE[2]      : 1.000
+
+00:00:00.609 SHADOW   Info    Tire distance : 277824927.6727449
+00:00:00.609 SHADOW   Info    Minimum distance : 22225.99
+00:00:00.609 SHADOW   Info     # Pit test stop = 0
+00:00:00.609 SHADOW   Info    max fuel in tank: 95
+00:00:00.609 SHADOW   Info    initial fuel per m: 0.00068
+00:00:00.609 SHADOW   Info    intiial fuel: 15.1137
+
+00:00:00.611 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll (maxItf=4)
+00:00:00.611 Default  Info    Module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll loaded
+00:00:00.611 Default  Info    Driver's name: Siphosethu Smith
+00:00:00.615 Default  Info    AI pace of axiom #3 : 0.891
+00:00:00.615 Default  Info    # AXIOM total laps = 5
+00:00:00.616 Default  Error   GfParmCheckHandle: parameter "Front Right Wheel/pressure" out of bounds: min:151685 max:379212 val:0 in ("sc-cavallo-360" - "D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/axiom/sc-cavallo-360/race/default.xml")
+00:00:00.616 Default  Error   GfParmCheckHandle: parameter "Front Left Wheel/pressure" out of bounds: min:151685 max:379212 val:0 in ("sc-cavallo-360" - "D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/axiom/sc-cavallo-360/race/default.xml")
+00:00:00.616 Default  Error   GfParmCheckHandle: parameter "Rear Right Wheel/pressure" out of bounds: min:151685 max:379212 val:0 in ("sc-cavallo-360" - "D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/axiom/sc-cavallo-360/race/default.xml")
+00:00:00.616 Default  Error   GfParmCheckHandle: parameter "Rear Left Wheel/pressure" out of bounds: min:151685 max:379212 val:0 in ("sc-cavallo-360" - "D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/axiom/sc-cavallo-360/race/default.xml")
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Right Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Right Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Front Right Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Left Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Left Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Front Left Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Right Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Right Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Rear Right Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Left Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Left Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Rear Left Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Right Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Right Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Front Right Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Left Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Front Left Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Front Left Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Right Wheel/pressure": using 151684.718750 for min
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Right Wheel/pressure": using 379211.781250 for max
+00:00:00.616 Default  Error   insertParamMerge: Fixing parameter "Rear Right Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.616 Default  Error   insertParamMerge: Incompatible ranges "Rear Left Wheel/pressure": using 151684.718750 for min
+00:00:00.617 Default  Error   insertParamMerge: Incompatible ranges "Rear Left Wheel/pressure": using 379211.781250 for max
+00:00:00.617 Default  Error   insertParamMerge: Fixing parameter "Rear Left Wheel/pressure": 0.000000 -> 151684.718750
+00:00:00.621 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll (maxItf=2)
+00:00:00.621 Default  Info    Module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll loaded
+00:00:00.621 Default  Info    Driver's name: HÃ oyu Zhou
+00:00:00.624 Simplix  Info    #Brake repartition : 0.54
+00:00:00.624 Simplix  Info    #Default	params for car type: drivers/simplix/sc-cavallo-360/default.xml
+00:00:00.625 Simplix  Info    #No override	params for track (Pitting):	drivers/simplix/tracks/magny-cours.xml
+00:00:00.625 Simplix  Info    #No override	params for car type	with params	of track: drivers/simplix/sc-cavallo-360/magny-cours.xml
+00:00:00.625 Simplix  Info    #No override	params for car type	with params	of track and weather: drivers/simplix/sc-cavallo-360/magny-cours-0.xml
+00:00:00.625 Simplix  Info    #No override	params for car type	on track with params of	specific race type:	drivers/simplix/sc-cavallo-360/magny-cours-race.xml
+00:00:00.625 Simplix  Info    #No override	params for driver on track with	params of specific race	type: drivers/simplix/1/magny-cours-race.xml
+00:00:00.625 Default  Info    AI pace of simplix #1 : 0.882
+00:00:00.625 Simplix  Info    #=========================
+00:00:00.625 Simplix  Info    #Brake repartition : 0.54
+00:00:00.625 Simplix  Info    #Brake pressure	 : 18500000
+00:00:00.625 Simplix  Info    #=========================
+00:00:00.626 Simplix  Info    #Telemetrie Mode:	0
+00:00:00.626 Simplix  Info    #-------------------------------------------
+00:00:00.626 Simplix  Info    #Scale Bump: 0.4
+00:00:00.626 Simplix  Info    #Scale Bump Outer: 0.4
+00:00:00.626 Simplix  Info    #-------------------------------------------
+00:00:00.626 Simplix  Info    #Min speed first km 0
+00:00:00.626 Simplix  Info    #Car	has	TYC	no
+00:00:00.626 Simplix  Info    #Car	has	ABS	yes
+00:00:00.626 Simplix  Info    #Car	has	ESP	yes
+00:00:00.626 Simplix  Info    #Car	has	TCL	yes
+00:00:00.626 Simplix  Info    
+#>>>Skilling: Skill 0.0911077	oSkillGlobal 0.882	oSkillDriver 0.814365	oLookAhead 4.5 oLookAheadFactor 0.02 effSkill:1.09111
+
+00:00:00.628 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll (maxItf=3)
+00:00:00.628 Default  Info    Module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll loaded
+00:00:00.628 Default  Info    Driver's name: Henry Meyer
+00:00:00.631 DANDROID Info    # Dandroid Driver initrack ...
+00:00:00.631 DANDROID Info     # Track Name = magny-cours.xml - mGarage = 0
+00:00:00.632 DANDROID Info    #Car has TYC yes
+00:00:00.632 DANDROID Info    #Car has Compound no
+00:00:00.632 DANDROID Info    #Car has ABS yes
+00:00:00.632 DANDROID Info    #Car has ESP yes
+00:00:00.632 DANDROID Info    #Car has TCL yes
+00:00:00.632 DANDROID Info    Distance : 22225.99 - Tire distance : 2.222599e+07
+00:00:00.632 DANDROID Info    Minimum distance : 22225.994
+00:00:00.632 Default  Info    AI pace of dandroid #2 : 0.873
+00:00:00.633 Default  Info    Driver's name: Mustafa Magdy
+00:00:00.636 SHADOW   Info     #Shadow carName: 'sc-cavallo-360'
+00:00:00.636 SHADOW   Info     # Shadow trackName: 'magny-cours'
+00:00:00.636 SHADOW   Info     # Shadow weather code = 0
+
+00:00:00.636 Default  Info    AI pace of shadow #4 : 0.864
+00:00:00.636 SHADOW   Info     # Global Skill: 0.864
+00:00:00.636 SHADOW   Info     # Random Seed = 1020562323
+00:00:00.636 SHADOW   Info     # Global skill = 0.86 - driver skill: 1.00011880 - driver agression: -0.10
+00:00:00.637 SHADOW   Info     # Loaded default = D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/shadow/sc-cavallo-360/default.xml 
+00:00:00.637 SHADOW   Info     # Loaded = D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/drivers/shadow/sc-cavallo-360/magny-cours.xml 
+00:00:00.637 SHADOW   Info    #Car has TYC yes
+00:00:00.637 SHADOW   Info    #Car has Tire Compound no
+00:00:00.637 SHADOW   Info    #Car has ABS yes
+00:00:00.637 SHADOW   Info    #Car has ESP yes
+00:00:00.637 SHADOW   Info    #Car has TCL yes
+00:00:00.637 SHADOW   Info    CA 0.257591   CA_FW 0   CA_RW 0   CA_GE 0.257591
+00:00:00.637 SHADOW   Info    Tyre MU Front 0.955   Tyre MU Rear 0.99   Tyre MU 0.99
+00:00:00.637 SHADOW   Info    TARGET_SLIP=0.159  MAX_SLIP=0.226
+00:00:00.637 SHADOW   Info    *** FLAGS             : 0x0A
+00:00:00.637 SHADOW   Info     *** FUEL PER METER    : 0.00068000
+00:00:00.637 SHADOW   Info    *** BRAKE_MU_SCALE[0]: 0.950
+00:00:00.637 SHADOW   Info    *** MU_SCALE[0]      : 1.000
+00:00:00.637 SHADOW   Info    *** KZ_SCALE[0]      : 0.166
+00:00:00.637 SHADOW   Info    *** KV_SCALE[0]      : 1.000
+
+00:00:00.637 SHADOW   Info    *** FLAGS             : 0x0A
+00:00:00.637 SHADOW   Info     *** FUEL PER METER    : 0.00068000
+00:00:00.637 SHADOW   Info    *** BRAKE_MU_SCALE[1]: 0.950
+00:00:00.637 SHADOW   Info    *** MU_SCALE[1]      : 1.000
+00:00:00.637 SHADOW   Info    *** KZ_SCALE[1]      : 0.166
+00:00:00.637 SHADOW   Info    *** KV_SCALE[1]      : 1.000
+
+00:00:00.637 SHADOW   Info    *** FLAGS             : 0x0A
+00:00:00.637 SHADOW   Info     *** FUEL PER METER    : 0.00068000
+00:00:00.637 SHADOW   Info    *** BRAKE_MU_SCALE[2]: 0.950
+00:00:00.637 SHADOW   Info    *** MU_SCALE[2]      : 1.000
+00:00:00.637 SHADOW   Info    *** KZ_SCALE[2]      : 0.166
+00:00:00.637 SHADOW   Info    *** KV_SCALE[2]      : 1.000
+
+00:00:00.638 SHADOW   Info    Tire distance : 277824927.6727449
+00:00:00.638 SHADOW   Info    Minimum distance : 22225.99
+00:00:00.638 SHADOW   Info     # Pit test stop = 0
+00:00:00.638 SHADOW   Info    max fuel in tank: 95
+00:00:00.638 SHADOW   Info    initial fuel per m: 0.00068
+00:00:00.638 SHADOW   Info    intiial fuel: 15.1137
+
+00:00:00.639 Default  Info    5 driver(s) ready to race
+00:00:00.640 Default  Info    Tair in Simu = 306.006401 - Air Pressure in Simu = 101300.000000 - Air Density in Simu = 1.219000
+00:00:00.641 Default  Info    Track state 0, wetness 0.00, best tyre 2
+00:00:00.641 Default  Info    SimuV5 feature AEROTOCG on
+00:00:00.641 Default  Info    SimuV5 feature COMPOUNDS on
+00:00:00.641 Default  Info    SimuV5 feature TCL SIMU on
+00:00:00.641 Default  Info    SimuV5 feature ABS SIMU on
+00:00:00.641 Default  Info    SimuV5 feature ESP IMU on
+00:00:00.641 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.642 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.642 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.642 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.642 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.642 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.642 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.642 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.642 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.642 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.642 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.642 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.642 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.642 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.642 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.642 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.642 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.642 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.642 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.642 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.642 Default  Info    Engine air Pressure = 1.01300000
+00:00:00.642 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.642 Default  Info    # Tireset value = 2
+00:00:00.643 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.643 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.643 Default  Info    # Tireset value = 2
+00:00:00.643 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.643 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.643 Default  Info    # Tireset value = 2
+00:00:00.643 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.643 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.643 Default  Info    # Tireset value = 2
+00:00:00.643 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.643 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info    SimuV5 feature AEROTOCG on
+00:00:00.643 Default  Info    SimuV5 feature COMPOUNDS on
+00:00:00.643 Default  Info    SimuV5 feature TCL SIMU on
+00:00:00.643 Default  Info    SimuV5 feature ABS SIMU on
+00:00:00.643 Default  Info    SimuV5 feature ESP IMU on
+00:00:00.643 Default  Info     # Car pressure tire simu = 151684.72
+00:00:00.643 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.643 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.643 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.643 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info     # Car pressure tire simu = 151684.72
+00:00:00.643 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.643 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.643 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.643 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info     # Car pressure tire simu = 151684.72
+00:00:00.643 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.643 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.643 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.643 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.643 Default  Info     # Car pressure tire simu = 151684.72
+00:00:00.643 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.643 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.643 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.643 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info    Engine air Pressure = 1.01300000
+00:00:00.644 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 151684.72
+00:00:00.644 Default  Info    # Tireset value = 2
+00:00:00.644 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.644 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 151684.72
+00:00:00.644 Default  Info    # Tireset value = 2
+00:00:00.644 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.644 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 151684.72
+00:00:00.644 Default  Info    # Tireset value = 2
+00:00:00.644 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.644 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 151684.72
+00:00:00.644 Default  Info    # Tireset value = 2
+00:00:00.644 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.644 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info    SimuV5 feature AEROTOCG on
+00:00:00.644 Default  Info    SimuV5 feature COMPOUNDS on
+00:00:00.644 Default  Info    SimuV5 feature TCL SIMU on
+00:00:00.644 Default  Info    SimuV5 feature ABS SIMU on
+00:00:00.644 Default  Info    SimuV5 feature ESP IMU on
+00:00:00.644 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.644 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.644 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.644 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.644 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.644 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.644 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.644 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.644 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.644 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.644 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.644 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.644 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.644 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.644 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.644 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.644 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.644 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info    Engine air Pressure = 1.01300000
+00:00:00.645 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.645 Default  Info    # Tireset value = 2
+00:00:00.645 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.645 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.645 Default  Info    # Tireset value = 2
+00:00:00.645 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.645 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.645 Default  Info    # Tireset value = 2
+00:00:00.645 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.645 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.645 Default  Info    # Tireset value = 2
+00:00:00.645 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.645 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info    SimuV5 feature AEROTOCG on
+00:00:00.645 Default  Info    SimuV5 feature COMPOUNDS on
+00:00:00.645 Default  Info    SimuV5 feature TCL SIMU on
+00:00:00.645 Default  Info    SimuV5 feature ABS SIMU on
+00:00:00.645 Default  Info    SimuV5 feature ESP IMU on
+00:00:00.645 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.645 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.645 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.645 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.645 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.645 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.645 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.645 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.645 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.645 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.645 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.645 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.645 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.645 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.645 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.645 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.645 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.645 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info    Engine air Pressure = 1.01300000
+00:00:00.646 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.646 Default  Info    # Tireset value = 2
+00:00:00.646 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.646 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.646 Default  Info    # Tireset value = 2
+00:00:00.646 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.646 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.646 Default  Info    # Tireset value = 2
+00:00:00.646 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.646 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.646 Default  Info    # Tireset value = 2
+00:00:00.646 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.646 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info    SimuV5 feature AEROTOCG on
+00:00:00.646 Default  Info    SimuV5 feature COMPOUNDS on
+00:00:00.646 Default  Info    SimuV5 feature TCL SIMU on
+00:00:00.646 Default  Info    SimuV5 feature ABS SIMU on
+00:00:00.646 Default  Info    SimuV5 feature ESP IMU on
+00:00:00.646 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.646 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.646 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.646 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.646 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.646 Default  Info    # Simu MU compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 0.955 - extreme wet = 0.955
+00:00:00.646 Default  Info    # Simu MU WET compound soft = 0.955 - medium = 0.955 - hard = 0.955 - wet = 1.003 - extreme wet = 1.003
+00:00:00.646 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.646 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.646 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.646 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.646 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.646 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.646 Default  Info     # Car pressure tire simu = 199948.03
+00:00:00.646 Default  Info    # Simu MU compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 0.990 - extreme wet = 0.990
+00:00:00.646 Default  Info    # Simu MU WET compound soft = 0.990 - medium = 0.990 - hard = 0.990 - wet = 1.039 - extreme wet = 1.039
+00:00:00.646 Default  Info    # Simu Optimal temperature compound soft = 75.000 - medium = 82.000 - hard = 95.000 - wet = 60.000 - extreme wet = 50.000
+00:00:00.646 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.647 Default  Info    Engine air Pressure = 1.01300000
+00:00:00.647 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.647 Default  Info    # Tireset value = 2
+00:00:00.647 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.647 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.647 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.647 Default  Info    # Tireset value = 2
+00:00:00.647 Default  Info    # SimuV4 tire compound changed mu = 0.955 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.647 Default  Info    SimuV4 MU = 0.955 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.647 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.647 Default  Info    # Tireset value = 2
+00:00:00.647 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.647 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.647 Default  Info     # Car simu setup Pressure simuReWheelReConfig = 199948.03
+00:00:00.647 Default  Info    # Tireset value = 2
+00:00:00.647 Default  Info    # SimuV4 tire compound changed mu = 0.990 - hysteresis = 1.00 - wear factor = 1.1000000
+00:00:00.647 Default  Info    SimuV4 MU = 0.990 - Topt = 82.00 - Tinit = 60.00 - wear = 1.10
+00:00:00.647 Default  Info    Cars per pit: 1
+00:00:00.647 Default  Info    
+00:00:00.647 Default  Info    
+00:00:00.647 Default  Info    
+00:00:00.647 Default  Info    
+00:00:00.647 Default  Info    
+00:00:00.647 Default  Info    Display mode : Results-only
+00:00:00.649 SHADOW   Info     #PitSharing = false
+
+00:00:00.649 SHADOW   Info    #Car has TYC yes
+00:00:00.649 SHADOW   Info    #Car has Tire Compound no
+00:00:00.649 SHADOW   Info    #Car has ABS yes
+00:00:00.649 SHADOW   Info    #Car has ESP yes
+00:00:00.649 SHADOW   Info    #Car has TCL yes
+00:00:00.649 SHADOW   Info    CA 0.257591   CA_FW 0   CA_RW 0   CA_GE 0.257591
+00:00:00.649 SHADOW   Info    Tyre MU Front 0.955   Tyre MU Rear 0.99   Tyre MU 0.99
+00:00:00.649 SHADOW   Info    TARGET_SLIP=0.159  MAX_SLIP=0.226
+00:00:00.649 SHADOW   Info    CA 0.257591   CA_FW 0   CA_RW 0   CA_GE 0.257591
+00:00:00.649 SHADOW   Info    CARMASS 1450   TYRE_MU 0.99   TYRE_MU_F 0.955   TYRE_MU_R 0.99 
+00:00:00.649 SHADOW   Info    NORMAL: MU_SC 1   KZ_SCALE 0.166   FLY_HEIGHT 0.06
+00:00:00.649 SHADOW   Info    LEFT:   MU_SC 1   KZ_SCALE 0.166   FLY_HEIGHT 0.06
+00:00:00.649 SHADOW   Info    RIGHT:  MU_SC 1   KZ_SCALE 0.166   FLY_HEIGHT 0.06
+00:00:00.649 SHADOW   Info    FUEL : 0.0000000
+00:00:02.885 Simplix  Info    
+
+#>>> CarGearNbr: 7
+
+
+00:00:02.886 Simplix  Info    ############################
+00:00:02.886 Simplix  Info    #Brake repartition : 0.54
+00:00:02.886 Simplix  Info    #Brake pressure	 : 18500000
+00:00:02.886 Simplix  Info    ############################
+00:00:02.886 Simplix  Info    #Gear	change summary:
+00:00:02.886 Simplix  Info    #1:	Rpm: 8279(866.975)	-> Rpm:	0(0)
+00:00:02.886 Simplix  Info    #2:	Rpm: 8279(866.975)	-> Rpm:	0(0)
+00:00:02.886 Simplix  Info    #3:	Rpm: 8279(866.975)	-> Rpm:	0(0)
+00:00:02.886 Simplix  Info    #4:	Rpm: 8279(866.975)	-> Rpm:	0(0)
+00:00:02.886 Simplix  Info    #5:	Rpm: 8279(866.975)	-> Rpm:	0(0)
+00:00:03.528 DANDROID Info    sector:0 fs:0 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:1 fs:272.073 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:2 fs:744.201 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:3 fs:1688.46 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:4 fs:2320.63 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:5 fs:2712.73 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:6 fs:3308.89 speedfactor:0.9
+00:00:03.528 DANDROID Info    sector:7 fs:3544.96 speedfactor:0.9
+00:00:03.528 DANDROID Info    # mSect[0]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[1]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[2]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[3]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[4]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[5]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[6]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.528 DANDROID Info    # mSect[7]- brake Distance factor = 1.980 - speed factor = 0.900
+00:00:03.529 SHADOW   Info     #PitSharing = false
+
+00:00:03.529 SHADOW   Info    #Car has TYC yes
+00:00:03.529 SHADOW   Info    #Car has Tire Compound no
+00:00:03.529 SHADOW   Info    #Car has ABS yes
+00:00:03.529 SHADOW   Info    #Car has ESP yes
+00:00:03.529 SHADOW   Info    #Car has TCL yes
+00:00:03.529 SHADOW   Info    CA 0.257591   CA_FW 0   CA_RW 0   CA_GE 0.257591
+00:00:03.529 SHADOW   Info    Tyre MU Front 0.955   Tyre MU Rear 0.99   Tyre MU 0.99
+00:00:03.529 SHADOW   Info    TARGET_SLIP=0.159  MAX_SLIP=0.226
+00:00:03.529 SHADOW   Info    CA 0.257591   CA_FW 0   CA_RW 0   CA_GE 0.257591
+00:00:03.529 SHADOW   Info    CARMASS 1450   TYRE_MU 0.99   TYRE_MU_F 0.955   TYRE_MU_R 0.99 
+00:00:03.529 SHADOW   Info    NORMAL: MU_SC 1   KZ_SCALE 0.166   FLY_HEIGHT 0.06
+00:00:03.529 SHADOW   Info    LEFT:   MU_SC 1   KZ_SCALE 0.166   FLY_HEIGHT 0.06
+00:00:03.529 SHADOW   Info    RIGHT:  MU_SC 1   KZ_SCALE 0.166   FLY_HEIGHT 0.06
+00:00:03.529 SHADOW   Info    FUEL : 0.0000000
+00:00:03.891 Default  Info    Race control: 22 sectors, 110 panels
+00:00:03.891 Default  Info    Launcher now in NETWORK_WAIT state
+00:00:03.891 Default  Info    Launcher now in PRE RACE PAUSE state
+00:00:03.891 Default  Info    Launcher now in RACE state
+00:00:03.966 Default  Info    Race control: 1 red lights at -6.328 s
+00:00:03.986 Default  Info    Race control: 2 red lights at -5.328 s
+00:00:04.005 Default  Info    Race control: 3 red lights at -4.328 s
+00:00:04.025 Default  Info    Race control: 4 red lights at -3.328 s
+00:00:04.045 Default  Info    Race control: 5 red lights at -2.328 s
+00:00:04.092 Default  Info    Race control: 0 red lights at 0.000 s
+0	- 40.4 km/h	: 3.44 sec
+0	- 60.4 km/h	: 4.30 sec
+0	- 80.0 km/h	: 5.18 sec
+0	- 100.3 km/h	: 6.28 sec
+0	- 120.1 km/h	: 7.60 sec
+0	- 140.2 km/h	: 32.57 sec
+0	- 160.1 km/h	: 34.55 sec
+0	- 180.1 km/h	: 36.97 sec
+0	- 200.0 km/h	: 42.39 sec
+00:00:07.508 Default  Info    Lap #1 completed.
+00:00:07.508 Default  Info     at Nevers Magny-Cours - 5 laps
+00:00:07.508 Default  Info    Rank    Time      Driver              Car
+00:00:07.508 Default  Info    1       1 laps    Henry Bauer         Cavallo 360
+00:00:07.508 Default  Info    2       01.489    Henry Meyer         Cavallo 360
+00:00:07.508 Default  Info    3       00.747    Siphosethu Smith    Cavallo 360
+00:00:07.508 Default  Info    4       02.057    HÃ oyu Zhou         Cavallo 360
+00:00:07.508 Default  Info    5       04.333    Mustafa Magdy       Cavallo 360
+00:00:07.517 DANDROID Info    Car:Henry Meyer fuelpermeter:0.000504443
+00:00:10.877 Default  Info    Lap #2 completed.
+00:00:10.877 Default  Info     at Nevers Magny-Cours - 5 laps
+00:00:10.877 Default  Info    Rank    Time      Driver              Car
+00:00:10.877 Default  Info    1       2 laps    Henry Bauer         Cavallo 360
+00:00:10.877 Default  Info    2       00.385    Henry Meyer         Cavallo 360
+00:00:10.877 Default  Info    3       02.067    Siphosethu Smith    Cavallo 360
+00:00:10.877 Default  Info    4       12.133    HÃ oyu Zhou         Cavallo 360
+00:00:10.877 Default  Info    5       16.316    Mustafa Magdy       Cavallo 360
+00:00:10.891 DANDROID Info    Car:Henry Meyer fuelpermeter:0.000498036
+00:00:14.172 Default  Info    Lap #3 completed.
+00:00:14.172 Default  Info     at Nevers Magny-Cours - 5 laps
+00:00:14.172 Default  Info    Rank    Time      Driver              Car
+00:00:14.172 Default  Info    1       3 laps    Henry Bauer         Cavallo 360
+00:00:14.172 Default  Info    2       00.619    Henry Meyer         Cavallo 360
+00:00:14.172 Default  Info    3       01.994    Siphosethu Smith    Cavallo 360
+00:00:14.172 Default  Info    4       23.525    HÃ oyu Zhou         Cavallo 360
+00:00:14.172 Default  Info    5       27.520    Mustafa Magdy       Cavallo 360
+00:00:14.183 DANDROID Info    Car:Henry Meyer fuelpermeter:0.000494604
+00:00:17.494 Default  Info    Lap #4 completed.
+00:00:17.494 Default  Info     at Nevers Magny-Cours - 5 laps
+00:00:17.494 Default  Info    Rank    Time      Driver              Car
+00:00:17.494 Default  Info    1       4 laps    Henry Bauer         Cavallo 360
+00:00:17.494 Default  Info    2       00.451    Henry Meyer         Cavallo 360
+00:00:17.494 Default  Info    3       02.225    Siphosethu Smith    Cavallo 360
+00:00:17.494 Default  Info    4       36.177    HÃ oyu Zhou         Cavallo 360
+00:00:17.494 Default  Info    5       40.223    Mustafa Magdy       Cavallo 360
+00:00:17.502 DANDROID Info    Car:Henry Meyer fuelpermeter:0.00049356
+00:00:20.704 Default  Info    Lap #5 completed.
+00:00:20.704 Default  Info     at Nevers Magny-Cours - 5 laps
+00:00:20.704 Default  Info    Rank    Time      Driver              Car
+00:00:20.704 Default  Info    1       5 laps    Henry Bauer         Cavallo 360
+00:00:20.704 Default  Info    2       00.361    Henry Meyer         Cavallo 360
+00:00:20.704 Default  Info    3       02.416    Siphosethu Smith    Cavallo 360
+00:00:20.704 Default  Info    4       48.878    HÃ oyu Zhou         Cavallo 360
+00:00:20.704 Default  Info    5       53.063    Mustafa Magdy       Cavallo 360
+00:00:20.728 DANDROID Info    Car:Henry Meyer fuelpermeter:0.000491705
+00:00:22.202 Default  Info    Launcher now in RACE_END state
+00:00:22.202 Default  Info    Terminating situation updater.
+00:00:22.203 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll
+00:00:22.208 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll
+00:00:22.208 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll
+00:00:22.208 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll
+00:00:22.208 Default  Info    Launcher now in POST_RACE state
+00:00:22.209 Default  Info    Launcher now in EVENT_SHUTDOWN state
+00:00:22.209 Default  Info    Launcher now in SHUTDOWN state
+00:00:22.209 Default  Info    Stopping race engine.
+00:00:22.218 Default  Info    Shutting down StandardGame race engine.
+00:00:22.219 Default  Error   GfParmShutdown: cars/models/sc-cavallo-360/sc-cavallo-360.xml (0822e8a0) not released
+00:00:22.219 Default  Error   GfParmShutdown: cars/models/sc-cavallo-360/sc-cavallo-360.xml (0822e6a0) not released
+00:00:22.219 Default  Error   GfParmShutdown: cars/models/sc-cavallo-360/sc-cavallo-360.xml (0822e620) not released
+00:00:22.219 Default  Error   GfParmShutdown: cars/models/sc-cavallo-360/sc-cavallo-360.xml (0822e5e0) not released
+00:00:22.219 Default  Error   GfParmShutdown: cars/models/sc-cavallo-360/sc-cavallo-360.xml (082323e0) not released
+00:00:22.219 Default  Error   GfParmShutdown:  (044dd340) not released
+00:00:22.219 Default  Error   GfParmShutdown:  (044df2c0) not released
+00:00:22.219 Default  Error   GfParmShutdown:  (08234d20) not released
+00:00:22.220 Default  Error   GfParmShutdown:  (08223fa0) not released
+00:00:22.220 Default  Error   GfParmShutdown:  (044deb40) not released
+00:00:22.220 Default  Error   GfParmShutdown: C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/language.xml (044d5600) not released
+00:00:22.220 Default  Info    Exiting normally from OpenSimRacing.

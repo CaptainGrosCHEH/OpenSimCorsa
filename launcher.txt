@@ -1,0 +1,276 @@
+00:00:00.000 Default  Info    Logger 'Default' created : Level threshold Debug:5
+00:00:00.000 Default  Info    Date and time : 2027/01/01 18:48:16
+00:00:00.000 Default  Info    Built on Windows-7.0
+00:00:00.000 Default  Info      with CMake 3.28.3, 'Unix Makefiles' generator
+00:00:00.000 Default  Info      with GNU 13.0.0 compiler ('Release' configuration)
+00:00:00.000 Default  Info    Current OS is Windows  (build 9200) (R6.2, 64 bits)
+00:00:00.000 Default  Info    Compiled against SDL version 2.30.0 
+00:00:00.000 Default  Info    Linking against SDL version 2.30.0.
+00:00:00.000 Default  Info    OpenSimRacing v2.4.2 (launcher)
+00:00:00.000 Default  Info    Install dir is D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/ (from executable D:\a\OpenSimRacing\OpenSimRacing\essai win\OpenSimRacing\bin\opensimracing.exe)
+00:00:00.000 Default  Info    Parsing command line args (0)
+00:00:00.315 Default  Info    User settings in C:/Users/runneradmin/Documents/OpenSimRacing.settings/ (from ~/OpenSimRacing.settings/)
+00:00:00.315 Default  Info    Libraries in D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/ (from lib/games/opensimracing/)
+00:00:00.315 Default  Info    Executables in D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/bin/ (from bin/)
+00:00:00.315 Default  Info    Data in D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/share/games/opensimracing/ (from share/games/opensimracing/)
+00:00:00.315 Default  Info    Initializing random number generator for 'true randomness'
+00:00:00.323 Default  Trace   Loaded config/logging.xml (019eef60)
+00:00:00.323 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/logging.xml" (fopen failed)
+00:00:00.323 Default  Info    config/logging.xml not found on user settings, forcing update
+00:00:00.325 Default  Trace   Loaded config/raceengine.xml (03c75910)
+00:00:00.325 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceengine.xml" (fopen failed)
+00:00:00.325 Default  Info    config/raceengine.xml not found on user settings, forcing update
+00:00:00.326 Default  Trace   Loaded config/screen.xml (03c8cdf8)
+00:00:00.326 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/screen.xml" (fopen failed)
+00:00:00.326 Default  Info    config/screen.xml not found on user settings, forcing update
+00:00:00.327 Default  Trace   Loaded config/graph.xml (03c770f0)
+00:00:00.327 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/graph.xml" (fopen failed)
+00:00:00.327 Default  Info    config/graph.xml not found on user settings, forcing update
+00:00:00.328 Default  Trace   Loaded config/sound.xml (03c9f278)
+00:00:00.328 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/sound.xml" (fopen failed)
+00:00:00.328 Default  Info    config/sound.xml not found on user settings, forcing update
+00:00:00.332 Default  Trace   Loaded config/osghudconfig.xml (03c9f2b8)
+00:00:00.332 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/osghudconfig.xml" (fopen failed)
+00:00:00.332 Default  Info    config/osghudconfig.xml not found on user settings, forcing update
+00:00:00.335 Default  Trace   Loaded config/downloadservers.xml (03d34f60)
+00:00:00.335 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/downloadservers.xml" (fopen failed)
+00:00:00.335 Default  Info    config/downloadservers.xml not found on user settings, forcing update
+00:00:00.335 Default  Trace   Loaded config/language.xml (03d34a60)
+00:00:00.335 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/language.xml" (fopen failed)
+00:00:00.335 Default  Info    config/language.xml not found on user settings, forcing update
+00:00:00.336 Default  Trace   Loaded config/webserver.xml (03d34c60)
+00:00:00.336 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/webserver.xml" (fopen failed)
+00:00:00.336 Default  Info    config/webserver.xml not found on user settings, forcing update
+00:00:00.336 Default  Trace   Loaded config/raceman/championship-24h.xml (03d349e0)
+00:00:00.336 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-24h.xml" (fopen failed)
+00:00:00.336 Default  Info    config/raceman/championship-24h.xml not found on user settings, forcing update
+00:00:00.337 Default  Trace   Loaded config/raceman/championship-36gp.xml (03d35aa0)
+00:00:00.337 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-36gp.xml" (fopen failed)
+00:00:00.337 Default  Info    config/raceman/championship-36gp.xml not found on user settings, forcing update
+00:00:00.338 Default  Trace   Loaded config/raceman/championship-67gp.xml (03d36e60)
+00:00:00.338 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-67gp.xml" (fopen failed)
+00:00:00.338 Default  Info    config/raceman/championship-67gp.xml not found on user settings, forcing update
+00:00:00.340 Default  Trace   Loaded config/raceman/championship-ls-gt1.xml (03d312b0)
+00:00:00.340 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-ls-gt1.xml" (fopen failed)
+00:00:00.340 Default  Info    config/raceman/championship-ls-gt1.xml not found on user settings, forcing update
+00:00:00.341 Default  Trace   Loaded config/raceman/championship-mp1.xml (03d3bb48)
+00:00:00.341 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mp1.xml" (fopen failed)
+00:00:00.341 Default  Info    config/raceman/championship-mp1.xml not found on user settings, forcing update
+00:00:00.342 Default  Trace   Loaded config/raceman/championship-mp5.xml (03d306e8)
+00:00:00.342 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mp5.xml" (fopen failed)
+00:00:00.342 Default  Info    config/raceman/championship-mp5.xml not found on user settings, forcing update
+00:00:00.343 Default  Trace   Loaded config/raceman/championship-mpa11.xml (03c73fe8)
+00:00:00.343 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mpa11.xml" (fopen failed)
+00:00:00.343 Default  Info    config/raceman/championship-mpa11.xml not found on user settings, forcing update
+00:00:00.344 Default  Trace   Loaded config/raceman/championship-mpa1.xml (03d3a3b0)
+00:00:00.344 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-mpa1.xml" (fopen failed)
+00:00:00.344 Default  Info    config/raceman/championship-mpa1.xml not found on user settings, forcing update
+00:00:00.344 Default  Trace   Loaded config/raceman/championship-online.xml (03c72c10)
+00:00:00.344 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-online.xml" (fopen failed)
+00:00:00.344 Default  Info    config/raceman/championship-online.xml not found on user settings, forcing update
+00:00:00.345 Default  Trace   Loaded config/raceman/championship-supercars.xml (03d30460)
+00:00:00.345 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-supercars.xml" (fopen failed)
+00:00:00.345 Default  Info    config/raceman/championship-supercars.xml not found on user settings, forcing update
+00:00:00.346 Default  Trace   Loaded config/raceman/championship-trb1.xml (03c72b90)
+00:00:00.346 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship-trb1.xml" (fopen failed)
+00:00:00.346 Default  Info    config/raceman/championship-trb1.xml not found on user settings, forcing update
+00:00:00.347 Default  Trace   Loaded config/raceman/championship.xml (03c8e5c8)
+00:00:00.347 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/championship.xml" (fopen failed)
+00:00:00.347 Default  Info    config/raceman/championship.xml not found on user settings, forcing update
+00:00:00.347 Default  Trace   Loaded config/raceman/netclient.xml (03d30360)
+00:00:00.347 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/netclient.xml" (fopen failed)
+00:00:00.347 Default  Info    config/raceman/netclient.xml not found on user settings, forcing update
+00:00:00.348 Default  Trace   Loaded config/raceman/netserver.xml (03c74d08)
+00:00:00.348 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/netserver.xml" (fopen failed)
+00:00:00.348 Default  Info    config/raceman/netserver.xml not found on user settings, forcing update
+00:00:00.348 Default  Trace   Loaded config/raceman/netwatcher.xml (03cf8418)
+00:00:00.348 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/netwatcher.xml" (fopen failed)
+00:00:00.348 Default  Info    config/raceman/netwatcher.xml not found on user settings, forcing update
+00:00:00.349 Default  Trace   Loaded config/raceman/networkrace.xml (03d29048)
+00:00:00.349 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/networkrace.xml" (fopen failed)
+00:00:00.349 Default  Info    config/raceman/networkrace.xml not found on user settings, forcing update
+00:00:00.350 Default  Trace   Loaded config/raceman/optimizationMT.xml (03cf8618)
+00:00:00.350 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/optimizationMT.xml" (fopen failed)
+00:00:00.350 Default  Info    config/raceman/optimizationMT.xml not found on user settings, forcing update
+00:00:00.350 Default  Trace   Loaded config/raceman/practice.xml (03c74598)
+00:00:00.350 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/practice.xml" (fopen failed)
+00:00:00.350 Default  Info    config/raceman/practice.xml not found on user settings, forcing update
+00:00:00.352 Default  Trace   Loaded config/raceman/quickrace.xml (03c73bc8)
+00:00:00.352 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/quickrace.xml" (fopen failed)
+00:00:00.352 Default  Info    config/raceman/quickrace.xml not found on user settings, forcing update
+00:00:00.353 Default  Trace   Loaded config/raceman/singleevent-36gp.xml (03d29048)
+00:00:00.353 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-36gp.xml" (fopen failed)
+00:00:00.353 Default  Info    config/raceman/singleevent-36gp.xml not found on user settings, forcing update
+00:00:00.354 Default  Trace   Loaded config/raceman/singleevent-challenge.xml (03d30560)
+00:00:00.354 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-challenge.xml" (fopen failed)
+00:00:00.354 Default  Info    config/raceman/singleevent-challenge.xml not found on user settings, forcing update
+00:00:00.355 Default  Trace   Loaded config/raceman/singleevent-endurance.xml (03c75a58)
+00:00:00.355 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-endurance.xml" (fopen failed)
+00:00:00.355 Default  Info    config/raceman/singleevent-endurance.xml not found on user settings, forcing update
+00:00:00.356 Default  Trace   Loaded config/raceman/singleevent-ls-gt1.xml (03c75918)
+00:00:00.356 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-ls-gt1.xml" (fopen failed)
+00:00:00.356 Default  Info    config/raceman/singleevent-ls-gt1.xml not found on user settings, forcing update
+00:00:00.357 Default  Trace   Loaded config/raceman/singleevent-mp5.xml (03d3a630)
+00:00:00.357 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-mp5.xml" (fopen failed)
+00:00:00.357 Default  Info    config/raceman/singleevent-mp5.xml not found on user settings, forcing update
+00:00:00.358 Default  Trace   Loaded config/raceman/singleevent-mpa1.xml (03c7bb40)
+00:00:00.358 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/singleevent-mpa1.xml" (fopen failed)
+00:00:00.358 Default  Info    config/raceman/singleevent-mpa1.xml not found on user settings, forcing update
+00:00:00.358 Default  Trace   Loaded config/raceman/extra/skill.xml (03d307b0)
+00:00:00.358 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/raceman/extra/skill.xml" (fopen failed)
+00:00:00.358 Default  Info    config/raceman/extra/skill.xml not found on user settings, forcing update
+00:00:00.359 Default  Trace   Loaded drivers/human/car.xml (03d305f0)
+00:00:00.359 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/car.xml" (fopen failed)
+00:00:00.359 Default  Info    drivers/human/car.xml not found on user settings, forcing update
+00:00:00.359 Default  Trace   Loaded drivers/human/human.xml (03d308b0)
+00:00:00.359 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/human.xml" (fopen failed)
+00:00:00.360 Default  Info    drivers/human/human.xml not found on user settings, forcing update
+00:00:00.360 Default  Warning Param 'brake max' drivers/human/preferences.xml at line 202 : Loaded value (1.200000) > max (1.000000); fixing the max
+00:00:00.360 Default  Trace   Loaded drivers/human/preferences.xml (03c7cb48)
+00:00:00.360 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/human/preferences.xml" (fopen failed)
+00:00:00.360 Default  Info    drivers/human/preferences.xml not found on user settings, forcing update
+00:00:00.361 Default  Trace   Loaded drivers/networkhuman/car.xml (03c7b688)
+00:00:00.361 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/car.xml" (fopen failed)
+00:00:00.361 Default  Info    drivers/networkhuman/car.xml not found on user settings, forcing update
+00:00:00.361 Default  Trace   Loaded drivers/networkhuman/networkhuman.xml (03c7bac8)
+00:00:00.362 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/networkhuman.xml" (fopen failed)
+00:00:00.362 Default  Info    drivers/networkhuman/networkhuman.xml not found on user settings, forcing update
+00:00:00.362 Default  Warning Param 'brake max' drivers/networkhuman/preferences.xml at line 189 : Loaded value (1.200000) > max (1.000000); fixing the max
+00:00:00.362 Default  Trace   Loaded drivers/networkhuman/preferences.xml (03c7bbc8)
+00:00:00.362 Default  Trace   Failed to load "C:/Users/runneradmin/Documents/OpenSimRacing.settings/drivers/networkhuman/preferences.xml" (fopen failed)
+00:00:00.362 Default  Info    drivers/networkhuman/preferences.xml not found on user settings, forcing update
+00:00:00.363 Default  Trace   Loaded C:/Users/runneradmin/Documents/OpenSimRacing.settings/config/logging.xml (03d2fae0)
+00:00:00.363 Default  Trace   Logger 'Default' settings : stream=stderr, threshold=info, columns=time:level:logger
+00:00:00.363 Default  Info    Changing trace level threshold to Info:3 (was Debug:5)
+00:00:00.363 Optim    Info    Date and time : 2027/01/01 18:48:16
+00:00:00.363 Optim    Info    Current trace level threshold : Info
+00:00:00.363 Optim    Info    Logger 'Optim' created : Level threshold Info:3
+00:00:00.363 DANDROID Info    Date and time : 2027/01/01 18:48:16
+00:00:00.363 DANDROID Info    Current trace level threshold : Info
+00:00:00.363 DANDROID Info    Logger 'DANDROID' created : Level threshold Info:3
+00:00:00.363 SHADOW   Info    Date and time : 2027/01/01 18:48:16
+00:00:00.363 SHADOW   Info    Current trace level threshold : Info
+00:00:00.363 SHADOW   Info    Logger 'SHADOW' created : Level threshold Info:3
+00:00:00.363 Simplix  Info    Date and time : 2027/01/01 18:48:16
+00:00:00.363 Simplix  Info    Current trace level threshold : Info
+00:00:00.363 Simplix  Info    Logger 'Simplix' created : Level threshold Info:3
+00:00:00.363 USR      Info    Date and time : 2027/01/01 18:48:16
+00:00:00.363 USR      Info    Current trace level threshold : Info
+00:00:00.363 USR      Info    Logger 'USR' created : Level threshold Info:3
+00:00:00.940 Default  Info    PitEntry: s347
+00:00:00.940 Default  Info    PitExit: s008
+00:00:00.940 Default  Info    PitStart: stands-debut
+00:00:00.940 Default  Info    PitBuildingStart: stands-debut
+00:00:00.940 Default  Info    PitEnd: stands-fin
+00:00:00.940 Default  Info    PitBuildingsEnd: stands-fin
+00:00:00.940 Default  Info    track4:: Pit style: 1
+00:00:00.952 AXIOM    Info    Logger 'AXIOM' created : Level threshold Debug:5
+00:00:00.952 AXIOM    Info    Changing trace level threshold to Info:3 (was Debug:5)
+00:00:00.952 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll (maxItf=0)
+00:00:00.952 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll
+00:00:00.953 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll (maxItf=0)
+00:00:00.953 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll
+00:00:00.954 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/human/human.dll (maxItf=1)
+00:00:00.954 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/human/human.dll
+00:00:00.957 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/networkhuman/networkhuman.dll (maxItf=1)
+00:00:00.957 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/networkhuman/networkhuman.dll
+00:00:00.958 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll (maxItf=0)
+00:00:00.958 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll
+00:00:00.961 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll (maxItf=0)
+00:00:00.961 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll
+00:00:00.962 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/usr/usr.dll (maxItf=0)
+00:00:00.962 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/usr/usr.dll
+00:00:00.964 Default  Info    No skin at all found for 'networkhuman/1/sc-lynx-220' : adding dummy 'standard' one
+00:00:00.964 Default  Warning No preview file cars/models/sc-lynx-220/sc-lynx-220-preview.jpg found for dummy 'standard' skin
+00:00:00.964 Default  Warning Changing 'networkhuman' driver 'Player' (#1) 's car to sc-cavallo-360 (default one 'sc-lynx-220' not available)
+00:00:00.965 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//axiom/axiom.dll (maxItf=0)
+00:00:00.965 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//axiom/axiom.dll
+00:00:00.965 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//dandroid/dandroid.dll (maxItf=0)
+00:00:00.965 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//dandroid/dandroid.dll
+00:00:00.966 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//human/human.dll (maxItf=1)
+00:00:00.966 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//human/human.dll
+00:00:00.967 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//networkhuman/networkhuman.dll (maxItf=1)
+00:00:00.967 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//networkhuman/networkhuman.dll
+00:00:00.967 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//shadow/shadow.dll (maxItf=0)
+00:00:00.967 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//shadow/shadow.dll
+00:00:00.968 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//simplix/simplix.dll (maxItf=0)
+00:00:00.968 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//simplix/simplix.dll
+00:00:00.969 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//usr/usr.dll (maxItf=0)
+00:00:00.969 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers//usr/usr.dll
+00:00:00.970 Default  Info    Skipping category without any cars: TRB1
+00:00:00.970 Default  Info    Skipping category without any cars: 22MP1
+00:00:00.971 Default  Info    Skipping category without any cars: 23MP1
+00:00:00.972 Default  Info    Skipping category without any cars: 36GP
+00:00:00.973 Default  Info    Skipping category without any cars: 67GP
+00:00:00.974 Default  Info    Skipping category without any cars: 86mp1
+00:00:00.975 Default  Info    Skipping category without any cars: 92MP1
+00:00:00.976 Default  Info    Skipping category without any cars: Fun-Racer
+00:00:00.976 Default  Info    Skipping category without any cars: LS-GT1
+00:00:00.977 Default  Info    Skipping category without any cars: LS-GT1v41
+00:00:00.978 Default  Info    Will generate 5 drivers for category LS-GT2
+00:00:01.029 Default  Error   GfParmGetEltNb drivers/shadow/shadow.xml failed
+00:00:01.030 Default  Info    Generated driver Adam Garcia with robot shadow for category LS-GT2
+00:00:01.036 Default  Error   GfParmGetEltNb drivers/usr/usr.xml failed
+00:00:01.036 Default  Info    Generated driver Noah Andre with robot usr for category LS-GT2
+00:00:01.042 Default  Error   GfParmGetEltNb drivers/dandroid/dandroid.xml failed
+00:00:01.042 Default  Info    Generated driver George Garcia with robot dandroid for category LS-GT2
+00:00:01.048 Default  Error   GfParmGetEltNb drivers/usr/usr.xml failed
+00:00:01.048 Default  Info    Generated driver Emma Ricci with robot usr for category LS-GT2
+00:00:01.054 Default  Error   GfParmGetEltNb drivers/shadow/shadow.xml failed
+00:00:01.054 Default  Info    Generated driver Maria Aivaliotis with robot shadow for category LS-GT2
+00:00:01.056 Default  Info    Skipping category without any cars: LS-P1
+00:00:01.057 Default  Info    Skipping category without any cars: LS-P2
+00:00:01.058 Default  Info    Skipping category without any cars: MP1
+00:00:01.058 Default  Info    Skipping category without any cars: MP10
+00:00:01.059 Default  Info    Skipping category without any cars: MP3
+00:00:01.060 Default  Info    Skipping category without any cars: MP5
+00:00:01.061 Default  Info    Skipping category without any cars: MPA1
+00:00:01.062 Default  Info    Skipping category without any cars: MPA11
+00:00:01.063 Default  Info    Skipping category without any cars: MPA12
+00:00:01.064 Default  Info    Skipping category without any cars: MPE
+00:00:01.065 Default  Info    Skipping category without any cars: Nascar
+00:00:01.065 Default  Info    Skipping category without any cars: free
+00:00:01.066 Default  Info    Skipping category without any cars: Raid-T1
+00:00:01.067 Default  Info    Skipping category without any cars: References
+00:00:01.068 Default  Info    Skipping category without any cars: RS
+00:00:01.068 Default  Info    Skipping category without any cars: SD-GTP
+00:00:01.069 Default  Info    Skipping category without any cars: SRW
+00:00:01.070 Default  Info    Skipping category without any cars: Stock
+00:00:01.071 Default  Info    Will generate 5 drivers for category Supercars-RS
+00:00:01.077 Default  Error   GfParmGetEltNb drivers/simplix/simplix.xml failed
+00:00:01.077 Default  Info    Generated driver Leo Korhonen with robot simplix for category Supercars-RS
+00:00:01.083 Default  Error   GfParmGetEltNb drivers/axiom/axiom.xml failed
+00:00:01.083 Default  Info    Generated driver Rowan Al-Ameen with robot axiom for category Supercars-RS
+00:00:01.088 Default  Error   GfParmGetEltNb drivers/axiom/axiom.xml failed
+00:00:01.088 Default  Info    Generated driver Theo Bauer with robot axiom for category Supercars-RS
+00:00:01.094 Default  Error   GfParmGetEltNb drivers/shadow/shadow.xml failed
+00:00:01.094 Default  Info    Generated driver Yamato Matsumoto with robot shadow for category Supercars-RS
+00:00:01.101 Default  Error   GfParmGetEltNb drivers/axiom/axiom.xml failed
+00:00:01.102 Default  Info    Generated driver Mael Michel with robot axiom for category Supercars-RS
+00:00:01.103 Default  Info    Will generate 3 drivers for category Supercars
+00:00:01.108 Default  Error   GfParmGetEltNb drivers/usr/usr.xml failed
+00:00:01.108 Default  Info    Generated driver Rita Jukić with robot usr for category Supercars
+00:00:01.115 Default  Error   GfParmGetEltNb drivers/usr/usr.xml failed
+00:00:01.115 Default  Info    Generated driver Nikolaos Koufos with robot usr for category Supercars
+00:00:01.122 Default  Error   GfParmGetEltNb drivers/dandroid/dandroid.xml failed
+00:00:01.122 Default  Info    Generated driver Anita Kumar with robot dandroid for category Supercars
+00:00:01.124 Default  Info    Skipping category without any cars: SuperCup
+00:00:01.125 Default  Info    Skipping category without any cars: SuperTour2
+00:00:01.125 Default  Info    Skipping category without any cars: TA50
+00:00:01.351 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll (maxItf=3)
+00:00:01.351 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/axiom/axiom.dll
+00:00:01.352 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll (maxItf=2)
+00:00:01.352 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/dandroid/dandroid.dll
+00:00:01.352 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/human/human.dll (maxItf=1)
+00:00:01.352 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/human/human.dll
+00:00:01.353 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/networkhuman/networkhuman.dll (maxItf=1)
+00:00:01.353 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/networkhuman/networkhuman.dll
+00:00:01.367 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll (maxItf=3)
+00:00:01.367 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/shadow/shadow.dll
+00:00:01.373 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll (maxItf=1)
+00:00:01.373 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/simplix/simplix.dll
+00:00:01.374 Default  Info    Initialized module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/usr/usr.dll (maxItf=4)
+00:00:01.374 Default  Info    Terminated module D:/a/OpenSimRacing/OpenSimRacing/essai win/OpenSimRacing/lib/games/opensimracing/drivers/usr/usr.dll
+00:00:01.382 Default  Info    No skin at all found for 'networkhuman/1/sc-lynx-220' : adding dummy 'standard' one
+00:00:01.382 Default  Warning No preview file cars/models/sc-lynx-220/sc-lynx-220-preview.jpg found for dummy 'standard' skin
+00:00:01.382 Default  Warning Changing 'networkhuman' driver 'Player' (#1) 's car to sc-cavallo-360 (default one 'sc-lynx-220' not available)
