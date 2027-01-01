@@ -1,0 +1,83 @@
+# Discussion « moteur du jeu » : liste du 2027-01-01
+
+Branche `launcher`, dossier `src/` (et `habillage/`, `ci/`). Tirée des remarques de Sébastien et de deux vidéos analysées (Boxer RS, Magny-Cours,
+en 1600x900 enregistré, 88 à 150 images par seconde : il reste de la marge). Le but est le réalisme : chercher des sources, les citer.
+**Ce qui vient de Sébastien est marqué (S)** ; le reste a été vu dans les vidéos ou le code.
+
+Livrer un zip par lot. Ne modifier ni la Boxer, ni Magny-Cours : leurs discussions s'en chargent, voir « Accords » à la fin.
+
+## Lot 1 : voir et être vu
+
+1. **(S) Feux visibles à travers les voitures**, et même devant les compteurs. Cause probable : `PolygonOffset(-10000, -10000)` dans
+   `Car/OsgCarLight.cpp`, `loadStates()`, qui les fait passer devant tout. Les décoller un peu vers la caméra suffit.
+2. **(S) Les phares n'éclairent rien**, ni ceux du joueur ni ceux des robots (qui les ont allumés en permanence) : ce sont seulement des images.
+   Ajouter un vrai faisceau sur la piste, le décor et les voitures : code et route, portée et coupure réalistes. Tenir compte du nombre
+   de voitures : au plus près, éclairage complet ; au loin, le halo suffit.
+3. **(S) Meilleurs feux** : forme du phare au lieu d'un rond, feux de position arrière visibles (presque invisibles aujourd'hui), stop nettement plus
+   fort, clignotants, feu de recul, feu de pluie arrière. Il n'existe que `RM_LIGHT_HEAD1` et `HEAD2` dans `car.h`.
+4. Phares allumés seuls la nuit et sous la pluie, avec le bouton pour les couper.
+5. Nuit trop noire : lune, étoiles, horizon. Voir aussi `lumiere.md`.
+6. Cadrans rétroéclairés quand les feux sont allumés : les chiffres sont illisibles la nuit, seules les aiguilles et l'écran se voient.
+
+## Lot 2 : pluie et adhérence
+
+7. **(S) Pas de pluie malgré le réglage.** « Averses » commence toujours au sec : `wanted()` dans `raceweather.cpp`, pluie entre 30 et 65 % d'un cycle de
+   240 s au moins. Sur 10 minutes, elle arrive à 72 s puis monte en 40 s par niveau ; il avait roulé 73 s. Commencer plus tôt, ou parfois sous la pluie,
+   et annoncer dans le launcher quand elle arrive. Vérifier aussi « Stable » avec pluie, visible dès le départ.
+8. **(S) Presque aucune différence entre sec et mouillé.** Mesuré sur les vidéos, entre 110 et 160 km/h : virage 1,79 g sec, 1,36 g mouillé (-24 %) ;
+   **freinage 1,53 g sec, 1,44 g mouillé (-6 %)**, et 1,63 contre 1,55 au-dessus de 160. Piste « Mouillé », pneus pluie, à comparer à des
+   slicks medium. Trouver pourquoi le freinage baisse si peu (`surface.cpp`, tableau `Tarmac`, ABS, glissement), puis caler l'ensemble sur des
+   mesures réelles : adhérence, distances de freinage, écart de temps au tour sec et pluie. Le volant doit aussi s'alléger.
+9. « Mouillé » choisi à la main sèche dès le départ si l'averse n'a pas commencé (constante de 300 s). Le sol choisi doit rester tel quel
+   jusqu'à la pluie, ou sécher à une vitesse réaliste.
+10. **(S) Sol mouillé laid** : bitume bleu-gris avec un motif répété. Flaques selon le relief, vrais reflets (ciel, voitures, feux), trajectoire qui sèche
+    en premier, traces de pneus dans l'eau, gerbes derrière les voitures qui gênent la vue.
+11. Bruit de la pluie et de l'eau sous les pneus (rien aujourd'hui), gouttes sur le pare-brise, essuie-glaces.
+
+## Lot 3 : caméras et rétroviseurs
+
+12. **(S) Vue « tableau de bord »**, sans volant ni pilote. Œil à la place du conducteur, pas collé au pare-brise : compteurs, route et rétroviseur
+    visibles ensemble (le reproche fréquent dans d'autres jeux est une caméra trop avancée). Dans la liste de la touche E, avec réglage de hauteur,
+    d'avance et d'angle de vue. Son et image « dans l'habitacle » (`Camera::InCabin`).
+13. **(S) Rétroviseurs de la voiture fonctionnels.** Celui de l'habitacle est une plaque grise. Dessiner l'arrière une fois, à l'envers comme un vrai
+    miroir, et l'afficher sur les surfaces déclarées par la voiture, central et latéraux.
+14. **(S) Rétroviseur virtuel centré en haut**, comme dans iRacing, Assetto Corsa ou Le Mans Ultimate. Une base existe : touche `9`, `SDCarCamMirror`,
+    `getMirrorAllowed()` (selon la vue). La rendre utilisable : toutes les vues de conduite, réglages dans le launcher (oui ou non, taille, hauteur, angle, qualité), bouton
+    du volant possible. Recherche faite : les autres jeux ont un bouton dédié et un réglage de qualité, car l'arrière est dessiné une deuxième fois. Choix proposé :
+    « Aucun, Voiture, Virtuel, Les deux ». Ne pas masquer les messages en haut de l'écran.
+
+## Lot 4 : règles de course
+
+15. **(S) Départs au choix dans le launcher.**
+    - *Arrêté, type F1* : cinq feux rouges allumés un par un, extinction après un délai au hasard, départ volé détecté et puni. Feux à l'écran et sur le
+      portique du circuit s'il en a un.
+    - *Lancé* : tour de formation en file ou par deux derrière une voiture de tête ou à vitesse limitée, interdiction de dépasser avant la ligne, feu vert.
+      Les robots doivent tenir leur place : c'est le plus long.
+    - Aujourd'hui : « Prêt », « À vos marques », puis la course démarre.
+16. **(S) Drapeaux** : jaune (et double jaune) par secteur avec interdiction de dépasser, vert, bleu pour les retardataires, blanc, noir, noir à disque orange,
+    rouge, damier. À l'écran et sur les panneaux lumineux du circuit. Les robots doivent y obéir. Les noms existent (`RM_FEATURE_YELLOW`, `_BLUE`, `_RED`, `_SC`
+    dans `raceutil.cpp` ; rôles `GR_TRACKLIGHT_POST_*` dans `track.h`) mais pas la règle. S'appuyer sur le code sportif de la FIA (annexe H). Voiture de sécurité : ensuite.
+17. **Sorties de piste** : les gaz bridés à 20 % pendant quelques secondes ne sont pas réalistes. Avertissements, puis pénalité de temps ou passage par les stands
+    (`RM_PENALTY_*` existe). Aucune pénalité si la sortie fait perdre du temps, comme dans un bac à gravier.
+
+## Lot 5 : affichage
+
+18. Heure fausse avant un départ à minuit (« 00:00.0-1 ») : temps négatif dans `OsgHUD.cpp`, vers la ligne 2014. L'étiquette « Temps » devrait dire « Heure ».
+19. « DERN. » affiche le tour en cours au lieu du dernier tour.
+20. « TOUR 1/9:45 » mélange numéro du tour et temps restant : les séparer.
+21. Pressions en PSI à l'écran, en bar dans la voiture : une seule unité, au choix.
+22. Télémétrie (touche I) : elle couvre le compte-tours et l'écran de bord. Pouvoir la déplacer ou la réduire.
+23. Conseils encore en anglais pendant le chargement, police difficile à lire.
+24. Hiver : arbres et herbe d'été à -1,8 °C. Arbres sans feuilles ou herbe terne selon la saison, pour tous les circuits.
+
+## Demandes déjà écrites par la discussion « voiture »
+
+Voir `contenu/DEMANDES.md` sur la branche `contenu`, « 2027-01-01 » : ouverture progressive des clapets (`valves full`) et freins trop éclairés (`partProgram()` dans `OsgBrake.cpp`).
+
+## Accords avec les deux autres discussions
+
+À fixer **en premier**, dans `habillage/COCKPIT.md` (voiture) et `contenu/README.md` ou `travaux/` (circuit), pour qu'elles puissent préparer leurs fichiers. Proposition :
+- **Rétroviseurs** : objets nommés `retro-centre`, `retro-gauche`, `retro-droit` dans le `.acc`, avec des coordonnées d'image de 0 à 1, à l'endroit vu du pilote.
+- **Feux** : section `Light` existante, avec de nouveaux `type` : `indicator left`, `indicator right`, `reverse`, `rain` ; facultatifs : `width`, `height`, `texture`.
+- **Vue tableau de bord** : section `Dashboard` avec `xpos`, `ypos`, `zpos` ; absente, la place du pilote.
+- **Circuit** : section `Track Lights` existante, rôles `GR_TRACKLIGHT_START_*` pour le portique et `GR_TRACKLIGHT_POST_*` pour les panneaux de drapeaux. Exemple : `jarama.xml`.

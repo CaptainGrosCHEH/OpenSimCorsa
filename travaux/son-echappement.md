@@ -3,9 +3,8 @@
 **Étapes 1 à 3 livrées le 2027-01-01** : silencieux, clapets, direction (section `Muffler`, voir `habillage/COCKPIT.md`). Code :
 `struct Muffler`, `mufflerValves()`, `propagate()` et `Studio::render()` dans `firing-order.cpp`, `readMuffler()` dans `EngineSynth.cpp`.
 
-**Reste à vérifier sur les étapes 1 à 3** : les valeurs de départ (Cavallo : clapets à 4000 tr/min et 60 % d'accélérateur ; GT2 sans clapets)
-étaient des estimations de la discussion précédente, sans source. Les confronter à la vraie voiture dont chacune s'inspire
-(type de silencieux, longueurs, commande des clapets, niveau sonore homologué), corriger, et citer la source. Ensuite, étapes 4 et 5.
+**Vérifié depuis** : clapets de la Cavallo à 2920 tr/min et 69 %, d'après la table d'une 360 Modena de 1999 ; GT2 sans clapets, comme la 360 Challenge
+(sources dans chaque `son.xml`). **Encore estimés** : longueurs et laine des silencieux, niveau sonore. Il faudrait un enregistrement de la vraie voiture.
 
 4. **Bourdonnement dans l'habitacle** propre à chaque voiture : une ou deux résonances (fréquence, niveau) au lieu de 95 Hz fixe
    (`Space` dans `firing-order.cpp`, la même pour toutes).

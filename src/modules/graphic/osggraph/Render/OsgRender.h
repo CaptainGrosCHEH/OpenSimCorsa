@@ -90,6 +90,7 @@ private:
     unsigned TexSizeIndex;
     unsigned QualityIndex;
     int ShadowTexSize;
+    bool shadowsOn;
 
     osg::Vec3d *AStarsData;
     osg::Vec3d *APlanetsData;

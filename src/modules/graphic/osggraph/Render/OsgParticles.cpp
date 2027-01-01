@@ -32,6 +32,7 @@
 #include "Car/OsgCar.h"
 #include "OsgMain.h"
 #include "OsgRender.h"
+#include "OsgEffects.h"
 #include "OsgParticles.h"
 
 namespace osggraph {
@@ -283,6 +284,7 @@ static osg::StateSet *flameState(bool side)
     state->setMode(GL_FOG, osg::StateAttribute::OFF);
     state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF);
     state->setRenderBinDetails(12, "DepthSortedBin");
+    SDEffects::glow(state, 2.0f, false);
 
     return state;
 }

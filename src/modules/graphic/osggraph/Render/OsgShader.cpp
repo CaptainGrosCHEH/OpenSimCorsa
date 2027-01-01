@@ -27,6 +27,7 @@
 
 #include "OsgMain.h"
 #include "OsgShader.h"
+#include "OsgEffects.h"
 #include "OsgCar.h"
 #include "OsgSky.h"
 
@@ -205,8 +206,8 @@ private:
 
         if (!program)
         {
-            osg::ref_ptr<osg::Shader> fragment = osgDB::readRefShaderFile(osg::Shader::FRAGMENT,
-                std::string(GfDataDir()) + "data/shaders/car-matiere.frag");
+            osg::ref_ptr<osg::Shader> fragment = SDEffects::shader(osg::Shader::FRAGMENT,
+                "car-matiere.frag", SDEffects::carDefines());
 
             if (!fragment || !vertex)
             {
@@ -243,19 +244,29 @@ private:
 
 SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
 {
-    std::string TmpPath = GfDataDir();
-
     program = new osg::Program;
-    program->addShader(osgDB::readShaderFile(osg::Shader::VERTEX,
-        osgDB::findDataFile(TmpPath + "data/shaders/car.vert")));
-    program->addShader(osgDB::readShaderFile(osg::Shader::FRAGMENT,
-        osgDB::findDataFile(TmpPath + "data/shaders/car.frag")));
+    if (osg::ref_ptr<osg::Shader> vertex = SDEffects::shader(osg::Shader::VERTEX, "car.vert", ""))
+        program->addShader(vertex.get());
+    if (osg::ref_ptr<osg::Shader> fragment = SDEffects::shader(osg::Shader::FRAGMENT, "car.frag", SDEffects::carDefines()))
+        program->addShader(fragment.get());
 
     //pCar= dynamic_cast<osg::Group *> (car);
     pCar = car;
     this->pSdCar = c;
     stateset = pCar->getOrCreateStateSet();
     stateset->setAttributeAndModes(program);
+
+    SDEffects::receiveShadows(stateset);
+
+    // "metallic paint" of the car: yes, or the names of the paints which are, such as "gris;bleu"
+    // ("standard" for the one without a name). Most racing reds and yellows are solid colours.
+    const tCarElt *carElt = pSdCar->getCar();
+    const std::string metallic = std::string(";")
+        + GfParmGetStr(carElt->_carHandle, SECT_GROBJECTS, "metallic paint", "no") + ";";
+    const std::string skin = std::string(";") + (carElt->_skinName[0] ? carElt->_skinName : "standard") + ";";
+
+    stateset->addUniform(new osg::Uniform("paillettes",
+        metallic == ";yes;" || metallic.find(skin) != std::string::npos ? 1.0f : 0.0f));
 
     diffuseMap = new osg::Uniform("diffusemap", 0 );
     stateset->addUniform(diffuseMap);

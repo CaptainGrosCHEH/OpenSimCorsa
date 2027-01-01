@@ -2,17 +2,18 @@
 
 Écrits le 2027-01-01 par la discussion « moteur » précédente, pour celle qui prend la suite.
 
-| Travail | Fichier | Dossier de code |
-| --- | --- | --- |
-| Son : étapes 4 et 5 (1 à 3 livrées) | [`son-echappement.md`](son-echappement.md) | `src/modules/sound/snddefault/` |
-| Lumière de la piste et image | [`lumiere.md`](lumiere.md) | `src/modules/graphic/osggraph/` |
+**Listes du 2027-01-01, une par discussion.** Chacune ne fait que la sienne :
 
-**Ordre voulu par Sébastien : une seule discussion fait le son (étapes 1 à 3), puis enchaîne directement sur la lumière (étapes 1 à 3),
-sans attendre son accord entre les deux.** Lui envoyer un zip quand le son est fini, continuer, puis un second zip à la fin.
+| Discussion | Liste | Branche | Dossiers |
+| --- | --- | --- | --- |
+| Moteur du jeu | [`moteur.md`](moteur.md) | `launcher` | `src/`, `habillage/`, `ci/` |
+| Voiture (Boxer RS) | [`voiture-boxer-rs.md`](voiture-boxer-rs.md) | `contenu` | `contenu/cars/` |
+| Circuit (Magny-Cours) | [`circuit-magny-cours.md`](circuit-magny-cours.md) | `contenu` | `contenu/tracks/` |
 
-Son, étapes 1 à 3 : livrées. Les deux touchent des dossiers différents : deux discussions peuvent les faire en même temps, chacune sur
-une branche à elle (`son` et `lumiere`, parties de `launcher`), fusionnée dans `launcher` quand c'est fini. Les seuls fichiers
-communs sont `src/launcher/settings.cpp`, `ci/LISEZMOI.txt` et `habillage/COCKPIT.md`. Une seule à la fois : rester sur `launcher`.
+Une seule discussion par liste à la fois. Rayer un point livré (`~~texte~~`), avec la date. Les discussions « voiture » et « circuit » lisent leur liste sur `launcher` et
+n'y poussent pas : elles notent ce qui est fait dans le message du commit, et leurs demandes dans `contenu/DEMANDES.md`.
+
+Le moteur a aussi deux restes : [`son-echappement.md`](son-echappement.md) (étapes 4 et 5) et [`lumiere.md`](lumiere.md). Ils passent après `moteur.md`.
 
 ## Avant de commencer
 

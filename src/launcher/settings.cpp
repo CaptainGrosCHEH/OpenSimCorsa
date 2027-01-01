@@ -316,6 +316,7 @@ void pageDisplay()
     static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
     static const Choice shadowOf[] = { {GR_ATT_AGR_NULL, "Voitures"}, {GR_ATT_AGR_LITTLE, "Voitures et piste"},
         {GR_ATT_AGR_FULL, "Tout"}, {0, 0} };
+    static const Choice reflections[] = { {"256", "Simples"}, {"512", "Nets"}, {"1024", "Très nets"}, {0, 0} };
     static const Choice monitors[] = { {GR_VAL_MONITOR_NONE, "Automatique"}, {GR_VAL_MONITOR_16BY9, "16:9"},
         {GR_VAL_MONITOR_21BY9, "21:9"}, {GR_VAL_MONITOR_4BY3, "4:3"}, {0, 0} };
     static const Choice sounds[] = { {"openal", "Activé"}, {"disabled", "Coupé"}, {0, 0} };
@@ -342,7 +343,18 @@ void pageDisplay()
     {
         { "Qualité des effets", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADERS, 0, quality, 0, 0, 0 },
         { "Ombres", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADOW_TYPE, 0, shadows, 0, 0, 1 },
+        { "Ombres douces", "Bords plus doux, et les voitures reçoivent l'ombre du décor.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SOFTSHADOWS, 0, YesNo, 0, 0, 0 },
         { "Ombres sur", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
+        { "Éclairage de la piste", "Grain du bitume, soleil rasant, route mouillée.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCENERYLIGHT, 0, YesNo, 0, 0, 0 },
+        { "Image finale", "Hautes lumières plus douces, halo du soleil, des phares et des flammes.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_FINALIMAGE, 0, YesNo, 0, 0, 0 },
+        { "Creux assombris", "Sous les voitures et dans les coins. Demande l'image finale.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_HOLLOWS, 0, YesNo, 0, 0, 0 },
+        { "Reflets des voitures", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_REFLECTIONS, 0, reflections, 0, 0, 1 },
+        { "Vernis des voitures", "Reflets plus forts sur les bords, comme un vrai vernis. Paillettes pour les peintures métallisées.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_METALLIC, 0, YesNo, 0, 0, 0 },
         { "Volant visible en cockpit", "Touche W en course.", GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_STEERWHEEL, 0, YesNo, 0, 0, 0 },
         { "Densité de la pluie", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_PRECIPDENSITY, "%", 0, 0, 100, 20, "%.0f %%" },
         { "Fumée des pneus", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SMOKENB, 0, 0, 0, 600, 0, "%d" },

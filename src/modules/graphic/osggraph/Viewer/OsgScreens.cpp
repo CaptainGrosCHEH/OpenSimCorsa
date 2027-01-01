@@ -38,6 +38,7 @@
 #include "OsgMain.h"
 #include "OsgCar.h"
 #include "OsgHUD.h"
+#include "OsgEffects.h"
 #include <raceman.h>        //tSituation
 
 namespace osggraph {
@@ -142,6 +143,7 @@ void SDScreens::Init(int x,int y, int width, int height, osg::ref_ptr<osg::Node>
     hud->camera->setGraphicsContext(gw);
     hud->camera->setViewport(0,0, width, height);
     viewer->addSlave(hud->camera, false);
+    SDEffects::correctImage(viewer->getCamera(), mirrorCam.get(), hud->camera.get());
 
 
     //viewer->setSceneData(root.get());

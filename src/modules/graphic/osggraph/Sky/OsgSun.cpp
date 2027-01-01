@@ -32,6 +32,7 @@
 #include "OsgColor.h"
 #include "OsgSun.h"
 #include "OsgMath.h"
+#include "OsgEffects.h"
 
 namespace osggraph {
 
@@ -100,6 +101,7 @@ osg::Node* SDSun::build( std::string path, double dist, double sun_size )
     osg::ref_ptr<osg::Image> image = osgDB::readImageFile(path);
     osg::ref_ptr<osg::Texture2D> texture = new osg::Texture2D(image.get());
     stateSet->setTextureAttributeAndModes(0, texture);
+    SDEffects::glow(stateSet, 1.7f, false);
 
     sun_cl = new osg::Vec4Array;
     sun_cl->push_back(osg::Vec4(1, 1, 1, 1));

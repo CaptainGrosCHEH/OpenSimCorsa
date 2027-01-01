@@ -52,6 +52,7 @@ public:
     }
 
     void update();
+    void show(bool on); ///< whether the scene is drawn for it
 };
 
 } // namespace osggraph

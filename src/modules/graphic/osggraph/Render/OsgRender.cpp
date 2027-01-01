@@ -39,6 +39,7 @@
 
 #include "OsgMain.h"
 #include "OsgRender.h"
+#include "OsgEffects.h"
 #include "TrackCover.h"
 #include "OsgSky.h"
 #include "OsgScenery.h"
@@ -109,6 +110,7 @@ SDRender::SDRender(void) :
 
     cloudsTextureIndex = 0;
     carsShader = 0;
+    shadowsOn = false;
 
     SDSunDeclination = 0.0f;
     SDMoonDeclination = 0.0f;
@@ -186,8 +188,11 @@ void SDRender::Init(const tTrack *track)
     }
 
     TexSizeIndex = 0; // Default value index, in case file value not found in list.
+    // The launcher writes a number, and the menus of the game a text: only the text was read,
+    // and the choice made in the launcher did nothing.
+    const std::string strTexSize = std::to_string((int)GfParmGetNum(grHandle, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, NULL, 1024.0f));
     const char* pszTexSize =
-            GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, GR_ATT_SHADOW_1024);
+            GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, strTexSize.c_str());
 
     for (int i = 0; i < NbTexSizeValues; i++)
     {
@@ -318,6 +323,13 @@ void SDRender::Init(const tTrack *track)
     osg::Vec3d viewPos(r_WrldX / 2, r_WrldY/ 2, 0.0 );
 
     weather(track);
+
+    // No shadow in thick rain or fog. Decided once, as the shaders must agree.
+    shadowsOn = ShadowIndex > 0
+        && (SDRain > 1 || track->local.changing ? rainVisibility(track) : SDVisibility) > 500;
+    // Only this kind of shadow is known to our shaders, and the launcher offers no other one
+    SDEffects::init(shadowsOn && ShadowIndex == 4, ShadowTexSize);
+
     thesky->set_visibility( SDVisibility ); // Visibility in meters
 
     thesky->reposition( viewPos, 0, 0);
@@ -348,6 +360,7 @@ void SDRender::Init(const tTrack *track)
     osg::ref_ptr<osg::Group> scene = new osg::Group;
     osg::ref_ptr<osg::Group> cargroup = new osg::Group;
     scene->addChild(scenery->getScene());
+    SDEffects::lightScenery(scene.get());
     cargroup->addChild(m_CarRoot.get());
 
     switch (QualityIndex)
@@ -536,7 +549,7 @@ void SDRender::addCars(osg::Node* cars, osg::Node* carLights)
     m_CarRoot->addChild(cars);
     m_CarLightsRoot->addChild(carLights);
 
-    if ((ShadowIndex > 0) & (SDVisibility > 500))
+    if (shadowsOn)
         ShadowedScene();
 
     osgUtil::Optimizer optimizer;
@@ -807,6 +820,7 @@ void SDRender::UpdateRain()
     const float level = track->local.rainLevel;
 
     TrackCover::update(track->local.wetness);
+    SDEffects::update(track->local.wetness, track->local.rainLevel, SkyColor);
 
     // Building the drops takes time: not at each frame.
     if (!precipitation.valid() || (fabs(level - shownRain) < 0.2f && (level > 0.0f) == (shownRain > 0.0f)))
