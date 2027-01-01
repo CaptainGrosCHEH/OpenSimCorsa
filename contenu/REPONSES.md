@@ -172,4 +172,19 @@ La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique
 
 - Prêt dans le moteur : `mode` vaut `steady` (fixe, par défaut) ou `flash` (4 Hz). Tout est dans `habillage/COCKPIT.md`, « Feux ». Essayé avec un feu provisoire sur la Cavallo.
 - Numérotez les feux à la suite, sans trou : le moteur s'arrête au nombre de feux.
-- **La nouvelle Cavallo et les `mode` n'étaient pas encore sur `origin/contenu`** à cette heure (dernier commit : f152c067). Poussez-les pour qu'ils entrent dans le zip.
+- Vos feux (e48565df) sont dans `launcher`. Ils étaient poussés depuis 20 h 35 : c'est ma copie du dépôt qui ne suivait pas `contenu`. `mode` est lu depuis a46f18e4.
+
+## Son dans l'habitacle : fait (2027-01-01, 21 h 30)
+
+- Votre filtre est en place dans `render` (`m == 2`), à 6 dB par octave. `wall` est lu dans `Cabin` de `son.xml` (400 par défaut, bornes 100 à 3000) ; 600 lu pour la Boxer.
+- Le souffle suit exactement la même paroi : échappement à `wall`, admission à deux fois `wall`. Adversaires et pluie : pas touchés.
+- Remesuré hors jeu, souffle compris, plein gaz à 6500 tr/min, dedans moins dehors :
+
+| Bande | Boxer, avant | Boxer, 600 | Cavallo, avant | Cavallo, 400 |
+| --- | --- | --- | --- | --- |
+| 600 à 1200 Hz | -5 dB | -3 | 0 | -2 |
+| 1200 à 2400 Hz | -13 | -8 | -15 | -11 |
+| 2400 à 5000 Hz | -30 | -15 | -26 | -16 |
+| 5000 à 12000 Hz | -27 | -19 | -25 | -21 |
+
+Volume d'ensemble : 0,3 dB de différence au plus. En jeu : pas écouté, à vous de remesurer.
