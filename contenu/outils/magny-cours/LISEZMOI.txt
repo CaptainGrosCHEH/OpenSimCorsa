@@ -7,12 +7,17 @@ Il faut python3 avec numpy, scipy, shapely, pyproj, pillow et matplotlib.
   recale l'axe dessus, fit2.py 60 refait les virages, conv.py fait la correspondance entre l'ancien et le nouvel axe.
   Résultat : fit.npz (virages), largeur.npy (vrais bords), repere.npy. fit-v1.npz est le premier axe. Le jeu n'accepte qu'une
   largeur fixe (10,7 m) : ce qui dépasse est ajouté en bitume dans les bords (fonction ext() de build.py).
-- tex.py ../../tracks/circuit/magny-cours : dessine les images.
-- cale.sh : lance build.py (piste, bas-côtés, barrières, terrain) et decor.py (tribunes, stands, ponts, arbres),
+- tex.py : dessine les images, avec leur relief (-relief.png) et leur brillance (-brillance.png).
+- terres.py, sol.py, fond.py : champs et bois, teintes du sol (ortho.jpg, photo de l'IGN réduite), horizon (horizon.txt, relief jusqu'à 15 km).
+- cale.sh : à lancer pour tout refaire, environ une minute. Lance build.py (piste, bas-côtés, barrières, terrain) et decor.py (tribunes, stands, ponts, arbres),
   lit le résultat avec l'outil du jeu, aligne le modèle 3D sur la physique (shift.txt) et installe.
 - zones.py : bas-côtés, barrières, vibreurs et peinture, en mètres le long du premier axe (build.py convertit) ; la ligne de départ est à 25 m.
   C'est le fichier à changer pour corriger un vibreur, un bac ou une barrière.
+- devers.txt : altitude à 4,5 m à gauche et à droite de l'axe, tous les 49,4 m (IGN LiDAR HD).
 - z_axe.txt, dem.txt : altitudes de l'IGN (piste, terrain autour). arbres.npy : arbres relevés sur les photos aériennes.
 
-Après une modification du tracé, effacer drivers/simplix_common/racinglines/*/*/*magny-cours*.json dans le dossier du
+Après une modification du tracé, avec un jeu d'avant le 2027-01-01, effacer drivers/simplix_common/racinglines/*/*/*magny-cours*.json dans le dossier du
 joueur : simplix y garde l'ancienne trajectoire et peut faire planter le jeu.
+
+Feux : decor.py (fonction lampe) remplit la section « Track Lights » du circuit. Leurs images ont le chemin complet
+(tracks/circuit/magny-cours/...), sinon le moteur ne les trouve pas.

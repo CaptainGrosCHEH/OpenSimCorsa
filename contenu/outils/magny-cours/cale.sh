@@ -1,7 +1,7 @@
 # lit le circuit avec l'outil du jeu, en deduit le decalage du repere, refait le modele et installe
 set -e
 cd "$(dirname "$0")"; R=$(cd ../../.. && pwd); C=$R/contenu/tracks/circuit/magny-cours; G=$R/.travail/jeu; D=$G/share/games/opensimracing/tracks/circuit
-rm -f shift.txt; python3 build.py; rm -rf $D/magny-cours; cp -r "$C" $D/
+rm -f shift.txt; python3 build.py; python3 tex.py "$C" >/dev/null; python3 sol.py "$C"; python3 fond.py "$C"; rm -rf $D/magny-cours; cp -r "$C" $D/
 (cd $G; export HOME=$R/.travail/reglages-ia SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy; ./games/opensimracing-trackgen -c circuit -n magny-cours 2>&1 | grep -E "^length|^Delta|rror")
 python3 - <<'P'
 import re,numpy as np
