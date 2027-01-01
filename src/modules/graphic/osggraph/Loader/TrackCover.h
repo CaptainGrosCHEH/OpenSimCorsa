@@ -26,6 +26,8 @@ public:
     // To be called before loading a track, and when it is loaded.
     static void begin(const tTrack *track);
     static void end();
+    // Once the track is loaded: the colours of the dry ground are kept only if it may get wet or dry
+    static void forget();
 
     // To be added to the name of images in caches, as they are modified.
     static std::string suffix();
@@ -46,6 +48,7 @@ private:
     static int season;
     static bool ownSeason;      // the image of this season was found
     static float wetness;
+    static bool steady;         // dry, and it will not rain
 
     // An image of the ground, with its colours when dry
     struct Ground

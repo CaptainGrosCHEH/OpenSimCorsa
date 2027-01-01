@@ -4,9 +4,11 @@ varying vec2 uv;
 uniform sampler2D source;
 uniform vec2 pas;      // a pixel of the source
 
+//@propre
+
 vec3 lire(vec2 p)
 {
-    vec3 c = min(texture2D(source, p).rgb, vec3(2.5));
+    vec3 c = min(propre(texture2D(source, p).rgb), vec3(2.5));
 #if ETAPE == 0
     float m = max(c.r, max(c.g, c.b));
     c *= c;                                            // light, no more a picture

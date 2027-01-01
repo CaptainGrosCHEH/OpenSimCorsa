@@ -61,6 +61,9 @@ void grInitSound(tSituation* s, int ncars)
 	void *paramHandle = GfParmReadFileLocal(SND_PARAM_FILE, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
 	const char *optionName = GfParmGetStr(paramHandle, SND_SCT_SOUND, SND_ATT_SOUND_STATE, soundOpenALStr);
 	float global_volume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_SOUND_VOLUME, "%", 100.0f);
+
+	// The drops on the roof are a computed sound, not a recorded one: off unless the player wants them
+	CarSoundData::roofVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_ROOF_VOLUME, "%", 0.0f) / 100.0f;
 	if (!strcmp(optionName, soundDisabledStr)) {
 		sound_mode = DISABLED;
 	} else if (!strcmp(optionName, soundOpenALStr)) {

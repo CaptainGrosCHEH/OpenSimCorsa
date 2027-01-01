@@ -30,6 +30,7 @@
 #define SND_ATT_SOUND_STATE_OPENAL	  "openal"
 #define SND_ATT_SOUND_STATE_DISABLED  "disabled"
 #define SND_ATT_SOUND_VOLUME          "volume"
+#define SND_ATT_ROOF_VOLUME           "rain on the roof"    /* %, 0: none */
 
 #define SND_SCT_MUSIC                 "Music Settings"
 #define SND_SCT_TRACKS                "Tracks"

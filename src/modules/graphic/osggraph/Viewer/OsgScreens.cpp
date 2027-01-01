@@ -39,6 +39,7 @@
 #include "OsgCar.h"
 #include "OsgHUD.h"
 #include "OsgEffects.h"
+#include "OsgMemory.h"
 #include <raceman.h>        //tSituation
 
 namespace osggraph {
@@ -240,7 +241,10 @@ void SDScreens::update(tSituation * s, SDFrameInfo* fi,osg::Vec4f(colorfog))
     this->debugHUD->setTexture(cars->getCar(c)->getReflectionMap()->getReflectionMap());
 
     if (!viewer->done())
+    {
         viewer->frame();
+        SDMemory::frame(viewer->getSceneData());
+    }
 }
 
 void SDScreens::changeCamera(long p)

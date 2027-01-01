@@ -56,6 +56,8 @@ vec3 bumped(vec3 n, vec2 uv)
     return normalize(t * size * m.x + s * size * m.y + n * max(m.z, 0.1));
 }
 
+//@propre
+
 void main()
 {
     vec4 base = vec4(1.0);
@@ -173,5 +175,5 @@ void main()
 
     float d = gl_Fog.density * pos.z;
 
-    gl_FragColor = vec4(min(mix(gl_Fog.color.rgb, color, exp(-d * d)), vec3(2.5)), base.a * gl_FrontMaterial.diffuse.a);
+    gl_FragColor = vec4(min(propre(mix(gl_Fog.color.rgb, color, exp(-d * d))), vec3(2.5)), base.a * gl_FrontMaterial.diffuse.a);
 }

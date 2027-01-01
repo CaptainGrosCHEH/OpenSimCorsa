@@ -9,9 +9,11 @@ uniform vec2 tailleCreux;
 
 //@courbe
 
+//@propre
+
 void main()
 {
-    vec3 c = max(texture2D(scene, uv).rgb, 0.0);
+    vec3 c = propre(max(texture2D(scene, uv).rgb, 0.0));
 
 #ifdef CREUX
     // Averaged over the pattern of image-creux.frag

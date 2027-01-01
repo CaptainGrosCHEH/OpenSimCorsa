@@ -35,6 +35,7 @@
 #include <tgf.h>
 
 #include "OsgEffects.h"
+#include "OsgMemory.h"
 #include "OsgMain.h"
 
 #ifndef GL_RGBA16F_ARB
@@ -140,7 +141,7 @@ static std::string source(const std::string &file, const std::string &defines)
             head += "#define " + name + "\n";
 
     // Parts that several shaders share
-    for (const std::string part : { "ombres", "phares", "reflets", "courbe" })
+    for (const std::string part : { "ombres", "phares", "reflets", "courbe", "propre" })
     {
         const std::string::size_type place = text.find("//@" + part);
 
@@ -956,7 +957,8 @@ private:
         gl->glFramebufferRenderbuffer(GL_FRAMEBUFFER_EXT, GL_DEPTH_ATTACHMENT_EXT, GL_RENDERBUFFER_EXT, depth);
         gl->glFramebufferRenderbuffer(GL_FRAMEBUFFER_EXT, GL_STENCIL_ATTACHMENT_EXT, GL_RENDERBUFFER_EXT, depth);
 
-        while (glGetError() != GL_NO_ERROR) {}
+        for (GLenum e = glGetError(); e != GL_NO_ERROR; e = glGetError())
+            SDMemory::glError(e, "while preparing the final image");
         return complete(gl);
     }
 
@@ -1046,7 +1048,8 @@ private:
 
         gl->glBindFramebuffer(GL_FRAMEBUFFER_EXT, 0);
         gl->glBindRenderbuffer(GL_RENDERBUFFER_EXT, 0);
-        while (glGetError() != GL_NO_ERROR) {}
+        for (GLenum e = glGetError(); e != GL_NO_ERROR; e = glGetError())
+            SDMemory::glError(e, "while preparing the final image");
         glPopAttrib();
 
         if (broken)

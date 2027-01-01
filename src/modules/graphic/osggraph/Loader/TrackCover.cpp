@@ -24,6 +24,7 @@ int TrackCover::state = TR_STATE_AUTO;
 int TrackCover::season = TR_SEASON_SUMMER;
 bool TrackCover::ownSeason = false;
 float TrackCover::wetness = 0.0f;
+bool TrackCover::steady = false;
 
 std::vector<TrackCover::Ground> TrackCover::grounds;
 size_t TrackCover::toPaint = 0;
@@ -55,9 +56,8 @@ void TrackCover::begin(const tTrack *track)
     default: wetness = Rain[std::max(0, std::min(3, track->local.water))]; break;
     }
 
-    // Images kept from a former race
-    for (size_t i = 0; i < grounds.size() && state < TR_STATE_DIRT; i++)
-        paint(grounds[i], wetness);
+    steady = wetness <= 0.0f && track->local.rain == 0 && !track->local.changing;
+    std::vector<Ground>().swap(grounds);    // of a former race
     painted = wetness;
     toPaint = (size_t)-1;
 }
@@ -127,6 +127,12 @@ void TrackCover::update(float now)
 
     lastPaint = t;
     paint(grounds[toPaint++], painted);
+}
+
+void TrackCover::forget()
+{
+    if (steady)
+        std::vector<Ground>().swap(grounds);
 }
 
 void TrackCover::end()
