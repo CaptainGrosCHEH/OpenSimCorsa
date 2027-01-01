@@ -1,0 +1,20 @@
+Banc d'essai : mesurer une voiture avec des chiffres, pour la comparer à la vraie. Rien ici ne va dans le jeu. À lancer depuis la racine du dépôt.
+
+1. contenu/outils/banc/preparer.sh            fabrique dans /tmp/banc une copie du jeu avec un pilote de mesure (4 à 20 minutes). À refaire quand le moteur change.
+2. contenu/outils/banc/mesurer.py <voiture>   accélération, vitesse maximale, appui, freinage, tenue en virage, freinage en virage (environ 2 minutes).
+   On peut essayer un réglage sans toucher au dépôt : mesurer.py sc-boxer-rs f "Brake System:max pressure=20000"
+3. contenu/outils/banc/son.py <voiture>       son du moteur seul, dehors et dans l'habitacle, mesuré par bandes et écrit en .wav.
+4. contenu/outils/banc/vues.sh <voiture> <catégorie> image.png rain=2    les 6 vues de la touche E en 1920x1080.
+
+essai-long.xml : piste plate de 90 m de large avec de longues lignes droites. banc.patch : le pilote de mesure, mis dans shadow, seulement dans la copie.
+S'il ne s'applique plus, le remettre à la main : il ajoute la fonction banc() et un appel à la fin de drive().
+
+Ce que le banc ne dit pas :
+- Le départ arrêté est moins bon que celui d'un vrai pilote ou d'un launch control : comparer plutôt 100 à 200 km/h (0 à 200 moins 0 à 100).
+- Les pneus partent à 80 degrés, comme pour un essai de magazine. Dans une course, ils partent à la température du fichier de la voiture.
+- L'appui en accélération est mesuré aileron actif ouvert. Sur la Boxer, diviser par 0,7 pour comparer au chiffre de Porsche.
+- Sol plat et parfait : rien sur les bosses, les vibreurs ou la sensation au volant.
+
+Référence du 2027-01-01 (moteur 0a17b699), pour voir si un changement du moteur a tout décalé :
+  Boxer RS     100-0 28,1 m ; 200-0 97,3 m ; virages 1,35 / 1,46 / 1,69 g à 83 / 149 / 226 km/h
+  Cavallo 360  100-0 38,8 m ; 200-0 139,4 m ; virages 0,97 / 0,99 / 1,03 g

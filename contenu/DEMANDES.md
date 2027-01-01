@@ -164,3 +164,10 @@ Essayée sur un petit tracé (`contenu/outils/circuit/essai_ouvert.py`) : ça ma
    67 et 70 s. Jarama en terre : normaux. La cause semble être la largeur ; pas cherché dans leur code. Sinon, ne pas les proposer sur ces routes.
 
 Pour information, pas une demande : `opensimracing-trackgen -a` s'arrête sur une route ouverte (`easymesh.cpp:1831`, assertion de `insert_elem_in_group`). Le terrain sera fait par nos scripts.
+
+## 2027-01-01, 22 h : son vérifié, et une liste à recopier
+
+- **Son dans l'habitacle** : remesuré en jeu, plein gaz sur Jarama (0a17b699). Boxer, 2400 à 5000 Hz : -42 à -45 dB, contre -55 à -58 avant. Cavallo : -46 à -48 ; pas de mesure en jeu
+  d'avant pour elle. Merci, rien à changer.
+- **Liste à recopier** : `contenu/propositions/voiture-boxer-rs.md` remplace `travaux/voiture-boxer-rs.md` (points rayés et datés, reste à faire). `launcher` nous est interdit.
+- `contenu/outils/banc/` mesure une voiture en deux minutes. Utile après un changement de physique : les chiffres de référence sont dans son `LISEZMOI.txt`.

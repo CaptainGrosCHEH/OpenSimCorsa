@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Mesure une voiture sur la piste d'essai, comme un magazine : a comparer aux chiffres de la vraie.
+
+Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
+  mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage). Par defaut : afls
+  ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
+Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc.
+"""
+import csv, math, os, re, statistics, subprocess, sys
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+D = os.environ.get('BANC', '/tmp/banc'); G = D + '/.travail/jeu/share/games/opensimracing/cars/'
+car = sys.argv[1]; reste = sys.argv[2:]
+quoi = reste.pop(0) if reste and '=' not in reste[0] else 'afls'
+
+src = next(p for p in (R + '/%s/cars/models/%s/%s.xml' % (d, car, car) for d in ('contenu', 'habillage/data', 'speed-dreams-data/data')) if os.path.exists(p))
+x = open(src, encoding='latin1').read()
+for a in reste:
+    cle, v = a.rsplit('=', 1); sec, att = cle.rsplit(':', 1)
+    debut = x.index('<section name="%s">' % sec); i = re.compile(r'(<att\w+ name="%s"[^>]*?\bval=")[^"]*' % re.escape(att)).search(x, debut)
+    x = x[:i.start()] + i[1] + v + x[i.end():]
+x = re.sub(r'(name="initial temperature"[^>]*val=")[^"]*', r'\g<1>80', x)     # pneus chauds, comme pour un essai de magazine
+if reste: x = re.sub(r' (min|max)="[^"]*"', '', x)     # un essai peut sortir des limites
+open(G + 'models/%s/%s.xml' % (car, car), 'w', encoding='latin1').write(x)
+cat = re.search(r'name="category"[^>]*val="([^"]+)"', x)[1]
+
+
+def essai(mode, v=0, braquage=0, frein=None):
+    f = D + '/mesure.csv'
+    if os.path.exists(f): os.remove(f)
+    e = dict(os.environ, TRAVAIL=D + '/.travail', BANC=mode, BANC_V=str(v), BANC_R=str(braquage), BANC_F=f, DUREE='90'); e.pop('BANC_B', 0)
+    if frein is not None: e['BANC_B'] = str(frein)
+    subprocess.run([D + '/outils/course-ia.sh', 'car=' + car, 'track=essai-long', 'laps=3', 'number=1', 'robots=shadow', 'classes=%s=50;' % cat, 'practice=0', 'qualif=0'],
+                   env=e, cwd=D, stdout=subprocess.DEVNULL)
+    return [{k: float(w) for k, w in r.items()} for r in csv.DictReader(open(f)) if None not in r.values() and None not in r and '' not in r.values()]
+
+
+def appui(r, z, part=True):
+    av, ar = (r['fz0'] + r['fz1'] - z['fz0'] - z['fz1']), (r['fz2'] + r['fz3'] - z['fz2'] - z['fz3'])
+    return 'appui %.0f kg' % (av + ar) + (', dont %.0f %% sur les roues avant' % (100 * av / (av + ar)) if part and av + ar > 100 else '')
+
+
+if 'a' in quoi:
+    r = [q for q in essai('a') if q['phase'] == 1]; z = r[0]
+    print('acceleration :', ', '.join('0 a %d en %.2f s' % (v, q['t'] - z['t']) for v in (50, 100, 160, 200, 250) for q in [next((q for q in r if q['v'] >= v), None)] if q))
+    print('vitesse maximale : %.0f km/h, rapport %d, %d tr/min' % (max(q['v'] for q in r), r[-1]['gear'], r[-1]['rpm']))
+    for v in (200, 285):
+        q = next((q for q in r if q['v'] >= v), None)
+        if q: print('  a %d km/h, en acceleration (aero active ouverte, s il y en a) : %s' % (v, appui(q, z, False)))
+if 'f' in quoi:
+    for v in (100, 200):
+        r = [q for q in essai('b', v + .5) if q['phase'] == 2]; r = r[max(i for i, q in enumerate(r) if q['v'] >= v):]; d = r[-1]['d'] - r[0]['d']
+        print('freinage %d a 0 : %.1f m, %.2f g de moyenne' % (v, d, (v / 3.6) ** 2 / 2 / 9.81 / d))
+if 'l' in quoi:
+    for v in (83, 150, 230):
+        t = essai('l', v, .08); z = t[0]; r = [q for q in t if q['phase'] == 2]
+        m, k = max((abs(statistics.mean(q['gy'] for q in r[i:i + 25])), i + 12) for i in range(len(r) - 25)); q = r[k]
+        print('virage a %.0f km/h : %.2f g, derive %.1f degres, %s' % (q['v'], m, abs(math.degrees(q['beta'])), appui(q, z)))
+if 's' in quoi:
+    for v, b in ((105, .14), (150, .09), (200, .06)):
+        o = []
+        for f in (.0001, .3, .6):
+            r = [q for q in essai('s', v, b, f) if q['phase'] == 2]; o.append('%.0f' % max(abs(math.degrees(q['beta'])) for q in r if q['t'] - r[0]['t'] > 1.5))
+        print('frein en virage a %d km/h : derive maximale %s degres (frein 0, 30, 60 %%) ; plus de 15 : tete-a-queue probable' % (v, ' / '.join(o)))
