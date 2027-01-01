@@ -525,6 +525,8 @@ int refresh(tSituation *s)
     // Button of the wheel, or key chosen in the launcher
     if (GfuiRequested(GFUI_REQ_CAMERA))
         screens->nextView();
+    if (GfuiRequested(GFUI_REQ_MIRROR))
+        screens->getActiveView()->switchMirror();
 
     screens->update(s, &frameInfo, osg::Vec4f(render->getFogColor(),1.0f));
 

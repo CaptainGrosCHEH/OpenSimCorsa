@@ -21,6 +21,8 @@
 // and GCC will raise a strange untrackable compilation error
 #include <osg/RenderInfo>
 #include <osg/Camera>
+#include <osg/Geometry>
+#include <osg/Program>
 
 #include <tgfclient.h>
 #include <graphic.h>
@@ -28,6 +30,7 @@
 #include "OsgMain.h"
 #include "OsgView.h"
 #include "OsgCar.h"
+#include "OsgEffects.h"
 #include "OsgNodeMask.h"
 
 #include <raceman.h>        	//tSituation
@@ -38,6 +41,8 @@ namespace osggraph {
 static char buf[1024];
 static char path[1024];
 static char path2[1024];
+
+static const float MirrorShape = 4.2f; // width / height, of the one at the top of the screen
 
 SDView::SDView(int id, osg::Camera * c, int x, int y, int width, int height,
                 osg::Camera * mc)
@@ -52,10 +57,12 @@ SDView::SDView(int id, osg::Camera * c, int x, int y, int width, int height,
     cam->getOrCreateStateSet()->setAttribute(camFrontFace);
 
     mirrorCam = mc;
-    hasChangedMirrorFlag = false;
-    mirrorFlag = true;
-    mirrorCamFrontFace = new osg::FrontFace();
-    mirrorCam->getOrCreateStateSet()->setAttribute(mirrorCamFrontFace);
+    mirrors = GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRRORS, GR_VAL_MIRRORS_CAR);
+    mirrorWidth = GfParmGetNum(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRROR_WIDTH, "%", 32.0f) / 100.0f;
+    mirrorTop = GfParmGetNum(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRROR_TOP, "%", 7.0f) / 100.0f;
+    mirrorField = GfParmGetNum(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRROR_FIELD, NULL, 50.0f);
+    mirrorEveryOther = !strcmp(GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRROR_QUALITY, GR_VAL_MIRROR_MEDIUM), GR_VAL_MIRROR_LOW);
+    frames = 0;
 
 
     tdble fovFactor = 1;
@@ -80,7 +87,6 @@ SDView::SDView(int id, osg::Camera * c, int x, int y, int width, int height,
     cars = 0;
     selectNextFlag=false;
     selectPrevFlag=false;
-    mirrorFlag=false;
 }
 
 SDView::~SDView()
@@ -88,20 +94,37 @@ SDView::~SDView()
     delete cameras;
 }
 
+// The next choice, among those that make a difference here
 void SDView::switchMirror(void)
 {
-    mirrorFlag = 1 - mirrorFlag;
-    hasChangedMirrorFlag = true;
-    sprintf(path, "%s/%d", GR_SCT_DISPMODE, id);
-    GfParmSetNum(grHandle, path, GR_ATT_MIRROR, NULL, (tdble)mirrorFlag);
-
-    if (curCar->_driverType == RM_DRV_HUMAN)
+    static const struct { const char *name, *text; } Choices[] =
     {
-        sprintf(path2, "%s/%s", GR_SCT_DISPMODE, curCar->_name);
-        GfParmSetNum(grHandle, path2, GR_ATT_MIRROR, NULL, (tdble)mirrorFlag);
-    }
+        { GR_VAL_MIRRORS_CAR, "ceux de la voiture" }, { GR_VAL_MIRRORS_VIRTUAL, "en haut de l'\xC3\xA9" "cran" },
+        { GR_VAL_MIRRORS_BOTH, "les deux" }, { GR_VAL_MIRRORS_NONE, "aucun" }
+    };
+    const SDCar *car = getCars()->getCar(curCar);
+    const bool real = inCabin() && car && car->hasMirrors();
+    int now = 0;
 
+    for (int i = 0; i < 4; i++)
+        if (mirrors == Choices[i].name)
+            now = i;
+    if (real)
+        now = (now + 1) % 4;
+    else
+        now = now == 3 ? 0 : 3;
+    mirrors = Choices[now].name;
+    GfuiNotice((std::string("R\xC3\xA9troviseurs : ") + (real || now ? Choices[now].text : Choices[1].text)).c_str());
+    GfParmSetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRRORS, mirrors.c_str());
     GfParmWriteFile(NULL, grHandle, "Graph");
+}
+
+// See the lists in SDCameras: driver (2), bonnet, bumper, two looking back, dashboard
+bool SDView::inCabin() const
+{
+    const int list = cameras->getIntSelectedList(), number = cameras->getIntSelectedCamera();
+
+    return list == 0 && (number < 2 || number == 6);
 }
 
 void SDView::Init(tSituation *s)
@@ -162,15 +185,8 @@ void SDView::update(tSituation *s, const SDFrameInfo* frameInfo)
         ((SDCars*)getCars())->markCarCurrent(curCar);
     }
 
-    if(hasChangedMirrorFlag)
-    {
-        hasChangedMirrorFlag =false;
-        this->de_activateMirror();
-    }
-
     cameras->update(curCar, s);
-    mirror->update(curCar, s);
-    mirror->setModelView();
+    updateMirrors(s);
     cam->setCullMask( cameras->getSelectedCamera()->getCullMask() );
     mirrorCam->setCullMask( mirror->getCullMask() );
 }
@@ -186,7 +202,6 @@ void SDView::activate(int x, int y, int width, int height, float v)
     cam->setViewport(new osg::Viewport(x,y,width,height));
     cameras->getSelectedCamera()->setProjection();
     cam->setNodeMask(NODE_MASK_ALL);
-    this->de_activateMirror();
 }
 
 void SDView::deactivate()
@@ -195,22 +210,81 @@ void SDView::deactivate()
     mirrorCam->setNodeMask(NODE_MASK_NONE);
 }
 
-void SDView::de_activateMirror()
+// In use or not, and where
+void SDView::updateMirrors(tSituation *s)
 {
-    mirror->adaptScreenSize();
-    if(mirrorFlag)
+    SDCar *car = getCars()->getCar(curCar);
+    const int list = cameras->getIntSelectedList(), number = cameras->getIntSelectedCamera();
+    const bool inside = inCabin();
+    const bool ofCar = mirrors == GR_VAL_MIRRORS_CAR || mirrors == GR_VAL_MIRRORS_BOTH;
+    const bool real = ofCar && inside && car && car->hasMirrors();
+    const bool drawn = (inside || (list == 0 && number < 4) || (list == 1 && number < 2))
+        && (mirrors == GR_VAL_MIRRORS_VIRTUAL || mirrors == GR_VAL_MIRRORS_BOTH || (ofCar && !real));
+
+    for (int i = 0; i < s->_ncars; i++)
+        if (SDCar *other = getCars()->getCar(s->cars[i]))
+            other->useMirrors(real && other == car);
+    if (virtualMirror)
+        virtualMirror->setNodeMask(drawn ? NODE_MASK_ALL : NODE_MASK_NONE);
+    GfuiSetTopUsed(drawn ? mirrorTop + mirrorWidth * width / height / MirrorShape : 0.0f);
+
+    frames++;
+    if ((!real && !drawn) || (mirrorEveryOther && frames % 2))
     {
-        if(cameras->getSelectedCamera()->getMirrorAllowed())
-        {
-            this->mirrorCam->setNodeMask(NODE_MASK_ALL);
-        }else
-        {
-            this->mirrorCam->setNodeMask(NODE_MASK_NONE);
-        }
-    }else
-    {
-        this->mirrorCam->setNodeMask(NODE_MASK_NONE);
+        mirrorCam->setNodeMask(NODE_MASK_NONE);
+        return;
     }
+    mirrorCam->setNodeMask(NODE_MASK_ALL);
+
+    // As narrow as it can be: sharper
+    mirror->setField(std::max(real ? car->getMirrorField() : 0.0f, drawn ? mirrorField * 1.05f : 0.0f));
+    mirror->update(curCar, s);
+    mirror->setModelView();
+    if (real)
+        car->setMirrorTangents(mirror->tangents());
+    if (virtualField)
+        virtualField->set(mirror->tangents());
+}
+
+osg::Geode *SDView::createVirtualMirror(osg::Texture2D *behind)
+{
+    const float w = floorf(width * std::max(0.1f, std::min(0.9f, mirrorWidth))), h = floorf(w / MirrorShape);
+    const float x0 = x + floorf((width - w) / 2.0f), y0 = y + height - floorf(height * mirrorTop) - h;
+    static const float Edge = 2.0f;
+
+    virtualMirror = new osg::Geode;
+    for (int i = 0; i < 2; i++)
+    {
+        // Its frame, then the glass
+        const float e = i ? 0.0f : Edge;
+        osg::Geometry *g = osg::createTexturedQuadGeometry(osg::Vec3(x0 - e, y0 - e, 0.0f),
+            osg::Vec3(w + 2.0f * e, 0.0f, 0.0f), osg::Vec3(0.0f, h + 2.0f * e, 0.0f));
+        osg::StateSet *state = g->getOrCreateStateSet();
+        osg::Vec4Array *colors = new osg::Vec4Array;
+
+        colors->push_back(osg::Vec4(0.02f, 0.02f, 0.02f, 1.0f));
+        g->setColorArray(colors, osg::Array::BIND_OVERALL);
+        state->setMode(GL_DEPTH_TEST, osg::StateAttribute::OFF);
+        state->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
+        state->setRenderBinDetails(-10 + i, "RenderBin");
+        if (i)
+        {
+            osg::ref_ptr<osg::Program> program = SDEffects::program("", "retro.frag", SDEffects::finalImage ? "ECRAN,COURBE" : "ECRAN");
+
+            if (!program)
+                break;
+            virtualField = new osg::Uniform("champ", mirror->tangents());
+            virtualField->setDataVariance(osg::Object::DYNAMIC);
+            state->setAttributeAndModes(program.get());
+            state->setTextureAttributeAndModes(0, behind);
+            state->addUniform(new osg::Uniform("arriere", 0));
+            state->addUniform(new osg::Uniform("miroir", osg::Vec4(0.0f, 0.0f, DEG2RAD(mirrorField), h / w)));
+            state->addUniform(virtualField.get());
+        }
+        virtualMirror->addDrawable(g);
+    }
+    virtualMirror->setNodeMask(NODE_MASK_NONE);
+    return virtualMirror.get();
 }
 
 Camera* SDView::getCamera()
@@ -218,8 +292,8 @@ Camera* SDView::getCamera()
     Camera *camera = cameras->getSelectedCamera()->getGenericCamera();
     const int list = cameras->getIntSelectedList(), number = cameras->getIntSelectedCamera();
 
-    // See the lists in SDCameras: driver (2), bonnet, bumper ; GoPro
-    camera->place = list == 0 && number < 2 ? Camera::InCabin :
+    // See the lists in SDCameras: bonnet, bumper ; GoPro
+    camera->place = inCabin() ? Camera::InCabin :
         (list == 0 && number < 4) || list == 6 ? Camera::OnBody : Camera::Away;
     camera->car = curCar ? curCar->index : -1;
 
@@ -268,7 +342,6 @@ void SDView::loadParams(tSituation *s)
     // Load "current camera" settings (attached to the "current car").
     camList	= (int)GfParmGetNum(grHandle, path, GR_ATT_CAM_HEAD, NULL, 9);
     camNum	= (int)GfParmGetNum(grHandle, path, GR_ATT_CAM, NULL, 0);
-    mirrorFlag = (int)GfParmGetNum(grHandle, path, GR_ATT_MIRROR, NULL, (tdble)mirrorFlag);
 
     // Only apply driver preferences when not spanning split screens
     pszSpanSplit = GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_SPANSPLIT, GR_VAL_NO);
@@ -278,7 +351,6 @@ void SDView::loadParams(tSituation *s)
         sprintf(path2, "%s/%s", GR_SCT_DISPMODE, curCar->_name);
         camList	= (int)GfParmGetNum(grHandle, path2, GR_ATT_CAM_HEAD, NULL, (tdble)camNum);
         camNum	= (int)GfParmGetNum(grHandle, path2, GR_ATT_CAM, NULL, (tdble)camList);
-        mirrorFlag	= (int)GfParmGetNum(grHandle, path2, GR_ATT_MIRROR, NULL, (tdble)mirrorFlag);
     }
 
     // Retrieve the "current camera".

@@ -93,3 +93,11 @@ tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle le
   un objet avec le pare-brise seul. Le moteur suppose deux pivots en bas, à 30 et 72 % de la largeur.
 - **Circuits** : flaques et reflets sont calculés pour tout bitume reconnu. `bitume-flaques.png` n'est pas encore lu.
 - Piste mouillée : elle sèche d'abord sous les roues.
+
+## Rétroviseurs et vue tableau de bord (2027-01-01)
+
+- **`retro-centre`, `retro-gauche`, `retro-droit` marchent** sur la Boxer (21558a19), sans rien changer. `Mirrors` est lue si elle existe. La voiture elle-même n'apparaît pas dedans.
+- **`Dashboard` marche, mais l'œil de la Boxer est trop en avant** : le rétroviseur central sort de l'image. Essayé et bon, avec compteurs, route, rétroviseur central et gauche
+  visibles ensemble : `xpos` -0.28, `zpos` 0.93, `pitch` -3, `fov` 62. C'est à vous de le changer.
+- Sans le volant, on voit le bout de la colonne de direction (un rond clair devant les compteurs) : à cacher ou à finir, à vous de voir.
+- Une voiture sans `retro-*` : le rétroviseur du haut de l'écran les remplace.

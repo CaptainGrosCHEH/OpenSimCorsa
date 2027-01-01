@@ -98,6 +98,10 @@ private :
     void wetWindscreen(osg::Node *car);
     void updateWindscreen(double now);
 
+    osg::ref_ptr<osg::Uniform> mirrorsInUse, mirrorsTangents;
+    float mirrorField;      // deg, what they all show together. 0: no mirrors
+    void loadMirrors(osg::Node *body);
+
     void loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded);
     void updateWipers(double now);
     int headlights;         // how many
@@ -155,6 +159,11 @@ public :
     void updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, SDCamera *cam);
     void updateShadingParameters(const osg::Matrixf &modelview);
     bool getBeam(SDBeams::Beam &beam) const;
+
+    bool hasMirrors() const { return mirrorField > 0.0f; }
+    float getMirrorField() const { return mirrorField; }
+    void useMirrors(bool yes);
+    void setMirrorTangents(const osg::Vec2 &t);
 
     SDWheels    wheels;
 };

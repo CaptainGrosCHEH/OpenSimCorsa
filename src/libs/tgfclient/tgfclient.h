@@ -518,13 +518,18 @@ TGFCLIENT_API void GfuiText(const char *text, const float *color, float x, float
 #define GFUI_REQ_ABS 1
 #define GFUI_REQ_TCS 2
 #define GFUI_REQ_CAMERA 3
-#define GFUI_REQ_NB 4
+#define GFUI_REQ_MIRROR 4
+#define GFUI_REQ_NB 5
 TGFCLIENT_API void GfuiRequest(int what);
 TGFCLIENT_API bool GfuiRequested(int what); // true once after each request
 
 /* Short message shown for a few seconds on the race screen (UTF-8) */
 TGFCLIENT_API void GfuiNotice(const char *text);
 TGFCLIENT_API const char *GfuiCurrentNotice(); // NULL if none
+
+/* Part of the height that the mirror takes at the top of the race screen: messages go under it */
+TGFCLIENT_API void GfuiSetTopUsed(float part);
+TGFCLIENT_API float GfuiTopUsed();
 
 /* Labels */
 TGFCLIENT_API int GfuiLabelCreate(void* scr, const char* text,

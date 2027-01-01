@@ -39,6 +39,7 @@ protected:
     std::vector<SDView *> Screens;
     osg::ref_ptr<osg::Group> root;
     osg::ref_ptr<osg::Group> prerenderRoot;
+    osg::ref_ptr<osg::Texture2D> behind;    // for the mirrors
     SDDebugHUD * debugHUD;
 
     osg::ref_ptr<osgViewer::GraphicsWindowEmbedded> m_gw;
@@ -61,6 +62,7 @@ public:
     void selectCamera(int camList, int camNum);
     void changeCameraTemporaryOn();
     void changeCameraTemporaryOff();
+    osg::Texture2D *getBehind() { return behind.get(); }
     void registerViewDependantPreRenderNode(osg::ref_ptr<osg::Node> node);
     void toggleHUD();
     void toggleHUDwidget(const std::string &widget);

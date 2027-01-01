@@ -32,15 +32,12 @@ pneus, et les pneus pluie tenaient trop bien.
 
 ## Lot 3 : caméras et rétroviseurs
 
-12. **(S) Vue « tableau de bord »**, sans volant ni pilote. Œil à la place du conducteur, pas collé au pare-brise : compteurs, route et rétroviseur
-    visibles ensemble (le reproche fréquent dans d'autres jeux est une caméra trop avancée). Dans la liste de la touche E, avec réglage de hauteur,
-    d'avance et d'angle de vue. Son et image « dans l'habitacle » (`Camera::InCabin`).
-13. **(S) Rétroviseurs de la voiture fonctionnels.** Celui de l'habitacle est une plaque grise. Dessiner l'arrière une fois, à l'envers comme un vrai
-    miroir, et l'afficher sur les surfaces déclarées par la voiture, central et latéraux.
-14. **(S) Rétroviseur virtuel centré en haut**, comme dans iRacing, Assetto Corsa ou Le Mans Ultimate. Une base existe : touche `9`, `SDCarCamMirror`,
-    `getMirrorAllowed()` (selon la vue). La rendre utilisable : toutes les vues de conduite, réglages dans le launcher (oui ou non, taille, hauteur, angle, qualité), bouton
-    du volant possible. Recherche faite : les autres jeux ont un bouton dédié et un réglage de qualité, car l'arrière est dessiné une deuxième fois. Choix proposé :
-    « Aucun, Voiture, Virtuel, Les deux ». Ne pas masquer les messages en haut de l'écran.
+12. ~~**(S) Vue « tableau de bord »**, sans volant ni pilote. Œil à la place du conducteur, pas collé au pare-brise : compteurs, route et rétroviseur visibles ensemble (le reproche fréquent dans d'autres jeux est une caméra trop avancée). Dans la liste de la touche E, avec réglage de hauteur, d'avance et d'angle de vue. Son et image « dans l'habitacle » (`Camera::InCabin`).~~ (2027-01-01)
+13. ~~**(S) Rétroviseurs de la voiture fonctionnels.** Celui de l'habitacle est une plaque grise. Dessiner l'arrière une fois, à l'envers comme un vrai miroir, et l'afficher sur les surfaces déclarées par la voiture, central et latéraux.~~ (2027-01-01)
+14. ~~**(S) Rétroviseur virtuel centré en haut**, comme dans iRacing, Assetto Corsa ou Le Mans Ultimate. Une base existe : touche `9`, `SDCarCamMirror`, `getMirrorAllowed()` (selon la vue). La rendre utilisable : toutes les vues de conduite, réglages dans le launcher (oui ou non, taille, hauteur, angle, qualité), bouton du volant possible. Recherche faite : les autres jeux ont un bouton dédié et un réglage de qualité, car l'arrière est dessiné une deuxième fois. Choix proposé : « Aucun, Voiture, Virtuel, Les deux ». Ne pas masquer les messages en haut de l'écran.~~ (2027-01-01)
+
+Reste du lot 3 : dans ses rétroviseurs, le joueur ne voit pas sa propre voiture (custode, aileron). L'image est prise depuis le milieu de la voiture, la même pour les trois.
+Une seule vue par écran : pas essayé sur trois écrans.
 
 ## Lot 4 : règles de course
 

@@ -845,6 +845,7 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
 
     loadWipers(gCar.get(), loader, loaded);
     wetWindscreen(gCar.get());
+    loadMirrors(gCar.get());
 
     this->cockpit = new SDCockpit(car);
     if (!this->cockpit->empty())
@@ -1186,7 +1187,7 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
                 GfLogDebug(" # update steer branch\n");
             }
 
-            if (!showSteeringWheel)
+            if (!showSteeringWheel || !cam->showsWheel())
                 this->SteerSelector->setAllChildrenOff();
         }
     }
@@ -1399,6 +1400,95 @@ void SDCar::wetWindscreen(osg::Node *body)
     glass[Side]->set(!wipers.empty() && wipers[0].angle < 0.0f ? 1.0f : -1.0f);
 }
 
+namespace {
+
+// Surfaces that show what is behind. See habillage/COCKPIT.md
+class Mirrors : public osg::NodeVisitor
+{
+public:
+    Mirrors(void *h) : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), field(0.0f), handle(h) { setNodeMaskOverride(~0u); }
+
+    virtual void apply(osg::Group &group)
+    {
+        static const struct { const char *name, *section; float yaw, width; } Places[] =
+        {
+            // The outer ones show a little of the side, from straight behind to 20 degrees outwards
+            { "retro-centre", "centre", 0.0f, 24.0f }, { "retro-gauche", "left", 10.0f, 20.0f }, { "retro-droit", "right", -10.0f, 20.0f }
+        };
+
+        for (const auto &p : Places)
+            if (group.getName() == p.name)
+            {
+                const std::string path = std::string(SECT_GROBJECTS) + "/Mirrors/" + p.section;
+                const float yaw = GfParmGetNum(handle, path.c_str(), "yaw", NULL, p.yaw);
+                const float pitch = GfParmGetNum(handle, path.c_str(), "pitch", NULL, 0.0f);
+                const float width = GfParmGetNum(handle, path.c_str(), "fov", NULL, p.width);
+
+                field = std::max(field, std::min(150.0f, 2.0f * (float)fabs(yaw) + width + 2.0f));
+                show(group, osg::Vec4(osg::DegreesToRadians(yaw), osg::DegreesToRadians(pitch), osg::DegreesToRadians(width), 0.0f));
+                return;
+            }
+        traverse(group);
+    }
+
+    float field;    // deg
+
+private:
+    static void show(osg::Group &group, osg::Vec4 angles)
+    {
+        osg::BoundingBox box;
+        osg::ref_ptr<osg::Program> program = SDEffects::program("", "retro.frag", "");
+
+        if (!program)
+            return;
+        for (unsigned int i = 0; i < group.getNumChildren(); i++)
+            if (osg::Geode *geode = group.getChild(i)->asGeode())
+                box.expandBy(geode->getBoundingBox());
+        // In the model, y is upwards
+        angles[3] = (box.yMax() - box.yMin()) / std::max(0.01f, hypotf(box.xMax() - box.xMin(), box.zMax() - box.zMin()));
+
+        osg::StateSet *state = group.getOrCreateStateSet();
+
+        state->setAttributeAndModes(program.get(), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setTextureAttribute(BehindUnit, getScreens()->getBehind());
+        state->addUniform(new osg::Uniform("diffusemap", 0));
+        state->addUniform(new osg::Uniform("arriere", (int)BehindUnit));
+        state->addUniform(new osg::Uniform("miroir", angles));
+    }
+
+    enum { BehindUnit = 12 };
+    void *handle;
+};
+
+} // namespace
+
+// Cars of the same model share these surfaces: what changes is set on the whole car
+void SDCar::loadMirrors(osg::Node *body)
+{
+    Mirrors mirrors(car->_carHandle);
+
+    LODSelector->accept(mirrors);
+    mirrorField = mirrors.field;
+    mirrorsInUse = new osg::Uniform("actif", 0.0f);
+    mirrorsTangents = new osg::Uniform("champ", osg::Vec2(1.0f, 1.0f));
+    mirrorsInUse->setDataVariance(osg::Object::DYNAMIC);
+    mirrorsTangents->setDataVariance(osg::Object::DYNAMIC);
+    if (!hasMirrors())
+        return;
+    body->getOrCreateStateSet()->addUniform(mirrorsInUse.get());
+    body->getOrCreateStateSet()->addUniform(mirrorsTangents.get());
+}
+
+void SDCar::useMirrors(bool yes)
+{
+    mirrorsInUse->set(yes ? 1.0f : 0.0f);
+}
+
+void SDCar::setMirrorTangents(const osg::Vec2 &t)
+{
+    mirrorsTangents->set(t);
+}
+
 void SDCar::updateWindscreen(double now)
 {
     if (!glass[0])
@@ -1524,7 +1614,7 @@ void SDCars::loadCars(tSituation *pSituation, bool trackType, bool subCat,
 SDCar *SDCars::getCar(tCarElt *car)
 {
     std::vector<SDCar *>::iterator it;
-    SDCar *res = new SDCar;
+    SDCar *res = NULL;
 
     for(it = the_cars.begin(); it!= the_cars.end(); ++it)
     {

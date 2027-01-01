@@ -28,6 +28,25 @@
 #define GR_ATT_CAM          "camera"
 #define GR_ATT_CAM_HEAD		"camera head list"
 #define GR_ATT_MIRROR		"enable mirror"
+
+/* Mirrors : those of the car, or one drawn at the top of the screen */
+#define GR_ATT_MIRRORS		"mirrors"
+#define GR_VAL_MIRRORS_NONE	"none"
+#define GR_VAL_MIRRORS_CAR	"car"		/* the other one when they cannot be seen */
+#define GR_VAL_MIRRORS_VIRTUAL	"virtual"
+#define GR_VAL_MIRRORS_BOTH	"both"
+#define GR_ATT_MIRROR_WIDTH	"mirror width"	/* % of the screen */
+#define GR_ATT_MIRROR_TOP	"mirror top"	/* % of the screen */
+#define GR_ATT_MIRROR_FIELD	"mirror field"	/* deg */
+#define GR_ATT_MIRROR_QUALITY	"mirror quality"
+#define GR_VAL_MIRROR_LOW	"low"
+#define GR_VAL_MIRROR_MEDIUM	"medium"
+#define GR_VAL_MIRROR_HIGH	"high"
+
+/* View of the dashboard, without the steering wheel */
+#define GR_ATT_DASH_HEIGHT	"dashboard view height"		/* cm, added to the place given by the car */
+#define GR_ATT_DASH_FORWARD	"dashboard view forward"	/* cm */
+#define GR_ATT_DASH_FIELD	"dashboard view field"		/* deg, height of the picture */
 #define GR_ATT_MAP          "map mode"
 #define GR_ATT_FOVY         "fovy"
 #define GR_ATT_BOARD		"driver board"

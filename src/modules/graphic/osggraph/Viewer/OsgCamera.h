@@ -102,6 +102,7 @@ public:
     // Driver, bonnet, bumper: fixed on the car it looks from
     void setOnBoard(bool b) { onBoard = b; }
     bool isOnBoard() const { return onBoard; }
+    virtual bool showsWheel() const { return true; }    // the steering wheel
 
     virtual float getLODFactor(float x, float y, float z) = 0;	/* Get the LOD factor for an object located at x,y,z */
 
@@ -218,11 +219,7 @@ public:
 
 class SDCarCamMirror : public SDPerspCamera
 {
-protected:
-    int		vpx, vpy, vpw, vph;	/* viewport size */
-    int		mx, my, mw, mh;		/* drawing area */
-    float   aspectRatio;        /* the aspect ratio of the mirror: mw / mh */
-    float   origFovY;           /* fovy set using constructor */
+    float field;    // deg, width of the picture
 
 public:
     SDCarCamMirror(SDView *myscreen, int id, int drawCurr, int drawBG,
@@ -231,19 +228,10 @@ public:
                    float myfogstart = 1400.0, float myfogend = 1500.0);
 
     void update (tCarElt *car, tSituation *s);
-
-    virtual float getAspectRatio() { return aspectRatio; }
-
-    void setViewport (int x, int y, int w, int h);
-    void setScreenPos (int x, int y, int w, int h);
-
     virtual void setModelView(void);
 
-    /** Called by cGrScreen::activate() after the screen updated it's screen size.
-     *  Cameras should use the SDCamera::screen property to get the updated information. */
-    void adaptScreenSize();
-
-    virtual void limitFov(void);
+    void setField(float degrees) { field = degrees; }
+    osg::Vec2 tangents() const; // of the half angles of the picture
 };
 
 } // namespace osggraph

@@ -116,7 +116,30 @@ void SDScreens::Init(int x,int y, int width, int height, osg::ref_ptr<osg::Node>
 #endif
 
     osg::ref_ptr<osg::Camera> mirrorCam = new osg::Camera;
-    mirrorCam->setGraphicsContext(gw);
+    {
+        // What is behind, for the mirrors: see SDCarCamMirror
+        const std::string quality = GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_MIRROR_QUALITY, GR_VAL_MIRROR_MEDIUM);
+        const int w = quality == GR_VAL_MIRROR_LOW ? 1024 : quality == GR_VAL_MIRROR_HIGH ? 2560 : 1792;
+
+        behind = new osg::Texture2D;
+        behind->setTextureSize(w, w / 4);
+        behind->setInternalFormat(SDEffects::finalImage ? 0x881A /* GL_RGBA16F */ : GL_RGB);
+        if (SDEffects::finalImage)
+        {
+            behind->setSourceFormat(GL_RGBA);
+            behind->setSourceType(GL_FLOAT);
+        }
+        behind->setFilter(osg::Texture::MIN_FILTER, osg::Texture::LINEAR);
+        behind->setFilter(osg::Texture::MAG_FILTER, osg::Texture::LINEAR);
+        behind->setWrap(osg::Texture::WRAP_S, osg::Texture::CLAMP_TO_EDGE);
+        behind->setWrap(osg::Texture::WRAP_T, osg::Texture::CLAMP_TO_EDGE);
+        behind->setResizeNonPowerOfTwoHint(false);
+        mirrorCam->setRenderOrder(osg::Camera::PRE_RENDER);
+        mirrorCam->setRenderTargetImplementation(osg::Camera::FRAME_BUFFER_OBJECT);
+        mirrorCam->attach(osg::Camera::COLOR_BUFFER, behind.get(), 0, 0, false, quality == GR_VAL_MIRROR_LOW ? 0 : 4);
+        mirrorCam->setViewport(0, 0, w, w / 4);
+        mirrorCam->setComputeNearFarMode(osg::CullSettings::DO_NOT_COMPUTE_NEAR_FAR);
+    }
     mirrorCam->setClearColor(osg::Vec4f(0.3f,0.3f,0.4f,1.0f));
     mirrorCam->setClearMask( GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
     mirrorCam->setReferenceFrame( osg::Camera::ABSOLUTE_RF );
@@ -143,7 +166,8 @@ void SDScreens::Init(int x,int y, int width, int height, osg::ref_ptr<osg::Node>
     hud->camera->setGraphicsContext(gw);
     hud->camera->setViewport(0,0, width, height);
     viewer->addSlave(hud->camera, false);
-    SDEffects::correctImage(viewer->getCamera(), mirrorCam.get(), hud->camera.get());
+    hud->camera->insertChild(0, view->createVirtualMirror(behind.get()));
+    SDEffects::correctImage(viewer->getCamera(), NULL, hud->camera.get());
 
 
     //viewer->setSceneData(root.get());
@@ -246,10 +270,10 @@ void SDScreens::toggleBonnetCamera()
     selectCamera(0, camList == 0 && camNum == 2 ? 0 : 2); // see SDCameras
 }
 
-// One key for the views to drive with: driver, bonnet, bumper, behind, further behind.
+// One key for the views to drive with: driver, dashboard, bonnet, bumper, behind, further behind.
 void SDScreens::nextView()
 {
-    static const int Views[][2] = { {0, 0}, {0, 2}, {0, 3}, {1, 0}, {1, 1} };
+    static const int Views[][2] = { {0, 0}, {0, 6}, {0, 2}, {0, 3}, {1, 0}, {1, 1} };
     static const int NbViews = sizeof(Views) / sizeof(Views[0]);
     int camList, camNum, next = 0;
 

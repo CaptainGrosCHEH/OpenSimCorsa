@@ -108,7 +108,7 @@ static std::string source(const std::string &file, const std::string &defines)
             head += "#define " + name + "\n";
 
     // Parts that several shaders share
-    for (const std::string part : { "ombres", "phares", "reflets" })
+    for (const std::string part : { "ombres", "phares", "reflets", "courbe" })
     {
         const std::string::size_type place = text.find("//@" + part);
 

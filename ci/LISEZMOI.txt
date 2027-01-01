@@ -66,7 +66,13 @@ Echap, "Ajuster retour haptique", "Tester le volant" : le volant doit bouger, et
 une ligne jaune donne le resultat ou l'erreur renvoyee par Windows.
 
 VUES
-E : vue suivante (pilote, capot, pare-chocs, derriere, derriere plus loin).
+E : vue suivante (pilote, tableau de bord, capot, pare-chocs, derriere, derriere
+plus loin). "Tableau de bord" : sans volant ni pilote.
+9 : retroviseurs (ceux de la voiture, en haut de l'ecran, les deux, aucun).
+Dans le launcher, page AFFICHAGE, "Vues et retroviseurs" : taille, angle,
+qualite, et place de l'oeil pour la vue tableau de bord.
+Les retroviseurs de la voiture ne marchent que si son modele les prevoit ;
+sinon, celui du haut de l'ecran les remplace.
 Pour un bouton du volant ou une autre touche : launcher, page PILOTAGE, "Autres
 boutons", "Changer de vue".
 F2 : pilote. V : capot, et retour a la vue pilote.
