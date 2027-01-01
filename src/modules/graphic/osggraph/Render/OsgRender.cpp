@@ -76,6 +76,52 @@ static const int NbShadersValues = sizeof(ShadersValues) / sizeof(ShadersValues[
 //static const int CloudsTextureIndices[TR_CLOUDS_FULL+1] = {1, 3, 5, 7, 8};
 //static const int NCloudsTextureIndices = sizeof(CloudsTextureIndices) / sizeof(int);
 
+float SDRender::rainFrom = 0.0f;
+
+namespace {
+
+// Keeps the rain out of a car seen from inside: OSG fills all the space around the eye with drops. The
+// near plane is moved forward for them alone, and the range of depths with it, so that what is left is
+// hidden by the scene exactly as before. Applied after the matrices of a picture, undone by the default one.
+class RainOutside : public osg::StateAttribute
+{
+public:
+    RainOutside(bool s = false) : shifts(s) {}
+    RainOutside(const RainOutside &o, const osg::CopyOp &op = osg::CopyOp::SHALLOW_COPY) : osg::StateAttribute(o, op), shifts(o.shifts) {}
+    META_StateAttribute(osggraph, RainOutside, (osg::StateAttribute::Type)(osg::StateAttribute::CAPABILITY + 900));
+
+    virtual int compare(const osg::StateAttribute &o) const
+    {
+        COMPARE_StateAttribute_Types(RainOutside, o)
+        COMPARE_StateAttribute_Parameter(shifts)
+        return 0;
+    }
+
+    virtual void apply(osg::State &state) const
+    {
+        osg::Matrixd m = state.getProjectionMatrix();
+        double from = 0.0;
+        const double a = m(2, 2), b = m(3, 2), nearest = b / (a - 1.0), furthest = b / (a + 1.0), wanted = SDRender::getRainFrom();
+
+        // Perspective only
+        if (shifts && m(2, 3) == -1.0 && wanted > nearest && wanted < furthest)
+        {
+            from = 0.5 * ((a * -wanted + b) / wanted + 1.0);    // depth of this distance, 0 to 1
+            m(2, 2) = -(furthest + wanted) / (furthest - wanted);
+            m(3, 2) = -2.0 * furthest * wanted / (furthest - wanted);
+        }
+        glMatrixMode(GL_PROJECTION);
+        glLoadMatrixd(m.ptr());
+        glMatrixMode(GL_MODELVIEW);
+        glDepthRange(from, 1.0);
+    }
+
+private:
+    bool shifts;
+};
+
+} // namespace
+
 SDRender::SDRender(void) :
     m_Root(NULL),
     m_Scene(NULL),
@@ -355,6 +401,7 @@ void SDRender::Init(const tTrack *track)
     if (SDRain > 0 || track->local.changing)
     {
         precipitation = new osgParticle::PrecipitationEffect;
+        precipitation->getOrCreateStateSet()->setAttribute(new RainOutside(true));
         // Drops hide nothing: with their depth, they made holes in the reflections and in the hollows
         precipitation->getOrCreateStateSet()->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false),
             osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);

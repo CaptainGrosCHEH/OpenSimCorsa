@@ -59,6 +59,7 @@ protected:
     unsigned frames;
     osg::ref_ptr<osg::Geode> virtualMirror;
     osg::ref_ptr<osg::Uniform> virtualField;
+    osg::ref_ptr<osg::Uniform> ownCar, fromInside;
 
     bool inCabin() const;
     void updateMirrors(tSituation *s);
