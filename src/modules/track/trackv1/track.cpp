@@ -38,6 +38,62 @@ static void	*TrackHandle;
 static void GetTrackHeader(void *TrackHandle);
 static void FinishTrackLoading(void *TrackHandle);
 
+static tTrackSurface *findSurface(void *handle, const char *material)
+{
+    for (tTrackSurface *s = theTrack->surfaces; s; s = s->next)
+        if (!strcmp(s->material, material))
+            return s;
+
+    tTrackSurface *s = (tTrackSurface *)calloc(1, sizeof(tTrackSurface));
+    char path[BUFSIZE];
+
+    snprintf(path, sizeof(path), "%s/%s/%s", TRK_SECT_SURFACES, TRK_LST_SURF, material);
+    s->material = material;
+    s->kFriction = s->kFrictionDry = GfParmGetNum(handle, path, TRK_ATT_FRICTION, NULL, 0.8f);
+    s->kRollRes = GfParmGetNum(handle, path, TRK_ATT_ROLLRES, NULL, 0.001f);
+    s->kRoughness = GfParmGetNum(handle, path, TRK_ATT_ROUGHT, NULL, 0.0f) / 2.0f;
+    s->kRoughWaveLen = (tdble)(2.0 * PI / GfParmGetNum(handle, path, TRK_ATT_ROUGHTWL, NULL, 1.0f));
+    s->kDammage = GfParmGetNum(handle, path, TRK_ATT_DAMMAGE, NULL, 10.0f);
+    s->kRebound = GfParmGetNum(handle, path, TRK_ATT_REBOUND, NULL, 1.0f);
+    s->next = theTrack->surfaces;
+    theTrack->surfaces = s;
+    return s;
+}
+
+// Where the border is the rest of the tarmac, a fourth strip can hold the kerb: the sections "Left Kerb"
+// and "Right Kerb" of a segment, with "width", "height" and "surface". It lies on the inner edge of the side.
+static void addKerbs(void *handle)
+{
+    static const char *const Names[2] = { "Right Kerb", "Left Kerb" };     // as TR_SIDE_RGT, TR_SIDE_LFT
+    tTrackSeg *seg = theTrack->seg;
+    char path[BUFSIZE];
+
+    for (int i = 0; seg && i < theTrack->nseg; i++, seg = seg->next)
+        for (int j = 0; j < 2; j++)
+        {
+            tTrackSeg *side = seg->side[j];
+
+            if (side && side->side[j])
+                side = side->side[j];
+            if (!side || (side->type2 != TR_LSIDE && side->type2 != TR_RSIDE) || !seg->name)
+                continue;
+            snprintf(path, sizeof(path), "%s/%s/%s/%s", TRK_SECT_MAIN, TRK_LST_SEGMENTS, seg->name, Names[j]);
+
+            const tdble width = GfParmGetNum(handle, path, TRK_ATT_WIDTH, NULL, 0.0f);
+
+            if (width <= 0.05f)
+                continue;
+            side->kerb = (tTrackSeg *)malloc(sizeof(tTrackSeg));
+            *side->kerb = *side;
+            side->kerb->side[0] = side->kerb->side[1] = side->kerb->kerb = NULL;
+            side->kerb->ext = NULL;
+            side->kerb->barrier[0] = side->kerb->barrier[1] = NULL;
+            side->kerb->width = side->kerb->startWidth = side->kerb->endWidth = width;
+            side->kerb->height = GfParmGetNum(handle, path, TRK_ATT_HEIGHT, NULL, 0.0f);
+            side->kerb->surface = findSurface(handle, GfParmGetStr(handle, path, TRK_ATT_SURF, "curb"));
+        }
+}
+
 /*
  * External function used to (re)build a track
  * from the track file
@@ -274,6 +330,8 @@ GetTrackHeader(void *TrackHandle) {
 static void
 FinishTrackLoading(void* TrackHandle)
 {
+    addKerbs(TrackHandle);
+
     double *distances = NULL;
     double currentDistance;
     double tmpDistance;
@@ -367,6 +425,7 @@ FinishTrackLoading(void* TrackHandle)
 static void
 freeSeg(tTrackSeg *seg)
 {
+    free(seg->kerb);
     if (seg->barrier[0]) {
         free(seg->barrier[0]);
     }

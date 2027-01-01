@@ -254,6 +254,9 @@ initStartingGrid(void)
     }
     /* Tracks definitions can force the pole side */
     pole = GfParmGetStr(trHdle, RM_SECT_STARTINGGRID, RM_ATTR_POLE, pole);
+    // Some have another one for the rolling starts
+    if (!strcmp(GfParmGetStr(params, ReInfo->_reRaceName, RM_ATTR_START_TYPE, RM_VAL_START_COUNTDOWN), RM_VAL_START_ROLLING))
+        pole = GfParmGetStr(trHdle, RM_SECT_STARTINGGRID, RM_ATTR_POLE " rolling", pole);
 
     if (strcmp(pole, "left") == 0) {
         a = ReInfo->track->width;

@@ -411,6 +411,16 @@ void RtTrackGlobal2Local(tTrackSeg *segment, tdble X, tdble Y, tTrkLocPos *p, in
     @param	p	Local position
     @return	Height in meters
  */
+/* Kerb of a side, see tTrackSeg: NULL if this place is not on it. tr: from the right edge of the side.
+   in: how far from the inner edge. */
+static tTrackSeg *kerbAt(tTrackSeg *side, tdble toStart, tdble tr, tdble *in)
+{
+    if (!side->kerb)
+        return NULL;
+    *in = side->type2 == TR_RSIDE ? RtTrackGetWidth(side, toStart) - tr : tr;
+    return *in >= 0 && *in <= side->kerb->width ? side->kerb : NULL;
+}
+
 tdble RtTrackHeightL(tTrkLocPos *p)
 {
     tdble lg;
@@ -472,6 +482,13 @@ tdble RtTrackHeightL(tTrkLocPos *p)
                seg->surface->kRoughness * sin(seg->surface->kRoughWaveLen * lg) * tr / seg->width;
     }
 
+    tdble in;
+
+    if (const tTrackSeg *kerb = kerbAt(seg, p->toStart, tr, &in))
+        // As the other kerbs: higher and rougher towards the outside
+        return seg->vertex[TR_SR].z + p->toStart * seg->Kzl + tr * tan(seg->angle[TR_XS] + p->toStart * seg->Kzw) +
+               (kerb->height + kerb->surface->kRoughness * sin(kerb->surface->kRoughWaveLen * lg)) * in / kerb->width;
+
     return seg->vertex[TR_SR].z + p->toStart * seg->Kzl + tr * tan(seg->angle[TR_XS] + p->toStart * seg->Kzw) +
            seg->surface->kRoughness * sin(seg->surface->kRoughWaveLen * tr) * sin(seg->surface->kRoughWaveLen * lg);
 }
@@ -502,7 +519,10 @@ tTrackSeg *RtTrackGetSeg(tTrkLocPos *p)
             seg = seg->lside;
         }
     }
-    return seg;
+    tdble in;
+    tTrackSeg *kerb = kerbAt(seg, p->toStart, tr, &in);
+
+    return kerb ? kerb : seg;
 }
 
 /** Returns the absolute height in meters of the road

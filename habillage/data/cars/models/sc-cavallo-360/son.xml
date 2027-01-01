@@ -187,4 +187,9 @@
 		<attstr name="gear change" val="rapport.wav"/>
 		<attnum name="gear change volume" val="1.0"/>
 	</section> -->
+	<!-- Bourdonnement de l'air de l'habitacle : 343 / (2 x longueur). Deux places, environ 1,5 m : estimation. -->
+	<section name="Cabin">
+		<attnum name="resonance" val="114"/>
+		<attnum name="level" val="0.9"/>
+	</section>
 </params>

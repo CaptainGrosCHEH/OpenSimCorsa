@@ -22,11 +22,17 @@
 #include <string>
 #include <vector>
 
+#include <osg/Billboard>
+#include <osg/BlendFunc>
+#include <osg/Depth>
 #include <osg/Geometry>
 #include <osg/Texture2D>
 #include <osgDB/ReadFile>
 
 #include "OsgScenery.h"
+#include "OsgMain.h"
+#include "OsgRender.h"
+#include "OsgEffects.h"
 
 #include <car.h> // RM_FLAG_*
 
@@ -39,6 +45,7 @@ public:
     {
         const tGraphicLightInfo *info;
         int rank;       // of a red light of the start: 0 for the first one to be lit
+        int place;      // those drawn at the same place have the same one
         int shown;      // 0 off, 1 or 2 on: the two lamps of a post flash in turn
         osg::ref_ptr<osg::Geode> node;
         osg::ref_ptr<osg::StateSet> states[3];
@@ -54,6 +61,9 @@ public:
     void addLight(const osg::ref_ptr<osg::Group> &group, tGraphicLightInfo *info);
     void rankReds();
     void update(const tSituation *s, const tTrackLocalInfo &local);
+    void addLamps(osg::Group *group, const tTrack *track);
+
+    osg::ref_ptr<osg::Group> halos;    // of the fixed lamps
 };
 
 osg::ref_ptr<osg::StateSet>
@@ -158,6 +168,19 @@ SDTrackLights::Internal::addLight(const osg::ref_ptr<osg::Group> &group, tGraphi
     osg::ref_ptr<osg::StateSet> offState= initStateSet(info->offTexture);
 
     new_light->info = info;
+    new_light->place = (int)lights.size() - 1;
+    for (size_t i = 0; i + 1 < lights.size(); i++)
+    {
+        const tGraphicLightInfo &o = *lights[i].info;
+        const osg::Vec3 a(o.topleft.x - info->topleft.x, o.topleft.y - info->topleft.y, o.topleft.z - info->topleft.z);
+        const osg::Vec3 b(o.bottomright.x - info->bottomright.x, o.bottomright.y - info->bottomright.y, o.bottomright.z - info->bottomright.z);
+
+        if (a.length() < 0.05f && b.length() < 0.05f)
+        {
+            new_light->place = lights[i].place;
+            break;
+        }
+    }
     new_light->rank = new_light->shown = 0;
     if (states == 3 && info->index % 2)
     {
@@ -272,6 +295,134 @@ SDTrackLights::Internal::update(const tSituation *s, const tTrackLocalInfo &loca
             l.node->setStateSet(l.states[shown]);
         }
     }
+
+    // Several lamps in the same panel: one that is off does not hide the one that is on, and only one
+    // of them draws the dark panel
+    std::vector<int> drawn(lights.size(), -1);
+
+    for (size_t i = 0; i < lights.size(); i++)
+    {
+        int &d = drawn[lights[i].place];
+
+        if (d < 0 || (lights[i].shown && !lights[d].shown))
+            d = (int)i;
+    }
+    for (size_t i = 0; i < lights.size(); i++)
+        lights[i].node->setNodeMask(drawn[lights[i].place] == (int)i ? ~0u : 0u);
+}
+
+// Lamps on masts: section "Track Lamps" of the track, see travaux/accords-circuit.md. They do not move: their
+// light on the ground is computed once, as a picture seen from above. Nothing casts a shadow in it.
+void
+SDTrackLights::Internal::addLamps(osg::Group *group, const tTrack *track)
+{
+    struct Lamp { osg::Vec3 head, aim, colour; float height, candelas, half, range; bool aimed; };
+    static const char Sect[] = "Track Lamps";
+    void *h = track->params;
+    std::vector<Lamp> lamps;
+    const int nb = h ? GfParmGetEltNb(h, Sect) : 0;
+    float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+
+    SDEffects::setLamps(NULL, osg::Vec4());
+    for (int i = 1; i <= nb; i++)
+    {
+        const std::string path = std::string(Sect) + "/" + std::to_string(i);
+        const auto num = [&](const char *name, const char *unit, float value) { return (float)GfParmGetNum(h, path.c_str(), name, unit, value); };
+        Lamp l;
+
+        l.head.set(num("x", NULL, 0), num("y", NULL, 0), num("z", NULL, 0));
+        l.height = std::max(2.0f, num("height", NULL, 18));
+        l.candelas = std::max(0.0f, num("intensity", NULL, 20000));
+        l.half = osg::DegreesToRadians(std::max(5.0f, std::min(80.0f, num("angle", "deg", 35))));
+        l.range = std::max(10.0f, std::min(300.0f, num("range", NULL, 90)));
+        l.colour.set(num("red", NULL, 1.0f), num("green", NULL, 0.97f), num("blue", NULL, 0.90f));
+        l.aimed = GfParmExistsParam(h, path.c_str(), "aim x") && GfParmExistsParam(h, path.c_str(), "aim y");
+        l.aim.set(num("aim x", NULL, l.head.x()) - l.head.x(), num("aim y", NULL, l.head.y()) - l.head.y(), -l.height);
+        l.aim.normalize();
+        lamps.push_back(l);
+        x0 = std::min(x0, l.head.x() - l.range); x1 = std::max(x1, l.head.x() + l.range);
+        y0 = std::min(y0, l.head.y() - l.range); y1 = std::max(y1, l.head.y() + l.range);
+    }
+    if (lamps.empty())
+        return;
+
+    const float cell = std::max(1.0f, std::max(x1 - x0, y1 - y0) / 1024.0f);
+    const int w = (int)((x1 - x0) / cell) + 1, t = (int)((y1 - y0) / cell) + 1;
+    std::vector<osg::Vec3> lux(w * t);
+
+    for (const Lamp &l : lamps)
+        for (int j = std::max(0, (int)((l.head.y() - l.range - y0) / cell)); j < t && y0 + j * cell < l.head.y() + l.range; j++)
+            for (int i = std::max(0, (int)((l.head.x() - l.range - x0) / cell)); i < w && x0 + i * cell < l.head.x() + l.range; i++)
+            {
+                const osg::Vec3 d(x0 + (i + 0.5f) * cell - l.head.x(), y0 + (j + 0.5f) * cell - l.head.y(), -l.height);
+                const float r = d.length(), flat = hypotf(d.x(), d.y());
+                float in = l.candelas;
+
+                if (l.aimed)
+                {
+                    const float off = acosf(std::max(-1.0f, std::min(1.0f, (d * l.aim) / r))) / l.half;
+                    in *= exp2f(-off * off);    // half as strong at this angle
+                }
+                else
+                    // All around: shaded above 65 degrees, not to dazzle
+                    in *= std::max(0.0f, std::min(1.0f, (osg::DegreesToRadians(80.0f) - atan2f(flat, l.height)) / osg::DegreesToRadians(15.0f)));
+
+                const float edge = std::max(0.0f, std::min(1.0f, (l.range - flat) / (0.25f * l.range)));
+
+                lux[j * w + i] += l.colour * (in * l.height / (r * r * r) * edge);
+            }
+
+    osg::ref_ptr<osg::Image> image = new osg::Image;
+
+    image->allocateImage(w, t, 1, GL_RGB, GL_UNSIGNED_BYTE, 1);
+    for (int j = 0; j < t; j++)
+        for (int i = 0; i < w; i++)
+            for (int c = 0; c < 3; c++)
+                image->data(i, j)[c] = (unsigned char)(255.0f * sqrtf(std::min(1.0f, lux[j * w + i][c] / SDEffects::LampLux)) + 0.5f);
+    SDEffects::setLamps(image.get(), osg::Vec4(x0, y0, 1.0f / (w * cell), 1.0f / (t * cell)));
+    GfLogInfo("Track lamps: %d, light over %d x %d m\n", (int)lamps.size(), (int)(w * cell), (int)(t * cell));
+
+    // What is seen of the lamps themselves
+    enum { Size = 64 };
+    osg::ref_ptr<osg::Image> round = new osg::Image;
+
+    round->allocateImage(Size, Size, 1, GL_RGBA, GL_UNSIGNED_BYTE);
+    for (int j = 0; j < Size; j++)
+        for (int i = 0; i < Size; i++)
+        {
+            const float r = hypotf(i + 0.5f - Size / 2, j + 0.5f - Size / 2) / (Size / 2);
+            const float a = r < 0.16f ? 1.0f : 0.35f * powf(std::max(0.0f, 1.0f - r), 3.0f);
+            unsigned char *p = round->data(i, j);
+
+            p[0] = p[1] = p[2] = 255;
+            p[3] = (unsigned char)(255.0f * a);
+        }
+
+    osg::ref_ptr<osg::Billboard> board = new osg::Billboard;
+    osg::StateSet *state = board->getOrCreateStateSet();
+
+    board->setMode(osg::Billboard::POINT_ROT_EYE);
+    for (const Lamp &l : lamps)
+    {
+        osg::ref_ptr<osg::Geometry> quad = osg::createTexturedQuadGeometry(osg::Vec3(-3, 0, -3), osg::Vec3(6, 0, 0), osg::Vec3(0, 0, 6));
+        osg::ref_ptr<osg::Vec4Array> colour = new osg::Vec4Array(1);
+
+        (*colour)[0] = osg::Vec4(l.colour, 1.0f);
+        quad->setColorArray(colour.get(), osg::Array::BIND_OVERALL);
+        board->addDrawable(quad.get(), l.head);
+    }
+    state->setTextureAttributeAndModes(0, new osg::Texture2D(round.get()));
+    state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE));
+    state->setAttributeAndModes(new osg::Depth(osg::Depth::LEQUAL, 0.0, 1.0, false));
+    state->setMode(GL_LIGHTING, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
+    state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF);
+    state->setRenderBinDetails(12, "DepthSortedBin");
+    SDEffects::glow(state, 2.0f, true);
+    halos = new osg::Group;
+    halos->setDataVariance(osg::Object::DYNAMIC);
+    halos->addChild(board.get());
+    halos->setNodeMask(0);
+    group->addChild(halos.get());
 }
 
 SDTrackLights::SDTrackLights(void):
@@ -300,12 +451,22 @@ void SDTrackLights::build(const tTrack *track)
     for(int i = 0; i < track->graphic.nb_lights; ++i)
         internal->addLight( _osgtracklight, &track->graphic.lights[i] );
     internal->rankReds();
+    internal->addLamps(_osgtracklight.get(), track);
     this->track = track;
 }
 
 void SDTrackLights::update(const tSituation *s)
 {
-    if (internal) internal->update(s, track->local);
+    if (!internal)
+        return;
+    internal->update(s, track->local);
+
+    // On with the headlights
+    const float night = getRender() ? getRender()->getNight() : 0.0f;
+
+    SDEffects::updateNight(night);
+    if (internal->halos)
+        internal->halos->setNodeMask(night > 0.02f ? ~0u : 0u);
 }
 
 } // namespace osggraph

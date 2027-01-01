@@ -48,6 +48,13 @@ public:
     // Dry line: see tTrackLocalInfo
     static void updateDrying(const float *left, int w, int h, float x, float y, float cell, double now);
 
+    // Light of the fixed lamps on the ground, seen from above: square root of lux / LampLux, and its place as
+    // in updateDrying. Before lightScenery
+    static const float LampLux;
+    static void setLamps(osg::Image *image, const osg::Vec4 &place);
+    static osg::Vec3 lampsAt(float x, float y);
+    static void updateNight(float night);
+
     // For what is seen in water, or through it
     static void receiveLastImage(osg::StateSet *state);
 

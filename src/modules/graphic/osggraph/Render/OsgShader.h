@@ -40,6 +40,7 @@ private :
     osg::ref_ptr<osg::Uniform> ambientColor;
     osg::ref_ptr<osg::Uniform> dials;
     osg::ref_ptr<osg::Uniform> glint;
+    osg::ref_ptr<osg::Uniform> lampsOn, lamps;  // light of the lamps of the track
     osg::ref_ptr<osg::Uniform> shininess;
 
     osg::ref_ptr<osg::Uniform> reflectionMappingMethod;

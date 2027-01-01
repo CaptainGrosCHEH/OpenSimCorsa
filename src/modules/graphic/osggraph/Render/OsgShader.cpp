@@ -287,6 +287,12 @@ SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
     glint = new osg::Uniform("astre", 1.0f);
     glint->setDataVariance(osg::Object::DYNAMIC);
     stateset->addUniform(glint);
+    lampsOn = new osg::Uniform("matsAllumes", 0.0f);
+    lamps = new osg::Uniform("lueurMats", osg::Vec3());
+    lampsOn->setDataVariance(osg::Object::DYNAMIC);
+    lamps->setDataVariance(osg::Object::DYNAMIC);
+    stateset->addUniform(lampsOn);
+    stateset->addUniform(lamps);
 
     lightVector = stateset->getOrCreateUniform("lightvector",osg::Uniform::FLOAT_VEC3);
     lightPower = stateset->getOrCreateUniform("lightpower",osg::Uniform::FLOAT_VEC4);
@@ -332,6 +338,12 @@ void SDCarShader::update(const osg::Matrixf &view)
     // The moon is 400 000 times weaker than the sun: its light is exaggerated here, not its reflection
     glint->set(1.0f - 0.985f * std::max(night, ren->getNight()));
     ambientColor->set(scene_color);
+
+    const osg::Vec3 place = pSdCar->getPlace();
+    const osg::Vec3 lux = ren->getNight() > 0.02f ? SDEffects::lampsAt(place.x(), place.y()) : osg::Vec3();
+
+    lamps->set(lux);
+    lampsOn->set(lux.length2() > 0.0f ? ren->getNight() : 0.0f);
 }
 
 } // namespace osggraph

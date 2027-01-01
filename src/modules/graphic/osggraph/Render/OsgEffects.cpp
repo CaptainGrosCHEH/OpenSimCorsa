@@ -68,7 +68,7 @@ osg::ref_ptr<osg::Uniform> SDEffects::sky;
 
 // The last picture and its depth, half as wide, for what water reflects or bends. FinalImage puts them
 // in these units itself: OSG never uses them.
-enum { LastUnit = 10, LastDepthUnit = 11, DryingUnit = 7 };
+enum { LastUnit = 10, LastDepthUnit = 11, DryingUnit = 7, LampsUnit = 8 };
 static osg::ref_ptr<osg::Uniform> lastView, lastSize;
 static bool lastWanted = false;
 
@@ -76,6 +76,38 @@ static bool lastWanted = false;
 static osg::ref_ptr<osg::Texture2D> dryingTexture;
 static osg::ref_ptr<osg::Uniform> dryingPlace;
 static double dryingTime = -10.0;
+
+const float SDEffects::LampLux = 400.0f;
+static osg::ref_ptr<osg::Image> lampImage;
+static osg::Vec4 lampPlace;
+static osg::ref_ptr<osg::Uniform> lampsOn;
+
+void SDEffects::setLamps(osg::Image *image, const osg::Vec4 &place)
+{
+    lampImage = image;
+    lampPlace = place;
+}
+
+osg::Vec3 SDEffects::lampsAt(float x, float y)
+{
+    if (!lampImage)
+        return osg::Vec3();
+
+    const int i = (int)((x - lampPlace.x()) * lampPlace.z() * lampImage->s()), j = (int)((y - lampPlace.y()) * lampPlace.w() * lampImage->t());
+
+    if (i < 0 || j < 0 || i >= lampImage->s() || j >= lampImage->t())
+        return osg::Vec3();
+
+    const unsigned char *p = lampImage->data(i, j);
+
+    return osg::Vec3(p[0] * p[0], p[1] * p[1], p[2] * p[2]) * (LampLux / (255.0f * 255.0f));
+}
+
+void SDEffects::updateNight(float night)
+{
+    if (lampsOn)
+        lampsOn->set(lampImage ? night : 0.0f);
+}
 
 /* ---- Shaders ---- */
 
@@ -362,7 +394,7 @@ namespace {
 class Describe : public osg::NodeVisitor
 {
 public:
-    enum { Grain = 4, Relief = 5, Gloss = 6 };
+    enum { Grain = 4, Relief = 5, Gloss = 6, Pools = 9 };
 
     Describe() : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN)
     {
@@ -370,6 +402,7 @@ public:
         leaves = new osg::Uniform("feuillage", 1.0f);
         bumpy = new osg::Uniform("relief", 1.0f);
         shiny = new osg::Uniform("gloss", 1.0f);
+        pools = new osg::Uniform("cuvette", 1.0f);
         for (int i = 0; i < 8; i++)
             images[i] = new osg::Uniform("images", osg::Vec3(i & 1, (i >> 1) & 1, (i >> 2) & 1));
     }
@@ -453,6 +486,11 @@ private:
             set->setTextureAttribute(Gloss, t);
             set->addUniform(shiny.get());
         }
+        if (osg::Texture2D *t = find(image->getFileName(), "-flaques"))
+        {
+            set->setTextureAttribute(Pools, t);
+            set->addUniform(pools.get());
+        }
 
         // Same names as in TrackCover, which darkens the wet ground
         std::transform(name.begin(), name.end(), name.begin(), ::tolower);
@@ -461,7 +499,7 @@ private:
             set->addUniform(road.get());
     }
 
-    osg::ref_ptr<osg::Uniform> road, leaves, bumpy, shiny, images[8];
+    osg::ref_ptr<osg::Uniform> road, leaves, bumpy, shiny, pools, images[8];
     std::map<std::string, osg::ref_ptr<osg::Texture2D> > textures;
 };
 
@@ -514,6 +552,28 @@ void SDEffects::lightScenery(osg::Node *scenery)
     state->setTextureAttribute(DryingUnit, dryingTexture.get());
     state->addUniform(new osg::Uniform("sechage", (int)DryingUnit));
     state->addUniform(dryingPlace.get());
+
+    osg::ref_ptr<osg::Image> lit = lampImage;
+    if (!lit)
+    {
+        lit = new osg::Image;
+        lit->allocateImage(1, 1, 1, GL_RGB, GL_UNSIGNED_BYTE);
+        memset(lit->data(), 0, 3);
+    }
+    osg::Texture2D *lamps = new osg::Texture2D(lit.get());
+    lamps->setResizeNonPowerOfTwoHint(false);
+    lamps->setFilter(osg::Texture::MIN_FILTER, osg::Texture::LINEAR);
+    lamps->setFilter(osg::Texture::MAG_FILTER, osg::Texture::LINEAR);
+    lamps->setWrap(osg::Texture::WRAP_S, osg::Texture::CLAMP_TO_EDGE);
+    lamps->setWrap(osg::Texture::WRAP_T, osg::Texture::CLAMP_TO_EDGE);
+    state->setTextureAttribute(LampsUnit, lamps);
+    state->addUniform(new osg::Uniform("carteMats", (int)LampsUnit));
+    state->addUniform(new osg::Uniform("placeMats", lampPlace));
+    lampsOn = new osg::Uniform("matsAllumes", 0.0f);
+    lampsOn->setDataVariance(osg::Object::DYNAMIC);
+    state->addUniform(lampsOn.get());
+    state->addUniform(new osg::Uniform("flaquesmap", (int)Describe::Pools));
+    state->addUniform(new osg::Uniform("cuvette", 0.0f));
     receiveLastImage(state);
     state->setTextureAttribute(Describe::Grain, grainTexture());
     for (int i = 0; i < 3; i++)
