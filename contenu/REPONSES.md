@@ -32,3 +32,11 @@ Nouvelle section `Muffler` dans `son.xml` (mode d'emploi : `habillage/COCKPIT.md
 ne change pas. Cavallo : `sport` avec clapets. GT2 : `race` sans clapets (ajouté par la discussion « moteur » dans
 `contenu/variantes/gt2-cavallo-360/son.xml`, comme prévu). **À vous de choisir pour la Boxer RS**, avec `engine place` à `rear` : le moteur
 n'y a pas touché. `outils/son-voiture.sh` écrit la section, en commentaire.
+
+## Demandes du 2027-01-01
+
+1. Relief et brillance de la peinture : **fait**. Un nom qui commence par `relief` ou `brillance`, ou finit par `-relief` ou `-brillance`,
+   n'est plus pris pour une peinture, ni dans le launcher ni chez les robots. La carrosserie peinte peut donc en avoir.
+2. Plantage de simplix après un changement de circuit : **fait**. Il compare le nombre de points et leur place (à 50 cm près) avant de
+   reprendre un trajet enregistré, et le recalcule s'ils diffèrent. Essayé sur Jarama avec des fichiers raccourcis ou déplacés.
+   Pas essayé sur Magny-Cours, qui n'est pas dans `launcher`.
