@@ -151,3 +151,16 @@ L = z[0] + 1.2 * z[2] + roadLevel * s[4]; R = z[1] + 1.2 * z[2] + roadLevel * s[
 - Nouveau réglage `wall` (Hz) dans `Cabin` de `son.xml`, 400 par défaut. La Boxer l'a déjà, à 600 : GT3 RS peu isolée, **estimation**.
 - Volume d'ensemble : presque le même. Ne pas toucher aux adversaires entendus de l'intérieur, ni à la pluie.
 - Limite : pas de vrai enregistrement de cockpit pour comparer. La pente vient de la mesure, les 400 Hz sont une estimation.
+
+## 2027-01-01, 22 h : spéciale de rallye, route ouverte
+
+Essayée sur un petit tracé (`contenu/outils/circuit/essai_ouvert.py`) : ça marche, y compris avec la voiture du joueur et deux murs de bout. Demandes :
+
+1. **Le circuit fixe lui-même sa spéciale.** Aujourd'hui, le départ et la longueur se règlent en % dans le launcher : une mauvaise valeur met le départ ou l'arrivée dans la queue cachée, ou après le mur.
+   Proposé, à la racine du `.xml` du circuit : section `Rally Stage`, avec `start` et `finish` en mètres depuis le début du tracé, et `only` (`yes`). Si elle existe, le launcher prend ces valeurs
+   et cache les deux réglages.
+2. **Avec `only`, seulement le mode Rallye** : les autres modes sont grisés ou refusés, avec une phrase qui dit pourquoi.
+3. **Robots trop lents sur une route étroite.** Route de 5 m, Cavallo 360, 1,5 km : `simplix` et `axiom` 73 s, `dandroid` 67 s, mais `usr` 289 s et `shadow` 300 s, sans dégâts. À 7 m de large :
+   67 et 70 s. Jarama en terre : normaux. La cause semble être la largeur ; pas cherché dans leur code. Sinon, ne pas les proposer sur ces routes.
+
+Pour information, pas une demande : `opensimracing-trackgen -a` s'arrête sur une route ouverte (`easymesh.cpp:1831`, assertion de `insert_elem_in_group`). Le terrain sera fait par nos scripts.

@@ -30,6 +30,7 @@ organisé de la même façon.
 - `outils/magny-cours/` : fabrique le circuit de Nevers Magny-Cours à partir des relevés de l'IGN ; lire son `LISEZMOI.txt`.
   Changer les scripts, pas le `.xml` ni le `.acc` du circuit.
 - `outils/circuit/ign.py` : donne les adresses des photos, routes et altitudes de l'IGN. Marche partout en France.
+- `outils/circuit/essai_ouvert.py` : petite spéciale de terre, de A à B, pour essayer le jeu. Elle n'est pas livrée au joueur.
 - `outils/circuit/filmer.sh` : filme un essai, depuis la voiture ou du ciel, et en fait une planche d'images.
 - `outils/apercu.py <voiture> [peinture ...]` : dessine les images d'aperçu du launcher.
 
@@ -151,11 +152,21 @@ captures F2 et F3 de jour, de nuit (`time=5`) et sous la pluie (`rain=3`).
 4. `outils/circuit/filmer.sh` en vue F2 et F10 : sec, pluie, nuit, hiver. Comparer image par image avec la vidéo du vrai lieu.
 5. Essayer le zip depuis le dossier du joueur. Le volant, la fluidité et les vibrations ne se vérifient que chez Sébastien : le lui dire.
 
-**Pour une spéciale de rallye** : pas encore fait. Ce qui change par rapport à un circuit :
-- L'axe vient directement de la BD TOPO (route, largeur, altitude), à recaler sur la photo. La largeur varie sans cesse, et il y a des fossés, des talus et des arbres tout près.
-- Le jeu a un mode rallye, qui découpe une spéciale dans un circuit fermé (départ et longueur au choix). Une vraie spéciale va d'un point à un autre :
-  voir avec la discussion « moteur », **avant** de tracer, si une route ouverte est possible ou s'il faut la refermer loin de la vue.
-- Relever le LiDAR plus serré (10 à 20 m) : les bosses et les cassures de pente font tout le caractère d'une route.
+### Une spéciale de rallye
+
+Route **ouverte**, de A à B, essayée le 2027-01-01 avec `outils/circuit/essai_ouvert.py` : 2,5 km de terre, 5 m de large, la fin à 1,8 km du début. Le jeu l'accepte.
+
+- **Ordre du tracé** : mur de départ, attente (40 m + 12 m par voiture, 150 m conseillés), départ, spéciale, arrivée, 400 à 500 m pour s'arrêter, mur de fin.
+  Cacher les deux bouts par un virage et du décor.
+- **Mur en travers de la route** : le jeu n'arrête une voiture que sur les côtés. Après la route, le tracé continue donc en cachette : 30 m, un virage de 270 degrés, et il repasse en travers
+  avec une bordure de style `wall`, du côté d'où viennent les voitures. La même chose, à l'envers, avant l'attente. Ne pas dessiner cette queue : mettre à sa place des bottes, un talus ou un camion.
+  Essayé avec la voiture du joueur : arrêtée net à 88 km/h, et toujours bloquée après une minute plein gaz ; en marche arrière au départ, bloquée aussi.
+- **Départ et longueur** se règlent en % entiers du tracé entier, queues comprises, page Rallye du launcher. Choisir la longueur totale pour tomber juste, et l'écrire dans le `readme.txt`.
+- **Mode Rallye obligatoire** : dans un autre mode, les voitures partiraient de la ligne du circuit, au milieu de la queue cachée.
+- **Terrain** : `opensimracing-trackgen -a` plante sur une route ouverte. Il fabrique bien la route seule (sans `-a`) ; le terrain se fait par script, comme `outils/magny-cours/build.py`.
+- **Terre** : nommer la matière avec `dirt` (`gravel` et `sand` marchent aussi pour la route elle-même). Le moteur donne 0,80 d'adhérence et 0,030 de résistance à son propre sol « terre ».
+- **Robots** : sur 5 m de large, `simplix`, `axiom` et `dandroid` vont bien ; `usr` et `shadow` mettent quatre fois plus de temps. À partir de 7 m, tous vont bien.
+- **Axe, largeur, altitudes** : BD TOPO (chemins compris), recalée sur la photo, et LiDAR HD tous les 10 à 20 m. Les bosses et les cassures de pente font le caractère d'une route.
 
 ## Licences
 
