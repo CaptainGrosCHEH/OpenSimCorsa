@@ -48,3 +48,10 @@ Mode d'emploi : `habillage/COCKPIT.md`, « Peinture métallisée » et « Circui
 - Circuits : `-relief.png` et `-brillance.png` marchent aussi pour la piste et le décor. Le bitume est reconnu au nom de son image.
 - Voitures : `metallic paint` dit quelles peintures sont métallisées. Par défaut, aucune : à vous de les déclarer, Boxer RS comprise.
 - Essayé avec une copie de Magny-Cours (065c049), sans rien y changer : tout s'affiche bien.
+
+## Accords pour la voiture et le circuit (2027-01-01)
+
+Les noms sont **fixés**, vous pouvez préparer vos fichiers sans attendre le moteur : ce qu'il ne connaît pas encore est ignoré sans erreur.
+
+- **Voiture** : `habillage/COCKPIT.md`, « Feux », « Rétroviseurs », « Vue tableau de bord » et « Nuit, pluie ».
+- **Circuit** : `travaux/accords-circuit.md`. La section `Track Lights` de `jarama.xml` est vide : l'exemple complet est dans ce fichier.

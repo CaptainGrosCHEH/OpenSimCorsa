@@ -13,6 +13,8 @@
 Une seule discussion par liste à la fois. Rayer un point livré (`~~texte~~`), avec la date. Les discussions « voiture » et « circuit » lisent leur liste sur `launcher` et
 n'y poussent pas : elles notent ce qui est fait dans le message du commit, et leurs demandes dans `contenu/DEMANDES.md`.
 
+**Accords** (noms d'objets, sections, images) : `habillage/COCKPIT.md` pour la voiture, [`accords-circuit.md`](accords-circuit.md) pour le circuit.
+
 Le moteur a aussi deux restes : [`son-echappement.md`](son-echappement.md) (étapes 4 et 5) et [`lumiere.md`](lumiere.md). Ils passent après `moteur.md`.
 
 ## Avant de commencer

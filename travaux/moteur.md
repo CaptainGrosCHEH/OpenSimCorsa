@@ -76,8 +76,6 @@ Voir `contenu/DEMANDES.md` sur la branche `contenu`, « 2027-01-01 » : ouvertur
 
 ## Accords avec les deux autres discussions
 
-À fixer **en premier**, dans `habillage/COCKPIT.md` (voiture) et `contenu/README.md` ou `travaux/` (circuit), pour qu'elles puissent préparer leurs fichiers. Proposition :
-- **Rétroviseurs** : objets nommés `retro-centre`, `retro-gauche`, `retro-droit` dans le `.acc`, avec des coordonnées d'image de 0 à 1, à l'endroit vu du pilote.
-- **Feux** : section `Light` existante, avec de nouveaux `type` : `indicator left`, `indicator right`, `reverse`, `rain` ; facultatifs : `width`, `height`, `texture`.
-- **Vue tableau de bord** : section `Dashboard` avec `xpos`, `ypos`, `zpos` ; absente, la place du pilote.
-- **Circuit** : section `Track Lights` existante, rôles `GR_TRACKLIGHT_START_*` pour le portique et `GR_TRACKLIGHT_POST_*` pour les panneaux de drapeaux. Exemple : `jarama.xml`.
+**Fixés le 2027-01-01.** Les noms ne changeront plus :
+- voiture : `habillage/COCKPIT.md`, « Feux », « Rétroviseurs », « Vue tableau de bord », « Nuit, pluie » ;
+- circuit : [`accords-circuit.md`](accords-circuit.md), feux et panneaux, saisons, eau, départ.

@@ -88,6 +88,56 @@ La même règle vaut pour les images d'un circuit : à côté de `bitume.png`, p
 « Éclairage de la piste » dans le launcher. Le grain du bitume, le soleil rasant et la route mouillée viennent tout seuls, sur les
 parties **grises et à plat** des images dont le nom contient `asphalt`, `road`, `tarmac`, `bitume` ou `concrete-pit`.
 
+## Feux
+
+Section `Light` de `Graphic Objects` dans le fichier de la voiture, une sous-section numérotée par feu. **Accord du 2027-01-01** : ces noms ne
+changeront plus. Tout peut être écrit dès maintenant, un moteur plus ancien ignore ce qu'il ne connaît pas.
+
+| `type` | S'allume |
+| --- | --- |
+| `head1` | feux de croisement. **Éclaire la route** |
+| `head2` | feux de route. **Éclaire la route**, plus loin |
+| `rear` | position arrière, avec les phares |
+| `brake`, `brake2` | au freinage. `brake2` : troisième feu stop |
+| `reverse` | en marche arrière. Blanc |
+| `indicator left`, `indicator right` | clignotants et feux de détresse. Orange |
+| `rain` | feu de pluie arrière |
+| `drl` | feux de jour, toujours allumés moteur tournant |
+
+| Réglage | Sens |
+| --- | --- |
+| `xpos`, `ypos`, `zpos` | centre du feu en mètres : x vers l'avant, **y vers la gauche**, z vers le haut. À la surface du verre, ou 1 cm devant |
+| `size` | taille du halo, comme avant |
+| `width`, `height` | facultatifs, en mètres : la partie éclairée du verre, dessinée à plat sur la carrosserie. Sans eux, un rond de taille `size` |
+| `texture` | facultatif : image du dossier de la voiture, **blanche sur fond transparent**, à la forme du feu. Le moteur donne la couleur et l'intensité |
+| `yaw`, `pitch` | facultatifs, en degrés : où regarde le verre. 0 : droit devant (ou droit derrière si `xpos` est négatif). `yaw` positif vers la gauche de la voiture, `pitch` vers le haut |
+
+L'image est vue de l'extérieur, face au feu : pas de miroir à prévoir pour un feu de gauche, `width` négatif la retourne.
+
+## Rétroviseurs
+
+Trois objets séparés dans le `.acc` de la voiture (et dans celui de l'habitacle s'il y en a un), nommés exactement `retro-centre`, `retro-gauche`, `retro-droit`.
+Chacun n'est que la surface réfléchissante. Il manque un objet : ce rétroviseur n'affiche rien, sans erreur.
+
+- **Coordonnées d'image de 0 à 1**, comme le pilote voit le miroir depuis son siège : u = 0 à gauche, u = 1 à droite, v = 0 en bas, v = 1 en haut. Le moteur fait
+  l'inversion du miroir : ne pas la prévoir. L'image donnée dans le `.acc` est remplacée.
+- Faces visibles depuis le siège du pilote, 1 mm devant la coque du rétroviseur.
+- Facultatif, section `Mirrors` de `Graphic Objects`, puis `centre`, `left`, `right` : `yaw` et `pitch` en degrés (0 : droit derrière, `yaw` positif vers la gauche), et `fov`, largeur vue
+  en degrés. Sans elle : 24 degrés au centre, 20 degrés vers l'extérieur sur les côtés.
+
+## Vue tableau de bord
+
+Section `Dashboard` du fichier de la voiture, à côté de `Driver` et `Bonnet` : `xpos`, `ypos`, `zpos`, place de l'œil en mètres, mêmes axes. Facultatifs : `pitch` (degrés, négatif vers
+le bas) et `fov` (degrés, hauteur de l'image). Absente : la place du pilote. Le volant, les mains et le pilote ne sont pas dessinés : tout ce qu'ils cachaient doit être fini.
+
+## Nuit, pluie
+
+- **Cadrans rétroéclairés** : à côté de `cadran.png`, poser `cadran-nuit.png`, aux mêmes coordonnées : ce qui s'éclaire avec les feux, en couleur sur fond **noir**. Ajouté à l'image de
+  base, sans dépendre du soleil. Vaut pour toute image de l'habitacle. Sans elle, rien ne s'éclaire.
+- **Pare-brise** : objet séparé nommé `pare-brise`, coordonnées d'image de 0 à 1 (u vers la droite, v vers le haut, vu du pilote). C'est là que se posent les gouttes.
+- **Essuie-glaces** : section `Wipers` de `Graphic Objects`, une sous-section numérotée par balai : `model` (un `.acc` en mètres, origine sur l'axe, balai au repos), `xpos`, `ypos`, `zpos` (l'axe),
+  `xaxis`, `yaxis`, `zaxis` (direction de l'axe, vers l'extérieur de la vitre) et `angle` (balayage en degrés, signe compris).
+
 ## Physique, si la vraie voiture l'a
 
 - Appui : `shifting aero coordinate` (avec ou sans s) est maintenant lu : les positions des ailerons partent du milieu de la
