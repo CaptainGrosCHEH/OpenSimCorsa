@@ -165,7 +165,9 @@
 		<attstr name="kind" in="street,sport,race" val="race"/>
 	</section>
 
-	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md). -->
+	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md).
+	     Sans clapets, comme la 360 Challenge dont derivent les 360 de course (N-GT, GT). Elles ont roule avec des
+	     tubes droits ou de petits silencieux en ligne (ferrarichat.com, "360 GT LM #2014 Michelotto") : d'ou "race". -->
 	<section name="Muffler">
 		<attstr name="kind" in="street,sport,race,none" val="race"/>
 		<attstr name="valves" in="yes,no" val="no"/>

@@ -49,6 +49,7 @@
 #include "OsgSky.h"
 #include "OsgShader.h"
 #include "OsgReflectionMapping.h"
+#include "OsgEffects.h"
 #include "OsgNodeMask.h"
 #include <car.h>
 #include <raceman.h>
@@ -1177,7 +1178,17 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
     this->carTransform->setMatrix(mat);
     this->lights_branch->setMatrix(mat);
 
-    if(_carShader > 3)
+    if (_carShader > 1 && SDEffects::reflectionSize > 256)
+    {
+        // One sharp picture of the surroundings, from the car that is followed, for all of them:
+        // each car had its own, drawn for nothing as only this one was at the right place.
+        this->reflectionMapping->show(car == CurCar);
+        if (car == CurCar)
+            this->reflectionMapping->update();
+        if (SDCar *followed = getCars()->getCar(CurCar))
+            this->setReflectionMap(followed->getReflectionMap()->getReflectionMap());
+    }
+    else if(_carShader > 3)
     {
         this->reflectionMapping->update();
         this->setReflectionMap(this->reflectionMapping->getReflectionMap());

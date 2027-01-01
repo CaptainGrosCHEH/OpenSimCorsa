@@ -23,6 +23,7 @@
 #include "OsgLoader.h"
 #include "OsgLightTransform.h"
 #include "OsgNodeMask.h"
+#include "OsgEffects.h"
 #include "OsgCarLight.h"
 #include "OsgCar.h"
 
@@ -179,6 +180,8 @@ void SDCarLights::loadStates()
         state_set->setTextureAttributeAndModes(0, new osg::TexEnv(osg::TexEnv::MODULATE), osg::StateAttribute::ON);
         state_set->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false), osg::StateAttribute::ON);
         state_set->setRenderingHint(osg::StateSet::TRANSPARENT_BIN);
+
+        SDEffects::glow(state_set.get(), 1.8f, true);
 
         state_sets[i] = state_set;
     }

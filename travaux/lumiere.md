@@ -1,36 +1,22 @@
-# Lumière : piste, ombres et image finale
+# Lumière : ce qui reste à faire
 
-Demande de Sébastien : « comment augmenter la qualité graphique du jeu ? ». Le plus vieux dans l'image est l'éclairage du décor.
-Étapes 1 à 3 ensemble ou l'une après l'autre ; 4 et 5 ensuite.
+**Étapes 1 à 4 livrées le 2027-01-01** : image finale, éclairage de la piste, ombres, reflets et vernis. Tout part de
+`src/modules/graphic/osggraph/Render/OsgEffects.cpp` (réglages, essai des shaders, décor, image finale) ; shaders dans `habillage/data/data/shaders/` :
+`decor.*`, `ombres.glsl` (inséré à la place de `//@ombres`), `car.frag`, `eclat.frag` (ce qui éclaire), `image-*.frag`.
 
-Il manque deux informations, à lui demander dès le début du son : sa **carte graphique** et ses images par seconde actuelles, en
-2560x1440. Sans réponse, continuer quand même, avec des réglages prudents.
+À savoir :
+- L'image finale remplace le « framebuffer par défaut » du contexte OpenSceneGraph entre le début de la scène et le début du HUD. Le rétroviseur et
+  les reflets n'ont donc rien de spécial. Ne pas y appeler `dirtyAllModes()` ni `glPopClientAttrib()` : le HUD disparaissait.
+- La verticale vient de la lumière 0 de `SDRender`, car les modèles n'ont pas tous les mêmes axes.
+- Réalisme : réflexion de l'eau et du vernis par la loi de Fresnel (indices 1,33 et 1,5). Estimations, sans mesure : force du grain, brillance du bitume sec,
+  profondeur des ombres, halo.
 
-## Ce qui existe
-
-- OpenSceneGraph, OpenGL de l'époque GLSL 1.10. `Render/OsgRender.cpp` : scène, soleil (`GL_LIGHT1`), brouillard, ciel, ombres (`osgShadow`,
-  le launcher propose `LSPM`). `Scenery/` : décor. `Viewer/` : vues, HUD dessiné après (`POST_RENDER`). `OsgMain.cpp` : ordre de l'image.
-- **Piste, décor, roues, volant et pilote : éclairage fixe d'OpenGL**, sans shader. Carrosserie et habitacle : `car.vert` et
-  `car.frag`, choisis dans `Render/OsgShader.cpp`. Matières avec relief ou brillance : `habillage/data/data/shaders/car-matiere.frag`.
-- Les shaders des voitures **ne lisent pas l'ombre** (le code est en commentaire) : une voiture à l'ombre reste éclairée.
-- Reflets : `Render/OsgReflectionMapping.cpp`, cube de 256 pixels.
-- Aucun traitement après le rendu : pas de correction des hautes lumières, ni de halo.
-- Réglages : `src/launcher/settings.cpp`, `pageDisplay()`. Anticrénelage demandé à la fenêtre (`guiscreen.cpp`).
-
-## À faire
-
-1. **Image finale.** Dessiner la scène dans une image à grande dynamique, puis corriger : hautes lumières, couleurs, léger
-   halo autour du soleil, des phares et des flammes. HUD et instruments dessinés après, sans correction. **Piège** : l'anticrénelage
-   de la fenêtre ne s'applique plus à une image intermédiaire ; il faut une image multi-échantillons (`osg::Camera::attach` avec
-   `samples`), sinon tout devient crénelé. Vérifier aussi les rétroviseurs, l'écran partagé et les captures d'écran.
-2. **Éclairage de la piste.** Un shader pour la piste et le décor : lumière par pixel, grain du bitume de près, reflet du
-   soleil à contre-jour, route mouillée (le jeu connaît l'eau par segment, et la météo change en course). Doit respecter : matériaux
-   et transparence (arbres, grillages), plusieurs images par surface dans les `.acc`, brouillard, nuit. Le relief par l'image peut suivre la même règle que
-   pour les voitures : `bitume-relief.png`, `bitume-brillance.png` à côté de `bitume.png`. Sans tangentes : voir `bumped()` dans `car-matiere.frag`.
-3. **Ombres.** Les voitures reçoivent l'ombre du décor ; ombres plus douces, plus fines près de la caméra ; noir léger sous les voitures et
-   dans les creux. Les techniques `osgShadow` imposent leurs propres shaders : vérifier ce qu'elles font du nôtre avant de choisir.
-4. **Reflets** des voitures plus nets (512 ou 1024 selon la qualité) et peinture métallisée.
-5. **Herbe et arbres en volume** au bord de la piste. Le plus lourd pour le PC.
+Reste :
+1. **Comparer à de vraies images** embarquées, à la même heure et par le même temps, et corriger les estimations ci-dessus.
+2. **Ciel à l'aube et au crépuscule** : nuages jaunes ou orange uniformes, peu réalistes (c'était déjà le cas avant). Scène trop sombre à ces heures, et de nuit les
+   phares n'éclairent pas la piste.
+3. **Images par seconde sur le PC de Sébastien** : inconnues, comme sa carte graphique. Ici, sans carte graphique : 6,0 images par seconde tout coupé, 4,9 tout allumé.
+4. **Herbe et arbres en volume** au bord de la piste. Le plus lourd pour le PC.
 
 Plus tard, pour la discussion « contenu » : refaire le bitume, l'herbe, les vibreurs et les murs, circuit par circuit (presque toutes les images
 font 1024 pixels ou moins). Un fichier de même nom dans `contenu/` remplace l'original.

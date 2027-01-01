@@ -26,6 +26,7 @@ SET(OSGGRAPH_HEADERS Utils/OsgVectorArrayAdapter.h
                      Render/OsgRender.h
                      Render/OsgReflectionMapping.h
                      Render/OsgShader.h
+                     Render/OsgEffects.h
                      Render/OsgParticles.h
 
                      Viewer/OsgView.h
@@ -70,6 +71,7 @@ SET(OSGGRAPH_SOURCES Utils/OsgLightTransform.cpp
                      Render/OsgRender.cpp
                      Render/OsgReflectionMapping.cpp
                      Render/OsgShader.cpp
+                     Render/OsgEffects.cpp
                      Render/OsgParticles.cpp
 
                      Viewer/OsgView.cpp

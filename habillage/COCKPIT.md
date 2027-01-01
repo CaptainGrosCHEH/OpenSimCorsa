@@ -79,6 +79,15 @@ déclare rien.
   l'habitacle, pas pour le volant, le pilote ni les roues. Il faut « Qualité des effets » au-dessus du minimum dans le launcher.
   Des images de 1024 ou 2048 suffisent.
 
+- **Peinture métallisée** : `metallic paint`, dans `Graphic Objects`. `yes` pour toutes les peintures, ou leurs noms séparés par `;`
+  (`gris;bleu`, et `standard` pour celle qui n'a pas de nom). Sans lui, la peinture est unie, sous un vernis.
+
+## Circuits : relief et brillance
+
+La même règle vaut pour les images d'un circuit : à côté de `bitume.png`, poser `bitume-relief.png` et/ou `bitume-brillance.png`. Il faut
+« Éclairage de la piste » dans le launcher. Le grain du bitume, le soleil rasant et la route mouillée viennent tout seuls, sur les
+parties **grises et à plat** des images dont le nom contient `asphalt`, `road`, `tarmac`, `bitume` ou `concrete-pit`.
+
 ## Physique, si la vraie voiture l'a
 
 - Appui : `shifting aero coordinate` (avec ou sans s) est maintenant lu : les positions des ailerons partent du milieu de la

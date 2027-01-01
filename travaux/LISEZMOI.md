@@ -5,12 +5,12 @@
 | Travail | Fichier | Dossier de code |
 | --- | --- | --- |
 | Son : étapes 4 et 5 (1 à 3 livrées) | [`son-echappement.md`](son-echappement.md) | `src/modules/sound/snddefault/` |
-| Lumière de la piste et image | [`lumiere.md`](lumiere.md) | `src/modules/graphic/osggraph/` |
+| Lumière : la suite (1 à 4 livrées) | [`lumiere.md`](lumiere.md) | `src/modules/graphic/osggraph/` |
 
 **Ordre voulu par Sébastien : une seule discussion fait le son (étapes 1 à 3), puis enchaîne directement sur la lumière (étapes 1 à 3),
 sans attendre son accord entre les deux.** Lui envoyer un zip quand le son est fini, continuer, puis un second zip à la fin.
 
-Son, étapes 1 à 3 : livrées. Les deux touchent des dossiers différents : deux discussions peuvent les faire en même temps, chacune sur
+Son, étapes 1 à 3, et lumière, étapes 1 à 4 : livrées. Les deux touchent des dossiers différents : deux discussions peuvent les faire en même temps, chacune sur
 une branche à elle (`son` et `lumiere`, parties de `launcher`), fusionnée dans `launcher` quand c'est fini. Les seuls fichiers
 communs sont `src/launcher/settings.cpp`, `ci/LISEZMOI.txt` et `habillage/COCKPIT.md`. Une seule à la fois : rester sur `launcher`.
 
