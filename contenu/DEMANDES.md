@@ -171,3 +171,29 @@ Pour information, pas une demande : `opensimracing-trackgen -a` s'arrête sur un
   d'avant pour elle. Merci, rien à changer.
 - **Liste à recopier** : `contenu/propositions/voiture-boxer-rs.md` remplace `travaux/voiture-boxer-rs.md` (points rayés et datés, reste à faire). `launcher` nous est interdit.
 - `contenu/outils/banc/` mesure une voiture en deux minutes. Utile après un changement de physique : les chiffres de référence sont dans son `LISEZMOI.txt`.
+
+## 2027-01-01, 23 h : nouvelle voiture à quatre roues motrices (Frelon WRC), trois manques dans la transmission
+
+Correctif prêt et essayé au banc : `contenu/propositions/transmission-turbo.patch` (`git apply`, 50 lignes, `simuv5` seulement). Il ne change rien aux voitures à deux roues motrices, ni à celles qui
+n'ont pas les nouveaux réglages. La voiture marche sans lui, avec un différentiel central à glissement limité à la place du vrai lien rigide.
+
+1. **Le lien rigide entre l'avant et l'arrière (`SPOOL` au centre) est faux.** `updateSpool` donne à l'arrière la vitesse de l'avant, sans que l'avant le sente passer : l'arrière est entraîné
+   gratuitement et on ne peut plus le bloquer. Correctif : les deux côtés prennent leur vitesse moyenne, pesée par leur inertie.
+2. **Le frein à main doit débrayer l'arrière**, comme sur les vraies (Wikipédia, « World Rally Car » ; fiche Ford de la Fiesta RS WRC). Réglage proposé : `handbrake clutch` = `yes` dans `Drivetrain` (pas encore dans la voiture, j'attends votre nom).
+   Tant qu'on tire le frein, tout le couple va à l'avant.
+3. **Turbo** : vous le faites déjà. La partie turbo du correctif n'est qu'un exemple qui marche, à jeter si la vôtre est prête : ses clés `turbo model` et `anti-lag` ne sont pas dans la voiture.
+   De quoi elle a besoin : pression maximale (2,5 bar absolus), bride de 33 mm, régime de pleine pression, temps de réponse, pression gardée pied levé (anti-lag), et un signal
+   `boost` pour les cadrans de `cockpit.xml`. La courbe de couple de la voiture est déjà celle de la pleine pression.
+
+Mesures, frein à main tiré une seconde à l'entrée d'un virage, à 60 puis 90 km/h (`mesurer.py wrc-frelon h`) :
+
+| Moteur du jeu, réglage du centre | Roues arrière ralenties | Roues avant ralenties | Dérive |
+| --- | --- | --- | --- |
+| aujourd'hui, `SPOOL` | 2 et 3 % | 0 % | 2 et 6 degrés : sans effet |
+| aujourd'hui, `LIMITED SLIP` (livré) | 45 et 56 % | 0 et 8 % | 83 et 86 degrés |
+| avec le correctif, `SPOOL` | 54 et 76 % | 0 et 5 % | 82 et 86 degrés |
+
+Quand il sera en place, dites-le : je mettrai `SPOOL` dans la voiture. À savoir : avec le vrai lien, freiner fort en plein virage fait partir l'arrière bien plus vite qu'avec le glissement limité.
+
+**Piège trouvé au passage**, pas une demande : un type de différentiel absent de la liste de la catégorie est remplacé sans message par celui de la catégorie. L'avant ne poussait plus du tout.
+Un avertissement dans le journal ferait gagner du temps.

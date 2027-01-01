@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Instruments de la Frelon WRC. Explications : habillage/COCKPIT.md. Fabrique par contenu/outils/frelon/fin_hab_wrc.py -->
+<!DOCTYPE params SYSTEM "../../../params.dtd">
+<params name="Cockpit" type="template">
+	<section name="Cockpit Displays">
+		<!-- Rapport engage, sur la planche -->
+		<section name="1">
+			<attstr name="type" val="gear"/>
+			<attnum name="width" val="0.03"/>
+			<attnum name="height" val="0.03"/>
+			<attstr name="color" val="#ffb020"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.36"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Diodes de changement de rapport -->
+		<section name="2">
+			<attstr name="type" val="shift lights"/>
+			<attnum name="width" val="0.128"/>
+			<attnum name="height" val="0.007"/>
+			<attnum name="count" val="10"/>
+			<attnum name="xpos" val="0.45152"/>
+			<attnum name="ypos" val="0.36"/>
+			<attnum name="zpos" val="0.85873"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Voyant : frein a main -->
+		<section name="3">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="handbrake"/>
+			<attnum name="width" val="0.0125"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.42"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Voyant : moteur -->
+		<section name="4">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="engine"/>
+			<attnum name="width" val="0.0125"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.403"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Voyant : huile -->
+		<section name="5">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="oil temperature"/>
+			<attnum name="width" val="0.0125"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.386"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Voyant : eau -->
+		<section name="6">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="water temperature"/>
+			<attnum name="width" val="0.0125"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.334"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Voyant : essence -->
+		<section name="7">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="fuel"/>
+			<attnum name="width" val="0.0125"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.317"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Voyant : feux -->
+		<section name="8">
+			<attstr name="type" val="lamp"/>
+			<attstr name="signal" val="lights"/>
+			<attnum name="width" val="0.0125"/>
+			<attnum name="xpos" val="0.4486"/>
+			<attnum name="ypos" val="0.3"/>
+			<attnum name="zpos" val="0.83793"/>
+			<attnum name="angle" val="8"/>
+		</section>
+		<!-- Regime -->
+		<section name="9">
+			<attstr name="type" val="bar"/>
+			<attstr name="signal" val="rpm"/>
+			<attnum name="min" val="0"/>
+			<attnum name="max" val="8500"/>
+			<attnum name="warning" val="7300"/>
+			<attnum name="width" val="0.1735"/>
+			<attnum name="height" val="0.0095"/>
+			<attnum name="xpos" val="0.33708"/>
+			<attnum name="ypos" val="0.3555"/>
+			<attnum name="zpos" val="0.75597"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Vitesse -->
+		<section name="10">
+			<attstr name="type" val="speed"/>
+			<attnum name="width" val="0.062"/>
+			<attnum name="height" val="0.036"/>
+			<attstr name="color" val="#f4f6f8"/>
+			<attnum name="xpos" val="0.32486"/>
+			<attnum name="ypos" val="0.416"/>
+			<attnum name="zpos" val="0.70697"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Eau -->
+		<section name="11">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="water temperature"/>
+			<attnum name="width" val="0.048"/>
+			<attnum name="height" val="0.01"/>
+			<attstr name="color" val="#f4f6f8"/>
+			<attnum name="xpos" val="0.32898"/>
+			<attnum name="ypos" val="0.354"/>
+			<attnum name="zpos" val="0.72347"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Huile -->
+		<section name="12">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="oil temperature"/>
+			<attnum name="width" val="0.048"/>
+			<attnum name="height" val="0.01"/>
+			<attstr name="color" val="#f4f6f8"/>
+			<attnum name="xpos" val="0.32378"/>
+			<attnum name="ypos" val="0.354"/>
+			<attnum name="zpos" val="0.70261"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Essence -->
+		<section name="13">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="fuel"/>
+			<attnum name="width" val="0.048"/>
+			<attnum name="height" val="0.01"/>
+			<attstr name="color" val="#f4f6f8"/>
+			<attnum name="xpos" val="0.31845"/>
+			<attnum name="ypos" val="0.354"/>
+			<attnum name="zpos" val="0.68126"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Temps -->
+		<section name="14">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="lap time"/>
+			<attnum name="width" val="0.048"/>
+			<attnum name="height" val="0.01"/>
+			<attstr name="color" val="#ffb020"/>
+			<attnum name="xpos" val="0.32898"/>
+			<attnum name="ypos" val="0.297"/>
+			<attnum name="zpos" val="0.72347"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Meilleur tour -->
+		<section name="15">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="best lap"/>
+			<attnum name="width" val="0.048"/>
+			<attnum name="height" val="0.01"/>
+			<attstr name="color" val="#f4f6f8"/>
+			<attnum name="xpos" val="0.32378"/>
+			<attnum name="ypos" val="0.297"/>
+			<attnum name="zpos" val="0.70261"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Tour -->
+		<section name="16">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="lap"/>
+			<attnum name="width" val="0.048"/>
+			<attnum name="height" val="0.01"/>
+			<attstr name="color" val="#f4f6f8"/>
+			<attnum name="xpos" val="0.31845"/>
+			<attnum name="ypos" val="0.297"/>
+			<attnum name="zpos" val="0.68126"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Copilote : temps -->
+		<section name="17">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="lap time"/>
+			<attnum name="width" val="0.066"/>
+			<attnum name="height" val="0.014"/>
+			<attstr name="color" val="#ffb020"/>
+			<attnum name="xpos" val="0.41796"/>
+			<attnum name="ypos" val="-0.32"/>
+			<attnum name="zpos" val="0.7553"/>
+			<attnum name="angle" val="12"/>
+		</section>
+		<!-- Copilote : dernier tour -->
+		<section name="18">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="last lap"/>
+			<attnum name="width" val="0.066"/>
+			<attnum name="height" val="0.014"/>
+			<attstr name="color" val="#ffb020"/>
+			<attnum name="xpos" val="0.41796"/>
+			<attnum name="ypos" val="-0.4"/>
+			<attnum name="zpos" val="0.7553"/>
+			<attnum name="angle" val="12"/>
+		</section>
+		<!-- Copilote : tour -->
+		<section name="19">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="lap"/>
+			<attnum name="width" val="0.066"/>
+			<attnum name="height" val="0.014"/>
+			<attstr name="color" val="#ffb020"/>
+			<attnum name="xpos" val="0.41027"/>
+			<attnum name="ypos" val="-0.32"/>
+			<attnum name="zpos" val="0.71911"/>
+			<attnum name="angle" val="12"/>
+		</section>
+		<!-- Copilote : vitesse -->
+		<section name="20">
+			<attstr name="type" val="text"/>
+			<attstr name="signal" val="speed"/>
+			<attnum name="width" val="0.066"/>
+			<attnum name="height" val="0.014"/>
+			<attstr name="color" val="#ffb020"/>
+			<attnum name="xpos" val="0.41027"/>
+			<attnum name="ypos" val="-0.4"/>
+			<attnum name="zpos" val="0.71911"/>
+			<attnum name="angle" val="12"/>
+		</section>
+	</section>
+</params>

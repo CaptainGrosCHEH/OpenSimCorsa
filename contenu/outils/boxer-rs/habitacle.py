@@ -158,8 +158,9 @@ def matiere(k):
         mx=nt.nodes.new('ShaderNodeVectorMath'); mx.operation='MULTIPLY'; nt.links.new(t.outputs[0],mx.inputs[0]); c=c or (.17,.172,.185); mx.inputs[1].default_value=tuple(2*q for q in c); nt.links.new(mx.outputs[0],b.inputs['Base Color'])
     else: b.inputs['Base Color'].default_value=(*c,1)
     return m
-if __name__=='__main__':
-    reset(); s=bpy.context.scene; G=formes(); obs=[]
+def monter(G):
+    """deplie toutes les matieres dans une seule image et prepare la lumiere ; ecrit habitacle.blend"""
+    s=bpy.context.scene; obs=[]
     for k,m in G.items():
         o=K.poser('h_'+k,m,matiere(k),.62); obs.append(o)
     print('habitacle',{k:len(m[1]) for k,m in G.items()},sum(len(m[1]) for m in G.values()))
@@ -181,3 +182,4 @@ if __name__=='__main__':
     if '-v' in sys.argv:
         s.render.engine='CYCLES'
         shot('h1.png',B((-.02,.90,DZ)),B((1.,.62,DZ+.12)),lens=20,size=(1200,700),spp=48); shot('h2.png',B((-.25,1.0,.25)),B((.6,.55,-.10)),lens=22,size=(1200,700),spp=48)
+if __name__=='__main__': reset(); monter(formes())

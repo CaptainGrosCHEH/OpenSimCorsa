@@ -2,7 +2,7 @@
 """Mesure une voiture sur la piste d'essai, comme un magazine : a comparer aux chiffres de la vraie.
 
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
-  mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage). Par defaut : afls
+  mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
 Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc.
 """
@@ -53,6 +53,7 @@ if 'f' in quoi:
 if 'l' in quoi:
     for v in (83, 150, 230):
         t = essai('l', v, .08); z = t[0]; r = [q for q in t if q['phase'] == 2]
+        if len(r) < 26: print('virage a %d km/h : vitesse non atteinte' % v); continue
         m, k = max((abs(statistics.mean(q['gy'] for q in r[i:i + 25])), i + 12) for i in range(len(r) - 25)); q = r[k]
         print('virage a %.0f km/h : %.2f g, derive %.1f degres, %s' % (q['v'], m, abs(math.degrees(q['beta'])), appui(q, z)))
 if 's' in quoi:
@@ -61,3 +62,7 @@ if 's' in quoi:
         for f in (.0001, .3, .6):
             r = [q for q in essai('s', v, b, f) if q['phase'] == 2]; o.append('%.0f' % max(abs(math.degrees(q['beta'])) for q in r if q['t'] - r[0]['t'] > 1.5))
         print('frein en virage a %d km/h : derive maximale %s degres (frein 0, 30, 60 %%) ; plus de 15 : tete-a-queue probable' % (v, ' / '.join(o)))
+if 'h' in quoi:
+    for v in (60, 90):
+        r = [q for q in essai('h', v, .25) if q['phase'] == 2]; t0 = r[0]['t']; a = [q for q in r if .9 < q['t'] - t0 < 1.8]
+        print('frein a main a %d km/h : roues arriere ralenties de %.0f %%, roues avant de %.0f %%, lacet %.0f degres/s, derive %.0f degres' % (v, 100 * max(q['s2'] for q in a), 100 * max(q['s0'] for q in a), max(abs(math.degrees(q['yaw'])) for q in r), max(abs(math.degrees(q['beta'])) for q in r)))

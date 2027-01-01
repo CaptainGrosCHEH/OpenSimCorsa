@@ -57,17 +57,18 @@ def image_piste(path,Re,Ri):
             f=(k+.5)/6; a=2*math.pi*(g+f*.62)/12; 
             for d in(0,.262): q=a+d*1.0; rr=Ri+W*(.10+.80*f); dd=np.hypot(x-rr*math.cos(q),y-rr*math.sin(q)); base=np.where(dd<.0039,base*1.16,base); base=np.where(dd<.0032,62+44*np.clip(((y-rr*math.sin(q))/.0032+1)/2,0,1),base)
     return np.clip(np.dstack([base,base*.985,base*.97]),0,255)
-if __name__=='__main__':
+def fabriquer(AV_=(.204,.136),AR_=(.190,.128),pieces=None,rouge=(.46,.008,.006)):
+    """AV_, AR_ : rayons du disque et de son bord interieur ; pieces : (nom, formes)"""
     reset(); s=bpy.context.scene; s.render.engine='CYCLES'; w=bpy.data.worlds.new('w'); s.world=w; w.light_settings.distance=.06
-    COL=dict(piste=(.5,.5,.5),tranche=(.090,.087,.084),creux=(.006,.006,.006),bol=(.150,.150,.154),pion=(.38,.37,.35),etrier=(.46,.008,.006),plaquette=(.03,.028,.026),vis=(.30,.30,.31))
+    COL=dict(piste=(.5,.5,.5),tranche=(.090,.087,.084),creux=(.006,.006,.006),bol=(.150,.150,.154),pion=(.38,.37,.35),etrier=rouge,plaquette=(.03,.028,.026),vis=(.30,.30,.31))
     im=np.zeros((2048,2048,3),'uint8'); PI={}
-    for i,(Re,Ri) in enumerate(((.204,.136),(.190,.128))): im[:1024,i*1024:(i+1)*1024]=image_piste('',Re,Ri); PI[Re]=i
+    for i,(Re,Ri) in enumerate((AV_,AR_)): im[:1024,i*1024:(i+1)*1024]=image_piste('',Re,Ri); PI[Re]=i
     obs=[]; fich={}
-    for nom,G in(('disque-av',disque(.204,.136,.016)),('disque-ar',disque(.190,.128,.030,.030)),('etrier-av',etrier(.204,.016,math.radians(72),-1,3)),('etrier-ar',etrier(.190,.030,math.radians(58),1,2,.0158))):
+    for nom,G in pieces or (('disque-av',disque(.204,.136,.016)),('disque-ar',disque(.190,.128,.030,.030)),('etrier-av',etrier(.204,.016,math.radians(72),-1,3)),('etrier-ar',etrier(.190,.030,math.radians(58),1,2,.0158))):
         for k,m in G.items():
             o=K.poser(nom+'_'+k,m,mat('f_'+k,COL[k],.5),.6); o.data.uv_layers.new(name='uv'); fich.setdefault(nom,[]).append((k,o))
             if k=='piste':
-                Re=.204 if nom.endswith('av') else .190; uv=o.data.uv_layers.active.data
+                Re=(AV_ if nom.endswith('av') else AR_)[0]; uv=o.data.uv_layers.active.data
                 for l in o.data.loops: v=o.data.vertices[l.vertex_index].co; uv[l.index].uv=((PI[Re]+.5+v.x/(2*Re*1.01))*.5,.5+(.5-v.z/(2*Re*1.01))*.5)
     # le reste : depliage commun dans la moitie basse, ombres et couleur
     reste=[o for l in fich.values() for k,o in l if k!='piste']; 
@@ -102,3 +103,4 @@ if __name__=='__main__':
                 o.data.materials[0]=m
         import roue; al=mat('al',(.06,.06,.065),.35,.6); shot('fr1.png',(.25,.85,.22),(0,0,0),lens=60,size=(900,800),spp=48)
         J,Br=roue.jante(); [K.poser('r',(m[0]*[1,1,.917],m[1]),al,.7) for m in(J,Br,roue.ecrou())]; K.poser('p',(lambda m:(m[0]*[1,1,.917],m[1]))(roue.pneu()),mat('pn',(.02,.02,.02),.8),.7); shot('fr2.png',(.25,1.1,.15),(0,0,0),lens=50,size=(900,800),spp=48)
+if __name__=='__main__': fabriquer()

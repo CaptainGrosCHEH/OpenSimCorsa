@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Fabrique la fiche de la Frelon WRC (voiture imaginaire, reglement WRC de 2011, reglage asphalte) et sa categorie.
+Usage, depuis la racine du depot : python3 contenu/outils/wrc.py      Changer ce script, pas les .xml.
+
+MESURE ou PUBLIE
+  juwra.com, motorsport.nextgen-auto.com (dossier de presse 2010) : 1598 cm3, 82 x 75,5 mm, 300 ch a 6000 tr/min, 350 Nm a 3250, 3948 x 1820 mm, empattement 2461, voies 1618,
+    boite sequentielle 6 rapports, differentiels mecaniques avant et arriere, disques 355 (asphalte) et 300 mm, jantes 8x18, reservoir 75 l, frein a main hydraulique.
+  FIA, annexe J, article 255A (2012) : bride 33 mm, 2,5 bar absolus, 8500 tr/min au plus, 1200 kg, 1350 kg avec l'equipage (1360 des 2013), roue complete 650 mm au plus,
+    ni ABS ni antipatinage, differentiels a glissement limite mecaniques.
+  Volkswagen, dossier de presse de la Polo R WRC (meme reglement) : 0 a 100 en 3,9 s environ, 200 km/h environ selon les rapports.
+ESTIME : rapports de boite, courbe entre les deux points publies, appui, repartition du poids, centre de gravite, suspension, adherence des pneus, direction.
+"""
+import re
+src = open('contenu/outils/voitures.py', encoding='utf-8').read(); exec(src[src.index("BASE = "):src.index('\nbase = open(BASE')])
+section_src = src[src.index('def section('):src.index('def lights') if 'def lights' in src else src.index('FAR = ')]; exec(section_src)
+
+NOM, ID, CAT = 'Frelon WRC', 'wrc-frelon', 'WRC'
+MASSE = 1360                       # avec l'equipage ; l'essence s'ajoute
+AVANT = 0.56                       # part du poids a l'avant, estimation : moteur et boite en travers devant
+RAPPORTS = (3.46, 2.58, 2.01, 1.62, 1.33, 1.10); PONT = 4.0      # 205 km/h a 7500 tr/min en 6e
+COUPLE = ((0, 60), (1000, 130), (2000, 235), (2500, 295), (3250, 350), (4500, 356), (6000, 356), (6500, 328), (7000, 300), (7500, 272), (8000, 235), (8500, 190))
+MU = 1.20, 1.30; APPUI = 0.20, 0.35     # total, part avant
+
+c = Car(open(BASE, encoding='utf-8').read().replace('\r\n', '\n').replace('sc-cavallo-360', ID).replace('name="Cavallo 360"', 'name="%s"' % NOM))
+c.text = section(c.text, 'data points', points(COUPLE), '\t\t')
+for k, v in (('category', CAT), ('body length', 3.948), ('overall length', 3.948), ('body width', 1.82), ('overall width', 1.82), ('body height', 1.36), ('mass', MASSE), ('GC height', 0.37),
+             ('front-rear weight repartition', AVANT), ('mass repartition coefficient', 0.85), ('fuel tank', 75)): c.set('Car', k, v)
+c._attr('Car', 'initial fuel', lambda l: '\t\t<attnum name="initial fuel" unit="l" min="1.0" max="75.0" val="25.0"/>')
+for k, v in (('Cx', 0.42), ('front area', 2.15), ('front Clift', APPUI[0] * APPUI[1]), ('rear Clift', APPUI[0] * (1 - APPUI[1]))): c.set('Aerodynamics', k, v)
+c.set('Front Wing', 'xpos', 1.083); c.set('Rear Wing', 'xpos', -1.378)
+for k, v in (('capacity', 1.6), ('cylinders', 4), ('shape', 'l'), ('position', 'front'), ('inertia', 0.06), ('revs maxi', 8500), ('revs limiter', 7800), ('tickover', 1500), ('turbo', 'true'),
+             ('turbo rpm', 2800), ('turbo factor', 0.55), ('turbo lag', 0.35), ('enable tcl', 0), ('brake coefficient', 0.05)): c.set('Engine', k, v)
+# Turbo : la courbe de couple est celle de la pleine pression. Les autres cles (pression, bride, anti-lag) attendent leurs noms definitifs, voir contenu/REPONSES.md
+c.set('Sound', 'engine sample', 'frelon.wav'); c.set('Sound', 'engine model', '2.0 TSI EA888')
+c.set('Gearbox', 'shift time', 0.08)
+for i, r in enumerate(RAPPORTS, 1): c.set('Gearbox/gears/%d' % i, 'ratio', r); c.set('Gearbox/gears/%d' % i, 'efficiency', 0.97)
+c.set('Gearbox/gears/r', 'ratio', -3.3)
+c.set('Drivetrain', 'type', '4WD')
+
+
+def pont(n, typ, couple, biais, roue_libre, ratio, rendement):
+    return '''\t<section name="%s Differential">
+\t\t<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="%s"/>
+\t\t<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="%s"/>
+\t\t<attnum name="max slip bias" min="0.05" max="0.9" val="%s"/>
+\t\t<attnum name="coast max slip bias" min="0.05" max="0.9" val="%s"/>
+\t\t<attnum name="inertia" unit="kg.m2" val="0.0488"/>
+\t\t<attnum name="ratio" %sval="%s"/>
+\t\t<attnum name="efficiency" val="%s"/>
+\t</section>''' % (n, typ, couple, biais, roue_libre, 'min="3.0" max="5.5" ' if n == 'Central' else '', ratio, rendement)
+
+
+# La vraie n'a pas de differentiel central : l'avant et l'arriere tournent ensemble (SPOOL). Dans le jeu d'aujourd'hui, SPOOL entraine l'arriere sans rien
+# couter a l'avant : le frein a main ne sert plus a rien. En attendant le correctif demande (contenu/DEMANDES.md), un glissement limite, qui s'en approche.
+# Le rapport de pont est lu au centre en 4 roues motrices.
+c.text = section(c.text, 'Front Differential', pont('Front', '1.5 WAY LSD', 300, 0.55, 0.35, 1.0, 0.98) + '\n\n' + pont('Central', 'LIMITED SLIP', 300, 0.5, 0.5, PONT, 0.98))
+c.text = section(c.text, 'Rear Differential', pont('Rear', '1.5 WAY LSD', 300, 0.65, 0.45, 1.0, 0.98))
+c.set('Steer', 'steer lock', 30); c.set('Steer', 'steering wheel rotation', 540)
+c.set('Brake System', 'max pressure', 13500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 9000)
+c.set('Front Axle', 'xpos', 1.083); c.set('Rear Axle', 'xpos', -1.378)
+c.set('Front Anti-Roll Bar', 'spring', 30); c.set('Rear Anti-Roll Bar', 'spring', 8)
+for w in WHEELS:
+    av = w.startswith('Front'); cote = -1 if 'Right' in w else 1; s = w + ' Wheel'
+    for k, v in (('ypos', cote * 0.809), ('rim diameter', 18), ('tire width', 200), ('tire height-width ratio', 0.48), ('ride height', 110), ('toe', -cote * (-0.05 if av else 0.25)),
+                 ('camber', -3.0 if av else -2.0), ('mu', MU[0] if av else MU[1]), ('inertia', 1.05), ('mass', 18.5), ('operating load', 3800 if av else 3000), ('optimal temperature', 75), ('wear', 1.4)): c.set(s, k, v)
+    s = w + ' Suspension'
+    for k, v in (('spring', 62 if av else 50), ('suspension course', 0.19), ('slow bump', 3.4 if av else 2.9), ('slow rebound', 6.4 if av else 5.4), ('fast bump', 1.9), ('fast rebound', 3.6)): c.set(s, k, v)
+    c.set(w + ' Brake', 'disk diameter', 355 if av else 300); c.set(w + ' Brake', 'enable abs', 0)
+for i, (lo, hi) in enumerate(((2.6, 4.2), (1.9, 3.2), (1.5, 2.5), (1.2, 2.0), (1.0, 1.7), (0.8, 1.4)), 1): c.range('Gearbox/gears/%d' % i, 'ratio', lo, hi)
+for a in ('Front', 'Rear'): c.range(a + ' Anti-Roll Bar', 'spring', 0, 80)
+for w in WHEELS:
+    for k, lo, hi in (('ride height', 80, 180), ('toe', -1, 1), ('camber', -4.5, 0.5)): c.range(w + ' Wheel', k, lo, hi)
+    c.range(w + ' Suspension', 'spring', 20, 140)
+    for d in ('slow bump', 'slow rebound', 'fast bump', 'fast rebound'): c.range(w + ' Suspension', d, 0.5, 20)
+import json
+E = json.load(open('contenu/outils/frelon/equipement.json')); X, Y, Z, A = json.load(open('contenu/outils/frelon/volant.json'))
+t = c.text.replace('\r', '')
+for n in ('Speedometer Needle', 'Tachometer Needle'): t = re.sub(r'[ \t]*<section name="%s">.*?</section>\n\n?' % n, '', t, flags=re.S)      # afficheurs seulement
+nb = lambda nom, L: '\n'.join(['\t\t<section name="%s">' % nom] + [l for i, q in enumerate(L, 1) for l in ['\t\t\t<section name="%d">' % i] + ['\t\t\t\t<%s name="%s" val="%s"/>' % (('attstr', k, v) if isinstance(v, str) else ('attnum', k, '%.5g' % v)) for k, v in q.items()] + ['\t\t\t</section>']] + ['\t\t</section>'])
+t = section(t, 'Light', nb('Light', E['feux']), '\t\t')
+t = re.sub(r'\t\t<section name="Wipers">\n.*?\n\t\t</section>\n\n?', '', t, flags=re.S); t = re.sub(r'\t<section name="Dashboard">\n.*?\n\t</section>\n\n?', '', t, flags=re.S)
+t = t.replace('\t\t<section name="Steer Wheel">', nb('Wipers', E['balais']) + '\n\n\t\t<section name="Steer Wheel">', 1)
+t = section(t, 'Ranges', nb('Ranges', [dict(threshold=30, car=ID + '.acc', wheels='yes'), dict(threshold=0, car=ID + '-loin.acc', wheels='yes')]), '\t\t')
+t = t.replace('\t<section name="Driver">\n', '\t<section name="Dashboard">\n\t\t<attnum name="xpos" unit="m" val="-0.30"/>\n\t\t<attnum name="ypos" unit="m" val="0.36"/>\n\t\t<attnum name="zpos" unit="m" val="0.985"/>\n\t\t<attnum name="pitch" val="-5"/>\n\t\t<attnum name="fov" val="55"/>\n\t</section>\n\n\t<section name="Driver">\n', 1)
+c.text = t
+def place(sec, x, y, z):
+    for k, v in zip(('xpos', 'ypos', 'zpos'), (x, y, z)): c.set(sec, k, v)
+place('Driver', -0.42, 0.36, 0.955); place('Bonnet', 0.95, 0, 0.98); place('Graphic Objects/Steer Wheel', X, -Z, Y); c.set('Graphic Objects/Steer Wheel', 'angle', A); c.set('Graphic Objects', 'speedometer max value', 350)
+c.text = re.sub(r'(<attstr name="driver" val="driver\w*\.acc"/>\s*<attnum name="xpos" val=")[^"]*("/>\s*<attnum name="ypos" val=")[^"]*("/>\s*<attnum name="zpos" val=")[^"]*', r'\g<1>-0.05\g<2>0.36\g<3>0.235', c.text)
+c.add('Graphic Objects', '<attstr name="3d wheel" val="roue-fr"/>')
+for e, n in (('front', 'av'), ('rear', 'ar')): c.add('Graphic Objects', '<attstr name="%s brake disc 3d" val="disque-%s.acc"/>' % (e, n)); c.add('Graphic Objects', '<attstr name="%s brake caliper 3d" val="etrier-%s.acc"/>' % (e, n))
+import os
+os.makedirs('contenu/cars/models/' + ID, exist_ok=True)
+write(c, 'contenu/cars/models/%s/%s.xml' % (ID, ID))
+
+# Categorie : limites larges du jeu, sans aucune aide electronique
+k = open('contenu/cars/categories/Supercars-RS.xml', encoding='utf-8').read().replace('Supercars-RS', CAT)
+for a in ('abs', 'tcl', 'esp'): k = re.sub(r'(name="enable %s" in="yes,no" val=")yes' % a, r'\1no', k)
+# 1.5 WAY LSD : absent des autres categories. Un type hors de la liste est remplace sans rien dire par celui de la categorie (NONE : l'avant ne pousse plus)
+for n, v in (('Front', '1.5 WAY LSD'), ('Central', 'SPOOL'), ('Rear', '1.5 WAY LSD')):
+    k, q = re.subn(r'(<section name="%s Differential">.*?<attstr name="type" in=")[^"]*(" val=")[^"]*' % n, r'\1SPOOL,FREE,LIMITED SLIP,VISCOUS COUPLER,1.5 WAY LSD\g<2>%s' % v, k, count=1, flags=re.S); assert q == 1
+open('contenu/cars/categories/%s.xml' % CAT, 'w', encoding='utf-8', newline='\n').write(k)
+print(ID, 'ecrite')

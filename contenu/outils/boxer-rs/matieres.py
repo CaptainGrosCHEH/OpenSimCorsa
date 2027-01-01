@@ -24,7 +24,7 @@ def grain(k):
     if k=='rouge': return np.abs(np.sin(x/N*math.pi*40)),.10
     if k in('alcantara','toit'): return .6*per(1.2)+.4*per(3),.10
     return per(1.8),.06
-if __name__=='__main__':
+def cuire_habitacle():
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath('habitacle.blend')); h=bpy.data.objects['HABITACLE']; bpy.context.scene.render.engine='CYCLES'
     noms=[m.name[2:].split('.')[0] for m in h.data.materials]
     for m,k in zip(h.data.materials,noms):
@@ -37,6 +37,8 @@ if __name__=='__main__':
     for f in h.data.polygons:
         p=[(uv[i].uv[0]*2048,(1-uv[i].uv[1])*2048) for i in f.loop_indices]; c=int(255*BRI.get(noms[f.material_index],.2)); d.polygon(p,fill=c); d.line(p+p[:1],fill=c,width=2)
     im.save(OUT+'habitacle-brillance.png',optimize=True)
+if __name__=='__main__':
+    cuire_habitacle()
     # ---- pieces exterieures
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath('corps.blend')); dt=bpy.data.objects['DETAILS']; B2=dict(carbone=.80,noir_piece=.30,grille_fond=.10,inox=.74,chrome=.95,lentille=1.,led=.5); N=2048
     im=Image.new('L',(N,N)); d=ImageDraw.Draw(im); mc=Image.new('L',(N,N)); dc=ImageDraw.Draw(mc); uv=dt.data.uv_layers.active.data; nm=[m.name[2:].split('.')[0] for m in dt.data.materials]; print(nm)
