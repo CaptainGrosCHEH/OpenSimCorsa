@@ -43,7 +43,7 @@
 	</section>
 
 	<section name="Dashboard">
-		<attnum name="xpos" unit="m" val="-0.10"/>
+		<attnum name="xpos" unit="m" val="-0.035"/>
 		<attnum name="ypos" unit="m" val="0.2924"/>
 		<attnum name="zpos" unit="m" val="0.90"/>
 		<attnum name="pitch" val="-2.5"/>
