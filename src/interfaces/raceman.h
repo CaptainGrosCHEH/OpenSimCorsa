@@ -345,6 +345,13 @@ typedef struct RmInfo
 #define RM_ATTR_STAGE_START "stage start"
 #define RM_ATTR_STAGE_LENGTH "stage length"
 #define RM_ATTR_STAGE_INTERVAL "start interval"
+
+/* The same, given by the file of the track: a road that is open, from one place to another */
+#define TRK_SECT_STAGE      "Rally Stage"
+#define TRK_ATT_STAGE_START  "start"    /* m from the beginning of the track */
+#define TRK_ATT_STAGE_FINISH "finish"   /* m */
+#define TRK_ATT_STAGE_ONLY   "only"     /* yes: no other kind of race there */
+#define TRK_ATT_STAGE_CARS   "max cars" /* with the one of the player */
 #define RM_ATTR_SEASON      "season"
 #define RM_ATTR_TIME_OF_DAY	"time of day"
 #define RM_ATTR_WEATHER     "weather"

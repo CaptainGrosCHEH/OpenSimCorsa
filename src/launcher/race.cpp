@@ -46,6 +46,35 @@ static const char *const ScenarioSpec[] = RM_VALS_SCENARIO;
 
 // ---------------------------------------------------------------- data
 
+const Stage &stageOf(const GfTrack *track)
+{
+    static std::map<std::string, Stage> known;
+    std::map<std::string, Stage>::iterator it = known.find(track->getId());
+
+    if (it == known.end())
+    {
+        Stage s = { false, false, 0, 0, 0 };
+        if (void *h = GfParmReadFile(track->getDescriptorFile(), GFPARM_RMODE_STD))
+        {
+            s.start = GfParmGetNum(h, TRK_SECT_STAGE, TRK_ATT_STAGE_START, NULL, -1);
+            s.finish = GfParmGetNum(h, TRK_SECT_STAGE, TRK_ATT_STAGE_FINISH, NULL, -1);
+            s.given = s.start >= 0 && s.finish > s.start;
+            s.only = GfParmGetStr(h, TRK_SECT_STAGE, TRK_ATT_STAGE_ONLY, RM_VAL_NO) == std::string(RM_VAL_YES);
+            s.maxCars = (int)GfParmGetNum(h, TRK_SECT_STAGE, TRK_ATT_STAGE_CARS, NULL, 0);
+            GfParmReleaseHandle(h);
+        }
+        it = known.insert(std::make_pair(track->getId(), s)).first;
+    }
+    return it->second;
+}
+
+int opponentsOn(const GfTrack *track)
+{
+    const int most = stageOf(track).maxCars;
+
+    return most > 0 ? std::min(race.opponents, most - 1) : race.opponents;
+}
+
 static ITrackLoader *trackLoader = NULL;
 static GfModule *trackModule = NULL;
 
@@ -175,9 +204,9 @@ std::vector<std::string> pickCars(int n)
 }
 
 /* Get enough drivers, creating the missing ones, and fit them for the race. */
-std::string prepareOpponents(std::vector<Opponent> &opp)
+std::string prepareOpponents(std::vector<Opponent> &opp, int opponents)
 {
-    if (!race.opponents)
+    if (!opponents)
         return "";
 
     const std::vector<std::string> &types = GfDrivers::self()->getTypes();
@@ -188,13 +217,13 @@ std::string prepareOpponents(std::vector<Opponent> &opp)
     if (modules.empty())
         return "Choisis au moins un type de pilote dans la page Adversaires.";
 
-    const std::vector<std::string> cars = pickCars(race.opponents);
+    const std::vector<std::string> cars = pickCars(opponents);
     std::map<std::string, std::vector<std::string> > pool;
     ownDrivers(pool);
 
     std::map<std::string, size_t> used;
     std::vector<std::pair<std::string, std::string> > created;
-    for (int i = 0; i < race.opponents; i++)
+    for (int i = 0; i < opponents; i++)
     {
         Opponent o;
         o.module = modules[i % modules.size()];
@@ -211,7 +240,7 @@ std::string prepareOpponents(std::vector<Opponent> &opp)
         }
         o.name = names[n++];
         // The slowest one is "spread" % slower than the level asked for.
-        o.pace = 1.0 - race.spread / 100.0 * (race.opponents > 1 ? (double)i / (race.opponents - 1) : 0.0);
+        o.pace = 1.0 - race.spread / 100.0 * (opponents > 1 ? (double)i / (opponents - 1) : 0.0);
         opp.push_back(o);
     }
 
@@ -333,6 +362,8 @@ std::string raceWrite()
         return "Choisis une voiture.";
     if (!track)
         return "Choisis un circuit.";
+    if (stageOf(track).only && race.mode != Race::Rally)
+        return "Ce circuit est une route ouverte, d'un point à un autre : il ne se roule qu'en mode Rallye.";
 
     // The player drives the chosen car.
     const std::string player = std::string(ROB_SECT_ROBOTS) + "/" + ROB_LIST_INDEX + "/1";
@@ -353,7 +384,7 @@ std::string raceWrite()
     std::vector<Opponent> opp;
     if (race.mode == Race::Network && race.scenario == RM_SCENARIO_UNSETTLED)
         race.scenario = RM_SCENARIO_SHOWERS;
-    const std::string error = race.mode == Race::Network ? "" : prepareOpponents(opp);
+    const std::string error = race.mode == Race::Network ? "" : prepareOpponents(opp, opponentsOn(track));
     if (!error.empty())
         return error;
 

@@ -178,13 +178,15 @@ Route **ouverte**, de A à B, essayée le 2027-01-01 avec `outils/circuit/essai_
 - **Mur en travers de la route** : le jeu n'arrête une voiture que sur les côtés. Après la route, le tracé continue donc en cachette : 30 m, un virage de 270 degrés, et il repasse en travers
   avec une bordure de style `wall`, du côté d'où viennent les voitures. La même chose, à l'envers, avant l'attente. Ne pas dessiner cette queue : mettre à sa place des bottes, un talus ou un camion.
   Essayé avec la voiture du joueur : arrêtée net à 88 km/h, et toujours bloquée après une minute plein gaz ; en marche arrière au départ, bloquée aussi.
-- **Départ et longueur** se règlent en % entiers du tracé entier, queues comprises, page Rallye du launcher. Choisir la longueur totale pour tomber juste, et l'écrire dans le `readme.txt`.
-- **Mode Rallye obligatoire** : dans un autre mode, les voitures partiraient de la ligne du circuit, au milieu de la queue cachée.
+- **Départ et arrivée** : section `Rally Stage`, à la racine du `.xml`. `start` et `finish` en mètres depuis le début du tracé, queues comprises. Le launcher cache alors ses deux réglages.
+  Sans cette section, ils se règlent en % dans la page Course.
+- **Mode Rallye obligatoire** : `only` = `yes` dans la même section. Les autres modes sont grisés, avec une phrase qui dit pourquoi.
+- **Nombre de voitures** : `max cars` dans la même section, celle du joueur comprise (0 ou absent : pas de limite).
 - **Exemple complet** : `outils/lannes-champigny` (Haute-Marne, 4,98 km). Ses scripts se reprennent pour une autre spéciale : axe de la BD TOPO calé sur la photo, altitudes LiDAR, bois lus sur la photo.
 - **Peu de voitures** : sur 4,5 m de large, on ne double pas. Conseiller 5 adversaires et 30 s d'écart.
 - **Terrain** : `opensimracing-trackgen -a` plante sur une route ouverte. Il fabrique bien la route seule (sans `-a`) ; le terrain se fait par script, comme `outils/magny-cours/build.py`.
 - **Terre** : nommer la matière avec `dirt` (`gravel` et `sand` marchent aussi pour la route elle-même). Le moteur donne 0,80 d'adhérence et 0,030 de résistance à son propre sol « terre ».
-- **Robots** : sur 5 m de large, `simplix`, `axiom` et `dandroid` vont bien ; `usr` et `shadow` mettent quatre fois plus de temps. À partir de 7 m, tous vont bien.
+- **Robots** : tous vont bien sur 4,5 m de large depuis le 2027-01-01 (`shadow` se traînait : ses trajectoires pour doubler n'avaient pas la place de la voiture).
 - **Axe, largeur, altitudes** : BD TOPO (chemins compris), recalée sur la photo, et LiDAR HD tous les 10 à 20 m. Les bosses et les cassures de pente font le caractère d'une route.
 
 ## Licences
