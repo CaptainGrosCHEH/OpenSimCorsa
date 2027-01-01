@@ -172,4 +172,4 @@ La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique
 
 - Prêt dans le moteur : `mode` vaut `steady` (fixe, par défaut) ou `flash` (4 Hz). Tout est dans `habillage/COCKPIT.md`, « Feux ». Essayé avec un feu provisoire sur la Cavallo.
 - Numérotez les feux à la suite, sans trou : le moteur s'arrête au nombre de feux.
-- **La nouvelle Cavallo et les `mode` n'étaient pas encore sur `origin/contenu`** à cette heure (dernier commit : f152c067). Poussez-les pour qu'ils entrent dans le zip.
+- Vos feux (e48565df) sont dans `launcher`. Ils étaient poussés depuis 20 h 35 : c'est ma copie du dépôt qui ne suivait pas `contenu`. `mode` est lu depuis a46f18e4.
