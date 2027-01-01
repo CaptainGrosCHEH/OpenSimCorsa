@@ -223,6 +223,7 @@ void SimWheelConfig(tCar *car, int index)
     wheel->looseMu        = GfParmGetNum(hdle, WheelSect[index], "loose mu factor", (char*)NULL, 1.0f);
     wheel->studs          = GfParmGetNum(hdle, WheelSect[index], "studs factor", (char*)NULL, 1.0f);
     wheel->relief         = 0.0f;
+    wheel->tcsSlip        = 0.0f;
 
     wheel->lfMin = MIN(0.9f, wheel->lfMin);
     wheel->lfMax = MAX(1.1f, wheel->lfMax);
@@ -649,7 +650,7 @@ static void SimWheelUpdateTcs(tCar *car, int index, tdble sx, tdble sy)
         return;
     }
 
-    const tWheel *wheel = &(car->wheel[index]);
+    tWheel *wheel = &(car->wheel[index]);
 
     if (driven(car, index) && wheel->forces.z > 0.0f)
     {
@@ -663,7 +664,13 @@ static void SimWheelUpdateTcs(tCar *car, int index, tdble sx, tdble sy)
         const tdble v = fabs(wheel->bodyVel.x);
         const tdble slip = (car->transmission.gearbox.gear < 0 ? sx : -sx) * MIN(1.0f, v / 4.0f);
 
-        car->tcsExcess = MAX(car->tcsExcess, (slip - target) / target);
+        // At low speed the sensor of the wheel gives few pulses, and needs time to tell a speed. Seen at once, the small
+        // shakes of a stiff transmission passed for wheelspin, and cars with four driven wheels could not start.
+        const tdble blur = 0.06f * MAX(0.0f, MIN(1.0f, (9.0f - v) / 5.0f));
+
+        wheel->tcsSlip += (slip - wheel->tcsSlip) * SimDeltaTime / MAX(SimDeltaTime, blur);
+
+        car->tcsExcess = MAX(car->tcsExcess, (wheel->tcsSlip - target) / target);
     }
 
     if (index == 3)
