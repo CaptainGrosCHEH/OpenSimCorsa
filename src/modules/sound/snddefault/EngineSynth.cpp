@@ -60,7 +60,7 @@ static const float FadeTime = 0.12f; // s, when a voice changes
 
 SynthInput::SynthInput() :
     rpm(0.0f), gas(0.0f), speed(0.0f), pitch(1.0f), gain(0.0f), on(false),
-    limiter(false), gearChanges(0), upShifts(0), place(Outside), muffled(false)
+    limiter(false), gearChanges(0), upShifts(0), place(Outside), facing(0.0f), muffled(false)
 {
     pos[0] = pos[1] = pos[2] = 0.0f;
 }
@@ -127,6 +127,7 @@ struct Wanted
 struct EngineSynth::Private
 {
     std::map<int, std::unique_ptr<fo::Engine> > models;
+    std::map<int, double> ahead; // place of the engine of each car: 1 front, 0 middle, -1 rear
     std::map<std::string, std::unique_ptr<fo::Engine> > cache;
     Voice voices[NbVoices];
     Wanted wanted[NbVoices]; // protected by lock
@@ -218,6 +219,50 @@ static bool readSpec(void *h, fo::EngineSpec &spec)
     return true;
 }
 
+// The silencer and its valves, for an engine of the library as well. Without the section,
+// the exhaust stays as it is.
+static void readMuffler(void *h, fo::EngineSpec &spec)
+{
+    static const char Sect[] = "Muffler";
+
+    if (!h || !GfParmExistsSection(h, Sect))
+        return;
+
+    const std::string kind = GfParmGetStr(h, Sect, "kind", "none");
+    int i = 0;
+
+    while (i < 4 && kind != fo::MuffNames[i])
+        i++;
+    if (i == 4)
+    {
+        GfLogError("son.xml: unknown muffler '%s'\n", kind.c_str());
+        return;
+    }
+
+    spec.muffler = (fo::Muff)i;
+    spec.valves = i > 0 && !strcmp(GfParmGetStr(h, Sect, "valves", "no"), "yes");
+    // Without a unit here, the file's rpm and % would come converted to rad/s and a share of 1
+    spec.valvesOpen = GfParmGetNum(h, Sect, "valves open", "rpm", 4000.0f);
+    spec.valvesThrottle = std::max(0.05f, std::min(0.95f, GfParmGetNum(h, Sect, "valves throttle", "%", 60.0f) / 100.0f));
+}
+
+// Where the engine is: said by son.xml, else guessed from the weight on the front wheels.
+static double engineAhead(void *handle, void *soundFile)
+{
+    const std::string place = soundFile ? GfParmGetStr(soundFile, "Muffler", "engine place", "") : "";
+
+    if (place == "front")
+        return 1.0;
+    if (place == "middle")
+        return 0.0;
+    if (place == "rear")
+        return -1.0;
+
+    const float front = GfParmGetNum(handle, SECT_CAR, PRM_FRWEIGHTREP, NULL, 0.5f);
+
+    return front > 0.47f ? 1.0 : front > 0.405f ? 0.0 : -1.0;
+}
+
 // The engine of the car: from its own file, else from the library, as its file or its
 // category tell.
 static fo::EngineSpec specOf(void *handle, void *soundFile)
@@ -268,6 +313,7 @@ static fo::EngineSpec specOf(void *handle, void *soundFile)
             spec.redline = redline;
         if (idle > 300.0f && idle < spec.redline * 0.5f)
             spec.idle = idle;
+        readMuffler(soundFile, spec);
         return spec;
     }
 
@@ -340,12 +386,15 @@ void EngineSynth::addCar(int index, const char *carName, void *carHandle, void *
 
     if (!model)
     {
-        GfLogInfo("Engine sound of car %d, from %s: %s\n", index, soundFile ? "its own file" : "the library", key.str().c_str());
+        GfLogInfo("Engine sound of car %d, from %s: %s, muffler %s%s, engine place %.0f\n", index,
+            soundFile ? "its own file" : "the library", key.str().c_str(), fo::MuffNames[(int)spec.muffler],
+            spec.valves ? " with valves" : "", engineAhead(carHandle, soundFile));
         model.reset(new fo::Engine(spec));
         model->warmStart();
     }
 
     p->models[index].reset(new fo::Engine(*model));
+    p->ahead[index] = engineAhead(carHandle, soundFile);
 }
 
 bool EngineSynth::cracks(int car) const
@@ -436,6 +485,9 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
                 v.crackle = v.engine->spec.crackle;
             }
             v.studio.reset(new fo::Studio);
+            v.studio->ahead = ahead[w.car];
+            v.studio->facing = w.in.facing;
+            v.studio->face();
             v.car = w.car;
             v.stereo = w.stereo;
             v.gearChanges = w.in.gearChanges;
@@ -485,6 +537,7 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
 
         v.studio->mic = !v.stereo || w.in.place == SynthInput::Outside ? 0 :
             w.in.place == SynthInput::Cabin ? 2 : 0;
+        v.studio->facing = w.in.facing;
         // Less automatic level: full throttle must be louder than coasting
         v.studio->levelControl = 0.8;
         // The library makes an engine that coasts very quiet, and the tyres covered it.

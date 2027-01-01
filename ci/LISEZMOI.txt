@@ -101,6 +101,10 @@ SONS
 En vue pilote, le bruit des autres voitures est etouffe par l'habitacle.
 Ctrl + fleche haut / bas : volume des voitures en course. Une fois a 100 %, le
 volume du jeu dans le melangeur de Windows est remonte a son tour.
+La Cavallo 360 a un silencieux sport avec des clapets : plus douce a bas regime,
+elle s'ouvre au-dessus de 4000 tr/min, pied enfonce. La GT2 a un echappement de
+course, sans clapets. De l'exterieur, on entend surtout l'echappement derriere la
+voiture, et plutot l'admission et le moteur devant.
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
 craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
 
