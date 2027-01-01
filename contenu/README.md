@@ -258,6 +258,48 @@ Source des temps : Honda R&D Technical Review 21-2, figure 3. Bride : débit son
 - `handbrake clutch` = `yes` dans `Drivetrain` (quatre roues motrices) : le frein à main débraye l'arrière, tout le couple va à l'avant.
 - Un `type` de différentiel absent de la liste de la catégorie est remplacé sans message par celui de la catégorie : vérifier `contenu/cars/categories`.
 
+### Hybride (section `Hybrid`)
+
+Une voiture sans `motor power` n'a rien de tout ça. Les valeurs sont **sans `unit`**, sauf les deux vitesses.
+
+| Réglage | Sens | Sans lui |
+| --- | --- | --- |
+| `motor` | où pousse le moteur : `front`, `rear` ou `gearbox` (à l'entrée de la boîte) | `rear` |
+| `motor power` | kW tirés de la batterie, au plus | pas d'hybride |
+| `recovery power` | kW rendus à la batterie au freinage, au plus | `motor power` |
+| `motor torque` | N.m à l'axe du moteur, au plus | pleine puissance dès le quart du régime maximal |
+| `motor ratio` | tours du moteur pour un tour de roue (ou de l'entrée de boîte pour `gearbox`) | 8 (1 pour `gearbox`) |
+| `motor max speed`, `unit="rpm"` | régime maximal, au-dessus il ne pousse plus | 25 000 |
+| `motor efficiency`, `battery efficiency` | rendements | 0,95 et 0,97, estimations |
+| `min speed`, `unit="km/h"` | pas de poussée en dessous, sauf dans les stands | 0 |
+| `battery capacity` | kWh utilisables | 1,35 |
+| `start charge` | charge au départ, 0 à 1 | 0,8 |
+| `battery reserve` | part gardée pour les stands. En dessous, plus de poussée jusqu'à 5 % de plus | 0,10 |
+| `energy per lap` | MJ que le moteur peut utiliser par tour | 0 : pas de limite |
+| `total power` | kW, moteurs thermique et électrique ensemble. Le thermique laisse sa place à l'électrique | 0 : pas de limite |
+| `brake recovery` | `no` : pas de récupération au freinage | `yes` |
+| `lift recovery` | kW rendus pied levé, sans frein. Il ralentit la voiture | 0 |
+| `electric pits` | `no` : garde le moteur thermique dans les stands | `yes` |
+
+**Freinage** : la pédale donne toujours le même couple. Le moteur en fait une partie, les disques le reste, et ils chauffent moins. Mesuré : 200 à 0 km/h en 139,4 m avec ou sans récupération.
+
+**Stands** : le moteur thermique s'arrête dans la zone à vitesse limitée et redémarre à la sortie, ou si la batterie est vide.
+
+Valeurs des règlements :
+
+| | LMH, moteur à l'avant | LMDh |
+| --- | --- | --- |
+| `motor` | `front` | `gearbox` |
+| `motor power` | 200 (règlement FIA/ACO 2027, article 5.3.2) | 50 (système commun Bosch) |
+| `recovery power` | 200 | 200 |
+| `min speed` | fixée par la BoP, environ 190 km/h pour Ferrari et Toyota en 2026 | 0 |
+| `motor max speed` | 25 000 | estimation |
+| `total power` | 500, avec 480 à 520 selon la BoP (annexe 4b) | 500, même courbe (article 5.1.2) |
+| `battery capacity` | non trouvée : estimation | 1,35 (WAE) |
+
+Les deux règlements limitent aussi la puissance selon le régime : 246 kW sous 55 % du régime maximal. C'est à mettre dans la courbe de couple du moteur.
+Non simulé : les limites d'énergie par relais de la BoP, et les 20 kW au plus sous voiture de sécurité.
+
 ## Licences
 
 Seulement du contenu libre (Speed Dreams, TORCS, œuvres sous licence libre) ou créé pour ce projet,

@@ -230,3 +230,11 @@ Trouvé en essayant votre voiture : **avec la boîte automatique, le joueur ne p
 dans le moteur. Essayé avec une copie (turbo, `SPOOL`, frein à main) : les cinq robots finissent à Jarama, Magny-Cours et Lannes.
 
 Pas fait : l'avertissement pour un différentiel remplacé (écrit dans le README en attendant) et la rampe de phares amovible.
+
+## Hybride, étape 3 (2027-01-02)
+
+Mode d'emploi : `contenu/README.md`, « Hybride ». Aucune voiture ne s'en sert encore. Essayé sur des copies de la Cavallo, hors du jeu : moteur à l'avant (200 kW dès 190 km/h), à l'arrière, et sur la boîte
+(50 kW, 200 en récupération). Le joueur démarre et roule sans moteur thermique, et les robots traversent les stands de Jarama ainsi.
+
+- **Limites** : les robots ne savent pas qu'ils ont une batterie, ils l'utilisent comme elle vient. Pas de réglage en roulant (niveau de récupération, cartes moteur) : à demander si une voiture en a besoin.
+- Trouvé avant l'hybride, pas corrigé : sur une longue course avec arrêts à Jarama, `simplix` et parfois `dandroid` n'arrivent pas au bout.

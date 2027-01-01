@@ -59,6 +59,8 @@ Règles :
 - `src/libs/tgfclient/french.cpp` : textes français de ce que les données n'ont qu'en anglais.
   `src/modules/graphic/osggraph/Render/OsgParticles.cpp` : fumée, poussière, traces de pneus, flammes.
   `src/modules/graphic/osggraph/Car/OsgCockpit.cpp` : instruments du cockpit.
+- `src/modules/simu/simuv5/` : `surface.cpp` (adhérence des sols, bosses, gravier balayé, ornières), `tumble.cpp` (tonneaux), `engine.cpp` (turbo), `hybrid.cpp` (moteur électrique, batterie).
+  Les réglages pour les voitures et les circuits sont dans `contenu/README.md`.
 - `ci/LISEZMOI.txt` : notice livrée au joueur, à tenir à jour (touches, réglages).
 
 Retirés le 2027-01-01, un commit chacun : `ssggraph` (ancien moteur d'image) et ses pages de réglages, `urbanski`, `OsgCloud2`, l'ancien code des replays.
