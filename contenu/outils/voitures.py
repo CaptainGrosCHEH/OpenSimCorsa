@@ -210,8 +210,8 @@ rs.set('Driver', 'zpos', 0.90)
 rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
 \t\t<attnum name="xpos" unit="m" val="-0.035"/>
 \t\t<attnum name="ypos" unit="m" val="0.2924"/>
-\t\t<attnum name="zpos" unit="m" val="0.90"/>
-\t\t<attnum name="pitch" val="-2.5"/>
+\t\t<attnum name="zpos" unit="m" val="0.93"/>
+\t\t<attnum name="pitch" val="-5.7"/>
 		<attnum name="fov" val="55"/>
 \t</section>
 
