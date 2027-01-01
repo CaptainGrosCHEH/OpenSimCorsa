@@ -229,6 +229,35 @@ Sources : J. Y. Wong, *Theory of Ground Vehicles* ; essais ESV 98-S2-W-36 et SAE
 
 **Dans le fichier de la voiture**, pour chaque roue : `loose mu factor` (pneus meilleurs ou moins bons que la normale sur sol meuble, 1 par défaut) et `studs factor` (clous, 1 : clous de rallye ; environ 0,5 : clous de route).
 
+## Moteur et transmission
+
+Réglages du fichier de la voiture. Sans eux, rien ne change.
+
+### Turbo (section `Engine`)
+
+**Règle : la courbe de couple d'une voiture est donnée à pleine pression.** Le turbo enlève du couple tant que la pression n'est pas là ; il n'en ajoute jamais au-dessus de la courbe.
+
+| Réglage | Sens | Sans lui |
+| --- | --- | --- |
+| `turbo pressure` | pression maximale, en bar **absolus** (air ambiant = 1). C'est lui qui met le turbo dans la physique | pas de turbo dans la physique |
+| `turbo` | `false` : coupé. `true` seul ne change que le son, comme avant | |
+| `turbo rpm`, en `rpm` | régime à partir duquel la pleine pression est possible | environ 2900 |
+| `turbo lag` | secondes pour avoir 90 % de la pression, pied au plancher, à `turbo rpm`. Plus long en dessous (comme le carré du régime), plus court au-dessus | 0,8 |
+| `turbo factor` | part du couple qui vient de la pression, 0 à 0,9 | 1 - 1 / pression : 0,60 à 2,5 bar |
+| `turbo restrictor` | bride d'admission, diamètre en mm **sans `unit`**. Demande aussi `capacity` (cylindrée en litres). Elle fait baisser la pression à haut régime ; la courbe de couple doit déjà en tenir compte | pas de bride |
+| `anti-lag` | part de la pression gardée pied levé, 0 à 1. Brûle de l'essence, chauffe l'échappement et claque | 0 |
+
+Exemple, WRC 1.6 de 2011 à 2016 : `turbo pressure` 2.5, `turbo restrictor` 33 (règlement FIA) ; `turbo rpm` 3500, `turbo lag` 0.5 et `anti-lag` 0.7 sont des estimations.
+Mesuré sur une copie de la Frelon, en 3e : 0,45 s à 3000 tr/min, 0,18 s à 4000 ; un gros turbo ancien (`turbo lag` 1.5, `turbo rpm` 4500) : 1,75 s et 0,9 s.
+La pédale reste progressive : le manque ne se sent que si on demande plus que ce que la pression permet.
+Source des temps : Honda R&D Technical Review 21-2, figure 3. Bride : débit sonique de l'air, moteur rempli à 95 % et air à 50 degrés (estimations).
+
+### Transmission (section `Drivetrain` et différentiels)
+
+- `SPOOL` dans `Central Differential` : vrai lien rigide entre l'avant et l'arrière. Avant le 2027-01-02, l'arrière était entraîné gratuitement et on ne pouvait pas le bloquer.
+- `handbrake clutch` = `yes` dans `Drivetrain` (quatre roues motrices) : le frein à main débraye l'arrière, tout le couple va à l'avant.
+- Un `type` de différentiel absent de la liste de la catégorie est remplacé sans message par celui de la catégorie : vérifier `contenu/cars/categories`.
+
 ## Licences
 
 Seulement du contenu libre (Speed Dreams, TORCS, œuvres sous licence libre) ou créé pour ce projet,

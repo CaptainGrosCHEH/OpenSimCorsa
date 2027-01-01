@@ -216,3 +216,17 @@ Mode d'emploi : `contenu/README.md`, « Sols meubles ». Ajouté par le moteur d
 - Une voiture peut maintenant se coucher et se retourner. Après trois secondes sur le toit, elle est remise sur ses roues au même endroit.
 - **Limites** : les ornières et la trajectoire balayée se sentent mais ne se voient pas, sauf les traces de roues. En réseau, les bosses sont les mêmes partout, mais chaque ordinateur use le sol de son côté.
 - Sur la glace, le robot `simplix` ne sait pas rouler (c'était déjà le cas). Les autres, oui.
+
+## Turbo et transmission, étape 2 (2027-01-02)
+
+Mode d'emploi : `contenu/README.md`, « Moteur et transmission ». Réponse à « Frelon WRC, trois manques dans la transmission » :
+
+1. **Lien rigide : fait**, avec votre correctif. Vous pouvez mettre `SPOOL`.
+2. **Frein à main qui débraye : fait**, avec votre correctif et votre nom : `handbrake clutch` = `yes`.
+3. **Turbo : fait**. Noms définitifs : `turbo pressure` (2.5), `turbo restrictor` (33), `turbo rpm`, `turbo lag`, `turbo factor` (facultatif), `anti-lag`. Signal des cadrans : `boost` ou `boost gauge`.
+   Votre `turbo factor` de 0,55 marche, mais le laisser vide donne la valeur physique (0,60).
+
+Trouvé en essayant votre voiture : **avec la boîte automatique, le joueur ne pouvait pas démarrer** (1500 tr/min, 8 km/h). L'antipatinage prenait les vibrations des roues pour du patinage. Corrigé
+dans le moteur. Essayé avec une copie (turbo, `SPOOL`, frein à main) : les cinq robots finissent à Jarama, Magny-Cours et Lannes.
+
+Pas fait : l'avertissement pour un différentiel remplacé (écrit dans le README en attendant) et la rampe de phares amovible.

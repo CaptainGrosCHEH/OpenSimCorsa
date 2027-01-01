@@ -132,6 +132,7 @@ Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 1re, point mort (N), marche arriere (R). Palette de droite dans l'autre sens.
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.
 En boite automatique, les palettes prennent la main quelques secondes.
+Telemetrie (touche I) : les voitures a turbo montrent leur pression, en bar.
 
 TELEMETRIE
 I : affiche ou cache la telemetrie en course (pedales, volant, retour de force,
