@@ -63,6 +63,8 @@ MACRO(ADD_SD_COMPILE_OPTIONS)
 
     SET(OPTION_PARAM_OPTIMIZER false CACHE BOOL "Build with Parameter Optimizer for Robot development")
 
+    SET(OPTION_EXTRA_TOOLS false CACHE BOOL "Build nfs2ac, nfsperf, translate and menuview")
+
     SET(OPTION_TRACKEDITOR true CACHE BOOL "Build the TrackEditor (Requires Java)")
 
     IF(APPLE)
