@@ -41,7 +41,6 @@ private:
     const bool allow_empty;
     std::vector<std::string> staging;
     int available, active, apply_btn, add, back, rm, error, errorl2, bg, cfg;
-    bool is_osggraph;
     std::vector<std::string>::const_iterator sel_player;
     RmGarageMenu garage;
     tRmDriverSelect ds;

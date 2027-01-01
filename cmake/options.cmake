@@ -53,10 +53,6 @@ MACRO(ADD_SD_COMPILE_OPTIONS)
 
     SET(OPTION_3RDPARTY_EXPAT true CACHE BOOL "Use 3rd party Expat library rather than bundled TXML")
 
-    SET(OPTION_3RDPARTY_SQLITE3 false CACHE BOOL "Use SQLite3 as database for record/replay")
-
-    SET(OPTION_SSGGRAPH true CACHE BOOL "Build PLib-based ssggraph graphics module")
-
     SET(OPTION_OSGGRAPH true CACHE BOOL "Build OpenScenGraph-based WIP osggraph graphics module")
 
     SET(OPTION_TINYGLTF false CACHE BOOL "Use tinygltf library")
@@ -64,6 +60,8 @@ MACRO(ADD_SD_COMPILE_OPTIONS)
     SET(OPTION_CLIENT_SERVER true CACHE BOOL "Build with Client/Server network architecture")
 
     SET(OPTION_PARAM_OPTIMIZER false CACHE BOOL "Build with Parameter Optimizer for Robot development")
+
+    SET(OPTION_EXTRA_TOOLS false CACHE BOOL "Build nfs2ac, nfsperf, translate and menuview")
 
     SET(OPTION_TRACKEDITOR true CACHE BOOL "Build the TrackEditor (Requires Java)")
 
@@ -76,11 +74,7 @@ MACRO(ADD_SD_COMPILE_OPTIONS)
     IF(UNIX)
       SET(OPTION_XRANDR true CACHE BOOL "XrandR")
       SET(OPTION_GLEXTPROTOTYPES true CACHE BOOL "Enable prototypes in glext.h")
-      #SET(OPTION_UNLOAD_SSGGRAPH true CACHE BOOL "If false, never unload ssggraph module (useful on some Linuxes to avoid XOrg crashes)")
     ENDIF(UNIX)
-
-    SET(OPTION_UNLOAD_SSGGRAPH true CACHE BOOL "If false, never unload ssggraph module (useful on some Linuxes to avoid XOrg crashes)")
-
 
     IF(OPTION_USE_MACPORTS)
        SET(CMAKE_MACOSX_RPATH TRUE)
@@ -149,17 +143,9 @@ MACRO(ADD_SD_COMPILE_OPTIONS)
       ADD_DEFINITIONS(-DTHIRD_PARTY_EXPAT)
     ENDIF(OPTION_3RDPARTY_EXPAT)
 
-    IF(OPTION_3RDPARTY_SQLITE3)
-      ADD_DEFINITIONS(-DTHIRD_PARTY_SQLITE3)
-    ENDIF(OPTION_3RDPARTY_SQLITE3)
-
     IF(OPTION_GLEXTPROTOTYPES)
       ADD_DEFINITIONS(-DGL_GLEXT_PROTOTYPES)
     ENDIF(OPTION_GLEXTPROTOTYPES)
-
-    IF(OPTION_UNLOAD_SSGGRAPH)
-      ADD_DEFINITIONS(-DUNLOAD_SSGGRAPH)
-    ENDIF(OPTION_UNLOAD_SSGGRAPH)
 
     IF(OPTION_TINYGLTF)
           ADD_DEFINITIONS(-DTINYGLTF)

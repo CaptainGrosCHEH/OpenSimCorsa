@@ -324,7 +324,6 @@ void pageDisplay()
         {GR_VAL_MONITOR_21BY9, "21:9"}, {GR_VAL_MONITOR_4BY3, "4:3"}, {0, 0} };
     static const Choice sounds[] = { {"openal", "Activé"}, {"disabled", "Coupé"}, {0, 0} };
     static const Choice synth[] = { {"yes", "Simulé"}, {"no", "Enregistrement d'origine"}, {0, 0} };
-    static const Choice replays[] = { {"0", "Non"}, {"2", "Faible"}, {"10", "Normal"}, {"30", "Élevé"}, {"100", "Parfait"}, {0, 0} };
     static const Choice languages[] = { {"", "Celle du système"}, {"fra", "Français"}, {"eng", "English"},
         {"spa", "Español"}, {"cat", "Català"}, {0, 0} };
 
@@ -409,8 +408,7 @@ void pageDisplay()
         { "Langue du jeu", 0, "config/language.xml", "Language", "language", 0, languages, 0, 0, 0 },
         { "Attendre avant le départ", "La course ne démarre que quand tu appuies sur Entrée.",
           RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_STARTPAUSED, 0, OnOff, 0, 0, 0 },
-        { "Rouler après l'arrivée", 0, RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_COOLDOWN, 0, OnOff, 0, 0, 0 },
-        { "Enregistrer un replay", 0, RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_REPLAY_RATE, 0, replays, 0, 0, 0 }
+        { "Rouler après l'arrivée", 0, RACE_ENG_CFG, RM_SECT_RACE_ENGINE, RM_ATTR_COOLDOWN, 0, OnOff, 0, 0, 0 }
     };
 
     title("Affichage et son");

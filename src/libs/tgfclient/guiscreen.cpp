@@ -1185,7 +1185,7 @@ void gfScrOpenGlFeatures()
     }
     int maxTex = 0;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTex);
-    if (maxTex > 16384) // Max in-game supported value (must be consistent with graphicsconfig.cpp)
+    if (maxTex > 16384) // Max in-game supported value
         maxTex = 16384;
     GfglFeatures::self().select(GfglFeatures::TextureMaxSize, maxTex);
 }
@@ -1295,7 +1295,7 @@ bool GfScrInitSDL2()
     // Create Window
     if(GfScrCreateMenuWindow())
     {
-        // Only needed for ssggraph
+        // What the card can do: the final image of osggraph needs it, for its samples
         gfScrOpenGlFeatures();
 
         GfScrInitialWindowedPosition();

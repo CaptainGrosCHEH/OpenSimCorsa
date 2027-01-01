@@ -42,16 +42,10 @@
 /* list of available simulation engine */
 static const int DefaultSimuVersion = 0;
 static const char *SimuVersionList[] =
-    { RM_VAL_MOD_SIMU_V5, RM_VAL_MOD_SIMU_REPLAY };
-static const char *SimuVersionDispNameList[] = 	{ "V5.0", "Replay" };
+    { RM_VAL_MOD_SIMU_V5 };
+static const char *SimuVersionDispNameList[] = 	{ "V5.0" };
 static const int NbSimuVersions = sizeof(SimuVersionList) / sizeof(SimuVersionList[0]);
 static int CurSimuVersion = DefaultSimuVersion;
-
-/* list of available replay record schemes */
-static const char *ReplaySchemeList[] = {RM_VAL_REPLAY_OFF, RM_VAL_REPLAY_LOW, RM_VAL_REPLAY_NORMAL, RM_VAL_REPLAY_HIGH, RM_VAL_REPLAY_PERFECT};
-static const char *ReplaySchemeDispNameList[] = 	{"off", "Low", "Normal", "High", "Perfect"};
-static const int NbReplaySchemes = sizeof(ReplaySchemeList) / sizeof(ReplaySchemeList[0]);
-static int CurReplayScheme = 0;
 
 /* list of available start paused schemes */
 static const char *StartPausedSchemeList[] = {RM_VAL_ON, RM_VAL_OFF};
@@ -65,7 +59,6 @@ static int CurCooldownScheme = 0; // On
 
 /* gui label ids */
 static int SimuVersionId;
-static int ReplayRateSchemeId;
 
 static int StartPausedSchemeId;
 
@@ -124,9 +117,6 @@ static void SaveSkillLevel()
 static void loadSimuCfg(void)
 {
     const char *simuVersionName;
-#ifdef THIRD_PARTY_SQLITE3
-    const char *replayRateSchemeName;
-#endif
     const char *startPausedSchemeName;
     const char *cooldownSchemeName;
 
@@ -156,21 +146,6 @@ static void loadSimuCfg(void)
         CurSimuVersion = DefaultSimuVersion;
     }
 
-    // Replay Rate
-#ifdef THIRD_PARTY_SQLITE3
-    replayRateSchemeName = GfParmGetStr(paramHandle, RM_SECT_RACE_ENGINE, RM_ATTR_REPLAY_RATE, ReplaySchemeList[0]);
-    for (i = 0; i < NbReplaySchemes; i++)
-    {
-        if (strcmp(replayRateSchemeName, ReplaySchemeList[i]) == 0)
-        {
-            CurReplayScheme = i;
-            break;
-        }
-    }
-#else
-    CurReplayScheme = 0;
-#endif
-
     // startpaused
     startPausedSchemeName = GfParmGetStr(paramHandle,RM_SECT_RACE_ENGINE, RM_ATTR_STARTPAUSED, StartPausedSchemeList[1]);
     for (i = 0; i < NbStartPausedSchemes; i++)
@@ -199,11 +174,6 @@ static void loadSimuCfg(void)
         GfuiComboboxAddText(ScrHandle, SkillLevelCombo, SkillLevels[i]);
 
     GfuiLabelSetText(ScrHandle, SimuVersionId, SimuVersionDispNameList[CurSimuVersion]);
-    GfuiLabelSetText(ScrHandle, ReplayRateSchemeId, ReplaySchemeDispNameList[CurReplayScheme]);
-
-#ifndef THIRD_PARTY_SQLITE3
-    GfuiEnable(ScrHandle, ReplayRateSchemeId, GFUI_DISABLE);
-#endif
     GfuiLabelSetText(ScrHandle, StartPausedSchemeId, StartPausedSchemeList[CurStartPausedScheme]);
     GfuiLabelSetText(ScrHandle, CooldownSchemeId, CooldownSchemeList[CurCooldownScheme]);
     ReadAICfg();
@@ -215,7 +185,6 @@ static void storeSimuCfg(void * /* dummy */)
 {
     void *paramHandle = GfParmReadFileLocal(RACE_ENG_CFG, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
     GfParmSetStr(paramHandle, RM_SECT_MODULES, RM_ATTR_MOD_SIMU, SimuVersionList[CurSimuVersion]);
-    GfParmSetStr(paramHandle, RM_SECT_RACE_ENGINE, RM_ATTR_REPLAY_RATE, ReplaySchemeList[CurReplayScheme]);
     GfParmSetStr(paramHandle, RM_SECT_RACE_ENGINE, RM_ATTR_STARTPAUSED, StartPausedSchemeList[CurStartPausedScheme]);
     GfParmSetStr(paramHandle, RM_SECT_RACE_ENGINE, RM_ATTR_COOLDOWN, CooldownSchemeList[CurCooldownScheme]);
     GfParmWriteFile(NULL, paramHandle, "raceengine");
@@ -259,30 +228,6 @@ onChangeSimuRight(void *)
 {
     onChangeSimuVersion(1);
 }
-
-#ifdef THIRD_PARTY_SQLITE3
-/* Change the replay rate scheme */
-static void
-onChangeReplayRateScheme(int dir)
-{
-    CurReplayScheme =
-        (CurReplayScheme + NbReplaySchemes + dir) % NbReplaySchemes;
-
-    GfuiLabelSetText(ScrHandle, ReplayRateSchemeId, ReplaySchemeDispNameList[CurReplayScheme]);
-}
-
-static void
-onChangeReplayRateLeft(void *)
-{
-    onChangeReplayRateScheme(-1);
-}
-
-static void
-onChangeReplayRateRight(void *)
-{
-    onChangeReplayRateScheme(1);
-}
-#endif
 
 /* Change the startpaused scheme */
 static void
@@ -352,12 +297,6 @@ SimuMenuInit(void *prevMenu)
     SimuVersionId = GfuiMenuCreateLabelControl(ScrHandle,menuDescHdle,"simulabel");
     GfuiMenuCreateButtonControl(ScrHandle, menuDescHdle, "simuleftarrow", NULL, onChangeSimuLeft);
     GfuiMenuCreateButtonControl(ScrHandle, menuDescHdle, "simurightarrow", NULL, onChangeSimuRight);
-
-    ReplayRateSchemeId = GfuiMenuCreateLabelControl(ScrHandle, menuDescHdle, "replayratelabel");
-#ifdef THIRD_PARTY_SQLITE3
-    GfuiMenuCreateButtonControl(ScrHandle, menuDescHdle, "replayrateleftarrow", NULL, onChangeReplayRateLeft);
-    GfuiMenuCreateButtonControl(ScrHandle, menuDescHdle, "replayraterightarrow", NULL, onChangeReplayRateRight);
-#endif
 
     StartPausedSchemeId = GfuiMenuCreateLabelControl(ScrHandle, menuDescHdle, "startpausedlabel");
 

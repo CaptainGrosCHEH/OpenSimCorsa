@@ -31,7 +31,7 @@ web                  : speed-dreams.sourceforge.net
 
 // Warning this code is VERY rough and unfinished
 
-// TODO: Make a real SD module (dynamically loadable, like simuvx, human, ssggraph ...).
+// TODO: Make a real SD module (dynamically loadable, like simuvx, human, osggraph ...).
 
 
 #include <cstdio>

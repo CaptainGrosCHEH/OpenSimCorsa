@@ -1,23 +1,34 @@
 # Discussion « voiture », Boxer RS : liste du 2027-01-01
 
-Branche `contenu`, dossier `contenu/cars/` (et `contenu/outils/boxer-rs/`). Tirée de deux vidéos de Sébastien. Le but est le réalisme : partir de la vraie
+Branche `contenu`, dossier `contenu/cars/` (et `contenu/outils/boxer-rs/`, `contenu/outils/banc/`). Tirée de deux vidéos de Sébastien. Le but est le réalisme : partir de la vraie
 911 GT3 RS, avec des sources. **Ce qui vient de Sébastien est marqué (S)**. Rien dans `src/` : le demander dans `contenu/DEMANDES.md`.
 
-## À faire tout de suite
+**État au 2027-01-01, 22 h : liste terminée**, tout est poussé sur `contenu`. Ce qui reste est à la fin.
 
-1. **Le volant cache le premier chiffre de la vitesse** dans la vue pilote : on lit « .26 » au lieu de « 126 », dès 100 km/h. Vérifier la place de l'œil, du volant et de
-   l'écran par rapport à la vraie voiture, et corriger ce qui s'en écarte, plutôt que déplacer seulement le chiffre.
-2. **L'écran central est caché par les affichages du jeu** (compte-tours et télémétrie) à droite : rien à changer dans la voiture, le moteur s'en occupe. Ne pas le déplacer pour ça.
-3. **(S) Feux** : comparer place, taille et forme à la vraie voiture, avant et arrière, et le troisième feu stop. Dans la vidéo, les feux de position arrière ne se voient presque pas la nuit
-   et le stop est un rond qui déborde de la carrosserie. Préparer les images et les positions des clignotants, du feu de recul et du feu de pluie.
-4. **Adhérence et freinage à confronter au réel** : 1,79 g en virage et 1,53 à 1,63 g au freinage sur le sec, mesurés entre 110 et 240 km/h. Comparer à des essais de la vraie voiture, pneus
-   équivalents, et corriger la voiture seulement si l'écart vient d'elle. Le mouillé, lui, dépend du moteur.
+## Points de la liste
 
-## Quand le moteur sera prêt (voir `habillage/COCKPIT.md` et `contenu/REPONSES.md`)
+1. ~~**Le volant cache le premier chiffre de la vitesse**~~ : fait le 2027-01-01 (5889bd18). Œil et volant à leur vraie place.
+2. ~~**L'écran central est caché par les affichages du jeu**~~ : rien à changer dans la voiture, c'est au moteur.
+3. ~~**(S) Feux**~~ : fait le 2027-01-01 (21558a19, e48565df). Vraies formes, clignotants, recul, troisième stop. Feu de brouillard au centre du bandeau, comme la 992.
+4. ~~**Adhérence et freinage**~~ : fait le 2027-01-01 (fcc254d6). L'appui était juste mais mal réparti : 20 % sur l'avant au lieu d'environ 32. Virage lent 1,35 g, 100 à 0 en 28 m.
+5. ~~**(S) Rétroviseurs**~~ : fait le 2027-01-01 (5410c1cd). Centre et gauche vus en jeu, **pas le droit**.
+6. ~~**(S) Vue sans volant**~~ : fait le 2027-01-01 (2485ac32), validée par Sébastien.
+7. ~~**Cadrans rétroéclairés la nuit**~~ : fait le 2027-01-01 (21558a19).
+8. ~~**Essuie-glaces**~~ : fait le 2027-01-01 (c897b802). Balais de 530 et 575 mm, comme les vrais.
+9. ~~**Images des freins à éclaircir**~~ : fait le 2027-01-01 (21558a19).
 
-5. **(S) Rétroviseurs fonctionnels** : central et deux latéraux. Objets séparés nommés `retro-centre`, `retro-gauche`, `retro-droit` (noms proposés, à confirmer), coordonnées d'image
-   de 0 à 1, orientés comme dans la vraie voiture. Le central est une plaque grise aujourd'hui. Ils peuvent être découpés dès maintenant.
-6. **(S) Vue tableau de bord sans volant** : vérifier que tout ce que cachait le volant est fini (colonne, commodos, bas des compteurs), et donner la position de l'œil.
-7. **Cadrans rétroéclairés la nuit** : chiffres illisibles dans le noir, seules les aiguilles et l'écran se voient. Prévoir l'image éclairée.
-8. Essuie-glaces, si le moteur les ajoute : balais en objets séparés, avec leur axe.
-9. Images des freins à éclaircir quand le moteur aura corrigé leur éclairage.
+## Fait en plus
+
+- ~~Images trop lourdes~~ : 543 Mo avant, 199 après, même aspect (2485ac32).
+- ~~Feux de brouillard de la Cavallo 360~~ : deux, comme la 360 européenne (e48565df).
+- ~~**(S) Son étouffé dans l'habitacle**~~ : mesuré ici (974f7d54), corrigé par le moteur (0a17b699). Remesuré en jeu : 12 à 13 dB d'aigus rendus sur la Boxer. Sébastien a validé
+  le son calculé hors du jeu, pas encore celui du jeu.
+- ~~Banc d'essai rangé dans le dépôt~~ : `contenu/outils/banc/`. ~~Méthode générale~~ : `contenu/README.md`.
+
+## Reste à faire
+
+- Chez Sébastien : adhérence en virage lent, effort au volant, son dans le jeu. Rien de tout cela n'a été essayé avec un volant ni sous Windows.
+- Regarder en jeu le rétroviseur droit, et les feux de recul.
+- Sources à trouver : part de l'appui avant de la 992 GT3 RS (31 % est une estimation), largeur du feu de brouillard, isolation de l'habitacle (`wall` 600), bourdonnement de l'habitacle.
+- Frein léger en plein virage vers 105 km/h : la voiture dérive jusqu'à 14 degrés au banc, sans partir en tête-à-queue. À comparer à une vraie GT3 RS.
+- Cavallo 360 : 0 à 100 en 5,9 s au banc. Le départ du banc est mauvais ; 100 à 200 en 9,6 s. À comparer à des essais. Feu de recul absent, au centre des feux ronds intérieurs.

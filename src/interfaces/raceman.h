@@ -511,24 +511,12 @@ enum { RM_SCENARIO_STEADY, RM_SCENARIO_RAIN, RM_SCENARIO_CLEAR, RM_SCENARIO_SHOW
 #define RM_ATTR_MOD_GRAPHIC		"graphic"
 
 #define RM_VAL_MOD_SIMU_V5      "simuv5"
-#define RM_VAL_MOD_SIMU_REPLAY	"simureplay"
 #define RM_VAL_MOD_TRACK		"track"
-#define RM_VAL_MOD_SSGRAPH		"ssggraph"
 #define RM_VAL_MOD_OSGGRAPH		"osggraph"
-
-/* Replay Settings */
-
-#define RM_VAL_REPLAY_OFF		"0"
-#define RM_VAL_REPLAY_LOW		"2"
-#define RM_VAL_REPLAY_NORMAL	"10"
-#define RM_VAL_REPLAY_HIGH		"30"
-#define RM_VAL_REPLAY_PERFECT	"100"
 
 /* Race Engine itself */
 
 #define RM_SECT_RACE_ENGINE	"Race Engine"
-
-#define RM_ATTR_REPLAY_RATE		"replay rate"
 
 #define RM_ATTR_STARTPAUSED		"startpaused"
 #define RM_ATTR_COOLDOWN		"cooldown"

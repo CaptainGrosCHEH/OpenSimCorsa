@@ -33,8 +33,7 @@ const Robot Robots[] =
     { "simplix",  "Simplix",  "Le plus rapide, trajectoires calculées" },
     { "usr",      "USR",      "Agressif au dépassement" },
     { "dandroid", "Dandroid", "Prudent" },
-    { "axiom",    "Axiom",    "Lent, pour s'échauffer" },
-    { "urbanski", "Urbanski", "Expérimental" }
+    { "axiom",    "Axiom",    "Lent, pour s'échauffer" }
 };
 const int NbRobots = sizeof(Robots) / sizeof(Robots[0]);
 
