@@ -180,6 +180,7 @@ void grInitSound(tSituation* s, int ncars)
 	sound_interface->setTurboSound("data/sound/turbo1.wav");
 	sound_interface->setBackfireLoopSound("data/sound/backfire_loop.wav");
 	sound_interface->setSnowRideSound("data/sound/snow_ride.wav");
+	sound_interface->setRainSounds("data/sound/pneu-eau.wav", "data/sound/pluie-toit.wav");
 
 	for (i = 0; i < NB_CRASH_SOUND; i++) {
 		sprintf(buf, "data/sound/crash%d.wav", i+1);

@@ -45,6 +45,12 @@ public:
     static void lightScenery(osg::Node *scenery);
     static void update(float wetness, float rain, const osg::Vec3 &zenith);
 
+    // Dry line: see tTrackLocalInfo
+    static void updateDrying(const float *left, int w, int h, float x, float y, float cell, double now);
+
+    // For what is seen in water, or through it
+    static void receiveLastImage(osg::StateSet *state);
+
     // Things that give their own light: they glow in the final image
     static void glow(osg::StateSet *state, float strength, bool fog);
 

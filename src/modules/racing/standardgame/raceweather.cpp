@@ -119,7 +119,9 @@ void ReWeatherInit()
     unsigned dice = (unsigned)(time(NULL) / 86400) * 2654435761u + (unsigned)duration * 40503u;
     for (const char *c = ReInfo->track->name; c && *c; c++)
         dice = dice * 31u + (unsigned char)*c;
-    dice ^= dice >> 15;
+    for (int i = 0; i < 2; i++)
+        dice = (dice ^ dice >> 16) * 0x45d9f3bu;
+    dice ^= dice >> 16;
     cycle = MAX(200.0, MIN(900.0, duration / 2.5));
     ahead = dice % 3 == 0 ? 0.02 * cycle : cycle - 20.0 - (dice / 3) % 70;
     target = scenario == RM_SCENARIO_UNSETTLED && dice % 3 == 0 ? peak : 0.0;

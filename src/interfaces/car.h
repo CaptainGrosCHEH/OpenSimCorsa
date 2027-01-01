@@ -501,6 +501,8 @@ typedef struct
     float   exhaustTemp;            /**< deg C, gas at the end of the headers */
     float   waterTemp;              /**< deg C, for the instruments */
     float   oilTemp;                /**< deg C, for the instruments */
+    float   wetHere;                /**< water under the wheels: 0 dry, 0.5 wet, 1 flooded */
+    float   rainHere;               /**< rain that falls on the car, as track->local.rainLevel */
     float   aeroFlap;               /**< active aerodynamics: 1 open (less drag), 0 normal, -1 air brake */
     int     aids;                   /**< what the electronics of the car are doing, RM_AID_* */
 #define RM_AID_ABS          0x01    /**< the ABS holds a wheel */

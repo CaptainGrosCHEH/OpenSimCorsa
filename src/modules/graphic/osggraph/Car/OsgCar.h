@@ -89,6 +89,14 @@ private :
     double wiperPhase;  // 0 to 1: there and back
     double wiperRest;   // s, before the next sweep
     double wiperLast;
+    double wiperStart;  // s, last time they left their place
+
+    enum { Drops, Time, Open, Back, Start, Length, Side, Speed, NbGlass };
+    osg::ref_ptr<osg::Uniform> glass[NbGlass];  // for the drops on the windscreen
+    float glassWet;
+
+    void wetWindscreen(osg::Node *car);
+    void updateWindscreen(double now);
 
     void loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded);
     void updateWipers(double now);

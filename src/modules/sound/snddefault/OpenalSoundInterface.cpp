@@ -293,6 +293,8 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 	dirt.schar = &CarSoundData::dirt;
 	dirt_skid.schar = &CarSoundData::dirt_skid;
 	snow.schar = &CarSoundData::snow;
+	water.schar = &CarSoundData::water;
+	roof.schar = &CarSoundData::roof;
 	road.schar = &CarSoundData::road;
 	metal_skid.schar = &CarSoundData::drag_collision;
 	backfire_loop.schar = &CarSoundData::engine_backfire;
@@ -510,6 +512,14 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 	snow.snd = snow_ride_sound;
 	sortSingleQueue(car_sound_data, &snow, n_cars);
 	setMaxSoundCar(car_sound_data, &snow);
+
+	water.snd = water_sound;
+	sortSingleQueue(car_sound_data, &water, n_cars);
+	setMaxSoundCar(car_sound_data, &water);
+
+	roof.snd = roof_sound;
+	sortSingleQueue(car_sound_data, &roof, n_cars);
+	setMaxSoundCar(car_sound_data, &roof);
 
 	metal_skid.snd = metal_skid_sound;
 	sortSingleQueue (car_sound_data, &metal_skid, n_cars);

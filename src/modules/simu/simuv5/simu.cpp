@@ -108,6 +108,9 @@ updateInstruments(tCar *car)
     if (car->aero.active)
         aids |= RM_AID_AERO;
     priv->aids = aids;
+    priv->rainHere = SimRain;
+    priv->wetHere = 0.25f * (SimSurfaceWetAt(car->wheel[0].pos.x, car->wheel[0].pos.y) + SimSurfaceWetAt(car->wheel[1].pos.x, car->wheel[1].pos.y)
+        + SimSurfaceWetAt(car->wheel[2].pos.x, car->wheel[2].pos.y) + SimSurfaceWetAt(car->wheel[3].pos.x, car->wheel[3].pos.y));
     priv->aeroFlap = car->aero.active ? car->aero.flap : 0.0f;
 }
 

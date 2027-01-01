@@ -20,18 +20,15 @@ Reste du lot 1 : les faisceaux n'ont pas d'ombres (un phare éclaire à travers 
 
 ## Lot 2 : pluie et adhérence
 
-7. **(S) Pas de pluie malgré le réglage.** « Averses » commence toujours au sec : `wanted()` dans `raceweather.cpp`, pluie entre 30 et 65 % d'un cycle de
-   240 s au moins. Sur 10 minutes, elle arrive à 72 s puis monte en 40 s par niveau ; il avait roulé 73 s. Commencer plus tôt, ou parfois sous la pluie,
-   et annoncer dans le launcher quand elle arrive. Vérifier aussi « Stable » avec pluie, visible dès le départ.
-8. **(S) Presque aucune différence entre sec et mouillé.** Mesuré sur les vidéos, entre 110 et 160 km/h : virage 1,79 g sec, 1,36 g mouillé (-24 %) ;
-   **freinage 1,53 g sec, 1,44 g mouillé (-6 %)**, et 1,63 contre 1,55 au-dessus de 160. Piste « Mouillé », pneus pluie, à comparer à des
-   slicks medium. Trouver pourquoi le freinage baisse si peu (`surface.cpp`, tableau `Tarmac`, ABS, glissement), puis caler l'ensemble sur des
-   mesures réelles : adhérence, distances de freinage, écart de temps au tour sec et pluie. Le volant doit aussi s'alléger.
-9. « Mouillé » choisi à la main sèche dès le départ si l'averse n'a pas commencé (constante de 300 s). Le sol choisi doit rester tel quel
-   jusqu'à la pluie, ou sécher à une vitesse réaliste.
-10. **(S) Sol mouillé laid** : bitume bleu-gris avec un motif répété. Flaques selon le relief, vrais reflets (ciel, voitures, feux), trajectoire qui sèche
-    en premier, traces de pneus dans l'eau, gerbes derrière les voitures qui gênent la vue.
-11. Bruit de la pluie et de l'eau sous les pneus (rien aujourd'hui), gouttes sur le pare-brise, essuie-glaces.
+7. ~~**(S) Pas de pluie malgré le réglage.** « Averses » commence toujours au sec : `wanted()` dans `raceweather.cpp`, pluie entre 30 et 65 % d'un cycle de 240 s au moins. Sur 10 minutes, elle arrive à 72 s puis monte en 40 s par niveau ; il avait roulé 73 s. Commencer plus tôt, ou parfois sous la pluie, et annoncer dans le launcher quand elle arrive. Vérifier aussi « Stable » avec pluie, visible dès le départ.~~ (2027-01-01)
+8. ~~**(S) Presque aucune différence entre sec et mouillé.** Mesuré sur les vidéos, entre 110 et 160 km/h : virage 1,79 g sec, 1,36 g mouillé (-24 %) ; **freinage 1,53 g sec, 1,44 g mouillé (-6 %)**, et 1,63 contre 1,55 au-dessus de 160. Piste « Mouillé », pneus pluie, à comparer à des slicks medium. Trouver pourquoi le freinage baisse si peu (`surface.cpp`, tableau `Tarmac`, ABS, glissement), puis caler l'ensemble sur des mesures réelles : adhérence, distances de freinage, écart de temps au tour sec et pluie. Le volant doit aussi s'alléger.~~ (2027-01-01)
+9. ~~« Mouillé » choisi à la main sèche dès le départ si l'averse n'a pas commencé (constante de 300 s). Le sol choisi doit rester tel quel jusqu'à la pluie, ou sécher à une vitesse réaliste.~~ (2027-01-01)
+10. ~~**(S) Sol mouillé laid** : bitume bleu-gris avec un motif répété. Flaques selon le relief, vrais reflets (ciel, voitures, feux), trajectoire qui sèche en premier, traces de pneus dans l'eau, gerbes derrière les voitures qui gênent la vue.~~ (2027-01-01)
+11. ~~Bruit de la pluie et de l'eau sous les pneus (rien aujourd'hui), gouttes sur le pare-brise, essuie-glaces.~~ (2027-01-01)
+
+Reste du lot 2 : pas de traces de pneus visibles dans l'eau (la trajectoire qui sèche, si). Les reflets ne montrent que ce qui est à l'écran. Gouttes et balais : voitures qui ont
+`pare-brise` et `Wipers`. Le robot dandroid tape un peu les murs sous la pluie. Cause du freinage trop bon sur le mouillé : sur le sec, la Boxer est limitée par ses freins, pas par ses
+pneus, et les pneus pluie tenaient trop bien.
 
 ## Lot 3 : caméras et rétroviseurs
 

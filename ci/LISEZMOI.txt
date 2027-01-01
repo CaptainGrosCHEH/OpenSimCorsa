@@ -101,7 +101,12 @@ Documents\OpenSimRacing.settings\telemetrie (les 10 derniers fichiers).
 PNEUS ET SOL
 "Piste et meteo", puis options : "Sol / humidite" regle l'etat de la piste (sec,
 humide, mouille, detrempe, terre, neige, glace). La piste se mouille quand il
-pleut et seche ensuite.
+pleut. Elle seche lentement, d'abord sous les roues : une trajectoire seche se
+forme. Mouille, les pneus pluie tiennent environ un quart de moins que des medium
+sur le sec ; les medium, bien moins encore.
+Meteo "Averses" : la premiere arrive dans la minute et demie, ou des le depart.
+Flaques, reflets et gouttes demandent "Image finale" et "Eclairage de la piste",
+page AFFICHAGE. Gouttes et essuie-glaces : seulement les voitures prevues pour.
 Les pneus se choisissent au depart : tendre, medium, dur, intermediaire, pluie,
 terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
 froids, trop chauds ou uses adherent moins, les freins chauffent.

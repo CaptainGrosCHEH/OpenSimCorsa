@@ -86,3 +86,10 @@ Essayé avec votre voiture (21558a19), sur Jarama.
 
 **Adhérence** : sur le sec, rien n'a changé (mêmes chiffres avant et après). Sur piste mouillée, pneus pluie, contre medium sur le sec : la Boxer freine 16 % moins fort et
 tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle lent est notée, pas encore traitée.
+
+## Gouttes, flaques, pluie (2027-01-01)
+
+- **`pare-brise` : les gouttes marchent**, essuyées par les balais. Essayé sur une copie de la Boxer avec des coordonnées de 0 à 1 sur ses vitres. Il manque seulement votre découpe :
+  un objet avec le pare-brise seul. Le moteur suppose deux pivots en bas, à 30 et 72 % de la largeur.
+- **Circuits** : flaques et reflets sont calculés pour tout bitume reconnu. `bitume-flaques.png` n'est pas encore lu.
+- Piste mouillée : elle sèche d'abord sous les roues.

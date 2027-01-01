@@ -21,6 +21,7 @@
 #include <osg/Group>
 #include <osgUtil/Simplifier>
 #include <osgViewer/Viewer>
+#include <osg/PolygonOffset>
 #include <osg/Program>
 #include <osg/Geode>
 #include <osg/Geometry>
@@ -843,6 +844,7 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
         gCar->addChild(TachometerSelector.get());
 
     loadWipers(gCar.get(), loader, loaded);
+    wetWindscreen(gCar.get());
 
     this->cockpit = new SDCockpit(car);
     if (!this->cockpit->empty())
@@ -1208,6 +1210,7 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
         TachometerSelector->setStateSet(needles);
 
     updateWipers(s->currentTime);
+    updateWindscreen(s->currentTime);
     wheels.updateWheels();
 
     this->carTransform->setMatrix(mat);
@@ -1284,6 +1287,7 @@ void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedMod
     wipers.clear();
     wiperPhase = wiperRest = 0.0;
     wiperLast = -1000.0;
+    wiperStart = -1.0;
     for (int i = 1; i <= nb; i++)
     {
         const std::string path = section + "/" + std::to_string(i);
@@ -1320,6 +1324,99 @@ void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedMod
     }
 }
 
+namespace {
+
+// A second skin on the windscreen, where the drops are drawn
+class DropSkin : public osg::NodeVisitor
+{
+public:
+    DropSkin() : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), found(false) {}
+
+    virtual void apply(osg::Group &group)
+    {
+        if (group.getName() != "pare-brise")
+        {
+            traverse(group);
+            return;
+        }
+        found = true;
+        // Cars of the same model share it
+        for (unsigned int i = 0; i < group.getNumChildren(); i++)
+            if (group.getChild(i)->getName() == "gouttes")
+                return;
+
+        osg::ref_ptr<osg::Group> skin = new osg::Group;
+        osg::ref_ptr<osg::Program> program = SDEffects::program("car.vert", "pare-brise.frag", "");
+
+        if (!program)
+            return;
+        for (unsigned int i = 0; i < group.getNumChildren(); i++)
+            if (osg::Geode *geode = group.getChild(i)->asGeode())
+            {
+                osg::ref_ptr<osg::Geode> copy = osg::clone(geode, osg::CopyOp::SHALLOW_COPY);
+
+                copy->setStateSet(NULL);
+                skin->addChild(copy.get());
+            }
+
+        osg::StateSet *state = skin->getOrCreateStateSet();
+
+        state->setAttributeAndModes(program.get(), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setAttributeAndModes(new osg::Depth(osg::Depth::LEQUAL, 0.0, 1.0, false), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setAttributeAndModes(new osg::PolygonOffset(-1.0f, -2.0f), osg::StateAttribute::ON);
+        state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF | osg::StateAttribute::OVERRIDE);
+        state->setRenderBinDetails(14, "RenderBin");
+        SDEffects::receiveLastImage(state);
+        skin->setName("gouttes");
+        skin->setDataVariance(osg::Object::DYNAMIC);
+        group.addChild(skin.get());
+    }
+
+    bool found;
+};
+
+} // namespace
+
+void SDCar::wetWindscreen(osg::Node *body)
+{
+    static const char *const Names[] = { "gouttes", "temps", "balai", "retour", "dernierCoup", "dureeCoup", "sensBalai", "vitesse" };
+    DropSkin skin;
+
+    glassWet = 0.0f;
+    glass[0] = NULL;
+    if (!SDEffects::finalImage || !SDEffects::sceneryLight)
+        return;
+    LODSelector->accept(skin);
+    if (!skin.found)
+        return;
+    for (int i = 0; i < NbGlass; i++)
+    {
+        glass[i] = new osg::Uniform(Names[i], 0.0f);
+        glass[i]->setDataVariance(osg::Object::DYNAMIC);
+        body->getOrCreateStateSet()->addUniform(glass[i].get());
+    }
+    glass[Side]->set(!wipers.empty() && wipers[0].angle < 0.0f ? 1.0f : -1.0f);
+}
+
+void SDCar::updateWindscreen(double now)
+{
+    if (!glass[0])
+        return;
+
+    // It stays wet for a while after the rain, and the cars ahead throw water on it too
+    const float rain = std::min(1.0f, getRender()->getRain() / 2.0f);
+
+    glassWet += (rain - glassWet) * (rain > glassWet ? 0.05f : 0.002f);
+    glass[Drops]->set(glassWet < 0.02f ? 0.0f : 0.25f + 0.6f * glassWet);
+    glass[Time]->set((float)fmod(now + 10.0, 3600.0));
+    glass[Open]->set((float)(0.5 - 0.5 * cos(2.0 * osg::PI * wiperPhase)));
+    glass[Back]->set(wiperPhase > 0.5 ? 1.0f : 0.0f);
+    glass[Start]->set(wiperStart < 0.0 ? -1.0f : (float)fmod(wiperStart + 10.0, 3600.0));
+    glass[Length]->set(getRender()->getRain() < 1.5f ? 60.0f / 45.0f : 60.0f / 65.0f);
+    glass[Speed]->set(std::min(1.0f, (float)fabs(car->_speed_x) / 45.0f));
+}
+
 void SDCar::updateWipers(double now)
 {
     const double dt = now - wiperLast;
@@ -1336,11 +1433,14 @@ void SDCar::updateWipers(double now)
         wiperRest -= dt;
         if (rain < 0.15f || wiperRest > 0.0)
             return;
+        wiperStart = now;
     }
     wiperPhase += dt * (rain < 1.5f ? 45.0 : 65.0) / 60.0;
     if (wiperPhase >= 1.0)
     {
         wiperPhase = rain > 0.8f ? wiperPhase - 1.0 : 0.0;
+        if (wiperPhase > 0.0)
+            wiperStart = now;
         wiperRest = rain > 0.5f ? 1.5 : 4.0;
     }
 

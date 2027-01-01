@@ -34,6 +34,7 @@ SoundInterface::SoundInterface(float sampling_rate, int n_channels)
 	dirt_ride_sound = NULL;
 	dirt_skid_sound = NULL;
 	snow_ride_sound = NULL;
+	water_sound = roof_sound = NULL;
 	metal_skid_sound=NULL;
 	axle_sound=NULL;
 	turbo_sound=NULL;
@@ -72,6 +73,8 @@ SoundInterface::SoundInterface(float sampling_rate, int n_channels)
 	snow.snd = NULL;
 	snow.max_vol = 0.0f;
 	snow.id = 0;
+	water = snow;
+	roof = snow;
 	metal_skid.schar=NULL;
 	metal_skid.snd=NULL;
 	metal_skid.max_vol=0.0f;
@@ -192,6 +195,11 @@ void SoundInterface::setSnowRideSound(const char * sound_name)
 {
 	Sound* sound = addSample(sound_name, ACTIVE_VOLUME | ACTIVE_PITCH, true);
 	snow_ride_sound = sound;
+}
+void SoundInterface::setRainSounds(const char* tyres, const char* on_roof)
+{
+	water_sound = addSample(tyres, ACTIVE_VOLUME | ACTIVE_PITCH, true);
+	roof_sound = addSample(on_roof, ACTIVE_VOLUME | ACTIVE_PITCH, true);
 }
 void SoundInterface::setMetalSkidSound (const char* sound_name)
 {
