@@ -514,6 +514,7 @@ int refresh(tSituation *s)
     double Z = eye[2];
     render->UpdateSky(s->currentTime, s->accelTime, X, Y);
 
+    cam->setOnBoard(screens->getActiveView()->getCamera()->place != Camera::Away);
     int drawDriver = cam->getDrawDriver();
     int drawCurrent = cam->getDrawCurrent();
     cars->updateCars(s, curCar, drawCurrent, drawDriver, cam);

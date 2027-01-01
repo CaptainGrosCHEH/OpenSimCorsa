@@ -16,3 +16,12 @@ Fichier à part, pour ne pas gêner la fusion. **Lire `habillage/COCKPIT.md`** :
    et y reporter les nombres du correctif). Le claquement à la montée est fait (`shiftTime` sous 0.1), une seule fois.
    Un `engine model` inconnu donne maintenant un moteur choisi selon le régime.
 8. Appui, différentiel, aéro active, roues arrière directrices, `libutf8proc-dev` : **faits**.
+
+## Demandes du 2026-12-31 au soir (réponse du 2027-01-01)
+
+Mode d'emploi : `habillage/COCKPIT.md`, partie « Image ». 1 et 2 essayés avec la Boxer telle qu'elle est dans `contenu` (2a07156) ; 3 et 4 avec des pièces d'essai sur la Cavallo.
+
+1. Modèle allégé jamais chargé : **fait**, c'était bien ce bug.
+2. Vue pilote, toujours le modèle complet : **fait**, aussi pour le capot et le pare-chocs.
+3. Disque et étrier 3D : **fait**, `brake disc 3d` et `brake caliper 3d`, avec des variantes `front` et `rear`. En mètres.
+4. Relief et brillance : **fait**, par le nom de l'image : `-relief.png` et `-brillance.png`. Rien à déclarer.

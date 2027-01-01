@@ -43,10 +43,11 @@ private :
                                                  const char *medium_mod_name, const char *hard_mod_name,
                                                  const char *wet_mod_name, const char *extwet_mod_name,
                                                  osgLoader::loadedModels &loaded);
+    void *handle;
     bool compounds;
 
 public :
-    SDWheels() : car(nullptr) { }
+    SDWheels() : car(nullptr), handle(nullptr), compounds(false) { }
     osg::ref_ptr<osg::Node> initWheels(tCarElt *car_elt,void * handle,
         osgLoader::loadedModels &loaded);
     void updateWheels();

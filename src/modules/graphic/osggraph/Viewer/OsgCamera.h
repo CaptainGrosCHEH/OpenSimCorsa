@@ -79,6 +79,7 @@ private :
     int         drawDriver;
     int			drawBackground;	/* flag to draw the background */
     int			mirrorAllowed;	/* flag to allow the display of mirror */
+    bool        onBoard = false;
 
 protected:
     SDView *screen;
@@ -97,6 +98,10 @@ public:
     virtual void setZoom(int cmd) = 0;				/* Set the zoom with commands */
     virtual void loadDefaults(char *attr) = 0;			/* Load the default values from parameter file */
     virtual void onSelect(tCarElt *car, tSituation *s) = 0;	/* called when the camera is selected */
+
+    // Driver, bonnet, bumper: fixed on the car it looks from
+    void setOnBoard(bool b) { onBoard = b; }
+    bool isOnBoard() const { return onBoard; }
 
     virtual float getLODFactor(float x, float y, float z) = 0;	/* Get the LOD factor for an object located at x,y,z */
 
