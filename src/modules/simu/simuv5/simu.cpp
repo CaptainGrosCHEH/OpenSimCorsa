@@ -32,6 +32,7 @@
 tCar   *SimCarTable = 0;
 
 tdble  SimDeltaTime;
+bool SimFormation = false;
 
 int    SimTelemetry = -1;
 
@@ -634,6 +635,7 @@ SimUpdate(tSituation *s, double deltaTime)
     tCar *car;
 
     SimDeltaTime = (tdble) deltaTime;
+    SimFormation = s->_formation != 0;
 
     SimAtmosphereUpdate(s);
     SimSurfaceUpdate(deltaTime);
@@ -667,7 +669,10 @@ SimUpdate(tSituation *s, double deltaTime)
             }
         }
 
-        if (s->_raceState & RM_RACE_PRESTART &&
+        // Five red lights: who moves before the end is punished, not held
+        const bool free = s->_startType == RM_START_LIGHTS;
+
+        if (s->_raceState & RM_RACE_PRESTART && !(free && car->carElt->_driverType == RM_DRV_HUMAN) &&
                 (car->carElt->_skillLevel < PRO || !(s->_features & RM_FEATURE_PENALTIES)))
         {
             car->ctrl->brakeCmd = 1.0;
@@ -694,7 +699,7 @@ SimUpdate(tSituation *s, double deltaTime)
         /*SimEngineUpdateWater(car);
         CHECK(car);*/
 
-        if (!(s->_raceState & RM_RACE_PRESTART) || car->carElt->_skillLevel == PRO)
+        if (!(s->_raceState & RM_RACE_PRESTART) || free || car->carElt->_skillLevel == PRO)
         {
             SimCarUpdateWheelPos(car);
             CHECK(car);

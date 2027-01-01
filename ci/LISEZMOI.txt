@@ -65,6 +65,24 @@ PAS DE RETOUR DE FORCE ?
 Echap, "Ajuster retour haptique", "Tester le volant" : le volant doit bouger, et
 une ligne jaune donne le resultat ou l'erreur renvoyee par Windows.
 
+REGLES DE COURSE
+----------------
+Dans le launcher, page Course, partie REGLES :
+- Depart : cinq feux rouges (par defaut), lance apres un tour de formation, ou
+  compte a rebours.
+  Feux rouges : n'accelere pas avant qu'ils s'eteignent. Partir trop tot : +5 s.
+  Lance : suis la voiture devant toi, sans doubler. L'ecran te dit qui suivre.
+  A la fin du tour on se met deux par deux. Au feu vert on accelere, mais on ne
+  double qu'apres la ligne de depart.
+- Drapeaux. Jaune : danger, ralentis, interdit de doubler (sinon rends la
+  place, ou +10 s). Jaune avec un trait : danger sur la piste. Bleu : laisse
+  passer un pilote qui a un tour d'avance. Blanc : voiture lente. Noir a rond
+  orange : voiture abimee, passe au stand. Damier : arrivee.
+- Limites de piste : avec les quatre roues hors des lignes blanches, trois
+  avertissements, puis +5 s a chaque fois. Rien si la sortie te fait perdre du
+  temps.
+Une penalite est ajoutee a ton temps, a l'arret suivant ou a l'arrivee.
+
 VUES
 E : vue suivante (pilote, tableau de bord, capot, pare-chocs, derriere, derriere
 plus loin). "Tableau de bord" : sans volant ni pilote.
@@ -159,11 +177,6 @@ RETROGRADER
 La palette est toujours obeie, meme trop tot. Un coup de gaz automatique aide a
 passer sans blocage, mais tres au-dessus du regime maximal, les roues motrices
 glissent quand meme.
-
-PENALITE
-Couper un virage limite l'accelerateur a 20 % quelques secondes : un message en
-haut de l'ecran donne le temps restant. Pour ne plus en avoir : launcher, page
-COURSE, regles.
 
 ROTATION DU VOLANT
 Le volant tourne du meme angle que celui de la voiture (972 degres pour la

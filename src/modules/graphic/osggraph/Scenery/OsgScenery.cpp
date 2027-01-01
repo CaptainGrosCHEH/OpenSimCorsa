@@ -313,9 +313,9 @@ void SDScenery::reposition(double X, double Y, double Z)
     m_background->reposition(X, Y, getWorldZ() / 2);
 }
 
-void SDScenery::update_tracklights(double currentTime, double totTime, int raceType)
+void SDScenery::update_tracklights(const tSituation *s)
 {
-    m_tracklights->update(currentTime, totTime, raceType);
+    m_tracklights->update(s);
 }
 
 } // namespace osggraph

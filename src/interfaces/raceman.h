@@ -81,6 +81,14 @@ typedef struct {
 #define RM_FEATURE_REALWEATHER  0x08 /**< A robot with this feature can handle with dynamic weather */
     int			lapsPlanned;	/**< laps of the race, estimated in timed sessions */
     double		lapTime;	/**< expected lap time (s), for these estimations */
+    /* Start of a race, see racecontrol.cpp */
+    int			startType;
+#define RM_START_COUNTDOWN	0	/**< "Ready, set, go" */
+#define RM_START_LIGHTS		1	/**< Standing, five red lights */
+#define RM_START_ROLLING	2	/**< After a formation lap */
+    int			startLights;	/**< Red lights that are on, 0 to 5 */
+    int			formation;	/**< Cars are on their formation lap: nobody races yet */
+    double		greenTime;	/**< When the race began (s) */
 } tRaceAdmInfo;
 
 #define _ncars		raceInfo.ncars
@@ -93,6 +101,10 @@ typedef struct {
 #define _raceType	raceInfo.type
 #define _maxDammage	raceInfo.maxDammage
 #define _features	raceInfo.features
+#define _startType	raceInfo.startType
+#define _startLights	raceInfo.startLights
+#define _formation	raceInfo.formation
+#define _greenTime	raceInfo.greenTime
 
 /** cars situation used to inform the GUI and the drivers */
 typedef struct Situation {
@@ -200,7 +212,8 @@ typedef struct RmRaceRules
     {
         CORNER_CUTTING_TIME_INVALIDATE = 1,
         WALL_HIT_TIME_INVALIDATE = 2,
-        CORNER_CUTTING_TIME_PENALTY = 4
+        CORNER_CUTTING_TIME_PENALTY = 4,
+        FLAGS = 8
     };
 
     int   enabled;
@@ -341,6 +354,11 @@ typedef struct RmInfo
 
 #define RM_ATTR_INVALIDATE_BEST_LAP_WALL_TOUCH  "invalidate best lap on wall touch"
 #define RM_ATTR_INVALIDATE_BEST_LAP_CORNER_CUT  "invalidate best lap on corner cutting"
+#define RM_ATTR_START_TYPE                      "start type"
+#define RM_VAL_START_COUNTDOWN                  "countdown"
+#define RM_VAL_START_LIGHTS                     "lights"
+#define RM_VAL_START_ROLLING                    "rolling"
+#define RM_ATTR_FLAGS                           "flags"
 #define RM_ATTR_CORNER_CUT_TIME_PENALTY         "corner cutting time penalty"
 #define RM_ATTR_DAMAGE_FACTOR                   "damage factor"
 #define RM_ATTR_FUEL_FACTOR                     "fuel consumption factor"

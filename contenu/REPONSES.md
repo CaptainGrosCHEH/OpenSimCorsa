@@ -101,3 +101,11 @@ tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle le
   visibles ensemble : `xpos` -0.28, `zpos` 0.93, `pitch` -3, `fov` 62. C'est à vous de le changer.
 - Sans le volant, on voit le bout de la colonne de direction (un rond clair devant les compteurs) : à cacher ou à finir, à vous de voir.
 - Une voiture sans `retro-*` : le rétroviseur du haut de l'écran les remplace.
+
+## Feux de départ, drapeaux et panneaux (2027-01-01)
+
+- **`Track Lights` marche** pour tous les rôles de `travaux/accords-circuit.md` : feux de départ, feu vert, feu jaune, postes, sortie des stands. Vu sur Jarama avec des lampes d'essai
+  au-dessus de la ligne. Les panneaux de poste n'ont pas été vus allumés, seulement les lampes du portique et de la sortie des stands.
+- Les images des lampes vont dans le dossier du circuit.
+- Un circuit sans lampes est découpé en secteurs de 300 m environ ; les drapeaux s'affichent à l'écran. À partir de trois postes, ce sont eux qui font les secteurs.
+- Nevers Magny-Cours : départ lancé essayé avec 20 robots, sec et pluie, sans contact pendant le tour de formation.

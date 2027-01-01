@@ -372,8 +372,19 @@ void pageDrive()
     slider("Usure des pneus", &race.tyres, 0, 500, "%d %%", "0 : pneus toujours neufs et à bonne température.");
     if (race.mode != Race::Rally)
     {
-        ImGui::Checkbox("Pénalité quand on coupe un virage", &race.cutPenalty);
-        ImGui::Checkbox("Tour non compté quand on coupe un virage", &race.cutInvalid);
+        if (race.mode != Race::Practice && race.mode != Race::Network)
+        {
+            static const char *const Starts[] = { "Arrêté, cinq feux rouges", "Lancé, après un tour de formation", "Arrêté, compte à rebours" };
+            label("Départ");
+            combo("##startType", &race.startType, Starts, 3);
+            if (race.startType == 0)
+                ImGui::TextColored(Grey, "Les feux s'éteignent après un délai au hasard. Départ volé : +5 s.");
+            else if (race.startType == 1)
+                ImGui::TextColored(Grey, "Suis la voiture devant toi jusqu'au feu vert. On ne double qu'après la ligne.");
+        }
+        ImGui::Checkbox("Drapeaux", &race.flags);
+        ImGui::Checkbox("Limites de piste : 3 avertissements, puis +5 s à chaque fois", &race.cutPenalty);
+        ImGui::Checkbox("Tour non compté hors des limites de piste", &race.cutInvalid);
         ImGui::Checkbox("Tour non compté quand on touche un mur", &race.wallInvalid);
     }
 }

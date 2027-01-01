@@ -301,6 +301,10 @@ void session(Out &out, int index, const std::string &name, const char *type, int
     out.yes(name, RM_ATTR_INVALIDATE_BEST_LAP_CORNER_CUT, race.cutInvalid && !rally);
     out.yes(name, RM_ATTR_INVALIDATE_BEST_LAP_WALL_TOUCH, race.wallInvalid && !rally);
 
+    static const char *const StartSpec[] = { RM_VAL_START_LIGHTS, RM_VAL_START_ROLLING, RM_VAL_START_COUNTDOWN };
+    out.str(name, RM_ATTR_START_TYPE, StartSpec[race.startType]);
+    out.yes(name, RM_ATTR_FLAGS, race.flags && !rally);
+
     if (rally)
     {
         out.yes(name, RM_ATTR_STAGE, true);

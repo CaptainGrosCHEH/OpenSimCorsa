@@ -92,7 +92,7 @@ Race::Race()
     : mode(Quick), timed(false), laps(5), minutes(20)
     , time(3), clouds(5), rain(0), state(0), season(1), scenario(0), changeAt(30), realWeather(false)
     , opponents(5), level(90), spread(4), aggression(50), grid(0)
-    , damage(100), fuel(100), tyres(100), cutPenalty(true), cutInvalid(true), wallInvalid(true)
+    , damage(100), fuel(100), tyres(100), cutPenalty(true), cutInvalid(true), wallInvalid(true), startType(0), flags(true)
     , stageStart(5), stageLength(80), interval(30)
     , host(true), address("127.0.0.1"), playerName(""), port(28500)
 {
@@ -167,6 +167,8 @@ void exchange(Io io, Race &r)
     io.flag("Rules", "cut penalty", r.cutPenalty);
     io.flag("Rules", "cut invalid", r.cutInvalid);
     io.flag("Rules", "wall invalid", r.wallInvalid);
+    io.num("Rules", "start type", r.startType);
+    io.flag("Rules", "flags", r.flags);
     io.num("Rally", "start", r.stageStart);
     io.num("Rally", "length", r.stageLength);
     io.num("Rally", "interval", r.interval);
@@ -236,6 +238,7 @@ void Race::load(const std::string &file)
     season = clamp(season, 0, 4);
     scenario = clamp(scenario, 0, 4);
     changeAt = clamp(changeAt, 0, 100);
+    startType = clamp(startType, 0, 2);
     opponents = clamp(opponents, 0, 39);
     level = clamp(level, 70, 100);
     spread = clamp(spread, 0, 15);

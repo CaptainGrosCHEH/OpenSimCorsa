@@ -606,6 +606,7 @@ typedef struct GraphicLightInfo
 	char *onTexture;
 	char *offTexture;
 	int index;
+	int sector;	/**< of the marshals, < 0 if none: see tTrackLocalInfo */
 #define GR_TRACKLIGHT_START_RED 1
 #define GR_TRACKLIGHT_START_GREEN 2
 #define GR_TRACKLIGHT_START_GREENSTART 3
@@ -725,6 +726,11 @@ typedef struct TrackLocalInfo
 	int   dryingW, dryingH;         /**< Squares along x and y */
 	float dryingX, dryingY;         /**< Corner of the first one (m) */
 	float dryingCell;               /**< Their size (m) */
+#define TR_MAX_FLAG_SECTORS 64
+	int   nbFlagSectors;            /**< Parts of the track, each watched by a post of marshals */
+	float flagSector[TR_MAX_FLAG_SECTORS];  /**< Where they begin (m from the start line), in order */
+	int   sectorFlags[TR_MAX_FLAG_SECTORS]; /**< RM_FLAG_*, what the post shows */
+	int   pitExit;                  /**< 0 closed, 1 open, 2 open but a car is coming on the track */
 } tTrackLocalInfo;
 
 /** Track structure

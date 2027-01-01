@@ -7,13 +7,13 @@ SET(_SOURCES standardgame.cpp
              raceinit.cpp racemain.cpp
              racetrack.cpp raceresults.cpp racesimusimu.cpp
              racestate.cpp racesituation.cpp racemessage.cpp
-             raceutil.cpp racewebmetar.cpp raceweather.cpp racestage.cpp)
+             raceutil.cpp racewebmetar.cpp raceweather.cpp racestage.cpp racecontrol.cpp)
 SET(_HEADERS standardgame.h
              raceupdate.h racenetwork.h racecars.h
              raceinit.h racemain.h
              racetrack.h raceresults.h racesimusimu.h
              racestate.h racesituation.h racemessage.h
-             raceutil.h racewebmetar.h raceweather.h racestage.h)
+             raceutil.h racewebmetar.h raceweather.h racestage.h racecontrol.h)
 SET(_OTHER_SOURCES )
 
 IF(OPTION_CLIENT_SERVER)

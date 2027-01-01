@@ -279,7 +279,9 @@ SimEngineUpdateTq(tCar *car)
         tdble cons = Tq_cur * 0.75f;
         if (cons > 0)
         {
-            car->fuel -= (tdble) (cons * engine->rads * engine->fuelcons * 0.0000001 * SimDeltaTime);
+            // The teams put in what the formation lap takes
+            if (!SimFormation)
+                car->fuel -= (tdble) (cons * engine->rads * engine->fuelcons * 0.0000001 * SimDeltaTime);
         }
 
         car->fuel = (tdble) MAX(car->fuel, 0.0);

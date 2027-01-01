@@ -238,6 +238,18 @@ typedef struct
     tdble		prevFromStartLine;
     double		wrongWayTime;
     int                 disabledPenalties; /**< Bitmask of per-track disabled penalties */
+    int         marshalFlags; /**< Flags shown to this driver, see racecontrol.cpp */
+#define RM_FLAG_YELLOW		0x001
+#define RM_FLAG_DOUBLE_YELLOW	0x002
+#define RM_FLAG_GREEN		0x004
+#define RM_FLAG_BLUE		0x008	/**< Somebody is about to lap him */
+#define RM_FLAG_WHITE		0x010	/**< Slow car ahead */
+#define RM_FLAG_BLACK		0x020	/**< Disqualified */
+#define RM_FLAG_ORANGE		0x040	/**< Black with an orange disc: damaged car */
+#define RM_FLAG_WARNING		0x080	/**< Black and white: last warning */
+#define RM_FLAG_CHEQUERED	0x100
+#define RM_FLAG_RED		0x200
+    int         trackLimits; /**< Times he left the track and gained by it */
 } tCarRaceInfo;
 /* structure access */
 #define _bestLapTime	        race.bestLapTime
@@ -279,6 +291,8 @@ typedef struct
 #define _prevFromStartLine	race.prevFromStartLine
 #define _wrongWayTime		race.wrongWayTime
 #define _disabledPenalties      race.disabledPenalties
+#define _marshalFlags		race.marshalFlags
+#define _trackLimits		race.trackLimits
 
 /** Public info on the cars */
 typedef struct {

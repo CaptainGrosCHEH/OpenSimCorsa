@@ -529,7 +529,7 @@ rmSkipPreStart(void * /* dummy */)
 {
 	// TODO: move this to a new LmRaceEngine().skipRacePreStart() ...
 	tRmInfo* reInfo = LmRaceEngine().inData();
-    if (reInfo->s->currentTime < -1.0) {
+    if (reInfo->s->currentTime < -1.0 && reInfo->s->_startType == RM_START_COUNTDOWN) {
 		reInfo->s->currentTime = -1.0;
 		reInfo->_reLastRobTime = -1.0;
     }

@@ -47,6 +47,8 @@
     <attnum name="cut penalty" val="1"/>
     <attnum name="cut invalid" val="1"/>
     <attnum name="wall invalid" val="1"/>
+    <attnum name="start type" val="0"/>
+    <attnum name="flags" val="1"/>
   </section>
 
   <section name="Rally">

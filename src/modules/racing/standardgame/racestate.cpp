@@ -110,7 +110,8 @@ ReStateManage(unsigned ms)
 				if (mode & RM_NEXT_STEP) {
 					// player is ready
 					ReInfo->_reState = RE_STATE_RACE;
-					ReInfo->s->currentTime = -2.0;
+					if (ReInfo->s->_startType == RM_START_COUNTDOWN)
+						ReInfo->s->currentTime = -2.0;
 					GfLogInfo("%s now in RACE state\n", ReInfo->_reName);
 				}
 				break;

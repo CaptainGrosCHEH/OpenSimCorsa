@@ -41,17 +41,12 @@ Une seule vue par écran : pas essayé sur trois écrans.
 
 ## Lot 4 : règles de course
 
-15. **(S) Départs au choix dans le launcher.**
-    - *Arrêté, type F1* : cinq feux rouges allumés un par un, extinction après un délai au hasard, départ volé détecté et puni. Feux à l'écran et sur le
-      portique du circuit s'il en a un.
-    - *Lancé* : tour de formation en file ou par deux derrière une voiture de tête ou à vitesse limitée, interdiction de dépasser avant la ligne, feu vert.
-      Les robots doivent tenir leur place : c'est le plus long.
-    - Aujourd'hui : « Prêt », « À vos marques », puis la course démarre.
-16. **(S) Drapeaux** : jaune (et double jaune) par secteur avec interdiction de dépasser, vert, bleu pour les retardataires, blanc, noir, noir à disque orange,
-    rouge, damier. À l'écran et sur les panneaux lumineux du circuit. Les robots doivent y obéir. Les noms existent (`RM_FEATURE_YELLOW`, `_BLUE`, `_RED`, `_SC`
-    dans `raceutil.cpp` ; rôles `GR_TRACKLIGHT_POST_*` dans `track.h`) mais pas la règle. S'appuyer sur le code sportif de la FIA (annexe H). Voiture de sécurité : ensuite.
-17. **Sorties de piste** : les gaz bridés à 20 % pendant quelques secondes ne sont pas réalistes. Avertissements, puis pénalité de temps ou passage par les stands
-    (`RM_PENALTY_*` existe). Aucune pénalité si la sortie fait perdre du temps, comme dans un bac à gravier.
+15. ~~**(S) Départs au choix dans le launcher.** - *Arrêté, type F1* : cinq feux rouges allumés un par un, extinction après un délai au hasard, départ volé détecté et puni. Feux à l'écran et sur le portique du circuit s'il en a un. - *Lancé* : tour de formation en file ou par deux derrière une voiture de tête ou à vitesse limitée, interdiction de dépasser avant la ligne, feu vert. Les robots doivent tenir leur place : c'est le plus long. - Aujourd'hui : « Prêt », « À vos marques », puis la course démarre.~~ (2027-01-01)
+16. ~~**(S) Drapeaux** : jaune (et double jaune) par secteur avec interdiction de dépasser, vert, bleu pour les retardataires, blanc, noir, noir à disque orange, rouge, damier. À l'écran et sur les panneaux lumineux du circuit. Les robots doivent y obéir. Les noms existent (`RM_FEATURE_YELLOW`, `_BLUE`, `_RED`, `_SC` dans `raceutil.cpp` ; rôles `GR_TRACKLIGHT_POST_*` dans `track.h`) mais pas la règle. S'appuyer sur le code sportif de la FIA (annexe H). Voiture de sécurité : ensuite.~~ (2027-01-01)
+17. ~~**Sorties de piste** : les gaz bridés à 20 % pendant quelques secondes ne sont pas réalistes. Avertissements, puis pénalité de temps ou passage par les stands (`RM_PENALTY_*` existe). Aucune pénalité si la sortie fait perdre du temps, comme dans un bac à gravier.~~ (2027-01-01)
+
+Reste du lot 4 : pas de drapeau rouge (course arrêtée) ni de voiture de sécurité ; le drapeau noir à disque orange est montré, mais ne pas s'arrêter n'est pas puni. Départs à feux et
+lancé : pas en réseau. Tout est dans `racecontrol.cpp`. Estimations : vitesse du tour de formation (110 km/h), écarts entre voitures, ralentissement des robots sous drapeau jaune.
 
 ## Lot 5 : affichage
 
