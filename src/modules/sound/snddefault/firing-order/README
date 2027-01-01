@@ -1,2 +1,3 @@
-firing-order.cpp comes unmodified from https://github.com/Meenic/firing-order
+firing-order.cpp comes from https://github.com/Meenic/firing-order
 commit c189b53d1b9233995d2063c26bb8c08523a5f02b, MIT license (see LICENSE).
+One change here: outerTurbo, by which the game gives the boost of the physics.

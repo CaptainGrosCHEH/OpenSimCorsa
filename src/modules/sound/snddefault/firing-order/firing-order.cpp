@@ -417,6 +417,7 @@ public:
 
     // For another program that has its own car: speed, gas and spark cut stay as set until the next call.
     // Glide: seconds to reach the new speed. The time between two calls or a bit more hides the steps between them.
+    double outerTurbo = -1;
     void hold(double rpm, double gas, bool cut = false, bool on = true, double glide = 0) {
         holdRpm = true; ignition = on; limiting = cut;
         holdOmega = std::max(0.0, rpm) * 2 * PI / 60; glideT = glide;
@@ -999,6 +1000,7 @@ private:
             double drive = clampd(exFlow / exFlowRef, 0, 1.6);
             double target = std::min(1.0, std::pow(drive, 0.8) * (0.25 + 0.75 * thr));
             double tau = (target > turbo ? 0.55 : 0.85) * spec.spool;
+            if (outerTurbo >= 0) { target = outerTurbo; tau = 0.03; }           // OpenSimRacing: the pressure comes from the physics
             turbo += (target - turbo) * DT / tau;
             boost = spec.boostBar * 1e5 * turbo * turbo;
             if (lastThr - thrLP > 0.35 && boost > 0.22e5 && bovT <= 0 && spec.bov != Valve::None) {

@@ -215,7 +215,13 @@ void CarSoundData::calculateEngineSound (tCarElt* car)
     axle.f = (pre_axle + mpitch)*0.05f*fabs(gear_ratio);
     pre_axle = (pre_axle + mpitch)*0.5f;
 
-    if (turbo_on) {
+    if (car->priv.boostMax > 1.0f) {
+        // The pressure of the physics: the turbine turns as its square root, 2.5 times faster at full boost than at rest
+        const float boost = MAX(0.0f, (car->priv.boost - 1.0f) / (car->priv.boostMax - 1.0f));
+
+        turbo.a = 0.1f * boost;
+        turbo.f = 0.6f + 1.2f * sqrt(boost);
+    } else if (turbo_on) {
         float turbo_target = 0.1f;
         float turbo_target_vol = 0.0f;
         if (car->_enginerpm > turbo_rpm) {
@@ -252,6 +258,7 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
     synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN));
     synth.rpm = car->_enginerpm * 60.0f / (2.0f * (float)PI);
     synth.gas = car->ctrl.accelCmd;
+    synth.boost = car->priv.boostMax > 1.0f ? MAX(0.0f, (car->priv.boost - 1.0f) / (car->priv.boostMax - 1.0f)) : -1.0f;
     // The automatic clutch closes the throttle as the gear changes: remember it for a moment
     synthFoot = MAX(car->ctrl.accelCmd, 0.85f * synthFoot);
     synth.speed = car->_speed_xy;

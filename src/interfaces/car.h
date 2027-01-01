@@ -516,6 +516,13 @@ typedef struct
     float   backfirePower;          /**< strength of the last one, 0 to 1 */
     int     backfireFlame;          /**< 1 if a flame comes out of the pipe with the last one */
     float   exhaustTemp;            /**< deg C, gas at the end of the headers */
+    float   boost;                  /**< bar, absolute, in the intake of a turbocharged engine, 0: no turbo */
+    float   boostMax;               /**< bar, absolute, the most the turbo gives */
+    float   charge;                 /**< part of the usable energy of the battery that is left, 0 to 1 */
+    float   energyLap;              /**< MJ, electric energy used by the motors since the start of the lap */
+    float   energyBack;             /**< MJ, electric energy recovered since the start of the lap */
+    float   electricPower;          /**< kW, of the electric motors at the wheels, negative when they brake */
+    int     hybrid;                 /**< 1: the car has an electric motor, 2: and the heat engine is stopped */
     float   waterTemp;              /**< deg C, for the instruments */
     float   oilTemp;                /**< deg C, for the instruments */
     float   wetHere;                /**< water under the wheels: 0 dry, 0.5 wet, 1 flooded */

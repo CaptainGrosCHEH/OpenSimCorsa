@@ -557,6 +557,8 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
 
         if (cut)
             v.cut--;
+        // The turbo that is heard is the one that pushes: the library keeps the square root of the pressure
+        v.engine->outerTurbo = w.in.boost < 0.0f ? -1.0 : sqrt(std::min(1.0f, w.in.boost));
         v.engine->hold(w.in.rpm, cut ? 1.0 : std::max(w.in.gas, idle), cut || w.in.limiter, w.in.on, 0.03);
 
         if (v.gearChanges != w.in.gearChanges)
