@@ -154,6 +154,16 @@ Les pneus se choisissent au depart : tendre, medium, dur, intermediaire, pluie,
 terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
 froids, trop chauds ou uses adherent moins, les freins chauffent.
 
+TERRE, NEIGE, GLACE
+La voiture glisse bien plus que sur le bitume : freine tot, en ligne, et tourne
+avec l'arriere. Sur la terre et la neige, roues bloquees, tu t'arretes plus court
+qu'avec l'ABS : le pneu pousse le gravier devant lui. Les bosses sont toujours au
+meme endroit. Chaque passage balaie le gravier : plus de prise dans les traces,
+moins a cote, et des ornieres se creusent. Sous la pluie, la terre devient de la
+boue. Pneus "neige" : ils ont des clous, indispensables sur la glace.
+La voiture peut se coucher ou se retourner : attends trois secondes a l'arret,
+elle est remise sur ses roues, avec ses degats.
+
 SONS
 En vue pilote, le bruit des autres voitures est etouffe par l'habitacle.
 Ctrl + fleche haut / bas : volume des voitures en course. Une fois a 100 %, le

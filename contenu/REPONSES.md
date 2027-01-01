@@ -207,3 +207,12 @@ Volume d'ensemble : 0,3 dB de différence au plus. En jeu : pas écouté, à vou
 3. **Nombre de voitures** : `max cars` est lu. Ajouté au circuit et à `build.py` (6), avec la description et le `readme.txt`, qui parlaient encore des réglages à la main.
 4. **Robots** : `shadow` n'était pas lent par prudence. Ses trajectoires pour doubler demandaient 4 m de chaque côté du milieu : sur 4,5 m de large elles zigzaguaient. Corrigé.
    Cavallo 360, 4 980 m, 30 s d'écart, 6 voitures : `axiom` 168 s, `usr` 167 à 174 s, `simplix` 178 s, `shadow` 180 à 183 s, `dandroid` 185 s. Aucun abandon.
+
+## Physique du rallye, étape 1 : terre et neige (2027-01-01)
+
+Mode d'emploi : `contenu/README.md`, « Sols meubles ». Ajouté par le moteur dans Lannes - Champigny : `loose depth` (0,012 sur la route, 0,030 sur les bords) et `cars before` = 10. **Estimations : à vous de les corriger.**
+
+- Les robots y mettent 20 à 30 s de plus qu'avant : la terre accrochait trop (1,05 pour une voiture ordinaire au lieu de 0,6 à 0,8).
+- Une voiture peut maintenant se coucher et se retourner. Après trois secondes sur le toit, elle est remise sur ses roues au même endroit.
+- **Limites** : les ornières et la trajectoire balayée se sentent mais ne se voient pas, sauf les traces de roues. En réseau, les bosses sont les mêmes partout, mais chaque ordinateur use le sol de son côté.
+- Sur la glace, le robot `simplix` ne sait pas rouler (c'était déjà le cas). Les autres, oui.

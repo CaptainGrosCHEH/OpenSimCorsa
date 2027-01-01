@@ -92,13 +92,14 @@ def xml():
       <attstr name="fov end" val="{at(s+127) if i<len(cs)-1 else f's{len(segs)-1:03d}'}" />
     </section>''')
     surf=''
-    for n,t,mu,rr,ru,lo in (('lc-terre-dirt','lc-terre.png',.80,.030,.008,3.),('lc-bord-dirt','lc-bord.png',.72,.045,.014,2.),('lc-herbe-grass','lc-herbe.png',.55,.08,.02,3.)):
+    for n,t,mu,rr,ru,lo,gr in (('lc-terre-dirt','lc-terre.png',.80,.030,.008,3.,.012),('lc-bord-dirt','lc-bord.png',.72,.045,.014,2.,.03),('lc-herbe-grass','lc-herbe.png',.55,.08,.02,3.,0)):
         surf+=f'''    <section name="{n}">
       <attstr name="texture name" val="{t}" />
       <attstr name="texture type" val="continuous" />
       <attnum name="texture size" unit="m" val="10" />
       <attnum name="friction" val="{mu}" />
-      <attnum name="rolling resistance" val="{rr}" />
+      <attnum name="rolling resistance" val="{rr}" />{f"""
+      <attnum name="loose depth" unit="m" val="{gr}" />""" if gr else ""}
       <attnum name="roughness" unit="m" val="{ru}" />
       <attnum name="roughness wavelength" unit="m" val="{lo}" />
     </section>
@@ -136,6 +137,7 @@ def xml():
     <attnum name="finish" unit="m" val="{TOUT*(DEP+LONG):.0f}" />
     <attstr name="only" val="yes" />
     <attnum name="max cars" val="6" />
+    <attnum name="cars before" val="10" />
   </section>
   <section name="Local Info">
     <attnum name="altitude" unit="m" val="{Zr:.0f}" />

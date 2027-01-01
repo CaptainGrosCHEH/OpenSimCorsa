@@ -185,9 +185,49 @@ Route **ouverte**, de A à B, essayée le 2027-01-01 avec `outils/circuit/essai_
 - **Exemple complet** : `outils/lannes-champigny` (Haute-Marne, 4,98 km). Ses scripts se reprennent pour une autre spéciale : axe de la BD TOPO calé sur la photo, altitudes LiDAR, bois lus sur la photo.
 - **Peu de voitures** : sur 4,5 m de large, on ne double pas. Conseiller 5 adversaires et 30 s d'écart.
 - **Terrain** : `opensimracing-trackgen -a` plante sur une route ouverte. Il fabrique bien la route seule (sans `-a`) ; le terrain se fait par script, comme `outils/magny-cours/build.py`.
-- **Terre** : nommer la matière avec `dirt` (`gravel` et `sand` marchent aussi pour la route elle-même). Le moteur donne 0,80 d'adhérence et 0,030 de résistance à son propre sol « terre ».
+- **Terre, neige, glace** : voir « Sols meubles », juste en dessous.
 - **Robots** : tous vont bien sur 4,5 m de large depuis le 2027-01-01 (`shadow` se traînait : ses trajectoires pour doubler n'avaient pas la place de la voiture).
 - **Axe, largeur, altitudes** : BD TOPO (chemins compris), recalée sur la photo, et LiDAR HD tous les 10 à 20 m. Les bosses et les cassures de pente font le caractère d'une route.
+
+### Sols meubles : terre, gravier, boue, neige, glace
+
+Le **nom** de la matière dit au moteur de quoi il s'agit. Le reste se règle dans `Surfaces`, matière par matière.
+
+| Nom contenant | Sol |
+| --- | --- |
+| `dirt` | terre dure, avec un peu de gravier dessus |
+| `grav` ou `sand`, pour la route elle-même | route de gravier. En dehors de la route : bac à gravier, qui freine beaucoup |
+| `snow` | neige ; tassée ou profonde selon `loose depth` |
+| `ice` | glace |
+| `grass` | herbe |
+
+La **boue** vient toute seule quand il pleut sur la terre.
+
+| Réglage | Sens | Sans lui |
+| --- | --- | --- |
+| `friction` | 0,80 : adhérence normale de ce sol. Plus ou moins : en proportion | |
+| `roughness`, en m | hauteur des bosses (moyenne quadratique). 0,004 : terre lisse ; 0,008 : bonne route ; 0,013 : route abîmée ; 0,040 au plus | 0,002 |
+| `loose depth`, en m | épaisseur de gravier ou de neige qui bouge sous le pneu. Dès 0,03 de gravier ou 0,12 de neige, le pneu ne touche plus le dur | terre 0,012 ; gravier 0,030 ; neige 0,02 |
+| `roughness wavelength` | ne sert plus sur ces sols : les bosses sont irrégulières, de 60 cm à 10 m, toujours les mêmes au même endroit | |
+| `cars before`, dans `Rally Stage` | nombre de voitures déjà passées : deux traces balayées, du gravier au milieu et sur les bords | 0 : route intacte |
+
+Pendant la course, chaque roue balaie le gravier (6 % par passage, estimation), en repousse sur les côtés et creuse des ornières, surtout dans la boue et la neige.
+
+**Adhérence du moteur** (frottement, pneu conseillé par le jeu ; la gomme de la voiture ne compte presque pas) :
+
+| Sol | Pneu de route | Pneu terre | Pneu neige clouté |
+| --- | --- | --- | --- |
+| terre dure | 0,62 | 0,76 | 0,62 |
+| gravier épais | 0,46 | 0,56 | 0,50 |
+| boue | 0,34 | 0,52 | 0,46 |
+| neige tassée | 0,26 | 0,36 | 0,48 |
+| neige profonde | 0,22 | 0,31 | 0,40 |
+| glace | 0,08 | 0,10 | 0,30 |
+
+Sources : J. Y. Wong, *Theory of Ground Vehicles* ; essais ESV 98-S2-W-36 et SAE 1999-01-1287 pour le gravier ; Svendenius (Lund) et VTI pour la neige et les clous.
+**Estimations** : les pneus terre, la boue avec ces pneus, la neige profonde et les clous de rallye. Une roue bloquée ou en grand angle pousse le gravier devant elle et freine mieux : sur la terre, l'ABS allonge le freinage.
+
+**Dans le fichier de la voiture**, pour chaque roue : `loose mu factor` (pneus meilleurs ou moins bons que la normale sur sol meuble, 1 par défaut) et `studs factor` (clous, 1 : clous de rallye ; environ 0,5 : clous de route).
 
 ## Licences
 
