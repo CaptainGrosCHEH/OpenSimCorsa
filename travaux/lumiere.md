@@ -15,7 +15,7 @@ Reste :
 1. **Comparer à de vraies images** embarquées, à la même heure et par le même temps, et corriger les estimations ci-dessus.
 2. **Ciel à l'aube et au crépuscule** : nuages jaunes ou orange uniformes, peu réalistes (c'était déjà le cas avant). Scène trop sombre à ces heures, et de nuit les
    phares n'éclairent pas la piste.
-3. **Images par seconde sur le PC de Sébastien** : inconnues, comme sa carte graphique. Ici, sans carte graphique : 6,0 images par seconde tout coupé, 4,9 tout allumé.
+3. **Images par seconde sur le PC de Sébastien** : 88 à 150 le 2027-01-01, avec l'enregistrement vidéo. Carte graphique inconnue.
 4. **Herbe et arbres en volume** au bord de la piste. Le plus lourd pour le PC.
 
 Plus tard, pour la discussion « contenu » : refaire le bitume, l'herbe, les vibreurs et les murs, circuit par circuit (presque toutes les images

@@ -37,8 +37,8 @@ Règles :
 
 ## Travaux en attente
 
-`travaux/LISEZMOI.md` : son de l'échappement et lumière, prêts à être pris par une nouvelle discussion « moteur ».
-Retirer un travail de ce dossier quand il est livré.
+`travaux/LISEZMOI.md` : une liste par discussion, « moteur », « voiture » et « circuit ». Chaque discussion ne fait que la sienne.
+« Voiture » et « circuit » sont deux discussions « contenu » : même branche `contenu`, dossiers différents.
 
 ## Où est quoi
 
