@@ -407,11 +407,11 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
         snprintf(buf, nMaxTexPathSize, "cars/models/%s/%s", bMasterModel ? car->_masterModel : car->_carName, param);
         localpath = std::string(GfLocalDir()) + buf;
         if ((pCar = loader.Load3dFile(loaded, localpath, true, bCarName, bSkinName))
-            || (pCar = loader.Load3dFile(loaded, carmodel, true, bCarName, bSkinName)))
+            || (pCar = loader.Load3dFile(loaded, buf, true, bCarName, bSkinName)))
             GfLogDebug("Load Car ACC !\n");
         else
         {
-            GfLogError("Failed to load %s\n", carmodel.c_str());
+            GfLogError("Failed to load %s\n", buf);
             pCar = new osg::Node;
         }
 
@@ -1004,6 +1004,13 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
             car->_posMat[2][0],car->_posMat[2][1],car->_posMat[2][2],car->_posMat[2][3],
             car->_posMat[3][0],car->_posMat[3][1],car->_posMat[3][2],car->_posMat[3][3]);
 
+    // Seen from the car itself, always the full model. At a few frames per second the camera is
+    // metres behind the car, which then looked far away: the cabin vanished.
+    const bool onBoard = car == CurCar && cam->isOnBoard();
+
+    if (onBoard)
+        this->LODSelector->setSingleChildOn(0);
+
     if ((car == CurCar) && (current != 1))
     {
         this->LODSelector->setSingleChildOn(0);
@@ -1013,17 +1020,19 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
                 this->DRMSelector->setSingleChildOn(0);
         }
     }
-    else
+    else if (!onBoard)
     {
+        const int last = (int)this->LODSelector->getNumChildren() - 1;
+
         lod = cam->getLODFactor(car->_pos_X, car->_pos_Y, car->_pos_Z);
         int i = 0;
 
-        while (lod < this->LODThreshold[i] * grLodFactorValue)
+        while (i < last && lod < this->LODThreshold[i] * grLodFactorValue)
         {
             i++;
         }
 
-        if ((car->_state & RM_CAR_STATE_DNF) && (this->LODThreshold[i] > 0.0))
+        if (i < last && (car->_state & RM_CAR_STATE_DNF) && (this->LODThreshold[i] > 0.0))
         {
             i++;
         }

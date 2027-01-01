@@ -28,10 +28,11 @@
 
 namespace osggraph {
 
-osg::ref_ptr<osg::Node> SDWheels::initWheels(tCarElt *car_elt,void *handle,
+osg::ref_ptr<osg::Node> SDWheels::initWheels(tCarElt *car_elt,void *hdle,
     osgLoader::loadedModels &loaded)
 {
     this->car = car_elt;
+    this->handle = hdle;
 
     this->brakes.setCar(car);
 
@@ -269,7 +270,7 @@ osg::ref_ptr<osg::MatrixTransform> SDWheels::initWheel(int wheelIndex, bool comp
     transform2->addChild(transform1.get());
 
     //initiating brakes
-    transform2->addChild(this->brakes.initBrake(wheelIndex));
+    transform2->addChild(this->brakes.initBrake(wheelIndex, handle, loader, loaded, transform1.get()));
 
     return transform2.get();
 }

@@ -1125,6 +1125,8 @@ typedef enum
 #define PRM_WHEEL_3D            "3d wheel"
 #define PRM_FRONT_WHEEL_3D      "3d front wheel"
 #define PRM_REAR_WHEEL_3D       "3d rear wheel"
+#define PRM_BRAKE_DISC_3D       "brake disc 3d"
+#define PRM_BRAKE_CALIPER_3D    "brake caliper 3d"
 
 #define PRM_WHEELSOFT_3D        "3d wheel soft"
 #define PRM_WHEELMEDIUM_3D      "3d wheel medium"

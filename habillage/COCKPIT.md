@@ -1,4 +1,4 @@
-# Équiper une voiture : instruments, son, options de physique
+# Équiper une voiture : instruments, son, image, options de physique
 
 Tout est dans le dossier de la voiture (`contenu/cars/models/<voiture>/`), et ne touche aucune autre voiture.
 Exemples complets : `habillage/data/cars/models/sc-cavallo-360/cockpit.xml` et `son.xml`.
@@ -43,6 +43,28 @@ Section `Afterfire`, `kind` : pétarades et flammes. `street` : voiture de séri
 défaut) : quelques crépitements au lever franc, un claquement de temps en temps à la montée des rapports. `race` : échappement
 libre, claquements et flammes. Il faut toujours un échappement très chaud, donc une ou deux secondes de plein gaz avant.
 `crackle` ne sert plus qu'au claquement des boîtes rapides (`shiftTime` sous 0.1).
+
+## Image : modèle de loin, freins, matières
+
+Tout va dans `Graphic Objects` du fichier de la voiture, ou à côté de ses images. Rien ne change pour une voiture qui ne
+déclare rien.
+
+- **Modèle de loin** : section `Ranges`, du plus détaillé au plus léger. `threshold` : taille à l'écran, en pixels par mètre,
+  sous laquelle on passe au suivant ; 0 pour le dernier. Vu de la voiture elle-même (pilote, capot, pare-chocs), c'est
+  toujours le premier.
+- **Freins** : `brake disc 3d` et `brake caliper 3d`, des `.acc`. En **mètres** (pas à l'échelle de la roue), faits pour la
+  roue avant gauche : origine au centre de la roue, y vers l'extérieur, x vers l'avant, z vers le haut (dans le `.acc` : x, z, -y).
+  Les roues de droite les reçoivent en miroir. Étrier unique : le faire en arrière de l'essieu (x négatif), il est retourné
+  à l'arrière. Pour des pièces différentes : `front brake disc 3d`, `rear brake disc 3d`, `front brake caliper 3d`,
+  `rear brake caliper 3d`, utilisées telles quelles. Le disque tourne avec la roue, l'étrier non. Le disque rougit dès 450
+  degrés environ, sur sa partie extérieure (plus de la moitié de `disk diameter`). Image et couleur du matériau comprises.
+  Donner l'un sans l'autre est possible : l'autre garde le dessin plat.
+- **Relief et brillance** : pour `cuir.png`, poser à côté `cuir-relief.png` et/ou `cuir-brillance.png`, aux mêmes coordonnées.
+  Relief : normal map au format OpenGL (vert vers le haut ; fond 128, 128, 255). Brillance : image grise, noir = mat,
+  gris moyen = satiné, blanc = verni comme la carrosserie ; elle remplace alors `spec` et `shi`. Les peintures
+  (`voiture-orange.png`) prennent celles de `voiture.png` si elles n'ont pas les leurs. Vaut pour la carrosserie et
+  l'habitacle, pas pour le volant, le pilote ni les roues. Il faut « Qualité des effets » au-dessus du minimum dans le launcher.
+  Des images de 1024 ou 2048 suffisent.
 
 ## Physique, si la vraie voiture l'a
 

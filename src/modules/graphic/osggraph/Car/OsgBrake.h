@@ -20,6 +20,9 @@
 #define _OSGBRAKE_H_
 
 #include <osg/Geometry>
+#include <osg/Group>
+#include <osg/Uniform>
+#include "OsgLoader.h"
 #include <car.h>
 
 namespace osggraph {
@@ -29,11 +32,17 @@ class SDBrakes
 private :
     tCarElt *car;
     osg::ref_ptr<osg::Vec4Array> brake_colors[4];
+    osg::ref_ptr<osg::Uniform> glow[4];    // models given by the car
+
+    osg::Node *loadPart(const char *param, int wheelIndex, void *handle, osgLoader &loader,
+        osgLoader::loadedModels &loaded);
 
 public :
     SDBrakes() : car(nullptr) { }
     void setCar(tCarElt * car_elt);
-    osg::Node *initBrake(int wheelIndex);
+    // What turns with the wheel goes to 'turning', the rest is returned
+    osg::Node *initBrake(int wheelIndex, void *handle, osgLoader &loader,
+        osgLoader::loadedModels &loaded, osg::Group *turning);
     void updateBrakes();
 };
 
