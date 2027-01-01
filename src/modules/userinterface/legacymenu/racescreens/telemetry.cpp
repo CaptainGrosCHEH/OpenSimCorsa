@@ -522,7 +522,7 @@ static void disc(float x, float y, float r, const float *c)
     glBegin(GL_TRIANGLE_FAN);
     glVertex2f(x, y);
     for (int i = 0; i <= 32; i++)
-        glVertex2f(x + r * cosf(i * 2 * (float)M_PI / 32), y + r * sinf(i * 2 * (float)M_PI / 32));
+        glVertex2f(x + r * cosf(i * 0.19635f), y + r * sinf(i * 0.19635f));
     glEnd();
 }
 
