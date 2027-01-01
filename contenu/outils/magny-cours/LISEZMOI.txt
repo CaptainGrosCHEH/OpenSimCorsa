@@ -1,0 +1,14 @@
+Fabrique le circuit de Nevers Magny-Cours (contenu/tracks/circuit/magny-cours). À lancer dans ce dossier, après outils/preparer.sh.
+Il faut python3 avec numpy, scipy, shapely, pyproj, pillow et matplotlib.
+
+- axe2.py : milieu de la piste, à partir des deux bords donnés par l'IGN (bords.txt).
+- fit.py 60 : transforme cet axe en virages et en droites (fit.npz).
+- tex.py ../../tracks/circuit/magny-cours : dessine les images.
+- cale.sh : lance build.py (piste, bas-côtés, barrières, terrain) et decor.py (tribunes, stands, ponts, arbres),
+  lit le résultat avec l'outil du jeu, aligne le modèle 3D sur la physique (shift.txt) et installe.
+- zones.py : bas-côtés, barrières, vibreurs et peinture, en mètres le long de la piste ; la ligne de départ est à 25 m.
+  C'est le fichier à changer pour corriger un vibreur, un bac ou une barrière.
+- z_axe.txt, dem.txt : altitudes de l'IGN (piste, terrain autour). arbres.npy : arbres relevés sur les photos aériennes.
+
+Après une modification du tracé, effacer drivers/simplix_common/racinglines/*/*/*magny-cours*.json dans le dossier du
+joueur : simplix y garde l'ancienne trajectoire et peut faire planter le jeu.
