@@ -6,11 +6,11 @@ import habitacle as H
 from habitacle import couture,bande
 from mathutils.bvhtree import BVHTree
 R=M.rounded; DZ=.36; VOL=(.08,.685,-DZ,17.)          # centre du volant et inclinaison
-H.COUL.update(arceau=(.60,.61,.62),peinture=(.34,.35,.36),toit=(.34,.35,.36),rouge=(.42,.012,.010),bleu=(.02,.06,.30),mousse=(.03,.03,.032),papier=(.62,.60,.54),combi=(.030,.050,.115),orange=(.78,.24,.01),verre_noir=(.006,.006,.008),kevlar=(.38,.28,.05)); H.FACT.update(peinture=.42,toit=.42,arceau=.55,mousse=.5,papier=.8,combi=.6,kevlar=.6,tissu=.75)
+H.COUL.update(arceau=(.46,.47,.48),peinture=(.20,.205,.215),toit=(.20,.205,.215),rouge=(.42,.012,.010),bleu=(.02,.06,.30),mousse=(.03,.03,.032),papier=(.62,.60,.54),combi=(.030,.050,.115),orange=(.78,.24,.01),verre_noir=(.006,.006,.008),kevlar=(.38,.28,.05)); H.FACT.update(peinture=.42,toit=.42,arceau=.55,mousse=.5,papier=.8,combi=.6,kevlar=.6,tissu=.75)
 AFF=dict(pilote=((.330,.716,-DZ),.196,.112,14),rapport=((.452,.842,-DZ),.150,.052,8),copilote=((.418,.742,DZ),.170,.088,12))      # afficheurs : centre, largeur, hauteur, inclinaison
 COQ=[p for p in PIECES if p[0].startswith('INTERIEUR')]
 def bvh_():
-    V,T=M.join(*[(p[2],np.array(p[3])) for p in COQ if 'RU' not in p[0]]); return BVHTree.FromPolygons([tuple(v) for v in V],[tuple(map(int,t)) for t in T])
+    V,T=M.join(*[(p[2],np.array(p[3])) for p in COQ if 'URRU' not in p[0]]); return BVHTree.FromPolygons([tuple(v) for v in V],[tuple(map(int,t)) for t in T])
 def formes():
     G={}; BV=bvh_()
     def put(k,m,sym=False):
@@ -19,6 +19,14 @@ def formes():
     def coque(x,an,ret=.045,y0=.66):
         """point de la coque, a l'angle an (degres, 0 a droite, 90 en haut), recule de ret vers l'interieur"""
         d=np.array([0,math.sin(math.radians(an)),math.cos(math.radians(an))]); h=BV.ray_cast(Vector((x,y0,0)),Vector(d)); q=np.array(h[0]) if h[0] is not None else np.array([x,y0,0])+d*.6; return q-d*ret
+    def rive(x,ret=.030):
+        """bord lateral du toit : le tube s'y cache, hors de la vue du pilote"""
+        q=None
+        for a in np.arange(75,20,-.5):
+            d=np.array([0,math.sin(math.radians(a)),math.cos(math.radians(a))]); h=BV.ray_cast(Vector((x,.66,0)),Vector(d))
+            if h[0] is None or np.linalg.norm(np.array(h[0])-[x,.66,0])>.82: break
+            q=np.array(h[0])-d*ret
+        return q-[0,.010,0]
     for n,t,v,f,u in COQ:
         a=LI.raffiner(*LI.souder(v,np.array(f),np.array(u).reshape(-1,3,2)),n=2,lisse=0); put('toit' if 'UP' in n else 'noir_mat' if 'RU' in n else 'peinture',a[:2])
     # ---- planche de bord floquee, suit le pied du pare-brise
@@ -96,7 +104,7 @@ def formes():
     def barre(P,r=.0205,n=5,k='arceau'): put(k,O.tube(O.lisse(P,n) if n else P,r,14))
     Xh=-.655; an=[-24,4,33,48,58,74,90]; D_=[coque(Xh,a_,.050 if a_<50 else .045) for a_ in an]; D_[0][1]=.140; ar=D_+[q*[1,1,-1] for q in D_[-2::-1]]; barre(ar,.022); co=D_[3]
     for s in(-1,1):
-        m=np.array([1,1,s]); L=[coque(x,a_,.045) for x,a_ in((-.63,49),(-.40,49),(-.10,49),(.15,48))]; L=[q*m for q in L]; pa=[]
+        m=np.array([1,1,s]); L=[rive(x) for x in(-.60,-.40,-.10,.15)]; L=[q*m for q in L]; print('rive',[q.round(2).tolist() for q in L]) if s>0 else None; pa=[]
         for x,y in((.42,1.055),(.60,.955),(.76,.850)):
             h=BV.ray_cast(Vector((x,y-.03,0)),Vector((0,0,1))); z=(h[0][2] if h[0] is not None else .62)-.050; pa.append(np.array([x,y-.030,min(z,.66)])*m)
         barre(L+pa+[np.array([.80,.60,.66])*m,np.array([.80,.14,.655])*m],.021); av=L[-1]
@@ -106,7 +114,7 @@ def formes():
         for q,d1,d2 in((co*m,(0,-1,0),(.9,0,0)),(L[-1],(-.9,.06,0),(.7,-.45,0))):      # goussets
             a_=q+np.array(d1)*.10; b_=q+np.array(d2)*.10; put('arceau',O.prisme([(0,0),(1,0),(0,1)],q,a_-q,b_-q,.003,0,1))
     barre([co,co*[1,1,-1]] if False else [(Xh,.805,-.64),(Xh,.805,.64)],.0190,0); barre([L[-1]*[1,1,-1],[.19,coque(.19,90,.045)[1],0],L[-1]],.0195,5)
-    for s in(-1,1): barre([coque(-.46,49,.045)*[1,1,s],coque(-.16,49,.045)*[1,1,s]],.033,0,'mousse')
+    for s in(-1,1): barre([rive(-.58)*[1,1,s],rive(-.44)*[1,1,s]],.031,0,'mousse')
     # ---- portes : panneaux en kevlar, mousse, sangle, vide-poche
     for s in(-1,1):
         zp=.722; put('kevlar',O.prisme(R([(-.56,.20),(.60,.20),(.62,.52),(.52,.660),(-.56,.690)],.03),(0,0,s*zp),(1,0,0),(0,1,0),.006,.002,1)); put('mousse',O.boite((-.18,.36,s*(zp-.035)),(.50,.24,.055),.020,3)); put('noir_mat',O.boite((.37,.335,s*(zp-.030)),(.20,.13,.05),.010,2))

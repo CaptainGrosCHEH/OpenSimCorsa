@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Instruments de la Frelon WRC. Explications : habillage/COCKPIT.md. Fabrique par contenu/outils/frelon/fin_hab_wrc.py -->
 <!DOCTYPE params SYSTEM "../../../params.dtd">
+<!-- Manometre du turbo : sa place est libre sous la vitesse (ecran du pilote). Il attend le nom du signal. -->
 <params name="Cockpit" type="template">
 	<section name="Cockpit Displays">
 		<!-- Rapport engage, sur la planche -->
@@ -103,11 +104,11 @@
 		<section name="10">
 			<attstr name="type" val="speed"/>
 			<attnum name="width" val="0.062"/>
-			<attnum name="height" val="0.036"/>
+			<attnum name="height" val="0.034"/>
 			<attstr name="color" val="#f4f6f8"/>
-			<attnum name="xpos" val="0.32486"/>
+			<attnum name="xpos" val="0.32753"/>
 			<attnum name="ypos" val="0.416"/>
-			<attnum name="zpos" val="0.70697"/>
+			<attnum name="zpos" val="0.71765"/>
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Eau -->

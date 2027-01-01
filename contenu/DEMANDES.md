@@ -198,3 +198,6 @@ Quand il sera en place, dites-le : je mettrai `SPOOL` dans la voiture. À savoir
 
 **Piège trouvé au passage**, pas une demande : un type de différentiel absent de la liste de la catégorie est remplacé sans message par celui de la catégorie. L'avant ne poussait plus du tout.
 Un avertissement dans le journal ferait gagner du temps.
+
+**Rampe de phares amovible** (moins pressé) : pouvoir montrer ou cacher un objet du `.acc` et ses feux selon un réglage, par exemple un objet nommé `option-rampe`. Sans ça, il faudrait une deuxième voiture.
+Liste de la voiture à recopier : `contenu/propositions/voiture-frelon-wrc.md`.

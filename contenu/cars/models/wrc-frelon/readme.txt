@@ -11,6 +11,23 @@ Modifications et creations pour OpenSimRacing, 2027 (contenu/outils/frelon/ et c
 phares, feux, aileron, lame, ouies, diffuseur, roues, freins, habitacle, arceau, sieges, instruments, peintures, physique.
 Son (son.xml) : moteur firing-order, licence MIT. Lettres : police Inter, licence SIL OFL 1.1.
 
+Turbo, d'apres les vraies WRC de 2011 (a regler quand le moteur du jeu aura ses cles) :
+  Pression : 2,5 bar absolus au plus, soit 1,5 bar au manometre (FIA, annexe J, article 255A, 2012 ; en.wikipedia.org/wiki/World_Rally_Car).
+  Bride : 33 mm (juwra.com/rules_2011.html ; FIA). Elle plafonne le debit d'air : plus de puissance au-dela de 6000 tr/min environ.
+  Turbo : le meme Garrett pour tous, environ 150 000 tr/min (redbull.com, turbocharging-world-rally-championship).
+  Pleine pression : le couple annonce est au maximum des 3250 tr/min (juwra.com). Debut de la montee, vers 2000 tr/min : estimation.
+  Couple : 350 Nm publies ; 400 Nm environ vers 4500 tr/min pour les 1.6 de ce reglement (iol.co.za, 2017, meme pression). Courbe ecrite a pleine pression.
+  Anti-lag : present sur les WRC, de l'air va droit a l'echappement (fr/en.wikipedia.org, Antilag_system). Pression gardee pied leve :
+    "jusqu'a la pleine pression" selon Fast Ford (pressreader.com, 2014) ; 1 bar retenu, estimation.
+  Temps de reponse : environ 1 s sans anti-lag (thedrive.com), 0,2 a 0,3 s avec : estimation, pas de mesure trouvee.
+  Soupape de decharge : aucune dans son.xml (bov = none), l'anti-lag en tient lieu ; a revoir si une source dit le contraire.
+
+Terre, pas encore reglee. Valeurs de depart, presque toutes estimees :
+  Jantes 7x15, disques 300 mm : dossier de presse. Amortisseurs a quatre reglages : meme source.
+  Debattement : 210 a 220 mm sur d'anciennes WRC, davantage ensuite (forum specialstage.com, peu sur) ; 250 mm retenus.
+  Ressorts : 26 N/mm environ sur une S2000 d'usine (meme forum) ; 30 devant, 26 derriere retenus. Asphalte : 62 et 50, 190 mm : estimation.
+  Hauteur de caisse : 180 mm sur terre, 110 sur asphalte : estimation. Pneus terre : 17/65-15, diametre 650 mm au plus (FIA).
+
 Valeurs publiees et valeurs estimees : liste en tete de contenu/outils/wrc.py.
 
 Comme le modele d'origine : GPL v2 ou ulterieure, ou Licence Art Libre, http://artlibre.org

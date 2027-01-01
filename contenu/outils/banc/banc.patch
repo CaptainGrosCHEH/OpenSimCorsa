@@ -1,6 +1,7 @@
---- a/src/drivers/shadow/src/Shadow.cpp
-+++ b/src/drivers/shadow/src/Shadow.cpp
-@@ -286,10 +286,65 @@
+diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.cpp
+--- a/src/drivers/shadow/src/Shadow.cpp	2027-01-01 23:29:06.330223497 +0100
++++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-01 23:29:06.333982627 +0100
+@@ -286,10 +286,71 @@
      driver[index]->NewRace(index, car, s);
  }
  
@@ -18,11 +19,11 @@
 +    if (!f) { f = fopen(getenv("BANC_F"), "w"); fprintf(f, "t,phase,v,rpm,gear,gx,gy,yaw,beta,steer,x,fz0,fz1,fz2,fz3,mu0,mu2,a0,a2,s0,s2,T0,T2,brk0,d\n"); }
 +    if (y0 > 1e8) y0 = car->_trkPos.toMiddle;
 +    d += (s->currentTime - last) * car->_speed_x; last = s->currentTime;
-+    car->ctrl.tcs = 1; car->ctrl.absOff = 0; car->ctrl.singleWheelBrakeMode = 0;
++    car->ctrl.tcs = getenv("BANC_TCS") ? atoi(getenv("BANC_TCS")) : 1; car->ctrl.absOff = 0; car->ctrl.singleWheelBrakeMode = 0;
 +    float ang = car->_yaw - RtTrackSideTgAngleL(&car->_trkPos);
 +    while (ang > 3.14159f) ang -= 6.28318f; while (ang < -3.14159f) ang += 6.28318f;
 +    float hold = (-ang - 0.004f * (car->_trkPos.toMiddle - y0)) * 0.8f;
-+    float gas = 0, brk = 0, st = hold;
++    float gas = 0, brk = 0, st = hold; bool tirer = false;
 +    if (s->currentTime < 0.1) { phase = 0; }
 +    else if (phase == 0) { phase = 1; t0 = s->currentTime; }
 +    if (phase == 1) { gas = 1; if ((mode[0] == 'a' && s->currentTime - t0 > 62) || (mode[0] != 'a' && v >= V)) { phase = 2; t0 = s->currentTime; } }
@@ -32,6 +33,12 @@
 +        st = hold; gas = std::max(0., std::min(1., 0.25 + 0.15 * (V - v)));
 +        if (t > 1.5) st = std::min(0.6, (t - 1.5) * atof(getenv("BANC_R"))); 
 +        if (t > 9 || fabs(car->_trkPos.toMiddle) > 44) exit(0);
++    }
++    else if (phase == 2 && mode[0] == 'h')   // pull the hand brake at the start of a corner, for a second
++    {
++        double t = s->currentTime - t0;
++        gas = t < 0.8 ? 0.3 : t < 1.9 ? 0 : 0.3; st = std::min(1., t / 0.6) * atof(getenv("BANC_R")); tirer = t > 0.8 && t < 1.8;
++        if (t > 3 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
 +    }
 +    else if (phase == 2 && mode[0] == 's')   // lift off in the middle of a corner
 +    {
@@ -49,7 +56,7 @@
 +    car->ctrl.clutchCmd = phase == 0 ? 1 : (phase == 1 && s->currentTime - t0 < 0.5) ? 0.5 - (s->currentTime - t0) : 0;
 +    if (phase == 1) { const double t = s->currentTime - t0; car->ctrl.clutchCmd = t < 1.3 ? std::max(0., 0.72 - 0.55 * t) : 0; if (t < 1.3) car->ctrl.tcs = -1; }
 +    car->ctrl.accelCmd = phase ? gas : 0.7; car->ctrl.brakeCmd = phase ? brk : 1; car->ctrl.steer = st;
-+    car->ctrl.ebrakeCmd = 0;
++    car->ctrl.ebrakeCmd = tirer ? 1 : 0;
 +    fprintf(f, "%.3f,%d,%.2f,%.0f,%d,%.3f,%.3f,%.4f,%.4f,%.4f,%.2f", s->currentTime, phase, v, rpm, car->_gear, car->_DynGC.acc.x / 9.81, car->_DynGC.acc.y / 9.81, car->_yaw_rate, atan2(car->_speed_y, std::max(1.f, car->_speed_x)), st, car->_trkPos.toMiddle);
 +    for (int i = 0; i < 4; i++) fprintf(f, ",%.0f", car->priv.wheel[i].Fz / 9.81);
 +    fprintf(f, ",%.3f,%.3f", car->_tyreEffMu(0), car->_tyreEffMu(2));

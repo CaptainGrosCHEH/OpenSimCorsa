@@ -18,3 +18,7 @@ Ce que le banc ne dit pas :
 Référence du 2027-01-01 (moteur 0a17b699), pour voir si un changement du moteur a tout décalé :
   Boxer RS     100-0 28,1 m ; 200-0 97,3 m ; virages 1,35 / 1,46 / 1,69 g à 83 / 149 / 226 km/h
   Cavallo 360  100-0 38,8 m ; 200-0 139,4 m ; virages 0,97 / 0,99 / 1,03 g
+
+Frein à main : `mesurer.py voiture h`. Sans antipatinage : BANC_TCS=-1 devant la commande (voiture qui n'en a pas).
+Frelon WRC, 2027-01-01 : 0-100 en 4,2 s, 216 km/h, 100-0 en 31,6 m, 1,25 g ; frein à main à 60 km/h : roues arrière ralenties de 45 %.
+Un type de différentiel absent de la liste de la catégorie est remplacé sans message : vérifier que les quatre roues poussent (colonnes s0 et s2).

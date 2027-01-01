@@ -92,7 +92,7 @@ def peindre(Q,C,ao,cls,coul,nom,jo,num='21'):
     for a_,b_,r in((.700,.642,.045),(.585,.622,.040)): img=melange(img,(214,222,232),net(np.hypot(np.abs(z)-a_,y-b_)-r,.01)*k)
     img=melange(img,(96,9,8),net(P2(FEU,fz),.004)*(x<-1.55)); img=melange(img,(9,9,10),net(P2(VENT_AR,fz),.004)*(x<-1.5)); img=melange(img,(9,9,10),net(P2(OUIE,np.stack([x,y],-1)),.004)*(cls<2))
     img=np.where(np.isnan(img),12,img).clip(0,255).astype('uint8'); al=np.full((N,N),255,'uint8'); Image.fromarray(np.dstack([img,al]),'RGBA').save(OUT+ID+nom+'.png',optimize=True)
-COULEURS={'':((236,140,6),(17,17,19),(246,240,224),((246,246,240),(18,18,20))),'-bleu':((226,229,232),(14,40,110),(250,120,16),((250,250,246),(16,16,18))),'-rouge':((176,14,16),(20,20,23),(240,238,232),((246,246,240),(18,18,20)))}
+COULEURS={'':((228,98,8),(17,17,19),(246,240,224),((246,246,240),(18,18,20))),'-bleu':((226,229,232),(14,40,110),(250,120,16),((250,250,246),(16,16,18))),'-rouge':((176,14,16),(20,20,23),(240,238,232),((246,246,240),(18,18,20)))}
 def monde(rayon=.5):
     """ce qui fait de l'ombre autour de la caisse : sol et roues"""
     s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.light_settings.distance=rayon; bpy.ops.mesh.primitive_plane_add(size=9,location=(0,0,SOL))
