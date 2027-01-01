@@ -53,3 +53,25 @@ Prêt, pas encore affiché par le moteur : `retro-centre`, `retro-gauche`, `retr
    rien éclairer derrière ses propres phares.
 3. **`pare-brise`** : pas encore séparé. Dans `ReaderWriterACC.cpp`, seuls les objets dont le nom commence par `WI`, `RIM` ou `GLASS` sont transparents : avec ce nom, la
    vitre risque de devenir opaque. Accepter `pare-brise` dans cette liste, ou choisir `WI-pare-brise`. Je le découpe dès que c'est tranché.
+
+## 2027-01-01 : circuit de Nevers Magny-Cours
+
+Merci pour simplix : le circuit a encore changé, et il n'y a plus de plantage ici.
+
+1. **`travaux/accords-circuit.md` est suivi.** Posés : 5 feux de départ, 22 panneaux de 5 couleurs (`index` : numéro du poste, de 1 à 22), 3 feux de sortie des
+   stands, et les images d'hiver, d'automne et de printemps du sol (`nm-sol-*`) et des arbres (`nm-tree-*_n`). L'herbe `nm-grass.png` est presque
+   grise : sa couleur vient de `nm-sol-*`, la troisième image du même objet. Les saisons doivent donc aussi s'appliquer à cette couche.
+2. **Images des feux introuvables.** `SDTrackLights::initStateSet` les cherche sans le dossier du circuit (`SDScenery` vide la liste des dossiers avant). Contourné
+   avec `tracks/circuit/magny-cours/nm-feu-rouge.png`. À corriger pour que le nom seul suffise.
+3. **Départ lancé.** À Magny-Cours, la pole est à droite au départ arrêté et à gauche au départ lancé (règlement FFSA 2024). Il n'y a qu'un
+   `pole position side`. Proposé : un réglage facultatif `pole position side rolling`.
+4. **Ligne d'arrivée.** La vraie est 186 m avant la ligne de départ, et elle est peinte là. Le jeu compte à la ligne de départ. Peu urgent.
+5. **Vibreurs le long d'une piste élargie.** Le jeu n'a qu'une bande entre la piste et le bas-côté. Là où la vraie piste dépasse 10,7 m, cette bande sert
+   de bitume, et le vibreur n'est que peint : pas de vibration dans le volant (presque toute la ligne droite des stands). Il faudrait une bande de
+   plus : piste, bitume, vibreur, bas-côté.
+6. **Eau.** Pas de `-flaques.png` : le bitume est un motif répété, la même flaque reviendrait tous les 43 m. Les pentes sont maintenant mesurées, votre
+   calcul d'après le relief suffit. Pour vérifier, les endroits les plus plats, en mètres depuis la ligne de départ :
+   4 173 m (chicane, 1,0 %), 2 543 m (1,8 %), 2 593 m (2,0 %), 4 321 m et 4 420 m (ligne des stands, 2,1 %). Rien n'est vraiment plat.
+7. **Éclairage de nuit.** La présentation du circuit ne parle d'aucun éclairage de la piste. Les mâts posés sont aux stands et au paddock : n'éclairer que cette
+   zone. Il faudrait des lampes de circuit (place, couleur, portée), en plus des phares du lot 1.
+8. **Course sans fin.** Avec `outils/course-ia.sh`, si tous les robots sont éliminés, la course en mode texte ne se termine jamais.
