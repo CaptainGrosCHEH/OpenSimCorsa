@@ -42,6 +42,13 @@
 		<attnum name="zpos" val="1.05" unit="m"/>
 	</section>
 
+	<section name="Dashboard">
+		<attnum name="xpos" unit="m" val="-0.06"/>
+		<attnum name="ypos" unit="m" val="0.2924"/>
+		<attnum name="zpos" unit="m" val="0.89"/>
+		<attnum name="pitch" unit="deg" val="-7"/>
+	</section>
+
 	<section name="Driver">
 		<attnum name="xpos" val="-0.17" unit="m"/>
 		<attnum name="ypos" val="0.2924" unit="m"/>
@@ -219,185 +226,409 @@
 		<section name="Light">
 			<section name="1">
 				<attstr name="type" val="head1"/>
-				<attnum name="xpos" val="1.87"/>
-				<attnum name="ypos" val="0.64"/>
-				<attnum name="zpos" val="0.61"/>
-				<attnum name="size" val="0.22"/>
+				<attnum name="size" val="0.2"/>
+				<attnum name="width" val="0.12"/>
+				<attnum name="height" val="0.12"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.7984"/>
+				<attnum name="ypos" val="-0.6335"/>
+				<attnum name="zpos" val="0.6312"/>
+				<attnum name="yaw" val="-23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="2">
-				<attstr name="type" val="head1"/>
-				<attnum name="xpos" val="1.87"/>
-				<attnum name="ypos" val="-0.64"/>
-				<attnum name="zpos" val="0.61"/>
-				<attnum name="size" val="0.22"/>
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.07"/>
+				<attnum name="width" val="0.15"/>
+				<attnum name="height" val="0.15"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.7984"/>
+				<attnum name="ypos" val="-0.6335"/>
+				<attnum name="zpos" val="0.6312"/>
+				<attnum name="yaw" val="-23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="3">
 				<attstr name="type" val="head2"/>
-				<attnum name="xpos" val="2.0"/>
-				<attnum name="ypos" val="0.55"/>
-				<attnum name="zpos" val="0.53"/>
-				<attnum name="size" val="0.16"/>
+				<attnum name="size" val="0.15"/>
+				<attnum name="width" val="0.08"/>
+				<attnum name="height" val="0.08"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.9584"/>
+				<attnum name="ypos" val="-0.5465"/>
+				<attnum name="zpos" val="0.5152"/>
+				<attnum name="yaw" val="-23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="4">
-				<attstr name="type" val="head2"/>
-				<attnum name="xpos" val="2.0"/>
-				<attnum name="ypos" val="-0.55"/>
-				<attnum name="zpos" val="0.53"/>
-				<attnum name="size" val="0.16"/>
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.07"/>
+				<attnum name="width" val="0.11"/>
+				<attnum name="height" val="0.11"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.9584"/>
+				<attnum name="ypos" val="-0.5465"/>
+				<attnum name="zpos" val="0.5152"/>
+				<attnum name="yaw" val="-23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="5">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.195"/>
-				<attnum name="ypos" val="0.065"/>
-				<attnum name="zpos" val="0.605"/>
-				<attnum name="size" val="0.055"/>
+				<attstr name="type" val="indicator right"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.11"/>
+				<attnum name="height" val="0.11"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.9584"/>
+				<attnum name="ypos" val="-0.5465"/>
+				<attnum name="zpos" val="0.5152"/>
+				<attnum name="yaw" val="-23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="6">
 				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.195"/>
-				<attnum name="ypos" val="-0.065"/>
-				<attnum name="zpos" val="0.605"/>
-				<attnum name="size" val="0.055"/>
+				<attnum name="xpos" val="-2.1498"/>
+				<attnum name="ypos" val="-0.4934"/>
+				<attnum name="zpos" val="0.5843"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1122"/>
+				<attnum name="height" val="0.04"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="-19.115"/>
+				<attnum name="pitch" val="26.68"/>
 			</section>
 			<section name="7">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.19"/>
-				<attnum name="ypos" val="0.195"/>
-				<attnum name="zpos" val="0.605"/>
-				<attnum name="size" val="0.055"/>
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-2.1498"/>
+				<attnum name="ypos" val="-0.4934"/>
+				<attnum name="zpos" val="0.5844"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1122"/>
+				<attnum name="height" val="0.115"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="-19.115"/>
+				<attnum name="pitch" val="27.376"/>
 			</section>
 			<section name="8">
 				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.19"/>
-				<attnum name="ypos" val="-0.195"/>
-				<attnum name="zpos" val="0.605"/>
-				<attnum name="size" val="0.055"/>
+				<attnum name="xpos" val="-2.0979"/>
+				<attnum name="ypos" val="-0.5967"/>
+				<attnum name="zpos" val="0.584"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1275"/>
+				<attnum name="height" val="0.04"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="-37.614"/>
+				<attnum name="pitch" val="19.973"/>
 			</section>
 			<section name="9">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.182"/>
-				<attnum name="ypos" val="0.325"/>
-				<attnum name="zpos" val="0.605"/>
-				<attnum name="size" val="0.055"/>
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-2.0978"/>
+				<attnum name="ypos" val="-0.5967"/>
+				<attnum name="zpos" val="0.5841"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1275"/>
+				<attnum name="height" val="0.115"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="-37.614"/>
+				<attnum name="pitch" val="22.138"/>
 			</section>
 			<section name="10">
 				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.182"/>
-				<attnum name="ypos" val="-0.325"/>
-				<attnum name="zpos" val="0.605"/>
-				<attnum name="size" val="0.055"/>
+				<attnum name="xpos" val="-1.9895"/>
+				<attnum name="ypos" val="-0.6924"/>
+				<attnum name="zpos" val="0.5889"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1615"/>
+				<attnum name="height" val="0.04"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="-55.752"/>
+				<attnum name="pitch" val="16.614"/>
 			</section>
 			<section name="11">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.162"/>
-				<attnum name="ypos" val="0.455"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.065"/>
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-1.9895"/>
+				<attnum name="ypos" val="-0.6924"/>
+				<attnum name="zpos" val="0.5889"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1615"/>
+				<attnum name="height" val="0.1"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="-55.752"/>
+				<attnum name="pitch" val="17.574"/>
 			</section>
 			<section name="12">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.162"/>
-				<attnum name="ypos" val="-0.455"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.065"/>
+				<attstr name="type" val="indicator right"/>
+				<attnum name="xpos" val="-1.8566"/>
+				<attnum name="ypos" val="-0.7665"/>
+				<attnum name="zpos" val="0.5978"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.0945"/>
+				<attnum name="height" val="0.07"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="-61.937"/>
+				<attnum name="pitch" val="15.632"/>
 			</section>
 			<section name="13">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.11"/>
-				<attnum name="ypos" val="0.575"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.065"/>
+				<attstr name="type" val="reverse"/>
+				<attnum name="xpos" val="-2.1719"/>
+				<attnum name="ypos" val="-0.4859"/>
+				<attnum name="zpos" val="0.5339"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.0637"/>
+				<attnum name="height" val="0.026"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="-17.985"/>
+				<attnum name="pitch" val="18.438"/>
 			</section>
 			<section name="14">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-2.11"/>
-				<attnum name="ypos" val="-0.575"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.065"/>
+				<attstr name="type" val="head1"/>
+				<attnum name="size" val="0.2"/>
+				<attnum name="width" val="0.12"/>
+				<attnum name="height" val="0.12"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.7984"/>
+				<attnum name="ypos" val="0.6335"/>
+				<attnum name="zpos" val="0.6312"/>
+				<attnum name="yaw" val="23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="15">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-1.99"/>
-				<attnum name="ypos" val="0.695"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.065"/>
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.07"/>
+				<attnum name="width" val="0.15"/>
+				<attnum name="height" val="0.15"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.7984"/>
+				<attnum name="ypos" val="0.6335"/>
+				<attnum name="zpos" val="0.6312"/>
+				<attnum name="yaw" val="23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="16">
-				<attstr name="type" val="rear"/>
-				<attnum name="xpos" val="-1.99"/>
-				<attnum name="ypos" val="-0.695"/>
-				<attnum name="zpos" val="0.6"/>
-				<attnum name="size" val="0.065"/>
+				<attstr name="type" val="head2"/>
+				<attnum name="size" val="0.15"/>
+				<attnum name="width" val="0.08"/>
+				<attnum name="height" val="0.08"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.9584"/>
+				<attnum name="ypos" val="0.5465"/>
+				<attnum name="zpos" val="0.5152"/>
+				<attnum name="yaw" val="23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="17">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-2.165"/>
-				<attnum name="ypos" val="0.475"/>
-				<attnum name="zpos" val="0.575"/>
-				<attnum name="size" val="0.085"/>
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.07"/>
+				<attnum name="width" val="0.11"/>
+				<attnum name="height" val="0.11"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.9584"/>
+				<attnum name="ypos" val="0.5465"/>
+				<attnum name="zpos" val="0.5152"/>
+				<attnum name="yaw" val="23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="18">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-2.165"/>
-				<attnum name="ypos" val="-0.475"/>
-				<attnum name="zpos" val="0.575"/>
-				<attnum name="size" val="0.085"/>
+				<attstr name="type" val="indicator left"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.11"/>
+				<attnum name="height" val="0.11"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.9584"/>
+				<attnum name="ypos" val="0.5465"/>
+				<attnum name="zpos" val="0.5152"/>
+				<attnum name="yaw" val="23.8"/>
+				<attnum name="pitch" val="19.9"/>
 			</section>
 			<section name="19">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-2.14"/>
-				<attnum name="ypos" val="0.545"/>
-				<attnum name="zpos" val="0.575"/>
-				<attnum name="size" val="0.085"/>
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-2.1498"/>
+				<attnum name="ypos" val="0.4934"/>
+				<attnum name="zpos" val="0.5843"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1122"/>
+				<attnum name="height" val="0.04"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="19.115"/>
+				<attnum name="pitch" val="26.68"/>
 			</section>
 			<section name="20">
 				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-2.14"/>
-				<attnum name="ypos" val="-0.545"/>
-				<attnum name="zpos" val="0.575"/>
-				<attnum name="size" val="0.085"/>
+				<attnum name="xpos" val="-2.1498"/>
+				<attnum name="ypos" val="0.4934"/>
+				<attnum name="zpos" val="0.5844"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1122"/>
+				<attnum name="height" val="0.115"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="19.115"/>
+				<attnum name="pitch" val="27.376"/>
 			</section>
 			<section name="21">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-2.095"/>
-				<attnum name="ypos" val="0.615"/>
-				<attnum name="zpos" val="0.575"/>
-				<attnum name="size" val="0.085"/>
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-2.0979"/>
+				<attnum name="ypos" val="0.5967"/>
+				<attnum name="zpos" val="0.584"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1275"/>
+				<attnum name="height" val="0.04"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="37.614"/>
+				<attnum name="pitch" val="19.973"/>
 			</section>
 			<section name="22">
 				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-2.095"/>
-				<attnum name="ypos" val="-0.615"/>
-				<attnum name="zpos" val="0.575"/>
-				<attnum name="size" val="0.085"/>
+				<attnum name="xpos" val="-2.0978"/>
+				<attnum name="ypos" val="0.5967"/>
+				<attnum name="zpos" val="0.5841"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1275"/>
+				<attnum name="height" val="0.115"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="37.614"/>
+				<attnum name="pitch" val="22.138"/>
 			</section>
 			<section name="23">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-1.62"/>
-				<attnum name="ypos" val="0.03"/>
-				<attnum name="zpos" val="0.868"/>
-				<attnum name="size" val="0.035"/>
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-1.9895"/>
+				<attnum name="ypos" val="0.6924"/>
+				<attnum name="zpos" val="0.5889"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1615"/>
+				<attnum name="height" val="0.04"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="55.752"/>
+				<attnum name="pitch" val="16.614"/>
 			</section>
 			<section name="24">
 				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-1.62"/>
-				<attnum name="ypos" val="-0.03"/>
-				<attnum name="zpos" val="0.868"/>
-				<attnum name="size" val="0.035"/>
+				<attnum name="xpos" val="-1.9895"/>
+				<attnum name="ypos" val="0.6924"/>
+				<attnum name="zpos" val="0.5889"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1615"/>
+				<attnum name="height" val="0.1"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="55.752"/>
+				<attnum name="pitch" val="17.574"/>
 			</section>
 			<section name="25">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-1.62"/>
-				<attnum name="ypos" val="0.09"/>
-				<attnum name="zpos" val="0.868"/>
-				<attnum name="size" val="0.035"/>
+				<attstr name="type" val="indicator left"/>
+				<attnum name="xpos" val="-1.8566"/>
+				<attnum name="ypos" val="0.7665"/>
+				<attnum name="zpos" val="0.5978"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.0945"/>
+				<attnum name="height" val="0.07"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="61.937"/>
+				<attnum name="pitch" val="15.632"/>
 			</section>
 			<section name="26">
-				<attstr name="type" val="brake"/>
-				<attnum name="xpos" val="-1.62"/>
-				<attnum name="ypos" val="-0.09"/>
+				<attstr name="type" val="reverse"/>
+				<attnum name="xpos" val="-2.1719"/>
+				<attnum name="ypos" val="0.4859"/>
+				<attnum name="zpos" val="0.5339"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.0637"/>
+				<attnum name="height" val="0.026"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="17.985"/>
+				<attnum name="pitch" val="18.438"/>
+			</section>
+			<section name="27">
+				<attstr name="type" val="rain"/>
+				<attnum name="xpos" val="-2.1304"/>
+				<attnum name="ypos" val="0.5766"/>
+				<attnum name="zpos" val="0.5338"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.1079"/>
+				<attnum name="height" val="0.03"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="32.587"/>
+				<attnum name="pitch" val="16.109"/>
+			</section>
+			<section name="28">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-2.1851"/>
+				<attnum name="ypos" val="-0.1091"/>
+				<attnum name="zpos" val="0.6067"/>
+				<attnum name="size" val="0.03"/>
+				<attnum name="width" val="0.2203"/>
+				<attnum name="height" val="0.022"/>
+				<attstr name="texture" val="feu-bande.png"/>
+				<attnum name="yaw" val="-1.5799"/>
+				<attnum name="pitch" val="33.857"/>
+			</section>
+			<section name="29">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-2.1725"/>
+				<attnum name="ypos" val="-0.3262"/>
+				<attnum name="zpos" val="0.6067"/>
+				<attnum name="size" val="0.03"/>
+				<attnum name="width" val="0.2192"/>
+				<attnum name="height" val="0.022"/>
+				<attstr name="texture" val="feu-bande.png"/>
+				<attnum name="yaw" val="-5.6509"/>
+				<attnum name="pitch" val="33.899"/>
+			</section>
+			<section name="30">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-2.1851"/>
+				<attnum name="ypos" val="0.1091"/>
+				<attnum name="zpos" val="0.6067"/>
+				<attnum name="size" val="0.03"/>
+				<attnum name="width" val="0.2203"/>
+				<attnum name="height" val="0.022"/>
+				<attstr name="texture" val="feu-bande.png"/>
+				<attnum name="yaw" val="1.5799"/>
+				<attnum name="pitch" val="33.857"/>
+			</section>
+			<section name="31">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-2.1725"/>
+				<attnum name="ypos" val="0.3262"/>
+				<attnum name="zpos" val="0.6067"/>
+				<attnum name="size" val="0.03"/>
+				<attnum name="width" val="0.2192"/>
+				<attnum name="height" val="0.022"/>
+				<attstr name="texture" val="feu-bande.png"/>
+				<attnum name="yaw" val="5.6509"/>
+				<attnum name="pitch" val="33.899"/>
+			</section>
+			<section name="32">
+				<attstr name="type" val="brake2"/>
+				<attnum name="xpos" val="-1.625"/>
+				<attnum name="ypos" val="0"/>
 				<attnum name="zpos" val="0.868"/>
-				<attnum name="size" val="0.035"/>
+				<attnum name="size" val="0.07"/>
+				<attnum name="width" val="0.25"/>
+				<attnum name="height" val="0.028"/>
+				<attstr name="texture" val="feu-diodes1.png"/>
+				<attnum name="yaw" val="0"/>
+				<attnum name="pitch" val="12"/>
+			</section>
+		</section>
+		<section name="Wipers">
+			<section name="1">
+				<attstr name="model" val="balai-g.acc"/>
+				<attnum name="xpos" val="0.88604"/>
+				<attnum name="ypos" val="0.42171"/>
+				<attnum name="zpos" val="0.79857"/>
+				<attnum name="xaxis" val="0.50197"/>
+				<attnum name="yaxis" val="0.077556"/>
+				<attnum name="zaxis" val="0.8614"/>
+				<attnum name="angle" val="-95"/>
+			</section>
+			<section name="2">
+				<attstr name="model" val="balai-d.acc"/>
+				<attnum name="xpos" val="0.88617"/>
+				<attnum name="ypos" val="-0.10192"/>
+				<attnum name="zpos" val="0.81662"/>
+				<attnum name="xaxis" val="0.50754"/>
+				<attnum name="yaxis" val="-0.087088"/>
+				<attnum name="zaxis" val="0.85721"/>
+				<attnum name="angle" val="-95"/>
 			</section>
 		</section>
 	</section>

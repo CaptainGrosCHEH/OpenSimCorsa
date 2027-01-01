@@ -4,6 +4,7 @@
  - the GT2 variant, for races with several classes ;
  - the Boxer RS, a track car for the road with a flat six behind the rear axle (its model : boxer.py).
 Usage, from the root of the repository : python3 contenu/outils/voitures.py"""
+import json
 import re
 
 BASE = 'speed-dreams-data/data/cars/models/sc-cavallo-360/sc-cavallo-360.xml'
@@ -154,14 +155,20 @@ text = base.replace('sc-cavallo-360', 'sc-boxer-rs').replace('name="Cavallo 360"
 text = section(text, 'data points', points([
     (0, 200), (1000, 270), (2000, 335), (3000, 385), (4000, 405), (5000, 435), (6300, 465), (7500, 452), (8500, 434),
     (9000, 405), (9500, 250)]), '\t\t')
-text = section(text, 'Light', lights([
-    # Each glow stays inside its lamp : rows of small ones, 1 cm in front of the glass. Rear : one line across the car, as on the 992
-    ('head1', 1.87, 0.64, 0.61, 0.22), ('head2', 2.00, 0.55, 0.53, 0.16),
-    *[('rear', x, y, 0.605, 0.055) for x, y in ((-2.195, 0.065), (-2.190, 0.195), (-2.182, 0.325))],
-    *[('rear', x, y, 0.60, 0.065) for x, y in ((-2.162, 0.455), (-2.110, 0.575), (-1.990, 0.695))],
-    *[('brake', x, y, 0.575, 0.085) for x, y in ((-2.165, 0.475), (-2.140, 0.545), (-2.095, 0.615))],
-    # Third brake light, in the slot of the engine lid
-    *[('brake', -1.62, y, 0.868, 0.035) for y in (0.03, 0.09)]]), '\t\t')
+# Measured on the model by outils/boxer-rs/equipement.py : the lit glass of each lamp, and the wipers
+EQUIPMENT = json.load(open('contenu/outils/boxer-rs/equipement.json'))
+
+
+def numbered(name, items):
+    out = ['\t\t<section name="%s">' % name]
+    for i, item in enumerate(items, 1):
+        out.append('\t\t\t<section name="%d">' % i)
+        out += ['\t\t\t\t<%s name="%s" val="%s"/>' % (('attstr', k, v) if isinstance(v, str) else ('attnum', k, '%.5g' % v)) for k, v in item.items()]
+        out.append('\t\t\t</section>')
+    return '\n'.join(out + ['\t\t</section>'])
+
+
+text = section(text, 'Light', numbered('Light', EQUIPMENT['feux']) + '\n' + numbered('Wipers', EQUIPMENT['balais']), '\t\t')
 text = section(text, 'Ranges', '''\t\t<section name="Ranges">
 \t\t\t<section name="1">
 \t\t\t\t<attnum name="threshold" val="%s"/>
@@ -199,6 +206,15 @@ rs.set('Bonnet', 'zpos', 1.05)
 rs.set('Driver', 'xpos', -0.17)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
+# The view of the dials, without the wheel : the same seat, leaning forward a little
+rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
+\t\t<attnum name="xpos" unit="m" val="-0.06"/>
+\t\t<attnum name="ypos" unit="m" val="0.2924"/>
+\t\t<attnum name="zpos" unit="m" val="0.89"/>
+\t\t<attnum name="pitch" unit="deg" val="-7"/>
+\t</section>
+
+\t<section name="Driver">\n''', 1)
 rs.set('Graphic Objects/Steer Wheel', 'xpos', 0.70)
 rs.set('Graphic Objects/Steer Wheel', 'zpos', 0.597)
 rs.set('Graphic Objects/Speedometer Needle', 'xpos', 0.4495)

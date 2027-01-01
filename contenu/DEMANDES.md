@@ -37,20 +37,19 @@ Le point « relief et brillance de la peinture » est réglé, merci.
 
 Fait dans la voiture : œil reculé à 0,49 m du volant, vitesse dans le compte-tours, feux replacés, freins renforcés.
 
-1. **Feux** : pour l'instant, des rangées de petits ronds, contenues dans les optiques. Prêt pour vos nouveaux `type` (les noms inconnus font une erreur
-   au journal, ils ne sont donc pas encore dans la voiture). Images en barre, 256 x 64, dans son dossier : `feu-rouge.png`, `feu-orange.png`, `feu-blanc.png`.
-   Places (x avant, y gauche, z haut, en mètres), largeur x hauteur ; estimées sur le modèle :
-
-   | `type` | `xpos` | `ypos` | `zpos` | taille | image |
-   | --- | --- | --- | --- | --- | --- |
-   | `indicator left` / `right`, avant | 2.04 | ±0.50 | 0.47 | 0.16 x 0.03 | orange |
-   | `indicator left` / `right`, arrière | -1.86 | ±0.765 | 0.60 | 0.07 x 0.07 | orange |
-   | `reverse` | -2.175 | ±0.47 | 0.535 | 0.07 x 0.03 | blanc |
-   | `rain`, à gauche seulement | -2.155 | 0.54 | 0.535 | 0.10 x 0.04 | rouge |
-   | `rear`, le bandeau | -2.19 | 0 | 0.605 | 0.86 x 0.023 | rouge |
-   | `brake`, troisième stop | -1.62 | 0 | 0.868 | 0.24 x 0.03 | rouge |
-
-   Le feu de brouillard arrière est à gauche sur la 911 GT3 RS à volant à gauche (catalogue de pièces 991, eurospares.co.uk). Dites-moi quand les noms sont fixés.
+1. **Feux** : faits avec vos nouveaux `type`, voir plus bas.
 2. **Adhérence sur le sec : la voiture est juste**, ne pas la baisser pour régler le mouillé. Vraie voiture, pneus Cup 2 R : 1,95 g au-delà de 200 km/h et
    200 à 0 en 97 m (sport auto, traduit sur rennlist.com), 100 à 0 en 28 m, 1,18 g en cercle lent (fastestlaps.com). Jeu : 1,87 g à 236 km/h, 96,3 m, 27,2 m.
    Le cercle lent reste trop généreux : 1,53 g à 66 km/h. Le jeu n'a pas de quoi baisser l'adhérence à basse vitesse seulement, sans rallonger le freinage, qui est juste.
+
+## 2027-01-01 : Boxer RS, équipement (points 5 à 9), merci pour le lot 1
+
+Fait et vu en jeu : tous les feux, feux de détresse, `cadran-nuit.png`, freins éclaircis, `valves full` (4000 à 5000).
+Prêt, pas encore affiché par le moteur : `retro-centre`, `retro-gauche`, `retro-droit`, section `Dashboard`, section `Wipers` (`balai-g.acc`, `balai-d.acc`).
+
+1. **Essuie-glaces en double** : la voiture a aussi un objet fixe nommé `essuie-glace`, pour ne pas être nue en attendant. Le cacher quand `Wipers` est dessiné.
+2. **Phares qui éclairent leur propre voiture** : de nuit, vue de derrière (F3), la lunette et le dessus de l'aileron de la Boxer deviennent blancs, et un trait brille
+   sous le pare-chocs. Moins fort, mais visible aussi sur la Cavallo. Cas : `outils/essai.sh car=sc-boxer-rs track=jarama time=5`, puis F3. Un faisceau ne devrait
+   rien éclairer derrière ses propres phares.
+3. **`pare-brise`** : pas encore séparé. Dans `ReaderWriterACC.cpp`, seuls les objets dont le nom commence par `WI`, `RIM` ou `GLASS` sont transparents : avec ce nom, la
+   vitre risque de devenir opaque. Accepter `pare-brise` dans cette liste, ou choisir `WI-pare-brise`. Je le découpe dès que c'est tranché.

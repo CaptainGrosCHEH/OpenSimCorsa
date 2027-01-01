@@ -1,6 +1,6 @@
 AC3Db
 MATERIAL "etrier" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.55 0.55 0.55 shi 60 trans 0 
-MATERIAL "disque" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.18 0.18 0.18 shi 22 trans 0 
+MATERIAL "disque" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.30 0.30 0.30 shi 22 trans 0 
 OBJECT world
 kids 4
 OBJECT poly
