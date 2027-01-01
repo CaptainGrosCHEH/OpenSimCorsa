@@ -65,15 +65,7 @@ Merci, tout est branché et vérifié sur ce circuit :
 - **Éclairage** : cinq mâts aux stands et au paddock, vus de nuit.
 - **Départ lancé** : pole à gauche déclarée, course de 5 robots terminée. Le côté n'a pas été regardé à l'image.
 
-Reste une demande, voulue par Sébastien : **compter les tours à la vraie ligne d'arrivée**, 186 m avant la ligne de départ (présentation GT4 France 2024).
-Impossible depuis le circuit : `racecars.cpp` ne connaît qu'une ligne (`TR_LAST` puis `TR_START`). La déplacer mettrait la grille après elle, et le premier passage,
-après un tour presque complet, compterait pour le départ : un tour de trop.
-- Proposé : un réglage facultatif, `finish line offset` (186 m ici). Sans lui, rien ne change pour les autres circuits.
-- Départ : chrono et distance partent comme aujourd'hui. Le premier passage à la ligne d'arrivée termine le tour 1, plus court de 186 m.
-- Ensuite, d'une ligne d'arrivée à l'autre : numéro du tour, temps au tour, meilleur tour, secteurs, fin de course et drapeau à damier.
-- À surveiller : `_distRaced` et le classement entre les deux lignes, le passage par la voie des stands (son entrée est avant la ligne d'arrivée), la marche arrière,
-  le tour de formation, et les robots, qui lisent `_laps` et `_distFromStartLine`.
-- Une fois le réglage lu, le circuit le déclarera, avec ses secteurs recalés (1 610 et 3 219 m depuis la ligne d'arrivée).
+Plus aucune demande pour ce circuit. **Ligne d'arrivée** : on laisse comme c'est, décision de Sébastien. Le jeu compte à la ligne de départ.
 
 ## 2027-01-01, 16 h : Boxer RS, tout est branché, merci
 
