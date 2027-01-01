@@ -870,6 +870,7 @@ void SimWheelUpdateForce(tCar *car, int index)
 
     // The water of this very place: there may be a dry line
     const tdble wetHere = SimSurfaceWetAt(wheel->pos.x, wheel->pos.y);
+    car->carElt->priv.wheel[index].wet = wetHere;
     const tGroundGrip ground = SimSurfaceGrip(wheel->trkPos.seg->surface, wheel->tireSet, v, wheel->ownMu, wetHere);
 
     if (wheel->forces.z > 100.0f)

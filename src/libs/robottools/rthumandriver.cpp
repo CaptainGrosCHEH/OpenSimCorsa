@@ -246,6 +246,7 @@ static const tControlCmd CmdControlRef[] = {
     {HM_ATT_INDLEFT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_INDLEFT_MIN, 0.0, 0.0, HM_ATT_INDLEFT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_INDRIGHT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_INDRIGHT_MIN, 0.0, 0.0, HM_ATT_INDRIGHT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_MIRROR_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_MIRROR_MIN, 0.0, 0.0, HM_ATT_MIRROR_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_RAINLIGHT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_RAINLIGHT_MIN, 0.0, 0.0, HM_ATT_RAINLIGHT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
 };
 
 static const int NbCmdControl = sizeof(CmdControlRef) / sizeof(CmdControlRef[0]);
@@ -348,7 +349,7 @@ void HumanDriver::init_context(int index, int updater_index)
         HCtx.resize(idx + 1);
     HCtx[idx] = (tHumanContext *) calloc (1, sizeof (tHumanContext));
 
-    HCtx[idx]->lightCmd = RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2;
+    HCtx[idx]->lightCmd = RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2 | RM_LIGHT_AUTO3;
 
     HCtx[idx]->cmdControl = (tControlCmd *)calloc(NbCmdControl,
             sizeof (tControlCmd));
@@ -1290,6 +1291,14 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
             lights &= ~RM_LIGHT_AUTO1;
             lights |= RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2;
         }
+    }
+    if (pressed(cmd[CMD_RAINLIGHT]))
+    {
+        int &lights = HCtx[idx]->lightCmd;
+
+        lights &= ~(RM_LIGHT_AUTO3 | RM_LIGHT_RAIN);
+        if (!(litBefore & RM_LIGHT_RAIN))
+            lights |= RM_LIGHT_RAIN;
     }
     if (pressed(cmd[CMD_INDLEFT]))
         HCtx[idx]->lightCmd ^= RM_LIGHT_LEFT;
@@ -2664,9 +2673,9 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
         if (!prm || strlen(prm) == 0) {
             cmdCtrl[cmd].type = GFCTRL_TYPE_NOT_AFFECTED;
             // With a wheel, the lights still have their keys
-            if (cmd == CMD_LIGHT1 || cmd == CMD_LIGHT2) {
+            if (cmd == CMD_LIGHT1 || cmd == CMD_LIGHT2 || cmd == CMD_RAINLIGHT) {
                 cmdCtrl[cmd].type = GFCTRL_TYPE_KEYBOARD;
-                cmdCtrl[cmd].val = cmd == CMD_LIGHT1 ? 'l' : 'g';
+                cmdCtrl[cmd].val = cmd == CMD_LIGHT1 ? 'l' : cmd == CMD_LIGHT2 ? 'g' : 'f';
                 continue;
             }
             GfOut("  %s\t: None (-1)\n", cmdCtrl[cmd].name);

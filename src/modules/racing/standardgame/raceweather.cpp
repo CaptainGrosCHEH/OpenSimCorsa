@@ -161,6 +161,8 @@ void ReLightsUpdate()
     const double hour = fmod(local->timeofday + s->accelTime, 86400.0) / 3600.0;
     const double height = 90.0 - 15.0 * fabs(hour - 12.0);
     const bool wet = local->rainLevel > 0.3f || local->wetness > 0.35f;
+    // The water thrown by the cars hides them: when it rains hard, or on a flooded track
+    const bool spray = local->rainLevel > 1.5f || local->wetness > 0.55f;
     const bool dim = height < 8.0 || wet || local->visibility < 1500.0f, night = height < -1.0;
 
     for (int i = 0; i < s->_ncars; i++)
@@ -178,13 +180,13 @@ void ReLightsUpdate()
 
         // The robots know nothing of the weather: they had their lights on all the time, or never.
         if (car->_driverType != RM_DRV_HUMAN)
-            lights = RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2;
+            lights = RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2 | RM_LIGHT_AUTO3;
         if (lights & RM_LIGHT_AUTO1)
             lights = dim ? lights | RM_LIGHT_HEAD1 : lights & ~RM_LIGHT_HEAD1;
         if (lights & RM_LIGHT_AUTO2)
             lights = night && lights & RM_LIGHT_HEAD1 ? lights | RM_LIGHT_HEAD2 : lights & ~RM_LIGHT_HEAD2;
-        if (wet)
-            lights |= RM_LIGHT_RAIN;
+        if (lights & RM_LIGHT_AUTO3)
+            lights = spray ? lights | RM_LIGHT_RAIN : lights & ~RM_LIGHT_RAIN;
 
         // In trouble: hazard lights
         if (s->currentTime > 15.0 && fabs(car->_speed_x) < 2.0f && !(car->_state & RM_CAR_STATE_FINISH)

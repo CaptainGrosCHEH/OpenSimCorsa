@@ -102,7 +102,7 @@ changeront plus. Tout peut être écrit dès maintenant, un moteur plus ancien i
 | `brake`, `brake2` | au freinage. `brake2` : troisième feu stop |
 | `reverse` | en marche arrière. Blanc |
 | `indicator left`, `indicator right` | clignotants et feux de détresse. Orange |
-| `rain` | feu de pluie arrière |
+| `rain` | feu de pluie ou de brouillard arrière, voir plus bas |
 | `drl` | feux de jour, toujours allumés moteur tournant |
 
 | Réglage | Sens |
@@ -112,6 +112,17 @@ changeront plus. Tout peut être écrit dès maintenant, un moteur plus ancien i
 | `width`, `height` | facultatifs, en mètres : la partie éclairée du verre, dessinée à plat sur la carrosserie. Sans eux, un rond de taille `size` |
 | `texture` | facultatif : image du dossier de la voiture, **blanche sur fond transparent**, à la forme du feu. Le moteur donne la couleur et l'intensité |
 | `yaw`, `pitch` | facultatifs, en degrés : où regarde le verre. 0 : droit devant (ou droit derrière si `xpos` est négatif). `yaw` positif vers la gauche de la voiture, `pitch` vers le haut |
+
+**Feu de pluie (`rain`)** : un réglage de plus, `mode`.
+
+| `mode` | Pour | Effet |
+| --- | --- | --- |
+| `steady` (par défaut) | voiture de route : feu de brouillard arrière | fixe. 150 à 300 cd sur les vraies (ONU R38) |
+| `flash` | voiture de course | 4 Hz, 0,125 s allumé puis 0,125 s éteint : règlement technique LMGT3 2025 de la FIA et de l'ACO, article 7.3.3. Plus fort : 3269 cd pour un feu FIA 8874-2019 (donnée de Lifeline) |
+
+Le moteur fait le reste : rouge, plus fort qu'un feu stop, halo dans l'eau soulevée et la brume, visible de plus loin que la carrosserie (distances estimées). Il s'allume
+seul quand il pleut fort (`rainLevel` au-dessus de 1,5) ou que la piste est détrempée, pour les robots et pour le joueur ; la touche F ou un bouton du volant prend la main.
+Les feux de la section `Light` sont lus dans l'ordre, 1, 2, 3... : un numéro sauté n'est jamais lu.
 
 L'image est vue de l'extérieur, face au feu : pas de miroir à prévoir pour un feu de gauche, `width` négatif la retourne.
 

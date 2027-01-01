@@ -74,6 +74,8 @@ class SoundInterface {
 	Sound* dirt_ride_sound; ///< rolling on dirt/gravel
 	Sound* dirt_skid_sound; ///< skidding on dirt/gravel
 	Sound* water_sound; ///< tyres on a wet road
+	Sound* water_in_sound; ///< the same, from a cabin
+	Sound* splash_sound[2]; ///< a puddle, left and right
 	Sound* roof_sound; ///< rain on the roof
 	Sound* snow_ride_sound; ///< rolling on snow/ice
 	Sound* metal_skid_sound; ///< metal skidding on metal 
@@ -96,6 +98,7 @@ class SoundInterface {
 	QueueSoundMap dirt;
 	QueueSoundMap snow;
 	QueueSoundMap water;
+	QueueSoundMap waterIn;
 	QueueSoundMap roof;
 	QueueSoundMap dirt_skid;
 	QueueSoundMap metal_skid;
@@ -145,7 +148,7 @@ class SoundInterface {
 	void setDirtRideSound(const char* sound_name);
 	void setDirtSkidSound(const char* sound_name);
 	void setSnowRideSound(const char* sound_name);
-	void setRainSounds(const char* tyres, const char* on_roof);
+	void setRainSounds(const char* tyres, const char* tyres_in, const char* puddle, const char* on_roof);
 	void setMetalSkidSound (const char* sound_name);
 	void setAxleSound (const char* sound_name);
 	void setTurboSound (const char* sound_name);

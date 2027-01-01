@@ -294,6 +294,7 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 	dirt_skid.schar = &CarSoundData::dirt_skid;
 	snow.schar = &CarSoundData::snow;
 	water.schar = &CarSoundData::water;
+	waterIn.schar = &CarSoundData::waterIn;
 	roof.schar = &CarSoundData::roof;
 	road.schar = &CarSoundData::road;
 	metal_skid.schar = &CarSoundData::drag_collision;
@@ -517,6 +518,10 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 	sortSingleQueue(car_sound_data, &water, n_cars);
 	setMaxSoundCar(car_sound_data, &water);
 
+	waterIn.snd = water_in_sound;
+	sortSingleQueue(car_sound_data, &waterIn, n_cars);
+	setMaxSoundCar(car_sound_data, &waterIn);
+
 	roof.snd = roof_sound;
 	sortSingleQueue(car_sound_data, &roof, n_cars);
 	setMaxSoundCar(car_sound_data, &roof);
@@ -552,6 +557,19 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			crash_sound[curCrashSnd]->setPitch (1.0f);
 			crash_sound[curCrashSnd]->update();
 			crash_sound[curCrashSnd]->start();
+		}
+
+		// Puddles: of the car that the camera follows, or of one that passes by
+		for (int side = 0; side < 2; side++) {
+			if (sound_data->splash[side] > 0.0f && (id == sound_data->listener_car || sound_data->attenuation > 0.05f)) {
+				sound_data->getCarPosition(p);
+				sound_data->getCarSpeed(u);
+				splash_sound[side]->setSource (p, u);
+				splash_sound[side]->setVolume (sound_data->throughBody() * 0.45f * sound_data->splash[side]);
+				splash_sound[side]->setPitch (0.80f + 0.35f * (rand() % 100) / 100.0f);
+				splash_sound[side]->update();
+				splash_sound[side]->start();
+			}
 		}
 
 		if (sound_data->bang) {

@@ -43,6 +43,10 @@ static bool full = false;   // the card, or the process, refused something
 static int told = 0, resent = 0;
 static double lastLog = 0.0;
 
+// Pictures a second since the last line of the journal, and in the slowest second
+static double since = 0.0, second = 0.0;
+static int drawn = 0, drawnNow = 0, slowest = 0;
+
 namespace {
 
 const double Mega = 1024.0 * 1024.0;
@@ -234,9 +238,30 @@ void SDMemory::sendAgain(osg::Node *root)
     GfLogWarning("The graphics card refused something: %d images sent again\n", nb);
 }
 
+static void tellSpeed()
+{
+    const double now = GfTimeClock();
+
+    if (drawn > 0 && slowest > 0 && now > since)
+        GfLogInfo("Pictures a second: %.0f on average, %d in the slowest second\n", drawn / (now - since), slowest);
+    since = second = now;
+    drawn = drawnNow = slowest = 0;
+}
+
 void SDMemory::frame(osg::Node *root)
 {
     frames++;
+    if (frames == 20)
+        since = second = GfTimeClock(), drawn = drawnNow = slowest = 0;
+    drawn++;
+    drawnNow++;
+    if (GfTimeClock() - second >= 1.0)
+    {
+        if (!slowest || drawnNow < slowest)
+            slowest = drawnNow;
+        second = GfTimeClock();
+        drawnNow = 0;
+    }
     if (frames == 1)
         log("at the first picture");
     if (frames == 20)
@@ -254,7 +279,10 @@ void SDMemory::frame(osg::Node *root)
     if ((frames == 3 && !resent) || frames % 100 == 0)
         release();
     if (GfTimeClock() - lastLog > 60.0)
+    {
         log("in the race");
+        tellSpeed();
+    }
 }
 
 void SDMemory::glError(unsigned int error, const char *where)
@@ -268,6 +296,7 @@ void SDMemory::glError(unsigned int error, const char *where)
 void SDMemory::end()
 {
     log("at the end of the race");
+    tellSpeed();
     textures.clear();
 }
 

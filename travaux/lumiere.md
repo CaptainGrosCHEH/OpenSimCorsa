@@ -48,3 +48,16 @@ font 1024 pixels ou moins). Un fichier de même nom dans `contenu/` remplace l'o
   Flou de 0,30 hors des flaques (0,16 avant) et 0,02 dedans : estimations. Reste un peu de moucheté quand un arbre lointain se reflète dans une flaque.
 - **Ciel** : un voile de la couleur de la brume couvre les nuages (`SDSkyDome::repaintVeil`), 1 - exp(-p / sin(hauteur)), p = 0,35 pluie faible, 0,9 moyenne, 1,6 forte (estimations). D'après des photos :
   GP de Zandvoort 1966, Sepang 2012, Suzuka 2010 (Wikimedia Commons). La brume ne prenait la couleur du moment que quand la pluie changeait : corrigé.
+
+## Gerbes d'eau (2027-01-01, 20 h 45)
+
+- À partir de 50 km/h (arXiv 2212.08558), léger à 80, épais à 150 ; dépend de l'eau sous **chaque** roue (`priv.wheel[].wet`) et de la vitesse (FHWA-HRT-15-062). Couleur de la brume, plus dense
+  au ras du sol. Moitié moins de bouffées, et celles collées à l'œil ne sont pas dessinées. La forme de la courbe, la durée et l'opacité sont des estimations, pas comparées à une vidéo embarquée.
+- `journal.txt` note les images par seconde : « Pictures a second : moyenne, et la seconde la plus lente ».
+- Pour les juger ici : le rendu logiciel dessine le nuage une image en retard. Ralentir le jeu (touche `-`, cinq fois) avant la capture.
+
+## Eau sous les pneus (son)
+
+- `outils/sons-pluie.py` : bruit refait, 2 % de l'énergie au-dessus de 4 kHz (76 % avant), boucle de 13 s. Un autre échantillon, étouffé, pour l'habitacle ; chocs sourds dans les flaques, à une
+  distance tirée au sort : la physique ne connaît pas les flaques, seulement l'eau de chaque endroit.
+- Les sites d'enregistrements libres sont bloqués depuis ces machines. Un vrai enregistrement, avec auteur et licence, reste préférable : remplacer `pneu-eau.wav` et `pneu-eau-dedans.wav`.
