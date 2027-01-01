@@ -155,8 +155,13 @@ text = section(text, 'data points', points([
     (0, 200), (1000, 270), (2000, 335), (3000, 385), (4000, 405), (5000, 435), (6300, 465), (7500, 452), (8500, 434),
     (9000, 405), (9500, 250)]), '\t\t')
 text = section(text, 'Light', lights([
-    ('head1', 1.87, 0.64, 0.61, 0.22), ('head2', 2.00, 0.55, 0.53, 0.16), ('rear', -2.17, 0.60, 0.59, 0.18),
-    ('brake', -2.17, 0.66, 0.59, 0.20), ('brake', -1.66, 0.06, 0.87, 0.06)]), '\t\t')
+    # Each glow stays inside its lamp : rows of small ones, 1 cm in front of the glass. Rear : one line across the car, as on the 992
+    ('head1', 1.87, 0.64, 0.61, 0.22), ('head2', 2.00, 0.55, 0.53, 0.16),
+    *[('rear', x, y, 0.605, 0.055) for x, y in ((-2.195, 0.065), (-2.190, 0.195), (-2.182, 0.325))],
+    *[('rear', x, y, 0.60, 0.065) for x, y in ((-2.162, 0.455), (-2.110, 0.575), (-1.990, 0.695))],
+    *[('brake', x, y, 0.575, 0.085) for x, y in ((-2.165, 0.475), (-2.140, 0.545), (-2.095, 0.615))],
+    # Third brake light, in the slot of the engine lid
+    *[('brake', -1.62, y, 0.868, 0.035) for y in (0.03, 0.09)]]), '\t\t')
 text = section(text, 'Ranges', '''\t\t<section name="Ranges">
 \t\t\t<section name="1">
 \t\t\t\t<attnum name="threshold" val="%s"/>
@@ -190,7 +195,8 @@ text = text.replace('<attstr name="shifting aero coordinate" in="yes" val="yes"/
 rs = Car(text)
 rs.set('Bonnet', 'xpos', 0.95)
 rs.set('Bonnet', 'zpos', 1.05)
-rs.set('Driver', 'xpos', -0.02)
+# The eyes, behind the visor of the driver : 0.49 m from the wheel. Was 0.34 m, in front of his helmet
+rs.set('Driver', 'xpos', -0.17)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
 rs.set('Graphic Objects/Steer Wheel', 'xpos', 0.70)
@@ -242,7 +248,8 @@ rs.set('Rear Differential', 'locking input torque', 50)
 # 14.1 : 1, and a turning circle of 10.5 m
 rs.set('Steer', 'steer lock', 28.5)
 rs.set('Steer', 'steering wheel rotation', 804)
-rs.set('Brake System', 'max pressure', 16400)
+# Road tests on the same tyres (Cup 2 R) : 200 to 0 in 96-97 m, 100 to 0 in 28 m. Here : 96.3 and 27.2. At 16400 : 103 and 29
+rs.set('Brake System', 'max pressure', 18000)
 # With the size of the discs, 68 % of the braking is in front. At 0.52, braking into a corner spun the car
 rs.set('Brake System', 'front-rear brake repartition', 0.58)
 rs.set('Front Axle', 'xpos', 1.249)

@@ -4,8 +4,10 @@ CX=lambda y:.4400+(y-.640)*.13; DZ=-.2924; ZE=.100; L=[]
 def d(nom,**k): L.append((nom,k))
 def sur(dz,y,av=.0012): return dict(xpos=CX(y)-av,ypos=-(DZ+dz),zpos=y,angle=7.4)
 d('Rapport engage, dans le compte-tours',type='gear',**sur(0,.7521,.0014),width=.020,height=.021,color='#ff5a24')
-d('Vitesse en chiffres',type='speed',**sur(-.146,.7415),width=.07,height=.036,color='#f4f6f8')
-d('Tour en cours',type='text',signal='lap time',**sur(-.122,.7065),width=.06,height=.0125,color='#96dc28')
+d('Vitesse en chiffres, dans le compte-tours',type='speed',**sur(0,.7022,.0014),width=.045,height=.021,color='#f4f6f8')
+d('Tour en cours',type='text',signal='lap time',**sur(-.102,.7555),width=.048,height=.0105,color='#96dc28')
+d('Dernier tour',type='text',signal='last lap',**sur(-.102,.7285),width=.048,height=.0105,color='#f4f6f8')
+d('Meilleur tour',type='text',signal='best lap',**sur(-.102,.7015),width=.048,height=.0105,color='#f4f6f8')
 d('Diodes de changement de rapport',**{'type':'shift lights'},**sur(0,.8045,.0068),width=.135,height=.0080,count=10)
 for (s,n),dz in zip((('handbrake','Frein a main'),('abs','ABS'),('tcs','Antipatinage'),('engine','Moteur'),('oil temperature','Huile'),('water temperature','Eau'),('fuel','Essence'),('lights','Feux'),('limiter','Limiteur'),('aero','Aileron ouvert')),(-.166,-.145,-.124,-.103,-.082,.082,.103,.124,.145,.166)):
     d('Voyant : '+n,type='lamp',signal=s,**sur(dz,.6655),width=.0165)
