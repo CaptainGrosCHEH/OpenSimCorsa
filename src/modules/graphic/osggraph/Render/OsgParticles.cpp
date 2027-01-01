@@ -377,7 +377,7 @@ osg::Node *SDPuffs::create(osg::Texture2D *image, bool falls, bool glows)
     puffs.clear();
     geometry = new osg::Geometry;
     centres = new osg::Vec3Array(4 * Most);
-    corners = new osg::Vec3Array(4 * Most);
+    corners = new osg::Vec4Array(4 * Most);
     colors = new osg::Vec4Array(4 * Most);
 
     osg::ref_ptr<osg::Vec2Array> places = new osg::Vec2Array(4 * Most);
@@ -456,7 +456,7 @@ void SDPuffs::draw()
         for (int q = 0; q < 4; q++)
         {
             (*centres)[4 * i + q] = p.pos;
-            (*corners)[4 * i + q].set(corner[q].x(), corner[q].y(), (float)p.owner);
+            (*corners)[4 * i + q].set(corner[q].x(), corner[q].y(), (float)p.owner, p.pos.z() - p.ground);
             (*colors)[4 * i + q] = color;
         }
     }
@@ -506,14 +506,18 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
 
     due += rate * dt;
 
-    for (int n = 0; due >= 1.0f && n < 12; due -= 1.0f, n++)
+    // Few pictures a second must not mean little spray
+    const int most = effect == Spray ? 200 : 12;
+
+    for (int n = 0; due >= 1.0f && n < most; due -= 1.0f, n++)
     {
         SDPuffs::Puff puff;
         osg::Vec3 v = velocity;
         const float shade = 0.90f + 0.10f * random01();
         // Smoke and dust give no light: dark at night, a little lit by the lamps around
         const float night = effect == Sparks ? 0.0f : getRender()->getNight();
-        const osg::Vec3 c = color * (shade * (1.0f - 0.72f * night));
+        // Water takes the colour of the mist in bouffee.vert, already dark at night
+        const osg::Vec3 c = effect == Spray ? osg::Vec3(shade, shade, shade) : color * (shade * (1.0f - 0.72f * night));
 
         switch (effect)
         {
@@ -544,12 +548,13 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
             break;
         case Spray:
             // Fine drops, which the air behind the car carries along
-            puff.life = 1.1f + 1.5f * strength + 0.5f * random01();
-            puff.size0 = 0.60f * size;
-            puff.size1 = (2.4f + 3.6f * strength) * size;
-            puff.alpha0 = 0.20f + 0.42f * strength;
+            // A slow car stirs little air: its water falls back at once. Estimates, looked at beside photographs.
+            puff.life = 0.45f + 2.2f * strength + 0.4f * random01();
+            puff.size0 = 0.55f * size;
+            puff.size1 = (1.1f + 4.9f * strength) * size;
+            puff.alpha0 = 0.10f + 0.70f * strength;
             puff.alpha1 = 0.0f;
-            v += osg::Vec3(0.8f * random11(), 0.8f * random11(), 0.6f + 2.4f * strength * random01());
+            v += osg::Vec3(0.8f * random11(), 0.8f * random11(), 0.25f + 2.6f * strength * random01());
             break;
         default:
             puff.life = 0.25f + 0.35f * random01();
@@ -562,14 +567,20 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
         }
         puff.color = c;
         puff.owner = wheel / 4;
+        puff.ground = pos.z();
         // All along the way since the last picture, not in a heap. What is thrown has 0.45 of the speed of the car.
         puff.pos = pos + osg::Vec3(0.12f * random11(), 0.12f * random11(), 0.04f);
+        puff.age = 0.0f;
         if (effect == Spray)
-            puff.pos -= velocity * (dt * random01() / 0.45f);
+        {
+            puff.age = dt * random01();
+            if (puff.age >= puff.life)
+                continue;
+            puff.pos += (v - velocity / 0.45f) * puff.age;
+        }
         puff.speed = v;
         puff.angle = 6.28f * random01();
         puff.spin = effect <= Dust || effect == Spray ? random11() : 0.0f;
-        puff.age = 0.0f;
         systems[effect].add(puff);
     }
     if (due >= 1.0f)
@@ -580,7 +591,7 @@ void SDParticleSystemManager::update(tSituation *s)
 {
     static const osg::Vec3 White(0.86f, 0.87f, 0.89f), Sand(0.74f, 0.62f, 0.45f), Earth(0.42f, 0.33f, 0.22f),
         Snow(0.95f, 0.96f, 1.0f), Rubber(0.035f, 0.035f, 0.04f), Furrow(0.33f, 0.25f, 0.16f),
-        Mist(0.74f, 0.77f, 0.81f), Spark(1.0f, 0.62f, 0.18f), Pebble(0.55f, 0.47f, 0.36f), Clod(0.20f, 0.14f, 0.07f);
+        Spark(1.0f, 0.62f, 0.18f), Pebble(0.55f, 0.47f, 0.36f), Clod(0.20f, 0.14f, 0.07f);
 
     if (!node)
         return;
@@ -594,7 +605,7 @@ void SDParticleSystemManager::update(tSituation *s)
     last = s->currentTime;
     for (size_t i = 0; i < flames.size(); i++)
         flames[i].update(s->currentTime);
-    if (dt <= 0.0f || dt > 1.5f)
+    if (dt <= 0.0f || dt > 4.0f)
         return;
     for (int e = 0; e < NbEffects; e++)
         systems[e].advance(dt);
@@ -658,13 +669,15 @@ void SDParticleSystemManager::update(tSituation *s)
                     emit(Smoke, wheel, (8.0f + 34.0f * heat) * (1.0f - 0.8f * wet), dt, ground, thrown,
                          0.45f + 0.35f * heat, heat, White);
 
-                // Water thrown up by the treads, from 50 km/h on, and much more when fast
-                const float deep = clamp01(car->priv.wetHere * 1.5f - 0.15f);
-                const float cloud = deep * clamp01((speed - 9.0f) / 42.0f);
+                // Water thrown up by the treads, from 50 km/h on (arXiv 2212.08558): light at 80, thick at 150.
+                // It depends on the speed and on the depth of the water (FHWA-HRT-15-062). Few and large puffs:
+                // each of them covers the picture of the car behind.
+                const float deep = clamp01(w.wet * 1.6f - 0.10f), fast = clamp01((speed - 14.0f) / 28.0f);
+                const float cloud = deep * fast * sqrtf(fast);
 
                 if (cloud > 0.01f)
-                    emit(Spray, wheel, 30.0f + 90.0f * cloud, dt, ground + osg::Vec3(0.0f, 0.0f, 0.15f),
-                         osg::Vec3(0.45f * car->_speed_X, 0.45f * car->_speed_Y, 0.0f), 0.7f, cloud, Mist);
+                    emit(Spray, wheel, 14.0f + 46.0f * cloud, dt, ground, osg::Vec3(0.45f * car->_speed_X, 0.45f * car->_speed_Y, 0.0f),
+                         0.7f, cloud, White);
             }
             else if (touching && kind == TR_KIND_GRAVEL)
             {

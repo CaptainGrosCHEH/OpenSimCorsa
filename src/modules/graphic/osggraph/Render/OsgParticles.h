@@ -71,6 +71,7 @@ public:
         float alpha0, alpha1;
         float angle, spin;      // rad, rad/s
         int owner;              // index of the car whose wheels threw it
+        float ground;           // m, height of the track where it was born
     };
 
     osg::Node *create(osg::Texture2D *image, bool falls, bool glows);
@@ -84,7 +85,7 @@ private:
     bool falling;
     osg::ref_ptr<osg::Geometry> geometry;
     osg::ref_ptr<osg::Vec3Array> centres;
-    osg::ref_ptr<osg::Vec3Array> corners;
+    osg::ref_ptr<osg::Vec4Array> corners;
     osg::ref_ptr<osg::Vec4Array> colors;
     osg::ref_ptr<osg::DrawArrays> quads;
 };

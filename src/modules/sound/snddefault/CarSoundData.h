@@ -69,7 +69,11 @@ public:
 	QSoundChar dirt_skid;
 	QSoundChar dirt;
 	QSoundChar snow;
-	QSoundChar water;	///< tyres on a wet road
+	QSoundChar water;	///< tyres on a wet road, heard from outside
+	QSoundChar waterIn;	///< the same through the floor of a cabin
+	static float waterVolume;	///< chosen by the player, 1: as it should be
+	float splash[2];	///< left, right: a tyre has just met deeper water, 0 to 1
+	float nextSplash[2], usualWater[2], travelled;
 	static float roofVolume;	///< chosen by the player, 0 to 1
 	QSoundChar roof;	///< rain on the car, heard from inside
 	QSoundChar road;

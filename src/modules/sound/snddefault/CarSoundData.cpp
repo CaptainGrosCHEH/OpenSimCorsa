@@ -21,6 +21,7 @@
 #include "CarSoundData.h"
 
 float CarSoundData::roofVolume = 0.0f;
+float CarSoundData::waterVolume = 1.0f;
 
 static const float SkidLevel = 0.30f;
 static const float ScrubLevel = 0.10f;
@@ -53,8 +54,12 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
     dirt.f = 0.0f;
 	snow.a = 0.0f;
 	snow.f = 0.0f;
-	water.a = roof.a = 0.0f;
-	water.f = roof.f = 1.0f;
+	water.a = waterIn.a = roof.a = 0.0f;
+	water.f = waterIn.f = roof.f = 1.0f;
+	splash[0] = splash[1] = usualWater[0] = usualWater[1] = 0.0f;
+	nextSplash[0] = 20.0f;
+	nextSplash[1] = 45.0f;
+	travelled = 0.0f;
     road.a = 0.0f;
     road.f = 0.0f;
     skid_metal.a = 0.0f;
@@ -366,12 +371,37 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
 	snow.a = 0.0;
 	snow.f = 0.0f;
 	{
-		// The hiss of the water thrown by the tread grows with the speed, and covers the noise of the road
+		// The rush of the water thrown by the tread grows with the speed, and covers the noise of the road
 		const float fast = MIN(1.0f, (float)fabs(car->_speed_x) / 45.0f), wet = MIN(1.0f, 2.0f * car->priv.wetHere);
 		const bool inside = listener_place == Camera::InCabin && listener_car == car->index;
 
-		water.a = 0.55f * wet * fast * sqrtf(fast);
-		water.f = 0.75f + 0.45f * fast;
+		const bool cabin = listener_place == Camera::InCabin;
+		const float flow = waterVolume * wet * fast * sqrtf(fast);
+
+		// The body of a car stops most of it, above all what is high: another sample, see outils/sons-pluie.py.
+		// More water makes it louder, hardly higher.
+		water.a = cabin ? 0.0f : 0.42f * flow;
+		waterIn.a = cabin ? 0.30f * flow : 0.0f;
+		water.f = waterIn.f = 0.95f + 0.10f * fast;
+
+		// Deeper water, met here and there: the front tyre of each side hits it. The track only knows how wet
+		// each place is, not each puddle: the distance between two of them is drawn at random.
+		const float gone = MAX(0.0f, MIN(20.0f, (float)car->_distRaced - travelled));
+
+		travelled = car->_distRaced;
+		for (int side = 0; side < 2; side++) {
+			const tWheelState &w = car->priv.wheel[side == 0 ? FRNT_LFT : FRNT_RGT];
+			const float here = w.Fz > 50.0f ? w.wet : 0.0f, deep = MAX(0.0f, MIN(1.0f, (here - 0.35f) / 0.5f));
+			const float more = here - usualWater[side];
+
+			splash[side] = 0.0f;
+			usualWater[side] += more * MIN(1.0f, gone / 15.0f);
+			nextSplash[side] -= gone * deep;
+			if ((nextSplash[side] <= 0.0f || more > 0.15f) && fabs(car->_speed_x) > 6.0f && gone > 0.0f) {
+				splash[side] = waterVolume * MIN(1.0f, 0.35f + 0.65f * deep * fast) * (0.4f + 0.6f * (rand() % 100) / 100.0f);
+				nextSplash[side] = 25.0f + 90.0f * (rand() % 100) / 100.0f;
+			}
+		}
 		// Drops hit harder as the car goes towards them
 		roof.a = inside ? roofVolume * 0.65f * MIN(1.0f, car->priv.rainHere / 2.5f) * (1.0f + 0.5f * fast) : 0.0f;
 		roof.f = 1.0f;

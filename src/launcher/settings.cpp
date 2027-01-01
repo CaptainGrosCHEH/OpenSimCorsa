@@ -396,6 +396,8 @@ void pageDisplay()
         { "Volume", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SOUND_VOLUME, "%", 0, 0, 100, 100, "%.0f %%" },
         { "Gouttes sur le toit", "Bruit de la pluie, entendu de l'habitacle. 0 : aucun.",
           SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ROOF_VOLUME, "%", 0, 0, 100, 0, "%.0f %%" },
+        { "Eau sous les pneus", "Bruit de la route mouillée et des flaques. 100 : le plus proche du réel. 0 : aucun.",
+          SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_TYREWATER_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
         { "Bruit des moteurs", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ENGINE_SYNTH, 0, synth, 0, 0, 0 },
         { "Musique des menus", 0, SND_PARAM_FILE, SND_SCT_MUSIC, SND_ATT_MUSIC_STATE, 0, Enabled, 0, 0, 0 },
         { "Volume de la musique", 0, SND_PARAM_FILE, SND_SCT_MUSIC, SND_ATT_MUSIC_VOLUME, "%", 0, 0, 100, 40, "%.0f %%" },

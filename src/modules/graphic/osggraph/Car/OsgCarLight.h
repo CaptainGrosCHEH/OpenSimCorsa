@@ -68,6 +68,7 @@ public:
         double size, width, height; // m
         double yaw, pitch;          // degrees
         std::string texture;
+        bool flash;                 // rain light of race cars: see SDCarLight::update
     };
 
     static CarLightType typeOf(const char *name);
@@ -78,7 +79,8 @@ public:
 private:
     CarLightType type = CAR_LIGHT_TYPE_NONE;
     osg::ref_ptr<osg::Group> node;
-    osg::ref_ptr<osg::Uniform> haloForce, glassForce;
+    osg::ref_ptr<osg::Uniform> haloForce, glassForce, mistForce;
+    bool flash = false;
     osg::ref_ptr<SDLightTransform> halo;
     double size = 0.0;
 };

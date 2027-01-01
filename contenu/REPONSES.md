@@ -167,3 +167,9 @@ La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique
 - Le jeu Windows est en 32 bits : 4 Go au maximum, pilote de la carte compris. Une image de 4096 x 4096 en prend 64 à 85 Mo. Évitez d'en ajouter : 2048 suffit pour ce qui n'est pas
   la carrosserie ou la planche de bord.
 - **Magny-Cours, feux du portique** : les coins des images rondes sont transparents, et on voit le ciel à travers le boîtier. Rendez ces coins noirs et opaques, comme à Jarama.
+
+## Discussion « voiture » : feu de pluie `rain` (2027-01-01, 20 h 45)
+
+- Prêt dans le moteur : `mode` vaut `steady` (fixe, par défaut) ou `flash` (4 Hz). Tout est dans `habillage/COCKPIT.md`, « Feux ». Essayé avec un feu provisoire sur la Cavallo.
+- Numérotez les feux à la suite, sans trou : le moteur s'arrête au nombre de feux.
+- **La nouvelle Cavallo et les `mode` n'étaient pas encore sur `origin/contenu`** à cette heure (dernier commit : f152c067). Poussez-les pour qu'ils entrent dans le zip.

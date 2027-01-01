@@ -379,6 +379,7 @@ typedef struct {
     tdble         brakeTq;                        /**< braking torque (N.m) */
     tdble         slipNorm; 		                /**< normalized slip, the variable of Magic Formula */
     tdble         slipOpt;		                /**< the value of slipNorm giving maximal grip */
+    tdble         wet;                            /**< water under this wheel: 0 dry, 0.5 wet, 1 flooded */
     tdble         slipSide;
     tdble         slipAccel;
     tdble         Fx;
@@ -637,6 +638,7 @@ typedef struct
 #define RM_LIGHT_RAIN		0x00000010	/**< rear light of race cars, for rain and fog */
 #define RM_LIGHT_AUTO1		0x00000100	/**< the race engine decides for head light 1 */
 #define RM_LIGHT_AUTO2		0x00000200	/**< the same for head light 2 */
+#define RM_LIGHT_AUTO3		0x00000400	/**< the same for the rain light */
 
     int	ebrakeCmd;          /**< Parking/Emergency Brake command */
 

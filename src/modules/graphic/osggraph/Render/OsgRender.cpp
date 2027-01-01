@@ -949,6 +949,8 @@ void SDRender::UpdateRain()
     if (level > 0.05f)
     {
         precipitation->rain(std::min(1.0f, 0.12f + 0.25f * level));
+        // White streaks by default. Drops have the colour of the sky behind them
+        precipitation->setParticleColor(osg::Vec4(FogColor, 0.6f));
         precipitation->setFog(m_Fog.get());
         precipitation->setNodeMask(~0u);
     }

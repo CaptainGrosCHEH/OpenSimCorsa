@@ -50,7 +50,8 @@ namespace {
 
 // Colour and strength. The regulations say, in candela: rear position lamps 4 to 12 (UN R7), stop lamps
 // 60 to 185 (UN R7), indicators 175 to 500 (UN R6), rear fog lamps 150 to 300 (UN R38). A screen has
-// nothing like these ratios: the order is kept, and a stop lamp is far above a position lamp.
+// nothing like these ratios: the order is kept, and a stop lamp is far above a position lamp. Rain lights of
+// race cars are above them all: 3269 cd for one approved to FIA 8874-2019 (Lifeline 421-100-011, by its maker).
 struct Look
 {
     const char *name, *image;
@@ -70,7 +71,7 @@ const Look Looks[CAR_LIGHT_TYPE_COUNT] =
     { VAL_LIGHT_REVERSE, "frontlight1.png", osg::Vec3(1.0f, 0.98f, 0.94f), 1.5f, 0.9f },
     { VAL_LIGHT_LEFT,    "frontlight1.png", osg::Vec3(1.0f, 0.42f, 0.02f), 2.4f, 1.0f },
     { VAL_LIGHT_RIGHT,   "frontlight1.png", osg::Vec3(1.0f, 0.42f, 0.02f), 2.4f, 1.0f },
-    { VAL_LIGHT_RAIN,    "breaklight1.png", osg::Vec3(1.0f, 1.0f, 1.0f),   3.5f, 1.5f },
+    { VAL_LIGHT_RAIN,    "breaklight1.png", osg::Vec3(1.0f, 1.0f, 1.0f),   4.2f, 1.7f },
     { VAL_LIGHT_DRL,     "frontlight1.png", osg::Vec3(0.95f, 0.98f, 1.0f), 1.6f, 0.7f }
 };
 
@@ -144,6 +145,14 @@ osg::Uniform *ownForce(osg::Node *node, const osg::StateSet &shared)
     return force;
 }
 
+// How much the fog hides it, compared to what gives no light. Estimates, from the law of Allard: in heavy rain
+// 300 cd show a little farther than the bodywork, 3000 cd almost half as far again. Less than 0: light in the mist.
+void reach(osg::StateSet *state, float fog)
+{
+    state->removeUniform("brume");
+    state->addUniform(new osg::Uniform("brume", fog));
+}
+
 } // namespace
 
 /* ---- A lamp ---- */
@@ -165,6 +174,7 @@ osg::ref_ptr<osg::Node> SDCarLight::init(const Shape &shape, osg::StateSet *stat
     const bool glass = shape.width != 0.0 && shape.height > 0.0;
 
     type = shape.type;
+    flash = shape.flash;
     size = shape.size;
     node = new osg::Group;
     node->setDataVariance(osg::Object::DYNAMIC);
@@ -183,6 +193,22 @@ osg::ref_ptr<osg::Node> SDCarLight::init(const Shape &shape, osg::StateSet *stat
         halo->addChild(quad(1.0, 1.0, osg::Vec4(look.color, glass ? 0.45f : 0.85f)));
         haloForce = ownForce(halo->getChild(0), *state);
         node->addChild(halo.get());
+
+        if (type == CAR_LIGHT_TYPE_RAIN)
+        {
+            // Water in the air, which the lamp makes red all around: added over the spray, so seen through it
+            osg::ref_ptr<osg::StateSet> mist = new osg::StateSet(*state, osg::CopyOp::SHALLOW_COPY);
+
+            mist->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE), osg::StateAttribute::ON);
+            mist->setRenderBinDetails(12, "DepthSortedBin");
+            reach(mist.get(), flash ? -0.55f : -0.70f);
+
+            osg::Geode *wide = quad(3.4, 3.4, osg::Vec4(look.color, 0.55f));
+            mistForce = ownForce(wide, *mist);
+            mistForce->set(0.0f);
+            halo->addChild(wide);
+            reach(halo->getChild(0)->getStateSet(), flash ? 0.55f : 0.70f);
+        }
     }
 
     if (glass)
@@ -235,6 +261,8 @@ osg::ref_ptr<osg::Node> SDCarLight::init(const Shape &shape, osg::StateSet *stat
                 uv.x() = 1.0f - uv.x();
         place->addChild(lit);
         glassForce = ownForce(lit, *own);
+        if (type == CAR_LIGHT_TYPE_RAIN)
+            reach(lit->getStateSet(), flash ? 0.55f : 0.70f);
         node->addChild(place);
     }
 
@@ -251,7 +279,7 @@ void SDCarLight::update(const SDCar &car, double now)
     const bool running = !(c->_state & RM_CAR_STATE_DNF);
     const bool head = (lights & (RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2)) != 0;
     // 60 to 120 flashes a minute (UN R6)
-    const bool flash = fmod(fabs(now), 0.667) < 0.36;
+    const bool blink = fmod(fabs(now), 0.667) < 0.36;
     bool lit = false;
     float level = 1.0f;
 
@@ -274,13 +302,20 @@ void SDCarLight::update(const SDCar &car, double now)
         lit = running && c->_gear < 0;
         break;
     case CAR_LIGHT_TYPE_LEFT:
-        lit = flash && lights & RM_LIGHT_LEFT;
+        lit = blink && lights & RM_LIGHT_LEFT;
         break;
     case CAR_LIGHT_TYPE_RIGHT:
-        lit = flash && lights & RM_LIGHT_RIGHT;
+        lit = blink && lights & RM_LIGHT_RIGHT;
         break;
     case CAR_LIGHT_TYPE_RAIN:
         lit = running && lights & RM_LIGHT_RAIN;
+        if (flash)
+        {
+            // 4 Hz, 0.125 s on then 0.125 s off: LMGT3 technical regulations 2025, FIA and ACO, article 7.3.3.
+            // Each car at its own moment.
+            lit = lit && fmod(fabs(now) + 0.083 * c->index, 0.25) < 0.125;
+            level = 1.35f;
+        }
         break;
     case CAR_LIGHT_TYPE_DRL:
         lit = running && c->_enginerpm > 20.0f;
@@ -303,6 +338,8 @@ void SDCarLight::update(const SDCar &car, double now)
         halo->setMatrix(osg::Matrix::scale(osg::Vec3d(2.0, 2.0, 0.0) * (size * look.size * (1.0 + 0.2 * night)) + osg::Z_AXIS));
     if (haloForce)
         haloForce->set(look.force * level);
+    if (mistForce)
+        mistForce->set(0.80f * level * std::min(1.0f, 0.5f * c->priv.rainHere + 0.6f * c->priv.wetHere));
     if (glassForce)
         glassForce->set(look.force * level);
 }

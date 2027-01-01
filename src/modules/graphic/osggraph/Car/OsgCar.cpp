@@ -208,6 +208,7 @@ void SDCar::loadCarLights()
         shape.height = GfParmGetNum(handle, path, "height", NULL, 0);
         shape.yaw = GfParmGetNum(handle, path, "yaw", NULL, 0);
         shape.pitch = GfParmGetNum(handle, path, "pitch", NULL, 0);
+        shape.flash = !strcmp(GfParmGetStr(handle, path, "mode", "steady"), "flash");
 
         const std::string texture = GfParmGetStr(handle, path, "texture", "");
         if (!texture.empty())

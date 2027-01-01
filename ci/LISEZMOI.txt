@@ -98,6 +98,8 @@ Dans le launcher, page AFFICHAGE, "Vues et retroviseurs" : taille, angle,
 qualite, et place de l'oeil pour la vue tableau de bord.
 Le bruit des gouttes sur le toit est coupe. Pour l'entendre : launcher, page
 Affichage et son, "Gouttes sur le toit".
+A cote, "Eau sous les pneus" regle le bruit de la route mouillee et des flaques.
+0 : aucun.
 Sous la pluie, rien ne tombe dans l'habitacle, et les essuie-glaces sechent
 exactement ce qu'ils balaient.
 Les retroviseurs de la voiture ne marchent que si son modele les prevoit ;
@@ -111,6 +113,8 @@ FEUX
 Les phares s'allument seuls au crepuscule, la nuit et sous la pluie, les feux de
 route la nuit. Ils eclairent la piste, le decor et les voitures.
 L : phares en marche / coupes.   G : feux de route en marche / coupes.
+F : feu arriere de pluie, si la voiture en a un. Il s'allume seul quand il pleut
+fort ; les voitures de course le font clignoter.
 Des que tu y touches, c'est toi qui decides jusqu'a la fin de la course.
 Clignotants (les deux : feux de detresse) et boutons du volant : launcher, page
 PILOTAGE, "Autres boutons". Une voiture arretee en piste met ses feux de detresse.

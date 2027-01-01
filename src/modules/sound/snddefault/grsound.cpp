@@ -64,6 +64,7 @@ void grInitSound(tSituation* s, int ncars)
 
 	// The drops on the roof are a computed sound, not a recorded one: off unless the player wants them
 	CarSoundData::roofVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_ROOF_VOLUME, "%", 0.0f) / 100.0f;
+	CarSoundData::waterVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_TYREWATER_VOLUME, "%", 100.0f) / 100.0f;
 	if (!strcmp(optionName, soundDisabledStr)) {
 		sound_mode = DISABLED;
 	} else if (!strcmp(optionName, soundOpenALStr)) {
@@ -183,7 +184,7 @@ void grInitSound(tSituation* s, int ncars)
 	sound_interface->setTurboSound("data/sound/turbo1.wav");
 	sound_interface->setBackfireLoopSound("data/sound/backfire_loop.wav");
 	sound_interface->setSnowRideSound("data/sound/snow_ride.wav");
-	sound_interface->setRainSounds("data/sound/pneu-eau.wav", "data/sound/pluie-toit.wav");
+	sound_interface->setRainSounds("data/sound/pneu-eau.wav", "data/sound/pneu-eau-dedans.wav", "data/sound/choc-eau.wav", "data/sound/pluie-toit.wav");
 
 	for (i = 0; i < NB_CRASH_SOUND; i++) {
 		sprintf(buf, "data/sound/crash%d.wav", i+1);

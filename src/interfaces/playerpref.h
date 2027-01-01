@@ -72,6 +72,9 @@
 #define HM_ATT_MIRROR_CMD	"mirror cmd"
 #define HM_ATT_MIRROR_MIN	"mirror min"
 #define HM_ATT_MIRROR_MAX	"mirror max"
+#define HM_ATT_RAINLIGHT_CMD	"rain light cmd"
+#define HM_ATT_RAINLIGHT_MIN	"rain light min"
+#define HM_ATT_RAINLIGHT_MAX	"rain light max"
 #define HM_ATT_SPDLIM_CMD	"Speed Limiter"
 #define HM_ATT_SPDLIM_MIN	"Speed Limiter min"
 #define HM_ATT_SPDLIM_MAX	"Speed Limiter max"
@@ -239,6 +242,7 @@ typedef enum {
 #define CMD_INDLEFT 32
 #define CMD_INDRIGHT 33
 #define CMD_MIRROR 34
+#define CMD_RAINLIGHT 35
 
 #define CMD_END_OF_LIST 28	/* Change this to same value as last item */
 
