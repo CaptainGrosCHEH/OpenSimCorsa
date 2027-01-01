@@ -1,0 +1,145 @@
+    <section name="asphalt">
+      <attnum name="color R1" val="0.1" />
+      <attnum name="color G1" val="0.1" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.2" />
+      <attnum name="color G2" val="0.2" />
+      <attnum name="color B2" val="0.2" />
+      <attstr name="texture name" val="tr-asphalt_nmm.png" />
+      <attstr name="texture type" val="continuous" />
+      <attnum name="texture size" unit="m" val="15.0001" />
+      <attnum name="texture mipmap" unit="m" val="0.0" />
+      <attstr name="texture start on boundary" val="yes" />
+      <attstr name="texture link with previous" val="yes" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="1.2" />
+      <attnum name="rolling resistance" val="0.01" />
+      <attnum name="roughness" unit="m" val="0" />
+      <attnum name="roughness wavelength" unit="m" val="1.0" />
+    </section>
+    <section name="road1">
+      <attnum name="color R1" val="0.1" />
+      <attnum name="color G1" val="0.4" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.2" />
+      <attnum name="color G2" val="0.5" />
+      <attnum name="color B2" val="0.2" />
+      <attstr name="texture name" val="tr-road1.png" />
+      <attstr name="texture type" val="discrete" />
+      <attnum name="texture size" unit="m" val="30.0" />
+      <attnum name="texture mipmap" unit="m" val="4.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="1.1" />
+      <attnum name="rolling resistance" val="0.01" />
+      <attnum name="roughness" unit="m" val="0" />
+      <attnum name="roughness wavelength" unit="m" val="1.0" />
+    </section>
+    <section name="road1-pits">
+      <attnum name="color R1" val="0.1" />
+      <attnum name="color G1" val="0.1" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.2" />
+      <attnum name="color G2" val="0.2" />
+      <attnum name="color B2" val="0.2" />
+      <attstr name="texture name" val="tr-road1-pit.png" />
+      <attstr name="texture type" val="discrete" />
+      <attstr name="texture link with previous" val="yes" />
+      <attstr name="texture start on boundary" val="yes" />
+      <attnum name="texture size" unit="m" val="15.0001" />
+      <attnum name="texture mipmap" unit="m" val="0.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="1.1" />
+      <attnum name="rolling resistance" val="0.01" />
+      <attnum name="roughness" unit="m" val="0" />
+      <attnum name="roughness wavelength" unit="m" val="1.0" />
+    </section>
+    <section name="grass">
+      <attnum name="color R1" val="0.1" />
+      <attnum name="color G1" val="0.4" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.2" />
+      <attnum name="color G2" val="0.5" />
+      <attnum name="color B2" val="0.2" />
+      <attstr name="texture name" val="tr-grass.png" />
+      <attstr name="texture type" val="continuous" />
+      <attnum name="texture size" unit="m" val="20.0" />
+      <attnum name="texture mipmap" unit="m" val="4.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="0.4" />
+      <attnum name="rolling resistance" val="0.08" />
+      <attnum name="roughness" unit="m" val="0.05" />
+      <attnum name="roughness wavelength" unit="m" val="0.5" />
+    </section>
+    <section name="gravel">
+      <attnum name="color R1" val="0.3" />
+      <attnum name="color G1" val="0.3" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.4" />
+      <attnum name="color G2" val="0.4" />
+      <attnum name="color B2" val="0.1" />
+      <attstr name="texture name" val="tr-gravel.png" />
+      <attstr name="texture type" val="continuous" />
+      <attnum name="texture size" unit="m" val="5.0" />
+      <attnum name="texture mipmap" unit="m" val="4.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="0.6" />
+      <attnum name="rolling resistance" val="0.12" />
+      <attnum name="roughness" unit="m" val="0.03" />
+      <attnum name="roughness wavelength" unit="m" val="0.1" />
+    </section>
+    <section name="wall">
+      <attnum name="color R1" val="0.1" />
+      <attnum name="color G1" val="0.1" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.2" />
+      <attnum name="color G2" val="0.2" />
+      <attnum name="color B2" val="0.2" />
+      <attstr name="texture name" val="tr-wall_nmm.png" />
+      <attstr name="texture type" val="continuous" />
+      <attnum name="texture size" unit="m" val="3.0" />
+      <attnum name="texture mipmap" unit="m" val="0.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="0.05" />
+    </section>
+    <section name="barrier">
+      <attnum name="color R1" val="1.0" />
+      <attnum name="color G1" val="0.0" />
+      <attnum name="color B1" val="0.0" />
+      <attnum name="color R2" val="1.0" />
+      <attnum name="color G2" val="1.0" />
+      <attnum name="color B2" val="1.0" />
+      <attstr name="texture name" val="tr-barrier.png" />
+      <attstr name="texture type" val="continuous" />
+      <attnum name="texture size" unit="m" val="10.0" />
+      <attnum name="texture mipmap" unit="m" val="4.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="0.0" />
+      <attnum name="roughness" unit="m" val="0.03" />
+      <attnum name="roughness wavelength" unit="m" val="4.0" />
+      <attnum name="dammage" val="10" />
+    </section>
+    <section name="tire-wall">
+      <attnum name="color R1" val="0.1" />
+      <attnum name="color G1" val="0.1" />
+      <attnum name="color B1" val="0.1" />
+      <attnum name="color R2" val="0.2" />
+      <attnum name="color G2" val="0.2" />
+      <attnum name="color B2" val="0.2" />
+      <attstr name="texture name" val="tr-tirewall.png" />
+      <attstr name="texture type" val="continuous" />
+      <attnum name="texture size" unit="m" val="2.0" />
+      <attnum name="texture mipmap" unit="m" val="0.0" />
+      <attstr name="bump name" val="" />
+      <attnum name="bump size" unit="m" val="2.0" />
+      <attnum name="friction" val="1.0" />
+      <attnum name="friction rain" val="0.9" />
+      <attnum name="rebound" val="0.1" />
+      <attnum name="dammage" val="1.0" />
+    </section>

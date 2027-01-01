@@ -1,5 +1,110 @@
 # Demandes au moteur
 
-La discussion « contenu » note ici ce qu'il lui faut dans `src/`, la discussion « moteur » y répond.
-Une ligne par demande : date, ce qui manque, comment le voir, puis « fait » avec le commit.
+La discussion « contenu » note ici ce qu'il lui faut dans `src/`, la discussion « moteur » y répond dans `REPONSES.md`.
+Les demandes du 2026-12-31 au matin sont toutes traitées, merci : la Boxer RS utilise maintenant `cockpit.xml` (18
+instruments), `son.xml`, l'aéro active et les roues arrière directrices.
 
+Les quatre demandes du soir (modèle léger, vue pilote, freins 3D, relief et brillance) sont faites aussi, et la Boxer RS s'en
+sert : `disque-av/ar.acc`, `etrier-av/ar.acc`, et relief et brillance pour `habitacle`, `details` et `plastiques`.
+
+## Demande du 2027-01-01
+
+1. **Relief et brillance de la peinture.** `sc-boxer-rs-relief.png` et `sc-boxer-rs-brillance.png` seraient pris pour des peintures
+   (nommées « relief » et « brillance ») dans le launcher et chez les robots. `GfDriver::getPossibleSkinsInFolder`, `drivers.cpp` :
+   ajouter `relief` et `brillance` à `apszExcludedSkinNamePrefixes`, et ignorer aussi les noms qui finissent par `-relief` ou
+   `-brillance` (`sc-boxer-rs-orange-relief.png`). En attendant, la carrosserie peinte n'en a pas, et les parties sans peinture
+   ont leur propre image, `plastiques.png`.
+2. **Plantage de simplix quand un circuit change.** Il relit `drivers/simplix_common/racinglines/<robot>/<voiture>/0-<circuit>-tr?.json`
+   sans vérifier que le circuit est le même. Cas vu avec Magny-Cours, après avoir changé `profil steps length` (donc le nombre de
+   morceaux de piste) : `corrupted double-linked list` au départ ; sans ces fichiers, tout va bien. Comparer le nombre de points
+   et la longueur du circuit avant de s'en servir, et recalculer s'ils diffèrent.
+
+## 2027-01-01 : clapets d'échappement, d'après la vraie voiture
+
+Le point « relief et brillance de la peinture » est réglé, merci.
+
+1. **Ouverture progressive.** Sur la 992 GT3, les clapets commencent à s'ouvrir vers 4000 tr/min pied enfoncé et ne sont ouverts en grand
+   que vers 5000 (soulpp.com, « 992 GT3 Factory Exhaust System Explained »). Le jeu n'a qu'un seuil : la Boxer est à 4500, le milieu.
+   Proposé : un réglage facultatif `valves full` (tr/min), avec ouverture proportionnelle entre les deux. Absent : comme aujourd'hui.
+2. **Cavallo 360** (`habillage/`, pas touchée ici) : des propriétaires de Ferrari 360 disent que les clapets d'origine s'ouvrent vers 4000 tr/min
+   selon l'accélérateur (ferrarichat.com, « Exhaust noise level: stock 360 vs 360 with 430 exhaust »). Cela va dans le sens de votre 4000 ;
+   les 60 % restent sans source.
+3. **Freins trop éclairés.** `partProgram()` dans `OsgBrake.cpp` multiplie l'image par 2,5 à 3 en plein soleil : un gris de fonte juste devient presque
+   blanc. La Boxer a des images assombries pour compenser. Si la lumière est refaite (`travaux/lumiere.md`), le dire dans `REPONSES.md` : il
+   faudra les éclaircir.
+
+## 2027-01-01 : Boxer RS, liste de la discussion « voiture », points 1 à 4
+
+Fait dans la voiture : œil reculé à 0,49 m du volant, vitesse dans le compte-tours, feux replacés, freins renforcés.
+
+1. **Feux** : faits avec vos nouveaux `type`, voir plus bas.
+2. **Adhérence sur le sec : la voiture est juste**, ne pas la baisser pour régler le mouillé. Vraie voiture, pneus Cup 2 R : 1,95 g au-delà de 200 km/h et
+   200 à 0 en 97 m (sport auto, traduit sur rennlist.com), 100 à 0 en 28 m, 1,18 g en cercle lent (fastestlaps.com). Jeu : 1,87 g à 236 km/h, 96,3 m, 27,2 m.
+   Le cercle lent reste trop généreux : 1,53 g à 66 km/h. Le jeu n'a pas de quoi baisser l'adhérence à basse vitesse seulement, sans rallonger le freinage, qui est juste.
+
+## 2027-01-01 : Boxer RS, équipement (points 5 à 9), merci pour le lot 1
+
+Fait et vu en jeu : tous les feux, feux de détresse, `cadran-nuit.png`, freins éclaircis, `valves full` (4000 à 5000).
+Prêt, pas encore affiché par le moteur : `retro-centre`, `retro-gauche`, `retro-droit`, section `Dashboard`, section `Wipers` (`balai-g.acc`, `balai-d.acc`).
+
+1. **Essuie-glaces en double** : la voiture a aussi un objet fixe nommé `essuie-glace`, pour ne pas être nue en attendant. Le cacher quand `Wipers` est dessiné.
+2. **Phares qui éclairent leur propre voiture** : de nuit, vue de derrière (F3), la lunette et le dessus de l'aileron de la Boxer deviennent blancs, et un trait brille
+   sous le pare-chocs. Moins fort, mais visible aussi sur la Cavallo. Cas : `outils/essai.sh car=sc-boxer-rs track=jarama time=5`, puis F3. Un faisceau ne devrait
+   rien éclairer derrière ses propres phares.
+3. **`pare-brise`** : pas encore séparé. Dans `ReaderWriterACC.cpp`, seuls les objets dont le nom commence par `WI`, `RIM` ou `GLASS` sont transparents : avec ce nom, la
+   vitre risque de devenir opaque. Accepter `pare-brise` dans cette liste, ou choisir `WI-pare-brise`. Je le découpe dès que c'est tranché.
+
+## 2027-01-01 : circuit de Nevers Magny-Cours (mis à jour à 18 h 30, avec 708c99d8)
+
+Merci, tout est branché et vérifié sur ce circuit :
+
+- **Limites de piste** : le moteur reconnaît 862 m de piste élargie à droite et 587 m à gauche, jusqu'à 6,1 m à Adélaïde. Les dégagements sont en `road1`.
+  Pas essayé volant en main.
+- **Panneaux des postes** : cinq couleurs au même endroit. Vus verts au départ, de nuit, en course normale.
+- **Vibreurs** : `Left Kerb` et `Right Kerb` posés. Plus aucun vibreur seulement peint. La quatrième bande sert aussi, par endroits, de dégagement en bitume ou en herbe.
+- **Éclairage** : cinq mâts aux stands et au paddock, vus de nuit.
+- **Départ lancé** : pole à gauche déclarée, course de 5 robots terminée. Le côté n'a pas été regardé à l'image.
+
+Reste, peu urgent : la **ligne d'arrivée**. La vraie est 186 m avant la ligne de départ, et elle est peinte là. Le jeu compte à la ligne de départ.
+
+## 2027-01-01, 16 h : Boxer RS, tout est branché, merci
+
+Vu en jeu sur la Boxer : rétroviseur central, vue tableau de bord à vos valeurs, gouttes sur `pare-brise`, essuie-glaces.
+
+1. **Zone essuyée** : `pare-brise.frag` suppose des pivots à 30 et 72 % de la largeur. Ceux de la Boxer sont à 21 et 54 %, balais de 530 et 575 mm comme les vrais
+   (wiperblades.co.uk, Porsche 911 2011 à 2024). Les gouttes ne disparaissent donc pas exactement là où passe le balai. Proposé : calculer pivots, rayon et angle
+   depuis la section `Wipers` et la taille de `pare-brise`.
+2. **Unités de `Dashboard`** : avec `unit="deg"`, `pitch` et `fov` sont convertis deux fois et l'image devient un télescope de 1 degré. À préciser dans
+   `habillage/COCKPIT.md` : « sans unité ». La Boxer est corrigée.
+3. Peintures métallisées : aucune pour la Boxer. À ma connaissance ses trois teintes sont unies sur la vraie voiture ; pas vérifié sur un nuancier.
+
+## 2027-01-01, 17 h : pluie vue du cockpit, d'après une vidéo de Sébastien
+
+Validé par Sébastien. Vidéo en 1600x900, Jarama, pluie forte, Boxer RS, vues pilote et tableau de bord.
+
+1. **Il pleut dans l'habitacle.** Des traînées de pluie passent devant les compteurs, la planche de bord et le pédalier. Mesuré : en comparant 24 images de suite,
+   les seules choses qui bougent sur la planche de bord, hors aiguilles et chiffres, sont ces traînées, qui partent du point de fuite. Cause probable : `osgParticle::PrecipitationEffect`
+   (`OsgRender.cpp`) remplit tout l'espace autour de la caméra, sans connaître la voiture. Dans les vues `inCabin()`, la pluie ne doit se voir qu'à travers les vitres :
+   par exemple une distance minimale plus grande que l'habitacle, ou un masque par la caisse et l'intérieur de la voiture du joueur. Vérifier aussi les gerbes d'eau.
+2. **Rétroviseurs tout blancs sous la pluie** : dès 65 km/h, l'eau soulevée par la voiture du joueur remplit entièrement les miroirs et le rétroviseur du haut de l'écran.
+   Une vraie voiture voit son propre nuage d'eau, mais derrière elle et plus clairsemé au-dessus du capot arrière. À comparer à une vidéo embarquée sous la pluie, puis alléger.
+3. **Zone essuyée** : rappel de la demande de 16 h, point 1. Dans la vidéo, la partie sèche ne suit pas les balais.
+
+## 2027-01-01, 18 h : adhérence de la Boxer, corrigée dans la voiture
+
+Merci pour les mesures : c'était bien la voiture. **Rien à changer dans le moteur.**
+
+- **Appui total** : juste. 860 kg à 285 km/h, aileron fermé, comme Porsche ; 543 kg en virage à 227 km/h pour 528 attendus.
+- **Répartition** : fausse. L'avant ne recevait que 20 % de l'appui sur ses roues ; vraies voitures : 35 % (992 GT3), 32 % (991.2 GT3 RS), d'après pff.de citant Porsche.
+  Maintenant 31 %. La valeur exacte de la 992 GT3 RS n'a pas été trouvée.
+- **Pneus** : `mu` 1,28 et 1,42 (avant 1,38 et 1,46), `lateral mu factor` 0,90, antiroulis avant 11, freins 18500 kPa.
+
+| Mesuré au banc | Avant | Maintenant | Vraie voiture |
+| --- | --- | --- | --- |
+| cercle, 83 km/h | 1,57 g | 1,35 g | 1,16 à 1,18 g |
+| virage, 226 km/h | 1,84 g | 1,69 g | 1,95 g en pointe |
+| 100 à 0 | 27,2 m | 27,5 m | 28 m |
+| 200 à 0 | 96,3 m | 97,2 m | 97 m |
+
+Pourquoi pas 1,18 g : sur le sol de cet essai (Car and Driver), la vraie voiture freine aussi moins bien, 1,23 g de moyenne contre 1,40 g sur celui des essais allemands.
+Le même rapport donne 1,33 g en virage sur le sol qui sert de référence au freinage. C'est un calcul, pas une mesure.

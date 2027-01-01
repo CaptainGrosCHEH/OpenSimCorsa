@@ -23,9 +23,19 @@ organisé de la même façon.
 - `outils/voitures.py` : fabrique, à partir de la Cavallo 360 d'origine, sa version réglable au
   garage et la variante GT2.
 - `outils/peinture.py` : dessine la peinture de la variante GT2.
+- `outils/boxer-rs/` : fabrique la Boxer RS (carrosserie, roues, cockpit, instruments) avec Blender ; `fabriquer.sh` donne
+  l'ordre, compter une demi-heure. `depart.acc` est la carrosserie d'origine, `outils/boxer/` sa source (Boxer 96 RSR de
+  Speed Dreams). Sa physique est dans `voitures.py`.
+- `outils/cockpit.py` : première version de l'habitacle ; les sièges, l'arceau et les matières en viennent encore.
+- `outils/magny-cours/` : fabrique le circuit de Nevers Magny-Cours à partir des relevés de l'IGN ; lire son `LISEZMOI.txt`.
+  Changer les scripts, pas le `.xml` ni le `.acc` du circuit.
+- `outils/apercu.py <voiture> [peinture ...]` : dessine les images d'aperçu du launcher.
 
-Les réglages de `voitures.py` réécrivent les `.xml` de la Cavallo 360 et de la GT2 : changer le
-script, pas ces deux fichiers.
+Les réglages de `voitures.py` réécrivent les `.xml` de la Cavallo 360, de la GT2 et de la Boxer RS :
+changer le script, pas ces fichiers.
+
+Pièges : une image nommée `<voiture>-<mot>.png` est prise pour une peinture ; et les limites de la
+catégorie (`min`, `max`) l'emportent sur le fichier de la voiture, chercher `insertParamMerge` dans le journal.
 
 ## Ajouter une voiture
 
@@ -53,6 +63,9 @@ script, pas ces deux fichiers.
 3. Il faut aussi l'image du launcher `<circuit>.jpg`, le plan `outline.png` et la ligne des robots.
 4. Vérifier : `outils/course-ia.sh track=<circuit> laps=2`, le bouclage de la piste sur la ligne de
    départ, et l'entrée des stands.
+
+Piège : simplix garde sa trajectoire dans `drivers/simplix_common/racinglines/` du dossier du joueur. Après un changement du
+tracé, l'effacer, sinon le jeu peut planter au départ.
 
 ## Licences
 
