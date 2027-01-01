@@ -82,7 +82,7 @@ outils/bibliotheques-windows.sh    # refait les bibliothèques Windows (1 heure,
 Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` suffit (quelques secondes).
 
 - Le rendu est logiciel dans ces machines (5 à 15 images par seconde) : c'est normal.
-- Le jeu Windows est en **64 bits** depuis le 2027-01-01. `outils/course-wine.sh` lance le vrai .exe ici, avec Wine : à faire avant chaque zip.
+- Le jeu Windows est en **64 bits seulement** depuis le 2027-01-01 : plus rien en 32 bits, ni outils ni bibliothèques. `outils/course-wine.sh` lance le vrai .exe ici, avec Wine : à faire avant chaque zip.
   L'essai sur un vrai Windows passe par `.github/workflows/essai-windows.yml` et n'est utile que pour le code.
   Ne plus le lancer de soi-même (Sébastien, 2027-01-01) : il essaie le zip chez lui et signale les soucis.
 - L'archive dépasse 100 Mo : elle ne va pas dans le dépôt, on l'envoie dans la discussion.

@@ -116,10 +116,8 @@ Speed Dreams can not only be compiled natively from Windows, but can be also
 cross-compiled for Windows from a fully free (as in freedom) operating
 system like GNU/Linux. The
 [`w64-mingw32`](https://git.code.sf.net/p/mingw-w64/mingw-w64)
-toolchain can be used for the cross-compilation, with dedicated
-toolchain files for
-[`i686-w64-mingw32`](./packaging/3rdParty-devel/i686-w64-mingw32.cmake)
-and
+toolchain can be used for the cross-compilation, with a dedicated
+toolchain file for
 [`x86_64-w64-mingw32`](./packaging/3rdParty-devel/x86_64-w64-mingw32.cmake),
 referred to by the
 [`CMAKE_TOOLCHAIN_FILE`](https://cmake.org/cmake/help/latest/variable/CMAKE_TOOLCHAIN_FILE.html)
@@ -133,12 +131,6 @@ variable, as intended for cross-builds.
 
 ```
 cmake -B build -DCMAKE_TOOLCHAIN_FILE=packaging/3rdParty-devel/x86_64-w64-mingw32.cmake -DCMAKE_FIND_ROOT_PATH=<path-to-dependencies>
-```
-
-#### `i686`
-
-```
-cmake -B build -DCMAKE_TOOLCHAIN_FILE=packaging/3rdParty-devel/i686-w64-mingw32.cmake -DCMAKE_FIND_ROOT_PATH=<path-to-dependencies>
 ```
 
 ### Dependencies

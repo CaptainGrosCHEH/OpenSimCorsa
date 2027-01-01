@@ -31,7 +31,9 @@ PROFILS      garde tout un choix de course sous un nom.
 RALLYE
 Les voitures partent une par une et courent contre la montre, du depart (bandeau
 vert) a l'arrivee (damier). Le jeu annonce la distance restante. Pas de
-copilote. Les seuls trajets pour l'instant sont ceux du circuit fourni.
+copilote. Une vraie speciale en terre est fournie : Lannes - Champigny, 4,98 km
+en Haute-Marne. Elle fixe son depart, son arrivee et le nombre de voitures, et
+ne se roule qu'en mode Rallye. Sur un autre circuit, tu regles le trajet.
 
 RESEAU
 L'hote choisit la course et lance ; les autres entrent son adresse. Chacun doit
@@ -42,7 +44,8 @@ Il n'y a pas d'adversaires de l'ordinateur en reseau.
 
 AJOUTER DES VOITURES ET DES CIRCUITS
 Page CONTENU : glisse un .zip ou un dossier dans la fenetre. Le contenu fourni
-est une voiture (Cavallo 360, aussi en version GT2) et un circuit (Jarama).
+est deux voitures (Cavallo 360, aussi en version GT2, et Boxer RS), deux
+circuits (Jarama et Nevers Magny-Cours) et une speciale (Lannes - Champigny).
 D'autres se telechargent depuis les menus du jeu.
 
 PREMIER ESSAI AVEC UN VOLANT
