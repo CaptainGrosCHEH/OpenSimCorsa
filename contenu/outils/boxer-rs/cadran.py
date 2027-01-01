@@ -14,8 +14,8 @@ def dessin(path):
             if g and lab: d.text((cx+.70*R*math.cos(a),cy-.70*R*math.sin(a)),str(lab(v)),font=f(t),anchor='mm',fill=col)
         return cx,cy,R
     cx,cy,R=cad(0,.0665,10000,1000,250,9000,50,lambda v:v//1000); d.arc((cx-R*.985,cy-R*.985,cx+R*.985,cy+R*.985),18,45,fill=(255,40,24),width=9*k)
-    d.text((cx,cy-.33*R),'x1000 tr/min',font=f(15),anchor='mm',fill=gris)
-    d.rounded_rectangle((cx-.17*R,cy+.30*R,cx+.17*R,cy+.74*R),12*k,fill=(8,8,9),outline=(44,46,50),width=2*k)       # place du rapport
+    d.text((cx,cy+.34*R),'x1000 tr/min',font=f(15),anchor='mm',fill=gris)
+    d.rounded_rectangle((cx-.17*R,cy-.57*R,cx+.17*R,cy-.17*R),12*k,fill=(8,8,9),outline=(44,46,50),width=2*k)       # place du rapport : en haut, le moyeu du volant cache le bas
     # ecran de droite : vitesse, avec une aiguille reelle
     x0,y0=p(.1405-.0635,.7275+.0445); x1,y1=p(.1405+.0635,.7275-.0445); d.rounded_rectangle((x0,y0,x1,y1),50*k,fill=(6,8,10)); cx,cy,R=cad(.1405,.0425,350,50,10,0,33,lambda v:v,(9,12,15)); d.arc((cx-R*1.0,cy-R*1.0,cx+R*1.0,cy+R*1.0),135,45,fill=vert,width=4*k); d.text((cx,cy+.55*R),'km/h',font=f(20),anchor='mm',fill=gris)
     # ecran de gauche : en veille, reserve au jeu
