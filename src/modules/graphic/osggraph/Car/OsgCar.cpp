@@ -1350,11 +1350,11 @@ void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedMod
         w.angle = osg::DegreesToRadians((float)GfParmGetNum(handle, path.c_str(), "angle", NULL, 90));
 
         // The far end of the blade: the point furthest from the axis
-        Corners far;
+        Corners reach;
 
-        model->accept(far);
+        model->accept(reach);
         w.length = 0.0f;
-        for (const osg::Vec3 &p : far.points)
+        for (const osg::Vec3 &p : reach.points)
             if ((p - w.axis * (p * w.axis)).length() > w.length)
             {
                 w.tip = p;

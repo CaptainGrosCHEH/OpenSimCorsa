@@ -604,10 +604,10 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
 
         for (int i = 0; i < 2; i++)
         {
-            const double far = 2.0 * std::max(1.0f, std::min(28.0f, w.in.wall[i]));
+            const double way = 2.0 * std::max(1.0f, std::min(28.0f, w.in.wall[i]));
 
-            delay[i] = far / 343.0 * fo::RATE;
-            level[i] = v.car == w.car ? w.in.wallSize[i] * 2.5 / sqrt(2.5 * 2.5 + far * far) * (cabin ? 0.5 : 0.9) : v.wallGain[i];
+            delay[i] = way / 343.0 * fo::RATE;
+            level[i] = v.car == w.car ? w.in.wallSize[i] * 2.5 / sqrt(2.5 * 2.5 + way * way) * (cabin ? 0.5 : 0.9) : v.wallGain[i];
             if (v.wallGain[i] < 1e-4)
                 v.wallDelay[i] = delay[i];
         }
