@@ -42,3 +42,19 @@ FILE(REMOVE ${DATA_DIR}/data/img/sd-logo.png ${DATA_DIR}/data/img/sd-logo-big.pn
 FILE(REMOVE_RECURSE ${DATA_DIR}/drivers/urbanski)
 FILE(REMOVE ${DATA_DIR}/data/menu/graphicsconfigmenu.xml ${DATA_DIR}/data/menu/ssggraphinfomenu.xml ${DATA_DIR}/data/menu/osggraphinfomenu.xml
 	${DATA_DIR}/data/img/ssggraph-demo.jpg ${DATA_DIR}/data/img/ssggraph-multiscreen.jpg ${DATA_DIR}/data/img/osggraph-demo.jpg ${DATA_DIR}/data/img/osggraph-demo2.jpg)
+
+# Close the holes left in the former menus by the "Graphics" button and the line of the replays
+SET(_MENU ${DATA_DIR}/data/menu/optionsmenu.xml)
+FILE(READ ${_MENU} _TEXT)
+STRING(REPLACE "name=\"y\" val=\"340\"" "name=\"y\" val=\"290\"" _TEXT "${_TEXT}")
+FILE(WRITE ${_MENU} "${_TEXT}")
+
+SET(_MENU ${DATA_DIR}/data/menu/simuconfigmenu.xml)
+FILE(READ ${_MENU} _TEXT)
+FOREACH(_Y 318 319 322 324)
+	# The line of the replays goes out of the screen, the one above takes its place
+	MATH(EXPR _ABOVE "${_Y} + 30")
+	STRING(REPLACE "name=\"y\" val=\"${_Y}\"" "name=\"y\" val=\"-100\"" _TEXT "${_TEXT}")
+	STRING(REPLACE "name=\"y\" val=\"${_ABOVE}\"" "name=\"y\" val=\"${_Y}\"" _TEXT "${_TEXT}")
+ENDFOREACH()
+FILE(WRITE ${_MENU} "${_TEXT}")
