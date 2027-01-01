@@ -165,6 +165,13 @@
 		<attstr name="kind" in="street,sport,race" val="race"/>
 	</section>
 
+	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md). -->
+	<section name="Muffler">
+		<attstr name="kind" in="street,sport,race,none" val="race"/>
+		<attstr name="valves" in="yes,no" val="no"/>
+		<attstr name="engine place" in="front,middle,rear" val="middle"/>
+	</section>
+
 	<!-- Fichiers .wav de cette voiture, dans son dossier. Sans eux, les sons communs du jeu.
 	<section name="Samples">
 		<attstr name="backfire" val="petarade.wav"/>

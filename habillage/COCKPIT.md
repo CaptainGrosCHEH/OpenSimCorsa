@@ -44,6 +44,19 @@ défaut) : quelques crépitements au lever franc, un claquement de temps en temp
 libre, claquements et flammes. Il faut toujours un échappement très chaud, donc une ou deux secondes de plein gaz avant.
 `crackle` ne sert plus qu'au claquement des boîtes rapides (`shiftTime` sous 0.1).
 
+Section `Muffler`, facultative : le silencieux. Sans elle, l'échappement reste libre, comme avant.
+
+| Réglage | Valeurs |
+| --- | --- |
+| `kind` | `street` (deux chambres, feutré), `sport` (une chambre), `race` (presque droit, juste moins criard), `none` |
+| `valves` | `yes` : des clapets contournent le silencieux, le son redevient libre |
+| `valves open`, en `rpm` | régime d'ouverture (4000). Ils se referment 12 % plus bas |
+| `valves throttle`, en `%` | accélérateur à partir duquel ils s'ouvrent (60). Il faut le régime **et** l'accélérateur |
+| `engine place` | `front`, `middle` ou `rear` : d'où vient le bruit du moteur, vu de l'extérieur. Sans lui, deviné d'après le poids sur l'avant |
+
+Les clapets bougent en 0,2 s et attendent 0,35 s avant de se fermer, pour ne pas battre à chaque rapport. Vu de dehors, toute voiture
+sonne selon l'endroit : échappement net derrière, plus sourd devant, où l'on entend mieux l'admission et le moteur.
+
 ## Image : modèle de loin, freins, matières
 
 Tout va dans `Graphic Objects` du fichier de la voiture, ou à côté de ses images. Rien ne change pour une voiture qui ne

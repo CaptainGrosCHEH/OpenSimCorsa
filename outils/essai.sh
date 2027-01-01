@@ -2,7 +2,7 @@
 # Lance une course avec un faux volant, sur un ecran virtuel de 1600x900.
 # Usage : outils/essai.sh [reglage=valeur ...]   (reglages : config/launcher.xml, par ex. laps=3)
 # Ensuite :
-#   echo "1 -1 1 0 -1" > /tmp/axes      accelerateur, frein, embrayage (relache 1, enfonce -1),
+#   echo "-1 1 1 0 -1" > /tmp/axes      plein gaz. Accelerateur, frein, embrayage (relache 1, enfonce -1),
 #                                       volant (-1 a 1), frein a main (repos -1, tire 1)
 #   echo 5 > /tmp/btn                   bouton du volant enfonce ; -1 : aucun
 #   DISPLAY=:61 xdotool key i           touche du clavier

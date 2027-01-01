@@ -196,6 +196,62 @@ struct Pipe {
     void send(double inF, double inB) { fwd.write(inF); bwd.write(inB); }
 };
 
+enum class Muff  { None, Street, Sport, Race };       // OpenSimRacing: silencer before the tailpipe
+
+// A silencer, as sound sees it: boxes wider than the pipe, whose ends send part of each wave back,
+// and wool, which takes the high notes and leaves the beat of the cylinders. Linear and passive:
+// it never returns more than it was given.
+struct Muffler {
+    struct Box { Pipe pipe; OnePole woolF, woolB; double wool = 0; };
+    std::vector<Box> boxes;
+    OnePole tip;
+    double out = 0;                 // last wave that reached the outlet
+
+    void build(Muff kind, double area, double c, double rho) {
+        boxes.clear(); out = 0;
+        if (kind == Muff::None) return;
+        // Length (m), area compared with the pipe, where the wool starts to work (Hz), its share
+        struct Part { double len, wide, hz, wool; };
+        static const std::vector<Part> parts[] = {
+            {},
+            {{0.34, 5.0, 750, 0.90}, {0.10, 1.0, 9000, 0}, {0.20, 4.0, 1100, 0.85}, {0.14, 1.0, 9000, 0}},    // street
+            {{0.36, 3.4, 1000, 0.80}, {0.16, 1.0, 9000, 0}},                                                // sport
+            {{0.20, 1.5, 2300, 0.55}, {0.10, 1.0, 11000, 0}},                                               // race: straight through
+        };
+        for (const Part& q : parts[static_cast<int>(kind)]) {
+            boxes.emplace_back();
+            Box& b = boxes.back();
+            b.pipe.init(q.len, area * q.wide, c, rho, 12000, 0.985, 0);
+            b.woolF.set(q.hz); b.woolB.set(q.hz); b.wool = q.wool;
+        }
+        tip.set(clampd(0.18 * 575 / std::sqrt(area / PI), 800, 9000));
+    }
+    // inF: wave arriving from the last pipe (admittance Y). Returns the wave sent back into it.
+    // low and high: what reaches the outlet, on both sides of what an open end lets out.
+    double run(double inF, double Y, double speed, double& low, double& high) {
+        for (Box& b : boxes) {
+            b.pipe.receive(speed, 0);
+            b.pipe.outF += b.wool * (b.woolF.lp(b.pipe.outF) - b.pipe.outF);
+            b.pipe.outB += b.wool * (b.woolB.lp(b.pipe.outB) - b.pipe.outB);
+        }
+        Pipe& first = boxes[0].pipe;
+        double pj = 2 * (Y * inF + first.Y * first.outB) / (Y + first.Y);
+        const double back = pj - inF;
+        double in = pj - first.outB;
+        for (size_t k = 0; k + 1 < boxes.size(); ++k) {
+            Pipe &p = boxes[k].pipe, &q = boxes[k + 1].pipe;
+            pj = 2 * (p.Y * p.outF + q.Y * q.outB) / (p.Y + q.Y);
+            p.send(in, pj - p.outF);
+            in = pj - q.outB;
+        }
+        Pipe& last = boxes.back().pipe;
+        out = last.outF;
+        low = tip.lp(out); high = out - low;
+        last.send(in, -low * 0.88);
+        return back;
+    }
+};
+
 // Gas flow through a valve between a volume (cylinder) and the end of a pipe.
 // Solved implicitly, so it stays stable no matter how far the valve is open.
 // Returns mass flow out of the volume in kg/s; Upipe is the flow entering the pipe.
@@ -255,6 +311,9 @@ struct EngineSpec {
     double startFast = 500, startFlare = 0.20;   // extra rpm when cold, flare in multiples of idle
     bool   pumpInjector = false;                 // the camshaft drives the injectors, so they knock
     std::vector<CylSpec> cyl;
+    Muff   muffler = Muff::None;                 // None = nothing at all changes, neither sound nor load
+    bool   valves = false;                       // passage around the muffler, opened by revs and gas
+    double valvesOpen = 4000, valvesThrottle = 0.6;      // rpm, 0..1
 
     double litres = 2, boreStroke = 1.0, compression = 10.5, rodRatio = 1.7;
     double idle = 850, redline = 6500, inertia = 0.12;
@@ -531,6 +590,7 @@ private:
         double flight = 0;
         OnePole swirl;
         double distance = 0, tipDelta = 0;
+        Muffler muffler;
     };
 
     std::vector<Cylinder> cyls;
@@ -557,6 +617,8 @@ private:
     double cam = 0, seat = 0;                     // injector knock: cam load, needle closing
     Biquad head, needle;
 
+    double valve = 0, valveShut = 0;          // muffler valves: 0 shut to 1 open, seconds since there was a reason to shut
+    bool   valveOpen = false;
     double growl = 0;                         // how far the start bypass is still open
     double puffing = 1;                       // kick start: near silent until it fires
     double cycle = 720, norm = 1;             // shaft degrees per cycle; scale to 4-stroke degrees
@@ -668,6 +730,7 @@ private:
             const double rTip = spec.exhaust.back().dia / 2;
             bk.tip.set(clampd(0.18 * cEx / rTip, 800, 9000)); bk.edge.set(1400); bk.skipHp.set(750); bk.skip.bandpass(750, 1.5, SR);
             bk.n2.set(260); bk.air.set(spec.airHz);
+            bk.muffler.build(spec.muffler, PI * rTip * rTip, cEx * 0.85, rhoEx * 1.2);    // the gas has cooled down
             if (spec.stackSpacing > 0) {
                 bk.flight = 1 + b * spec.stackSpacing * SR / 343;
                 bk.path.init(bk.flight);
@@ -723,7 +786,9 @@ private:
     // Run on a virtual dyno for a moment and set each microphone to the same level,
     // so exLevel / inLevel / mechLevel mean the same thing for every engine.
     void calibrateLevels() {
-        Engine t(spec, false);
+        EngineSpec open = spec;
+        open.muffler = Muff::None;              // else a silencer would be made up for, and its lowest notes boom
+        Engine t(open, false);
         t.ignition = true; t.holdRpm = true; t.gasTarget = t.pedal = 1; t.heat = 1; t.turbo = 1; t.cold = 0;
         t.omega = spec.redline * 0.7 * 2 * PI / 60;
         double e = 0, i = 0, m = 0; int k = 0;
@@ -1255,6 +1320,7 @@ private:
         const double bright = exDull + (exBright - exDull) * rush;
         // An open pipe end sends the lowest notes back in. The faster the gas, the more of them escape.
         const double held = (0.12 - 0.064 * ease) * (1 - load), burble = 1 + ease * (1 - load) * (1 - load);      // burble: the pulses stand out more at low load
+        mufflerValves();
         propagate(headers, banks, exL, exR, held, burble, bright, load, false);
         if (shapeHiss()) {
             hissDelta[0] = hissDelta[1] = 0;
@@ -1284,6 +1350,19 @@ private:
         const double target = 0.72 * jet + 0.28 * b.swirl.lp(jet);
         b.tipDelta = hissDepth * (nz - 0.69 * target);
         return nz;
+    }
+
+    // The valves open with revs and gas together. They wait before shutting, so that a gear
+    // change does not flap them, and move in 0.2 s.
+    void mufflerValves() {
+        if (!spec.valves) return;
+        const double r = rpm();
+        if (r > spec.valvesOpen && pedal > spec.valvesThrottle) { valveOpen = true; valveShut = 0; }
+        else if (r < spec.valvesOpen * 0.88 || pedal < spec.valvesThrottle * 0.6) {
+            valveShut += DT;
+            if (valveShut > 0.35) valveOpen = false;
+        } else valveShut = 0;
+        valve = clampd(valve + (valveOpen ? DT : -DT) / 0.2, 0, 1);
     }
 
     // Run the same junctions and reflections for the exhaust and the noise to subtract.
@@ -1324,15 +1403,26 @@ private:
                 for (size_t i = 0; i < outlets.size(); ++i) {             // the tailpipe tip
                     Bank& b = outlets[i];
                     Pipe& p = b.pipes[k];
-                    const double low = b.tip.lp(p.outF), back = -low * 0.88;
-                    double rad = (p.outF - low) * burble + (0.12 - held) * spec.deep * low;
+                    double low = b.tip.lp(p.outF), back = -low * 0.88, high = p.outF - low, jet = 1;
+                    if (spec.muffler != Muff::None) {                         // a share of the gas goes through it, the rest around
+                        const double around = spec.valves ? 0.9 * smooth01(valve) : 0;
+                        double l, h;
+                        const double returned = b.muffler.run((1 - around) * p.outF, p.Y, 0.86 + 0.18 * heat, l, h);
+                        // A racing car stays at least as loud as it was: only the tone changes.
+                        const double level = spec.muffler == Muff::Race ? 1.4 : 1;
+                        low = around * low + level * l; high = around * high + level * h;
+                        back = around * back + returned;
+                        jet = spec.muffler == Muff::Race ? 0.8 : 0.5;
+                        jet += (1 - jet) * around;                           // the gas comes out calmer
+                    }
+                    double rad = high * burble + (0.12 - held) * spec.deep * low;
                     if (spec.idleEdge > 0) {
                         const double idle = ease * (1 - smooth01((rpm() / spec.idle - 1.2) / 1.8));
                         rad += spec.idleEdge * idle * (0.22 * rad + b.edge.hp(rad));
                     }
                     const double inside = muteExtras || plain ? 0 : ease * (1 - loose);
                     const double nz = noiseOnly ? banks[i].tipDelta : tipNoise(b, p, back, bright, load, inside);
-                    rad += nz * (1 - inside); b.fIn += nz * inside / burble;      // hiss from inside the tailpipe takes on its sound
+                    rad += jet * nz * (1 - inside); b.fIn += nz * inside / burble;      // hiss from inside the tailpipe takes on its sound
                     p.send(b.fIn, back);
                     rad = b.air.lp(rad);
                     if (b.flight > 0) { b.path.write(rad); rad = b.path.read(b.flight); }
@@ -2345,6 +2435,9 @@ class Studio {
 public:
     std::atomic<int> mic{0};
     std::atomic<double> volume{0.8};
+    // OpenSimRacing: where the microphone stands, outside only. 1 = ahead of the car, -1 = behind, 0 = beside it
+    // (or too close to matter): as it always was. ahead: engine and inlet in front (1), middle (0) or back (-1).
+    std::atomic<double> facing{0.0}, ahead{0.0};
     std::atomic<double> levelControl{1.0};       // 0 = off: idle is as quiet next to full throttle as it really is
 
     Studio() {
@@ -2354,6 +2447,7 @@ public:
         }
         inLp.lowpass(1500, 0.6, RATE); meLp.lowpass(1400, 0.6, RATE);
         hissIn = inLp;
+        for (auto& o : shade) o.set(900, RATE);
         // half-band low-pass that takes the 96 kHz simulation down to 48 kHz
         double sum = 0;
         for (int i = 0; i < TAPS; ++i) {
@@ -2365,6 +2459,7 @@ public:
         for (double& h : fir) h /= sum;
     }
 
+    void face() { turn = facing.load(); }        // at once, for a new voice
     void forget() { env = 0; gain = 0.3; lift = 1; }
 
     void render(Engine& e, float* out, int frames, double fade0 = 1, double fade1 = 1) {
@@ -2385,6 +2480,18 @@ public:
                 int j = pos + i; if (j >= TAPS) j -= TAPS;
                 for (int q = 0; q < 9; ++q) s[q] += fir[i] * hist[q][j];
             }
+            // The car hides its own tailpipe from someone ahead, and its engine from someone at the other end.
+            turn += 0.00014 * ((m == 0 ? facing.load() : 0.0) - turn);           // about 0.15 s
+            if (std::fabs(turn) > 1e-4) {
+                const double front = std::max(0.0, turn), rear = std::max(0.0, -turn), place = ahead.load();
+                const double dull = 0.75 * front, ex = 1 - 0.35 * front + 0.12 * rear;
+                for (int c = 0; c < 2; ++c) {
+                    s[c]     = ex * (s[c] + dull * (shade[c].lp(s[c]) - s[c]));
+                    s[c + 6] = ex * (s[c + 6] + dull * (shade[c + 2].lp(s[c + 6]) - s[c + 6]));
+                }
+                const double near0 = 1 + (0.35 + 0.35 * place) * front - (0.25 + 0.25 * place) * rear;
+                s[2] *= near0; s[8] *= near0; s[3] *= near0;
+            } else for (int c = 0; c < 2; ++c) { shade[c].lp(s[c]); shade[c + 2].lp(s[c + 6]); }
             double L, R, wet;
             if (m == 0)      { L = s[0] + 0.55 * s[2] + 0.8 * s[3]; R = s[1] + 0.55 * s[2] + 0.8 * s[3]; L += roadLevel * s[4]; R += roadLevel * s[4]; wet = 0.16; }
             else if (m == 1) { double x = 1.5 * s[2] + 2.6 * s[3] + roadLevel * s[4]; L = 0.45 * exLp[0].run(s[0]) + x; R = 0.45 * exLp[1].run(s[1]) + x; wet = 0.10; }
@@ -2434,6 +2541,8 @@ private:
     int pos = 0;
     Biquad wall[2], exLp[2], inLp, meLp;
     Biquad hissWall[2], hissEx[2], hissIn;
+    OnePole shade[4];                            // exhaust heard from the front
+    double turn = 0;
     double env = 0.0, gain = 0.3;
     double lift = 1;                             // louder while starting
     static double limit(double x) {                                           // clean to 0.6, then rounds off

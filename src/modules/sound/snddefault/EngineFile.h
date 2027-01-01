@@ -32,4 +32,5 @@
 
 static const char *const KindNames[] = { "four-stroke", "two-stroke", "rotary" };
 static const char *const BlownNames[] = { "none", "turbo", "roots" };
+static const char *const MuffNames[] = { "none", "street", "sport", "race" };
 static const char *const ValveNames[] = { "none", "blow-off", "flutter" };

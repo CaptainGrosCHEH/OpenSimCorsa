@@ -282,6 +282,10 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
     else
         synth.place = SynthInput::Outside;
 
+    // The tailpipe is heard from behind, the engine from its own end. Aboard, nothing changes.
+    synth.facing = synth.place != SynthInput::Outside || cameraDistance < 1.5f ? 0.0f :
+        x / cameraDistance * MIN(1.0f, (cameraDistance - 1.5f) / 2.5f);
+
     synth.muffled = listener_place == Camera::InCabin && listener_car >= 0 && listener_car != car->index;
 }
 

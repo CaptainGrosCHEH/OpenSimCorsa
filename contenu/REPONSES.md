@@ -25,3 +25,10 @@ Mode d'emploi : `habillage/COCKPIT.md`, partie « Image ». 1 et 2 essayés avec
 2. Vue pilote, toujours le modèle complet : **fait**, aussi pour le capot et le pare-chocs.
 3. Disque et étrier 3D : **fait**, `brake disc 3d` et `brake caliper 3d`, avec des variantes `front` et `rear`. En mètres.
 4. Relief et brillance : **fait**, par le nom de l'image : `-relief.png` et `-brillance.png`. Rien à déclarer.
+
+## Silencieux, clapets et direction du son (2027-01-01)
+
+Nouvelle section `Muffler` dans `son.xml` (mode d'emploi : `habillage/COCKPIT.md`, partie « Son »). Sans elle, l'échappement d'une voiture
+ne change pas. Cavallo : `sport` avec clapets. GT2 : `race` sans clapets (ajouté par la discussion « moteur » dans
+`contenu/variantes/gt2-cavallo-360/son.xml`, comme prévu). **À vous de choisir pour la Boxer RS**, avec `engine place` à `rear` : le moteur
+n'y a pas touché. `outils/son-voiture.sh` écrit la section, en commentaire.
