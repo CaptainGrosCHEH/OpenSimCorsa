@@ -97,3 +97,22 @@ Validé par Sébastien. Vidéo en 1600x900, Jarama, pluie forte, Boxer RS, vues 
 2. **Rétroviseurs tout blancs sous la pluie** : dès 65 km/h, l'eau soulevée par la voiture du joueur remplit entièrement les miroirs et le rétroviseur du haut de l'écran.
    Une vraie voiture voit son propre nuage d'eau, mais derrière elle et plus clairsemé au-dessus du capot arrière. À comparer à une vidéo embarquée sous la pluie, puis alléger.
 3. **Zone essuyée** : rappel de la demande de 16 h, point 1. Dans la vidéo, la partie sèche ne suit pas les balais.
+
+## 2027-01-01, 18 h : adhérence de la Boxer, corrigée dans la voiture
+
+Merci pour les mesures : c'était bien la voiture. **Rien à changer dans le moteur.**
+
+- **Appui total** : juste. 860 kg à 285 km/h, aileron fermé, comme Porsche ; 543 kg en virage à 227 km/h pour 528 attendus.
+- **Répartition** : fausse. L'avant ne recevait que 20 % de l'appui sur ses roues ; vraies voitures : 35 % (992 GT3), 32 % (991.2 GT3 RS), d'après pff.de citant Porsche.
+  Maintenant 31 %. La valeur exacte de la 992 GT3 RS n'a pas été trouvée.
+- **Pneus** : `mu` 1,28 et 1,42 (avant 1,38 et 1,46), `lateral mu factor` 0,90, antiroulis avant 11, freins 18500 kPa.
+
+| Mesuré au banc | Avant | Maintenant | Vraie voiture |
+| --- | --- | --- | --- |
+| cercle, 83 km/h | 1,57 g | 1,35 g | 1,16 à 1,18 g |
+| virage, 226 km/h | 1,84 g | 1,69 g | 1,95 g en pointe |
+| 100 à 0 | 27,2 m | 27,5 m | 28 m |
+| 200 à 0 | 96,3 m | 97,2 m | 97 m |
+
+Pourquoi pas 1,18 g : sur le sol de cet essai (Car and Driver), la vraie voiture freine aussi moins bien, 1,23 g de moyenne contre 1,40 g sur celui des essais allemands.
+Le même rapport donne 1,33 g en virage sur le sol qui sert de référence au freinage. C'est un calcul, pas une mesure.

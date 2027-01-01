@@ -194,9 +194,17 @@ text = re.sub(r'(<section name="Speedometer Needle">\s*<attstr name="model" val=
 # Fuel is added by the game : 1450 kg with 90 % of the 64 litres, less 43 kg of fuel, plus a driver of 75 kg
 RS_MASS = 1482
 # GC height : the game adds the ride height to it, 0.37 gives a centre of gravity at 0.46 m
-RS_LIFT = 0.77        # measured on a test track : 409 kg of downforce at 200 km/h, 890 at 285, 30 % of it in front
+RS_LIFT = 0.77        # measured on a test track : 398 kg of downforce at 200 km/h, 860 at 285 (Porsche, 08/2022 : 409 and 860)
+# Share of the front wing. The drag and the thrust take load off the front wheels : 0.40 leaves them 31 % of the downforce at 227 km/h.
+# Real cars, on the wheels at 200 km/h : 35 % for the 992 GT3 (50 and 94 kg), 32 % for the 991.2 GT3 RS (64 and 136), pff.de quoting Porsche.
+# The 992 GT3 RS itself : not found, so an estimate. It was 0.30, which left 20 % : the front let go too early in fast corners
+RS_FRONT = 0.40
 RS_OPEN = 0.97        # drag with the wing open
-RS_MU = 1.38, 1.46    # measured too, on warm tyres : 200 to 0 in 98 m, 1.5 g in slow corners, 1.8 g at 215 km/h
+# Measured here, on warm tyres : 1.35 g at 83 km/h, 1.46 at 149, 1.69 at 226, 100 to 0 in 27.5 m, 200 to 0 in 97.2.
+# Real car on Cup 2 R : 1.16 to 1.18 g on the skidpad, but there it also brakes at 1.23 g only (Car and Driver, 70 mph to 0 in 133 ft), against
+# 1.40 g on the ground of the German tests (100 to 0 in 28 m) : the same ratio gives 1.33 g. Peak above 200 km/h : 1.95 g (sport auto)
+RS_MU = 1.28, 1.42
+RS_LATERAL = 0.90     # lateral grip against braking grip
 # The game looks for this feature with an s ; without it, the downforce is applied too far back
 text = text.replace('<attstr name="shifting aero coordinate" in="yes" val="yes"/>', '<attstr name="shifting aero coordinates" in="yes" val="yes"/>')
 rs = Car(text)
@@ -246,8 +254,8 @@ for end, name in (('front', 'av'), ('rear', 'ar')):
 # Published : 0.39. A little more here, for the losses that the game does not count, to stop at 296 km/h
 rs.set('Aerodynamics', 'Cx', 0.41)
 rs.set('Aerodynamics', 'front area', 2.21)
-rs.set('Aerodynamics', 'front Clift', RS_LIFT * 0.30)
-rs.set('Aerodynamics', 'rear Clift', RS_LIFT * 0.70)
+rs.set('Aerodynamics', 'front Clift', RS_LIFT * RS_FRONT)
+rs.set('Aerodynamics', 'rear Clift', RS_LIFT * (1 - RS_FRONT))
 for k, v in (('capacity', 4.0), ('cylinders', 6), ('shape', 'h'), ('position', 'rear'), ('inertia', 0.13),
              ('revs maxi', 9500), ('revs limiter', 9000)):
     rs.set('Engine', k, v)
@@ -265,8 +273,8 @@ rs.set('Rear Differential', 'locking input torque', 50)
 # 14.1 : 1, and a turning circle of 10.5 m
 rs.set('Steer', 'steer lock', 28.5)
 rs.set('Steer', 'steering wheel rotation', 804)
-# Road tests on the same tyres (Cup 2 R) : 200 to 0 in 96-97 m, 100 to 0 in 28 m. Here : 96.3 and 27.2. At 16400 : 103 and 29
-rs.set('Brake System', 'max pressure', 18000)
+# Road tests on the same tyres (Cup 2 R) : 200 to 0 in 96-97 m, 100 to 0 in 28 m. Here : 97.2 and 27.5
+rs.set('Brake System', 'max pressure', 18500)
 # With the size of the discs, 68 % of the braking is in front. At 0.52, braking into a corner spun the car
 rs.set('Brake System', 'front-rear brake repartition', 0.58)
 rs.set('Front Axle', 'xpos', 1.249)
@@ -276,7 +284,7 @@ rs.set('Front Wing', 'xpos', 1.249)
 rs.set('Rear Wing', 'xpos', -1.208)
 # A stiffer front bar lifts the inner front wheel out of slow corners, and the car runs wide.
 # Below 8 in front, or above 14 behind, lifting the throttle at 90 km/h makes it slide.
-rs.set('Front Anti-Roll Bar', 'spring', 9)
+rs.set('Front Anti-Roll Bar', 'spring', 11)
 rs.set('Rear Anti-Roll Bar', 'spring', 14)
 for w in WHEELS:
     front = w.startswith('Front')
@@ -293,7 +301,7 @@ for w in WHEELS:
                  ('hysteresis', 0.85 if front else 0.82)):
         rs.set(s, k, v)
     # Wide tyres loose less grip under load than the default ones of the game
-    rs.add(s, '<attnum name="load factor min" val="0.85"/>\n\t\t<attnum name="load factor max" val="1.25"/>')
+    rs.add(s, '<attnum name="lateral mu factor" val="%s"/>\n\t\t<attnum name="load factor min" val="0.85"/>\n\t\t<attnum name="load factor max" val="1.25"/>' % RS_LATERAL)
     # Rate at the wheel : springs of 140-160 and 180-215 N/mm, less the leverage of the arms (estimated)
     s = w + ' Suspension'
     # Free enough in rebound, and at high speed, for the wheels to follow the kerbs
