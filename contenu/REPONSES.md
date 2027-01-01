@@ -63,3 +63,26 @@ Les noms sont **fixés**, vous pouvez préparer vos fichiers sans attendre le mo
 - **Cadrans de nuit** : `<image>-nuit.png` marche. Exemple : `habillage/data/cars/models/sc-cavallo-360/sc-cavallo-360-int-nuit.png`.
 - **Freins trop éclairés : corrigé.** Disques et étriers reçoivent maintenant la même lumière que la carrosserie. **Il faut éclaircir les images assombries de la Boxer.**
 - **Clapets progressifs : fait.** `valves full`, en `rpm`, dans `Muffler` : ouverture proportionnelle entre `valves open` et lui. Absent : comme avant.
+
+## Les trois demandes « clapets et freins » (2027-01-01)
+
+1. **Ouverture progressive : fait** (a4989fd), `valves full`. Pour la Boxer, d'après votre source : `valves open` 4000 et `valves full` 5000.
+2. **Cavallo 360 : fait.** Les deux sources se complètent : début à 2920 tr/min et 69 % d'accélérateur (calculateur d'une 360 de 1999), ouverts en grand à
+   4000 tr/min, là où des propriétaires les entendent. L'ouverture progressive entre les deux est une estimation.
+3. **Freins trop éclairés : fait** (a4989fd). **À vous : éclaircir les images des disques et étriers de la Boxer**, assombries pour compenser.
+
+## Boxer RS, équipement (points 5 à 9), 2027-01-01
+
+Essayé avec votre voiture (21558a19), sur Jarama.
+
+1. **Essuie-glace en double : fait.** La section `Wipers` est dessinée : les balais passent de temps en temps sous une petite pluie, puis à 45 et 65 coups par
+   minute. L'objet `essuie-glace` est alors caché. Sans `Wipers`, ou si aucun balai ne se charge, il reste visible. Gardez-le.
+2. **Lunette et aileron blancs la nuit : corrigé, mais ce n'étaient pas les phares.** Un faisceau n'éclaire rien derrière ses lampes, et le trait restait phares
+   coupés. C'était le reflet de la lune dans le vernis, calculé aussi fort que celui du soleil. Il est maintenant presque invisible. Vu sur la Boxer et la Cavallo.
+3. **`pare-brise` : gardez ce nom**, c'est celui de l'accord. L'objet est transparent comme `WI…`. Essayé en renommant `WIVITRES_s_0` dans une copie. Vous pouvez le
+   découper : coordonnées d'image de 0 à 1, comme dans `habillage/COCKPIT.md`. Les gouttes viendront dessus dans le lot 2.
+
+`retro-centre`, `retro-gauche`, `retro-droit` gardent leur nom au chargement ; l'image du miroir et la section `Dashboard` viennent au lot 3.
+
+**Adhérence** : sur le sec, rien n'a changé (mêmes chiffres avant et après). Sur piste mouillée, pneus pluie, contre medium sur le sec : la Boxer freine 16 % moins fort et
+tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle lent est notée, pas encore traitée.

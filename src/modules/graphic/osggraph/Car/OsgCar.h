@@ -78,6 +78,20 @@ private :
 
     std::vector<SDCarLight> lights;
     osg::ref_ptr<osg::StateSet> needlesLit;
+
+    struct Wiper
+    {
+        osg::ref_ptr<osg::MatrixTransform> blade;
+        osg::Vec3 place, axis;
+        float angle;    // rad, of a whole sweep
+    };
+    std::vector<Wiper> wipers;
+    double wiperPhase;  // 0 to 1: there and back
+    double wiperRest;   // s, before the next sweep
+    double wiperLast;
+
+    void loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded);
+    void updateWipers(double now);
     int headlights;         // how many
     osg::Vec3 headPlace;    // the middle of them, in the axes of the car
     float headHalf;         // m, from there to each side

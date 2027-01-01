@@ -721,6 +721,10 @@ typedef struct TrackLocalInfo
 	int   changing;                 /**< The weather changes during the session */
 	tdble rainLevel;                /**< Same as rain, without steps */
 	tdble wetness;                  /**< How wet the ground is now: 0 dry, 0.5 wet, 1 flooded (set by the physics engine) */
+	float *drying;                  /**< Seen from above, water left by the cars on each square: 1 all of it, 0 dry line. NULL if none */
+	int   dryingW, dryingH;         /**< Squares along x and y */
+	float dryingX, dryingY;         /**< Corner of the first one (m) */
+	float dryingCell;               /**< Their size (m) */
 } tTrackLocalInfo;
 
 /** Track structure

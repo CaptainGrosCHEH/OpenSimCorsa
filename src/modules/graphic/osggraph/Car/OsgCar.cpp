@@ -842,6 +842,8 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
     if(_tachometer && TachometerSelector)
         gCar->addChild(TachometerSelector.get());
 
+    loadWipers(gCar.get(), loader, loaded);
+
     this->cockpit = new SDCockpit(car);
     if (!this->cockpit->empty())
         gCar->addChild(this->cockpit->getNode());
@@ -1205,6 +1207,7 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
     if (TachometerSelector)
         TachometerSelector->setStateSet(needles);
 
+    updateWipers(s->currentTime);
     wheels.updateWheels();
 
     this->carTransform->setMatrix(mat);
@@ -1245,6 +1248,106 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
         }
         quad->setVertexArray(vertices);
     }*/
+}
+
+namespace {
+
+// Shows or hides a part of the model, by its name
+class NamedPart : public osg::NodeVisitor
+{
+public:
+    NamedPart(const std::string &n, unsigned int m) : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), name(n), mask(m)
+    {
+        setNodeMaskOverride(~0u);
+    }
+
+    virtual void apply(osg::Group &group)
+    {
+        if (group.getName() == name)
+            group.setNodeMask(mask);
+        traverse(group);
+    }
+
+private:
+    const std::string name;
+    const unsigned int mask;
+};
+
+} // namespace
+
+void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded)
+{
+    const std::string section = std::string(SECT_GROBJECTS) + "/Wipers";
+    void *handle = car->_carHandle;
+    const int nb = GfParmGetEltNb(handle, section.c_str());
+
+    wipers.clear();
+    wiperPhase = wiperRest = 0.0;
+    wiperLast = -1000.0;
+    for (int i = 1; i <= nb; i++)
+    {
+        const std::string path = section + "/" + std::to_string(i);
+        const std::string file = std::string("cars/models/") + car->_carName + "/" + GfParmGetStr(handle, path.c_str(), "model", "");
+        osg::ref_ptr<osg::Node> model = loader.Load3dFile(loaded, GfLocalDir() + file, true, "", "");
+        Wiper w;
+
+        if (!model)
+            model = loader.Load3dFile(loaded, file, true, "", "");
+        if (!model)
+        {
+            GfLogError("Failed to load %s\n", file.c_str());
+            continue;
+        }
+        w.place.set(GfParmGetNum(handle, path.c_str(), PRM_XPOS, NULL, 0), GfParmGetNum(handle, path.c_str(), PRM_YPOS, NULL, 0),
+            GfParmGetNum(handle, path.c_str(), PRM_ZPOS, NULL, 0));
+        w.axis.set(GfParmGetNum(handle, path.c_str(), "xaxis", NULL, 0), GfParmGetNum(handle, path.c_str(), "yaxis", NULL, 0),
+            GfParmGetNum(handle, path.c_str(), "zaxis", NULL, 1));
+        w.axis.normalize();
+        w.angle = osg::DegreesToRadians((float)GfParmGetNum(handle, path.c_str(), "angle", NULL, 90));
+        w.blade = new osg::MatrixTransform(osg::Matrix::translate(w.place));
+        w.blade->setDataVariance(osg::Object::DYNAMIC);
+        w.blade->setName("WIPER");
+        w.blade->addChild(model.get());
+        body->addChild(w.blade.get());
+        wipers.push_back(w);
+    }
+
+    // The model may have a fixed one, for the versions of the game that did not move them
+    if (!wipers.empty())
+    {
+        NamedPart hide("essuie-glace", 0);
+        LODSelector->accept(hide);
+    }
+}
+
+void SDCar::updateWipers(double now)
+{
+    const double dt = now - wiperLast;
+
+    wiperLast = now;
+    if (wipers.empty() || dt <= 0.0 || dt > 1.0)
+        return;
+
+    // Three speeds, as on a real car: a sweep now and then, 45 and 65 a minute
+    const float rain = getRender()->getRain();
+
+    if (wiperPhase <= 0.0)
+    {
+        wiperRest -= dt;
+        if (rain < 0.15f || wiperRest > 0.0)
+            return;
+    }
+    wiperPhase += dt * (rain < 1.5f ? 45.0 : 65.0) / 60.0;
+    if (wiperPhase >= 1.0)
+    {
+        wiperPhase = rain > 0.8f ? wiperPhase - 1.0 : 0.0;
+        wiperRest = rain > 0.5f ? 1.5 : 4.0;
+    }
+
+    const double open = 0.5 - 0.5 * cos(2.0 * osg::PI * wiperPhase);
+
+    for (const Wiper &w : wipers)
+        w.blade->setMatrix(osg::Matrix::rotate(w.angle * open, w.axis) * osg::Matrix::translate(w.place));
 }
 
 bool SDCar::getBeam(SDBeams::Beam &beam) const

@@ -235,7 +235,18 @@ osg::Node* ReaderWriterACC::readObject(std::istream& stream, FileData& fileData,
                     m_bBlockTransparent = false;
                 }
                 else
-                    m_bBlockTransparent = true;
+                    m_bBlockTransparent = strName != "pare-brise";
+
+                // Parts that the game moves, hides or draws on: they keep their name. See habillage/COCKPIT.md
+                if (strName == "pare-brise" || strName == "essuie-glace" || !strncmp(strName.c_str(), "retro-", 6))
+                {
+                    osg::Group *own = new osg::Group;
+
+                    own->setName(strName);
+                    own->setDataVariance(osg::Object::DYNAMIC);
+                    (strName == "pare-brise" ? m_transparentGroup : m_opaqueGroup)->addChild(own);
+                    group = own;
+                }
             }
             else
             {

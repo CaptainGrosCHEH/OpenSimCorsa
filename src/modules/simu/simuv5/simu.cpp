@@ -814,6 +814,7 @@ SimShutdown(void)
     tCar *car;
     int	 ncar;
 
+    SimSurfaceShutdown();
     SimCarCollideShutdown(SimNbCars);
     if (SimCarTable) {
     for (ncar = 0; ncar < SimNbCars; ncar++) {

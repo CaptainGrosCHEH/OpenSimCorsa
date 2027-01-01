@@ -284,6 +284,9 @@ SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
     dials = new osg::Uniform("cadrans", 0.0f);
     dials->setDataVariance(osg::Object::DYNAMIC);
     stateset->addUniform(dials);
+    glint = new osg::Uniform("astre", 1.0f);
+    glint->setDataVariance(osg::Object::DYNAMIC);
+    stateset->addUniform(glint);
 
     lightVector = stateset->getOrCreateUniform("lightvector",osg::Uniform::FLOAT_VEC3);
     lightPower = stateset->getOrCreateUniform("lightpower",osg::Uniform::FLOAT_VEC4);
@@ -326,6 +329,8 @@ void SDCarShader::update(const osg::Matrixf &view)
 
     lightVector->set(osg::Vec3f(lv.x(),lv.y(),lv.z()));
     lightPower->set(sun_color);
+    // The moon is 400 000 times weaker than the sun: its light is exaggerated here, not its reflection
+    glint->set(1.0f - 0.985f * std::max(night, ren->getNight()));
     ambientColor->set(scene_color);
 }
 
