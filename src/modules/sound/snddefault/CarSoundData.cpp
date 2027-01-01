@@ -539,6 +539,10 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
             float tmppitch = tmpvol*(0.5f + 0.5f*roughnessFreq);
 
             tmpvol = (0.5f+0.2f*tanh(0.5f*roughness))*tmpvol * ride;
+            // Louder on the bumps, and where stones are left: a swept line is quieter
+            if (car->priv.wheel[i].seg->surface->relief > 0.0f)
+                tmpvol *= (0.75f + 0.5f * MIN(1.0f, (float)fabs(car->priv.wheel[i].bump) / 0.30f))
+                    * (0.80f + 0.25f * MIN(1.6f, car->priv.wheel[i].loose / 0.012f));
 
             if ((s)
                 &&
