@@ -316,6 +316,28 @@
 				<attnum name="zpos" val="0.72"/>
 				<attnum name="size" val="0.07"/>
 			</section>
+			<section name="12">
+				<attstr name="type" val="rain"/>
+				<attstr name="mode" val="steady"/>
+				<attnum name="xpos" val="-2.106"/>
+				<attnum name="ypos" val="0.557"/>
+				<attnum name="zpos" val="0.589"/>
+				<attnum name="size" val="0.12"/>
+				<attnum name="width" val="0.13"/>
+				<attnum name="height" val="0.13"/>
+				<attstr name="texture" val="feu-brouillard.png"/>
+			</section>
+			<section name="13">
+				<attstr name="type" val="rain"/>
+				<attstr name="mode" val="steady"/>
+				<attnum name="xpos" val="-2.106"/>
+				<attnum name="ypos" val="-0.557"/>
+				<attnum name="zpos" val="0.589"/>
+				<attnum name="size" val="0.12"/>
+				<attnum name="width" val="0.13"/>
+				<attnum name="height" val="0.13"/>
+				<attstr name="texture" val="feu-brouillard.png"/>
+			</section>
 		</section>
 	</section>
 

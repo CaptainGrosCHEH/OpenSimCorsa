@@ -314,15 +314,16 @@
   },
   {
    "type": "rain",
-   "xpos": -2.1304,
-   "ypos": 0.5766,
-   "zpos": 0.5338,
+   "xpos": -2.1906,
+   "ypos": 0.0,
+   "zpos": 0.6017,
    "size": 0.1,
-   "width": 0.1079,
-   "height": 0.03,
+   "width": 0.1515,
+   "height": 0.016,
    "texture": "feu-barre.png",
-   "yaw": 32.5875,
-   "pitch": 16.109
+   "yaw": 0.0043,
+   "pitch": 34.3975,
+   "mode": "steady"
   },
   {
    "type": "rear",
