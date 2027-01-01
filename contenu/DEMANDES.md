@@ -86,3 +86,15 @@ Vu en jeu sur la Boxer : rétroviseur central, vue tableau de bord à vos valeur
 2. **Unités de `Dashboard`** : avec `unit="deg"`, `pitch` et `fov` sont convertis deux fois et l'image devient un télescope de 1 degré. À préciser dans
    `habillage/COCKPIT.md` : « sans unité ». La Boxer est corrigée.
 3. Peintures métallisées : aucune pour la Boxer. À ma connaissance ses trois teintes sont unies sur la vraie voiture ; pas vérifié sur un nuancier.
+
+## 2027-01-01, 17 h : pluie vue du cockpit, d'après une vidéo de Sébastien
+
+Validé par Sébastien. Vidéo en 1600x900, Jarama, pluie forte, Boxer RS, vues pilote et tableau de bord.
+
+1. **Il pleut dans l'habitacle.** Des traînées de pluie passent devant les compteurs, la planche de bord et le pédalier. Mesuré : en comparant 24 images de suite,
+   les seules choses qui bougent sur la planche de bord, hors aiguilles et chiffres, sont ces traînées, qui partent du point de fuite. Cause probable : `osgParticle::PrecipitationEffect`
+   (`OsgRender.cpp`) remplit tout l'espace autour de la caméra, sans connaître la voiture. Dans les vues `inCabin()`, la pluie ne doit se voir qu'à travers les vitres :
+   par exemple une distance minimale plus grande que l'habitacle, ou un masque par la caisse et l'intérieur de la voiture du joueur. Vérifier aussi les gerbes d'eau.
+2. **Rétroviseurs tout blancs sous la pluie** : dès 65 km/h, l'eau soulevée par la voiture du joueur remplit entièrement les miroirs et le rétroviseur du haut de l'écran.
+   Une vraie voiture voit son propre nuage d'eau, mais derrière elle et plus clairsemé au-dessus du capot arrière. À comparer à une vidéo embarquée sous la pluie, puis alléger.
+3. **Zone essuyée** : rappel de la demande de 16 h, point 1. Dans la vidéo, la partie sèche ne suit pas les balais.
