@@ -285,6 +285,7 @@ SimCarConfig(tCar *car)
 
     SimEngineConfig(car);
     SimTransmissionConfig(car);
+    SimHybridConfig(car);
     SimSteerConfig(car);
     SimBrakeSystemConfig(car);
     SimAeroConfig(car);

@@ -30,6 +30,7 @@
 #include "wheel.h"
 #include "transmission.h"
 #include "engine.h"
+#include "hybrid.h"
 #include "simulationOptions.h"
 
 typedef struct
@@ -48,6 +49,7 @@ typedef struct
     tBrakeSyst	brkSyst;
     tAero		aero;
     tWing		wing[2];
+    tHybrid     hybrid;
     tTransmission	transmission;	/* includes clutch, gearbox and driveshaft */
     tEngine		engine;
 

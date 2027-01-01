@@ -13,7 +13,7 @@ IF(MSVC)
 ENDIF(MSVC)
 
 SET(SIMU_SOURCES aero.cpp atmosphere.cpp axle.cpp brake.cpp car.cpp categories.cpp
-                 collide.cpp differential.cpp engine.cpp simu.cpp simulationOptions.cpp
+                 collide.cpp differential.cpp engine.cpp hybrid.cpp simu.cpp simulationOptions.cpp
                  steer.cpp surface.cpp susp.cpp transmission.cpp tumble.cpp wheel.cpp
                  simuv5.cpp)
 SET(SIMU_HEADERS aero.h axle.h brake.h carstruct.h differential.h engine.h

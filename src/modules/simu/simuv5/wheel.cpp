@@ -652,7 +652,7 @@ static void SimWheelUpdateTcs(tCar *car, int index, tdble sx, tdble sy)
 
     tWheel *wheel = &(car->wheel[index]);
 
-    if (driven(car, index) && wheel->forces.z > 0.0f)
+    if ((driven(car, index) || SimHybridDrives(car, index)) && wheel->forces.z > 0.0f)
     {
         const int kind = wheel->trkPos.seg->surface->kind;
         // Wheels dig their way through loose ground.
@@ -1179,7 +1179,7 @@ void SimUpdateFreeWheels(tCar *car, int axlenb)
 
         I = wheel->I + car->axle[axlenb].I / 2.0f;
 
-        ndot = SimDeltaTime * wheel->spinTq / I;
+        ndot = SimDeltaTime * wheel->feedBack.Tq / I; // with what a hybrid motor gives
         wheel->spinVel -= ndot;
 
         BrTq = (tdble)(- SIGN(wheel->spinVel) * wheel->brake.Tq);

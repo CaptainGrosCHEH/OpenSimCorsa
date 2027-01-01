@@ -522,6 +522,8 @@ typedef struct
     float   energyLap;              /**< MJ, electric energy used by the motors since the start of the lap */
     float   energyBack;             /**< MJ, electric energy recovered since the start of the lap */
     float   electricPower;          /**< kW, of the electric motors at the wheels, negative when they brake */
+    float   motorSpeed;             /**< turns per second of the electric motor */
+    float   motorLoad;              /**< 0 to 1, part of its power, either way */
     int     hybrid;                 /**< 1: the car has an electric motor, 2: and the heat engine is stopped */
     float   waterTemp;              /**< deg C, for the instruments */
     float   oilTemp;                /**< deg C, for the instruments */

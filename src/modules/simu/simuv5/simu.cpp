@@ -735,6 +735,9 @@ SimUpdate(tSituation *s, double deltaTime)
             }
             CHECK(car);
 
+            SimHybridUpdate(car);
+            CHECK(car);
+
             SimTransmissionUpdate(car);
             CHECK(car);
 

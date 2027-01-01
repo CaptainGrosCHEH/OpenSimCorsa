@@ -295,6 +295,13 @@ SimEngineUpdateTq(tCar *car)
         return;
     }
 
+    // Electric drive in the pit lane
+    if (car->hybrid.engineOff)
+    {
+        engine->Tq = 0.0f;
+        return;
+    }
+
     // set clutch on when engine revs too low
     if (engine->rads < engine->tickover)
     {
@@ -359,6 +366,13 @@ SimEngineUpdateTq(tCar *car)
         // The pedal asks for a torque: as long as it is less than what the pressure allows, nothing is felt
         if (engine->turbo)
             alpha = MIN(alpha, SimEngineTurbo(car, alpha));
+
+        // A limit for the whole car: the engine leaves its place to the electric motor
+        const tdble allowed = SimHybridEnginePower(car);
+
+        if (allowed >= 0.0f)
+            alpha = MIN(alpha, MAX(0.0f, allowed / engine->rads / car->transmission.gearEff[car->transmission.gearbox.gear + 1] + EngBrkK)
+                        / MAX(1.0f, Tq_max + EngBrkK));
 
         tdble Tq_cur = (Tq_max + EngBrkK) * alpha;
         engine->Tq = Tq_cur;
@@ -547,6 +561,17 @@ SimEngineUpdateRpm(tCar *car, tdble axleRpm)
     tEngine *engine = &(car->engine);
     float freerads;
     float transfer;
+
+    // Stopped for the electric drive of a hybrid car, then started again
+    if (car->hybrid.engineOff && car->fuel > 0.0f)
+    {
+        const bool starting = car->hybrid.starting < 0.30f;
+
+        engine->rads = starting ? MIN(engine->tickover, engine->rads + engine->tickover * SimDeltaTime / 0.30f)
+            : MAX(0.0f, engine->rads - 0.9f * engine->tickover * SimDeltaTime / 0.30f);
+        clutch->transferValue = 0.0f;
+        return 0.0f;
+    }
 
     if(car->options->engine_temperature)
         SimEngineUpdateWater(car);
