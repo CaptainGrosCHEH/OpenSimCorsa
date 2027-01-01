@@ -737,7 +737,9 @@ void	Driver::NewRace( int index, tCarElt* pCar, tSituation* pS )
         m_pShared.m_path[PATH_NORMAL].MakeSmoothPath( &m_track, m_cm[PATH_NORMAL], options);
         LogSHADOW.debug("m_pShared.m_path passed !\n");
 
-        const double car_margin = m_track.GetWidth() / 2 - 4;
+        // The paths for overtaking keep to one side. On a narrow road, of a rally stage, leave them
+        // the room of the car : without any, they zigzagged, and the car crawled along.
+        const double car_margin = MX(m_track.GetWidth() / 2 - 4, m_cm[PATH_NORMAL].WIDTH + 0.35 - m_track.GetWidth() / 2);
 
         options = PathOptions(m_priv[PATH_LEFT].BUMP_MOD,
                               m_priv[PATH_LEFT].SAFETY_LIMIT,
