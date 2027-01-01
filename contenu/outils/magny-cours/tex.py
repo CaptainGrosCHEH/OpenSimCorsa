@@ -11,7 +11,7 @@ def col(g,c): return g[...,None]*0+np.array(c,float)+g[...,None]
 h=1024;g=n(h,h,.7)*7+n(h,h,3)*2.5+n(h,h,40)*2
 g+=np.repeat(gf(rng.standard_normal(h),6,mode='wrap')[:,None]*9,h,1)
 A=col(g,(84,85,88));px=h/10.7
-for y in (int(.10*px),h-int(.10*px)-int(.15*px)): A[y:y+int(.15*px)]=col(n(int(.15*px),h,1.2)*5,(222,222,216))
+for y in (int(.10*px),h-int(.10*px)-int(.15*px)): n(int(.15*px),h,1.2)  # lignes blanches : tracees par build.py (largeur variable)
 save(A,'asphalt')
 g=n(512,512,.7)*8+n(512,512,5)*3+n(512,512,40)*3;save(col(g,(98,99,102)),'asphalt-degagement')
 save(col(n(256,256,.8)*7+n(256,256,12)*5,(52,128,205)),'asphalt-bleu')

@@ -3,10 +3,14 @@ Il faut python3 avec numpy, scipy, shapely, pyproj, pillow et matplotlib.
 
 - axe2.py : milieu de la piste, à partir des deux bords donnés par l'IGN (bords.txt).
 - fit.py 60 : transforme cet axe en virages et en droites (fit.npz).
+- Largeur réelle (2e version) : bords_photo.py relève les deux bords sur les photos aériennes de l'IGN (photos non fournies), axe3.py
+  recale l'axe dessus, fit2.py 60 refait les virages, conv.py fait la correspondance entre l'ancien et le nouvel axe.
+  Résultat : fit.npz (virages), largeur.npy (vrais bords), repere.npy. fit-v1.npz est le premier axe. Le jeu n'accepte qu'une
+  largeur fixe (10,7 m) : ce qui dépasse est ajouté en bitume dans les bords (fonction ext() de build.py).
 - tex.py ../../tracks/circuit/magny-cours : dessine les images.
 - cale.sh : lance build.py (piste, bas-côtés, barrières, terrain) et decor.py (tribunes, stands, ponts, arbres),
   lit le résultat avec l'outil du jeu, aligne le modèle 3D sur la physique (shift.txt) et installe.
-- zones.py : bas-côtés, barrières, vibreurs et peinture, en mètres le long de la piste ; la ligne de départ est à 25 m.
+- zones.py : bas-côtés, barrières, vibreurs et peinture, en mètres le long du premier axe (build.py convertit) ; la ligne de départ est à 25 m.
   C'est le fichier à changer pour corriger un vibreur, un bac ou une barrière.
 - z_axe.txt, dem.txt : altitudes de l'IGN (piste, terrain autour). arbres.npy : arbres relevés sur les photos aériennes.
 

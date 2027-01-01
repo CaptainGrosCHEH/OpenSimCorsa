@@ -1,3 +1,6 @@
+# les distances de ce fichier sont celles du premier releve : on les passe sur l'axe actuel
+_off3,_zedge,_zone,_side_vals,_axe=off3,zedge,zone,side_vals,axe
+off3=lambda s,o:_off3(cv(s),o);zedge=lambda s:_zedge(cv(s));zone=lambda T,s:_zone(T,cv(s)%LT);side_vals=lambda sd,z,s:_side_vals(sd,z,cv(s)%LT);axe=lambda s:_axe(cv(s))
 import random
 random.seed(7)
 UPZ=np.array([0,0,1.])
@@ -88,7 +91,7 @@ for s,sd in((250,1),(420,-1),(700,1),(905,1),(1230,-1),(1400,1),(1640,1),(1760,1
     g_=gz_(*p);box(p,ang_at(s),2.4,2.2,g_+.6,2.2,'nm-structure.png','nm-asphalt-bleu.png',uw=4)
 # --- panneaux de freinage
 def panneau(s,sd,t):
-    T=Z.G if sd>0 else Z.D;z=zone(T,s);o=HW+min(side_vals(sd,z,s)[1]-1.0,4.2);p=off3(s,sd*o);zz0=zedge(s)[0 if sd>0 else 1];h_=axe(s)[1]-h0;n_=np.array([-math.sin(h_),math.cos(h_),0]);v=np.array([math.cos(h_),math.sin(h_),0]);P=np.r_[p,zz0]
+    T=Z.G if sd>0 else Z.D;z=zone(T,s);o=HW+min(side_vals(sd,z,s)[1]-1.0,4.2+ext(sd,cv(s)));p=off3(s,sd*o);zz0=zedge(s)[0 if sd>0 else 1];h_=axe(s)[1]-h0;n_=np.array([-math.sin(h_),math.cos(h_),0]);v=np.array([math.cos(h_),math.sin(h_),0]);P=np.r_[p,zz0]
     a,b=P+n_*.75,P-n_*.75 # vu dans le sens de la course : gauche puis droite
     quad(f'nm-panneau-{t}.png',f'S{int(s)}',a+UPZ*.6,b+UPZ*.6,b+UPZ*1.35,a+UPZ*1.35,(0,0),(1,0),(1,1),(0,1),flat=True)
     a,b=a+v*.04,b+v*.04;quad('nm-toit.png',f'S{int(s)}',b+UPZ*0,a+UPZ*0,a+UPZ*1.35,b+UPZ*1.35,(0,0),(.2,0),(.2,.1),(0,.1),flat=True)
@@ -98,11 +101,11 @@ def plat(s0,s1,o0,o1,tex='nm-asphalt-ligne.png',dz=.012,n=1):
     for j in range(n):
         a=s0+(s1-s0)*j/n;b=s0+(s1-s0)*(j+1)/n;q_=[]
         for s,o in((a,o0),(b,o0),(b,o1),(a,o1)):
-            p=off3(s,o);zl,zr=zedge(s);q_.append(np.r_[p,(zl+zr)/2+(zl-zr)/2*o/HW+dz])
+            p=_off3(s,o);zl,zr=_zedge(s);q_.append(np.r_[p,(zl+zr)/2+(zl-zr)/2*o/HW+dz])
         quad(tex,f'S{int(s0%LT)}',*q_,(0,0),(1,0),(1,1),(0,1))
-plat(S0-.3,S0+.3,-HW+.2,HW-.2)
+plat(S0-.3,S0+.3,-HW-ext(-1,S0)+.2,HW-.2)
 for j in range(22):
-    s=S0-8-8*j+2.7;o=HW/2 if j%2==0 else -HW/2   # nez de la voiture
+    s=S0-8-8*j+2.7;o=-HW/2 if j%2==0 else HW/2   # nez de la voiture
     plat(s,s+.15,o-1.3,o+1.3);plat(s-1.,s,o+1.15,o+1.3);plat(s-1.,s,o-1.3,o-1.15)
 # --- arbres : releves sur les photos, plus haies et bois autour
 occ=unary_union([CO.buffer(2.5)])

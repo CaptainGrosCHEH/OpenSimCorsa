@@ -6,7 +6,8 @@ Licence : Licence Art Libre (http://artlibre.org), sauf mention ci-dessous.
 Données
 - Tracé, largeurs, altitudes, bâtiments, barrières, vibreurs et bacs relevés dans les données de l'IGN :
   BD TOPO, RGE ALTI et BD ORTHO, sous Licence Ouverte 2.0 (Etalab). Source : IGN, géoplateforme, décembre 2026.
-- Longueur dans le jeu : 4 453 m (longueur officielle : 4 411 m). Dénivelé : 30 m.
+- Longueur dans le jeu : 4 445 m (longueur officielle : 4 411 m). Dénivelé : 30 m.
+- Largeur : mesurée sur les photos aériennes, de 10,7 à 17 m environ (en vrai de 10 à 18 m). Jamais moins de 10,7 m dans le jeu.
 - Estimés, faute de mesure : les dévers (2,5 % au plus), la hauteur des bâtiments et des tribunes, les petites bosses.
 - Simplifié : l'entrée des stands est après la chicane (en vrai elle la contourne par la gauche).
 
