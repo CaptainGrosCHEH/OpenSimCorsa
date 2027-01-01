@@ -706,6 +706,11 @@ void SDRender::UpdateLight(const tTrack *track)
     thesky->repaint(SkyColor, FogColor, CloudsColor, sol_angle, moon_angle,
                     NPlanets, APlanetsData, NStars, AStarsData);
 
+    // Same colour for the mist, the foot of the sky and the rain in front of the clouds
+    thesky->repaintRain(FogColor, track->local.rainLevel);
+    if (m_Fog.valid())
+        m_Fog->setColor(osg::Vec4f(FogColor, 1.0f));
+
     // 3c) update scene colors.
     if (SDVisibility > 1000 /*&& cloudsTextureIndex < 8*/)
     {
@@ -886,8 +891,8 @@ void SDRender::UpdateSky(double currentTime, double accelTime, double X, double 
     }
 
     // 3) Update scene color and light
-    UpdateRain();
     UpdateLight(track);
+    UpdateRain();
 
     sunLight->getLight()->setAmbient(SceneAmbiant);
     sunLight->getLight()->setDiffuse(SceneDiffuse);
@@ -956,9 +961,6 @@ void SDRender::UpdateRain()
         thesky->set_visibility(SDVisibility);
         m_Fog->setDensity(sqrt(-log(0.01)) / SDVisibility);
     }
-
-    if (m_Fog.valid())
-        m_Fog->setColor(osg::Vec4f(FogColor, 1.0f));
 }
 
 void SDRender::weather(const tTrack *track)

@@ -161,6 +161,12 @@ bool SDSky::repaint( osg::Vec3f& sky_color, osg::Vec3f& fog_color, osg::Vec3f& c
     return true;
 }
 
+void SDSky::repaintRain(const osg::Vec3f &fog_color, float rain)
+{
+    if (dome)
+        dome->repaintVeil(fog_color, rain);
+}
+
 bool SDSky::reposition( osg::Vec3d &view_pos, double spin, /*double gst,*/
                         double dt )
 {

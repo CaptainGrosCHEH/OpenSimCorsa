@@ -38,3 +38,13 @@ font 1024 pixels ou moins). Un fichier de même nom dans `contenu/` remplace l'o
 - Essayer de jour, à contre-jour, de nuit, sous la pluie, et un autre circuit avec beaucoup d'arbres.
 - Le rendu est logiciel ici (5 à 15 images par seconde) : comparer les temps entre eux, sans rien promettre à Sébastien. Lui demander ses images par
   seconde avant et après.
+
+## Pluie : points noirs, reflets, ciel (2027-01-01, soir)
+
+- **Points noirs** : prouvé. Une goutte qui naît était divisée par sa taille presque nulle (`couche()`), sa couleur très négative entrait dans l'image gardée, et la route mouillée la reprenait
+  à l'image suivante. Reproduit en grossissant ce défaut. L'image gardée passe maintenant par `image-derniere.frag`, qui laisse de côté ce qui n'est pas une couleur (`a` = 0) ;
+  `lireDerniere()` la lit ; `image-finale.frag` prend la couleur des voisins au lieu de noir.
+- **Reflets** : le rayon avance par pas égaux à l'écran (44 pas, il saute moins de choses), bords fondus. S'il ne touche rien, on prend ce qui est très loin dans cette direction, puis le ciel.
+  Flou de 0,30 hors des flaques (0,16 avant) et 0,02 dedans : estimations. Reste un peu de moucheté quand un arbre lointain se reflète dans une flaque.
+- **Ciel** : un voile de la couleur de la brume couvre les nuages (`SDSkyDome::repaintVeil`), 1 - exp(-p / sin(hauteur)), p = 0,35 pluie faible, 0,9 moyenne, 1,6 forte (estimations). D'après des photos :
+  GP de Zandvoort 1966, Sepang 2012, Suzuka 2010 (Wikimedia Commons). La brume ne prenait la couleur du moment que quand la pluie changeait : corrigé.

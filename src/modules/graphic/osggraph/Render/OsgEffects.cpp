@@ -35,6 +35,7 @@
 #include <tgf.h>
 
 #include "OsgEffects.h"
+#include "../Sky/OsgDome.h"
 #include "OsgMemory.h"
 #include "OsgMain.h"
 
@@ -65,6 +66,7 @@ int SDEffects::reflectionSize = 256;
 int SDEffects::shadowSize = 1024;
 osg::ref_ptr<osg::Uniform> SDEffects::water;
 osg::ref_ptr<osg::Uniform> SDEffects::rainy;
+osg::ref_ptr<osg::Uniform> SDEffects::veil;
 osg::ref_ptr<osg::Uniform> SDEffects::sky;
 
 // The last picture and its depth, half as wide, for what water reflects or bends. FinalImage puts them
@@ -528,6 +530,9 @@ void SDEffects::lightScenery(osg::Node *scenery)
     rainy = new osg::Uniform("pluie", 0.0f);
     sky = new osg::Uniform("zenith", osg::Vec3(0.31f, 0.43f, 0.69f));
     water->setDataVariance(osg::Object::DYNAMIC);
+    veil = new osg::Uniform("voile", 0.0f);
+    veil->setDataVariance(osg::Object::DYNAMIC);
+    state->addUniform(veil.get());
     rainy->setDataVariance(osg::Object::DYNAMIC);
     sky->setDataVariance(osg::Object::DYNAMIC);
 
@@ -639,6 +644,7 @@ void SDEffects::update(float wetness, float rain, const osg::Vec3 &zenith)
     if (!sceneryLight || !water)
         return;
     water->set(std::max(0.0f, std::min(1.0f, wetness)));
+    veil->set(SDSkyDome::veilDepth(rain));
     rainy->set(std::max(0.0f, std::min(1.0f, rain)));
     // Clouds are grey, and water shows them: no blue on a wet road
     const float clouds = std::max(0.0f, std::min(1.0f, rain)), grey = (zenith.x() + zenith.y() + zenith.z()) / 3.0f;
@@ -750,12 +756,11 @@ public:
         gl->glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
             GL_COLOR_BUFFER_BIT | (withDepth() ? GL_DEPTH_BUFFER_BIT : 0), GL_NEAREST);
 
-        lastKept = lastWanted && lastBuffer;
+        lastKept = lastWanted && lastBuffer && lastProgram;
         if (lastKept)
         {
             gl->glBindFramebuffer(GL_READ_FRAMEBUFFER_EXT, resolved);
             gl->glBindFramebuffer(GL_DRAW_FRAMEBUFFER_EXT, lastBuffer);
-            gl->glBlitFramebuffer(0, 0, width, height, 0, 0, width / 2, height / 2, GL_COLOR_BUFFER_BIT, GL_LINEAR);
             gl->glBlitFramebuffer(0, 0, width, height, 0, 0, width / 2, height / 2, GL_DEPTH_BUFFER_BIT, GL_NEAREST);
         }
 
@@ -767,6 +772,16 @@ public:
         glDisable(GL_FOG);
         glDepthMask(GL_FALSE);
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+
+        if (lastKept)
+        {
+            // Without the points that are not a colour
+            pass(gl, lastProgram, lastBuffer, width / 2, height / 2);
+            use(gl, 0, sceneTexture);
+            gl->glUniform1i(gl->glGetUniformLocation(lastProgram, "scene"), 0);
+            gl->glUniform2f(gl->glGetUniformLocation(lastProgram, "pas"), 1.0f / width, 1.0f / height);
+            fill();
+        }
 
         if (SDEffects::hollows)
             drawHollows(gl);
@@ -802,6 +817,7 @@ public:
         gl->glUniform1i(gl->glGetUniformLocation(p, "scene"), 0);
         gl->glUniform1i(gl->glGetUniformLocation(p, "halo"), 1);
         gl->glUniform1i(gl->glGetUniformLocation(p, "creux"), 2);
+        gl->glUniform2f(gl->glGetUniformLocation(p, "pas"), 1.0f / width, 1.0f / height);
         gl->glUniform1f(gl->glGetUniformLocation(p, "forceCreux"), 0.85f);
         gl->glUniform2f(gl->glGetUniformLocation(p, "tailleCreux"), std::max(1, width / 2), std::max(1, height / 2));
         fill();
@@ -975,6 +991,7 @@ private:
                 GfglFeatures::self().getSelected(GfglFeatures::MultiSamplingSamples) : 0;
             glGetIntegerv(GL_MAX_SAMPLES, &most);
             samples = samples > 1 ? std::min(samples, most) : 0;
+            lastProgram = link(gl, "image.vert", "image-derniere.frag", "");
             finalProgram = link(gl, "image.vert", "image-finale.frag", "");
             haloProgram[0] = link(gl, "image.vert", "image-halo.frag", "ETAPE 0");
             haloProgram[1] = link(gl, "image.vert", "image-halo.frag", "ETAPE 1");
@@ -1071,6 +1088,7 @@ private:
     int haloWidth[Levels], haloHeight[Levels];
     GLuint finalProgram, darkProgram;
     GLuint lastBuffer = 0, lastTexture = 0, lastDepth = 0;
+    GLuint lastProgram = 0;
     bool lastKept = false;
 };
 

@@ -6,6 +6,7 @@ uniform sampler2D halo;
 uniform sampler2D creux;
 uniform float forceCreux;
 uniform vec2 tailleCreux;
+uniform vec2 pas;      // a pixel
 
 //@courbe
 
@@ -13,7 +14,21 @@ uniform vec2 tailleCreux;
 
 void main()
 {
-    vec3 c = propre(max(texture2D(scene, uv).rgb, 0.0));
+    vec3 c = texture2D(scene, uv).rgb;
+
+    if (!sain(c))
+    {
+        // Not a colour: the one of its neighbours
+        vec4 s = vec4(0.0);
+        for (int i = 0; i < 8; i++)
+        {
+            float a = 0.785398 * float(i);
+            vec3 v = texture2D(scene, uv + 2.0 * pas * vec2(cos(a), sin(a))).rgb;
+            if (sain(v)) s += vec4(v, 1.0);
+        }
+        c = s.rgb / max(s.a, 1.0);
+    }
+    c = propre(max(c, 0.0));
 
 #ifdef CREUX
     // Averaged over the pattern of image-creux.frag

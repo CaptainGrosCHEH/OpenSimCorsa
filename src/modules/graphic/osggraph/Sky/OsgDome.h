@@ -20,6 +20,7 @@
 
 #include <osg/ref_ptr>
 #include <osg/Array>
+#include <osg/Geode>
 #include <osg/MatrixTransform>
 
 #include "OsgReferenced.h"
@@ -36,6 +37,10 @@ class SDSkyDome : public osg::Referenced
 
     osg::ref_ptr<osg::Vec3Array> dome_vl;
     osg::ref_ptr<osg::Vec3Array> dome_cl;
+
+    // Rain between the eye and the clouds, drawn over them
+    osg::ref_ptr<osg::Geode> veil;
+    osg::ref_ptr<osg::Vec4Array> veil_cl;
 public:
 
     // Constructor
@@ -46,6 +51,10 @@ public:
 
     osg::Node *build( double hscale = 80000.0, double vscale = 80000.0 );
     bool repaint( const osg::Vec3f &sky_color, const osg::Vec3f &fog_color, double sun_angle, double vis );
+
+    // How much rain hides the sky straight above: 0 not at all. Level of the rain: 0 to 3
+    static float veilDepth(float rain);
+    void repaintVeil(const osg::Vec3f &fog_color, float rain);
 
     bool reposition( const osg::Vec3f& p, double spin );
 private:

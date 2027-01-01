@@ -21,9 +21,11 @@ uniform float feuillage;      // 1: trees, fences: no side is darker
 uniform float eau;            // wetness of the ground
 uniform float pluie;          // 0: clear sky, 1: covered
 uniform vec3 zenith;          // colour of the sky
+uniform float voile;          // how much the rain hides it, see SDSkyDome
 
 //@ombres
 //@phares
+//@propre
 //@reflets
 uniform sampler2D sechage;    // water left by the cars, seen from above
 uniform vec4 placeSechage;    // its corner, and 1 / its size
@@ -55,8 +57,6 @@ vec3 bumped(vec3 n, vec2 uv)
     size = inversesqrt(size);
     return normalize(t * size * m.x + s * size * m.y + n * max(m.z, 0.1));
 }
-
-//@propre
 
 void main()
 {
@@ -153,13 +153,14 @@ void main()
         float film = clamp(mouille * 1.5, 0.0, 1.0) * mix(0.72, 1.0, flaque) * smoothstep(0.7, 0.9, dot(lisse, up));
         vec3 m = normalize(mix(n, lisse, 0.55 + 0.40 * flaque));
         vec3 r = reflect(-v, m);
-        vec3 reflet = mix(gl_Fog.color.rgb, zenith, sqrt(clamp(dot(r, up), 0.0, 1.0)));
+        float leve = clamp(dot(r, up), 0.0, 1.0);
+        vec3 reflet = mix(gl_Fog.color.rgb, zenith, sqrt(leve) * exp(-voile / max(leve, 0.01)));
 
         // Cars, lights, trees: near, where the eye tells them apart
-        if (film > 0.05 && pos.z > -140.0 && imageUtile(pos))
+        if (film > 0.05 && pos.z > -220.0 && imageUtile(pos))
         {
-            vec4 vrai = reflets(pos + up * 0.02, reflect(-v, lisse), mix(0.16, 0.03, flaque));
-            reflet = mix(reflet, vrai.rgb, vrai.a);
+            vec4 vrai = reflets(pos + up * 0.02, reflect(-v, lisse), mix(0.30, 0.02, flaque));
+            reflet = mix(reflet, vrai.rgb, vrai.a * smoothstep(-220.0, -140.0, pos.z));
         }
         float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(m, v), 0.0, 1.0), 5.0);
 
@@ -172,6 +173,9 @@ void main()
         float g = texture2D(glossmap, gl_TexCoord[0].xy).r;
         color += g * g * vu * soleil * pow(max(dot(n, h), 0.0), exp2(mix(3.0, 8.0, g))) * 1.2;
     }
+
+    if (!sain(color))
+        color = base.rgb * abri;
 
     float d = gl_Fog.density * pos.z;
 
