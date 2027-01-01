@@ -34,6 +34,7 @@
 #include "OsgMath.h"
 #include "OsgColor.h"
 #include "OsgSphere.h"
+#include "OsgEffects.h"
 #include "OsgMoon.h"
 
 namespace osggraph {
@@ -54,6 +55,15 @@ osg::Node* SDMoon::build( std::string path, double dist, double size )
 {
     std::string TmpPath = path;
     osg::Node* orb = SDMakeSphere(size, 15, 15);
+    osg::Geode *geode = orb->asGeode();
+    for (unsigned int i = 0; geode && i < geode->getNumDrawables(); i++)
+        if (osg::Geometry *g = geode->getDrawable(i)->asGeometry())
+        {
+            osg::Vec4Array *white = new osg::Vec4Array;
+            white->push_back(osg::Vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            g->setColorArray(white, osg::Array::BIND_OVERALL);
+        }
+
     osg::StateSet* stateSet = orb->getOrCreateStateSet();
     stateSet->setRenderBinDetails(-5, "RenderBin");
 
@@ -76,7 +86,9 @@ osg::Node* SDMoon::build( std::string path, double dist, double size )
     orb_material->setSpecular(osg::Material::FRONT_AND_BACK,osg::Vec4(0, 0, 0, 1));
     orb_material->setShininess(osg::Material::FRONT_AND_BACK, 0);
     stateSet->setAttribute(orb_material.get());
-    stateSet->setMode(GL_LIGHTING, osg::StateAttribute::ON);
+    // It shines by itself here: the light of the scene comes from its own centre, and left it dark
+    stateSet->setMode(GL_LIGHTING, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED | osg::StateAttribute::OVERRIDE);
+    SDEffects::glow(stateSet, 1.3f, false);
     stateSet->setMode(GL_DEPTH_TEST, osg::StateAttribute::OFF);
     stateSet->setMode(GL_FOG, osg::StateAttribute::OFF);
     osg::ShadeModel* shadeModel = new osg::ShadeModel;

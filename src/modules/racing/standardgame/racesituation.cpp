@@ -311,6 +311,8 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
             }
         }
         pCurrReInfo->_reLastRobTime = s->currentTime;
+        if (replayReplay == 0)
+            ReLightsUpdate();
     }
     GfSchedEndEvent("raceupdate", "robots");
     GfProfStopProfile("rbDrive*");

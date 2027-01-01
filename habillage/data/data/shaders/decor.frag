@@ -23,6 +23,7 @@ uniform float pluie;          // 0: clear sky, 1: covered
 uniform vec3 zenith;          // colour of the sky
 
 //@ombres
+//@phares
 
 vec3 bumped(vec3 n, vec2 uv)
 {
@@ -89,6 +90,10 @@ void main()
     vec3 ciel = abri * mix(mix(bas, dessus, 0.5 + 0.5 * dot(n, up)), dessus, feuillage);
     vec3 soleil = max(plein - abri * dessus, 0.0);
     vec3 color = base.rgb * creux * (ciel + soleil * face * vu);
+
+    // A wet road is a mirror: it sends the light of the headlights away, not back
+    if (nbPhares > 0)
+        color += base.rgb * creux * phares(pos, n, mix(0.45, 0.30 * (1.0 - 0.65 * eau), bitume));
 
     vec3 h = normalize(l + v);
     float rasant = 1.0 - clamp(dot(lisse, v), 0.0, 1.0);

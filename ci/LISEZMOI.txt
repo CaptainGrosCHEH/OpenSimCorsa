@@ -72,6 +72,15 @@ boutons", "Changer de vue".
 F2 : pilote. V : capot, et retour a la vue pilote.
 W : affiche ou cache le volant dans le cockpit.
 
+FEUX
+Les phares s'allument seuls au crepuscule, la nuit et sous la pluie, les feux de
+route la nuit. Ils eclairent la piste, le decor et les voitures.
+L : phares en marche / coupes.   G : feux de route en marche / coupes.
+Des que tu y touches, c'est toi qui decides jusqu'a la fin de la course.
+Clignotants (les deux : feux de detresse) et boutons du volant : launcher, page
+PILOTAGE, "Autres boutons". Une voiture arretee en piste met ses feux de detresse.
+Les faisceaux demandent "Eclairage de la piste", page AFFICHAGE.
+
 AIDES ET BOITE
 A : ABS en marche / coupe.   T : antipatinage (TCS) en marche / coupe.
 Un message confirme a l'ecran. Un bouton du volant peut aussi etre choisi dans le

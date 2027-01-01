@@ -616,6 +616,11 @@ typedef struct
     int	lightCmd;           /**< Lights command */
 #define RM_LIGHT_HEAD1		0x00000001	/**< head light 1 */
 #define RM_LIGHT_HEAD2		0x00000002	/**< head light 2 */
+#define RM_LIGHT_LEFT		0x00000004	/**< left indicator */
+#define RM_LIGHT_RIGHT		0x00000008	/**< right indicator. Both : hazard lights */
+#define RM_LIGHT_RAIN		0x00000010	/**< rear light of race cars, for rain and fog */
+#define RM_LIGHT_AUTO1		0x00000100	/**< the race engine decides for head light 1 */
+#define RM_LIGHT_AUTO2		0x00000200	/**< the same for head light 2 */
 
     int	ebrakeCmd;          /**< Parking/Emergency Brake command */
 
@@ -1141,6 +1146,10 @@ typedef enum
 #define	VAL_LIGHT_BRAKE2	"brake2"
 #define	VAL_LIGHT_REVERSE	"reverse"
 #define	VAL_LIGHT_REAR		"rear"
+#define	VAL_LIGHT_LEFT		"indicator left"
+#define	VAL_LIGHT_RIGHT		"indicator right"
+#define	VAL_LIGHT_RAIN		"rain"
+#define	VAL_LIGHT_DRL		"drl"
 
 /* Simulation Options */
 #define PRM_DAMAGE_TYRES              "damage/tyres"

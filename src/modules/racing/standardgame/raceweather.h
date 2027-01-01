@@ -27,4 +27,7 @@ extern void ReWeatherInit();
 //! To be called at each simulation step.
 extern void ReWeatherUpdate();
 
+//! Lights of the cars, after their drivers gave their commands: night, rain, cars stopped on the track.
+extern void ReLightsUpdate();
+
 #endif /* _RACEWEATHER_H_ */

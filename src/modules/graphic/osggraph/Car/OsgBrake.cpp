@@ -65,7 +65,7 @@ osg::Program *partProgram()
             "    vec4 tex = texture2D(image, gl_TexCoord[0].xy);\n"
             "    vec3 ambient = gl_LightSource[1].ambient.rgb + gl_LightModel.ambient.rgb;\n"
             "    vec3 sun = gl_LightSource[1].diffuse.rgb;\n"
-            "    vec3 color = tex.rgb * paint.rgb * (1.6 * ambient + 1.5 * sun * (0.3 + 0.7 * max(dot(n, l), 0.0)))\n"
+            "    vec3 color = tex.rgb * paint.rgb * (0.55 * ambient + 0.9 * sun * max(dot(n, l), 0.0))\n"
             "        + 0.5 * gl_FrontMaterial.specular.rgb * sun\n"
             "        * pow(max(dot(n, h), 0.0), max(gl_FrontMaterial.shininess, 1.0));\n"
             // The pads rub the outer part: dark red first, then orange

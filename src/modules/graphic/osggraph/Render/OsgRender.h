@@ -99,6 +99,7 @@ private:
     float sol_angle;
     float moon_angle;
     float sky_brightness;
+    float night = 0.0f, moonlight = 0.0f;
 
     SDSky *thesky;
     SDScenery *scenery;
@@ -120,6 +121,13 @@ public:
     void weather(const tTrack *track);
     double rainVisibility(const tTrack *track) const;
     void UpdateRain();
+
+    // Colour of the light of the moon on things, on a screen
+    static const osg::Vec4f Moon;
+
+    // 0: daylight, 1: nothing but the lamps and the moon. Then the share of the moon, which clouds hide.
+    float getNight() const { return night; }
+    float getMoonlight() const { return moonlight; }
 
     inline SDSky * getSky() { return thesky; }
     inline int getShader() const { return carsShader; }

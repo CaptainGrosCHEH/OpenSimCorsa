@@ -23,47 +23,65 @@
 #include <osg/Group>
 #include <osg/StateSet>
 
+#include <string>
+#include <vector>
+
+#include <osg/Group>
+#include <osg/LightSource>
+#include <osg/Uniform>
+
+#include "OsgLightTransform.h"
+
+struct CarElt;
+typedef struct CarElt tCarElt;
+
 namespace osggraph {
 
 enum CarLightType
 {
-    CAR_LIGHT_TYPE_NONE     = 0,
-    CAR_LIGHT_TYPE_FRONT    = 1,
-    CAR_LIGHT_TYPE_FRONT2   = 2,
-    CAR_LIGHT_TYPE_REAR     = 3,
-    CAR_LIGHT_TYPE_REAR2    = 4,
-    CAR_LIGHT_TYPE_BRAKE    = 5,
-    CAR_LIGHT_TYPE_BRAKE2   = 6,
-    CAR_LIGHT_TYPE_REVERSE  = 7
+    CAR_LIGHT_TYPE_NONE,
+    CAR_LIGHT_TYPE_FRONT,
+    CAR_LIGHT_TYPE_FRONT2,
+    CAR_LIGHT_TYPE_REAR,
+    CAR_LIGHT_TYPE_BRAKE,
+    CAR_LIGHT_TYPE_BRAKE2,
+    CAR_LIGHT_TYPE_REVERSE,
+    CAR_LIGHT_TYPE_LEFT,
+    CAR_LIGHT_TYPE_RIGHT,
+    CAR_LIGHT_TYPE_RAIN,
+    CAR_LIGHT_TYPE_DRL,
+    CAR_LIGHT_TYPE_COUNT
 };
-enum { CAR_LIGHT_TYPE_COUNT = 8 };
-
 
 class SDCar;
 
 
-class SDCarLight {
-private:
-    CarLightType type;
-    osg::ref_ptr<osg::Node> node;
-
+// A lamp of a car: a halo that faces the camera, and the lit part of the glass if the car gives its size.
+class SDCarLight
+{
 public:
-    SDCarLight() : type(CAR_LIGHT_TYPE_NONE) {}
-    ~SDCarLight() {}
+    // What a car says of a lamp, see habillage/COCKPIT.md
+    struct Shape
+    {
+        CarLightType type;
+        osg::Vec3d position;
+        double size, width, height; // m
+        double yaw, pitch;          // degrees
+        std::string texture;
+    };
 
-    CarLightType get_type() const { return type; }
+    static CarLightType typeOf(const char *name);
 
-    osg::ref_ptr<osg::Node> init(
-        CarLightType car_light_type,
-        osg::ref_ptr<osg::StateSet> state_set,
-        const osg::Vec3d &position,
-        const osg::Vec3d &normal,
-        double size,
-        int layers );
+    osg::ref_ptr<osg::Node> init(const Shape &shape, osg::StateSet *halo);
+    void update(const SDCar &car, double now);
 
-    void update(const SDCar &car);
+private:
+    CarLightType type = CAR_LIGHT_TYPE_NONE;
+    osg::ref_ptr<osg::Group> node;
+    osg::ref_ptr<osg::Uniform> haloForce, glassForce;
+    osg::ref_ptr<SDLightTransform> halo;
+    double size = 0.0;
 };
-
 
 class SDCarLights
 {
@@ -73,14 +91,36 @@ private:
 
 public:
     SDCarLights(): lights_root(new osg::Group) {}
-    ~SDCarLights() {}
 
     void loadStates();
 
-    osg::ref_ptr<osg::Group> getLightsRoot() const
-        { return lights_root; }
-    osg::ref_ptr<osg::StateSet> getStateSet(CarLightType type) const
-        { return state_sets[(int)type > 0 && (int)type < CAR_LIGHT_TYPE_COUNT ? type : 0]; }
+    osg::ref_ptr<osg::Group> getLightsRoot() const { return lights_root; }
+    osg::StateSet *getStateSet(CarLightType type) const { return state_sets[type].get(); }
+};
+
+// Headlights that light the track, the scenery and the cars. The beams are OpenGL lights, never switched
+// on for the fixed lighting: only their place, kept right by OSG in every camera, is read by phares.glsl.
+class SDBeams
+{
+public:
+    enum { First = 2, Max = 6 }; // the lights 0 and 1 are those of SDRender
+
+    struct Beam
+    {
+        osg::Vec3 position, direction;
+        float half;     // m, from the middle to each lamp
+        bool low, high;
+        float distance; // from the camera, squared
+    };
+
+    explicit SDBeams(osg::Group *root);
+
+    // The nearest ones. Night: 0 in daylight, 1 when nothing else gives light.
+    void update(std::vector<Beam> &beams, float night);
+
+private:
+    osg::ref_ptr<osg::LightSource> sources[Max];
+    osg::ref_ptr<osg::Uniform> count;
 };
 
 } // namespace osggraph

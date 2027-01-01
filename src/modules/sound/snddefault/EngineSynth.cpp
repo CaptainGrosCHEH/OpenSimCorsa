@@ -243,6 +243,7 @@ static void readMuffler(void *h, fo::EngineSpec &spec)
     spec.valves = i > 0 && !strcmp(GfParmGetStr(h, Sect, "valves", "no"), "yes");
     // Without a unit here, the file's rpm and % would come converted to rad/s and a share of 1
     spec.valvesOpen = GfParmGetNum(h, Sect, "valves open", "rpm", 4000.0f);
+    spec.valvesFull = GfParmGetNum(h, Sect, "valves full", "rpm", 0.0f);
     spec.valvesThrottle = std::max(0.05f, std::min(0.95f, GfParmGetNum(h, Sect, "valves throttle", "%", 60.0f) / 100.0f));
 }
 
