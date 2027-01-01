@@ -43,15 +43,15 @@
 	</section>
 
 	<section name="Dashboard">
-		<attnum name="xpos" unit="m" val="-0.28"/>
+		<attnum name="xpos" unit="m" val="-0.10"/>
 		<attnum name="ypos" unit="m" val="0.2924"/>
-		<attnum name="zpos" unit="m" val="0.93"/>
-		<attnum name="pitch" val="-3"/>
-		<attnum name="fov" val="62"/>
+		<attnum name="zpos" unit="m" val="0.90"/>
+		<attnum name="pitch" val="-2.5"/>
+		<attnum name="fov" val="55"/>
 	</section>
 
 	<section name="Driver">
-		<attnum name="xpos" val="-0.17" unit="m"/>
+		<attnum name="xpos" val="-0.11" unit="m"/>
 		<attnum name="ypos" val="0.2924" unit="m"/>
 		<attnum name="zpos" val="0.9" unit="m"/>
 	</section>
@@ -613,22 +613,22 @@
 		<section name="Wipers">
 			<section name="1">
 				<attstr name="model" val="balai-g.acc"/>
-				<attnum name="xpos" val="0.88604"/>
-				<attnum name="ypos" val="0.42171"/>
-				<attnum name="zpos" val="0.79857"/>
-				<attnum name="xaxis" val="0.50197"/>
-				<attnum name="yaxis" val="0.077556"/>
-				<attnum name="zaxis" val="0.8614"/>
+				<attnum name="xpos" val="0.88619"/>
+				<attnum name="ypos" val="0.4215"/>
+				<attnum name="zpos" val="0.7985"/>
+				<attnum name="xaxis" val="0.50844"/>
+				<attnum name="yaxis" val="0.068296"/>
+				<attnum name="zaxis" val="0.85838"/>
 				<attnum name="angle" val="-86"/>
 			</section>
 			<section name="2">
 				<attstr name="model" val="balai-d.acc"/>
-				<attnum name="xpos" val="0.88604"/>
-				<attnum name="ypos" val="-0.061649"/>
-				<attnum name="zpos" val="0.81784"/>
-				<attnum name="xaxis" val="0.5019"/>
-				<attnum name="yaxis" val="-0.074955"/>
-				<attnum name="zaxis" val="0.86167"/>
+				<attnum name="xpos" val="0.88674"/>
+				<attnum name="ypos" val="-0.060981"/>
+				<attnum name="zpos" val="0.81746"/>
+				<attnum name="xaxis" val="0.53363"/>
+				<attnum name="yaxis" val="-0.044587"/>
+				<attnum name="zaxis" val="0.84454"/>
 				<attnum name="angle" val="-86"/>
 			</section>
 		</section>

@@ -44,19 +44,31 @@ def colonne(O,D):
     m=cv2.dilate(m,np.ones((3,3),'uint8'))>0; l=im[m].mean(); im[m]=(im[m]*min(1,30/l)).astype('uint8'); cv2.imwrite(D+'habitacle.png',im,[cv2.IMWRITE_PNG_COMPRESSION,9]); p=D+'habitacle-brillance.png'; b=cv2.imread(p if __import__('os').path.exists(p) else 'sortie/habitacle-brillance.png',cv2.IMREAD_UNCHANGED); M_=cv2.resize(m.astype('uint8'),b.shape[1::-1],interpolation=cv2.INTER_NEAREST)>0; avant=b[M_].mean(0); b[M_]=np.percentile(b.reshape(-1,*b.shape[2:]),30,axis=0).astype('uint8'); cv2.imwrite(p,b,[cv2.IMWRITE_PNG_COMPRESSION,9]); print('brillance :',avant.round(),'->',b[M_][0])
     print('colonne :',int(m.sum()),'points, teinte',round(l),'-> 30')
 # ---- essuie-glaces : 530 mm cote conducteur, 575 cote passager (wiperblades.co.uk, Porsche 911 2011-2024) ; deux balais, pivots devant le pare-brise, couches vers la droite au repos
+ANGLE=-86.0
+def axe(sol,pv,g,S_,TH):
+    """direction de l'axe et hauteur du balai : au plus pres de la vitre bombee pendant tout le balayage, sans la toucher"""
+    from scipy.optimize import minimize
+    def tourne(n,v,t): return v*np.cos(t)+np.cross(n,v)*np.sin(t)+np.outer(v@n,n)*(1-np.cos(t))
+    def jeu(q):
+        n=np.array([q[0],1,q[1]]); n/=np.linalg.norm(n); H=q[2]+q[3]*S_+q[4]*S_**2; v=g-pv; v=v-(v@n)[:,None]*n+H*n; E=[]
+        for t in TH:
+            for p in (pv+tourne(n,v,t))[::2]: E.append((p[1]-sol(p[0],p[2])[1])*.87)
+        return np.array(E),n,H
+    def cout(q): e=jeu(q)[0]; return (np.clip(e,0,1)**2).mean()+40*(np.clip(.0045-e,0,1)**2).mean()+.02*np.clip(.004-e.min(),0,1)
+    r=min((minimize(cout,x0,method='Nelder-Mead',options=dict(maxiter=900,xatol=1e-5,fatol=1e-9)) for x0 in((.5,0,.01,0,0),(.6,.1,.02,.01,0),(.55,-.1,.02,0,0))),key=lambda r:r.fun); e,n,H=jeu(r.x); print('balai : jeu de %.1f a %.1f mm, moyenne %.1f'%(e.min()*1e3,e.max()*1e3,e.mean()*1e3)); return n,H
 def balais(O,dossier):
     import outils3d as U,maille as M
     O[:]=[o for o in O if o.nom!='essuie-glace']; D={o.nom:o for o in O}; de=D['DETAILS_s_0']; n0=len(de.S)
     if dossier: de.S=[(e,r) for e,r in de.S if not(lambda P:P[:,0].min()>.70 and P[:,0].max()<.94 and P[:,1].min()>.785 and P[:,2].min()>-.056 and P[:,2].max()<.506)(de.P[[int(x.split()[0]) for x in r]])]
     b,_=R.arbre([D['WIVITRES_s_0'],D['JOINTS_s_0'],D['CARROSSERIE_s_0']]); sol=lambda x,z:np.array(b.ray_cast(Ve((x,1.6,z)),Ve((0,-1,0)))[0]); J=[]; st=[]
     for k,(zp,r0,r1) in enumerate(((-.42,.075,.605),(.06,.045,.620))):
-        bord=lambda z:.768-.52*max(0,abs(z)-.05)**2      # juste au-dessus du joint bas
-        a=sol(.60,zp+.05);c_=sol(.60,zp+.30);d=sol(.50,zp+.18); nv=np.cross(c_-a,d-a); nv*=np.sign(nv[1]); nv/=np.linalg.norm(nv)
-        Z=np.linspace(zp+r0,zp+r1,15); g=[sol(bord(z),z) for z in Z]; lame=U.tube([p+nv*.007 for p in g],.0028,8); arma=U.tube([p+nv*.0145 for p in g[1:-1]],np.interp(np.linspace(0,1,13),[0,.5,1],[.0035,.0070,.0035]),8)
-        pv=sol(.875,zp)+nv*.022; mi=g[7]+nv*.021; bras=U.tube(U.lisse([pv,pv*.72+mi*.28+nv*.007,mi],8),np.linspace(.0085,.0055,17),10); cap=U.dehors(U.tour([(0,-.018),(.0125,-.018),(.0135,.004),(.010,.011),(0,.012)],pv,nv,20)); cl=U.boite(mi-nv*.006,(.012,.012,.040),.003,2)
+        bord=lambda z:.806-.23*max(0,abs(z)-.05)**2      # au repos : couche sur le joint du bas, sous la ligne de vue du pilote
+        Z=np.linspace(zp+r0,zp+r1,15); pv=sol(.875,zp); g=np.array([sol(bord(z),z) for z in Z]); S_=np.linspace(0,1,15)[:,None]; TH=np.radians(ANGLE*np.linspace(0,1,15))
+        nv,H=axe(sol,pv,g,S_,TH); pv=pv+nv*.022; base=pv-nv*.022; g=g-base; g=base+g-(g@nv)[:,None]*nv+H*nv; lame=U.tube(list(g),.0028,8); arma=U.tube([p+nv*.0075 for p in g[1:-1]],np.interp(np.linspace(0,1,13),[0,.5,1],[.0035,.0070,.0035]),8)
+        mi=g[7]+nv*.014; bras=U.tube(U.lisse([pv,pv*.72+mi*.28+nv*.007,mi],8),np.linspace(.0085,.0055,17),10); cap=U.dehors(U.tour([(0,-.018),(.0125,-.018),(.0135,.004),(.010,.011),(0,.012)],pv,nv,20)); cl=U.boite(mi-nv*.006,(.012,.012,.040),.003,2)
         V,T=M.join(lame,arma,bras,cap,cl); st.append((V,T)); uv=np.tile((.047,.985),(len(V),1))
         if dossier: R.ecrire(dossier+'balai-%s.acc'%'gd'[k],['AC3Db']+O.tete[1:4]+['OBJECT world','kids 1'],[objet('BALAI_s_0','plastiques.png',D['JOINTS_s_0'],V-pv,T,uv)])
-        J.append(dict(model='balai-%s.acc'%'gd'[k],xpos=pv[0],ypos=-pv[2],zpos=pv[1],xaxis=nv[0],yaxis=-nv[2],zaxis=nv[1],angle=-86.0))
+        J.append(dict(model='balai-%s.acc'%'gd'[k],xpos=pv[0],ypos=-pv[2],zpos=pv[1],xaxis=nv[0],yaxis=-nv[2],zaxis=nv[1],angle=ANGLE))
     V,T=M.join(*st); O.append(objet('essuie-glace','plastiques.png',D['JOINTS_s_0'],V,T,np.tile((.047,.985),(len(V),1)))); print('essuie-glaces :',n0-len(de.S),'anciennes faces retirees,',len(T),'nouvelles'); return J
 # ---- feux : place et direction de chaque verre (axes du jeu : x avant, y gauche, z haut)
 def feux(O):

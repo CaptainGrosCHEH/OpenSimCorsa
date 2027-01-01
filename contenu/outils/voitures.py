@@ -202,17 +202,17 @@ text = text.replace('<attstr name="shifting aero coordinate" in="yes" val="yes"/
 rs = Car(text)
 rs.set('Bonnet', 'xpos', 0.95)
 rs.set('Bonnet', 'zpos', 1.05)
-# The eyes, behind the visor of the driver : 0.49 m from the wheel. Was 0.34 m, in front of his helmet
-rs.set('Driver', 'xpos', -0.17)
+# The eyes, behind the visor of the driver : 0.43 m from the wheel : a little closer than a real driver (about 0.49), asked for by Sebastien
+rs.set('Driver', 'xpos', -0.11)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
-# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : further back, so that dials, road and mirrors are all in view
+# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : the bottom of the dials on the bottom of the screen
 rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
-\t\t<attnum name="xpos" unit="m" val="-0.28"/>
+\t\t<attnum name="xpos" unit="m" val="-0.10"/>
 \t\t<attnum name="ypos" unit="m" val="0.2924"/>
-\t\t<attnum name="zpos" unit="m" val="0.93"/>
-\t\t<attnum name="pitch" val="-3"/>
-		<attnum name="fov" val="62"/>
+\t\t<attnum name="zpos" unit="m" val="0.90"/>
+\t\t<attnum name="pitch" val="-2.5"/>
+		<attnum name="fov" val="55"/>
 \t</section>
 
 \t<section name="Driver">\n''', 1)
