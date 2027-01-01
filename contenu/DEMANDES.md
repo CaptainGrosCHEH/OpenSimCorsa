@@ -163,6 +163,10 @@ Essayée sur un petit tracé (`contenu/outils/circuit/essai_ouvert.py`) : ça ma
 3. **Robots trop lents sur une route étroite.** Route de 5 m, Cavallo 360, 1,5 km : `simplix` et `axiom` 73 s, `dandroid` 67 s, mais `usr` 289 s et `shadow` 300 s, sans dégâts. À 7 m de large :
    67 et 70 s. Jarama en terre : normaux. La cause semble être la largeur ; pas cherché dans leur code. Sinon, ne pas les proposer sur ces routes.
 
+**Ajout, même jour** : la vraie spéciale est là, `contenu/tracks/circuit/lannes-champigny` (départ 6 %, longueur 83 %). Sa section `Rally Stage` est déjà écrite comme au point 1 (`start` 360, `finish` 5340, `only` `yes`).
+Mesuré dessus, route de 4,5 m, Cavallo 360 : `axiom` 163 à 166 s, `simplix` 175 s, `dandroid` 177 s, `usr` 191 à 207 s, `shadow` éliminé (trop lent). Une voiture arrêtée sur la route bloque toutes les suivantes :
+avec 11 robots à 10 s d'écart, 6 abandons ; à 30 s, 3. Un nombre de voitures conseillé (`max cars`) dans la même section serait utile : 6 ici.
+
 Pour information, pas une demande : `opensimracing-trackgen -a` s'arrête sur une route ouverte (`easymesh.cpp:1831`, assertion de `insert_elem_in_group`). Le terrain sera fait par nos scripts.
 
 ## 2027-01-01, 22 h : son vérifié, et une liste à recopier
