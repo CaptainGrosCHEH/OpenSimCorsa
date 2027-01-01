@@ -18,7 +18,8 @@ communs sont `src/launcher/settings.cpp`, `ci/LISEZMOI.txt` et `habillage/COCKPI
 
 1. Lire `CLAUDE.md`, puis le fichier du travail. Une discussion qui fait ces travaux a le rôle « moteur ».
 2. **Ne pas toucher à la Boxer RS, ne pas fusionner `contenu`** sans l'accord de Sébastien : il travaille encore dessus.
-3. Sébastien juge à l'oreille et à l'œil, sur son PC. Livrer par étapes qu'il peut essayer, avec un réglage pour couper ou doser.
+3. **Le but est le réalisme**, pas ce qui plaît : se régler sur la vraie voiture et la vraie lumière, avec des sources. Sébastien essaie sur
+   son PC et signale ce qui ne ressemble pas au réel. Un réglage pour couper ou doser, avec la valeur réaliste au départ.
 4. Aucune voiture ne se règle dans `src/` : tout ce qui lui est propre va dans son dossier.
 5. Si Git ou `gh` refuse l'adresse OpenSimRacing, essayer l'ancienne : `CaptainGrosCHEH/OpenSimCorsa`.
 
