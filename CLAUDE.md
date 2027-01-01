@@ -95,7 +95,7 @@ Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` su
 - Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
   réglages dépendent de la physique : après un changement de physique ou une nouvelle voiture, faire
   `outils/course-ia.sh` et vérifier qu'ils finissent sans dégâts. Référence sur Jarama (`laps=3`) avec la
-  Cavallo 360 : axiom 2 min 01,6 ; simplix 2 min 07,5.
+  Cavallo 360 : axiom 2 min 02,6 ; simplix 2 min 07,6.
   `dandroid` est irrégulier d'une course à l'autre (dégâts de 30 à 1000) : le lancer plusieurs fois avant de conclure.
 - `contenu/outils/banc/` mesure une voiture en deux minutes : à lancer après un changement de physique.
 - Joueur : la touche I affiche la télémétrie et l'enregistre dans
