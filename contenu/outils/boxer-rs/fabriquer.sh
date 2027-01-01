@@ -4,8 +4,8 @@
 set -e
 export DEPOT=$PWD; mkdir -p "$1/src" "$1/sortie"; cp contenu/outils/boxer-rs/*.py "$1/"; cp contenu/outils/boxer-rs/depart.acc "$1/src/sc-boxer-rs.acc"; cp contenu/cars/models/sc-boxer-rs/sc-boxer-rs.xml "$1/src/"
 cd "$1"
-python3 roue.py sortie/; python3 volant.py sortie/          # roues, volant
+python3 roue.py sortie/; python3 freins.py sortie/; python3 volant.py sortie/   # roues, freins, volant
 python3 corps.py; python3 final.py                          # caisse lissee, puis ouvertures, phares, feux, ombres
 python3 habitacle.py sortie/; python3 cuire_hab.py sortie/ 96; python3 fin_hab.py sortie/   # cockpit et sa lumiere
-python3 peindre.py; python3 instruments.py sortie/cockpit.xml; python3 assemble.py sortie/ hab.pkl
+python3 peindre.py sortie/; python3 matieres.py sortie/; python3 instruments.py sortie/cockpit.xml; python3 assemble.py sortie/ hab.pkl
 cp sortie/* "$DEPOT/contenu/cars/models/sc-boxer-rs/"

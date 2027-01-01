@@ -61,11 +61,26 @@ if __name__=='__main__':
         x,y,z=p.center.x,p.center.z,-p.center.y
         if y>.75 and -1.5<x<.88 and abs(z)<.80 and (p.normal.x*(0-x)+p.normal.z*(.95-y)-p.normal.y*(0-z))>.02:
             for i in p.loop_indices: uv.data[i].uv=(.047,.985)
+    # les triangles sans peinture prennent l'image des plastiques
+    def partage(o):
+        uv=o.data.uv_layers.active.data; o.data.materials.append(mat('plast',(.5,)*3)); n=0
+        for p in o.data.polygons:
+            x=sum(uv[i].uv[0] for i in p.loop_indices)/3; y=1-sum(uv[i].uv[1] for i in p.loop_indices)/3
+            if BL[int(np.clip(y,0,.9999)*N),int(np.clip(x,0,.9999)*N)]<.5: p.material_index=1; n+=1
+        print('plastiques',n,len(o.data.polygons))
+    partage(ob['CAISSE']); partage(ob['LOIN']); P_='plastiques.png'
     def modele(L,loin=False):
         a=K.Acc()
         for o,n,t,m_,r_ in L:
             if r_<1: q=o.copy(); q.data=o.data.copy(); bpy.context.collection.objects.link(q); K.alleger(q,r_,False); o=q
-            a.ajoute(o,n,t,m_)
+            if n.startswith('CARROSSERIE'): a.ajoute(o,n,t,m_,garde=[0]); a.ajoute(o,'PLASTIQUES_s_0',P_,1,garde=[1])
+            else: a.ajoute(o,n,t,m_)
         return a.o
-    C_=[(ob['laque'],'LAQUE_s_0',T_,2),(ob['DETAILS'],'DETAILS_s_0','details.png',2),(ob['caoutchouc'],'JOINTS_s_0',T_,1),(ob['bouchon'],'BOUCHON_s_0',T_,2),(db,'DOUBLURE_s_0',T_,1),(dc,'DOUBLURE_s_1',T_,1),(fe,'FEUX_s_0','feux.png',1),(ob['maille'],'WIGRILLE_s_0',T_,1),(ve,'WIVITRES_s_0','verre.png',1),(ob['phare'],'WIPHARES_s_0','verre.png',2),(ob['feu'],'WIFEUX_s_0','verre.png',2)]
+    C_=[(ob['laque'],'LAQUE_s_0',T_,2),(ob['DETAILS'],'DETAILS_s_0','details.png',2),(ob['caoutchouc'],'JOINTS_s_0',P_,1),(ob['bouchon'],'BOUCHON_s_0',T_,2),(db,'DOUBLURE_s_0',P_,1),(dc,'DOUBLURE_s_1',P_,1),(fe,'FEUX_s_0','feux.png',1),(ob['maille'],'WIGRILLE_s_0',P_,1),(ve,'WIVITRES_s_0','verre.png',1),(ob['phare'],'WIPHARES_s_0','verre.png',2),(ob['feu'],'WIFEUX_s_0','verre.png',2)]
     pickle.dump((modele([(ob['CAISSE'],'CARROSSERIE_s_0',T_,2,1)]+[(*c,1) for c in C_]),modele([(ob['LOIN'],'CARROSSERIE_s_0',T_,2,1)]+[(*c,.25 if c[1] not in('WIGRILLE_s_0',) else 1) for c in C_])),open('exterieur.pkl','wb'))
+    # ---- plastiques, carbones et grilles de la caisse : leur image, avec relief et brillance
+    from matieres import sobel,sauve
+    im=np.asarray(Image.open(OUT+ID+'.png')).astype('f4'); M2=2048; pl=cv2.resize(im,(M2,M2),interpolation=cv2.INTER_AREA); Image.fromarray(pl.clip(0,255).astype('uint8'),'RGBA').save(OUT+'plastiques.png',optimize=True)
+    lum2=im[...,:3].max(-1); br=np.full((N,N),.20,'f4'); rel=np.zeros((N,N),'f4'); z=(slice(int(.53*N),int(.83*N)),slice(int(.965*N),int(.995*N))); br[z]=.80; yy,xx=np.mgrid[0:N,0:N]; q=(xx//6+yy//6)%4<2; e=np.where(q,(yy%6+.5)/6,(xx%6+.5)/6); rel[z]=(np.sin(e*math.pi)+.4*q)[z]*.8
+    x0,x1,y0,y1=int(.931*N),int(.992*N),int(.345*N),int(.52*N); g=(lum2[y0:y1,x0:x1]>20).astype('f4'); rel[y0:y1,x0:x1]=cv2.GaussianBlur(g,(0,0),1.2)*3; br[y0:y1,x0:x1]=np.where(g>0,.34,0)
+    sauve(sobel(cv2.resize(cv2.GaussianBlur(rel,(0,0),.9),(M2,M2),interpolation=cv2.INTER_AREA),.6),OUT+'plastiques-relief.png'); Image.fromarray((cv2.resize(br,(M2,M2),interpolation=cv2.INTER_AREA)*255).astype('uint8')).save(OUT+'plastiques-brillance.png',optimize=True)

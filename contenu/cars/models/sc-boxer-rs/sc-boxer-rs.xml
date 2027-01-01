@@ -55,6 +55,10 @@
 	</section>
 
 	<section name="Graphic Objects">
+		<attstr name="rear brake caliper 3d" val="etrier-ar.acc"/>
+		<attstr name="rear brake disc 3d" val="disque-ar.acc"/>
+		<attstr name="front brake caliper 3d" val="etrier-av.acc"/>
+		<attstr name="front brake disc 3d" val="disque-av.acc"/>
 		<attstr name="3d wheel" val="roue-rs"/>
 		<attstr name="env" val="sc-boxer-rs.acc"/>
 		<attstr name="shadow texture" val="shadow.png"/>

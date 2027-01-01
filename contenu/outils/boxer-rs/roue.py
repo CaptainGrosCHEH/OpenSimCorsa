@@ -43,7 +43,7 @@ def uv_pneu(o):
                 a=math.atan2(y,x); a=a0+((a-a0+math.pi)%(2*math.pi)-math.pi); uv.data[li].uv=(a/(2*math.pi)*4,.02+(z+.150)/.30*.13)
 if __name__=='__main__':
     OUT=sys.argv[1]; reset()
-    al=mat('alu',(.5,.5,.5),.35,.0); J,Br=jante(); ob=[K.poser('j',J,al,.7),K.poser('b',Br,al,.7),K.poser('e',ecrou(),mat('ecrou',(.5,.5,.5),.4),.5),K.poser('c',cloche(),mat('cloche',(.5,.5,.5),.4),.6)]
+    al=mat('alu',(.5,.5,.5),.35,.0); J,Br=jante(); ob=[K.poser('j',J,al,.7),K.poser('b',Br,al,.7),K.poser('e',ecrou(),mat('ecrou',(.5,.5,.5),.4),.5)]
     Pn=K.poser('p',pneu(),mat('pneu',(.5,.5,.5),.8),.7); w=bpy.data.worlds.new('w'); bpy.context.scene.world=w; w.light_settings.distance=.12
     fond=K.poser('f',O.vers(O.tour([(.24,.02),(0,.02)],(0,0,0),(0,0,1),24),(0,0,-3)),mat('noir2',(.0,.0,.0)),3)
     nat=[len(o.data.polygons) for o in ob]; R=K.reunir(ob,'jante'); K.deplier(R,.004); ao=K.cuire(R,1024,'AO',64,4)[...,0]

@@ -217,6 +217,9 @@ for i, y in ((1, -0.485), (2, 0.485)):
     rs.set('Exhaust/%d' % i, 'zpos', 0.135)
 # Its own wheels, and a lighter model for the cars that are far
 rs.add('Graphic Objects', '<attstr name="3d wheel" val="roue-rs"/>')
+for end, name in (('front', 'av'), ('rear', 'ar')):
+    rs.add('Graphic Objects', '<attstr name="%s brake disc 3d" val="disque-%s.acc"/>' % (end, name))
+    rs.add('Graphic Objects', '<attstr name="%s brake caliper 3d" val="etrier-%s.acc"/>' % (end, name))
 # Published : 0.39. A little more here, for the losses that the game does not count, to stop at 296 km/h
 rs.set('Aerodynamics', 'Cx', 0.41)
 rs.set('Aerodynamics', 'front area', 2.21)

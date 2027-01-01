@@ -24,7 +24,7 @@ def piece(ps,sk,f=lambda V:V,flip=False):
         if n.startswith('DOUBLURE'): continue
         o=mesh(n,[B(v) for v in f(V)],[q[::-1] if flip else q for q in T],matt(t,sk,n)); u=o.data.uv_layers.new(name='uv'); U2=[c for k in range(len(T)) for c in (U[3*k:3*k+3][::-1] if flip else U[3*k:3*k+3])]
         for i,c in enumerate(U2): u.data[i].uv=c
-corps=lire(D+'sc-boxer-rs.acc'); roue=lire(D+'roue-rs0.acc'); vol=lire(D+'steerhr.acc')
+corps=lire(D+'sc-boxer-rs.acc'); roue=lire(D+'roue-rs0.acc'); vol=lire(D+'steerhr.acc'); FR={(q,a):lire(D+q+('-av' if a else '-ar')+'.acc') for q in('disque','etrier') for a in(True,False)}
 for sk in SK:
     reset(); studio(1.0); piece(corps,sk)
     a=math.radians(12); piece(vol,sk,lambda V:np.c_[.70+V[:,0]*math.cos(a)+V[:,1]*math.sin(a)*1,.597+V[:,1]*math.cos(a)-V[:,0]*math.sin(a),V[:,2]-.2924])
@@ -33,7 +33,8 @@ for sk in SK:
             r=s*(0.0 if x<0 else -.38); c_,s_=math.cos(r),math.sin(r)
             def f(V,s=s): P=V*[d,d,w]; P=P if s<0 else P*[-1,1,-1]; r=-.35 if x>0 else 0; P=np.c_[P[:,0]*math.cos(r)+P[:,2]*math.sin(r),P[:,1],-P[:,0]*math.sin(r)+P[:,2]*math.cos(r)]; return P+[x,y,s*z]
             piece(roue,sk,f)
-            bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=.2,depth=.02,location=B((x,y,s*(z+w/2-.105))),rotation=(math.pi/2,0,0)); bpy.context.object.data.materials.append(mat('disque',(.12,.115,.11),.35,.7))
+def g(V,s=s): P=V*[1,1,1 if s<0 else -1]; r=-.35 if x>0 else 0; return np.c_[P[:,0]*math.cos(r)+P[:,2]*math.sin(r),P[:,1],-P[:,0]*math.sin(r)+P[:,2]*math.cos(r)]+[x,y,s*z]
+            for q in('disque','etrier'): piece(FR[q,x>0],sk,g,flip=s>0)
     bpy.ops.mesh.primitive_plane_add(size=60,location=(0,0,-.08)); bpy.context.object.data.materials.append(mat('sol',(.035,.036,.04),.35))
     bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.22
     b=OUT+'sc-boxer-rs'+('-'+sk if sk else ''); shot('/tmp/ap.png',B((4.75,1.05,3.05)),B((.12,.42,.0)),lens=42,size=(800,500),spp=36)
