@@ -161,4 +161,13 @@
 		<attstr name="gear change" val="rapport.wav"/>
 		<attnum name="gear change volume" val="1.0"/>
 	</section> -->
+	<!-- Silencieux sport, avec des clapets ouverts a haut regime, pied enfonce. Mode d'emploi : habillage/COCKPIT.md -->
+	<section name="Muffler">
+		<attstr name="kind" in="street,sport,race,none" val="sport"/>
+		<attstr name="valves" in="yes,no" val="yes"/>
+		<attnum name="valves open" unit="rpm" val="4000"/>
+		<attnum name="valves throttle" unit="%" val="60"/>
+		<attstr name="engine place" in="front,middle,rear" val="rear"/>
+	</section>
+
 </params>
