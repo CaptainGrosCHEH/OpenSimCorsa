@@ -409,7 +409,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 #endif
 		// For the moment, simulate LP filter by tweaking the volume (can't wait EXT_EFX !)
 		//engine->setLPFilter(sound_data->engine.lp);
-		engine->setVolume((tdble)(sound_data->engine.a * exp(1.3*sound_data->engine.lp-1.3)));
+		engine->setVolume((tdble)(sound_data->throughBody() * sound_data->engine.a * exp(1.3*sound_data->engine.lp-1.3)));
 
 		engine->update();
 		if (i < nsrc && !(synth && synth->plays(id))) {
@@ -436,7 +436,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 		int id = max_skid_id[i];
 		WheelSoundData* sound_data = car_sound_data[id]->wheel;
 		skid_sound[i]->setSource(sound_data[i].p, sound_data[i].u);
-		skid_sound[i]->setVolume(sound_data[i].skid.a);
+		skid_sound[i]->setVolume(car_sound_data[id]->throughBody() * sound_data[i].skid.a);
 #ifdef USE_OPENAL_DOPPLER
         /// \note Why MIN() here?
 		skid_sound[i]->setPitch (MIN(sound_data[i].skid.f, 1.0f));
@@ -469,7 +469,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 		int id = max_scrub_id[i];
 		WheelSoundData* sound_data = car_sound_data[id]->wheel;
 		scrub_sound[i]->setSource(sound_data[i].p, sound_data[i].u);
-		scrub_sound[i]->setVolume(sound_data[i].scrub.a);
+		scrub_sound[i]->setVolume(car_sound_data[id]->throughBody() * sound_data[i].scrub.a);
 #ifdef USE_OPENAL_DOPPLER
 		/// \note Why MIN() here?
 		scrub_sound[i]->setPitch(MIN(sound_data[i].scrub.f, 1.0f));
@@ -538,7 +538,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
 			crash_sound[curCrashSnd]->setSource (p, u);
-			crash_sound[curCrashSnd]->setVolume (1.0f); // Will be automatically scaled down by the global gain.
+			crash_sound[curCrashSnd]->setVolume (sound_data->throughBody()); // Will be automatically scaled down by the global gain.
 			crash_sound[curCrashSnd]->setPitch (1.0f);
 			crash_sound[curCrashSnd]->update();
 			crash_sound[curCrashSnd]->start();
@@ -548,7 +548,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
 			bang_sound->setSource (p, u);
-			bang_sound->setVolume (1.0f); // Will be automatically scaled down by the global gain.
+			bang_sound->setVolume (sound_data->throughBody()); // Will be automatically scaled down by the global gain.
 			bang_sound->setPitch (1.0f);
 			bang_sound->update();
 			bang_sound->start();
@@ -558,7 +558,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
 			bottom_crash_sound->setSource (p, u);
-			bottom_crash_sound->setVolume (1.0f); // Will be automatically scaled down by the global gain.
+			bottom_crash_sound->setVolume (sound_data->throughBody()); // Will be automatically scaled down by the global gain.
 			bottom_crash_sound->setPitch (1.0f);
 			bottom_crash_sound->update();
 			bottom_crash_sound->start();
@@ -570,7 +570,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			sound_data->getCarPosition(p);
 			sound_data->getCarSpeed(u);
 			pop->setSource (p, u);
-			pop->setVolume (sound_data->backfire_volume * (0.35f + 0.65f * sound_data->backfire_pop));
+			pop->setVolume (sound_data->throughBody() * sound_data->backfire_volume * (0.08f + 0.92f * sound_data->backfire_pop));
 			// Never twice the same, and lower when it is stronger
 			pop->setPitch (1.15f - 0.45f * sound_data->backfire_pop + 0.1f * (rand() % 100) / 100.0f);
 			pop->update();
@@ -583,7 +583,7 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 			sound_data->getCarSpeed(u);
 			change->setSource (p, u);
 			change->setReferenceDistance (1.0f);
-			change->setVolume (sound_data->gear_change_volume); // Will be automatically scaled down by the global gain.
+			change->setVolume (sound_data->throughBody() * sound_data->gear_change_volume); // Will be automatically scaled down by the global gain.
 			change->setPitch (1.0f);
 			change->update();
 			change->start();
@@ -607,6 +607,8 @@ void OpenalSoundInterface::updateSynth(CarSoundData** car_sound_data, int n_cars
 
 	std::vector<std::pair<float, int> > closest;
 	std::vector<SynthInput> inputs(n_cars);
+	const int followedCar = n_cars > 0 ? car_sound_data[0]->listener_car : -1;
+	bool followed = false;
 
 	for (int id = 0; id < n_cars; id++) {
 		SynthInput &in = inputs[id];
@@ -616,7 +618,12 @@ void OpenalSoundInterface::updateSynth(CarSoundData** car_sound_data, int n_cars
 		in.pitch = car_src[id].f;
 		in.gain = 0.9f; // leaves room for the tyres and the other cars
 
-		if (in.on && data->cameraDistance < 250.0f) {
+		// The car the camera follows always comes first, even if another one is closer to the
+		// camera: that one took its place, and the engine of the player was not heard any more.
+		if (in.on && id == followedCar && data->cameraDistance < 15.0f) {
+			closest.push_back(std::make_pair(-1.0f, id));
+			followed = true;
+		} else if (in.on && data->cameraDistance < 250.0f) {
 			// Favour those already heard, not to swap them all the time
 			closest.push_back(std::make_pair(data->cameraDistance * (synth->plays(id) ? 0.8f : 1.0f), id));
 		}
@@ -630,7 +637,9 @@ void OpenalSoundInterface::updateSynth(CarSoundData** car_sound_data, int n_cars
 	}
 
 	// Cameras which follow a car stay within a few metres of it
-	const bool followed = !cars.empty() && car_sound_data[cars[0]]->cameraDistance < 9.0f;
+	if (followedCar < 0) {
+		followed = !cars.empty() && car_sound_data[cars[0]]->cameraDistance < 9.0f;
+	}
 	synth->update(cars, inputs, followed);
 }
 
@@ -675,7 +684,7 @@ void OpenalSoundInterface::setMaxSoundCar(CarSoundData** car_sound_data, QueueSo
 	car_sound_data[id]->getCarSpeed(u);
 #endif
 	snd->setSource (p, u);
-	snd->setVolume (schar->a);
+	snd->setVolume (car_sound_data[id]->throughBody() * schar->a);
 #ifdef USE_OPENAL_DOPPLER
 	snd->setPitch (schar->f);
 #else

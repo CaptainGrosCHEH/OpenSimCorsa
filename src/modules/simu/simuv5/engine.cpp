@@ -16,7 +16,11 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <string>
+
 #include "sim.h"
+
+static void SimEngineBackfireConfig(tCar *car);
 
 float enginePressure;
 double engineCoefficient;
@@ -51,6 +55,7 @@ SimEngineConfig(tCar *car)
     car->engine.brakeCoeff  = GfParmGetNum(hdle, SECT_ENGINE, PRM_ENGBRKCOEFF, (char*)NULL, 0.03f);
     car->engine.brakeLinCoeff= GfParmGetNum(hdle, SECT_ENGINE, PRM_ENGBRKLINCOEFF, (char*)NULL, 0.03f);
     car->engine.exhaust_pressure = 0.0f;
+    SimEngineBackfireConfig(car);
     car->engine.exhaust_refract = 0.1f;
     car->engine.Tq_response = 0.0f;
     car->engine.I_joint = car->engine.I;
@@ -295,45 +300,134 @@ SimEngineUpdateTq(tCar *car)
  *	axle rpm for wheel update
  *	0 if no wheel update
  */
+// What the exhaust does, by default and in the son.xml of the car, section Afterfire
+enum { POP_STREET, POP_SPORT, POP_RACE };
+
+static void
+SimEngineBackfireConfig(tCar *car)
+{
+    const std::string file = std::string("cars/models/") + car->carElt->_carName + "/son.xml";
+    std::string kind = "sport";
+
+    if (GfFileExists((GfLocalDir() + file).c_str()) || GfFileExists((GfDataDir() + file).c_str()))
+        if (void *h = GfParmReadFileBoth(file, GFPARM_RMODE_STD))
+        {
+            kind = GfParmGetStr(h, "Afterfire", "kind", "sport");
+            GfParmReleaseHandle(h);
+        }
+
+    car->popKind = kind == "street" ? POP_STREET : kind == "race" ? POP_RACE : POP_SPORT;
+    car->popLeft = car->popGear = 0;
+    car->popWait = car->popAge = car->popRads = car->inLimiter = car->fullLoad = car->liftLoad = 0.0f;
+    car->sinceShift = 1.0f;
+    car->carElt->priv.exhaustTemp = 250.0f;
+}
+
+static void
+pop(tCar *car, tdble power)
+{
+    tPrivCar *priv = &(car->carElt->priv);
+
+    priv->backfirePower = MIN(1.0f, power);
+    // A flame needs a big one, that burns up to the end of a very hot pipe
+    priv->backfireFlame = power > 0.5f && priv->exhaustTemp > (car->popKind == POP_RACE ? 640.0f : 720.0f);
+    priv->backfires++;
+}
+
+// Pops need unburnt fuel, air and a very hot exhaust, all at once. Hence nothing after
+// a gentle drive, a short press on the throttle or a small lift: only when an engine that
+// worked hard is cut at high speed, when the ignition is cut for a gear change, or by the
+// limiter, which lets the fuel through.
 static void
 SimEngineBackfire(tCar *car)
 {
-    // Fuel left unburnt lights up in the hot exhaust: for a moment after the throttle
-    // is released at high speed, when a gear is changed under load, at the limiter.
+    static const tdble Limiter[] = { 0.0f, 0.55f, 0.85f };
     const tEngine *engine = &(car->engine);
     const tdble speed = engine->rads / engine->revsLimiter;
     const tdble accel = car->ctrl->accelCmd;
     const int gear = car->transmission.gearbox.gear;
-    tdble power = 0.0f;
+    const int kind = car->popKind;
+    tdble &temp = car->carElt->priv.exhaustTemp;
+
+    // Heat follows the power, slowly down: the pipes keep it.
+    const tdble power = engine->Tq > 0.0f ? MIN(1.0f, engine->Tq * engine->rads / MAX(1000.0f, car->carElt->_engineMaxPw)) : 0.0f;
+    const tdble target = 250.0f + 620.0f * sqrt(power);
+
+    temp += (target - temp) * SimDeltaTime / (target > temp ? 1.6f : 4.5f);
+    const tdble hot = MAX(0.0f, MIN(1.0f, (temp - 560.0f) / 220.0f));
 
     car->popWait -= SimDeltaTime;
-    car->popTime -= SimDeltaTime;
+    car->sinceShift += SimDeltaTime;
+    car->popRads = MAX(engine->rads, car->popRads - 0.3f * engine->revsLimiter * SimDeltaTime);
 
-    if (car->popAccel > 0.5f && accel < 0.12f && speed > 0.55f)
-        car->popTime = 0.35f + 0.9f * (speed - 0.55f) * 2.0f;
-    if (gear != car->popGear)
+    // A gear change under load
+    if (gear > 0 && gear != car->popGear)
     {
-        if (gear > car->popGear && gear > 1 && speed > 0.60f && car->popWait <= 0.0f)
-            power = 0.6f + 0.4f * urandom();
+        const tdble before = car->popRads / engine->revsLimiter;
+
+        if (car->popGear > 0 && gear > car->popGear && car->fullLoad > 0.6f && before > 0.88f && hot > 0.3f
+            && urandom() < (kind == POP_RACE ? 0.95f : kind == POP_SPORT ? 0.55f : 0.0f))
+            pop(car, (kind == POP_RACE ? 0.70f : 0.40f) + 0.30f * urandom() * hot);
+        else if (car->popGear > 0 && gear < car->popGear && hot > 0.75f && speed > 0.75f
+                 && urandom() < (kind == POP_RACE ? 0.45f : kind == POP_SPORT ? 0.20f : 0.0f))
+            pop(car, 0.30f + 0.30f * urandom());
         car->popGear = gear;
-    }
-    // Slow memory: a gear change cuts the throttle for a short while only.
-    car->popAccel += (accel - car->popAccel) * MIN(1.0f, SimDeltaTime / 0.08f);
-
-    if (power == 0.0f && car->popWait <= 0.0f)
-    {
-        if (car->popTime > 0.0f && accel < 0.12f && speed > 0.40f && urandom() < 14.0f * SimDeltaTime)
-            power = 0.25f + 0.55f * urandom() * MIN(1.0f, speed);
-        else if (accel > 0.5f && speed > 0.995f && urandom() < 10.0f * SimDeltaTime)
-            power = 0.35f + 0.4f * urandom();
+        car->sinceShift = 0.0f;
+        car->popLeft = 0;
     }
 
-    if (power > 0.0f)
+    // The throttle is released. An automatic clutch also does it for a moment at each
+    // gear change: wait to know.
+    if (accel > 0.12f)
     {
-        car->popWait = 0.05f + 0.06f * urandom();
-        car->carElt->priv.backfirePower = power;
-        car->carElt->priv.backfires++;
+        car->popAge = 0.0f;
+        car->popLeft = 0;
+        car->liftLoad = car->fullLoad;
     }
+    else
+    {
+        car->popAge += SimDeltaTime;
+        if (car->popAge >= 0.12f && car->popAge < 0.60f && car->sinceShift > 0.40f && gear > 0
+            && car->liftLoad > 0.55f && speed > 0.70f)
+        {
+            const tdble most = kind == POP_RACE ? 5.0f : kind == POP_SPORT ? 3.2f : 0.7f;
+
+            car->popLeft = (int)(most * hot * car->liftLoad * (0.6f + 0.4f * urandom()) + 0.5f * urandom());
+            car->popWait = 0.02f + 0.06f * urandom();
+            car->liftLoad = 0.0f; // once
+        }
+    }
+
+    if (car->popLeft > 0 && car->popWait <= 0.0f)
+    {
+        // Weaker and further apart: the fuel left runs out
+        const tdble fade = MAX(0.35f, 1.0f - car->popAge);
+
+        if (speed < 0.45f || car->popAge > 1.0f)
+            car->popLeft = 0;
+        else
+        {
+            pop(car, ((kind == POP_RACE ? 0.40f : 0.18f) + (kind == POP_RACE ? 0.50f : 0.38f) * urandom()) * fade);
+            car->popLeft--;
+            car->popWait = 0.07f + 0.16f * urandom() + 0.10f * car->popAge;
+        }
+    }
+
+    // Held on the limiter
+    car->inLimiter = speed > 0.99f && accel > 0.5f ? car->inLimiter + SimDeltaTime
+        : MAX(0.0f, car->inLimiter - 2.0f * SimDeltaTime);
+    car->inLimiter = MIN(0.6f, car->inLimiter);
+    if (car->inLimiter > 0.25f && car->popWait <= 0.0f && hot > 0.3f && Limiter[kind] > 0.0f)
+    {
+        pop(car, Limiter[kind] * (0.75f + 0.35f * urandom()));
+        car->popWait = 0.11f + 0.12f * urandom();
+    }
+
+    // Fuel wets the ports after a while at full throttle only
+    if (accel > 0.85f && speed > 0.45f)
+        car->fullLoad = MIN(1.0f, car->fullLoad + SimDeltaTime / 1.3f);
+    else if (car->sinceShift > 0.40f || car->popAge > 0.25f)
+        car->fullLoad = MAX(0.0f, car->fullLoad - SimDeltaTime / 0.5f);
 }
 
 tdble

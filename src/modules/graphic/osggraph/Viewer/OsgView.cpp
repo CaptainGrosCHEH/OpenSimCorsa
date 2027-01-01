@@ -221,6 +221,7 @@ Camera* SDView::getCamera()
     // See the lists in SDCameras: driver (2), bonnet, bumper ; GoPro
     camera->place = list == 0 && number < 2 ? Camera::InCabin :
         (list == 0 && number < 4) || list == 6 ? Camera::OnBody : Camera::Away;
+    camera->car = curCar ? curCar->index : -1;
 
     return camera;
 }

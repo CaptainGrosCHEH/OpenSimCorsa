@@ -54,6 +54,9 @@
 #define HM_ATT_TELEMETRY_CMD	"telemetry cmd"
 #define HM_ATT_TELEMETRY_MIN	"telemetry min"
 #define HM_ATT_TELEMETRY_MAX	"telemetry max"
+#define HM_ATT_CAMERA_CMD	"camera cmd"
+#define HM_ATT_CAMERA_MIN	"camera min"
+#define HM_ATT_CAMERA_MAX	"camera max"
 #define HM_ATT_LIGHT1_CMD	"Light1 cmd"
 #define HM_ATT_LIGHT1_MIN	"Light1 min"
 #define HM_ATT_LIGHT1_MAX	"Light1 max"
@@ -219,6 +222,7 @@ typedef enum {
 #define CMD_DASHB_DEC 27
 #define CMD_LOOKBACK 28
 #define CMD_TELEMETRY 29	/* only set in the launcher, not part of the list of the in-game menu below */
+#define CMD_CAMERA 30	/* the same */
 
 #define CMD_END_OF_LIST 28	/* Change this to same value as last item */
 

@@ -154,7 +154,6 @@ void pageControls()
         { "Niveau du pilote", "La physique est la même à tous les niveaux.\nLe niveau change les dégâts subis et la sévérité des règles.",
           DRV, ROB_ATTR_LEVEL, 0, skills, 0, 0, 1 },
         { "Arrêts au stand prévus", "Sert à calculer l'essence au départ.", PREF, HM_ATT_NBPITS, 0, 0, 0, 10, 0, "%d" },
-        { "Point mort en séquentielle", 0, PREF, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, 0, YesNo, 0, 0, 1 },
         { "Levier en H relâché = point mort", 0, PREF, HM_ATT_REL_BUT_NEUTRAL, 0, YesNo, 0, 0, 1 }
     };
     static const Option steer[] =
@@ -179,6 +178,10 @@ void pageControls()
         { "Bosses et vibreurs", 0, FFA, "bumps", "", 0, 0, 200, 100, "%d %%" },
         { "Frottement des pneus", 0, FFA, "detail", "", 0, 0, 200, 60, "%d %%" },
         { "Blocage et ABS", 0, FFA, "lockup", "", 0, 0, 200, 100, "%d %%" },
+        { "Finesse des détails", "Les petites variations des pneus et du sol, roue par roue.\nPlus haut : plus de grain. 0 : volant plus lisse.",
+          FFA, "fine", "", 0, 0, 200, 100, "%d %%" },
+        { "À-coup en montant un rapport", 0, FFA, "shiftUp", "", 0, 0, 200, 100, "%d %%" },
+        { "À-coup en rétrogradant", 0, FFA, "shiftDown", "", 0, 0, 200, 100, "%d %%" },
         { "Moteur", 0, FFA, "engine", "", 0, 0, 200, 20, "%d %%" },
         { "Direction lourde à l'arrêt", 0, FFA, "parking", "", 0, 0, 200, 50, "%d %%" }
     };

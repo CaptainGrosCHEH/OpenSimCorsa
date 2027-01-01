@@ -201,7 +201,7 @@ static void openFile(const tCarElt *car)
     for (int k = 0; k < 4; k++)
         fprintf(file, ",%s_susp_mm,%s_charge_kg,%s_gliss,%s_angle_deg,%s_adherence,%s_pneu_c,%s_frein_c,%s_usure,%s_frein_nm,%s_sol",
                 Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k]);
-    fprintf(file, "\n");
+    fprintf(file, ",echappement_c,petarades,force_petarade,flamme\n");
 }
 
 static void writeLine(const tSituation *s, const tCarElt *car)
@@ -222,7 +222,7 @@ static void writeLine(const tSituation *s, const tCarElt *car)
         fprintf(file, ",%.1f,%.0f,%.1f,%.2f,%.2f,%.1f,%.0f,%.2f,%.0f,%s", d.travel, d.load, d.slip, d.angle,
                 d.grip, d.tyre, d.brake, d.wear, car->priv.wheel[Order[k]].brakeTq, d.ground);
     }
-    fprintf(file, "\n");
+    fprintf(file, ",%.0f,%d,%.2f,%d\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame);
 }
 
 /* ---- State ---- */

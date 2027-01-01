@@ -35,7 +35,8 @@ struct FfbInput
     float texture;     // size of the asperities of the ground, 1 for gravel
     float grain;       // m, distance between them
     float abs;         // [0, 1], activity of the ABS
-    float kick;        // [0, 1], gear change just now
+    float shiftUp;     // [0, 1], gear changed up just now
+    float shiftDown;   // [0, 1], gear changed down just now
     float impact;      // [-1, 1], collision just now
 };
 
@@ -52,7 +53,10 @@ struct FfbSettings
     float bumps;        // kerbs and bumps hitting one wheel
     float lockup;       // vibration when front wheels lock
     float engine;       // engine vibration
-    float road;         // texture of the ground, gear changes and shocks
+    float road;         // texture of the ground and shocks
+    float fine;         // small variations of the tyres and of the ground
+    float shiftUp;      // jolt when changing up
+    float shiftDown;    // jolt when changing down
     float damping;      // resistance to steering speed
     float parking;      // tyre scrub when (almost) stopped
     float stop;         // strength of the end stops of the steering
@@ -76,14 +80,18 @@ private:
     bool first;
     float age;          // s since reset, for the fade-in
     float torqueSlow;
+    float torqueBase;
     float loadSlow;
     float prevSteer;
     float rate1, rate2; // filtered steering speed
     float prevBeyond, beyondRate;
     float lockPhase, enginePhase, scrubPhase, absPhase;
     double travelled;   // m
-    float kickLeft, impactLeft;
-    float jitter;
+    float impactLeft;
+    float upAge, downAge;   // s since the gear change
+    float upSize, downSize;
+    float loadFast[2], torqueFast;
+    float jitter, grit[2];
     unsigned seed;
 
     float random();

@@ -160,6 +160,11 @@
 		</section>
 	</section>
 
+	<!-- Petarades et flammes : street (catalyseurs, presque rien), sport ou race. -->
+	<section name="Afterfire">
+		<attstr name="kind" in="street,sport,race" val="sport"/>
+	</section>
+
 	<!-- Fichiers .wav de cette voiture, dans son dossier. Sans eux, les sons communs du jeu.
 	<section name="Samples">
 		<attstr name="backfire" val="petarade.wav"/>

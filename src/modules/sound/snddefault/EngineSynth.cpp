@@ -60,7 +60,7 @@ static const float FadeTime = 0.12f; // s, when a voice changes
 
 SynthInput::SynthInput() :
     rpm(0.0f), gas(0.0f), speed(0.0f), pitch(1.0f), gain(0.0f), on(false),
-    limiter(false), gearChanges(0), upShifts(0), place(Outside)
+    limiter(false), gearChanges(0), upShifts(0), place(Outside), muffled(false)
 {
     pos[0] = pos[1] = pos[2] = 0.0f;
 }
@@ -81,15 +81,29 @@ struct Voice
     int cut;          // buffers left without ignition, during a quick gear change
     bool stereo;
     double wind[4];
+    double body[4];   // low pass of the cabin, for the other cars
+    double muffle;    // [0, 1]
     double windGain;
     double boost;     // extra level of an engine that coasts
+    double crackle;   // of the engine, as its file says
     uint32_t seed;
+    Uint32 heard;     // last time it was playing
 
     Voice() : source(0), car(-1), fade(0.0f), gearChanges(0), upShifts(0), cut(0), stereo(false),
-        windGain(0.0), boost(0.0), seed(12345)
+        muffle(0.0), windGain(0.0), boost(0.0), crackle(0.0), seed(12345), heard(0)
     {
         std::fill(wind, wind + 4, 0.0);
+        std::fill(body, body + 4, 0.0);
         std::fill(buffers, buffers + NbBuffers, 0);
+    }
+
+    // Take back all the buffers, queued or lost
+    void recover()
+    {
+        alSourceStop(source);
+        alSourcei(source, AL_BUFFER, 0);
+        available.assign(buffers, buffers + NbBuffers);
+        fade = 0.0f;
     }
 
     float noise()
@@ -417,13 +431,18 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
                 return false;
 
             if (v.car != w.car || !v.engine)
+            {
                 v.engine.reset(new fo::Engine(*it->second));
+                v.crackle = v.engine->spec.crackle;
+            }
             v.studio.reset(new fo::Studio);
             v.car = w.car;
             v.stereo = w.stereo;
             v.gearChanges = w.in.gearChanges;
             v.upShifts = w.in.upShifts;
             v.cut = 0;
+            v.muffle = w.in.muffled ? 1.0 : 0.0;
+            std::fill(v.body, v.body + 4, 0.0);
         }
     }
 
@@ -450,6 +469,10 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
 
         const bool cut = v.cut > 0;
 
+        // The physics of the exhaust says when it pops: the library had its own idea of it,
+        // and both were heard. It only makes the crack of a quick gear change.
+        v.engine->spec.crackle = cut ? v.crackle : 0.0;
+
         if (cut)
             v.cut--;
         v.engine->hold(w.in.rpm, cut ? 1.0 : std::max(w.in.gas, idle), cut || w.in.limiter, w.in.on, 0.03);
@@ -475,6 +498,21 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
     int16_t pcm[2 * Frames];
 
     v.studio->render(*v.engine, out, Frames, from, v.fade);
+
+    // Glass and bodywork stop the high notes of the other cars, and most of their level.
+    const double muffled = !v.stereo && (v.car == w.car ? w.in.muffled : v.muffle > 0.5) ? 1.0 : 0.0;
+
+    if (muffled > 0.0 || v.muffle > 0.001)
+        for (int i = 0; i < Frames; i++)
+        {
+            v.muffle += (muffled - v.muffle) * 0.0005;
+            for (int c = 0; c < 2; c++)
+            {
+                v.body[c] += 0.085 * (out[2 * i + c] - v.body[c]); // about 600 Hz, twice
+                v.body[c + 2] += 0.085 * (v.body[c] - v.body[c + 2]);
+                out[2 * i + c] += (float)(v.muffle * (0.55 * v.body[c + 2] - out[2 * i + c]));
+            }
+        }
 
     if (v.stereo)
     {
@@ -530,6 +568,8 @@ int SDLCALL EngineSynth::Private::run(void *data)
 
     // For the log: load of this thread, and times when a voice ran out of sound
     Uint32 reported = SDL_GetTicks();
+    for (int i = 0; i < NbVoices; i++)
+        p.voices[i].heard = reported;
     Uint64 busy = 0;
     int gaps = 0, reports = 0;
 
@@ -572,16 +612,26 @@ int SDLCALL EngineSynth::Private::run(void *data)
             if (state == AL_STOPPED)
                 alSourceRewind(v.source);
 
-            // Formats cannot be mixed in a queue: let it run dry first
+            // Formats cannot be mixed in a queue: let it run dry first. A source that does
+            // not play never gives its buffers back: the engine then waited for them for
+            // ever, silent, when the camera changed at the wrong moment.
             if (v.fade <= 0.0f && v.stereo != wanted[i].stereo
                 && (int)v.available.size() < NbBuffers)
-                continue;
+            {
+                alGetSourcei(v.source, AL_SOURCE_STATE, &state);
+                if (state == AL_PLAYING)
+                    continue;
+                v.recover();
+            }
 
             // A few at a time, so that no voice waits for the others
             for (int k = 0; k < 2 && !v.available.empty(); k++)
             {
                 const ALuint buffer = v.available.back();
 
+                // The other format waits for its turn, see above
+                if (k > 0 && v.fade <= 0.0f && v.stereo != wanted[i].stereo)
+                    break;
                 if (!p.fill(v, wanted[i], silent, buffer))
                     break;
 
@@ -598,6 +648,18 @@ int SDLCALL EngineSynth::Private::run(void *data)
                 if (v.fade > 0.5f)
                     gaps++;
                 alSourcePlay(v.source);
+            }
+
+            // Whatever the reason, an engine that should be heard never stays silent: buffers
+            // refused by the sound card were lost one by one.
+            alGetSourcei(v.source, AL_SOURCE_STATE, &state);
+            if (state == AL_PLAYING || silent || wanted[i].car < 0)
+                v.heard = SDL_GetTicks();
+            else if (SDL_GetTicks() - v.heard > 300)
+            {
+                GfLogInfo("Engine sounds: voice %d of car %d started again\n", i + 1, wanted[i].car);
+                v.recover();
+                v.heard = SDL_GetTicks();
             }
 
             alGetError();

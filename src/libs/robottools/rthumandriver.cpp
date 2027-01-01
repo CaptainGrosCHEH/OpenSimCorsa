@@ -241,6 +241,7 @@ static const tControlCmd CmdControlRef[] = {
     {HM_ATT_DASHB_DEC  ,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_DASHB_DEC_MIN,  0.0, 0.0, HM_ATT_DASHB_DEC_MAX,  0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_CAM_LOOKBACK,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAM_LOOKBACK_MIN, 0.0, 0.0, HM_ATT_CAM_LOOKBACK_MAX, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_TELEMETRY_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_TELEMETRY_MIN, 0.0, 0.0, HM_ATT_TELEMETRY_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_CAMERA_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAMERA_MIN, 0.0, 0.0, HM_ATT_CAMERA_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
 };
 
 static const int NbCmdControl = sizeof(CmdControlRef) / sizeof(CmdControlRef[0]);
@@ -1240,6 +1241,13 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         GfuiRequest(GFUI_REQ_TELEMETRY);
     }
 
+    if ((cmd[CMD_CAMERA].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_CAMERA].val])
+            || (cmd[CMD_CAMERA].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_CAMERA].val)].edgeUp)
+            || (cmd[CMD_CAMERA].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_CAMERA].deadZone == 1))
+    {
+        GfuiRequest(GFUI_REQ_CAMERA);
+    }
+
     if ((cmd[CMD_LIGHT1].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_LIGHT1].val])
             || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->edgeup[cmd[CMD_LIGHT1].val])
             || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_LIGHT1].val)].edgeUp)
@@ -1969,8 +1977,9 @@ static void common_brake(const int idx, tCarElt* car, tSituation *s)
 // then reverse, once the car has nearly stopped.
 static int downFromFirst(const tCarElt *car, bool neutral)
 {
+    // While driving, one pull too many must not leave the car without drive.
     if (car->_gear == 1 && neutral)
-        return 0;
+        return fabs(car->_speed_x) < 6.0f ? 0 : 1;
     if (car->_gear >= 0 && fabs(car->_speed_x) < 3.0f)
     {
         GfuiNotice("Marche arri\xC3\xA8re");
@@ -2692,7 +2701,8 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
 
     prm = GfParmGetStr(PrefHdle, defaultSettings, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, Yn[HCtx[idx]->seqShftAllowNeutral].c_str());
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_SEQSHFT_ALLOW_NEUTRAL, prm);
-    HCtx[idx]->seqShftAllowNeutral = (prm == Yn[0]);
+    // R - N - 1, always. The setting of the former versions was off for everybody.
+    HCtx[idx]->seqShftAllowNeutral = true;
 
     prm = GfParmGetStr(PrefHdle, defaultSettings, HM_ATT_SEQSHFT_ALLOW_REVERSE, Yn[HCtx[idx]->seqShftAllowReverse].c_str());
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_SEQSHFT_ALLOW_REVERSE, prm);

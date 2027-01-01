@@ -517,7 +517,8 @@ TGFCLIENT_API void GfuiText(const char *text, const float *color, float x, float
 #define GFUI_REQ_TELEMETRY 0
 #define GFUI_REQ_ABS 1
 #define GFUI_REQ_TCS 2
-#define GFUI_REQ_NB 3
+#define GFUI_REQ_CAMERA 3
+#define GFUI_REQ_NB 4
 TGFCLIENT_API void GfuiRequest(int what);
 TGFCLIENT_API bool GfuiRequested(int what); // true once after each request
 

@@ -208,7 +208,13 @@ void SimSurfaceInit(tTrack *track)
             }
             while (seg != track->seg);
             if (surf->kind == TR_KIND_GRAVEL)
-                surf->kFrictionDry = MAX(surf->kFrictionDry, 0.60f);
+            {
+                surf->kFrictionDry = MAX(surf->kFrictionDry, 0.64f);
+                // Stones give way under the wheels. Bumps of 5 cm every 80 cm, as some
+                // tracks have, made the car hop at walking pace.
+                surf->kRoughness = MIN(surf->kRoughness, 0.010f);
+                surf->kRoughWaveLen = MAX(surf->kRoughWaveLen, 2.5f);
+            }
         }
         // Most tracks say 0.001, ten times less than a tyre really loses
         if (surf->kind == TR_KIND_ASPHALT || surf->kind == TR_KIND_KERB)

@@ -937,7 +937,11 @@ void SimWheelUpdateForce(tCar *car, int index)
     // Wheels plough through a gravel trap: the faster, the more stones they push away.
     // Slowly, the car can still get out by itself.
     if (wheel->trkPos.seg->surface->kind == TR_KIND_GRAVEL)
-        wheel->rollRes = wheel->forces.z * (0.11f + 0.30f * MIN(1.0f, v / 14.0f));
+    {
+        const tdble deep = MIN(1.0f, v / 14.0f);
+
+        wheel->rollRes = wheel->forces.z * (0.07f + 0.34f * deep * sqrt(deep));
+    }
     car->carElt->priv.wheel[index].rollRes = wheel->rollRes;
 
     if (s > 0.000001f)
@@ -1205,6 +1209,7 @@ void SimWheelUpdateTire(tCar *car, int index)
     carElt->_tyreT_out(index) = wheel->Ttire + lean;
     carElt->_tyreT_opt(index) = wheel->Topt;
     carElt->_tyreTreadDepth(index) = 1.0f - wheel->currentWear;
+    carElt->priv.wheel[index].currentWear = wheel->currentWear;
     carElt->_tyreCurrentPressure(index) = wheel->currentPressure;
     carElt->_tyreCompound(index) = wheel->tireSet;
 }

@@ -80,6 +80,8 @@ int main(int argc, char **argv)
                    "\t\t\t\t<attnum name=\"gain\" val=\"%.6g\"/>\n\t\t\t</section>\n",
                    i + 1, s.exhaust[i].len, s.exhaust[i].dia, s.exhaust[i].lossHz, s.exhaust[i].gain);
         printf("\t\t</section>\n\t</section>\n\n"
+               "\t<!-- Petarades et flammes : street (catalyseurs, presque rien), sport ou race. -->\n"
+               "\t<section name=\"Afterfire\">\n\t\t<attstr name=\"kind\" in=\"street,sport,race\" val=\"sport\"/>\n\t</section>\n\n"
                "\t<!-- Fichiers .wav de cette voiture, dans son dossier. Sans eux, les sons communs du jeu.\n"
                "\t<section name=\"Samples\">\n\t\t<attstr name=\"backfire\" val=\"petarade.wav\"/>\n"
                "\t\t<attnum name=\"backfire volume\" val=\"1.0\"/>\n\t\t<attstr name=\"gear change\" val=\"rapport.wav\"/>\n"

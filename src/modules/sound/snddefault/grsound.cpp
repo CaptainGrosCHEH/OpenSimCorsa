@@ -251,7 +251,7 @@ grRefreshSound(tSituation *s, Camera* camera)
 
 		for (i = 0; i < s->_ncars; i++) {
 			tCarElt	*car = s->cars[i];
-			car_sound_data[car->index]->setListenerPosition(*p_camera, camera->place);
+			car_sound_data[car->index]->setListenerPosition(*p_camera, camera->place, camera->car);
 			car_sound_data[car->index]->update(car);
 		}
 

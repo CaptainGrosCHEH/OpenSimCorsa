@@ -29,8 +29,9 @@ struct Camera
 
     // Where it is, for the sound: inside a car, fixed on its body, or anywhere else.
     enum Place { Unknown, InCabin, OnBody, Away } place;
+    int car; // index of the car it follows, -1: not known
 
-    Camera() : Posv(0), Speedv(0), Centerv(0), Upv(0), place(Unknown) {}
+    Camera() : Posv(0), Speedv(0), Centerv(0), Upv(0), place(Unknown), car(-1) {}
 };
 
 

@@ -54,11 +54,21 @@ PREMIER ESSAI AVEC UN VOLANT
    - Trop faible ou trop fort : change la force generale.
 Monte ensuite la force progressivement.
 
+CE QUE TU SENS DANS LE VOLANT
+Launcher, page PILOTAGE, "Ce que tu sens dans le volant" :
+- "Finesse des details" : le grain de la route et des pneus, surtout en appui.
+  Monte pour en sentir plus, baisse si le volant gresille.
+- "A-coup en montant un rapport" et "A-coup en retrogradant" : un coup sec en
+  montant, plus doux et plus long en descendant. 0 : rien.
+
 PAS DE RETOUR DE FORCE ?
 Echap, "Ajuster retour haptique", "Tester le volant" : le volant doit bouger, et
 une ligne jaune donne le resultat ou l'erreur renvoyee par Windows.
 
 VUES
+E : vue suivante (pilote, capot, pare-chocs, derriere, derriere plus loin).
+Pour un bouton du volant ou une autre touche : launcher, page PILOTAGE, "Autres
+boutons", "Changer de vue".
 F2 : pilote. V : capot, et retour a la vue pilote.
 W : affiche ou cache le volant dans le cockpit.
 
@@ -66,8 +76,9 @@ AIDES ET BOITE
 A : ABS en marche / coupe.   T : antipatinage (TCS) en marche / coupe.
 Un message confirme a l'ecran. Un bouton du volant peut aussi etre choisi dans le
 launcher, page Pilotage, "Autres boutons".
-Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) depuis
-la 1re. Palette de droite pour repartir en 1re.
+Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
+1re, point mort (N), marche arriere (R). Palette de droite dans l'autre sens.
+En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.
 En boite automatique, les palettes prennent la main quelques secondes.
 
 TELEMETRIE
@@ -87,6 +98,7 @@ terre, neige. Le jeu propose d'abord ceux qui conviennent le mieux. Les pneus
 froids, trop chauds ou uses adherent moins, les freins chauffent.
 
 SONS
+En vue pilote, le bruit des autres voitures est etouffe par l'habitacle.
 Ctrl + fleche haut / bas : volume des voitures en course. Une fois a 100 %, le
 volume du jeu dans le melangeur de Windows est remonte a son tour.
 Le moteur est simule en direct (projet firing-order, licence MIT). Si le son
@@ -95,8 +107,10 @@ craque sur un PC lent, mets "simulated engines" a "no" dans config\sound.xml.
 EFFETS
 Traces de pneus au sol quand une roue bloque, patine ou glisse ; fumee selon le
 glissement ; poussiere, cailloux et ornieres dans le gravier ; etincelles contre
-un mur ; flammes et petarades a l'echappement quand tu leves le pied a haut
-regime ou passes un rapport.
+un mur. Petarades : comme en vrai, il faut un echappement tres chaud et de
+l'essence non brulee. Donc apres un vrai plein gaz a haut regime, quand tu leves
+le pied d'un coup, passes un rapport ou restes au limiteur. La GT2 en fait plus
+que la Cavallo 360. Les flammes ne sortent que sur les plus fortes.
 
 COCKPIT
 Cavallo 360 et GT2 : aiguilles d'eau, d'huile et d'essence, rapport engage, et
