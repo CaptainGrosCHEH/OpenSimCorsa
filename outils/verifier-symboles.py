@@ -4,7 +4,7 @@ import subprocess,re,pathlib,sys
 r=pathlib.Path(sys.argv[1]); fs=[f for f in r.rglob('*') if f.suffix in('.dll','.exe')]
 ex={};im={}
 for f in fs:
-    d=subprocess.run(['i686-w64-mingw32-objdump','-p',str(f)],capture_output=True,text=True,errors='replace').stdout
+    d=subprocess.run(['x86_64-w64-mingw32-objdump','-p',str(f)],capture_output=True,text=True,errors='replace').stdout
     k=d.find('[Ordinal/Name Pointer] Table'); ex[f.name.lower()]=set(re.findall(r'^\t\[\s*\d+\].*?(\S+)$',d[k:],re.M)) if k>=0 else set()
     im[f.name]=[(b.split('\n',1)[0].strip().lower(),re.findall(r'^\t[0-9a-f]+\s+\d+\s+(\S+)$',b,re.M)) for b in d.split('DLL Name:')[1:]]
 n=bad=0
