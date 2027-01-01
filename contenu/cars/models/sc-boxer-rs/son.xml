@@ -147,7 +147,7 @@
 			</section>
 			<section name="3">
 				<attnum name="len" val="0.39"/>
-				<attnum name="dia" val="0.0631"/>
+				<attnum name="dia" val="0.07"/>
 				<attnum name="lossHz" val="11000"/>
 				<attnum name="gain" val="0.98"/>
 			</section>
@@ -161,13 +161,25 @@
 		<attstr name="gear change" val="rapport.wav"/>
 		<attnum name="gear change volume" val="1.0"/>
 	</section> -->
-	<!-- Silencieux sport, avec des clapets ouverts a haut regime, pied enfonce. Mode d'emploi : habillage/COCKPIT.md -->
+	<!-- Silencieux et clapets, d'apres la Porsche 911 GT3 RS (992), bouton d'echappement enfonce.
+	     Forme : un seul gros silencieux. Clapets fermes, les gaz passent par un tube de 1,75 pouce et six chambres perforees ;
+	     ouverts, entree de 2,5 pouces, sortie de 2,75 (soulpp.com, « 992 GT3 Factory Exhaust System Explained », 2021).
+	     C'est donc "street", le plus feutre des choix, avec des clapets qui contournent tout.
+	     Clapets : ils commencent a s'ouvrir vers 4000 tr/min, pied enfonce, et sont ouverts en grand vers 5000 (meme source).
+	     Le jeu n'a qu'un seuil : 4500, le milieu. Accelerateur : 80 %, estimation : la source dit « pied enfonce », et
+	     le vendeur ASR donne, bouton au repos, 4000 tr/min ou 80 % d'accelerateur.
+	     Niveau officiel : 97 dB(A) a l'arret a 3658 tr/min, 72 dB(A) au passage (porsche.com). -->
 	<section name="Muffler">
-		<attstr name="kind" in="street,sport,race,none" val="sport"/>
+		<attstr name="kind" in="street,sport,race,none" val="street"/>
 		<attstr name="valves" in="yes,no" val="yes"/>
-		<attnum name="valves open" unit="rpm" val="4000"/>
-		<attnum name="valves throttle" unit="%" val="60"/>
+		<attnum name="valves open" unit="rpm" val="4500"/>
+		<attnum name="valves throttle" unit="%" val="80"/>
 		<attstr name="engine place" in="front,middle,rear" val="rear"/>
+	</section>
+
+	<!-- Catalyseurs et filtre a particules d'origine (fiche technique Porsche, 08/2022) : presque pas de petarades -->
+	<section name="Afterfire">
+		<attstr name="kind" in="street,sport,race" val="street"/>
 	</section>
 
 </params>

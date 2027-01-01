@@ -165,7 +165,8 @@
 		<attstr name="kind" in="street,sport,race" val="race"/>
 	</section>
 
-	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md). -->
+	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md). Sans clapets, comme la Ferrari 360 Challenge de course
+	     (speedhunters.com, « Project 360 », la 360 de route en a). Le type « race » reste une estimation. -->
 	<section name="Muffler">
 		<attstr name="kind" in="street,sport,race,none" val="race"/>
 		<attstr name="valves" in="yes,no" val="no"/>
