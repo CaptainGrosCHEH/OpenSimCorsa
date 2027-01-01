@@ -13,6 +13,11 @@ FOREACH(_FILE ${_FILES})
 	STRING(REPLACE " Apunteu-vos-hi!" "" _TEXT "${_TEXT}")
 	STRING(REPLACE " Присоединяйтесь к нам!" "" _TEXT "${_TEXT}")
 
+	# No replays any more
+	FOREACH(_LABEL "Replay Quality:" "Calidad de la repetición:" "Qualitat de la repetició:" "Качество повтора:")
+		STRING(REPLACE "val=\"${_LABEL}\"" "val=\"\"" _TEXT "${_TEXT}")
+	ENDFOREACH()
+
 	SET(_LAST "")
 	WHILE(NOT _LAST STREQUAL _TEXT)
 		SET(_LAST "${_TEXT}")
