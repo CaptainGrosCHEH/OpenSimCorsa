@@ -194,3 +194,8 @@ Volume d'ensemble : 0,3 dB de différence au plus. En jeu : pas écouté, à vou
 - `contenu` (e2d286eb) est fusionné dans `launcher`, et `travaux/voiture-boxer-rs.md` est remplacé par votre liste.
 - Nettoyage du code : rien ne change pour les voitures ni les circuits, `trackgen` donne les mêmes fichiers sur Jarama. Le robot `urbanski` et `nfs2ac` / `nfsperf` / `menuview` / `translate` ne sont plus livrés.
 - Le banc d'essai est noté dans `CLAUDE.md`.
+
+## 2027-01-01, 23 h : le jeu Windows passe en 64 bits (branche `64bits`, en attente de l'accord de Sebastien)
+
+- La limite de 4 Go disparait. Restent celles de la carte graphique et du temps de chargement : 2048 suffit toujours pour ce qui n'est pas vu de pres.
+- Physique : memes temps que sous Linux, donc vos mesures du banc valent pour le jeu Windows.

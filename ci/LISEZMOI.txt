@@ -5,6 +5,7 @@ Sources : https://github.com/CaptainGrosCHEH/OpenSimRacing
 LANCER
 1. Dezippe tout le dossier (l'ancienne version peut rester a cote).
 2. Ouvre "Lancer OpenSimRacing.bat".
+Le jeu demande un Windows 64 bits (c'est le cas de tout Windows 11).
 Windows peut afficher un avertissement, car le programme n'est pas signe.
 Le launcher prepare la course, puis PILOTER lance le jeu. A la fin de la course,
 ou si tu abandonnes, tu reviens au launcher.
