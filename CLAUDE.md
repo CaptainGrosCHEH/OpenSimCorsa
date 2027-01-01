@@ -61,6 +61,10 @@ Règles :
   `src/modules/graphic/osggraph/Car/OsgCockpit.cpp` : instruments du cockpit.
 - `ci/LISEZMOI.txt` : notice livrée au joueur, à tenir à jour (touches, réglages).
 
+Retirés le 2027-01-01, un commit chacun : `ssggraph` (ancien moteur d'image) et ses pages de réglages, `urbanski`, `OsgCloud2`, l'ancien code des replays.
+De nouveaux replays seront faits à neuf, après le 64 bits. `nfs2ac`, `nfsperf`, `menuview` et `translate` restent dans `src/tools/` mais ne sont plus
+livrés (`-DOPTION_EXTRA_TOOLS=ON` pour les compiler). PLIB sert encore à `trackgen`, au son et aux calculs : ne pas le retirer.
+
 ## Compiler et essayer (Ubuntu 24.04)
 
 ```sh
@@ -87,10 +91,13 @@ Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` su
 - Le jeu et le dépôt s'appelaient OpenSimCorsa : les anciennes adresses redirigent vers OpenSimRacing.
 - Bac à gravier : matière `gravel`, `sand` ou `grasssnd` hors de la piste (`TR_KIND_GRAVEL`) ; elle freine beaucoup.
 - Sous Windows, ne pas nommer une variable `near` ou `far`.
+- Ne pas effacer `.travail/jeu` seul : la compilation y a pris la bibliothèque SOLID. Effacer aussi `.travail/linux`.
 - Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
   réglages dépendent de la physique : après un changement de physique ou une nouvelle voiture, faire
   `outils/course-ia.sh` et vérifier qu'ils finissent sans dégâts. Référence sur Jarama (`laps=3`) avec la
   Cavallo 360 : axiom 2 min 01,6 ; simplix 2 min 07,5.
+  `dandroid` est irrégulier d'une course à l'autre (dégâts de 30 à 1000) : le lancer plusieurs fois avant de conclure.
+- `contenu/outils/banc/` mesure une voiture en deux minutes : à lancer après un changement de physique.
 - Joueur : la touche I affiche la télémétrie et l'enregistre dans
   `Documents\OpenSimRacing.settings\telemetrie\*.csv`. Lui demander ce fichier avec une vidéo ;
   sans lui, `outils/lire-video.py` lit les chiffres à l'image. Le son de ses vidéos est enregistré bas

@@ -188,3 +188,9 @@ La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique
 | 5000 à 12000 Hz | -27 | -19 | -25 | -21 |
 
 Volume d'ensemble : 0,3 dB de différence au plus. En jeu : pas écouté, à vous de remesurer.
+
+## 2027-01-01, 22 h : fusion et liste
+
+- `contenu` (e2d286eb) est fusionné dans `launcher`, et `travaux/voiture-boxer-rs.md` est remplacé par votre liste.
+- Nettoyage du code : rien ne change pour les voitures ni les circuits, `trackgen` donne les mêmes fichiers sur Jarama. Le robot `urbanski` et `nfs2ac` / `nfsperf` / `menuview` / `translate` ne sont plus livrés.
+- Le banc d'essai est noté dans `CLAUDE.md`.
