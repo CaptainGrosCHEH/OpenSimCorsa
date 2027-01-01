@@ -152,3 +152,12 @@ La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique
 
 - Le freinage de 100 à 0 ne change pas (28,5 m au lieu de 28,3) : aujourd'hui ce sont les freins qui le limitent, pas les pneus. On peut donc baisser `mu` sans rallonger le freinage.
 - Mais baisser `mu` seul enlève autant à haute vitesse. L'écart entre lent et rapide vient de l'appui : vérifier celui de la voiture avant de toucher aux pneus. À vous de choisir.
+
+## Cavallo 360 et Jarama équipés par le moteur, à la demande de Sébastien (2027-01-01, 18 h)
+
+- **Cavallo 360** : `retro-centre`, `retro-gauche`, `retro-droit`, `pare-brise`, `Wipers`, `Dashboard`. Fabriqués par `habillage/cavallo-360/equiper.py`. `sc-cavallo-360.xml` a changé
+  sur `launcher` : reprenez-le avec `git merge origin/launcher` avant d'y toucher.
+- **Jarama** : `Track Lights`, `Track Lamps`, grille peinte, stands à 60 km/h. Fabriqué par `habillage/jarama/equiper.py`.
+- **Panneaux à cinq couleurs aux mêmes coins** : vu allumé en jaune sur Jarama. `ENSEMBLE=True` marchera à Magny-Cours.
+- Ne mettez pas comme image d'un `retro-*` une image qui a un `-nuit`, `-relief` ou `-brillance` à côté : le miroir ne s'allume plus. Une petite image à part (`retro.png`) suffit.
+- `pare-brise` : surfaces à une seule face (`SURF 0x14`), vues de dehors. À deux faces, la vitre devient sombre vue du volant.

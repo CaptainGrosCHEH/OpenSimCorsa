@@ -47,6 +47,8 @@ Règles :
   nom dans `contenu/` le remplace.
 - `habillage/` : nom, logo, icône et textes du jeu, appliqués aux données à l'installation (avant `contenu/`).
   `habillage/logo/dessiner.py` redessine tout. Les auteurs et licences d'origine restent.
+- `habillage/cavallo-360/equiper.py` et `habillage/jarama/equiper.py` : fabriquent les modeles et fichiers completes de la Cavallo 360 et de Jarama,
+  a partir des originaux. Changer le script et le relancer, jamais le resultat.
 - `habillage/COCKPIT.md` : ce qu'une voiture peut déclarer dans son dossier (instruments `cockpit.xml`, son `son.xml`, aéro active,
   roues arrière directrices). Un son ou un instrument ne se met jamais dans `src/` pour une seule voiture.
 - `src/launcher/` : launcher (Dear ImGui). `src/modules/simu/simuv5/` : physique (500 Hz).

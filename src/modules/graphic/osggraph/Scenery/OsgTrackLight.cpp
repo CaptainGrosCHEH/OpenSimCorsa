@@ -404,7 +404,9 @@ SDTrackLights::Internal::addLamps(osg::Group *group, const tTrack *track)
     board->setMode(osg::Billboard::POINT_ROT_EYE);
     for (const Lamp &l : lamps)
     {
-        osg::ref_ptr<osg::Geometry> quad = osg::createTexturedQuadGeometry(osg::Vec3(-3, 0, -3), osg::Vec3(6, 0, 0), osg::Vec3(0, 0, 6));
+        // A street lamp looks smaller than the projectors of a mast
+        const float a = 3.0f * sqrtf(std::max(0.05f, std::min(2.0f, l.candelas / 20000.0f)));
+        osg::ref_ptr<osg::Geometry> quad = osg::createTexturedQuadGeometry(osg::Vec3(-a, 0, -a), osg::Vec3(2 * a, 0, 0), osg::Vec3(0, 0, 2 * a));
         osg::ref_ptr<osg::Vec4Array> colour = new osg::Vec4Array(1);
 
         (*colour)[0] = osg::Vec4(l.colour, 1.0f);
