@@ -46,6 +46,8 @@ vec3 fog_Func(vec3 color)
 	return mix(gl_Fog.color.rgb, color, fogFactor);
 }
 
+//@propre
+
 void main()
 {
     //vec3 delta_normal = texture2D(normalmap, vec2(gl_TexCoord[0]));
@@ -115,5 +117,5 @@ void main()
     final_color = vec4(fog_Func(colorfog), final_color[3]);
 
     //final_color = (diffuse * shadow);
-    gl_FragColor  = final_color;
+    gl_FragColor  = vec4(propre(final_color.rgb), final_color.a);
 }

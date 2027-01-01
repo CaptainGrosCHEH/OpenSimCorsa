@@ -20,6 +20,8 @@
 #include "SoundInterface.h"
 #include "CarSoundData.h"
 
+float CarSoundData::roofVolume = 0.0f;
+
 static const float SkidLevel = 0.30f;
 static const float ScrubLevel = 0.10f;
 
@@ -371,7 +373,7 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
 		water.a = 0.55f * wet * fast * sqrtf(fast);
 		water.f = 0.75f + 0.45f * fast;
 		// Drops hit harder as the car goes towards them
-		roof.a = inside ? 0.65f * MIN(1.0f, car->priv.rainHere / 2.5f) * (1.0f + 0.5f * fast) : 0.0f;
+		roof.a = inside ? roofVolume * 0.65f * MIN(1.0f, car->priv.rainHere / 2.5f) * (1.0f + 0.5f * fast) : 0.0f;
 		roof.f = 1.0f;
 	}
 

@@ -70,6 +70,7 @@ public:
 	QSoundChar dirt;
 	QSoundChar snow;
 	QSoundChar water;	///< tyres on a wet road
+	static float roofVolume;	///< chosen by the player, 0 to 1
 	QSoundChar roof;	///< rain on the car, heard from inside
 	QSoundChar road;
 	QSoundChar road_scrub;

@@ -62,6 +62,8 @@ vec3 bumped(vec3 n, vec2 uv)
     return normalize(t * size * m.x + s * size * m.y + n * max(m.z, 0.1));
 }
 
+//@propre
+
 void main()
 {
     vec2 uv = vec2(gl_TexCoord[0]);
@@ -123,5 +125,5 @@ void main()
     if (nuit > 0.5)
         color.rgb += texture2D(nightmap, uv).rgb * cadrans;
 
-    gl_FragColor = vec4(fog_Func(color.rgb), color.a);
+    gl_FragColor = vec4(propre(fog_Func(color.rgb)), color.a);
 }

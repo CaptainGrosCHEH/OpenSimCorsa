@@ -33,6 +33,8 @@
 #include "OsgCarLight.h"
 #include "OsgScenery.h"
 #include "OsgRender.h"
+#include "OsgMemory.h"
+#include "TrackCover.h"
 #include "OsgMath.h"
 #include "OsgScreens.h"
 #include "OsgHUD.h"
@@ -452,6 +454,8 @@ void adaptScreenSize()
     //GfScrGetSize(&grWinx, &grWiny, &grWinw, &grWinh);
 }
 
+static bool loaded = false;
+
 int refresh(tSituation *s)
 {
     static bool ranOnce;
@@ -462,6 +466,14 @@ int refresh(tSituation *s)
 
         optimizer.optimize(render->getRoot());
         ranOnce = true;
+    }
+    if (!loaded)
+    {
+        // Everything is read: the images go to the graphics card, and need not stay here as well
+        loaded = true;
+        TextureData::mTextureImageMap.clear();
+        TrackCover::forget();
+        SDMemory::scene(render->getRoot());
     }
 
     if (frameInfo.nTotalFrames < 2)
@@ -581,6 +593,8 @@ int initTrack(tTrack *track)
 
     //Options = new SDOptions;
 
+    loaded = false;
+    SDMemory::begin();
     scenery = new SDScenery;
     render = new SDRender;
     hud = new SDHUD;
@@ -610,6 +624,7 @@ int  initCars(tSituation *s)
     cars->loadCars(s, scenery->getSpeedWay(), scenery->getSpeedWayLong(), loaded);
     render->addCars(cars->getCarsNode(), carLights->getLightsRoot());
     GfLogInfo("All cars loaded\n");
+    SDMemory::log("with the track and the cars");
 
     screens->InitCars(s);
 
@@ -629,6 +644,7 @@ int  initCars(tSituation *s)
 void shutdownTrack(void)
 {
     // Do the real track termination job.
+    SDMemory::end();
     osgDB::Registry::instance()->clearObjectCache();
 
     if (grTrackHandle)

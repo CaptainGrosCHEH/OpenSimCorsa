@@ -65,7 +65,7 @@ public:
     static void correctImage(osg::Camera *scene, osg::Camera *mirror, osg::Camera *hud);
 
 private:
-    static osg::ref_ptr<osg::Uniform> water, rainy, sky;
+    static osg::ref_ptr<osg::Uniform> water, rainy, sky, veil;
     static int shadowSize;
     static bool shadows;
 };

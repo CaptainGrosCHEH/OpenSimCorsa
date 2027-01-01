@@ -20,6 +20,7 @@
 #include <iterator>
 
 #include <osg/Array>
+#include <osg/BlendFunc>
 #include <osg/Geode>
 #include <osg/Geometry>
 #include <osg/CullFace>
@@ -176,6 +177,30 @@ osg::Node* SDSkyDome::build( double hscale, double vscale )
     dome_transform = new osg::MatrixTransform;
     dome_transform->addChild(geode);
 
+    // Same dome, over the clouds and the sun (-4 and less), under the hills of the horizon (-1)
+    veil = new osg::Geode;
+    veil->setName("Rain veil");
+    veil->setCullingActive(false);
+    veil->setNodeMask(0);
+    veil_cl = new osg::Vec4Array(1 + numRings * numBands);
+
+    osg::StateSet *veilState = new osg::StateSet(*stateSet);
+    veilState->setRenderBinDetails(-3, "RenderBin");
+    veilState->setAttributeAndModes(new osg::BlendFunc(osg::BlendFunc::SRC_ALPHA, osg::BlendFunc::ONE_MINUS_SRC_ALPHA));
+    veilState->setMode(GL_BLEND, osg::StateAttribute::ON);
+    veil->setStateSet(veilState);
+
+    osg::Geometry *over = new osg::Geometry;
+    over->setUseDisplayList(false);
+    over->setDataVariance(osg::Object::DYNAMIC);
+    over->setVertexArray(dome_vl.get());
+    over->setColorArray(veil_cl.get());
+    over->setColorBinding(osg::Geometry::BIND_PER_VERTEX);
+    over->setNormalBinding(osg::Geometry::BIND_OFF);
+    over->addPrimitiveSet(domeElements);
+    veil->addDrawable(over);
+    dome_transform->addChild(veil.get());
+
     return dome_transform.get();
 }
 
@@ -289,6 +314,34 @@ bool SDSkyDome::repaint( const Vec3f& sky_color,
     dome_cl->dirty();
 
     return true;
+}
+
+// The clouds are seen through as much rain as there is between them and the eye: 1 / sin(height) times more than
+// straight above (Beer-Lambert). Photographs of races in the rain (Zandvoort 1966, Sepang 2012) show an even grey
+// sky, without clouds. The depths are estimates: 0.35 in light rain, 0.9 in medium, 1.6 in heavy rain.
+float SDSkyDome::veilDepth(float rain)
+{
+    return rain > 0.02f ? 0.35f * powf(rain, 1.4f) : 0.0f;
+}
+
+void SDSkyDome::repaintVeil(const osg::Vec3f &fog_color, float rain)
+{
+    if (!veil.valid())
+        return;
+
+    const float depth = veilDepth(rain);
+
+    veil->setNodeMask(depth > 0.0f ? ~0u : 0u);
+    if (depth <= 0.0f)
+        return;
+
+    for (unsigned i = 0; i < veil_cl->size(); i++)
+    {
+        osg::Vec3f v = (*dome_vl)[i];
+        v.normalize();
+        (*veil_cl)[i] = osg::Vec4f(fog_color, v.z() > 0.001f ? 1.0f - expf(-depth / v.z()) : 1.0f);
+    }
+    veil_cl->dirty();
 }
 
 bool SDSkyDome::reposition( const osg::Vec3f &p, double spin )

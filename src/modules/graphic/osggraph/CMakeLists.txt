@@ -73,6 +73,7 @@ SET(OSGGRAPH_SOURCES Utils/OsgLightTransform.cpp
                      Render/OsgShader.cpp
                      Render/OsgEffects.cpp
                      Render/OsgParticles.cpp
+                     Render/OsgMemory.cpp
 
                      Viewer/OsgView.cpp
                      Viewer/OsgScreens.cpp

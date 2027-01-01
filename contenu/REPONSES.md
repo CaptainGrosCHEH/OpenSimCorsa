@@ -161,3 +161,9 @@ La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique
 - **Panneaux à cinq couleurs aux mêmes coins** : vu allumé en jaune sur Jarama. `ENSEMBLE=True` marchera à Magny-Cours.
 - Ne mettez pas comme image d'un `retro-*` une image qui a un `-nuit`, `-relief` ou `-brillance` à côté : le miroir ne s'allume plus. Une petite image à part (`retro.png`) suffit.
 - `pare-brise` : surfaces à une seule face (`SURF 0x14`), vues de dehors. À deux faces, la vitre devient sombre vue du volant.
+
+## Images et mémoire (2027-01-01, 19 h)
+
+- Le jeu Windows est en 32 bits : 4 Go au maximum, pilote de la carte compris. Une image de 4096 x 4096 en prend 64 à 85 Mo. Évitez d'en ajouter : 2048 suffit pour ce qui n'est pas
+  la carrosserie ou la planche de bord.
+- **Magny-Cours, feux du portique** : les coins des images rondes sont transparents, et on voit le ciel à travers le boîtier. Rendez ces coins noirs et opaques, comme à Jarama.

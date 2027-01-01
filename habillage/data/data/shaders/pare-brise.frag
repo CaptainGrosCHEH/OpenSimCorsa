@@ -14,6 +14,7 @@ uniform vec3 balai1;        // reach (m), direction at rest and sweep (rad), ant
 uniform vec3 balai2;
 uniform float vitesse;      // 0 stopped to 1 fast: the air flattens the drops and pushes them up
 
+//@propre
 //@reflets
 
 float hasard(vec2 p)
@@ -50,12 +51,12 @@ float essuye(vec2 uv)
 }
 
 // One drop at most in each square. xy: which way it bends, z: how solid
-vec3 couche(vec2 uv, vec2 grille, float vie, float graine, float propre)
+vec3 couche(vec2 uv, vec2 grille, float vie, float graine, float sec)
 {
     vec2 p = uv * grille, c = floor(p);
     float h = hasard(c + graine), t = temps / vie + h, n = floor(t), ne = (n - h) * vie;
 
-    if (hasard(c * 1.7 + n + graine) > gouttes || ne < propre)
+    if (hasard(c * 1.7 + n + graine) > gouttes || ne < sec)
         return vec3(0.0);
 
     vec2 centre = c + 0.25 + 0.5 * vec2(hasard(c + n * 3.1 + graine), hasard(c * 2.3 + n + graine));
@@ -64,9 +65,11 @@ vec3 couche(vec2 uv, vec2 grille, float vie, float graine, float propre)
 
     d.y *= 1.0 - 0.45 * vitesse;
     d.y -= vitesse * 0.10 * sin(p.y * 9.0) * taille;
-    float r = length(d) / max(taille, 0.001);
+    // A drop that has just been born has no size: dividing by it gave colours hundreds of times below black
+    d /= max(taille, 0.001);
+    float r = length(d);
 
-    return r < 1.0 ? vec3(d / taille, smoothstep(1.0, 0.75, r)) : vec3(0.0);
+    return r < 1.0 && taille > 0.01 ? vec3(d, smoothstep(1.0, 0.75, r)) : vec3(0.0);
 }
 
 void main()
@@ -76,9 +79,9 @@ void main()
     if (gouttes < 0.01 || vueDerniere.z <= 0.0)
         discard;
 
-    float propre = essuye(uv);
-    vec3 g = couche(uv, vec2(46.0, 24.0), 7.0, 1.0, propre);
-    vec3 f = couche(uv, vec2(120.0, 62.0), 4.0, 5.0, propre);
+    float sec = essuye(uv);
+    vec3 g = couche(uv, vec2(46.0, 24.0), 7.0, 1.0, sec);
+    vec3 f = couche(uv, vec2(120.0, 62.0), 4.0, 5.0, sec);
 
     if (f.z > g.z) g = vec3(f.xy, f.z * 0.8);
     if (g.z < 0.02)
@@ -87,8 +90,13 @@ void main()
     // What is behind, from the other side of the drop, darker at its edge
     vec2 ici = gl_FragCoord.xy / tailleDerniere;
     vec2 la = clamp(ici - g.xy * vec2(0.035, 0.060), vueDerniere.xy + 0.002, vueDerniere.xy + vueDerniere.zw - 0.002);
-    vec3 c = min(texture2D(derniere, la).rgb, vec3(2.5)) * (1.05 - 0.45 * dot(g.xy, g.xy));
+    vec4 image = lireDerniere(la);
+
+    if (image.a < 0.5)
+        discard;
+
+    vec3 c = image.rgb * max(1.05 - 0.45 * dot(g.xy, g.xy), 0.0);
     c += 0.10 * smoothstep(0.35, 0.0, distance(g.xy, vec2(-0.35, 0.45)));
 
-    gl_FragColor = vec4(c, g.z * 0.85);
+    gl_FragColor = vec4(clamp(propre(c), 0.0, 2.5), g.z * 0.85);
 }

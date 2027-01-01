@@ -69,3 +69,12 @@ Voir `contenu/DEMANDES.md` sur la branche `contenu`, « 2027-01-01 » : ouvertur
 **Fixés le 2027-01-01.** Les noms ne changeront plus :
 - voiture : `habillage/COCKPIT.md`, « Feux », « Rétroviseurs », « Vue tableau de bord », « Nuit, pluie » ;
 - circuit : [`accords-circuit.md`](accords-circuit.md), feux et panneaux, saisons, eau, départ.
+
+## Mémoire et 64 bits (2027-01-01)
+
+- **Fait** : `opensimracing-game.exe` peut utiliser 4 Go au lieu de 2 (`--large-address-aware`). Les images ne restent plus en double une fois dans la carte graphique : le cache des textures
+  (`mTextureImageMap`) n'était jamais vidé. `journal.txt` note la mémoire (« Memory ... room for ... ») et les refus d'OpenGL ; après un refus, les lettres et images encore là sont renvoyées
+  (`Render/OsgMemory.cpp`). Linux, Boxer à Magny-Cours : 1,9 Go avant, 1,4 Go après.
+- **Fait** : `propre.glsl` remplace les valeurs qui ne sont pas des nombres, avant le halo et les reflets (taches noires). Pas reproduit ici.
+- **Reste : passer en 64 bits.** Il faut recompiler toutes les bibliothèques de la branche `bibliotheques-windows` (OpenSceneGraph, SDL2, OpenAL, plib, curl...) avec `x86_64-w64-mingw32`,
+  puis adapter `outils/windows.sh`, `outils/windows.cmake` et l'essai Windows. Un chantier à part.

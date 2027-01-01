@@ -96,6 +96,8 @@ plus loin). "Tableau de bord" : sans volant ni pilote.
 9 : retroviseurs (ceux de la voiture, en haut de l'ecran, les deux, aucun).
 Dans le launcher, page AFFICHAGE, "Vues et retroviseurs" : taille, angle,
 qualite, et place de l'oeil pour la vue tableau de bord.
+Le bruit des gouttes sur le toit est coupe. Pour l'entendre : launcher, page
+Affichage et son, "Gouttes sur le toit".
 Sous la pluie, rien ne tombe dans l'habitacle, et les essuie-glaces sechent
 exactement ce qu'ils balaient.
 Les retroviseurs de la voiture ne marchent que si son modele les prevoit ;
