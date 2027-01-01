@@ -39,11 +39,6 @@ SD_ADD_EXECUTABLE(${_TARGET_NAME} ${_SOURCES})
 
 ADD_SDLIB_LIBRARY(${_TARGET_NAME} portability tgf tgfclient tgfdata)
 
-# A 32-bit program can use 4 GB instead of 2, on a 64-bit Windows
-IF(MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 4)
-	TARGET_LINK_LIBRARIES(${_TARGET_NAME} -Wl,--large-address-aware)
-ENDIF()
-
 # Needed when using the "MinGW Makefiles" CMake generator (but not with the "MSYS Makefiles" one !)
 IF(MINGW)
 	TARGET_LINK_LIBRARIES(${_TARGET_NAME} ${MINGW32_LIBRARY})

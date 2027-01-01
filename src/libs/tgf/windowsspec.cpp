@@ -167,7 +167,7 @@ windowsModInfo(unsigned int /* gfid */, const char *soPath, tModList **modlist)
 	}
 	else
 	{
-		GfLogError("windowsModInfo: ...  %d\n", GetLastError());
+		GfLogError("windowsModInfo: ...  %lu\n", GetLastError());
 		infoSts = -1;
 	}
 
@@ -244,7 +244,7 @@ windowsModLoadDir(unsigned int gfid, const char *dir, tModList **modlist)
 				}
 				else
 				{
-					GfLogError("windowsModLoadDir: ...  %s\n", GetLastError());
+					GfLogError("windowsModLoadDir: ...  %lu\n", GetLastError());
 					modnb = -1;
 					break;
 				}
@@ -569,7 +569,7 @@ windowsTimeClock(void)
 	LARGE_INTEGER counter;
 	if ( !QueryPerformanceCounter( &counter ) )
 	{
-		GfLogError("Failed to QueryPerformanceCounter : %s\n", GetLastError());
+		GfLogError("Failed to QueryPerformanceCounter : %lu\n", GetLastError());
 		return 0.0;
 	}
 
@@ -578,7 +578,7 @@ windowsTimeClock(void)
 	{
 		// Initialize PerformanceFrequency (never changes while Windows is up and running).
 		if (!QueryPerformanceFrequency( &PerformanceFrequency ) )
-			GfLogError("Failed to QueryPerformanceFrequency : %s\n", GetLastError());
+			GfLogError("Failed to QueryPerformanceFrequency : %lu\n", GetLastError());
 
 		InitTime = (double)counter.QuadPart / (double)PerformanceFrequency.QuadPart;
 	}

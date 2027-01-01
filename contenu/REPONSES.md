@@ -194,3 +194,16 @@ Volume d'ensemble : 0,3 dB de différence au plus. En jeu : pas écouté, à vou
 - `contenu` (e2d286eb) est fusionné dans `launcher`, et `travaux/voiture-boxer-rs.md` est remplacé par votre liste.
 - Nettoyage du code : rien ne change pour les voitures ni les circuits, `trackgen` donne les mêmes fichiers sur Jarama. Le robot `urbanski` et `nfs2ac` / `nfsperf` / `menuview` / `translate` ne sont plus livrés.
 - Le banc d'essai est noté dans `CLAUDE.md`.
+
+## 2027-01-01, 23 h : le jeu Windows passe en 64 bits (branche `64bits`, en attente de l'accord de Sebastien)
+
+- La limite de 4 Go disparait. Restent celles de la carte graphique et du temps de chargement : 2048 suffit toujours pour ce qui n'est pas vu de pres.
+- Physique : memes temps que sous Linux, donc vos mesures du banc valent pour le jeu Windows.
+
+## 2027-01-01, 23 h 30 : spéciale de rallye, les quatre points sont faits
+
+1. **Départ et arrivée** : le moteur et le launcher lisent `start` et `finish` de `Rally Stage`, au mètre près. Les deux réglages en % sont cachés.
+2. **Mode Rallye seulement** : `only` = `yes` grise les autres modes, avec une phrase. `--prepare` les refuse aussi.
+3. **Nombre de voitures** : `max cars` est lu. Ajouté au circuit et à `build.py` (6), avec la description et le `readme.txt`, qui parlaient encore des réglages à la main.
+4. **Robots** : `shadow` n'était pas lent par prudence. Ses trajectoires pour doubler demandaient 4 m de chaque côté du milieu : sur 4,5 m de large elles zigzaguaient. Corrigé.
+   Cavallo 360, 4 980 m, 30 s d'écart, 6 voitures : `axiom` 168 s, `usr` 167 à 174 s, `simplix` 178 s, `shadow` 180 à 183 s, `dandroid` 185 s. Aucun abandon.

@@ -90,9 +90,20 @@ void ReStageInit()
     start = track->length * GfParmGetNum(params, session, RM_ATTR_STAGE_START, NULL, 0.0f) / 100.0f;
     length = track->length * GfParmGetNum(params, session, RM_ATTR_STAGE_LENGTH, NULL, 90.0f) / 100.0f;
 
-    // Neither the cars that wait nor the finish may be across the start line of the track.
-    length = MAX(200.0f, MIN(length, track->length - room - 80.0f));
-    start = MAX(room, MIN(start, track->length - length - 80.0f));
+    const tdble from = track->params ? GfParmGetNum(track->params, TRK_SECT_STAGE, TRK_ATT_STAGE_START, NULL, -1.0f) : -1.0f;
+    const tdble to = track->params ? GfParmGetNum(track->params, TRK_SECT_STAGE, TRK_ATT_STAGE_FINISH, NULL, -1.0f) : -1.0f;
+    if (from >= 0.0f && to > from + 100.0f && to <= track->length)
+    {
+        // The track knows where its stage is
+        start = from;
+        length = to - from;
+    }
+    else
+    {
+        // Neither the cars that wait nor the finish may be across the start line of the track.
+        length = MAX(200.0f, MIN(length, track->length - room - 80.0f));
+        start = MAX(room, MIN(start, track->length - length - 80.0f));
+    }
 
     track->local.stageStart = start;
     track->local.stageFinish = start + length;

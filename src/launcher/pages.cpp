@@ -282,8 +282,13 @@ void pageDrive()
     const float gap = ImGui::GetStyle().ItemSpacing.x;
     const float w = (ImGui::GetContentRegionAvail().x - 3 * gap) / 4;
     const ImVec2 size(w, 92 * ui);
+    const Stage &stage = stageOf(selectedTrack());
+    if (stage.only && race.mode != Race::Network)
+        race.mode = Race::Rally;
     for (int i = 0; i < 4; i++)
     {
+        const bool refused = stage.only && i != Race::Rally;
+        ImGui::BeginDisabled(refused);
         if (cardBegin(modes[i].name, size, race.mode == i))
             race.mode = i;
         ImGui::PushFont(fontBig);
@@ -291,7 +296,10 @@ void pageDrive()
         ImGui::PopFont();
         ImGui::TextColored(Grey, "%s", modes[i].text);
         cardEnd(size, i < 3);
+        ImGui::EndDisabled();
     }
+    if (stage.only)
+        ImGui::TextColored(Grey, "%s est une route ouverte, d'un point à un autre : mode Rallye seulement.", selectedTrack()->getName().c_str());
     if (race.mode == Race::Network)
         ImGui::TextColored(Grey, "Partie en réseau : choisie dans la page Réseau.");
 
@@ -322,12 +330,13 @@ void pageDrive()
     if (cardBegin("opp", big, false))
         page = PgOpponents;
     ImGui::PushFont(fontTitle);
-    ImGui::Text("%d", race.opponents);
+    const int opponents = opponentsOn(track);
+    ImGui::Text("%d", opponents);
     ImGui::PopFont();
     ImGui::PushFont(fontBig);
-    ImGui::TextUnformatted(race.opponents > 1 ? "adversaires" : "adversaire");
+    ImGui::TextUnformatted(opponents > 1 ? "adversaires" : "adversaire");
     ImGui::PopFont();
-    if (race.opponents)
+    if (opponents)
         ImGui::TextColored(Grey, "Niveau %d %%", race.level);
     cardEnd(big, false);
 
@@ -355,11 +364,16 @@ void pageDrive()
     else if (race.mode == Race::Rally)
     {
         const float len = track->getLength();
+        if (stage.given)
+            ImGui::TextColored(Grey, "Spéciale de %.2f km : le circuit fixe son départ et son arrivée.", (stage.finish - stage.start) / 1000);
+        else
+        {
         slider("Départ de la spéciale", &race.stageStart, 0, 95 - race.stageLength > 0 ? 95 - race.stageLength : 0, "%d %% du tracé");
         slider("Longueur", &race.stageLength, 5, 95, "%d %% du tracé");
         if (race.stageStart + race.stageLength > 98)
             race.stageStart = 98 - race.stageLength > 0 ? 98 - race.stageLength : 0;
         ImGui::TextColored(Grey, "Spéciale de %.1f km, départ et arrivée séparés.", len * race.stageLength / 100000.0f);
+        }
         slider("Départs espacés de", &race.interval, 0, 120, "%d s", "0 : tout le monde part ensemble.\nSinon tu pars en premier, et le temps passe plus vite après ton arrivée.");
         ImGui::TextColored(Grey, "Le sol se choisit dans la page Circuit et météo : terre, neige, verglas...");
     }
@@ -679,6 +693,8 @@ void pageTrack()
             {
                 race.track = tracks[i]->getId();
                 track = tracks[i];
+                if (stageOf(track).only && race.mode != Race::Network)
+                    race.mode = Race::Rally;
             }
     }
     ImGui::EndChild();
@@ -752,7 +768,10 @@ void pageOpponents()
     title("Adversaires");
     slider("Nombre", &race.opponents, 0, 39, "%d");
     const int pits = selectedTrack()->getMaxNumOfPitSlots();
-    if (pits > 0 && race.opponents + 1 > pits)
+    if (opponentsOn(selectedTrack()) < race.opponents)
+        ImGui::TextColored(Red, "Route étroite : %d voitures au plus, la tienne comprise. Il y aura donc %d adversaires.",
+                           stageOf(selectedTrack()).maxCars, opponentsOn(selectedTrack()));
+    else if (pits > 0 && !stageOf(selectedTrack()).only && race.opponents + 1 > pits)
         ImGui::TextColored(Red, "Ce circuit n'a que %d emplacements de stand : certains n'auront pas le leur.", pits);
 
     part("NIVEAU");

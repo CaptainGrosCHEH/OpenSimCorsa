@@ -129,12 +129,13 @@ def xml():
     <attnum name="version" val="4" />
     <attstr name="author" val="Sebastien et Claude, donnees IGN" />
     <attstr name="copyright" val="Licence Art Libre ; donnees IGN sous Licence Ouverte 2.0" />
-    <attstr name="description" val="Speciale de rallye en terre, 4,98 km, en Haute-Marne. Mode Rallye : depart {DEP*100:.0f} %, longueur {LONG*100:.0f} %." />
+    <attstr name="description" val="Speciale de rallye en terre, 4,98 km, en Haute-Marne. Mode Rallye seulement." />
   </section>
   <section name="Rally Stage">
     <attnum name="start" unit="m" val="{TOUT*DEP:.0f}" />
     <attnum name="finish" unit="m" val="{TOUT*(DEP+LONG):.0f}" />
     <attstr name="only" val="yes" />
+    <attnum name="max cars" val="6" />
   </section>
   <section name="Local Info">
     <attnum name="altitude" unit="m" val="{Zr:.0f}" />

@@ -1,11 +1,6 @@
 Rallye : Lannes - Champigny, spéciale en terre, Haute-Marne, pour OpenSimRacing.
 
-À RÉGLER DANS LE LAUNCHER, à chaque fois :
-  Mode : Rallye (obligatoire)
-  Départ : 6 %
-  Longueur : 83 %
-  Adversaires : 5 au plus, intervalle 30 secondes
-Avec d'autres valeurs, le départ ou l'arrivée tombe derrière les bottes de paille.
+Le launcher règle tout : mode Rallye, départ, arrivée, et 6 voitures au plus (la tienne comprise). Intervalle conseillé : 30 secondes.
 
 Auteurs : Sébastien (CaptainGrosCHEH) et Claude, janvier 2027.
 Licence : Licence Art Libre (http://artlibre.org), sauf mention ci-dessous.

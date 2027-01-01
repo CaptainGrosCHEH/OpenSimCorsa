@@ -40,12 +40,6 @@ Therefore, **this might require to build GCC from source,**
 sudo apt install g++-mingw-w64-x86-64-win32
 ```
 
-#### `i686`
-
-```
-sudo apt install g++-mingw-w64-i686-win32
-```
-
 ### Windows
 
 - [CMake](https://cmake.org/download/#latest) `3.5.0` or newer
@@ -75,12 +69,6 @@ according to the target platform:
 
 ```
 cmake -B build -DCMAKE_TOOLCHAIN_FILE=x86_64-w64-mingw32.cmake
-```
-
-#### `i686`
-
-```
-cmake -B build -DCMAKE_TOOLCHAIN_FILE=i686-w64-mingw32.cmake
 ```
 
 ## Building

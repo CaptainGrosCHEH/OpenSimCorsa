@@ -87,6 +87,13 @@ extern Race race;
 
 // ---------------------------------------------------------------- race.cpp
 
+class GfTrack;
+
+// What the track says of its special stage, in its section "Rally Stage"
+struct Stage { bool given, only; float start, finish; int maxCars; };   // m ; maxCars 0: no limit
+const Stage &stageOf(const GfTrack *track);
+int opponentsOn(const GfTrack *track);  // those that the track has room for
+
 struct Robot { const char *module, *name, *help; };
 extern const Robot Robots[];
 extern const int NbRobots;

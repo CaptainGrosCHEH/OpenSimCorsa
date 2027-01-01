@@ -26,8 +26,8 @@ jobs:
           mkdir "essai win" && cat bin-essai/jeu.tar.xz.* | tar xJf - -C "essai win"
           gh release download -R pal1000/mesa-dist-win -p '*release-msvc.7z' -O mesa.7z
           7z x -y -omesa mesa.7z > /dev/null
-          ls mesa mesa/x86
-          cp mesa/x86/opengl32.dll mesa/x86/libgallium_wgl.dll "essai win/OpenSimRacing/bin/"
+          ls mesa mesa/x64
+          cp mesa/x64/opengl32.dll mesa/x64/libgallium_wgl.dll "essai win/OpenSimRacing/bin/"
           pip install -q pyautogui pygetwindow pillow
       - name: Essai
         shell: bash

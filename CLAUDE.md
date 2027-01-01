@@ -74,14 +74,16 @@ outils/course-ia.sh laps=2         # course entre robots : la voiture ou le circ
 outils/essai.sh car=sc-cavallo-360 # vraie course avec faux volant, puis captures (voir le script)
 outils/telemetrie.py               # vitesses, G, suspensions de cet essai
 outils/niveau-son.py               # niveaux du son de cet essai, par bande de fréquences
-outils/windows.sh                  # .travail/OpenSimRacing-Windows.zip, pour Sébastien
+outils/windows.sh                  # .travail/OpenSimRacing-Windows.zip (64 bits), pour Sébastien
+outils/course-wine.sh laps=2       # course entre robots avec ce programme Windows
+outils/bibliotheques-windows.sh    # refait les bibliothèques Windows (1 heure, seulement si une version change)
 ```
 
 Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` suffit (quelques secondes).
 
 - Le rendu est logiciel dans ces machines (5 à 15 images par seconde) : c'est normal.
-- Il n'y a pas de wine. L'essai sur un vrai Windows passe par `.github/workflows/essai-windows.yml`
-  et n'est utile que pour le code.
+- Le jeu Windows est en **64 bits seulement** depuis le 2027-01-01 : plus rien en 32 bits, ni outils ni bibliothèques. `outils/course-wine.sh` lance le vrai .exe ici, avec Wine : à faire avant chaque zip.
+  L'essai sur un vrai Windows passe par `.github/workflows/essai-windows.yml` et n'est utile que pour le code.
   Ne plus le lancer de soi-même (Sébastien, 2027-01-01) : il essaie le zip chez lui et signale les soucis.
 - L'archive dépasse 100 Mo : elle ne va pas dans le dépôt, on l'envoie dans la discussion.
 
@@ -91,6 +93,7 @@ Après un changement dans `contenu/` seulement, relancer `outils/preparer.sh` su
 - Le jeu et le dépôt s'appelaient OpenSimCorsa : les anciennes adresses redirigent vers OpenSimRacing.
 - Bac à gravier : matière `gravel`, `sand` ou `grasssnd` hors de la piste (`TR_KIND_GRAVEL`) ; elle freine beaucoup.
 - Sous Windows, ne pas nommer une variable `near` ou `far`.
+- Sous Windows 64 bits, `long` ne fait que 32 bits : ne jamais y ranger une adresse ni une taille (`size_t`, `intptr_t`).
 - Ne pas effacer `.travail/jeu` seul : la compilation y a pris la bibliothèque SOLID. Effacer aussi `.travail/linux`.
 - Les robots (`axiom`, `simplix`, `shadow`, `dandroid`, `usr`) roulent avec toute voiture, mais leurs
   réglages dépendent de la physique : après un changement de physique ou une nouvelle voiture, faire

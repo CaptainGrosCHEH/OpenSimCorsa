@@ -31,9 +31,7 @@ Le moteur a aussi deux restes : [`son-echappement.md`](son-echappement.md) (éta
 1. `outils/course-ia.sh laps=2 number=4` : les robots finissent sans dégâts.
 2. Mettre à jour `ci/LISEZMOI.txt`, commit en français, `git push` sur `launcher`.
 3. `outils/windows.sh` (long, à lancer en arrière-plan ; ne pas modifier le code pendant ce temps).
-4. Essai sur un vrai Windows : pousser `.travail/paquet/OpenSimRacing` sans la musique sur `essai-binaires`, en un seul commit
-   neuf, découpé (`tar … | xz | split -b 60M - jeu.tar.xz.`) ; c'est la seule branche où `--force` est normal. Puis
-   `gh workflow run essai-windows.yml --ref launcher`, et lire `essai.txt` dans la branche `essai-resultat` : tout doit être `OK`.
+4. `outils/course-wine.sh laps=2` : le vrai programme Windows, en 64 bits, roule ici. Le vrai Windows, c'est Sébastien qui l'essaie (voir `CLAUDE.md`).
 5. Envoyer le `.zip` dans la discussion, en disant ce qui n'est pas essayé sur son matériel.
 
 ## Pièges rencontrés
