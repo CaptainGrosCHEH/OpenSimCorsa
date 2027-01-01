@@ -313,6 +313,7 @@ struct EngineSpec {
     std::vector<CylSpec> cyl;
     Muff   muffler = Muff::None;                 // None = nothing at all changes, neither sound nor load
     bool   valves = false;                       // passage around the muffler, opened by revs and gas
+    double cabinHz[2] = {95, 0}, cabinLevel[2] = {0.9, 0};   // OpenSimRacing: hum of the cabin
     double valvesOpen = 4000, valvesThrottle = 0.6;      // rpm, 0..1
     double valvesFull = 0;                               // rpm where they are wide open, 0: at once
 
@@ -2414,7 +2415,16 @@ class Studio {
         Delay fdn[4], ground[2];
         double fl[4]{};
         OnePole fdLp[4], dcOut[2];
-        Biquad boom[2];
+        Biquad boom[2], boom2[2];
+        double level[2] = {0.9, 0};
+        // OpenSimRacing: the air of each cabin hums at its own notes
+        void cabin(double hz1, double level1, double hz2, double level2) {
+            for (int c = 0; c < 2; ++c) {
+                boom[c].bandpass(hz1, 0.9, RATE);
+                if (level2 > 0) boom2[c].bandpass(hz2, 0.9, RATE);
+            }
+            level[0] = level1; level[1] = level2;
+        }
         Space() {
             const double len[4] = {0.0297, 0.0371, 0.0411, 0.0437};
             for (int i = 0; i < 4; ++i) { fdn[i].init(len[i] * RATE); fl[i] = len[i] * RATE; fdLp[i].set(2600, RATE); }
@@ -2424,7 +2434,11 @@ class Studio {
             }
         }
         void run(double& L, double& R, int m, double wet) {
-            if (m == 2) { L += 0.9 * boom[0].run(L); R += 0.9 * boom[1].run(R); }
+            if (m == 2) {
+                const double l = L, r = R;
+                L += level[0] * boom[0].run(l); R += level[0] * boom[1].run(r);
+                if (level[1] > 0) { L += level[1] * boom2[0].run(l); R += level[1] * boom2[1].run(r); }
+            }
             // reflection off the ground, then a small diffuse space
             ground[0].write(L); ground[1].write(R);
             if (m == 0) { L += 0.30 * ground[0].read(173); R += 0.30 * ground[1].read(191); }
@@ -2463,6 +2477,9 @@ public:
         for (double& h : fir) h /= sum;
     }
 
+    void cabin(double hz1, double level1, double hz2, double level2) {
+        for (Space* s : {&scene, &airPath, &hissPath}) s->cabin(hz1, level1, hz2, level2);
+    }
     void face() { turn = facing.load(); }        // at once, for a new voice
     void forget() { env = 0; gain = 0.3; lift = 1; }
 

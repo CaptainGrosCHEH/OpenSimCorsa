@@ -16,6 +16,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <robottools.h>
 #include "SoundInterface.h"
 #include "CarSoundData.h"
 
@@ -288,6 +289,36 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
     synth.facing = synth.place != SynthInput::Outside || cameraDistance < 1.5f ? 0.0f :
         x / cameraDistance * MIN(1.0f, (cameraDistance - 1.5f) / 2.5f);
 
+    // What stands on each side of the track: see tTrackSeg, barriers
+    tTrkLocPos across;
+    const tTrackSeg *seg = car->_trkPos.seg;
+
+    RtTrackGlobal2Local(car->_trkPos.seg, car->_pos_X, car->_pos_Y, &across, TR_LPOS_TRACK);
+    for (int i = 0; i < 2; i++)
+    {
+        const int side = i == 0 ? TR_SIDE_LFT : TR_SIDE_RGT;
+        const tTrackBarrier *b = seg->barrier[side];
+        const tTrackSeg *strip = seg->side[side];
+        float away = i == 0 ? across.toLeft : across.toRight, height = b ? b->height : 0.0f;
+        float back = !b ? 0.0f : b->style == TR_WALL || b->style == TR_PITBUILDING ? 0.9f
+            : b->style == TR_FENCE || b->style == TR_FENCE1 || b->style == TR_FENCE2 ? 0.12f : 0.0f;
+
+        // A wall can also be one of the strips, as along the pits
+        for (float x = i == 0 ? car->_trkPos.toLeft : car->_trkPos.toRight; strip; strip = strip->side[side])
+        {
+            if (strip->style == TR_WALL && strip->height > 0.3f)
+            {
+                away = x;
+                height = strip->height;
+                back = 0.9f;
+                break;
+            }
+            x += 0.5f * (strip->startWidth + strip->endWidth);
+        }
+        synth.wall[i] = MAX(1.0f, away);
+        // Too low for the long waves, which go over it
+        synth.wallSize[i] = away > 28.0f ? 0.0f : back * height / (height + 0.8f);
+    }
     synth.muffled = listener_place == Camera::InCabin && listener_car >= 0 && listener_car != car->index;
 }
 

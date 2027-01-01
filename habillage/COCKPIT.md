@@ -129,7 +129,13 @@ Chacun n'est que la surface réfléchissante. Il manque un objet : ce rétrovise
 ## Vue tableau de bord
 
 Section `Dashboard` du fichier de la voiture, à côté de `Driver` et `Bonnet` : `xpos`, `ypos`, `zpos`, place de l'œil en mètres, mêmes axes. Facultatifs : `pitch` (degrés, négatif vers
-le bas) et `fov` (degrés, hauteur de l'image). Absente : la place du pilote. Le volant, les mains et le pilote ne sont pas dessinés : tout ce qu'ils cachaient doit être fini.
+le bas) et `fov` (degrés, hauteur de l'image). **Écrire `pitch` et `fov` sans `unit`** :
+avec `unit="deg"` ils seraient convertis deux fois. De même pour `Mirrors` et `Wipers`. Absente : la place du pilote. Le volant, les mains et le pilote ne sont pas dessinés : tout ce qu'ils cachaient doit être fini.
+
+## Son dans l'habitacle
+
+Section facultative `Cabin` de `son.xml` : l'air de l'habitacle bourdonne à une ou deux notes. `resonance` (Hz, 95 par défaut) et `level` (0.9), puis `resonance 2` et `level 2` (0 : aucune).
+Sans mesure, prendre 343 / (2 x longueur de l'habitacle en mètres) et l'écrire comme une estimation. L'écho des murs et des stands est calculé d'après le circuit : ne rien déclarer.
 
 ## Nuit, pluie
 
@@ -137,7 +143,9 @@ le bas) et `fov` (degrés, hauteur de l'image). Absente : la place du pilote. Le
   base, sans dépendre du soleil. Vaut pour toute image de l'habitacle. Sans elle, rien ne s'éclaire.
 - **Pare-brise** : objet séparé nommé `pare-brise`, coordonnées d'image de 0 à 1 (u vers la droite, v vers le haut, vu du pilote). C'est là que se posent les gouttes.
 - **Essuie-glaces** : section `Wipers` de `Graphic Objects`, une sous-section numérotée par balai : `model` (un `.acc` en mètres, origine sur l'axe, balai au repos), `xpos`, `ypos`, `zpos` (l'axe),
-  `xaxis`, `yaxis`, `zaxis` (direction de l'axe, vers l'extérieur de la vitre) et `angle` (balayage en degrés, signe compris).
+  `xaxis`, `yaxis`, `zaxis` (direction de l'axe, vers l'extérieur de la vitre) et `angle` (balayage en degrés, signe compris, sans `unit`).
+  La zone essuyée de `pare-brise` est calculée d'après cette section et le point du balai le plus loin de l'axe : ne rien déclarer de plus.
+- La pluie et les gerbes d'eau ne sont pas dessinées à moins de 2,5 m de l'œil dans les vues de l'habitacle.
 
 ## Physique, si la vraie voiture l'a
 

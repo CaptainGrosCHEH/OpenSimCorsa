@@ -36,6 +36,8 @@ struct SynthInput
     int upShifts;     // gears changed up with the throttle open
     Place place;
     float facing;    // 1: heard from ahead of the car, -1: from behind, 0: beside it or aboard
+    float wall[2];   // m to the walls beside the car, left and right
+    float wallSize[2]; // [0, 1]: how much of the sound they send back, 0 none
     bool muffled;    // another car, heard from inside a closed cabin
 
     SynthInput();

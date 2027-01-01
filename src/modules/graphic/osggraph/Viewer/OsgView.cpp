@@ -31,6 +31,7 @@
 #include "OsgView.h"
 #include "OsgCar.h"
 #include "OsgEffects.h"
+#include "OsgRender.h"
 #include "OsgNodeMask.h"
 
 #include <raceman.h>        	//tSituation
@@ -187,6 +188,26 @@ void SDView::update(tSituation *s, const SDFrameInfo* frameInfo)
 
     cameras->update(curCar, s);
     updateMirrors(s);
+
+    // Rain and spray stay outside
+    if (!ownCar)
+    {
+        ownCar = new osg::Uniform("voitureVue", -1.0f);
+        fromInside = new osg::Uniform("dansVoiture", 0.0f);
+        ownCar->setDataVariance(osg::Object::DYNAMIC);
+        fromInside->setDataVariance(osg::Object::DYNAMIC);
+        for (osg::Camera *c : { cam, mirrorCam })
+        {
+            c->getOrCreateStateSet()->addUniform(ownCar.get());
+            c->getOrCreateStateSet()->addUniform(fromInside.get());
+        }
+        cam->getOrCreateStateSet()->addUniform(new osg::Uniform("vueMiroir", 0.0f));
+        mirrorCam->getOrCreateStateSet()->addUniform(new osg::Uniform("vueMiroir", 1.0f));
+    }
+    ownCar->set(curCar ? (float)curCar->index : -1.0f);
+    fromInside->set(inCabin() ? 1.0f : 0.0f);
+    if (id == 0)
+        SDRender::setRainFrom(inCabin() ? 2.5f : 0.0f);
     cam->setCullMask( cameras->getSelectedCamera()->getCullMask() );
     mirrorCam->setCullMask( mirror->getCullMask() );
 }

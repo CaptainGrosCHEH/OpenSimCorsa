@@ -63,6 +63,7 @@ SynthInput::SynthInput() :
     limiter(false), gearChanges(0), upShifts(0), place(Outside), facing(0.0f), muffled(false)
 {
     pos[0] = pos[1] = pos[2] = 0.0f;
+    wall[0] = wall[1] = wallSize[0] = wallSize[1] = 0.0f;
 }
 
 namespace {
@@ -86,6 +87,9 @@ struct Voice
     double windGain;
     double boost;     // extra level of an engine that coasts
     double crackle;   // of the engine, as its file says
+    std::vector<float> past; // what was played, for the echo of the walls
+    size_t now;
+    double wallDelay[2], wallGain[2], wallTone[2];
     uint32_t seed;
     Uint32 heard;     // last time it was playing
 
@@ -95,6 +99,10 @@ struct Voice
         std::fill(wind, wind + 4, 0.0);
         std::fill(body, body + 4, 0.0);
         std::fill(buffers, buffers + NbBuffers, 0);
+        past.assign(8192, 0.0f);     // 0.17 s: a wall 29 m away
+        now = 0;
+        for (int i = 0; i < 2; i++)
+            wallDelay[i] = wallGain[i] = wallTone[i] = 0.0;
     }
 
     // Take back all the buffers, queued or lost
@@ -247,6 +255,19 @@ static void readMuffler(void *h, fo::EngineSpec &spec)
     spec.valvesThrottle = std::max(0.05f, std::min(0.95f, GfParmGetNum(h, Sect, "valves throttle", "%", 60.0f) / 100.0f));
 }
 
+// The notes at which the air of the cabin hums, and how much. Without the section: one, at 95 Hz.
+static void readCabin(void *h, fo::EngineSpec &spec)
+{
+    static const char Sect[] = "Cabin";
+
+    if (!h || !GfParmExistsSection(h, Sect))
+        return;
+    spec.cabinHz[0] = std::max(30.0f, std::min(400.0f, GfParmGetNum(h, Sect, "resonance", NULL, 95.0f)));
+    spec.cabinLevel[0] = std::max(0.0f, std::min(3.0f, GfParmGetNum(h, Sect, "level", NULL, 0.9f)));
+    spec.cabinHz[1] = std::max(30.0f, std::min(400.0f, GfParmGetNum(h, Sect, "resonance 2", NULL, 130.0f)));
+    spec.cabinLevel[1] = std::max(0.0f, std::min(3.0f, GfParmGetNum(h, Sect, "level 2", NULL, 0.0f)));
+}
+
 // Where the engine is: said by son.xml, else guessed from the weight on the front wheels.
 static double engineAhead(void *handle, void *soundFile)
 {
@@ -377,7 +398,9 @@ void EngineSynth::addCar(int index, const char *carName, void *carHandle, void *
     if (!p->ready || p->thread)
         return;
 
-    const fo::EngineSpec spec = specOf(carHandle, soundFile);
+    fo::EngineSpec spec = specOf(carHandle, soundFile);
+
+    readCabin(soundFile, spec);
     std::ostringstream key;
 
     key << carName << ": " << spec.name << ' ' << (int)spec.redline << ' ' << (int)spec.idle;
@@ -486,6 +509,7 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
                 v.crackle = v.engine->spec.crackle;
             }
             v.studio.reset(new fo::Studio);
+            v.studio->cabin(v.engine->spec.cabinHz[0], v.engine->spec.cabinLevel[0], v.engine->spec.cabinHz[1], v.engine->spec.cabinLevel[1]);
             v.studio->ahead = ahead[w.car];
             v.studio->facing = w.in.facing;
             v.studio->face();
@@ -496,6 +520,8 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
             v.cut = 0;
             v.muffle = w.in.muffled ? 1.0 : 0.0;
             std::fill(v.body, v.body + 4, 0.0);
+            std::fill(v.past.begin(), v.past.end(), 0.0f);
+            v.wallGain[0] = v.wallGain[1] = 0.0;
         }
     }
 
@@ -567,6 +593,47 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
                 out[2 * i + c] += (float)(v.muffle * (0.55 * v.body[c + 2] - out[2 * i + c]));
             }
         }
+
+    // The walls send the sound back: there and back at 343 m/s, weaker with the way it went, and duller. The
+    // microphone stands some 2.5 m from the engine or the tailpipe. Less comes in through the glass.
+    if (v.stereo)
+    {
+        const bool cabin = w.in.place == SynthInput::Cabin;
+        const double tone = cabin ? 0.15 : 0.37;     // low pass near 1200 or 3500 Hz
+        double level[2], delay[2];
+
+        for (int i = 0; i < 2; i++)
+        {
+            const double way = 2.0 * std::max(1.0f, std::min(28.0f, w.in.wall[i]));
+
+            delay[i] = way / 343.0 * fo::RATE;
+            level[i] = v.car == w.car ? w.in.wallSize[i] * 2.5 / sqrt(2.5 * 2.5 + way * way) * (cabin ? 0.5 : 0.9) : v.wallGain[i];
+            if (v.wallGain[i] < 1e-4)
+                v.wallDelay[i] = delay[i];
+        }
+        for (int i = 0; i < Frames; i++)
+        {
+            double back[2];
+
+            v.past[v.now] = 0.5f * (out[2 * i] + out[2 * i + 1]);
+            for (int j = 0; j < 2; j++)
+            {
+                v.wallGain[j] += (level[j] - v.wallGain[j]) * 0.0006;
+                v.wallDelay[j] += (delay[j] - v.wallDelay[j]) * 0.0003;
+
+                const int whole = (int)v.wallDelay[j];
+                const double part = v.wallDelay[j] - whole;
+                const size_t mask = v.past.size() - 1;
+                const double x = v.past[(v.now - whole) & mask] * (1.0 - part) + v.past[(v.now - whole - 1) & mask] * part;
+
+                v.wallTone[j] += tone * (x - v.wallTone[j]);
+                back[j] = v.wallGain[j] * v.wallTone[j];
+            }
+            v.now = (v.now + 1) & (v.past.size() - 1);
+            out[2 * i] += (float)(0.95 * back[0] + 0.4 * back[1]);
+            out[2 * i + 1] += (float)(0.95 * back[1] + 0.4 * back[0]);
+        }
+    }
 
     if (v.stereo)
     {

@@ -91,7 +91,7 @@ tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle le
 
 - **`pare-brise` : les gouttes marchent**, essuyées par les balais. Essayé sur une copie de la Boxer avec des coordonnées de 0 à 1 sur ses vitres. Il manque seulement votre découpe :
   un objet avec le pare-brise seul. Le moteur suppose deux pivots en bas, à 30 et 72 % de la largeur.
-- **Circuits** : flaques et reflets sont calculés pour tout bitume reconnu. `bitume-flaques.png` n'est pas encore lu.
+- **Circuits** : flaques et reflets sont calculés pour tout bitume reconnu. `bitume-flaques.png` est lu (voir la fin).
 - Piste mouillée : elle sèche d'abord sous les roues.
 
 ## Rétroviseurs et vue tableau de bord (2027-01-01)
@@ -116,3 +116,39 @@ tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle le
   leurs : le moteur les reconnaît à leur forme et à leur couleur.
 - Pour faire mieux, posez `nom-hiver.png`, `nom-automne.png` ou `nom-printemps.png` à côté de l'image : elle la remplace telle quelle.
 - Un nom qui contient `grass`, `herbe`, `tree`, `arbre`, `bush` ou `forest` est reconnu.
+
+## Pluie vue du cockpit (2027-01-01, 17 h)
+
+- **Il ne pleut plus dans l'habitacle** : dans les vues pilote et tableau de bord, aucune goutte ni gerbe n'est dessinée à moins de 2,5 m de l'œil. Vu sur la Boxer, Jarama, pluie forte.
+- **Rétroviseurs** : l'eau soulevée par la voiture elle-même y est cinq fois moins dense, celle des autres est inchangée. Vu jusqu'à 118 km/h : la route et les voitures restent visibles.
+  Le facteur 5 est une estimation : aucune mesure trouvée.
+- **Zone essuyée** : calculée d'après `Wipers` et la taille de `pare-brise`. Boxer : axes à 21 et 54 %, portée 0,62 et 0,69 m, 85 et 87 degrés. Comparée aux balais image par image : elle les suit.
+- **`Dashboard`** : « sans unité » ajouté dans `habillage/COCKPIT.md`, pareil pour `Mirrors` et `Wipers`.
+
+## Nevers Magny-Cours (2027-01-01, 17 h)
+
+Les formats sont dans `travaux/accords-circuit.md`.
+
+1. **Limites de piste** : la bordure compte si elle est plate et de la même surface que la bande principale (`asphalt`). Les bordures en `road1`, jusqu'à 29 m, restent des dégagements.
+   Pas encore essayé au freinage d'Adélaïde.
+2. **Panneaux** : corrigé, `ENSEMBLE=True` est possible. Écrit, pas encore vu allumé.
+3. **Vibreurs** : sections `Left Kerb` et `Right Kerb`. Essayé sur la ligne droite des stands : la télémétrie affiche « vibreur » sous la bonne roue. À déclarer chez vous.
+4. **Éclairage** : section `Track Lamps`. Essayé avec quatre mâts aux stands : la piste, les murs et les voitures sont éclairés. À déclarer chez vous.
+5. **Départ lancé** : `pole position side rolling` est lu. Pas encore essayé.
+6. **Course sans fin** : quand il ne reste plus personne en course, elle se termine 10 secondes plus tard. Pas encore essayé.
+7. **Ligne d'arrivée** : pas fait.
+8. **`bitume-flaques.png`** est lu. Essayé avec des bandes sur Jarama : elles se voient sur piste mouillée, à peine sur piste humide.
+
+## Adhérence de la Boxer en cercle lent (2027-01-01)
+
+La Cavallo fait 0,96 g en cercle, comme la vraie (fastestlaps.com) : la physique commune est bonne, c'est un réglage de la voiture. Mesuré en cercle :
+
+| Réglage | Rayon 46 m, vers 95 km/h | Rayon 250 m, vers 230 km/h |
+| --- | --- | --- |
+| actuel | 1,56 g | 1,77 g |
+| `mu` x 0,90, freins à 20500 kPa | 1,40 g | 1,64 g |
+| le même, `lateral mu factor` 0,95 | 1,34 g | 1,57 g |
+| vraie voiture | 1,16 à 1,18 g | 1,95 g (pointe) |
+
+- Le freinage de 100 à 0 ne change pas (28,5 m au lieu de 28,3) : aujourd'hui ce sont les freins qui le limitent, pas les pneus. On peut donc baisser `mu` sans rallonger le freinage.
+- Mais baisser `mu` seul enlève autant à haute vitesse. L'écart entre lent et rapide vient de l'appui : vérifier celui de la voiture avant de toucher aux pneus. À vous de choisir.

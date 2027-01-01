@@ -30,6 +30,7 @@ uniform float paillettes;
 
 //@ombres
 //@phares
+uniform vec3 lueurMats;  // lux of the lamps of the track where the car is
 
 vec3 fog_Func(vec3 color)
 {
@@ -112,8 +113,8 @@ void main()
         mirror = 0.04 + 0.76 * pow(1.0 - facing, 5.0);
     }
 #endif
-    if (nbPhares > 0)
-        color.rgb += diffuse.rgb * phares(pos, n, 0.03);
+    if (nbPhares > 0 || matsAllumes > 0.0)
+        color.rgb += diffuse.rgb * phares(pos, n, 0.03, lueurMats);
 
     if (reflectionMappingMethod != 0)
         color = mix(color, vec4(vec3(textureCube(reflectionMapCube, reflect(v, n))), 1.0), mirror);

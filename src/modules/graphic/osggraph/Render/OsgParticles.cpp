@@ -377,7 +377,7 @@ osg::Node *SDPuffs::create(osg::Texture2D *image, bool falls, bool glows)
     puffs.clear();
     geometry = new osg::Geometry;
     centres = new osg::Vec3Array(4 * Most);
-    corners = new osg::Vec2Array(4 * Most);
+    corners = new osg::Vec3Array(4 * Most);
     colors = new osg::Vec4Array(4 * Most);
 
     osg::ref_ptr<osg::Vec2Array> places = new osg::Vec2Array(4 * Most);
@@ -456,7 +456,7 @@ void SDPuffs::draw()
         for (int q = 0; q < 4; q++)
         {
             (*centres)[4 * i + q] = p.pos;
-            (*corners)[4 * i + q] = corner[q];
+            (*corners)[4 * i + q].set(corner[q].x(), corner[q].y(), (float)p.owner);
             (*colors)[4 * i + q] = color;
         }
     }
@@ -481,8 +481,13 @@ void SDParticleSystemManager::initialize(tSituation *s, const tTrack *t)
 
     node->addChild(marks.create(4 * s->_ncars));
     for (int e = 0; e < NbEffects; e++)
-        node->addChild(systems[e].create(e == Smoke || e == Dust || e == Spray ? soft.get() : round.get(),
-            e == Stones || e == Clods || e == Sparks, e == Sparks));
+    {
+        osg::Node *puffs = systems[e].create(e == Smoke || e == Dust || e == Spray ? soft.get() : round.get(),
+            e == Stones || e == Clods || e == Sparks, e == Sparks);
+
+        puffs->getOrCreateStateSet()->addUniform(new osg::Uniform("embruns", e == Spray ? 1.0f : 0.0f));
+        node->addChild(puffs);
+    }
 
     osg::ref_ptr<osg::StateSet> side = flameState(true), front = flameState(false);
 
@@ -556,6 +561,7 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
             break;
         }
         puff.color = c;
+        puff.owner = wheel / 4;
         // All along the way since the last picture, not in a heap. What is thrown has 0.45 of the speed of the car.
         puff.pos = pos + osg::Vec3(0.12f * random11(), 0.12f * random11(), 0.04f);
         if (effect == Spray)

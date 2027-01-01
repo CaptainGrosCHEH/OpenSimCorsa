@@ -1034,6 +1034,15 @@ ReCarsSortCars(void)
         j = 0;
     }
     }
+    // Nobody left to cross the line: the race ends by itself a little later
+    static double lastRunning = 0;
+    bool running = s->_raceType != RM_TYPE_RACE || ReStageActive() || s->currentTime < lastRunning;
+    for (i = 0; i < s->_ncars && !running; i++)
+        running = !(s->cars[i]->_state & (RM_CAR_STATE_OUT | RM_CAR_STATE_ELIMINATED));
+    if (running)
+        lastRunning = s->currentTime;
+    else if (s->currentTime > lastRunning + 10.0)
+        allfinish = 1;
     // Places inside each category.
     bool classes = false;
     for (i = 1; i < s->_ncars && !classes; i++)
