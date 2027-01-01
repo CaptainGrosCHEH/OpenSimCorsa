@@ -37,6 +37,8 @@ font 1024 pixels ou moins). Un fichier de même nom dans `contenu/` remplace l'o
 
 ## Règles
 
+- **Réaliste, pas spectaculaire** : ce que verrait l'œil d'un pilote. Halo très discret, couleurs non saturées, pas de flou ajouté.
+  Comparer à des photos et vidéos embarquées du vrai circuit, à la même heure et par le même temps.
 - Un réglage par effet dans le launcher, page Affichage, chacun pouvant être coupé. Tout coupé : **la même image qu'aujourd'hui**.
 - Si un shader ne se compile pas sur son PC, revenir à l'ancien rendu et l'écrire dans le journal. Jamais d'écran noir.
 - Ne pas modifier `speed-dreams-data/` : les nouveaux fichiers vont dans `habillage/data/`, qui passe par-dessus.

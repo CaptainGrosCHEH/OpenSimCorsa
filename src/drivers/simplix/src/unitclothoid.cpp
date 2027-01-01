@@ -873,14 +873,30 @@ bool TClothoidLane::LoadPointsFromFile(const char* TrackLoad)
     goto end;
   }
 
-  for (int i = 0; i < cJSON_GetArraySize(points); i++)
+  // The track may have been changed since: its sections are then no longer the same, and the
+  // rest of the robot would read after the end of the path.
+  if (cJSON_GetArraySize(points) != oTrack->Count())
   {
-    const cJSON *p = cJSON_GetArrayItem(points, i);
+    LogSimplix.info("%s: made for another version of the track (%d points, not %d), computed again\n",
+      TrackLoad, cJSON_GetArraySize(points), oTrack->Count());
+    goto end;
+  }
+
+  for (const cJSON *p = points->child; p; p = p->next)
+  {
+    const int i = (int)vec.size();
     TPathPt pt((*oTrack)[i]);
 
     if (ReadPoint(p, pt))
     {
       LogSimplix.error("%s: failed to read point %d\n", TrackLoad, i);
+      goto end;
+    }
+    // Same number of sections, but elsewhere: the track was moved or reshaped
+    if (fabs(pt.Center.x - oPathPoints[i].Center.x) > 0.5 || fabs(pt.Center.y - oPathPoints[i].Center.y) > 0.5
+      || fabs(pt.Center.z - oPathPoints[i].Center.z) > 0.5)
+    {
+      LogSimplix.info("%s: made for another version of the track (section %d moved), computed again\n", TrackLoad, i);
       goto end;
     }
 

@@ -4,6 +4,10 @@ Jeu de course de Sébastien (GitHub : CaptainGrosCHEH), dérivé personnel de Sp
 sous **Windows 11** en 2560x1440 avec un volant Thrustmaster T300RS, un pédalier et un frein à main
 Fanatec. Il n'est pas développeur.
 
+- **But du jeu : une simulation automobile réaliste**, pas un jeu réglé selon les goûts de quelqu'un. Physique, son, image et
+  retour de force se règlent d'après la réalité : données du constructeur, mesures, enregistrements et vidéos de la vraie voiture.
+  Chercher ces sources avant de régler, les citer dans le commit, et dire ce qui reste une estimation. Les réglages de
+  confort sont permis dans le launcher, mais la valeur de départ est la plus réaliste. Si une demande s'éloigne du réel, le lui dire.
 - Lui répondre **en français**, en le tutoyant, court et en mots simples. Dire honnêtement ce qui
   n'a pas été essayé sur son matériel.
 - Il veut un **.zip complet à décompresser et lancer**, pas des instructions de compilation.
