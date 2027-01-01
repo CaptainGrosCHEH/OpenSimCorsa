@@ -38,6 +38,7 @@ private :
     osg::ref_ptr<osg::Uniform> lightVector;
     osg::ref_ptr<osg::Uniform> lightPower;
     osg::ref_ptr<osg::Uniform> ambientColor;
+    osg::ref_ptr<osg::Uniform> dials;
     osg::ref_ptr<osg::Uniform> shininess;
 
     osg::ref_ptr<osg::Uniform> reflectionMappingMethod;
@@ -48,6 +49,7 @@ private :
 public :
     SDCarShader(osg::Node *car, SDCar *c);
     void update(const osg::Matrixf &view);
+    void setDials(float level);
 };
 
 } // namespace osggraph

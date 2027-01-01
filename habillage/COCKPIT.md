@@ -51,6 +51,7 @@ Section `Muffler`, facultative : le silencieux. Sans elle, l'échappement reste 
 | `kind` | `street` (deux chambres, feutré), `sport` (une chambre), `race` (presque droit, juste moins criard), `none` |
 | `valves` | `yes` : des clapets contournent le silencieux, le son redevient libre |
 | `valves open`, en `rpm` | régime d'ouverture (4000). Ils se referment 12 % plus bas |
+| `valves full`, en `rpm` | facultatif : régime où ils sont ouverts en grand. Entre les deux, ils s'ouvrent peu à peu. Sans lui, d'un coup |
 | `valves throttle`, en `%` | accélérateur à partir duquel ils s'ouvrent (60). Il faut le régime **et** l'accélérateur |
 | `engine place` | `front`, `middle` ou `rear` : d'où vient le bruit du moteur, vu de l'extérieur. Sans lui, deviné d'après le poids sur l'avant |
 

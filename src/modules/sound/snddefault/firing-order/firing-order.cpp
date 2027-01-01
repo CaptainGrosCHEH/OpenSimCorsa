@@ -314,6 +314,7 @@ struct EngineSpec {
     Muff   muffler = Muff::None;                 // None = nothing at all changes, neither sound nor load
     bool   valves = false;                       // passage around the muffler, opened by revs and gas
     double valvesOpen = 4000, valvesThrottle = 0.6;      // rpm, 0..1
+    double valvesFull = 0;                               // rpm where they are wide open, 0: at once
 
     double litres = 2, boreStroke = 1.0, compression = 10.5, rodRatio = 1.7;
     double idle = 850, redline = 6500, inertia = 0.12;
@@ -1362,7 +1363,10 @@ private:
             valveShut += DT;
             if (valveShut > 0.35) valveOpen = false;
         } else valveShut = 0;
-        valve = clampd(valve + (valveOpen ? DT : -DT) / 0.2, 0, 1);
+        double wanted = valveOpen ? 1 : 0;
+        if (valveOpen && spec.valvesFull > spec.valvesOpen)                  // little by little, not less than a crack
+            wanted = clampd((r - spec.valvesOpen) / (spec.valvesFull - spec.valvesOpen), 0.1, 1);
+        valve += clampd(wanted - valve, -DT / 0.2, DT / 0.2);
     }
 
     // Run the same junctions and reflections for the exhaust and the noise to subtract.

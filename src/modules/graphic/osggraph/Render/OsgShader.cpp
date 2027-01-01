@@ -133,7 +133,7 @@ public:
     }
 
 private:
-    enum { ReliefUnit = 5, GlossUnit = 6 }; // 0 to 3: the model, 2: reflections too
+    enum { ReliefUnit = 5, GlossUnit = 6, NightUnit = 7 }; // 0 to 3: the model, 2: reflections too
 
     osg::Texture2D *find(const std::string &image, const char *what)
     {
@@ -201,7 +201,10 @@ private:
         osg::Texture2D *relief = find(image->getFileName(), "-relief"),
             *gloss = find(image->getFileName(), "-brillance");
 
-        if (!relief && !gloss)
+        // What is lit by itself at night: the dials, "cadran-nuit.png"
+        osg::Texture2D *night = find(image->getFileName(), "-nuit");
+
+        if (!relief && !gloss && !night)
             return NULL;
 
         if (!program)
@@ -226,6 +229,10 @@ private:
             own->setTextureAttribute(ReliefUnit, relief);
         if (gloss)
             own->setTextureAttribute(GlossUnit, gloss);
+        if (night)
+            own->setTextureAttribute(NightUnit, night);
+        own->addUniform(new osg::Uniform("nightmap", (int)NightUnit));
+        own->addUniform(new osg::Uniform("nuit", night ? 1.0f : 0.0f));
         own->addUniform(new osg::Uniform("reliefmap", (int)ReliefUnit));
         own->addUniform(new osg::Uniform("glossmap", (int)GlossUnit));
         own->addUniform(new osg::Uniform("relief", relief ? 1.0f : 0.0f));
@@ -274,6 +281,10 @@ SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
     specularColor = new osg::Uniform("specularColor", osg::Vec4(0.8f, 0.8f, 0.8f, 1.0f));
     stateset->addUniform(specularColor);
 
+    dials = new osg::Uniform("cadrans", 0.0f);
+    dials->setDataVariance(osg::Object::DYNAMIC);
+    stateset->addUniform(dials);
+
     lightVector = stateset->getOrCreateUniform("lightvector",osg::Uniform::FLOAT_VEC3);
     lightPower = stateset->getOrCreateUniform("lightpower",osg::Uniform::FLOAT_VEC4);
     ambientColor = stateset->getOrCreateUniform("ambientColor",osg::Uniform::FLOAT_VEC4);
@@ -296,11 +307,18 @@ SDCarShader::SDCarShader(osg::Node *car, SDCar *c)
     car->accept(materials);
 }
 
+void SDCarShader::setDials(float level)
+{
+    dials->set(level);
+}
+
 void SDCarShader::update(const osg::Matrixf &view)
 {
     SDRender * ren = getRender();
-    osg::Vec3f sun_pos= ren->getSky()->getSun()->getSunPosition();
-    osg::Vec4f sun_color = ren->getSky()->get_sun_color();
+    // At night, the moon. The sun went on lighting the cars, from under the ground.
+    const float night = ren->getMoonlight();
+    osg::Vec3f sun_pos = ren->getSky()->get_main_light_source_position();
+    osg::Vec4f sun_color = ren->getSky()->get_sun_color() * (1.0f - night) + SDRender::Moon * night;
     osg::Vec4f scene_color = ren->getSceneColor();
 
     osg::Vec4f lv = osg::Vec4f(sun_pos.x(),sun_pos.y(),sun_pos.z(),0.0f);

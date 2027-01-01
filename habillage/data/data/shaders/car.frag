@@ -24,6 +24,7 @@ uniform float paillettes;
 #endif
 
 //@ombres
+//@phares
 
 vec4 reflectionMappingContribution(vec3 reflectDirection)
 {
@@ -96,6 +97,9 @@ void main()
         fcolor.rgb = min(vec3(ambientColor) * vec3(diffuse) + body * sun, vec3(0.95)) + min(shine * sun, vec3(1.5));
     }
 #endif
+
+    if (nbPhares > 0)
+        fcolor.rgb += vec3(diffuse) * phares(pos, normalize(normal), 0.03);
 
     if(reflectionMappingMethod!=0)
 	{

@@ -1183,7 +1183,7 @@ static const char* pszLogoTexExt = ".png";
 static const char* pszWheel3DTexName = "wheel3d"; // Warning: Must be consistent with wheel<i>.ac/acc
 static const char* pszWheel3DTexExt = ".png";
 
-static const char* apszExcludedSkinNamePrefixes[] = { "rpm", "speed", "int", "relief", "brillance" };
+static const char* apszExcludedSkinNamePrefixes[] = { "rpm", "speed", "int", "relief", "brillance", "nuit" };
 static const int nExcludedSkinNamePrefixes = sizeof(apszExcludedSkinNamePrefixes) / sizeof(char*);
 
 
@@ -1237,7 +1237,7 @@ void GfDriver::getPossibleSkinsInFolder(const std::string& strCarId,
                     continue;
 
                 // The relief and the gloss of a paint ("<car>-orange-relief.png") are not paints.
-                static const std::string Details[] = { "-relief", "-brillance" };
+                static const std::string Details[] = { "-relief", "-brillance", "-nuit" };
                 bool bDetail = false;
                 for (const std::string& strEnd : Details)
                     if (strSkinName.length() > strEnd.length()

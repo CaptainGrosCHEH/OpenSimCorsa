@@ -96,11 +96,14 @@ static std::string source(const std::string &file, const std::string &defines)
         if (!name.empty())
             head += "#define " + name + "\n";
 
-    static const char Here[] = "//@ombres";
-    const std::string::size_type place = text.find(Here);
+    // Parts that several shaders share
+    for (const std::string part : { "ombres", "phares" })
+    {
+        const std::string::size_type place = text.find("//@" + part);
 
-    if (place != std::string::npos)
-        text.replace(place, strlen(Here), readFile("ombres.glsl"));
+        if (place != std::string::npos)
+            text.replace(place, 3 + part.size(), readFile(part + ".glsl"));
+    }
 
     const std::string::size_type version = text.find("#version");
     const std::string::size_type line = version == std::string::npos ? 0 : text.find('\n', version) + 1;

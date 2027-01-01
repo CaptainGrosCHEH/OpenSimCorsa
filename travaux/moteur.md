@@ -8,16 +8,15 @@ Livrer un zip par lot. Ne modifier ni la Boxer, ni Magny-Cours : leurs discussio
 
 ## Lot 1 : voir et être vu
 
-1. **(S) Feux visibles à travers les voitures**, et même devant les compteurs. Cause probable : `PolygonOffset(-10000, -10000)` dans
-   `Car/OsgCarLight.cpp`, `loadStates()`, qui les fait passer devant tout. Les décoller un peu vers la caméra suffit.
-2. **(S) Les phares n'éclairent rien**, ni ceux du joueur ni ceux des robots (qui les ont allumés en permanence) : ce sont seulement des images.
-   Ajouter un vrai faisceau sur la piste, le décor et les voitures : code et route, portée et coupure réalistes. Tenir compte du nombre
-   de voitures : au plus près, éclairage complet ; au loin, le halo suffit.
-3. **(S) Meilleurs feux** : forme du phare au lieu d'un rond, feux de position arrière visibles (presque invisibles aujourd'hui), stop nettement plus
-   fort, clignotants, feu de recul, feu de pluie arrière. Il n'existe que `RM_LIGHT_HEAD1` et `HEAD2` dans `car.h`.
-4. Phares allumés seuls la nuit et sous la pluie, avec le bouton pour les couper.
-5. Nuit trop noire : lune, étoiles, horizon. Voir aussi `lumiere.md`.
-6. Cadrans rétroéclairés quand les feux sont allumés : les chiffres sont illisibles la nuit, seules les aiguilles et l'écran se voient.
+1. ~~**(S) Feux visibles à travers les voitures**, et même devant les compteurs. Cause probable : `PolygonOffset(-10000, -10000)` dans `Car/OsgCarLight.cpp`, `loadStates()`, qui les fait passer devant tout. Les décoller un peu vers la caméra suffit.~~ (2027-01-01)
+2. ~~**(S) Les phares n'éclairent rien**, ni ceux du joueur ni ceux des robots (qui les ont allumés en permanence) : ce sont seulement des images. Ajouter un vrai faisceau sur la piste, le décor et les voitures : code et route, portée et coupure réalistes. Tenir compte du nombre de voitures : au plus près, éclairage complet ; au loin, le halo suffit.~~ (2027-01-01)
+3. ~~**(S) Meilleurs feux** : forme du phare au lieu d'un rond, feux de position arrière visibles (presque invisibles aujourd'hui), stop nettement plus fort, clignotants, feu de recul, feu de pluie arrière. Il n'existe que `RM_LIGHT_HEAD1` et `HEAD2` dans `car.h`.~~ (2027-01-01)
+4. ~~Phares allumés seuls la nuit et sous la pluie, avec le bouton pour les couper.~~ (2027-01-01)
+5. ~~Nuit trop noire : lune, étoiles, horizon. Voir aussi `lumiere.md`.~~ (2027-01-01)
+6. ~~Cadrans rétroéclairés quand les feux sont allumés : les chiffres sont illisibles la nuit, seules les aiguilles et l'écran se voient.~~ (2027-01-01)
+
+Reste du lot 1 : les faisceaux n'ont pas d'ombres (un phare éclaire à travers une voiture), ils n'éclairent ni les roues, ni la pluie, ni la fumée, et demandent l'option
+« Éclairage de la piste ». Intensités et adaptation de l'œil : estimées, à comparer à de vraies vidéos de nuit.
 
 ## Lot 2 : pluie et adhérence
 

@@ -346,7 +346,7 @@ void pageDisplay()
         { "Ombres douces", "Bords plus doux, et les voitures reçoivent l'ombre du décor.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SOFTSHADOWS, 0, YesNo, 0, 0, 0 },
         { "Ombres sur", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
-        { "Éclairage de la piste", "Grain du bitume, soleil rasant, route mouillée.",
+        { "Éclairage de la piste", "Grain du bitume, soleil rasant, route mouillée, faisceaux des phares la nuit.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCENERYLIGHT, 0, YesNo, 0, 0, 0 },
         { "Image finale", "Hautes lumières plus douces, halo du soleil, des phares et des flammes.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_FINALIMAGE, 0, YesNo, 0, 0, 0 },

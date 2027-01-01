@@ -55,3 +55,11 @@ Les noms sont **fixés**, vous pouvez préparer vos fichiers sans attendre le mo
 
 - **Voiture** : `habillage/COCKPIT.md`, « Feux », « Rétroviseurs », « Vue tableau de bord » et « Nuit, pluie ».
 - **Circuit** : `travaux/accords-circuit.md`. La section `Track Lights` de `jarama.xml` est vide : l'exemple complet est dans ce fichier.
+
+## Feux, nuit et réponses du 2027-01-01 (soir)
+
+- **Tous les `type` de feux de l'accord marchent**, avec `width`, `height`, `texture`, `yaw`, `pitch`. Une voiture sans feu `rear` reçoit ses feux de position
+  aux places de ses feux `brake`, plus faibles. Les faisceaux partent du milieu des feux `head1` et `head2`.
+- **Cadrans de nuit** : `<image>-nuit.png` marche. Exemple : `habillage/data/cars/models/sc-cavallo-360/sc-cavallo-360-int-nuit.png`.
+- **Freins trop éclairés : corrigé.** Disques et étriers reçoivent maintenant la même lumière que la carrosserie. **Il faut éclaircir les images assombries de la Boxer.**
+- **Clapets progressifs : fait.** `valves full`, en `rpm`, dans `Muffler` : ouverture proportionnelle entre `valves open` et lui. Absent : comme avant.

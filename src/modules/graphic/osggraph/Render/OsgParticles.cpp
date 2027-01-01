@@ -444,7 +444,9 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
         osgParticle::Particle model;
         osg::Vec3 v = velocity;
         const float shade = 0.90f + 0.10f * random01();
-        const osg::Vec3 c = color * shade;
+        // Smoke and dust give no light: dark at night, a little lit by the lamps around
+        const float night = effect == Sparks ? 0.0f : getRender()->getNight();
+        const osg::Vec3 c = color * (shade * (1.0f - 0.72f * night));
 
         switch (effect)
         {

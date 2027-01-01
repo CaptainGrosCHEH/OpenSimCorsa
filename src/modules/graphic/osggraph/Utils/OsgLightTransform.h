@@ -31,6 +31,8 @@ protected:
     osg::Matrix matrix;
     osg::Matrix appliedMatrix;
     double exponent;
+    double shift;   // m, towards the camera
+    double reach;   // m, beyond that distance it looks no smaller. 0: no limit
 
 public :
     SDLightTransform();
@@ -52,7 +54,10 @@ public :
     inline const osg::Vec3d& getPosition() const { return position; }
 
     inline void setNormal(const osg::Vec3d &n) { normal = n; normal.normalize(); }
-    inline const osg::Vec3d& getNormal() const { return position; }
+    inline const osg::Vec3d& getNormal() const { return normal; }
+
+    inline void setShift(double s) { shift = s; }
+    inline void setReach(double r) { reach = r; }
 
     inline void setMatrix(const osg::Matrix &m) { matrix = m; }
     inline const osg::Matrix& getMatrix() const { return matrix; }

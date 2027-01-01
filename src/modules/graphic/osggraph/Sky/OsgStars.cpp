@@ -28,6 +28,7 @@
 #include <osg/Point>
 #include <osg/ShadeModel>
 #include <osg/Node>
+#include <osg/Point>
 
 #include <tgf.h>
 
@@ -87,6 +88,9 @@ osg::Node* SDStars::build( int num, const osg::Vec3d star_data[], double star_di
     geometry->setNormalBinding(osg::Geometry::BIND_OFF);
     geometry->addPrimitiveSet(new osg::DrawArrays(GL_POINTS, 0, vl->size()));
     geode->addDrawable(geometry);
+    // One point of the screen is nothing at 2560x1440
+    stateSet->setAttributeAndModes(new osg::Point(1.8f));
+    stateSet->setMode(GL_POINT_SMOOTH, osg::StateAttribute::ON);
 
     return geode;
 }
