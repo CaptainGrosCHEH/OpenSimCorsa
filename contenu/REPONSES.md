@@ -109,3 +109,10 @@ tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle le
 - Les images des lampes vont dans le dossier du circuit.
 - Un circuit sans lampes est découpé en secteurs de 300 m environ ; les drapeaux s'affichent à l'écran. À partir de trois postes, ce sont eux qui font les secteurs.
 - Nevers Magny-Cours : départ lancé essayé avec 20 robots, sec et pluie, sans contact pendant le tour de formation.
+
+## Saisons (2027-01-01)
+
+- **Ça marche** sur Jarama et sur Nevers Magny-Cours sans rien faire : herbe ternie en hiver et en automne, arbres roux en automne, sans feuilles en hiver. Les pins et les arbres sombres gardent les
+  leurs : le moteur les reconnaît à leur forme et à leur couleur.
+- Pour faire mieux, posez `nom-hiver.png`, `nom-automne.png` ou `nom-printemps.png` à côté de l'image : elle la remplace telle quelle.
+- Un nom qui contient `grass`, `herbe`, `tree`, `arbre`, `bush` ou `forest` est reconnu.

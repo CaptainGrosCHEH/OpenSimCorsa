@@ -311,6 +311,9 @@ void pageDisplay()
 {
     static const char Selected[] = "OpenGL Selected Features";
     static const Choice units[] = { {"kph", "km/h"}, {"mph", "mph"}, {0, 0} };
+    static const Choice pressures[] = { {"bar", "bar"}, {"psi", "psi"}, {0, 0} };
+    static const Choice corners[] = { {"top right", "En haut à droite"}, {"bottom right", "En bas à droite"},
+        {"top left", "En haut à gauche"}, {"bottom left", "En bas à gauche"}, {0, 0} };
     static const Choice quality[] = { {GR_ATT_AGR_LITTLE, "Basse"}, {GR_ATT_AGR_MEDIUM, "Moyenne"},
         {GR_ATT_AGR_FULL, "Haute"}, {0, 0} };
     static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
@@ -359,7 +362,10 @@ void pageDisplay()
         { "Densité de la pluie", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_PRECIPDENSITY, "%", 0, 0, 100, 20, "%.0f %%" },
         { "Fumée des pneus", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SMOKENB, 0, 0, 0, 600, 0, "%d" },
         { "Traces de pneus par roue", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MAXSTRIPBYWHEEL, 0, 0, 0, 50, 0, "%d" },
-        { "Vitesse affichée en", 0, "config/osghudconfig.xml", "settings/speed", "unit", 0, units, 0, 0, 0 }
+        { "Vitesse affichée en", 0, "config/osghudconfig.xml", "settings/speed", "unit", 0, units, 0, 0, 0 },
+        { "Pression des pneus en", "À l'écran et dans la voiture.", "config/osghudconfig.xml", "settings/pressure", "unit", 0, pressures, 0, 0, 0 },
+        { "Télémétrie : place", "Touche I en course.", "config/telemetry.xml", "Telemetry", "corner", 0, corners, 0, 0, 0 },
+        { "Télémétrie : taille", 0, "config/telemetry.xml", "Telemetry", "size", "%", 0, 40, 100, 70, "%.0f %%" }
     };
     static const Choice mirrors[] = { {GR_VAL_MIRRORS_CAR, "Voiture"}, {GR_VAL_MIRRORS_VIRTUAL, "Virtuel, en haut de l'écran"},
         {GR_VAL_MIRRORS_BOTH, "Les deux"}, {GR_VAL_MIRRORS_NONE, "Aucun"}, {0, 0} };

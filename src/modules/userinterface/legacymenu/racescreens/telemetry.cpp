@@ -43,6 +43,8 @@
 #include "racescreens.h"
 
 static const char *ConfigFile = "config/telemetry.xml";
+static std::string corner = "top right";    // of the screen, where the panel is
+static float size = 0.7f;
 static const char *Folder = "telemetrie/";
 static const size_t MaxFiles = 10;
 static const float Trail = 3.0f; // s, trace of the accelerations
@@ -255,6 +257,8 @@ void RmTelemetryUpdate(tSituation *s)
         if (h)
         {
             shown = !strcmp(GfParmGetStr(h, "Telemetry", "shown", "no"), "yes");
+            corner = GfParmGetStr(h, "Telemetry", "corner", "top right");
+            size = clamp(GfParmGetNum(h, "Telemetry", "size", "%", 70.0f) / 100.0f, 0.4f, 1.0f);
             GfParmReleaseHandle(h);
         }
     }
@@ -663,7 +667,16 @@ void RmTelemetryDraw(tSituation *s)
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     if (shown)
+    {
+        // Drawn in the top right corner, then put where the player wants it: see the box of drawPanel
+        const bool left = corner.find("left") != std::string::npos, bottom = corner.find("bottom") != std::string::npos;
+
+        glPushMatrix();
+        glTranslatef(left ? 8 - (W - 420) * size : W - 8 - (W - 8) * size, bottom ? 8 - 302 * size : 828 - 828 * size, 0);
+        glScalef(size, size, 1);
         drawPanel(s, car, W);
+        glPopMatrix();
+    }
     if (lights)
         drawLights(s->_startLights, W);
     drawFlag(car, W);

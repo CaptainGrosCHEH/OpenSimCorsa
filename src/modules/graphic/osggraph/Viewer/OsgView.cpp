@@ -226,7 +226,8 @@ void SDView::updateMirrors(tSituation *s)
             other->useMirrors(real && other == car);
     if (virtualMirror)
         virtualMirror->setNodeMask(drawn ? NODE_MASK_ALL : NODE_MASK_NONE);
-    GfuiSetTopUsed(drawn ? mirrorTop + mirrorWidth * width / height / MirrorShape : 0.0f);
+    // Messages are always under this: there are flags and times at the top too
+    GfuiSetTopUsed(std::max(0.205f, drawn ? mirrorTop + mirrorWidth * width / height / MirrorShape : 0.0f));
 
     frames++;
     if ((!real && !drawn) || (mirrorEveryOther && frames % 2))

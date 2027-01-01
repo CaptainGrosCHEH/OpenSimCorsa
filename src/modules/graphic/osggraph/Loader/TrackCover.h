@@ -30,6 +30,9 @@ public:
     // To be added to the name of images in caches, as they are modified.
     static std::string suffix();
 
+    // The image to load instead of this one: herbe-hiver.png beside herbe.png, if there is one
+    static std::string file(const std::string &name);
+
     // Repaint an image if its name is the one of a ground or a tree.
     static void apply(osg::Image *image, const std::string &fileName);
 
@@ -40,6 +43,8 @@ public:
 
 private:
     static int state;
+    static int season;
+    static bool ownSeason;      // the image of this season was found
     static float wetness;
 
     // An image of the ground, with its colours when dry

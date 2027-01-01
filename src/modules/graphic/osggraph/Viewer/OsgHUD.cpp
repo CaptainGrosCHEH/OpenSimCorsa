@@ -566,6 +566,59 @@ osg::Vec3 SDHUD::calculatePosition(osg::BoundingBox mybb, const std::string &obj
     return position;
 }
 
+void SDHUD::addSmallBox(SmallBox &box, const char *title)
+{
+    osg::Geode *widget = hudWidgets["racelapsWidget"];
+    const osg::CopyOp deep(osg::CopyOp::DEEP_COPY_ARRAYS);
+
+    box.image = new osg::Geometry(*hudImgElements["lap-container"], deep);
+    box.title = new osgText::Text(*hudTextElements["lap-container-descr"]);
+    box.value = new osgText::Text(*hudTextElements["lap-container-totallaps"]);
+    box.title->setText(title, osgText::String::ENCODING_UTF8);
+    box.title->setCharacterSize(box.title->getCharacterHeight() * 0.72f);
+    box.title->setAlignment(osgText::Text::LEFT_CENTER);
+    box.value->setAlignment(osgText::Text::RIGHT_CENTER);
+    widget->addDrawable(box.image.get());
+    widget->addDrawable(box.title.get());
+    widget->addDrawable(box.value.get());
+    box.image->setDataVariance(osg::Object::DYNAMIC);
+    box.value->setDataVariance(osg::Object::DYNAMIC);
+    box.title->setDataVariance(osg::Object::DYNAMIC);
+}
+
+void SDHUD::updateSmallBox(SmallBox &box, bool visible, const std::string &value, const osg::BoundingBox &beside)
+{
+    const unsigned mask = visible ? NODE_MASK_ALL : NODE_MASK_NONE;
+    osg::Geometry *model = hudImgElements["lap-container"];
+    const osg::BoundingBox from = model->getBoundingBox();
+    const osg::Vec3 shift(beside.xMax() + 4 * hudScale - from.xMin(), beside.yMin() - from.yMin(), 0);
+
+    box.image->setNodeMask(mask);
+    box.title->setNodeMask(mask);
+    box.value->setNodeMask(mask);
+    if (!visible)
+        return;
+
+    // It follows the one of the lap, that the player can move
+    const osg::Vec3Array &points = *static_cast<osg::Vec3Array *>(model->getVertexArray());
+    osg::Vec3Array &copy = *static_cast<osg::Vec3Array *>(box.image->getVertexArray());
+
+    if (copy[0] != points[0] + shift)
+    {
+        for (size_t i = 0; i < points.size(); i++)
+            copy[i] = points[i] + shift;
+        copy.dirty();
+        box.image->dirtyBound();
+        box.image->dirtyDisplayList();
+        const osg::BoundingBox to = box.image->getBoundingBox();
+        const float z = hudTextElements["lap-container-descr"]->getPosition().z(), middle = (to.yMin() + to.yMax()) / 2;
+
+        box.title->setPosition(osg::Vec3(to.xMin() + 22 * hudScale, middle, z));
+        box.value->setPosition(osg::Vec3(to.xMax() - 14 * hudScale, middle, z));
+    }
+    box.value->setText(value);
+}
+
 std::string SDHUD::formatLaptime(tdble sec, int sgn)
 {
     std::ostringstream lapTimeString;
@@ -1456,18 +1509,36 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
 
 //laps box
     temp.str("");
-    if (s->_totTime > s->currentTime)
+
+    const bool timed = s->_totTime > s->currentTime;
+
+    if (timed)
     {
-        // Timed session: time left
         const int left = (int)(s->_totTime - MAX(0.0, s->currentTime));
         if (left >= 3600)
             temp << left / 3600 << "h" << std::setw(2) << std::setfill('0') << left / 60 % 60;
         else
             temp << left / 60 << ":" << std::setw(2) << std::setfill('0') << left % 60;
     }
-    else if (s->_totLaps > 0)
+    if (!timeLeft.image)
+    {
+        addSmallBox(timeLeft, GfuiTranslate("LEFT"));
+        addSmallBox(lapTime, GfuiTranslate("TIME"));
+    }
+
+    char lap[32];
+    const int tenths = (int)(MAX(0.0, currCar->_curLapTime) * 10);
+
+    snprintf(lap, sizeof(lap), "%d:%02d.%d", tenths / 600, tenths / 10 % 60, tenths % 10);
+    updateSmallBox(timeLeft, timed, temp.str(), hudImgElements["position-container"]->getBoundingBox());
+    updateSmallBox(lapTime, currCar->_laps > 0 && s->currentTime > 0 && !(currCar->_state & RM_CAR_STATE_FINISH),
+        lap, hudImgElements["lap-container"]->getBoundingBox());
+
+    temp.str("");
+    if (!timed && s->_totLaps > 0)
         temp << s->_totLaps;
     hudTextElements["lap-container-totallaps"]->setText(temp.str());
+    hudTextElements["lap-container-separator"]->setNodeMask(temp.str().empty() ? NODE_MASK_NONE : NODE_MASK_ALL);
     temp.str("");
     temp << (s->_totLaps > 0 && s->_totTime <= 0 ? MIN(currCar->_laps, s->_totLaps) : currCar->_laps);
     hudTextElements["lap-container-currentlap"]->setText(temp.str());
@@ -1540,7 +1611,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         hudImgElements["laptime-last-background-red"]->setNodeMask(NODE_MASK_NONE);
 
         //show laptime
-        hudTextElements["laptime-last-time"]->setText(formatLaptime(currCar->_curLapTime,0));
+        hudTextElements["laptime-last-time"]->setText(currCar->_lastLapTime > 0 ? formatLaptime(currCar->_lastLapTime,0) : std::string("--:--.---"));
 
         //on the last sector show the total lap time
         if (currCar->_currentSector == currCar->_nbSectors-1)
@@ -1895,13 +1966,18 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         temp.str("");
         tireNameText.str("");
         //set the current tire temp (internally the tire temp is in KPA *1000 so we wanto to convert it ot PSI)
-        temp << currCar->_tyreCurrentPressure(i) * 0.145038 / 1000;
+        // One unit for the whole game, chosen in the launcher
+        const bool bars = strcmp(GfParmGetStr(paramHandle, "settings/pressure", "unit", "bar"), "psi") != 0;
+        if (bars)
+            temp << std::fixed << std::setprecision(2) << currCar->_tyreCurrentPressure(i) / 100000 << std::setprecision(1);
+        else
+            temp << currCar->_tyreCurrentPressure(i) * 0.145038 / 1000;
         tireNameText << "tire-" << tireName.str().c_str()  << "-pressures";
         hudTextElements[tireNameText.str().c_str()]->setText(temp.str());
 
         //set the temperature unit
         temp.str("");
-        temp << "PSI";
+        temp << (bars ? "bar" : "PSI");
         tireNameText.str("");
         tireNameText << "tire-" << tireName.str().c_str()  << "-pressures-unit";
         hudTextElements[tireNameText.str().c_str()]->setText(temp.str());
@@ -2011,7 +2087,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
 
     //timeof day
     temp.str("");
-    double timeofday = SimTimeOfDay + s->currentTime;
+    double timeofday = fmod(SimTimeOfDay + s->currentTime + 86400.0, 86400.0);
 
     int hours = (int)(timeofday/60/60);
     int minutes = (int)((timeofday - (hours*60*60))/60);
@@ -2023,7 +2099,7 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         temp << hours << ":";
     }
     if(minutes < 10){
-        temp << "0" << minutes << ".";
+        temp << "0" << minutes << ":";
     }else{
         temp << minutes << ":";
     }
@@ -2033,6 +2109,8 @@ void SDHUD::Refresh(tSituation *s, const SDFrameInfo* frameInfo,
         temp << seconds;
     }
     hudTextElements["trackdata-time-data"]->setText(temp.str());
+    if (strcmp(GfuiTranslate("Time of day"), "Time of day"))
+        hudTextElements["trackdata-time"]->setText(GfuiTranslate("Time of day"));
 
     //SimClouds 0=none, 1=cirrus, 2=few, 3=many, 7=full
     //SimRain  0=none, 1=little, 2=medium, 3=heavy

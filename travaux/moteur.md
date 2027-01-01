@@ -50,13 +50,15 @@ lancé : pas en réseau. Tout est dans `racecontrol.cpp`. Estimations : vitesse 
 
 ## Lot 5 : affichage
 
-18. Heure fausse avant un départ à minuit (« 00:00.0-1 ») : temps négatif dans `OsgHUD.cpp`, vers la ligne 2014. L'étiquette « Temps » devrait dire « Heure ».
-19. « DERN. » affiche le tour en cours au lieu du dernier tour.
-20. « TOUR 1/9:45 » mélange numéro du tour et temps restant : les séparer.
-21. Pressions en PSI à l'écran, en bar dans la voiture : une seule unité, au choix.
-22. Télémétrie (touche I) : elle couvre le compte-tours et l'écran de bord. Pouvoir la déplacer ou la réduire.
-23. Conseils encore en anglais pendant le chargement, police difficile à lire.
-24. Hiver : arbres et herbe d'été à -1,8 °C. Arbres sans feuilles ou herbe terne selon la saison, pour tous les circuits.
+18. ~~Heure fausse avant un départ à minuit (« 00:00.0-1 ») : temps négatif dans `OsgHUD.cpp`, vers la ligne 2014. L'étiquette « Temps » devrait dire « Heure ».~~ (2027-01-01)
+19. ~~« DERN. » affiche le tour en cours au lieu du dernier tour.~~ (2027-01-01)
+20. ~~« TOUR 1/9:45 » mélange numéro du tour et temps restant : les séparer.~~ (2027-01-01)
+21. ~~Pressions en PSI à l'écran, en bar dans la voiture : une seule unité, au choix.~~ (2027-01-01)
+22. ~~Télémétrie (touche I) : elle couvre le compte-tours et l'écran de bord. Pouvoir la déplacer ou la réduire.~~ (2027-01-01)
+23. ~~Conseils encore en anglais pendant le chargement, police difficile à lire.~~ (2027-01-01)
+24. ~~Hiver : arbres et herbe d'été à -1,8 °C. Arbres sans feuilles ou herbe terne selon la saison, pour tous les circuits.~~ (2027-01-01)
+
+Reste du lot 5 : les collines lointaines de l'horizon gardent leurs couleurs d'été. Les pressions de l'écran des réglages d'avant course ne suivent pas le choix bar ou psi.
 
 ## Demandes déjà écrites par la discussion « voiture »
 

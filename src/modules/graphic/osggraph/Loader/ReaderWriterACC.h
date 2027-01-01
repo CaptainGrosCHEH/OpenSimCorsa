@@ -236,7 +236,7 @@ public:
 
         if (i == TextureData::mTextureImageMap.end())
         {
-            mImage = osgDB::readRefImageFile(absFileName, options);
+            mImage = osgDB::readRefImageFile(TrackCover::file(absFileName), options);
             GfLogDebug("Loaded image %s \n", absFileName.c_str());
 
             if (!mImage.valid())

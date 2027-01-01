@@ -83,6 +83,13 @@ Dans le launcher, page Course, partie REGLES :
   temps.
 Une penalite est ajoutee a ton temps, a l'arret suivant ou a l'arrivee.
 
+ECRAN DE COURSE
+TEMPS : le tour en cours. DERN. : le dernier tour. RESTE : le temps restant, dans
+une course au temps. Launcher, page AFFICHAGE : pressions en bar ou en psi, place
+et taille de la telemetrie (touche I).
+Saisons (page Circuit et meteo) : herbe et arbres changent avec elles. En hiver,
+les arbres perdent leurs feuilles, sauf les pins et les sapins.
+
 VUES
 E : vue suivante (pilote, tableau de bord, capot, pare-chocs, derriere, derriere
 plus loin). "Tableau de bord" : sans volant ni pilote.
