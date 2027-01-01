@@ -48,6 +48,15 @@
 		<attnum name="zpos" val="0.85" unit="m"/>
 	</section>
 
+	<!-- Vue sans volant : compteurs, route et retroviseur central ensemble. Sans unite, voir habillage/COCKPIT.md -->
+	<section name="Dashboard">
+		<attnum name="xpos" val="-0.06"/>
+		<attnum name="ypos" val="0.34"/>
+		<attnum name="zpos" val="0.87"/>
+		<attnum name="pitch" val="-3"/>
+		<attnum name="fov" val="62"/>
+	</section>
+
 	<section name="Sound">
 		<attstr name="engine sample" val="360.wav"/>
 		<attstr name="engine model" val="Challenge V8"/>
@@ -69,6 +78,29 @@
 				<attnum name="threshold" val="0"/>
 				<attstr name="car" val="sc-cavallo-360.acc"/>
 				<attstr name="wheels" val="yes"/>
+			</section>
+		</section>
+
+		<section name="Wipers">
+			<section name="1">
+				<attstr name="model" val="balai-g.acc"/>
+				<attnum name="xpos" val="1.0752"/>
+				<attnum name="ypos" val="0.36035"/>
+				<attnum name="zpos" val="0.62873"/>
+				<attnum name="xaxis" val="0.4137"/>
+				<attnum name="yaxis" val="0.05751"/>
+				<attnum name="zaxis" val="0.90859"/>
+				<attnum name="angle" val="-98"/>
+			</section>
+			<section name="2">
+				<attstr name="model" val="balai-d.acc"/>
+				<attnum name="xpos" val="1.0925"/>
+				<attnum name="ypos" val="-0.1001"/>
+				<attnum name="zpos" val="0.62618"/>
+				<attnum name="xaxis" val="0.42091"/>
+				<attnum name="yaxis" val="-0.016997"/>
+				<attnum name="zaxis" val="0.90694"/>
+				<attnum name="angle" val="-92"/>
 			</section>
 		</section>
 
