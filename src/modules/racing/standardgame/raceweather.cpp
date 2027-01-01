@@ -12,6 +12,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <cmath>
 #include <cstdlib>
 #include <cstring>
 
@@ -132,4 +133,46 @@ void ReWeatherUpdate()
 
     lastUpdate = t;
     publish(goal > level ? MIN(goal, level + step) : MAX(goal, level - step));
+}
+
+void ReLightsUpdate()
+{
+    const tTrackLocalInfo *local = &ReInfo->track->local;
+    tSituation *s = ReInfo->s;
+
+    // As in SDRender: the sun rises at 6, sets at 18, and passes over our heads at noon.
+    const double hour = fmod(local->timeofday + s->accelTime, 86400.0) / 3600.0;
+    const double height = 90.0 - 15.0 * fabs(hour - 12.0);
+    const bool wet = local->rainLevel > 0.3f || local->wetness > 0.35f;
+    const bool dim = height < 8.0 || wet || local->visibility < 1500.0f, night = height < -1.0;
+
+    for (int i = 0; i < s->_ncars; i++)
+    {
+        tCarElt *car = s->cars[i];
+        int lights = car->_lightCmd;
+
+        if (car->_state & RM_CAR_STATE_NO_SIMU)
+        {
+            // Left beside the track, or in its pit
+            if (car->_state & RM_CAR_STATE_DNF)
+                car->_lightCmd = lights & ~(RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2 | RM_LIGHT_RAIN);
+            continue;
+        }
+
+        // The robots know nothing of the weather: they had their lights on all the time, or never.
+        if (car->_driverType != RM_DRV_HUMAN)
+            lights = RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2;
+        if (lights & RM_LIGHT_AUTO1)
+            lights = dim ? lights | RM_LIGHT_HEAD1 : lights & ~RM_LIGHT_HEAD1;
+        if (lights & RM_LIGHT_AUTO2)
+            lights = night && lights & RM_LIGHT_HEAD1 ? lights | RM_LIGHT_HEAD2 : lights & ~RM_LIGHT_HEAD2;
+        if (wet)
+            lights |= RM_LIGHT_RAIN;
+
+        // In trouble: hazard lights
+        if (s->currentTime > 15.0 && fabs(car->_speed_x) < 2.0f && !(car->_state & RM_CAR_STATE_FINISH)
+            && !(car->_trkPos.seg->raceInfo & (TR_PITLANE | TR_PIT)))
+            lights |= RM_LIGHT_LEFT | RM_LIGHT_RIGHT;
+        car->_lightCmd = lights;
+    }
 }

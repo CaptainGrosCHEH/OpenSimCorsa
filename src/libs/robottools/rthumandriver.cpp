@@ -242,6 +242,9 @@ static const tControlCmd CmdControlRef[] = {
     {HM_ATT_CAM_LOOKBACK,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAM_LOOKBACK_MIN, 0.0, 0.0, HM_ATT_CAM_LOOKBACK_MAX, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_TELEMETRY_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_TELEMETRY_MIN, 0.0, 0.0, HM_ATT_TELEMETRY_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_CAMERA_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_CAMERA_MIN, 0.0, 0.0, HM_ATT_CAMERA_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_LIGHT2_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_LIGHT2_MIN, 0.0, 0.0, HM_ATT_LIGHT2_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_INDLEFT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_INDLEFT_MIN, 0.0, 0.0, HM_ATT_INDLEFT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_INDRIGHT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_INDRIGHT_MIN, 0.0, 0.0, HM_ATT_INDRIGHT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
 };
 
 static const int NbCmdControl = sizeof(CmdControlRef) / sizeof(CmdControlRef[0]);
@@ -343,6 +346,8 @@ void HumanDriver::init_context(int index, int updater_index)
     if ((int)HCtx.size() < idx + 1)
         HCtx.resize(idx + 1);
     HCtx[idx] = (tHumanContext *) calloc (1, sizeof (tHumanContext));
+
+    HCtx[idx]->lightCmd = RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2;
 
     HCtx[idx]->cmdControl = (tControlCmd *)calloc(NbCmdControl,
             sizeof (tControlCmd));
@@ -1085,6 +1090,19 @@ static int onKeyAction(int key, int modifier, int state)
 /*
  * Changes from original: none
  */
+// A button or a key that has just been used, once.
+static bool pressed(const tControlCmd &c)
+{
+    switch (c.type)
+    {
+    case GFCTRL_TYPE_JOY_BUT: return joyInfo->edgeup[c.val] != 0;
+    case GFCTRL_TYPE_MOUSE_BUT: return mouseInfo->edgeup[c.val] != 0;
+    case GFCTRL_TYPE_KEYBOARD: return keyInfo[lookUpKeyMap(c.val)].edgeUp != 0;
+    case GFCTRL_TYPE_JOY_ATOB: return c.deadZone == 1;
+    default: return false;
+    }
+}
+
 static void common_drive(const int index, tCarElt* car, tSituation *s)
 {
     tdble ax0;
@@ -1122,6 +1140,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     GfScrGetSize(&scrw, &scrh, &dummy, &dummy);
 
     int oldgear = car->_gearCmd;
+    const int litBefore = car->_lightCmd;
     memset(&(car->ctrl), 0, sizeof(tCarCtrl));
     car->_gearCmd = oldgear;
 
@@ -1248,17 +1267,30 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         GfuiRequest(GFUI_REQ_CAMERA);
     }
 
-    if ((cmd[CMD_LIGHT1].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_LIGHT1].val])
-            || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->edgeup[cmd[CMD_LIGHT1].val])
-            || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_LIGHT1].val)].edgeUp)
-            || (cmd[CMD_LIGHT1].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_LIGHT1].deadZone == 1))
+    // Until the player touches them, the lights follow the night and the rain : ReLightsUpdate.
+    if (pressed(cmd[CMD_LIGHT1]))
     {
-        if (HCtx[idx]->lightCmd & RM_LIGHT_HEAD1) {
-            HCtx[idx]->lightCmd &= ~(RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2);
-        } else {
-            HCtx[idx]->lightCmd |= RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2;
+        int &lights = HCtx[idx]->lightCmd;
+
+        lights &= ~(RM_LIGHT_AUTO1 | RM_LIGHT_AUTO2 | RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2);
+        if (!(litBefore & RM_LIGHT_HEAD1))
+            lights |= RM_LIGHT_HEAD1 | RM_LIGHT_AUTO2;
+    }
+    if (pressed(cmd[CMD_LIGHT2]))
+    {
+        int &lights = HCtx[idx]->lightCmd;
+
+        lights &= ~(RM_LIGHT_AUTO2 | RM_LIGHT_HEAD2);
+        if (!(litBefore & RM_LIGHT_HEAD2))
+        {
+            lights &= ~RM_LIGHT_AUTO1;
+            lights |= RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2;
         }
     }
+    if (pressed(cmd[CMD_INDLEFT]))
+        HCtx[idx]->lightCmd ^= RM_LIGHT_LEFT;
+    if (pressed(cmd[CMD_INDRIGHT]))
+        HCtx[idx]->lightCmd ^= RM_LIGHT_RIGHT;
 
     switch (cmd[CMD_LEFTSTEER].type)
     {
@@ -2627,6 +2659,12 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
         prm = GfParmGetStr(PrefHdle, sstring, cmdCtrl[cmd].name, prm);
         if (!prm || strlen(prm) == 0) {
             cmdCtrl[cmd].type = GFCTRL_TYPE_NOT_AFFECTED;
+            // With a wheel, the lights still have their keys
+            if (cmd == CMD_LIGHT1 || cmd == CMD_LIGHT2) {
+                cmdCtrl[cmd].type = GFCTRL_TYPE_KEYBOARD;
+                cmdCtrl[cmd].val = cmd == CMD_LIGHT1 ? 'l' : 'g';
+                continue;
+            }
             GfOut("  %s\t: None (-1)\n", cmdCtrl[cmd].name);
             continue;
         }

@@ -26,6 +26,7 @@
 #include "OsgMain.h"
 #include "OsgReflectionMapping.h"
 #include "OsgNodeMask.h"
+#include "OsgEffects.h"
 
 #include <car.h>
 #include <sgcompat.h>
@@ -40,6 +41,7 @@ SDReflectionMapping::SDReflectionMapping(SDCar *c):
     SDRender *render = getRender();
     int reflectionShader = render->getShader();
     osg::ref_ptr<osg::Node> m_sceneroot =  render->getRoot();
+    const int size = SDEffects::reflectionSize;
 
     osg::ref_ptr<osg::Image> imagePosX = new osg::Image;
     osg::ref_ptr<osg::Image> imageNegX = new osg::Image;
@@ -66,7 +68,7 @@ SDReflectionMapping::SDReflectionMapping(SDCar *c):
     reflectionmap->setImage(osg::TextureCubeMap::POSITIVE_Z, imagePosZ);
     reflectionmap->setImage(osg::TextureCubeMap::NEGATIVE_Z, imageNegZ);
 
-    reflectionmap->setTextureSize( 256, 256 );
+    reflectionmap->setTextureSize( size, size );
     reflectionmap->setInternalFormat( GL_RGB);
     reflectionmap->setWrap(osg::Texture::WRAP_S, osg::Texture::CLAMP_TO_EDGE);
     reflectionmap->setWrap(osg::Texture::WRAP_T, osg::Texture::CLAMP_TO_EDGE);
@@ -79,7 +81,7 @@ SDReflectionMapping::SDReflectionMapping(SDCar *c):
     for(int i=0; i<6; i++)
     {
         osg::ref_ptr<osg::Camera> camera = new osg::Camera;
-        camera->setViewport( 0, 0, 256, 256 );
+        camera->setViewport( 0, 0, size, size );
         camera->setClearMask( GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT );
         //camera->setClearColor(osg::Vec4(0.0,0.0,0.0,1.0));
 
@@ -149,6 +151,11 @@ void SDReflectionMapping::update()
 
     cameras[osg::TextureCubeMap::NEGATIVE_Y]->setViewMatrix(mat*negY);
     cameras[osg::TextureCubeMap::POSITIVE_Y]->setViewMatrix(mat*posY);
+}
+
+void SDReflectionMapping::show(bool on)
+{
+    cameras[osg::TextureCubeMap::POSITIVE_Z]->setNodeMask(on ? NODE_MASK_ALL : NODE_MASK_NONE);
 }
 
 SDReflectionMapping::~SDReflectionMapping()

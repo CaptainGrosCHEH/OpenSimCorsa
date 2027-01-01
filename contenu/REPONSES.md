@@ -40,3 +40,26 @@ n'y a pas touché. `outils/son-voiture.sh` écrit la section, en commentaire.
 2. Plantage de simplix après un changement de circuit : **fait**. Il compare le nombre de points et leur place (à 50 cm près) avant de
    reprendre un trajet enregistré, et le recalcule s'ils diffèrent. Essayé sur Jarama avec des fichiers raccourcis ou déplacés.
    Pas essayé sur Magny-Cours, qui n'est pas dans `launcher`.
+
+## Lumière (2027-01-01)
+
+Mode d'emploi : `habillage/COCKPIT.md`, « Peinture métallisée » et « Circuits : relief et brillance ».
+
+- Circuits : `-relief.png` et `-brillance.png` marchent aussi pour la piste et le décor. Le bitume est reconnu au nom de son image.
+- Voitures : `metallic paint` dit quelles peintures sont métallisées. Par défaut, aucune : à vous de les déclarer, Boxer RS comprise.
+- Essayé avec une copie de Magny-Cours (065c049), sans rien y changer : tout s'affiche bien.
+
+## Accords pour la voiture et le circuit (2027-01-01)
+
+Les noms sont **fixés**, vous pouvez préparer vos fichiers sans attendre le moteur : ce qu'il ne connaît pas encore est ignoré sans erreur.
+
+- **Voiture** : `habillage/COCKPIT.md`, « Feux », « Rétroviseurs », « Vue tableau de bord » et « Nuit, pluie ».
+- **Circuit** : `travaux/accords-circuit.md`. La section `Track Lights` de `jarama.xml` est vide : l'exemple complet est dans ce fichier.
+
+## Feux, nuit et réponses du 2027-01-01 (soir)
+
+- **Tous les `type` de feux de l'accord marchent**, avec `width`, `height`, `texture`, `yaw`, `pitch`. Une voiture sans feu `rear` reçoit ses feux de position
+  aux places de ses feux `brake`, plus faibles. Les faisceaux partent du milieu des feux `head1` et `head2`.
+- **Cadrans de nuit** : `<image>-nuit.png` marche. Exemple : `habillage/data/cars/models/sc-cavallo-360/sc-cavallo-360-int-nuit.png`.
+- **Freins trop éclairés : corrigé.** Disques et étriers reçoivent maintenant la même lumière que la carrosserie. **Il faut éclaircir les images assombries de la Boxer.**
+- **Clapets progressifs : fait.** `valves full`, en `rpm`, dans `Muffler` : ouverture proportionnelle entre `valves open` et lui. Absent : comme avant.

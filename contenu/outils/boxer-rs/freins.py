@@ -50,17 +50,16 @@ def etrier(Re,c,ouv,sens,pist,jeu=.0188):
 def image_piste(path,Re,Ri):
     """face du disque : fonte grise rectifiee, a creux peu profonds (fiche technique 911 GT3 RS, 08/2022) ; 1 px = .41 mm"""
     n=1024; rng=np.random.default_rng(5); y,x=(np.mgrid[0:n,0:n]-n/2+.5)*(2*Re*1.01/n); r=np.hypot(x,y); th=np.arctan2(y,x); import cv2
-    base=54+5*cv2.GaussianBlur(rng.standard_normal((n,n)).astype('f4'),(0,0),1.1)*2; br=np.interp(r,np.linspace(0,Re*1.1,1200),cv2.GaussianBlur(rng.standard_normal((1,1200)).astype('f4'),(0,0),1.2)[0]); base=base+6*br
+    base=112+8*cv2.GaussianBlur(rng.standard_normal((n,n)).astype('f4'),(0,0),1.1)*2; br=np.interp(r,np.linspace(0,Re*1.1,1200),cv2.GaussianBlur(rng.standard_normal((1,1200)).astype('f4'),(0,0),1.2)[0]); base=base+10*br
     base=base*(1-.35*np.clip((Ri+.006-r)/.006,0,1))*(1-.25*np.clip((r-Re+.004)/.004,0,1)); W=(Re-Ri)
     for g in range(12):
         for k in range(6):
             f=(k+.5)/6; a=2*math.pi*(g+f*.62)/12; 
-            for d in(0,.262): q=a+d*1.0; rr=Ri+W*(.10+.80*f); dd=np.hypot(x-rr*math.cos(q),y-rr*math.sin(q)); base=np.where(dd<.0039,base*1.16,base); base=np.where(dd<.0032,34+26*np.clip(((y-rr*math.sin(q))/.0032+1)/2,0,1),base)
+            for d in(0,.262): q=a+d*1.0; rr=Ri+W*(.10+.80*f); dd=np.hypot(x-rr*math.cos(q),y-rr*math.sin(q)); base=np.where(dd<.0039,base*1.16,base); base=np.where(dd<.0032,62+44*np.clip(((y-rr*math.sin(q))/.0032+1)/2,0,1),base)
     return np.clip(np.dstack([base,base*.985,base*.97]),0,255)
 if __name__=='__main__':
     reset(); s=bpy.context.scene; s.render.engine='CYCLES'; w=bpy.data.worlds.new('w'); s.world=w; w.light_settings.distance=.06
-    # le jeu eclaire les freins 2,5 a 3 fois plus fort en plein soleil : teintes assombries d'autant
-    COL=dict(piste=(.5,.5,.5),tranche=(.030,.029,.028),creux=(.006,.006,.006),bol=(.030,.030,.031),pion=(.38,.37,.35),etrier=(.46,.008,.006),plaquette=(.03,.028,.026),vis=(.30,.30,.31))
+    COL=dict(piste=(.5,.5,.5),tranche=(.090,.087,.084),creux=(.006,.006,.006),bol=(.150,.150,.154),pion=(.38,.37,.35),etrier=(.46,.008,.006),plaquette=(.03,.028,.026),vis=(.30,.30,.31))
     im=np.zeros((2048,2048,3),'uint8'); PI={}
     for i,(Re,Ri) in enumerate(((.204,.136),(.190,.128))): im[:1024,i*1024:(i+1)*1024]=image_piste('',Re,Ri); PI[Re]=i
     obs=[]; fich={}
@@ -88,7 +87,7 @@ if __name__=='__main__':
     im[1024:]=(K.srgb(bas)*255).astype('uint8'); Image.fromarray(im).save(OUT+'frein.png',optimize=True)
     for o in reste:
         for d in o.data.uv_layers.active.data: d.uv=(d.uv[0],d.uv[1]*.5)
-    mats=('MATERIAL "etrier" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.55 0.55 0.55 shi 60 trans 0 ','MATERIAL "disque" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.18 0.18 0.18 shi 22 trans 0 ')
+    mats=('MATERIAL "etrier" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.55 0.55 0.55 shi 60 trans 0 ','MATERIAL "disque" rgb 1 1 1 amb 1 1 1 emis 0 0 0 spec 0.30 0.30 0.30 shi 22 trans 0 ')
     for nom,l in fich.items():
         a=K.Acc(mats)
         for k,o in l: a.ajoute(o,k.upper()+'_s_0','frein.png',0 if k in('etrier','vis','pion') else 1)

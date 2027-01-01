@@ -11,6 +11,9 @@ uniform sampler2D reliefmap;
 uniform sampler2D glossmap;
 uniform float relief;   // 0: no image
 uniform float gloss;    // 0: no image
+uniform sampler2D nightmap;
+uniform float nuit;     // 0: no image
+uniform float cadrans;  // 1: the lights are on
 
 uniform vec4 specularColor;
 uniform float smoothness;
@@ -20,6 +23,12 @@ uniform vec4 ambientColor;
 
 uniform int reflectionMappingMethod;
 uniform samplerCube reflectionMapCube;
+#ifdef METAL
+uniform float paillettes;
+#endif
+
+//@ombres
+//@phares
 
 vec3 fog_Func(vec3 color)
 {
@@ -84,10 +93,33 @@ void main()
 
     // In the shade too, a grain has a lit side and a dark one
     float shade = 1.0 + 0.6 * dot(n - flat_n, l);
-    vec4 color = vec4(ambientColor.rgb * shade, ambientColor.a) * diffuse + (diffuse + shine) * lightpower * cosTi;
+    vec4 color = vec4(ambientColor.rgb * shade, ambientColor.a) * diffuse + (diffuse + shine) * lightpower * cosTi * ombre(pos, 0.00006);
+#ifdef LUMINEUX
+    {
+        vec3 sun = lightpower.rgb * cosTi * ombre(pos, 0.00006);
+        color.rgb = min(ambientColor.rgb * shade * diffuse.rgb + diffuse.rgb * sun, vec3(0.95)) + min(shine.rgb * sun, vec3(1.5));
+    }
+#endif
+
+#ifdef METAL
+    if (gloss <= 0.0 && smoothness > 100.0)
+    {
+        float facing = clamp(dot(n, v), 0.0, 1.0);
+
+        if (paillettes > 0.5)
+            color.rgb += diffuse.rgb * lightpower.rgb * cosTi * ombre(pos, 0.00006) * (0.55 * pow(cosTh, 14.0) + 0.35 * pow(cosTh, 60.0));
+        mirror = 0.04 + 0.76 * pow(1.0 - facing, 5.0);
+    }
+#endif
+    if (nbPhares > 0)
+        color.rgb += diffuse.rgb * phares(pos, n, 0.03);
 
     if (reflectionMappingMethod != 0)
         color = mix(color, vec4(vec3(textureCube(reflectionMapCube, reflect(v, n))), 1.0), mirror);
+
+    // Dials: their own light, on with the headlights
+    if (nuit > 0.5)
+        color.rgb += texture2D(nightmap, uv).rgb * cadrans;
 
     gl_FragColor = vec4(fog_Func(color.rgb), color.a);
 }

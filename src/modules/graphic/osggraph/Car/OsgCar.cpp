@@ -49,6 +49,7 @@
 #include "OsgSky.h"
 #include "OsgShader.h"
 #include "OsgReflectionMapping.h"
+#include "OsgEffects.h"
 #include "OsgNodeMask.h"
 #include <car.h>
 #include <raceman.h>
@@ -173,60 +174,77 @@ void SDCar::loadCarLights()
         carLights->getLightsRoot()->removeChild(lights_branch);
     lights_branch = new osg::MatrixTransform;
 
+    lights.clear();
+    headlights = 0;
+    headPlace = osg::Vec3();
+    headHalf = 0.0f;
+
     char path[1024] = {};
     void *handle = car->_carHandle;
     snprintf(path, 1023, "%s/%s", SECT_GROBJECTS, SECT_LIGHT);
-    int lightNum = GfParmGetEltNb(handle, path);
-    for (int i = 0; i < lightNum; i++) {
+    const int lightNum = GfParmGetEltNb(handle, path);
+    std::vector<SDCarLight::Shape> shapes;
+    bool rear = false;
+
+    for (int i = 0; i < lightNum; i++)
+    {
         snprintf(path, 1023, "%s/%s/%d", SECT_GROBJECTS, SECT_LIGHT, i + 1);
 
-        osg::Vec3d position;
-        position[0] = GfParmGetNum(handle, path, PRM_XPOS, NULL, 0);
-        position[1] = GfParmGetNum(handle, path, PRM_YPOS, NULL, 0);
-        position[2] = GfParmGetNum(handle, path, PRM_ZPOS, NULL, 0);
-
-        osg::Vec3d normal;
-        normal[0] = position[0] > 0 ? 1 : -1;
-
         const char *typeName = GfParmGetStr(handle, path, PRM_TYPE, "");
-        CarLightType type = CAR_LIGHT_TYPE_NONE;
-        if (!strcmp(typeName, VAL_LIGHT_HEAD1))
-        {
-            type = CAR_LIGHT_TYPE_FRONT;
-        }
-        else if (!strcmp(typeName, VAL_LIGHT_HEAD2))
-        {
-            type = CAR_LIGHT_TYPE_FRONT2;
-        }
-        else if (!strcmp(typeName, VAL_LIGHT_BRAKE))
-        {
-            type = CAR_LIGHT_TYPE_BRAKE;
-        }
-        else if (!strcmp(typeName, VAL_LIGHT_BRAKE2))
-        {
-            type = CAR_LIGHT_TYPE_BRAKE2;
-        }
-        else if (!strcmp(typeName, VAL_LIGHT_REAR))
-        {
-            type = CAR_LIGHT_TYPE_REAR;
-        }
-        else if (!strcmp(typeName, VAL_LIGHT_REVERSE))
-        {
-            type = CAR_LIGHT_TYPE_REVERSE;
-        }
-        else
+        SDCarLight::Shape shape;
+
+        shape.type = SDCarLight::typeOf(typeName);
+        if (shape.type == CAR_LIGHT_TYPE_NONE)
         {
             GfLogError("Invalid light type '%s' (%s: %s)\n", typeName, car->_carName, path);
             continue;
         }
+        shape.position[0] = GfParmGetNum(handle, path, PRM_XPOS, NULL, 0);
+        shape.position[1] = GfParmGetNum(handle, path, PRM_YPOS, NULL, 0);
+        shape.position[2] = GfParmGetNum(handle, path, PRM_ZPOS, NULL, 0);
+        shape.size = GfParmGetNum(handle, path, PRM_SIZE, NULL, 0.2);
+        shape.width = GfParmGetNum(handle, path, "width", NULL, 0);
+        shape.height = GfParmGetNum(handle, path, "height", NULL, 0);
+        shape.yaw = GfParmGetNum(handle, path, "yaw", NULL, 0);
+        shape.pitch = GfParmGetNum(handle, path, "pitch", NULL, 0);
 
-        double size = GfParmGetNum(handle, path, PRM_SIZE, NULL, 0.2);
+        const std::string texture = GfParmGetStr(handle, path, "texture", "");
+        if (!texture.empty())
+        {
+            const std::string file = std::string("cars/models/") + car->_carName + "/" + texture;
 
-        osg::ref_ptr<osg::StateSet> state_set = carLights->getStateSet(type);
+            shape.texture = (GfFileExists((GfLocalDir() + file).c_str()) ? GfLocalDir() : GfDataDir()) + file;
+        }
+        rear = rear || shape.type == CAR_LIGHT_TYPE_REAR;
+        shapes.push_back(shape);
+    }
 
+    // Many cars only have stop lamps. In reality the same lamps, weaker, are the position lamps.
+    if (!rear)
+        for (size_t i = 0, nb = shapes.size(); i < nb; i++)
+            if (shapes[i].type == CAR_LIGHT_TYPE_BRAKE)
+            {
+                shapes.push_back(shapes[i]);
+                shapes.back().type = CAR_LIGHT_TYPE_REAR;
+            }
+
+    for (const SDCarLight::Shape &shape : shapes)
+    {
         SDCarLight light;
-        lights_branch->addChild( light.init(type, state_set, position, normal, size, 4) );
+
+        lights_branch->addChild(light.init(shape, carLights->getStateSet(shape.type)));
         lights.push_back(light);
+        if (shape.type == CAR_LIGHT_TYPE_FRONT || shape.type == CAR_LIGHT_TYPE_FRONT2)
+        {
+            headPlace += osg::Vec3(shape.position);
+            headHalf += fabs(shape.position.y());
+            headlights++;
+        }
+    }
+    if (headlights)
+    {
+        headPlace /= headlights;
+        headHalf /= headlights;
     }
 
     lights_branch->setMatrix( carTransform->getMatrix() );
@@ -1170,14 +1188,39 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
     }
 
     for(std::vector<SDCarLight>::iterator i = lights.begin(); i != lights.end(); ++i)
-        i->update(*this);
+        i->update(*this, s->currentTime);
+    // The dials are lit with the lights
+    if (shader)
+        shader->setDials(car->_lightCmd & (RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2) ? 1.0f : 0.0f);
+    // And the needles in front of them
+    if (!needlesLit)
+    {
+        needlesLit = new osg::StateSet;
+        needlesLit->setAttributeAndModes(new osg::Program, osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        needlesLit->setMode(GL_LIGHTING, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED | osg::StateAttribute::OVERRIDE);
+    }
+    osg::StateSet *needles = car->_lightCmd & (RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2) ? needlesLit.get() : NULL;
+    if (SpeedometerSelector)
+        SpeedometerSelector->setStateSet(needles);
+    if (TachometerSelector)
+        TachometerSelector->setStateSet(needles);
 
     wheels.updateWheels();
 
     this->carTransform->setMatrix(mat);
     this->lights_branch->setMatrix(mat);
 
-    if(_carShader > 3)
+    if (_carShader > 1 && SDEffects::reflectionSize > 256)
+    {
+        // One sharp picture of the surroundings, from the car that is followed, for all of them:
+        // each car had its own, drawn for nothing as only this one was at the right place.
+        this->reflectionMapping->show(car == CurCar);
+        if (car == CurCar)
+            this->reflectionMapping->update();
+        if (SDCar *followed = getCars()->getCar(CurCar))
+            this->setReflectionMap(followed->getReflectionMap()->getReflectionMap());
+    }
+    else if(_carShader > 3)
     {
         this->reflectionMapping->update();
         this->setReflectionMap(this->reflectionMapping->getReflectionMap());
@@ -1204,6 +1247,21 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
     }*/
 }
 
+bool SDCar::getBeam(SDBeams::Beam &beam) const
+{
+    if (!headlights || !(car->_lightCmd & (RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2)))
+        return false;
+
+    const osg::Matrix &m = carTransform->getMatrix();
+
+    beam.position = headPlace * m;
+    beam.direction = osg::Matrix::transform3x3(osg::Vec3(1.0f, 0.0f, 0.0f), m);
+    beam.half = headHalf;
+    beam.low = (car->_lightCmd & RM_LIGHT_HEAD1) != 0;
+    beam.high = (car->_lightCmd & RM_LIGHT_HEAD2) != 0;
+    return true;
+}
+
 void SDCar::updateShadingParameters(const osg::Matrixf &modelview)
 {
     if (shader) shader->update(modelview);
@@ -1218,7 +1276,8 @@ void SDCar::setReflectionMap(osg::ref_ptr<osg::Texture> map)
 SDCars::SDCars(void) :
     cars_branch(nullptr),
     shadow_branch(nullptr),
-    situation(nullptr)
+    situation(nullptr),
+    beams(nullptr)
 {
 
 }
@@ -1229,6 +1288,7 @@ SDCars::~SDCars(void)
     {
         delete the_cars[i];
     }
+    delete beams;
 }
 
 void SDCars::addSDCar(SDCar *car)
@@ -1282,6 +1342,23 @@ void SDCars::updateCars(tSituation *s, tCarElt *CurCar, int current, int driver,
     {
         (*it)->updateCar(s, CurCar, current, driver, cam);
     }
+
+    const osg::Vec3 *eye = cam->getPosv();
+    std::vector<SDBeams::Beam> lit;
+
+    for (const SDCar *car : the_cars)
+    {
+        SDBeams::Beam beam;
+
+        if (!car->getBeam(beam))
+            continue;
+        // The ground it lights matters as much as the car
+        beam.distance = (beam.position + beam.direction * 20.0f - *eye).length2();
+        lit.push_back(beam);
+    }
+    if (!beams)
+        beams = new SDBeams(getRender()->getRoot().get());
+    beams->update(lit, getRender()->getNight());
 }
 
 void SDCars::markCarCurrent(const tCarElt *car)

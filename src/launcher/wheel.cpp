@@ -53,7 +53,10 @@ static const Command Commands[] =
     { Button, "Limiteur des stands", "Appuie sur le bouton voulu.", HM_ATT_SPDLIM_CMD, 0, 0, 0 },
     { Button, "Télémétrie (touche I)", "Appuie sur le bouton voulu.", HM_ATT_TELEMETRY_CMD, 0, 0, 0 },
     { Button, "Changer de vue (touche E)", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_CAMERA_CMD, 0, 0, 0 },
-    { Button, "Phares", "Appuie sur le bouton voulu.", HM_ATT_LIGHT1_CMD, 0, 0, 0 },
+    { Button, "Phares : marche / arrêt (touche L)", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_LIGHT1_CMD, 0, 0, 0 },
+    { Button, "Feux de route (touche G)", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_LIGHT2_CMD, 0, 0, 0 },
+    { Button, "Clignotant gauche", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_INDLEFT_CMD, 0, 0, 0 },
+    { Button, "Clignotant droit", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_INDRIGHT_CMD, 0, 0, 0 },
     { Button, "Regarder à gauche", "Appuie sur le bouton voulu.", HM_ATT_LEFTGLANCE, 0, 0, 0 },
     { Button, "Regarder à droite", "Appuie sur le bouton voulu.", HM_ATT_RIGHTGLANCE, 0, 0, 0 },
     { Button, "Regarder derrière", "Appuie sur le bouton voulu.", HM_ATT_CAM_LOOKBACK, 0, 0, 0 },
@@ -250,7 +253,7 @@ static void next()
 }
 
 // Letters that the game does not use by itself: the others would do two things at once.
-static const char FreeKeys[] = "bdfghjklmnrsuxyz";
+static const char FreeKeys[] = "bdfhjkmnrsuxyz";
 
 // The camera may also be changed with a key of the keyboard.
 static bool watchKeyboard(const Command &c)
@@ -293,7 +296,7 @@ static void watch()
     // A button
     if (c.kind == Button || c.kind == Hand)
     {
-        if (!strcmp(c.att, HM_ATT_CAMERA_CMD) && watchKeyboard(c))
+        if (strstr(c.ask, "clavier") && watchKeyboard(c))
             return;
         for (int i = 0; i < NbButtons; i++)
         {

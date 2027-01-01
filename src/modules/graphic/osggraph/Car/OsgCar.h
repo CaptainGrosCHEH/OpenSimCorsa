@@ -77,6 +77,10 @@ private :
     //osg::ref_ptr<osg::Node> initOcclusionQuad(tCarElt *car);
 
     std::vector<SDCarLight> lights;
+    osg::ref_ptr<osg::StateSet> needlesLit;
+    int headlights;         // how many
+    osg::Vec3 headPlace;    // the middle of them, in the axes of the car
+    float headHalf;         // m, from there to each side
 
     tCarElt     *car;
 
@@ -128,6 +132,7 @@ public :
     void markCarCurrent(const tCarElt *Car);
     void updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, SDCamera *cam);
     void updateShadingParameters(const osg::Matrixf &modelview);
+    bool getBeam(SDBeams::Beam &beam) const;
 
     SDWheels    wheels;
 };
@@ -139,6 +144,7 @@ private :
     osg::ref_ptr<osg::Group> cars_branch;
     osg::ref_ptr<osg::Group> shadow_branch;
     tSituation *situation;
+    SDBeams *beams;
 
     void addSDCar(SDCar * car);
 

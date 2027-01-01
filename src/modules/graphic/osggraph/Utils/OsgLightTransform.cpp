@@ -17,6 +17,8 @@
  ***************************************************************************/
 
 
+#include <algorithm>
+
 #include <osg/CullStack>
 
 #include "OsgLightTransform.h"
@@ -27,7 +29,7 @@ static const double minScale = 1e-6;
 
 
 SDLightTransform::SDLightTransform():
-    exponent(1)
+    exponent(1), shift(0), reach(0)
 {
 }
 
@@ -35,9 +37,12 @@ SDLightTransform::SDLightTransform():
 SDLightTransform::SDLightTransform(const SDLightTransform &pat, const osg::CopyOp &copyop):
     osg::Transform(pat, copyop),
     position(pat.position),
+    normal(pat.normal),
     matrix(pat.matrix),
     appliedMatrix(pat.matrix),
-    exponent(pat.exponent)
+    exponent(pat.exponent),
+    shift(pat.shift),
+    reach(pat.reach)
 {
 }
 
@@ -74,7 +79,14 @@ void SDLightTransform::accept(osg::NodeVisitor &nv)
             if (osg::CullStack* cs = dynamic_cast<osg::CullStack*>(&nv))
             {
                 osg::Vec3d pos = cs->getEyeLocal() - position;
-                pos.normalize();
+                const double distance = pos.normalize();
+                // Nearer, and as much smaller: it looks the same, but what is in front still hides it.
+                // Very far, it remains a bright point: a headlight is seen from kilometres away.
+                const double near_by = std::min(shift, 0.5 * distance);
+                double looks = (distance - near_by) / std::max(distance, 1e-3);
+                if (reach > 0.0 && distance > reach)
+                    looks *= distance / reach;
+                const osg::Vec3d place = position + pos * near_by;
                 double scale = pos*normal;
 
                 if (scale <= minScale)
@@ -86,7 +98,7 @@ void SDLightTransform::accept(osg::NodeVisitor &nv)
                 else
                 {
                     const double *m = cs->getModelViewMatrix()->ptr();
-                    scale = pow(scale, -fabs(exponent));
+                    scale = pow(scale, -fabs(exponent)) / std::max(looks, 1e-3);
                     osg::Vec3d x(m[0], m[1], m[2]);
                     osg::Vec3d y(m[4], m[5], m[6]);
                     osg::Vec3d z(m[8], m[9], m[10]);
@@ -103,7 +115,7 @@ void SDLightTransform::accept(osg::NodeVisitor &nv)
                         0, 0, 0, 1 );
                     osg::Matrix invRot;
                     invRot.invert_4x3(rot);
-                    appliedMatrix = matrix * invRot * osg::Matrix::translate(position);
+                    appliedMatrix = matrix * invRot * osg::Matrix::translate(place);
                 }
             }
         }

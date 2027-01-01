@@ -165,12 +165,15 @@
 		<attstr name="kind" in="street,sport,race" val="sport"/>
 	</section>
 
-	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md). Clapets : ouverts a haut regime, pied enfonce. -->
+	<!-- Silencieux : street, sport, race ou none (voir habillage/COCKPIT.md).
+	     Clapets : 2920 tr/min et 69 % d'accelerateur, releves dans le calculateur d'une 360 Modena de 1999 (version
+	     americaine, silencieux de serie) : ferrarichat.com, "When does the exhaust valve activate on a 360?", page 2.
+	     Le type et les longueurs du silencieux restent une estimation. -->
 	<section name="Muffler">
 		<attstr name="kind" in="street,sport,race,none" val="sport"/>
 		<attstr name="valves" in="yes,no" val="yes"/>
-		<attnum name="valves open" unit="rpm" val="4000"/>
-		<attnum name="valves throttle" unit="%" val="60"/>
+		<attnum name="valves open" unit="rpm" val="2920"/>
+		<attnum name="valves throttle" unit="%" val="69"/>
 		<attstr name="engine place" in="front,middle,rear" val="middle"/>
 	</section>
 

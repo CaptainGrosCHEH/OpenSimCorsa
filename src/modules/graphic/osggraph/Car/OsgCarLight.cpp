@@ -17,171 +17,349 @@
  ***************************************************************************/
 
 
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+
+#include <osg/BlendFunc>
+#include <osg/Depth>
+#include <osg/Geode>
+#include <osg/Geometry>
+#include <osg/MatrixTransform>
 #include <osg/PolygonOffset>
 #include <osg/TexEnv>
-#include <osg/Depth>
-#include "OsgLoader.h"
-#include "OsgLightTransform.h"
-#include "OsgNodeMask.h"
-#include "OsgCarLight.h"
+#include <osg/Texture2D>
+
+#include <tgf.h>
+
 #include "OsgCar.h"
+#include "OsgCarLight.h"
+#include "OsgEffects.h"
+#include "OsgLightTransform.h"
+#include "OsgLoader.h"
+#include "OsgMain.h"
+#include "OsgNodeMask.h"
+#include "OsgRender.h"
+
+// Its macros (_name...) upset the standard headers: last
+#include <car.h>
 
 namespace osggraph {
 
-osg::ref_ptr<osg::Node> SDCarLight::init(
-    CarLightType car_light_type,
-    osg::ref_ptr<osg::StateSet> state_set,
-    const osg::Vec3d &position,
-    const osg::Vec3d &normal,
-    double size,
-    int layers )
+namespace {
+
+// Colour and strength. The regulations say, in candela: rear position lamps 4 to 12 (UN R7), stop lamps
+// 60 to 185 (UN R7), indicators 175 to 500 (UN R6), rear fog lamps 150 to 300 (UN R38). A screen has
+// nothing like these ratios: the order is kept, and a stop lamp is far above a position lamp.
+struct Look
 {
-    if (layers < 0) layers = 0;
+    const char *name, *image;
+    osg::Vec3 color;
+    float force;    // brightness, 1: white of the screen
+    float size;     // of the halo
+};
 
-    this->type = car_light_type;
+const Look Looks[CAR_LIGHT_TYPE_COUNT] =
+{
+    { "",                "",                osg::Vec3(1.0f, 1.0f, 1.0f),   0.0f, 1.0f },
+    { VAL_LIGHT_HEAD1,   "frontlight1.png", osg::Vec3(1.0f, 0.97f, 0.90f), 2.0f, 1.0f },
+    { VAL_LIGHT_HEAD2,   "frontlight2.png", osg::Vec3(1.0f, 0.97f, 0.90f), 3.0f, 1.5f },
+    { VAL_LIGHT_REAR,    "rearlight1.png",  osg::Vec3(1.0f, 1.0f, 1.0f),   1.9f, 1.0f },
+    { VAL_LIGHT_BRAKE,   "breaklight1.png", osg::Vec3(1.0f, 1.0f, 1.0f),   3.5f, 1.4f },
+    { VAL_LIGHT_BRAKE2,  "breaklight2.png", osg::Vec3(1.0f, 1.0f, 1.0f),   3.5f, 1.2f },
+    { VAL_LIGHT_REVERSE, "frontlight1.png", osg::Vec3(1.0f, 0.98f, 0.94f), 1.5f, 0.9f },
+    { VAL_LIGHT_LEFT,    "frontlight1.png", osg::Vec3(1.0f, 0.42f, 0.02f), 2.4f, 1.0f },
+    { VAL_LIGHT_RIGHT,   "frontlight1.png", osg::Vec3(1.0f, 0.42f, 0.02f), 2.4f, 1.0f },
+    { VAL_LIGHT_RAIN,    "breaklight1.png", osg::Vec3(1.0f, 1.0f, 1.0f),   3.5f, 1.5f },
+    { VAL_LIGHT_DRL,     "frontlight1.png", osg::Vec3(0.95f, 0.98f, 1.0f), 1.6f, 0.7f }
+};
 
-    osg::ref_ptr<SDLightTransform> transform = new SDLightTransform;
-    transform->setPosition(position);
-    transform->setNormal(normal);
-    transform->setMatrix(osg::Matrix::scale(size, size, size));
+const osg::Vec3 Red(1.0f, 0.04f, 0.02f);
 
-    if (layers > 0) {
-        const double s = 1;
-        const double z = 0; // put 1 to move light bit close to camera
+bool isRed(CarLightType type)
+{
+    return type == CAR_LIGHT_TYPE_REAR || type == CAR_LIGHT_TYPE_BRAKE || type == CAR_LIGHT_TYPE_BRAKE2
+        || type == CAR_LIGHT_TYPE_RAIN;
+}
 
-        const osg::Vec3d vtx[] = {
-            osg::Vec3d(-s,-s, z),
-            osg::Vec3d( s,-s, z),
-            osg::Vec3d( s, s, z),
-            osg::Vec3d(-s, s, z) };
-        const osg::Vec2d tex[] = {
-            osg::Vec2d(0, 0),
-            osg::Vec2d(1, 0),
-            osg::Vec2d(1, 1),
-            osg::Vec2d(0, 1) };
+osg::Geode *quad(double w, double h, const osg::Vec4 &color)
+{
+    osg::Vec3Array *vertices = new osg::Vec3Array;
+    osg::Vec2Array *places = new osg::Vec2Array;
+    osg::Vec4Array *colors = new osg::Vec4Array(1, &color);
 
-        // build triangle strip
-        const int count = (layers+1)*2;
-        osg::Vec3dArray *vertexArray = new osg::Vec3dArray;
-        osg::Vec2dArray *texArray = new osg::Vec2dArray;
-        for(int l = 0; l < layers; ++l) {
-            for(int i = 0; i < 4; ++i) {
-                vertexArray->push_back(vtx[i]);
-                texArray->push_back(tex[i]);
-            }
-        }
+    for (int i = 0; i < 4; i++)
+    {
+        const float u = i == 1 || i == 2 ? 1.0f : 0.0f, v = i >= 2 ? 1.0f : 0.0f;
 
-        osg::Vec4dArray *colorArray = new osg::Vec4dArray;
-        colorArray->push_back( osg::Vec4d(0.8, 0.8, 0.8, 0.75) );
-
-        osg::Vec3dArray *normalArray = new osg::Vec3dArray;
-        normalArray->push_back( osg::Vec3d(0.0, 0.0, -1.0) );
-
-        osg::Geometry *geometry = new osg::Geometry;
-        geometry->setVertexArray(vertexArray);
-        geometry->setTexCoordArray(0, texArray, osg::Array::BIND_PER_VERTEX);
-        geometry->setNormalArray(normalArray, osg::Array::BIND_OVERALL);
-        geometry->setColorArray(colorArray, osg::Array::BIND_OVERALL);
-        geometry->addPrimitiveSet( new osg::DrawArrays(osg::PrimitiveSet::QUADS, 0, count) );
-
-        osg::Geode *geode = new osg::Geode;
-        geode->addDrawable(geometry);
-        geode->setStateSet(state_set);
-        transform->addChild(geode);
+        vertices->push_back(osg::Vec3((u - 0.5f) * w, (v - 0.5f) * h, 0.0f));
+        places->push_back(osg::Vec2(u, v));
     }
 
-    node = transform;
+    osg::Geometry *geometry = new osg::Geometry;
+    osg::Geode *geode = new osg::Geode;
+
+    geometry->setVertexArray(vertices);
+    geometry->setTexCoordArray(0, places, osg::Array::BIND_PER_VERTEX);
+    geometry->setColorArray(colors, osg::Array::BIND_OVERALL);
+    geometry->addPrimitiveSet(new osg::DrawArrays(osg::PrimitiveSet::QUADS, 0, 4));
+    geode->addDrawable(geometry);
+    return geode;
+}
+
+osg::StateSet *lampState(osg::Image *image)
+{
+    osg::ref_ptr<osg::Texture2D> texture = new osg::Texture2D;
+
+    texture->setDataVariance(osg::Object::STATIC);
+    texture->setWrap(osg::Texture2D::WRAP_S, osg::Texture2D::CLAMP_TO_EDGE);
+    texture->setWrap(osg::Texture2D::WRAP_T, osg::Texture2D::CLAMP_TO_EDGE);
+    texture->setImage(image);
+
+    osg::StateSet *state = new osg::StateSet;
+
+    state->setMode(GL_LIGHTING, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
+    state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
+    state->setMode(GL_FOG, osg::StateAttribute::ON);
+    state->setMode(GL_ALPHA_TEST, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
+    state->setTextureAttributeAndModes(0, texture, osg::StateAttribute::ON);
+    state->setTextureAttributeAndModes(0, new osg::TexEnv(osg::TexEnv::MODULATE), osg::StateAttribute::ON);
+    state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA), osg::StateAttribute::ON);
+    state->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false), osg::StateAttribute::ON);
+    state->setRenderingHint(osg::StateSet::TRANSPARENT_BIN);
+    SDEffects::glow(state, 1.0f, true);
+    return state;
+}
+
+// Each lamp has its own strength
+osg::Uniform *ownForce(osg::Node *node, const osg::StateSet &shared)
+{
+    osg::ref_ptr<osg::StateSet> state = new osg::StateSet(shared, osg::CopyOp::SHALLOW_COPY);
+    osg::Uniform *force = new osg::Uniform("force", 1.0f);
+
+    force->setDataVariance(osg::Object::DYNAMIC);
+    state->removeUniform("force");
+    state->addUniform(force);
+    node->setStateSet(state.get());
+    return force;
+}
+
+} // namespace
+
+/* ---- A lamp ---- */
+
+CarLightType SDCarLight::typeOf(const char *name)
+{
+    for (int i = 1; i < CAR_LIGHT_TYPE_COUNT; i++)
+        if (!strcmp(name, Looks[i].name))
+            return (CarLightType)i;
+    return CAR_LIGHT_TYPE_NONE;
+}
+
+osg::ref_ptr<osg::Node> SDCarLight::init(const Shape &shape, osg::StateSet *state)
+{
+    const Look &look = Looks[shape.type];
+    const bool front = shape.position.x() > 0.0;
+    const double a = osg::DegreesToRadians(shape.yaw), b = osg::DegreesToRadians(shape.pitch);
+    const osg::Vec3d normal((front ? 1.0 : -1.0) * cos(a) * cos(b), sin(a) * cos(b), sin(b));
+    const bool glass = shape.width != 0.0 && shape.height > 0.0;
+
+    type = shape.type;
+    size = shape.size;
+    node = new osg::Group;
+    node->setDataVariance(osg::Object::DYNAMIC);
+
+    if (state)
+    {
+        halo = new SDLightTransform;
+        halo->setDataVariance(osg::Object::DYNAMIC);
+        halo->setPosition(shape.position);
+        halo->setNormal(normal);
+        // Just enough to come out of the bodywork, the places given by the cars being a little inside
+        halo->setShift(glass ? 0.05 : 0.20);
+        halo->setReach(100.0);
+        halo->setMatrix(osg::Matrix::scale(2.0 * size, 2.0 * size, 1.0));
+        // With a real shape, the halo is only the dazzle around it
+        halo->addChild(quad(1.0, 1.0, osg::Vec4(look.color, glass ? 0.45f : 0.85f)));
+        haloForce = ownForce(halo->getChild(0), *state);
+        node->addChild(halo.get());
+    }
+
+    if (glass)
+    {
+        osg::ref_ptr<osg::Image> image;
+
+        if (!shape.texture.empty())
+        {
+            osgLoader loader;
+
+            image = loader.LoadImageFile(shape.texture);
+            if (!image)
+                GfLogError("No image %s for a light\n", shape.texture.c_str());
+        }
+        if (!image)
+        {
+            // Plain, with soft corners
+            image = new osg::Image;
+            image->allocateImage(32, 32, 1, GL_RGBA, GL_UNSIGNED_BYTE);
+            for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    const double dx = std::max(0.0, fabs(x - 15.5) - 9.0), dy = std::max(0.0, fabs(y - 15.5) - 9.0);
+                    const double alpha = std::max(0.0, std::min(1.0, (6.5 - sqrt(dx * dx + dy * dy)) / 2.0));
+
+                    memset(image->data(x, y), 255, 3);
+                    image->data(x, y)[3] = (unsigned char)(255.0 * alpha);
+                }
+        }
+
+        // Seen from outside: to the right of the image is the left of the lamp
+        osg::Vec3d out = normal, right = osg::Vec3d(0.0, 0.0, 1.0) ^ out;
+        right.normalize();
+        const osg::Vec3d up = out ^ right, p = shape.position + out * 0.002;
+
+        osg::MatrixTransform *place = new osg::MatrixTransform(osg::Matrix(
+            right.x(), right.y(), right.z(), 0.0,
+            up.x(), up.y(), up.z(), 0.0,
+            out.x(), out.y(), out.z(), 0.0,
+            p.x(), p.y(), p.z(), 1.0));
+        osg::ref_ptr<osg::StateSet> own = lampState(image.get());
+
+        own->setMode(GL_CULL_FACE, osg::StateAttribute::ON | osg::StateAttribute::PROTECTED);
+        own->setAttributeAndModes(new osg::PolygonOffset(-2.0f, -8.0f), osg::StateAttribute::ON);
+        place->setDataVariance(osg::Object::DYNAMIC);
+        // A negative width turns the image over, not the face
+        osg::Geode *lit = quad(fabs(shape.width), shape.height, osg::Vec4(isRed(type) ? Red : look.color, 1.0f));
+        if (shape.width < 0.0)
+            for (osg::Vec2 &uv : *static_cast<osg::Vec2Array *>(lit->getDrawable(0)->asGeometry()->getTexCoordArray(0)))
+                uv.x() = 1.0f - uv.x();
+        place->addChild(lit);
+        glassForce = ownForce(lit, *own);
+        node->addChild(place);
+    }
+
+    // Off. Also keeps the optimizer of OSG from removing a group that seems useless.
+    node->setNodeMask(NODE_MASK_NONE);
+
     return node;
 }
 
-
-void SDCarLight::update(const SDCar &car)
+void SDCarLight::update(const SDCar &car, double now)
 {
-    const tCarElt *carElt = car.getCar();
+    const tCarElt *c = car.getCar();
+    const int lights = c->_lightCmd;
+    const bool running = !(c->_state & RM_CAR_STATE_DNF);
+    const bool head = (lights & (RM_LIGHT_HEAD1 | RM_LIGHT_HEAD2)) != 0;
+    // 60 to 120 flashes a minute (UN R6)
+    const bool flash = fmod(fabs(now), 0.667) < 0.36;
+    bool lit = false;
+    float level = 1.0f;
 
-    bool visible = false;
-    switch (type) {
+    switch (type)
+    {
     case CAR_LIGHT_TYPE_BRAKE:
     case CAR_LIGHT_TYPE_BRAKE2:
-        if (carElt->_brakeCmd>0 || carElt->_ebrakeCmd>0)
-            visible = true;
+        lit = running && (c->_brakeCmd > 0.01f || c->_ebrakeCmd > 0);
         break;
     case CAR_LIGHT_TYPE_FRONT:
-        if (carElt->_lightCmd & RM_LIGHT_HEAD1)
-            visible = true;
+        lit = (lights & RM_LIGHT_HEAD1) != 0;
         break;
     case CAR_LIGHT_TYPE_FRONT2:
-        if (carElt->_lightCmd & RM_LIGHT_HEAD2)
-            visible = true;
+        lit = (lights & RM_LIGHT_HEAD2) != 0;
         break;
     case CAR_LIGHT_TYPE_REAR:
-        if ((carElt->_lightCmd & RM_LIGHT_HEAD1) ||
-            (carElt->_lightCmd & RM_LIGHT_HEAD2))
-            visible = true;
+        lit = head;
         break;
-    case CAR_LIGHT_TYPE_REAR2:
-        if ((carElt->_lightCmd & RM_LIGHT_HEAD1) ||
-            (carElt->_lightCmd & RM_LIGHT_HEAD2))
-            visible = true;
+    case CAR_LIGHT_TYPE_REVERSE:
+        lit = running && c->_gear < 0;
+        break;
+    case CAR_LIGHT_TYPE_LEFT:
+        lit = flash && lights & RM_LIGHT_LEFT;
+        break;
+    case CAR_LIGHT_TYPE_RIGHT:
+        lit = flash && lights & RM_LIGHT_RIGHT;
+        break;
+    case CAR_LIGHT_TYPE_RAIN:
+        lit = running && lights & RM_LIGHT_RAIN;
+        break;
+    case CAR_LIGHT_TYPE_DRL:
+        lit = running && c->_enginerpm > 20.0f;
+        // Dimmed when the headlights are on
+        level = head ? 0.5f : 1.0f;
         break;
     default:
         break;
     }
 
-    node->setNodeMask(visible ? NODE_MASK_ALL : NODE_MASK_NONE);
-}
+    node->setNodeMask(lit ? NODE_MASK_ALL : NODE_MASK_NONE);
+    if (!lit)
+        return;
 
+    const Look &look = Looks[type];
+    const double night = getRender()->getNight();
+
+    // The darker it is, the wider the dazzle
+    if (halo)
+        halo->setMatrix(osg::Matrix::scale(osg::Vec3d(2.0, 2.0, 0.0) * (size * look.size * (1.0 + 0.2 * night)) + osg::Z_AXIS));
+    if (haloForce)
+        haloForce->set(look.force * level);
+    if (glassForce)
+        glassForce->set(look.force * level);
+}
 
 void SDCarLights::loadStates()
 {
-    const static char *filenames[CAR_LIGHT_TYPE_COUNT] = {
-        NULL,
-        "frontlight1.png",
-        "frontlight2.png",
-        "rearlight1.png",
-        "rearlight2.png",
-        "breaklight1.png",
-        "breaklight2.png",
-        NULL
-    };
-
     osgLoader loader;
+
     loader.AddSearchPath("data/textures");
     loader.AddSearchPath("data/img");
     loader.AddSearchPath(".");
 
-    for(int i = 0; i < CAR_LIGHT_TYPE_COUNT; ++i) {
-        state_sets[i].release();
+    for (int i = 1; i < CAR_LIGHT_TYPE_COUNT; i++)
+    {
+        osg::ref_ptr<osg::Image> image = loader.LoadImageFile(Looks[i].image);
 
-        if (!filenames[i])
-            continue;
-
-        osg::ref_ptr<osg::Image> image = loader.LoadImageFile(filenames[i]);
-        if (!image) {
-            GfLogError("Failed to load car lights texture: %s\n", filenames[i]);
-            continue;
-        }
-
-        osg::ref_ptr<osg::Texture2D> texture = new osg::Texture2D;
-        texture->setDataVariance(osg::Object::STATIC);
-        texture->setWrap(osg::Texture2D::WRAP_S, osg::Texture2D::CLAMP_TO_EDGE);
-        texture->setWrap(osg::Texture2D::WRAP_T, osg::Texture2D::CLAMP_TO_EDGE);
-        texture->setImage(image);
-
-        osg::ref_ptr<osg::StateSet> state_set = new osg::StateSet;
-        state_set->setMode(GL_LIGHTING, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
-        state_set->setMode(GL_CULL_FACE, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
-        state_set->setMode(GL_BLEND, osg::StateAttribute::ON);
-        state_set->setMode(GL_FOG, osg::StateAttribute::ON);
-        state_set->setMode(GL_ALPHA_TEST, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
-        state_set->setTextureAttributeAndModes(0, texture, osg::StateAttribute::ON);
-        state_set->setAttributeAndModes(new osg::PolygonOffset(-10000.f, -10000.f), osg::StateAttribute::ON);
-        state_set->setTextureAttributeAndModes(0, new osg::TexEnv(osg::TexEnv::MODULATE), osg::StateAttribute::ON);
-        state_set->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false), osg::StateAttribute::ON);
-        state_set->setRenderingHint(osg::StateSet::TRANSPARENT_BIN);
-
-        state_sets[i] = state_set;
+        state_sets[i] = image ? lampState(image.get()) : NULL;
+        if (!image)
+            GfLogError("Failed to load car lights texture: %s\n", Looks[i].image);
     }
+}
+
+/* ---- Beams ---- */
+
+SDBeams::SDBeams(osg::Group *root)
+{
+    for (int i = 0; i < Max; i++)
+    {
+        sources[i] = new osg::LightSource;
+        sources[i]->setDataVariance(osg::Object::DYNAMIC);
+        sources[i]->getLight()->setDataVariance(osg::Object::DYNAMIC);
+        sources[i]->getLight()->setLightNum(First + i);
+        sources[i]->setReferenceFrame(osg::LightSource::RELATIVE_RF);
+        sources[i]->setCullingActive(false);
+        root->addChild(sources[i].get());
+    }
+    count = new osg::Uniform("nbPhares", 0);
+    count->setDataVariance(osg::Object::DYNAMIC);
+    root->getOrCreateStateSet()->addUniform(count.get());
+}
+
+void SDBeams::update(std::vector<Beam> &beams, float night)
+{
+    std::sort(beams.begin(), beams.end(), [](const Beam &a, const Beam &b) { return a.distance < b.distance; });
+
+    const int nb = night > 0.0f ? std::min((int)beams.size(), (int)Max) : 0;
+
+    for (int i = 0; i < nb; i++)
+    {
+        osg::Light *light = sources[i]->getLight();
+
+        light->setPosition(osg::Vec4(beams[i].position, 1.0f));
+        light->setDirection(beams[i].direction);
+        light->setDiffuse(osg::Vec4(1.0f, 0.95f, 0.86f, night));
+        light->setAmbient(osg::Vec4(beams[i].half, beams[i].low ? 1.0f : 0.0f, beams[i].high ? 1.0f : 0.0f, 0.0f));
+    }
+    count->set(nb);
 }
 
 } // namespace osggraph

@@ -93,6 +93,13 @@
 
 #define GR_ATT_SHADERS      "shaders"
 
+#define GR_ATT_FINALIMAGE   "final image"       // high lights rounded off, halo
+#define GR_ATT_HOLLOWS      "ambient occlusion"
+#define GR_ATT_SCENERYLIGHT "scenery light"     // track lit at each pixel
+#define GR_ATT_SOFTSHADOWS  "soft shadows"      // and on the cars too
+#define GR_ATT_METALLIC     "metallic paint"
+#define GR_ATT_REFLECTIONS  "reflections size"  // 256: as before, 512, 1024
+
 #define GR_ATT_ENV_TYPE     "texture environment"
 #define GR_ATT_AGR_NULL		"none"
 #define GR_ATT_AGR_LITTLE	"little"

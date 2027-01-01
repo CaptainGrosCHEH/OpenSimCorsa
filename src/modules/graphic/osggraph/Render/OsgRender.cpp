@@ -39,6 +39,7 @@
 
 #include "OsgMain.h"
 #include "OsgRender.h"
+#include "OsgEffects.h"
 #include "TrackCover.h"
 #include "OsgSky.h"
 #include "OsgScenery.h"
@@ -109,6 +110,7 @@ SDRender::SDRender(void) :
 
     cloudsTextureIndex = 0;
     carsShader = 0;
+    shadowsOn = false;
 
     SDSunDeclination = 0.0f;
     SDMoonDeclination = 0.0f;
@@ -186,8 +188,11 @@ void SDRender::Init(const tTrack *track)
     }
 
     TexSizeIndex = 0; // Default value index, in case file value not found in list.
+    // The launcher writes a number, and the menus of the game a text: only the text was read,
+    // and the choice made in the launcher did nothing.
+    const std::string strTexSize = std::to_string((int)GfParmGetNum(grHandle, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, NULL, 1024.0f));
     const char* pszTexSize =
-            GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, GR_ATT_SHADOW_1024);
+            GfParmGetStr(grHandle, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, strTexSize.c_str());
 
     for (int i = 0; i < NbTexSizeValues; i++)
     {
@@ -266,7 +271,7 @@ void SDRender::Init(const tTrack *track)
     {
         AStarsData[i][0] = SDRandom() * PI;
         AStarsData[i][1] = SDRandom() * PI;
-        AStarsData[i][2] = (SDRandom() * 4.5) + 3.1;
+        AStarsData[i][2] = std::max(-1.0, 6.5 + 2.0 * log10(std::max(1e-4, (double)SDRandom()))); // three times more of them at each magnitude
         GfLogDebug(" # Star %i magnitude = %.2f\n", i, AStarsData[i][2]);
     }
 
@@ -284,7 +289,7 @@ void SDRender::Init(const tTrack *track)
     GfLogDebug("  domeSizeRation : %f\n", domeSizeRatio);
 
     thesky->build(datapath, SDSkyDomeDistance, SDSkyDomeDistance, 2000 * domeSizeRatio,
-                  SDSkyDomeDistance, 2000 * domeSizeRatio, SDSkyDomeDistance, NPlanets,
+                  SDSkyDomeDistance, 0.0045 * SDSkyDomeDistance /* 0.52 degree wide */, SDSkyDomeDistance, NPlanets,
                   APlanetsData, NStars, AStarsData );
     GfLogDebug("Build SKY\n");
     GLfloat sunAscension = track->local.sunascension;
@@ -297,10 +302,11 @@ void SDRender::Init(const tTrack *track)
               "ascension = %.1f deg\n", timeOfDay / 3600, (timeOfDay % 3600) / 60, timeOfDay % 60,
               SDSunDeclination, RAD2DEG(sunAscension));
 
-    if ( SDSunDeclination > 180 )
-        SDMoonDeclination = 3.0 + (rand() % 40);
-    else
-        SDMoonDeclination = (rand() % 270);
+    // Almost full: opposite the sun, and high enough in the middle of the night. It was anywhere, often
+    // under the ground.
+    SDMoonDeclination = SDSunDeclination + 180.0f - 45.0f + (rand() % 20);
+    while (SDMoonDeclination >= 360.0f)
+        SDMoonDeclination -= 360.0f;
 
     const float moonAscension = track->local.sunascension;
 
@@ -318,6 +324,13 @@ void SDRender::Init(const tTrack *track)
     osg::Vec3d viewPos(r_WrldX / 2, r_WrldY/ 2, 0.0 );
 
     weather(track);
+
+    // No shadow in thick rain or fog. Decided once, as the shaders must agree.
+    shadowsOn = ShadowIndex > 0
+        && (SDRain > 1 || track->local.changing ? rainVisibility(track) : SDVisibility) > 500;
+    // Only this kind of shadow is known to our shaders, and the launcher offers no other one
+    SDEffects::init(shadowsOn && ShadowIndex == 4, ShadowTexSize);
+
     thesky->set_visibility( SDVisibility ); // Visibility in meters
 
     thesky->reposition( viewPos, 0, 0);
@@ -348,6 +361,7 @@ void SDRender::Init(const tTrack *track)
     osg::ref_ptr<osg::Group> scene = new osg::Group;
     osg::ref_ptr<osg::Group> cargroup = new osg::Group;
     scene->addChild(scenery->getScene());
+    SDEffects::lightScenery(scene.get());
     cargroup->addChild(m_CarRoot.get());
 
     switch (QualityIndex)
@@ -536,12 +550,14 @@ void SDRender::addCars(osg::Node* cars, osg::Node* carLights)
     m_CarRoot->addChild(cars);
     m_CarLightsRoot->addChild(carLights);
 
-    if ((ShadowIndex > 0) & (SDVisibility > 500))
+    if (shadowsOn)
         ShadowedScene();
 
     osgUtil::Optimizer optimizer;
     optimizer.optimize(m_Root.get());
 }
+
+const osg::Vec4f SDRender::Moon(0.15f, 0.18f, 0.25f, 1.0f);
 
 void SDRender::UpdateLight(const tTrack *track)
 {
@@ -557,6 +573,12 @@ void SDRender::UpdateLight(const tTrack *track)
     BaseFogColor = osg::Vec3f(0.84f, 0.87f, 1.00f) * (1.0f - grey) + osg::Vec3f(0.42f, 0.44f, 0.50f) * grey;
     sky_brightness = (float)pow(sky_brightness, 1.0f - 0.5f * grey);
 
+    // Headlights count from the sunset on, and a little under black clouds.
+    const float height = 90.0f - fabs(RAD2DEG(sol_angle));
+    const float dusk = std::max(0.0f, std::min(1.0f, (4.0f - height) / 10.0f));
+    night = std::max(dusk * dusk * (3.0f - 2.0f * dusk), 0.06f * grey);
+    moonlight = std::max(0.0f, std::min(1.0f, (-2.0f - height) / 8.0f));
+
     SkyColor = BaseSkyColor * sky_brightness;
 
     UpdateFogColor(sol_angle);
@@ -571,6 +593,11 @@ void SDRender::UpdateLight(const tTrack *track)
 
     osg::Vec4f suncolor = thesky->get_sun_color();
     osg::Vec3f sun_color = osg::Vec3f(suncolor._v[0], suncolor._v[1], suncolor._v[2]);
+    // A low sun is orange; what it lights also gets the blue of the sky, or it all turned brown.
+    const float low = std::max(0.0f, std::min(1.0f, (18.0f - (90.0f - (float)fabs(RAD2DEG(sol_angle)))) / 14.0f));
+    const float mean = (sun_color[0] + sun_color[1] + sun_color[2]) / 3.0f;
+    const osg::Vec3f shared = sun_color * 0.5f + osg::Vec3f(0.95f, 0.98f, 1.15f) * (0.5f * std::max(mean, 0.55f));
+    sun_color = sun_color * (1.0f - low) + shared * low;
 
     if (sol_angle > 1.0)
     {
@@ -585,6 +612,15 @@ void SDRender::UpdateLight(const tTrack *track)
     }
 
     sd_gamma_correct_rgb( CloudsColor._v );
+
+    if (moonlight > 0.0f)
+    {
+        // Never quite black: the sky is a dark blue, paler at the horizon, and trees stand out against it.
+        const float clear = moonlight * (1.0f - 0.6f * grey);
+        SkyColor += osg::Vec3f(0.018f, 0.028f, 0.060f) * clear;
+        FogColor += osg::Vec3f(0.060f, 0.078f, 0.120f) * clear;
+        CloudsColor += osg::Vec3f(0.075f, 0.090f, 0.125f) * clear;
+    }
 
     // 3b) repaint the sky (simply update geometrical, color, ... state, no actual redraw)
     thesky->repaint(SkyColor, FogColor, CloudsColor, sol_angle, moon_angle,
@@ -607,6 +643,12 @@ void SDRender::UpdateLight(const tTrack *track)
                 ((FogColor._v[2] * 0.75f) + (sun_color._v[0] * 0.25f)) * light_source_brightness, 1.0f);
         SceneSpecular = osg::Vec4f(sun_color._v[0] * light_source_brightness, sun_color._v[0] * light_source_brightness,
                 sun_color._v[0] * light_source_brightness, 1.0f);
+    }
+    if (moonlight > 0.0f)
+    {
+        SceneAmbiant = SceneAmbiant * (1.0f - moonlight) + osg::Vec4f(0.07f, 0.09f, 0.13f, 1.0f) * moonlight;
+        SceneDiffuse = SceneDiffuse * (1.0f - moonlight) + Moon * (moonlight * (1.0f - 0.75f * grey));
+        SceneSpecular = SceneSpecular * (1.0f - moonlight) + Moon * (moonlight * (1.0f - 0.75f * grey));
     }
 }//grUpdateLight
 
@@ -807,6 +849,7 @@ void SDRender::UpdateRain()
     const float level = track->local.rainLevel;
 
     TrackCover::update(track->local.wetness);
+    SDEffects::update(track->local.wetness, track->local.rainLevel, SkyColor);
 
     // Building the drops takes time: not at each frame.
     if (!precipitation.valid() || (fabs(level - shownRain) < 0.2f && (level > 0.0f) == (shownRain > 0.0f)))

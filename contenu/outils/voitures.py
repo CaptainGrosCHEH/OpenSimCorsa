@@ -4,6 +4,7 @@
  - the GT2 variant, for races with several classes ;
  - the Boxer RS, a track car for the road with a flat six behind the rear axle (its model : boxer.py).
 Usage, from the root of the repository : python3 contenu/outils/voitures.py"""
+import json
 import re
 
 BASE = 'speed-dreams-data/data/cars/models/sc-cavallo-360/sc-cavallo-360.xml'
@@ -154,9 +155,20 @@ text = base.replace('sc-cavallo-360', 'sc-boxer-rs').replace('name="Cavallo 360"
 text = section(text, 'data points', points([
     (0, 200), (1000, 270), (2000, 335), (3000, 385), (4000, 405), (5000, 435), (6300, 465), (7500, 452), (8500, 434),
     (9000, 405), (9500, 250)]), '\t\t')
-text = section(text, 'Light', lights([
-    ('head1', 1.87, 0.64, 0.61, 0.22), ('head2', 2.00, 0.55, 0.53, 0.16), ('rear', -2.17, 0.60, 0.59, 0.18),
-    ('brake', -2.17, 0.66, 0.59, 0.20), ('brake', -1.66, 0.06, 0.87, 0.06)]), '\t\t')
+# Measured on the model by outils/boxer-rs/equipement.py : the lit glass of each lamp, and the wipers
+EQUIPMENT = json.load(open('contenu/outils/boxer-rs/equipement.json'))
+
+
+def numbered(name, items):
+    out = ['\t\t<section name="%s">' % name]
+    for i, item in enumerate(items, 1):
+        out.append('\t\t\t<section name="%d">' % i)
+        out += ['\t\t\t\t<%s name="%s" val="%s"/>' % (('attstr', k, v) if isinstance(v, str) else ('attnum', k, '%.5g' % v)) for k, v in item.items()]
+        out.append('\t\t\t</section>')
+    return '\n'.join(out + ['\t\t</section>'])
+
+
+text = section(text, 'Light', numbered('Light', EQUIPMENT['feux']) + '\n' + numbered('Wipers', EQUIPMENT['balais']), '\t\t')
 text = section(text, 'Ranges', '''\t\t<section name="Ranges">
 \t\t\t<section name="1">
 \t\t\t\t<attnum name="threshold" val="%s"/>
@@ -190,9 +202,19 @@ text = text.replace('<attstr name="shifting aero coordinate" in="yes" val="yes"/
 rs = Car(text)
 rs.set('Bonnet', 'xpos', 0.95)
 rs.set('Bonnet', 'zpos', 1.05)
-rs.set('Driver', 'xpos', -0.02)
+# The eyes, behind the visor of the driver : 0.49 m from the wheel. Was 0.34 m, in front of his helmet
+rs.set('Driver', 'xpos', -0.17)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
+# The view of the dials, without the wheel : the same seat, leaning forward a little
+rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
+\t\t<attnum name="xpos" unit="m" val="-0.06"/>
+\t\t<attnum name="ypos" unit="m" val="0.2924"/>
+\t\t<attnum name="zpos" unit="m" val="0.89"/>
+\t\t<attnum name="pitch" unit="deg" val="-7"/>
+\t</section>
+
+\t<section name="Driver">\n''', 1)
 rs.set('Graphic Objects/Steer Wheel', 'xpos', 0.70)
 rs.set('Graphic Objects/Steer Wheel', 'zpos', 0.597)
 rs.set('Graphic Objects/Speedometer Needle', 'xpos', 0.4495)
@@ -242,7 +264,8 @@ rs.set('Rear Differential', 'locking input torque', 50)
 # 14.1 : 1, and a turning circle of 10.5 m
 rs.set('Steer', 'steer lock', 28.5)
 rs.set('Steer', 'steering wheel rotation', 804)
-rs.set('Brake System', 'max pressure', 16400)
+# Road tests on the same tyres (Cup 2 R) : 200 to 0 in 96-97 m, 100 to 0 in 28 m. Here : 96.3 and 27.2. At 16400 : 103 and 29
+rs.set('Brake System', 'max pressure', 18000)
 # With the size of the discs, 68 % of the braking is in front. At 0.52, braking into a corner spun the car
 rs.set('Brake System', 'front-rear brake repartition', 0.58)
 rs.set('Front Axle', 'xpos', 1.249)

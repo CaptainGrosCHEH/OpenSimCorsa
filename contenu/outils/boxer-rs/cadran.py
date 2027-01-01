@@ -14,13 +14,15 @@ def dessin(path):
             if g and lab: d.text((cx+.70*R*math.cos(a),cy-.70*R*math.sin(a)),str(lab(v)),font=f(t),anchor='mm',fill=col)
         return cx,cy,R
     cx,cy,R=cad(0,.0665,10000,1000,250,9000,50,lambda v:v//1000); d.arc((cx-R*.985,cy-R*.985,cx+R*.985,cy+R*.985),18,45,fill=(255,40,24),width=9*k)
-    d.text((cx,cy+.34*R),'x1000 tr/min',font=f(15),anchor='mm',fill=gris)
+    # la vitesse en chiffres est dans le compte-tours, comme sur la 992 : le volant cache les ecrans de cote
+    d.rounded_rectangle((cx-.36*R,cy+.19*R,cx+.36*R,cy+.57*R),12*k,fill=(8,8,9),outline=(44,46,50),width=2*k); d.text((cx,cy+.66*R),'km/h',font=f(17),anchor='mm',fill=gris)
     d.rounded_rectangle((cx-.17*R,cy-.57*R,cx+.17*R,cy-.17*R),12*k,fill=(8,8,9),outline=(44,46,50),width=2*k)       # place du rapport : en haut, le moyeu du volant cache le bas
     # ecran de droite : vitesse, avec une aiguille reelle
     x0,y0=p(.1405-.0635,.7275+.0445); x1,y1=p(.1405+.0635,.7275-.0445); d.rounded_rectangle((x0,y0,x1,y1),50*k,fill=(6,8,10)); cx,cy,R=cad(.1405,.0425,350,50,10,0,33,lambda v:v,(9,12,15)); d.arc((cx-R*1.0,cy-R*1.0,cx+R*1.0,cy+R*1.0),135,45,fill=vert,width=4*k); d.text((cx,cy+.55*R),'km/h',font=f(20),anchor='mm',fill=gris)
     # ecran de gauche : en veille, reserve au jeu
     x0,y0=p(-.1405-.0635,.7275+.0445); x1,y1=p(-.1405+.0635,.7275-.0445); d.rounded_rectangle((x0,y0,x1,y1),50*k,fill=(6,8,10)); cx,cy=p(-.1405,.7275)
-    d.text((cx+178*k,cy-34*k),'km/h',font=f(24),anchor='mm',fill=gris); d.line([(x0+40*k,cy+38*k),(x1-40*k,cy+38*k)],fill=(44,60,24),width=3*k); d.text((x0+48*k,cy+92*k),'TOUR',font=f(22),anchor='lm',fill=gris)
+    for t,y in(('TOUR',.7655),('DERNIER',.7385),('MEILLEUR',.7115)): d.text(p(-.102,y),t,font=f(20),anchor='mm',fill=gris)
+    for y in(.7445,.7175): d.line([p(-.128,y),p(-.082,y)],fill=(44,60,24),width=2*k)
     # ecran central
     X0,Y0,X1,Y1=[q*k for q in(0,1000,1240,1512)]; d.rectangle((X0,Y0,X1,Y1),fill=(6,8,10)); 
     for i in range(0,512*k,4): d.line([(X0,Y0+i),(X1,Y0+i)],fill=(6+int(5*i/1024),8+int(6*i/1024),10+int(8*i/1024)),width=4)
