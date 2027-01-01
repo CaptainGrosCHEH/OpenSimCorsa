@@ -86,8 +86,9 @@ def boitier(c,cote,av,l,h,ep=.18,ck='L',pied=None):
     if pied is not None: box(p+av*.1,an,.09,.09,pied-.3,c[2]-h/2-pied+.3,'nm-noir.png','nm-noir.png',chunk=ck,below=0)
 # cinq feux rouges sous la passerelle blanche, au-dessus du milieu de la piste (place relevee sur la video)
 r_,v_=droite(37);zf=zz_(37)+5.75;cf=off3(37.,0.)-v_*2.5
-boitier((*cf,zf),r_,v_,4.3,.72,ck='L37')
+boitier((*cf,zf-.34),r_,v_,4.3,1.44,ck='L37')   # deuxieme rangee (feux verts et jaunes) : supposee, la video ne montre que l'ensemble
 for i in range(5): lampe((*(cf+r_*(i-2)*.82),zf),r_,.56,.56,'st_red',50-10*i,'nm-feu-rouge.png','nm-feu-eteint.png')
+for i in range(5): lampe((*(cf+r_*(i-2)*.82),zf-.68),r_,.56,.56,'st_yellow' if i in(0,4) else 'st_green',i%2,'nm-feu-jaune.png' if i in(0,4) else 'nm-feu-vert.png','nm-feu-eteint.png')
 for x in(-1.9,1.9): box(cf+r_*x+v_*.1,a_,.08,.08,zf+.3,.6,'nm-noir.png','nm-noir.png',chunk='L37',below=0)
 # feu de sortie des stands, a droite de la voie, la ou elle rejoint la piste
 r2,v2=droite(66);ps=off3(66,HW+1.3);gs_=gz_(*ps) if gz_(*ps)==gz_(*ps) else zedge(66)[0]
@@ -116,9 +117,14 @@ for s,sd in((250,1),(420,-1),(600,-1),(740,1),(905,1),(1230,-1),(1400,1),(1640,1
     else: print('poste sans cabane',s)
     r_,v_=droite(s);o=min(db+.5,HW+ext(sd,cv(s))+16);q_=off3(s,sd*o);zb_=gz_(*q_);zb_=zb_ if zb_==zb_ and o>db else zedge(s)[0 if sd>0 else 1]
     # vise 70 m avant le poste
-    w_=off3(s-70,0)-q_;w_=w_/np.hypot(*w_);r_=np.array([-w_[1],w_[0]]);c_=(*q_,zb_+2.5);np_+=1
-    boitier(c_,r_,-w_,1.3,.98,ck=f'L{int(s)}',pied=zb_)
-    for ro,f_ in(('yellow','jaune'),('green','vert'),('red','rouge'),('blue','bleu'),('white','blanc')): lampe(c_,r_,1.2,.88,'post_'+ro,np_,f'nm-panneau-{f_}.png','nm-panneau-eteint.png')
+    w_=off3(s-70,0)-q_;w_=w_/np.hypot(*w_);r_=np.array([-w_[1],w_[0]]);c_=(*q_,zb_+2.7);np_+=1
+    boitier(c_,r_,-w_,1.76,1.28,ck=f'L{int(s)}',pied=zb_)
+    # Le moteur cache une lampe allumee derriere les lampes eteintes de la meme place (DEMANDES.md) : une case par couleur en attendant.
+    # Quand ce sera corrige : ENSEMBLE=True, et chaque couleur prend tout le panneau.
+    ENSEMBLE=False;u_=np.array(UPZ)
+    for ro,f_,dx,dz,l_,h_ in(('yellow','jaune',-.42,.3,.82,.58),('blue','bleu',.42,.3,.82,.58),('green','vert',-.56,-.3,.54,.58),('white','blanc',0,-.3,.54,.58),('red','rouge',.56,-.3,.54,.58)):
+        if ENSEMBLE: dx=dz=0;l_,h_=1.66,1.18
+        lampe(np.array(c_)+np.r_[r_,0]*dx+u_*dz,r_,l_,h_,'post_'+ro,np_,f'nm-panneau-{f_}.png','nm-panneau-eteint.png')
 print('postes',np_)
 # --- mats d'eclairage : blancs, hauts, aux stands et au paddock (places approchees d'apres la video de 2021 et la photo)
 def mat_(p,h=24.):
@@ -201,7 +207,7 @@ print('arbres',nt)
 def feux():
     SH=globals()['SHIFT'];o=['  <section name="Track Lights">']
     for i,(a,b,ro,rg_,on,off) in enumerate(LUM,1):
-        c={'st_red':(1,1,1)}.get(ro,(1,1,1));o.append(f'    <section name="{i}">\n      <attstr name="role" val="{ro}" />\n      <attnum name="index" val="{rg_}" />\n      <attstr name="texture on" val="tracks/circuit/magny-cours/{on}" />\n      <attstr name="texture off" val="tracks/circuit/magny-cours/{off}" />\n      <attnum name="red" val="1" />\n      <attnum name="green" val="1" />\n      <attnum name="blue" val="1" />')
+        c={'st_red':(1,1,1)}.get(ro,(1,1,1));o.append(f'    <section name="{i}">\n      <attstr name="role" val="{ro}" />\n      <attnum name="index" val="{rg_}" />\n      <attstr name="texture on" val="{on}" />\n      <attstr name="texture off" val="{off}" />\n      <attnum name="red" val="1" />\n      <attnum name="green" val="1" />\n      <attnum name="blue" val="1" />')
         for nm,p in(('topleft',a),('bottomright',b)): o.append(f'      <section name="{nm}">\n'+''.join(f'        <attnum name="{k}" unit="m" val="{p["xyz".index(k)]+SH["xyz".index(k)]:.3f}" />\n' for k in 'xyz')+'      </section>')
         o.append('    </section>')
     o.append('  </section>');f_=f'{OUT}/{NAME}.xml';x=open(f_,encoding='utf-8').read().replace('<!--FEUX-->','\n'.join(o));open(f_,'w',encoding='utf-8').write(x);print('feux',len(LUM))

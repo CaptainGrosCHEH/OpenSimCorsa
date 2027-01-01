@@ -111,9 +111,9 @@ save(np.zeros((32,32,3))+(26,26,28)+n(32,32,1)[...,None]*3,'noir');save(np.zeros
 def rond(f,c,h):
     yy,xx=np.mgrid[-1:1:128j,-1:1:128j];r=np.hypot(xx,yy);q=np.zeros((128,128,4));q[...,:3]=np.array(c)*(1-.25*r[...,None])+h*np.clip(1-r*1.6,0,1)[...,None];q[...,3]=np.clip((.94-r)*30,0,1)*255
     Image.fromarray(np.clip(q,0,255).astype(np.uint8)).save(f'{O}/nm-{f}.png')
-rond('feu-rouge',(255,36,24),90);rond('feu-vert',(40,255,120),90);rond('feu-bleu',(40,90,255),90);rond('feu-eteint',(46,14,14),0)
+rond('feu-rouge',(255,36,24),90);rond('feu-vert',(40,255,120),90);rond('feu-jaune',(255,190,20),90);rond('feu-bleu',(40,90,255),90);rond('feu-eteint',(46,14,14),0)
 for f,c in (('jaune',(255,206,0)),('vert',(0,226,70)),('rouge',(255,24,16)),('bleu',(20,90,255)),('blanc',(250,250,250)),('eteint',(22,22,24))):
-    a=np.zeros((96,128,3))+(14,14,15);yy,xx=np.mgrid[0:96,0:128];a+=(np.hypot(xx%8-3.5,yy%8-3.5)<3.1)[...,None]*(np.array(c,float)-14)
+    v_=np.array(c,float);a=np.zeros((96,128,3))+(v_*.72 if f!='eteint' else 14);yy,xx=np.mgrid[0:96,0:128];a[np.hypot(xx%8-3.5,yy%8-3.5)<3.5]=v_
     Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(f'{O}/nm-panneau-{f}.png')
 a=np.zeros((96,300,3));a[:,:100]=(40,70,150);a[:,100:200]=(236,236,234);a[:,200:]=(200,44,44);save(a+n(96,300,12)[...,None]*9,'drapeau')
 a=np.zeros((256,256,3))+(208,210,210);yy,xx=np.mgrid[0:256,0:256];a[((xx//32+yy//32)%2)==0]=(74,76,80);save(a+n(256,256,1)[...,None]*4,'damier')

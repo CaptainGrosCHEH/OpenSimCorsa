@@ -36,6 +36,11 @@ for d in np.geomspace(1150,15000,900):
 bas=im[...,3]<1
 for i in range(H-2,-1,-1): im[i][bas[i]]=np.r_[ciel,0]
 Image.fromarray(np.clip(im,0,255).astype(np.uint8),'RGBA').save(f'{O}/background-sky.png',optimize=True)
+# saisons : memes teintes que celles du moteur (TrackCover.cpp), a mi-taille
+L=(im[...,:3]@np.array((.3,.59,.11)))[...,None];ve=np.clip((im[...,1]-.5*(im[...,0]+im[...,2]))[...,None]/(.1*L+4),0,1)
+for s_,c_,k_ in (('hiver',(1.08,1.,.80),.66),('automne',(1.22,1.0,.58),.5),('printemps',(.9,1.24,.56),.35)):
+    q=im.copy();q[...,:3]+=(L*np.array(c_)-im[...,:3])*k_*ve
+    Image.fromarray(np.clip(q,0,255).astype(np.uint8),'RGBA').resize((W//2,H//2),Image.BOX).save(f'{O}/background-sky-{s_}.png',optimize=True)
 # cylindre : x est, y haut, z sud dans le repere du jeu, tourne comme la ligne de depart (repere.txt : cap de l'axe x)
 h0=float(open('../../../.travail/cap.txt').read());N=96;o=['AC3Db','MATERIAL "sky" rgb 1 1 1  amb 0.2 0.2 0.2  emis 0 0 0  spec 0.2 0.2 0.2  shi 128  trans 0','OBJECT world','kids 1','OBJECT poly','name "horizon"','texture "background-sky.png"',f'numvert {2*N+2}']
 for hh in (ZB+ZJ,ZT+ZJ):
