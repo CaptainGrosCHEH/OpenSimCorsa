@@ -152,6 +152,20 @@ L = z[0] + 1.2 * z[2] + roadLevel * s[4]; R = z[1] + 1.2 * z[2] + roadLevel * s[
 - Volume d'ensemble : presque le même. Ne pas toucher aux adversaires entendus de l'intérieur, ni à la pluie.
 - Limite : pas de vrai enregistrement de cockpit pour comparer. La pente vient de la mesure, les 400 Hz sont une estimation.
 
+## 2027-01-01 : spéciale de rallye, liste des besoins
+
+Circuit livré : `contenu/tracks/circuit/lannes-champigny` (route ouverte en terre, 4 980 m ; départ 6 %, longueur 83 %). Il marche déjà sans ces changements. Par ordre d'importance :
+
+1. **Le circuit fixe son départ et son arrivée.** Aujourd'hui ils se règlent à la main, en % : une mauvaise valeur met le départ ou l'arrivée derrière le mur du bout.
+   Section déjà écrite à la racine du `.xml` : `Rally Stage`, avec `start` = 360 et `finish` = 5340 (mètres depuis le début du tracé). Si elle existe, le launcher prend ces valeurs et cache les deux réglages.
+2. **Mode Rallye seulement**, si `only` = `yes` dans cette section : autres modes grisés ou refusés, avec une phrase qui dit pourquoi.
+3. **Nombre de voitures limité.** Route de 4,5 m : une voiture arrêtée bloque toutes les suivantes. 12 voitures à 10 s d'écart : 6 abandons ; à 30 s : 3.
+   Proposé : `max cars` dans la même section (6 ici), pas encore écrit dans le circuit.
+4. **Robots `shadow` et `usr` trop lents sur une route étroite.** Cavallo 360, 4 980 m : `axiom` 163 s, `dandroid` 172 s, `simplix` 175 s, `usr` 189 s, `shadow` éliminé car trop lent.
+   Tracé d'essai de 1,5 km : `usr` 289 s et `shadow` 300 s sur 5 m de large, 67 et 70 s sur 7 m. Cause non cherchée dans leur code. Sinon, ne pas les proposer sur ces routes.
+
+Pour information, pas une demande : `opensimracing-trackgen -a` s'arrête sur une route ouverte (`easymesh.cpp:1831`). Nos scripts font le terrain.
+
 ## 2027-01-01, 22 h : son vérifié, et une liste à recopier
 
 - **Son dans l'habitacle** : remesuré en jeu, plein gaz sur Jarama (0a17b699). Boxer, 2400 à 5000 Hz : -42 à -45 dB, contre -55 à -58 avant. Cavallo : -46 à -48 ; pas de mesure en jeu
