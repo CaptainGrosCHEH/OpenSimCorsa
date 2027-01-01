@@ -1646,6 +1646,26 @@ void TDriver::NewRace(PtCarElt Car,	PSituation Situation)
     oPitSharing = CheckPitSharing();				//	Is pitsharing activated?
     TDriver::FirstPropagation = true;				// Initialize
     SetPathAndFilenameForRacinglines();
+    // Earth, gravel, snow: the car slides more than computed, and the road is often narrow
+    int LooseParts = 0, SnowParts = 0;
+    const tTrackSeg *Part = oTrack->seg;
+    for (int I = 0; I < oTrack->nseg; I++, Part = Part->next)
+    {
+        if (Part->surface->kind >= TR_KIND_DIRT && Part->surface->kind != TR_KIND_GRAVEL)
+            LooseParts++;
+        if (Part->surface->kind == TR_KIND_SNOW || Part->surface->kind == TR_KIND_ICE)
+            SnowParts++;
+    }
+    if (LooseParts * 2 > oTrack->nseg)
+    {
+        const double Margin = SnowParts * 2 > oTrack->nseg ? 0.60 : 0.90;
+        oRain = true;                   // softer on the pedals
+        oTclSlip = MIN(oTclSlip, 2.0);
+        Param.oCarParam.oScaleMu *= Margin;
+        Param.oCarParam2.oScaleMu *= Margin;
+        Param.oCarParam3.oScaleMu *= Margin;
+    }
+
     FindRacinglines();								// Find a good racingline
     TeamInfo();									//	Find team info
 

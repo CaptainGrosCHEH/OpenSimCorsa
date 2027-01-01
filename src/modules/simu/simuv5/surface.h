@@ -38,6 +38,9 @@ typedef struct
     tdble stiffness; // factor of the slope of the force before its peak
     tdble slide;     // least share of the force left when sliding: 1 if the
                      // tyre digs into the ground
+    bool  loose;     // the ground gives way, not the rubber: grip is the friction itself, whatever the mu of the tyre
+    tdble plough;    // friction added by what a sliding tyre pushes in front of it
+    tdble roll;      // rolling resistance added by what the wheel sinks into
 } tGroundGrip;
 
 extern const tCompound SimCompounds[TYRE_NB];
@@ -56,7 +59,17 @@ void SimSurfaceAdvise(tSituation *s);
 
 // ownDry: whether the mu of the tyre is already the one of its compound.
 // Wet: of this place, or the one of the whole track.
-tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet = -1.0f);
+// Depth: of the gravel or of the snow at this place (m), or the one of the surface.
+tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet = -1.0f, tdble depth = -1.0f);
+
+// Loose grounds: bumps and ruts at a place (m), to be added to the height of the track.
+tdble SimSurfaceRelief(const tTrackSurface *surface, tdble x, tdble y);
+
+// The depth of what lies there (m): the cars sweep it away, or pack it. ToMiddle: of the road.
+tdble SimSurfaceDepth(const tTrackSurface *surface, tdble x, tdble y, tdble toMiddle);
+
+// A tyre rolls there: it sweeps its line, leaves gravel beside it and digs a rut. Slide: how much it slides, 0 to 1.
+void SimSurfaceSweep(const tTrackSurface *surface, tdble x, tdble y, tdble dx, tdble dy, tdble width, tdble load, tdble slide);
 
 // How wet the tarmac is at a place, where the cars have driven the water away or not.
 tdble SimSurfaceWetAt(tdble x, tdble y);

@@ -20,8 +20,8 @@
 #include <cstdio>
 
 #include "sim.h"
+#include "tumble.h"
 
-const tdble aMax = 1.0f; /*  */
 static const char *SuspSect[4] = {SECT_FRNTRGTSUSP, SECT_FRNTLFTSUSP, SECT_REARRGTSUSP, SECT_REARLFTSUSP};
 
 // The "Simu" logger instance
@@ -652,6 +652,10 @@ SimCarUpdateForces(tCar *car)
     F.F.z = (tdble) (w - (F.F.x*F.F.x + F.F.y*F.F.y)/(2.0*w));/*Taylor-polinom of sqrt(w^2-F.F.x^2-F.F.y^2)*/
     F.M.x = F.M.y = F.M.z = 0;
 
+    const tdble tumble = SimTumble(car);
+
+    SimTumbleForces(car, &F);
+
     /* Wheels */
     for (i = 0; i < 4; i++) {
         /* forces */
@@ -664,6 +668,15 @@ SimCarUpdateForces(tCar *car)
         F.M.x += car->wheel[i].torques.x;
         F.M.y -= car->wheel[i].forces.z * car->wheel[i].staticPos.x +
             car->wheel[i].forces.x * (car->statGC.z + car->wheel[i].rideHeight);
+        if (tumble > 0.0f)
+        {
+            // Leaning a lot: the wheel comes under the car, or goes out from it. Past some point, the car falls over
+            tdble p[3];
+
+            SimTumblePoint(car, car->wheel[i].staticPos.x, car->wheel[i].staticPos.y, -car->statGC.z, p);
+            F.M.x += tumble * car->wheel[i].forces.z * (p[1] - car->wheel[i].staticPos.y);
+            F.M.y -= tumble * car->wheel[i].forces.z * (p[0] - car->wheel[i].staticPos.x);
+        }
         F.M.y += car->wheel[i].torques.y;
         F.M.z += -car->wheel[i].forces.x * car->wheel[i].staticPos.y +
             car->wheel[i].forces.y * car->wheel[i].staticPos.x;
@@ -829,6 +842,8 @@ SimCarUpdateWheelPos(tCar *car)
     vx = car->DynGC.vel.x;
     vy = car->DynGC.vel.y;
 
+    const tdble tumble = SimTumble(car);
+
     /* Wheels data */
     for (i = 0; i < 4; i++) {
         tdble x = car->wheel[i].staticPos.x;
@@ -839,6 +854,15 @@ SimCarUpdateWheelPos(tCar *car)
         car->wheel[i].pos.x = car->DynGCg.pos.x + dx;
         car->wheel[i].pos.y = car->DynGCg.pos.y + dy;
         car->wheel[i].pos.z = car->DynGCg.pos.z - car->statGC.z - x * sin(car->DynGCg.pos.ay) + y * sin(car->DynGCg.pos.ax);
+        if (tumble > 0.0f)
+        {
+            tdble p[3];
+
+            SimTumblePoint(car, x, y, -car->statGC.z, p);
+            car->wheel[i].pos.x += tumble * (p[0] * Cosz - p[1] * Sinz - dx);
+            car->wheel[i].pos.y += tumble * (p[0] * Sinz + p[1] * Cosz - dy);
+            car->wheel[i].pos.z += tumble * (car->DynGCg.pos.z + p[2] - car->wheel[i].pos.z);
+        }
 
         car->wheel[i].bodyVel.x = vx - car->DynGC.vel.az * y;
         car->wheel[i].bodyVel.y = vy + car->DynGC.vel.az * x;
@@ -867,22 +891,7 @@ SimCarUpdatePos(tCar *car)
 
     FLOAT_NORM_PI_PI(car->DynGCg.pos.az);
 
-    if (car->DynGCg.pos.ax > aMax) {
-        car->DynGCg.pos.ax = aMax;
-        car->DynGCg.vel.ax = 0;
-    }
-    if (car->DynGCg.pos.ax < -aMax) {
-        car->DynGCg.pos.ax = -aMax;
-        car->DynGCg.vel.ax = 0;
-    }
-    if (car->DynGCg.pos.ay > aMax) {
-        car->DynGCg.pos.ay = aMax;
-        car->DynGCg.vel.ay = 0;
-    }
-    if (car->DynGCg.pos.ay < -aMax) {
-        car->DynGCg.pos.ay = -aMax;
-        car->DynGCg.vel.ay = 0;
-    }
+    SimTumbleUpdate(car);
 
     car->DynGC.pos.x = car->DynGCg.pos.x;
     car->DynGC.pos.y = car->DynGCg.pos.y;

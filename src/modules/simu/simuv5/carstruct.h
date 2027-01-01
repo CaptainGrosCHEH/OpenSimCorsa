@@ -83,6 +83,8 @@ typedef struct
     tdble	wheeltrack;
     sgMat4	posMat;
     DtShapeRef	shape;		/* for collision */
+    bool	onBody;			// Body work on the ground: on its side or on its roof
+    tdble	downTime;		// s, since when
     int		blocked;		// Flag to show if the car has had already a collision in the same timestep.
     int		dammage;
 

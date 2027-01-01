@@ -19,6 +19,7 @@
 #include <tgf.h>
 #include "sim.h"
 #include "surface.h"
+#include "tumble.h"
 
 static const char *WheelSect[4] = {SECT_FRNTRGTWHEEL, SECT_FRNTLFTWHEEL, SECT_REARRGTWHEEL, SECT_REARLFTWHEEL};
 static const char *SuspSect[4] = {SECT_FRNTRGTSUSP, SECT_FRNTLFTSUSP, SECT_REARRGTSUSP, SECT_REARLFTSUSP};
@@ -218,6 +219,10 @@ void SimWheelConfig(tCar *car, int index)
 	wheel->LatMuFactor    = GfParmGetNum(hdle, WheelSect[index], PRM_LATMUFACTOR, (char*)NULL, 1.0f);
 	wheel->LongMuFactor   = GfParmGetNum(hdle, WheelSect[index], PRM_LONGMUFACTOR, (char*)NULL, 1.0f);
     wheel->mass           = GfParmGetNum(hdle, WheelSect[index], PRM_MASS, (char*)NULL, 20.0f);
+    // Tyres of the car on loose grounds, against the usual ones of their kind; studs of the snow ones, against those of rally
+    wheel->looseMu        = GfParmGetNum(hdle, WheelSect[index], "loose mu factor", (char*)NULL, 1.0f);
+    wheel->studs          = GfParmGetNum(hdle, WheelSect[index], "studs factor", (char*)NULL, 1.0f);
+    wheel->relief         = 0.0f;
 
     wheel->lfMin = MIN(0.9f, wheel->lfMin);
     wheel->lfMax = MAX(1.1f, wheel->lfMax);
@@ -541,16 +546,28 @@ void SimWheelUpdateRide(tCar *car, int index)
 
     // compute suspension travel
     RtTrackGlobal2Local(car->trkPos.seg, wheel->pos.x, wheel->pos.y, &(wheel->trkPos), TR_LPOS_SEGMENT);
-    wheel->zRoad = Zroad = RtTrackHeightL(&(wheel->trkPos));
+    Zroad = RtTrackHeightL(&(wheel->trkPos));
     // On a kerb laid along a side: its surface, not the one of the side
     if (wheel->trkPos.seg->kerb)
         wheel->trkPos.seg = RtTrackGetSeg(&(wheel->trkPos));
+    {
+        const tdble relief = SimSurfaceRelief(wheel->trkPos.seg->surface, wheel->pos.x, wheel->pos.y);
+
+        Zroad += relief;
+        // What shakes the wheel, for the sound
+        car->carElt->priv.wheel[index].bump = (relief - wheel->relief) / SimDeltaTime;
+        wheel->relief = relief;
+    }
+    wheel->zRoad = Zroad;
 
     // Wheel susp.x is not the wheel movement, look at SimSuspCheckIn, it becomes there scaled with
     // susp->spring.bellcrank, so we invert this here.
 
     tdble new_susp_x = (wheel->susp.x - wheel->susp.v * SimDeltaTime) / wheel->susp.spring.bellcrank;
     tdble max_extend =  wheel->pos.z - Zroad;
+    // On its side or on its roof, a car does not stand on its wheels
+    if (SimTumbleUp(car) < 0.5f)
+        max_extend = 10.0f;
     wheel->rideHeight = max_extend;
 
     if (max_extend > new_susp_x + 0.01)
@@ -871,10 +888,24 @@ void SimWheelUpdateForce(tCar *car, int index)
     // The water of this very place: there may be a dry line
     const tdble wetHere = SimSurfaceWetAt(wheel->pos.x, wheel->pos.y);
     car->carElt->priv.wheel[index].wet = wetHere;
-    const tGroundGrip ground = SimSurfaceGrip(wheel->trkPos.seg->surface, wheel->tireSet, v, wheel->ownMu, wetHere);
+    const tTrackSurface *const surface = wheel->trkPos.seg->surface;
+    const tdble depth = surface->relief > 0.0f
+        ? SimSurfaceDepth(surface, wheel->pos.x, wheel->pos.y, car->trkPos.toMiddle + wheel->staticPos.y) : 0.0f;
+    car->carElt->priv.wheel[index].loose = depth;
+    const tGroundGrip ground = SimSurfaceGrip(surface, wheel->tireSet, v, wheel->ownMu, wetHere, depth);
 
     if (wheel->forces.z > 100.0f)
+    {
         SimSurfaceRoll(wheel->pos.x, wheel->pos.y, v * SimDeltaTime);
+        if (surface->relief > 0.0f)
+        {
+            const tdble dx = (wheel->bodyVel.x * car->Cosz - wheel->bodyVel.y * car->Sinz) * SimDeltaTime;
+            const tdble dy = (wheel->bodyVel.x * car->Sinz + wheel->bodyVel.y * car->Cosz) * SimDeltaTime;
+
+            SimSurfaceSweep(surface, wheel->pos.x, wheel->pos.y, dx, dy, car->carElt->_tireWidth(index), wheel->forces.z,
+                            MIN(1.0f, s));
+        }
+    }
 
     // The slip of maximum force grows with the load, and on loose grounds. It is
     // reached sooner along the wheel than across it.
@@ -899,6 +930,15 @@ void SimWheelUpdateForce(tCar *car, int index)
         F = MAX(F, ground.slide);
     }
 
+    // The tyre pushes gravel or snow in front of it, the more so as it slides or is turned: a locked wheel stops the
+    // car better than one that rolls, and the force still grows at large angles.
+    if (ground.plough > 0.0f && s > wheel->slipOpt)
+    {
+        const tdble q = MIN(1.0f, (s - wheel->slipOpt) / 0.60f);
+
+        F += ground.plough / ground.grip * q * (2.0f - q);
+    }
+
     // load sensitivity
     mu = wheel->mu * (wheel->lfMin + (wheel->lfMax - wheel->lfMin) * exp(wheel->lfK * wheel->forces.z / wheel->opLoad));
 
@@ -907,6 +947,15 @@ void SimWheelUpdateForce(tCar *car, int index)
     {
         tireCond = wheel->currentGripFactor;
         mu *= tireCond;
+    }
+    if (ground.loose)
+    {
+        // The ground gives way before the rubber: the mu of the tyre and its heat hardly count. The load does, as on tarmac.
+        const tdble load = mu / MAX(0.01f, wheel->mu * tireCond);
+
+        mu = load * wheel->looseMu * (1.0f - 0.25f * (1.0f - tireCond));
+        if (wheel->tireSet == TYRE_SNOW && (surface->kind == TR_KIND_SNOW || surface->kind == TR_KIND_ICE))
+            mu *= wheel->studs;
     }
 
     // The tyre leans with the body, the suspension making up for a part of it.
@@ -942,7 +991,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     //GfLogDebug("Simu v2.1 kFriction : %f   ", wheel->trkPos.seg->surface->kFriction);
 #endif
 
-    wheel->rollRes = wheel->forces.z * wheel->trkPos.seg->surface->kRollRes;
+    wheel->rollRes = wheel->forces.z * (wheel->trkPos.seg->surface->kRollRes + ground.roll);
     // Wheels plough through a gravel trap: the faster, the more stones they push away.
     // Slowly, the car can still get out by itself.
     if (wheel->trkPos.seg->surface->kind == TR_KIND_GRAVEL)
@@ -957,8 +1006,8 @@ void SimWheelUpdateForce(tCar *car, int index)
     {
         // wheel axis based
 		// MuFactor modifies grip based on axis - sx for longitudinal, sy for lateral
-		Ft -= F * (nx * wheel->LongMuFactor) / s;
-		Fn -= F * (sy * wheel->LatMuFactor) / s;
+		Ft -= F * (nx * (ground.loose ? 1.0f : wheel->LongMuFactor)) / s;
+		Fn -= F * (sy * (ground.loose ? 1.0f : wheel->LatMuFactor)) / s;
     }
     else
     {

@@ -53,21 +53,37 @@ static const tdble Tarmac[TYRE_NB][3] =
     {0.76f, 0.60f, 0.49f}
 };
 
-// On the other grounds, relative to the friction given by the track.
-static const tdble Loose[TYRE_NB][4] =
+// Loose grounds. There the gravel slides on the gravel, or the snow on the snow: the friction is the one of the ground,
+// nearly the same for all road tyres, and the mu of the car does not count. Those are coefficients of friction.
+// Measures, all with road tyres:
+// - gravel 0.60 at most and 0.55 sliding, dry earth 0.68 and 0.65, wet earth 0.55 and 0.40 to 0.50, packed snow 0.20
+//   and 0.15, ice 0.10 and 0.07 (J.Y. Wong, Theory of Ground Vehicles, 2nd edition, p. 26);
+// - loose gravel: wheels locked 0.54 to 0.68 g, with ABS 0.38 to 0.52 g, hence the two parts, grip and ploughing
+//   (MacNabb and others, ESV 98-S2-W-36; also NHTSA, SAE 1999-01-1287: 27 % longer with ABS);
+// - snow: summer tyre 0.26 to 0.30, winter tyre 0.39, studded 0.45 to 0.51; smooth ice 0.08, studded 0.11 to 0.16
+//   (Svendenius, Lund, measures of truck and car tyres); studs on ice 0.14 to 0.26 (Nordstrom and Samuelsson, VTI).
+// Estimates: tyres for gravel, 12 % above road ones on hard earth and 20 % on gravel; the studs of rally, longer than
+// those of the road, 0.30 on ice; slicks a little under road tyres; deep snow.
+enum { GND_EARTH, GND_GRAVEL, GND_MUD, GND_SNOW, GND_DEEP, GND_ICE, GND_GRASS, GND_TRAP, GND_NB };
+
+static const tdble Ground[GND_NB][TYRE_NB] =
 {
-    // dirt, gravel | grass | snow | ice
-    {0.85f, 1.00f, 0.50f, 0.50f},
-    {0.83f, 0.98f, 0.45f, 0.50f},
-    {0.85f, 1.00f, 0.50f, 0.50f},
-    {0.85f, 1.00f, 0.45f, 0.45f},
-    {0.92f, 1.10f, 0.65f, 0.55f},
-    {0.95f, 1.15f, 0.65f, 0.50f},
-    {1.15f, 1.40f, 0.80f, 0.55f},
-    {0.98f, 1.25f, 1.05f, 1.20f}
+    //                -    soft   medium  hard  inter  rain   dirt   snow (studs)
+    /* hard earth */ {0.62f, 0.60f, 0.62f, 0.60f, 0.66f, 0.66f, 0.76f, 0.62f},
+    /* gravel     */ {0.46f, 0.44f, 0.46f, 0.46f, 0.49f, 0.49f, 0.56f, 0.50f},
+    /* mud        */ {0.34f, 0.30f, 0.34f, 0.34f, 0.42f, 0.45f, 0.52f, 0.46f},
+    /* snow       */ {0.26f, 0.22f, 0.26f, 0.22f, 0.30f, 0.30f, 0.36f, 0.48f},
+    /* deep snow  */ {0.22f, 0.19f, 0.22f, 0.19f, 0.26f, 0.26f, 0.31f, 0.40f},
+    /* ice        */ {0.08f, 0.08f, 0.08f, 0.08f, 0.09f, 0.09f, 0.10f, 0.30f},
+    /* grass      */ {0.50f, 0.48f, 0.50f, 0.50f, 0.52f, 0.52f, 0.58f, 0.50f},
+    /* trap       */ {0.42f, 0.40f, 0.42f, 0.42f, 0.45f, 0.45f, 0.50f, 0.46f}
 };
 
+static const tdble GravelFull = 0.03f;  // m: from that depth on, the tyre does not find the hard ground any more
+static const tdble SnowDeep = 0.12f;    // m: the same for snow
+
 static tTrack *Track = NULL;
+static const tTrackSurface *Road = NULL;   // what most of the track is made of
 static double SinceRefresh = 0.0;
 
 // The dry line: how much of the water is left on each square of the ground, seen from above.
@@ -147,13 +163,169 @@ static void wetAgain(double dt)
     }
 }
 
+// What the cars make of a loose ground: squares of 25 cm, seen from above, in tiles that only exist where wheels went.
+struct Square { float loose, rut; };    // part of the depth that is left, < 0 if not known yet; depth of the rut (m)
+static const int TileSquares = 64;
+static const tdble SquareSize = 0.25f;
+static std::vector<std::vector<Square> > Tiles;
+static int TilesW = 0, TilesH = 0;
+static float TilesX = 0.0f, TilesY = 0.0f;
+static tdble CarsBefore = 0.0f;
+
+static void startGround(tTrack *track)
+{
+    const float tile = TileSquares * SquareSize;
+
+    TilesX = track->min.x - 20.0f;
+    TilesY = track->min.y - 20.0f;
+    TilesW = (int)ceilf((track->max.x + 20.0f - TilesX) / tile);
+    TilesH = (int)ceilf((track->max.y + 20.0f - TilesY) / tile);
+    Tiles.assign((size_t)MAX(1, TilesW) * MAX(1, TilesH), std::vector<Square>());
+    CarsBefore = track->params ? MAX(0.0f, GfParmGetNum(track->params, TRK_SECT_STAGE, "cars before", NULL, 0.0f)) : 0.0f;
+}
+
+static Square *groundAt(int i, int j, bool make)
+{
+    if (i < 0 || j < 0 || i >= TilesW * TileSquares || j >= TilesH * TileSquares)
+        return NULL;
+
+    std::vector<Square> &tile = Tiles[(size_t)(j / TileSquares) * TilesW + i / TileSquares];
+
+    if (tile.empty())
+    {
+        if (!make)
+            return NULL;
+        const Square fresh = {-1.0f, 0.0f};
+        tile.assign(TileSquares * TileSquares, fresh);
+    }
+    return &tile[(j % TileSquares) * TileSquares + i % TileSquares];
+}
+
+// Each passage takes away 6 % of the gravel under the tyre, an estimate: the road is clean after some thirty cars, as
+// when the first ones of a rally complain of sweeping it for the others.
+static const float SweptByCar = 0.06f;
+
+// The cars that went before the race left two lines, as wide apart as their wheels, and gravel between and beside them.
+static float looseAtStart(tdble toMiddle)
+{
+    if (CarsBefore <= 0.0f)
+        return 1.0f;
+
+    const float line = ((float)fabs(toMiddle) - 0.78f) / 0.45f, side = ((float)fabs(toMiddle) - 1.75f) / 0.5f;
+    const float swept = 1.0f - powf(1.0f - SweptByCar, (float)CarsBefore);
+
+    return 1.0f - swept * expf(-line * line) + 0.5f * swept * expf(-side * side);
+}
+
+// The same uneven bumps at each passage and on each computer: they only depend on the place.
+static float pick(int i, int j, unsigned k)
+{
+    unsigned h = (unsigned)i * 374761393u + (unsigned)j * 668265263u + k * 2246822519u;
+
+    h = (h ^ (h >> 13)) * 1274126177u;
+    h ^= h >> 16;
+    return (float)(h & 0xffffffu) / 8388607.5f - 1.0f;
+}
+
+// Waves of 10 m to 60 cm, each twice as short as the one before, the height going as the square root of the length: this is
+// the slope of the spectrum of roads, ISO 8608. Shorter ones are swallowed by the tyre. Root mean square: 1.
+static float unevenness(double x, double y)
+{
+    float sum = 0.0f;
+    double size = 5.0;      // half a wave
+
+    for (unsigned k = 0; k < 5; k++, size *= 0.5)
+    {
+        const double u = x / size, v = y / size;
+        const int i = (int)floor(u), j = (int)floor(v);
+        const float a = (float)(u - i), b = (float)(v - j);
+        const float sa = a * a * (3.0f - 2.0f * a), sb = b * b * (3.0f - 2.0f * b);
+        const float low = pick(i, j, k) * (1.0f - sa) + pick(i + 1, j, k) * sa;
+        const float high = pick(i, j + 1, k) * (1.0f - sa) + pick(i + 1, j + 1, k) * sa;
+
+        sum += (float)sqrt(size) * (low * (1.0f - sb) + high * sb);
+    }
+    return sum * 0.746f;
+}
+
 void SimSurfaceShutdown(void)
 {
     if (Track)
         Track->local.drying = NULL;
     Track = NULL;
+    Road = NULL;
     Drying.clear();
     DryingUsed = false;
+    Tiles.clear();
+}
+
+tdble SimSurfaceRelief(const tTrackSurface *surface, tdble x, tdble y)
+{
+    if (surface->relief <= 0.0f || Tiles.empty())
+        return 0.0f;
+
+    // Ruts, from square to square without a step
+    const float u = (x - TilesX) / SquareSize - 0.5f, v = (y - TilesY) / SquareSize - 0.5f;
+    const int i = (int)floorf(u), j = (int)floorf(v);
+    const float a = u - i, b = v - j;
+    float rut = 0.0f;
+
+    for (int n = 0; n < 4; n++)
+        if (const Square *s = groundAt(i + (n & 1), j + (n >> 1), false))
+            rut += s->rut * (n & 1 ? a : 1.0f - a) * (n >> 1 ? b : 1.0f - b);
+
+    return surface->relief * unevenness(x, y) - rut;
+}
+
+tdble SimSurfaceDepth(const tTrackSurface *surface, tdble x, tdble y, tdble toMiddle)
+{
+    if (surface->loose <= 0.0f || Tiles.empty())
+        return MAX(0.0f, surface->loose);
+
+    Square *s = groundAt((int)floorf((x - TilesX) / SquareSize), (int)floorf((y - TilesY) / SquareSize), true);
+
+    if (!s)
+        return surface->loose;
+    if (s->loose < 0.0f)
+        s->loose = looseAtStart(toMiddle);
+    return surface->loose * s->loose;
+}
+
+void SimSurfaceSweep(const tTrackSurface *surface, tdble x, tdble y, tdble dx, tdble dy, tdble width, tdble load, tdble slide)
+{
+    const float distance = sqrtf(dx * dx + dy * dy);
+
+    if (surface->relief <= 0.0f || surface->kind == TR_KIND_ICE || distance < 1e-5f || load < 100.0f || Tiles.empty())
+        return;
+
+    const bool snow = surface->kind == TR_KIND_SNOW;
+    const float passage = MIN(1.0f, distance / SquareSize) * (1.0f + 2.0f * slide);
+    const float side = 0.5f * width + 0.30f;
+    const float weight = MIN(2.0f, load / 3500.0f);
+    Square *s = groundAt((int)floorf((x - TilesX) / SquareSize), (int)floorf((y - TilesY) / SquareSize), true);
+
+    if (!s)
+        return;
+    if (s->loose < 0.0f)
+        s->loose = 1.0f;
+
+    const float taken = s->loose * SweptByCar * (snow ? 1.5f : 1.0f) * passage * MIN(1.3f, weight);
+    s->loose = MAX(0.0f, s->loose - taken);
+    if (!snow)
+        for (int k = -1; k <= 1; k += 2)
+            if (Square *t = groundAt((int)floorf((x - dy / distance * side * k - TilesX) / SquareSize),
+                                     (int)floorf((y + dx / distance * side * k - TilesY) / SquareSize), true))
+                if (t->loose >= 0.0f)
+                    t->loose = MIN(2.0f, t->loose + 0.35f * taken);
+
+    // Ruts: a tenth of a millimetre at each passage on hard earth, half on gravel, 2 mm in mud, more in deep snow. Estimates.
+    const float wet = surface->kind == TR_KIND_DIRT ? MIN(1.0f, SimWetness / 0.6f) : 0.0f;
+    const float thick = MIN(1.0f, surface->loose * s->loose / (snow ? SnowDeep : GravelFull));
+    const float soft = snow ? 0.0060f * thick : 0.0001f + 0.0004f * thick + 0.0020f * wet;
+    const float most = snow ? 0.6f * surface->loose : 0.02f + 0.03f * thick + 0.04f * wet;
+
+    if (s->rut < most)
+        s->rut += soft * passage * weight * (1.0f - s->rut / most);
 }
 
 static int kindOf(const char *material)
@@ -197,12 +369,20 @@ static tdble rainWetness(tdble rain)
 
 // Robots plan their speed with the friction of the surface: give them the one
 // of the compound they are fitted with.
+// On loose grounds the friction does not depend on the mu of the car, by which robots multiply it: see SimSurfaceAdvise.
+static const tdble UsualMu = 1.05f;
+
+static tdble forRobots(const tGroundGrip &g)
+{
+    return g.loose ? (g.grip + 0.5f * g.plough) / UsualMu : g.grip;
+}
+
 static void refreshFriction(void)
 {
     const int best = SimSurfaceBestCompound();
 
     for (tTrackSurface *surf = Track->surfaces; surf; surf = surf->next)
-        surf->kFriction = SimSurfaceGrip(surf, best, 20.0f, false).grip;
+        surf->kFriction = forRobots(SimSurfaceGrip(surf, best, 20.0f, false));
 }
 
 static void cover(tTrackSurface *surf, int state)
@@ -218,9 +398,8 @@ static void cover(tTrackSurface *surf, int state)
             surf->material = "dirt";
             surf->kFrictionDry = 0.80f;
             surf->kRollRes = 0.030f;
-            surf->kRoughness = MAX(surf->kRoughness, 0.008f);
-            if (surf->kRoughWaveLen > 6.0f || surf->kRoughWaveLen <= 0.0f || surf->kRoughness <= 0.008f)
-                surf->kRoughWaveLen = 3.0f;
+            surf->loose = 0.012f;
+            surf->kRoughness = MAX(surf->kRoughness, 0.0035f);
         }
         break;
     case TR_STATE_SNOW:
@@ -238,21 +417,49 @@ static void cover(tTrackSurface *surf, int state)
 
             surf->kind = TR_KIND_SNOW;
             surf->material = "snow";
-            surf->kFrictionDry = deep ? 0.42f : 0.50f;
-            surf->kRollRes = deep ? 0.10f : 0.030f;
+            surf->kFrictionDry = 0.50f;
+            surf->kRollRes = deep ? 0.030f : 0.025f;
         }
-        surf->kRoughness = MAX(surf->kRoughness * 0.5f, 0.005f);
-        if (surf->kRoughWaveLen <= 0.0f || surf->kRoughness <= 0.005f)
-            surf->kRoughWaveLen = 2.5f;
+        // Snow fills the holes
+        surf->kRoughness = MAX(surf->kRoughness * 0.5f, 0.0025f);
+        surf->loose = state == TR_STATE_ICE && tarmac ? 0.0f : tarmac ? 0.02f : 0.15f;
         break;
     default:
         break;
     }
 }
 
+// The first segment may be of something else: a rally stage starts behind a wall of straw.
+static const tTrackSurface *roadOf(const tTrack *track)
+{
+    const tTrackSurface *best = track->seg->surface;
+    tdble longest = 0.0f;
+
+    for (const tTrackSurface *surf = track->surfaces; surf; surf = surf->next)
+    {
+        const tTrackSeg *seg = track->seg;
+        tdble length = 0.0f;
+
+        do
+        {
+            if (seg->surface == surf)
+                length += seg->length;
+            seg = seg->next;
+        }
+        while (seg != track->seg);
+        if (length > longest)
+        {
+            longest = length;
+            best = surf;
+        }
+    }
+    return best;
+}
+
 void SimSurfaceInit(tTrack *track)
 {
     Track = track;
+    Road = roadOf(track);
     SinceRefresh = 0.0;
 
     const int state = track->local.state;
@@ -276,6 +483,7 @@ void SimSurfaceInit(tTrack *track)
             surf->kRollRes = surf->origRollRes;
             surf->kRoughness = surf->origRoughness;
             surf->kRoughWaveLen = surf->origRoughWaveLen;
+            surf->loose = surf->origLoose;
         }
         else
         {
@@ -285,6 +493,7 @@ void SimSurfaceInit(tTrack *track)
             surf->origRollRes = surf->kRollRes;
             surf->origRoughness = surf->kRoughness;
             surf->origRoughWaveLen = surf->kRoughWaveLen;
+            surf->origLoose = surf->loose;
         }
 
         surf->kind = kindOf(surf->material);
@@ -303,22 +512,35 @@ void SimSurfaceInit(tTrack *track)
             if (surf->kind == TR_KIND_GRAVEL)
             {
                 surf->kFrictionDry = MAX(surf->kFrictionDry, 0.64f);
-                // Stones give way under the wheels. Bumps of 5 cm every 80 cm, as some
-                // tracks have, made the car hop at walking pace.
-                surf->kRoughness = MIN(surf->kRoughness, 0.010f);
-                surf->kRoughWaveLen = MAX(surf->kRoughWaveLen, 2.5f);
+                // Stones give way under the wheels
+                surf->kRoughness = MIN(surf->kRoughness, 0.005f);
             }
         }
         // Most tracks say 0.001, ten times less than a tyre really loses
         if (surf->kind == TR_KIND_ASPHALT || surf->kind == TR_KIND_KERB)
             surf->kRollRes = MAX(surf->kRollRes, 0.010f);
         cover(surf, state);
+
+        // Depth of what lies on the ground, if the track does not say it: 12 mm of gravel on a road of earth, 30 on one
+        // of gravel, 2 cm of packed snow. Estimates.
+        if (surf->loose < 0.0f)
+            surf->loose = surf->kind == TR_KIND_DIRT ? (strstr(surf->material, "grav") ? 0.030f : 0.012f)
+                : surf->kind == TR_KIND_SNOW ? 0.02f : 0.0f;
+
+        // The "roughness" of the track file, in m, is the height of the bumps, root mean square. Gravel roads are measured at
+        // an index of 5.5 to 7.3 m/km (MDPI Applied Sciences 11, 7582). Here 8 mm makes 230e-6 m3 at 0.1 cycle/m, class D of
+        // ISO 8608, and, with IRI = 0.22 sqrt(Gd) (arXiv 2405.00019), 3.3 m/km: 13 mm for a worn gravel road.
+        const bool tarmac = surf->kind == TR_KIND_ASPHALT || surf->kind == TR_KIND_KERB;
+
+        surf->relief = tarmac ? 0.0f : MAX(0.002f, MIN(surf->kind == TR_KIND_GRASS ? 0.015f : 0.040f, 2.0f * surf->kRoughness));
     }
 
     startDrying(track);
+    startGround(track);
     refreshFriction();
     track->local.wetness = SimWetness;
-    GfLogInfo("Track state %d, wetness %.2f, best tyre %d\n", state, SimWetness,
+    GfLogInfo("Track state %d, road: gravel %.3f m, bumps %.3f m, %.0f cars before, grip %.2f; wetness %.2f, best tyre %d\n", state,
+              Road->loose, Road->relief, CarsBefore, Road->kFriction, SimWetness,
               SimSurfaceBestCompound());
 }
 
@@ -347,17 +569,19 @@ void SimSurfaceAdvise(tSituation *s)
 
     tTrackSurface road;
     memset(&road, 0, sizeof(road));
-    road.kFrictionDry = Track->seg->surface->kFrictionDry;
-    road.kind = Track->seg->surface->kind;
+    road.kFrictionDry = Road->kFrictionDry;
+    road.kind = Road->kind;
+    road.loose = Road->loose;
 
-    const tdble start = Track->seg->surface->kFriction;
+    const tdble start = Road->kFriction;
     const int best = SimSurfaceBestCompound();
-    const tdble bestGrip = SimSurfaceGrip(&road, best, 45.0f, false).grip;
+    const tdble bestGrip = forRobots(SimSurfaceGrip(&road, best, 45.0f, false));
 
     for (int i = 0; i < s->_ncars; i++)
     {
         const tCar *car = &SimCarTable[s->cars[i]->index];
-        const tdble grip = SimSurfaceGrip(&road, car->wheel[0].tireSet, 45.0f, false).grip;
+        const tGroundGrip own = SimSurfaceGrip(&road, car->wheel[0].tireSet, 45.0f, false);
+        const tdble grip = forRobots(own);
 
         // Robots need some margin when the ground does not forgive.
         tdble margin = 1.0f - 0.08f * MIN(1.0f, 2.0f * SimWetness);
@@ -366,12 +590,21 @@ void SimSurfaceAdvise(tSituation *s)
         else if (road.kind == TR_KIND_DIRT)
             margin *= 0.85f;
 
+        // They take their speed from the mu of their car, that loose grounds do not know
+        if (own.loose)
+            margin *= UsualMu / MAX(0.3f, 0.5f * (car->wheel[0].mu + car->wheel[2].mu));
         s->cars[i]->_gripChange = (start > 0.0f ? grip / start : 1.0f) * margin;
         s->cars[i]->_tyreAdvice = bestGrip > 1.10f * grip ? best : 0;
     }
 }
 
-tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet)
+// The friction that the track gives, compared with the usual one of this kind of ground
+static tdble given(const tTrackSurface *surface, tdble usual)
+{
+    return MAX(0.80f, MIN(1.20f, surface->kFrictionDry / usual));
+}
+
+tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet, tdble depth)
 {
     tGroundGrip g;
 
@@ -380,32 +613,61 @@ tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble spe
 
     if (compound < 0 || compound >= TYRE_NB)
         compound = 0;
+    if (depth < 0.0f)
+        depth = surface->loose;
 
     g.stiffness = SimCompounds[compound].stiffness;
     g.slide = 0.0f;
+    g.loose = surface->kind != TR_KIND_ASPHALT && surface->kind != TR_KIND_KERB;
+    g.plough = g.roll = 0.0f;
+    if (g.loose)
+        g.stiffness = 1.0f;
 
     switch (surface->kind)
     {
     case TR_KIND_DIRT:
-    case TR_KIND_GRAVEL:
-        // Mud when it rains
-        g.grip = surface->kFrictionDry * Loose[compound][0] * (1.0f - 0.30f * SimWetness);
-        g.stiffness *= 0.55f;
-        g.slide = 0.98f;
-        break;
-    case TR_KIND_GRASS:
-        g.grip = surface->kFrictionDry * Loose[compound][1] * (1.0f - 0.40f * SimWetness);
-        g.stiffness *= 0.55f;
-        g.slide = 0.92f;
-        break;
-    case TR_KIND_SNOW:
-        g.grip = surface->kFrictionDry * Loose[compound][2];
-        g.stiffness *= 0.60f;
+    {
+        // From hard earth to gravel, then to mud when it rains: gravel lets the water go
+        const tdble gravel = MIN(1.0f, depth / GravelFull), more = MIN(1.5f, depth / GravelFull);
+        const tdble mud = MIN(1.0f, SimWetness / 0.6f) * (1.0f - 0.5f * gravel);
+        const tdble dry = Ground[GND_EARTH][compound] + (Ground[GND_GRAVEL][compound] - Ground[GND_EARTH][compound]) * gravel;
+        const tdble k = given(surface, 0.80f);
+
+        g.grip = k * (dry + (Ground[GND_MUD][compound] - dry) * mud);
+        g.plough = k * (0.14f * more * (1.0f - 0.5f * mud) + 0.06f * mud) * (compound == TYRE_DIRT ? 1.2f : 1.0f);
+        g.stiffness = (0.85f - 0.20f * gravel) * (1.0f - 0.20f * mud);
+        g.roll = 0.012f * more + 0.030f * mud;
         g.slide = 0.95f;
         break;
+    }
+    case TR_KIND_GRAVEL:
+        g.grip = given(surface, 0.64f) * Ground[GND_TRAP][compound];
+        g.plough = 0.16f;
+        g.stiffness = 0.55f;
+        g.slide = 0.95f;
+        break;
+    case TR_KIND_GRASS:
+        g.grip = given(surface, 0.45f) * Ground[GND_GRASS][compound] * (1.0f - 0.45f * SimWetness);
+        g.plough = 0.03f;
+        g.stiffness = 0.60f;
+        g.slide = 0.88f;
+        break;
+    case TR_KIND_SNOW:
+    {
+        const tdble deep = MIN(1.0f, MAX(0.0f, depth - 0.02f) / (SnowDeep - 0.02f));
+
+        g.grip = given(surface, 0.50f) * (Ground[GND_SNOW][compound] + (Ground[GND_DEEP][compound] - Ground[GND_SNOW][compound]) * deep);
+        // The wedge of snow in front of a locked wheel
+        g.plough = 0.04f + 0.14f * deep;
+        g.roll = 0.10f * deep;
+        g.stiffness = 0.90f - 0.25f * deep;
+        g.slide = 0.92f;
+        break;
+    }
     case TR_KIND_ICE:
-        g.grip = surface->kFrictionDry * Loose[compound][3];
-        g.stiffness *= 0.95f;
+        g.grip = given(surface, 0.34f) * Ground[GND_ICE][compound];
+        g.stiffness = 1.5f;
+        g.slide = 0.85f;
         break;
     default:
         g.grip = surface->kFrictionDry * interpolate(Tarmac[compound], wet);
@@ -440,7 +702,8 @@ int SimSurfaceBestCompound(void)
 
     memset(&road, 0, sizeof(road));
     road.kFrictionDry = Asphalt;
-    road.kind = Track && Track->seg ? Track->seg->surface->kind : TR_KIND_ASPHALT;
+    road.kind = Road ? Road->kind : TR_KIND_ASPHALT;
+    road.loose = Road ? Road->loose : 0.0f;
 
     // Dry: soft tyres are the fastest, but do not last. Medium by default.
     int best = TYRE_MEDIUM;

@@ -380,6 +380,8 @@ typedef struct {
     tdble         slipNorm; 		                /**< normalized slip, the variable of Magic Formula */
     tdble         slipOpt;		                /**< the value of slipNorm giving maximal grip */
     tdble         wet;                            /**< water under this wheel: 0 dry, 0.5 wet, 1 flooded */
+    tdble         loose;                          /**< gravel or snow lying under this wheel (m) */
+    tdble         bump;                           /**< speed of the ground under the tyre, up and down (m/s): what shakes the wheel */
     tdble         slipSide;
     tdble         slipAccel;
     tdble         Fx;
