@@ -180,6 +180,8 @@ Route **ouverte**, de A à B, essayée le 2027-01-01 avec `outils/circuit/essai_
   Essayé avec la voiture du joueur : arrêtée net à 88 km/h, et toujours bloquée après une minute plein gaz ; en marche arrière au départ, bloquée aussi.
 - **Départ et longueur** se règlent en % entiers du tracé entier, queues comprises, page Rallye du launcher. Choisir la longueur totale pour tomber juste, et l'écrire dans le `readme.txt`.
 - **Mode Rallye obligatoire** : dans un autre mode, les voitures partiraient de la ligne du circuit, au milieu de la queue cachée.
+- **Exemple complet** : `outils/lannes-champigny` (Haute-Marne, 4,98 km). Ses scripts se reprennent pour une autre spéciale : axe de la BD TOPO calé sur la photo, altitudes LiDAR, bois lus sur la photo.
+- **Peu de voitures** : sur 4,5 m de large, on ne double pas. Conseiller 5 adversaires et 30 s d'écart.
 - **Terrain** : `opensimracing-trackgen -a` plante sur une route ouverte. Il fabrique bien la route seule (sans `-a`) ; le terrain se fait par script, comme `outils/magny-cours/build.py`.
 - **Terre** : nommer la matière avec `dirt` (`gravel` et `sand` marchent aussi pour la route elle-même). Le moteur donne 0,80 d'adhérence et 0,030 de résistance à son propre sol « terre ».
 - **Robots** : sur 5 m de large, `simplix`, `axiom` et `dandroid` vont bien ; `usr` et `shadow` mettent quatre fois plus de temps. À partir de 7 m, tous vont bien.

@@ -40,12 +40,8 @@ SET(CONFSCREENS_SOURCES ${CS}/playerconfig.cpp ${CS}/controlconfig.cpp
                         ${CS}/joy2butconfig.cpp
                         ${CS}/serverconfig.cpp
                         ${CS}/displayconfig.cpp
-                        ${CS}/graphicsconfig.cpp
-                        ${CS}/graphinfo.cpp
                         ${CS}/monitorconfig.cpp
-                        ${CS}/osggraphinfo.cpp
                         ${CS}/simuconfig.cpp ${CS}/soundconfig.cpp
-                        ${CS}/ssggraphinfo.cpp
                         ${CS}/hostsettingsmenu.cpp ${CS}/forcefeedbackconfig.cpp
                         ${CS}/languageconfig.cpp)
 SET(CONFSCREENS_HEADERS ${CS}/confscreens.h
@@ -54,11 +50,7 @@ SET(CONFSCREENS_HEADERS ${CS}/confscreens.h
                         ${CS}/joy2butconfig.h ${CS}/monitorconfig.h
                         ${CS}/serverconfig.h
                         ${CS}/displayconfig.h
-                        ${CS}/graphicsconfig.h
-                        ${CS}/graphinfo.h
-                        ${CS}/osggraphinfo.h
                         ${CS}/simuconfig.h ${CS}/soundconfig.h
-                        ${CS}/ssggraphinfo.h
                         ${CS}/hostsettingsmenu.h ${CS}/forcefeedbackconfig.h
                         ${CS}/languageconfig.h)
 

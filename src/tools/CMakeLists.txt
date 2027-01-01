@@ -1,21 +1,23 @@
 INCLUDE(../../cmake/macros.cmake)
 
 SD_ADD_SUBDIRECTORY(accc)
-SD_ADD_SUBDIRECTORY(nfs2ac)
-SD_ADD_SUBDIRECTORY(nfsperf)
 
-IF(OPTION_SSGGRAPH)
+# Reads relief files with the ssg library of PLib
+FIND_PACKAGE(PLIB)
+IF(PLIB_FOUND)
 	SD_ADD_SUBDIRECTORY(trackgen)
 ELSE()
-	MESSAGE(STATUS "Skipping trackgen since ssggraph is not built")
-ENDIF(OPTION_SSGGRAPH)
-
-SD_ADD_SUBDIRECTORY(translate)
+	MESSAGE(STATUS "PLib not found: skipping trackgen")
+ENDIF(PLIB_FOUND)
 
 IF(OPTION_TRACKEDITOR)
 	SD_ADD_SUBDIRECTORY(trackeditor)
 ENDIF(OPTION_TRACKEDITOR)
 
-IF(NOT OPTION_OFFICIAL_ONLY)
+# Not needed by the player, hence not delivered
+IF(OPTION_EXTRA_TOOLS)
+	SD_ADD_SUBDIRECTORY(nfs2ac)
+	SD_ADD_SUBDIRECTORY(nfsperf)
+	SD_ADD_SUBDIRECTORY(translate)
 	SD_ADD_SUBDIRECTORY(menuview)
-ENDIF(NOT OPTION_OFFICIAL_ONLY)
+ENDIF(OPTION_EXTRA_TOOLS)

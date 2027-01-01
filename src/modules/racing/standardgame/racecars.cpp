@@ -33,7 +33,6 @@
 #include <robot.h>
 #include <robottools.h>
 #include <teammanager.h>
-#include <replay.h>
 #include <webserver.h>
 #include <track.h>
 #include <translation.h>
@@ -46,13 +45,6 @@
 #include "racecars.h"
 #include "racestage.h"
 #include "racecontrol.h"
-
-int ghostcarActive;
-double ghostcarTimeOffset;
-tReplayElt curGhostcarData, nextGhostcarData;
-#ifdef THIRD_PARTY_SQLITE3
-sqlite3_stmt *ghostcarBlob;
-#endif
 
 /* Compute Pit stop time */
 void
@@ -877,35 +869,6 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
                     }
                     return;
                 }
-
-#if 0 //def THIRD_PARTY_SQLITE3
-                // Re-read the best lap for ghostcar
-                if (replayDB != NULL && car->_bestLap) {
-                    char command[200];
-                    int result;
-
-                    GfLogInfo("Re-reading best lap\n");
-                    snprintf(command, sizeof(command), "SELECT datablob FROM car0 where lap=%d", car->_bestLap);
-                    result = sqlite3_prepare_v2(replayDB, command, -1, &ghostcarBlob, 0);
-
-                    if (result) {
-                        GfLogInfo("Unable to read ghostlap %d: %s\n", car->_bestLap, sqlite3_errmsg(replayDB));
-                    } else {
-                        // read the first 2 records
-                        result = sqlite3_step(ghostcarBlob);
-                        if (result == SQLITE_ROW) {
-                            memcpy(&curGhostcarData, sqlite3_column_blob(ghostcarBlob, 0), sizeof(tReplayElt));
-                        }
-                        result = sqlite3_step(ghostcarBlob);
-                        if (result == SQLITE_ROW) {
-                            memcpy(&nextGhostcarData, sqlite3_column_blob(ghostcarBlob, 0), sizeof(tReplayElt));
-                        }
-
-                        ghostcarTimeOffset = s->currentTime - curGhostcarData.currentTime;
-                        ghostcarActive = 1;
-                    }
-                }
-#endif
             } else {
                 info->lapFlag--;
             }

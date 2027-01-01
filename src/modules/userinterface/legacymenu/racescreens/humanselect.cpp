@@ -285,7 +285,8 @@ void HumanSelect::update_ui() const
         }
     }
 
-    if (n > 1 && is_osggraph)
+    // The graphics engine shows one player only
+    if (n > 1)
     {
         GfuiLabelSetText(hscr, error, tr("error/unsupported/1"));
         GfuiLabelSetText(hscr, errorl2, tr("error/unsupported/2"));
@@ -314,16 +315,12 @@ HumanSelect::HumanSelect(void *prevMenu, GfRace *race, bool allow_empty) :
     race(race),
     allow_empty(allow_empty)
 {
-    void *re = GfParmReadFileLocal(RACE_ENG_CFG, GFPARM_RMODE_STD);
-
     if (!hscr)
         throw std::runtime_error("GfuiScreenCreate failed");
     else if (!param)
         throw std::runtime_error("GfuiMenuLoad failed");
     else if (!cfg_hook)
         throw std::runtime_error("GfuiHookCreate failed");
-    else if (!re)
-        throw std::runtime_error("GfParmReadFileLocal failed");
     else if (!GfuiMenuCreateStaticControls(hscr, param))
         throw std::runtime_error("GfuiMenuCreateStaticControls failed");
 
@@ -359,11 +356,6 @@ HumanSelect::HumanSelect(void *prevMenu, GfRace *race, bool allow_empty) :
                 staging.push_back(drv->getName());
     }
 
-    const char *engine = GfParmGetStr(re, RM_SECT_MODULES, RM_ATTR_MOD_GRAPHIC,
-        RM_VAL_MOD_SSGRAPH);
-
-    is_osggraph = !strcmp(engine, RM_VAL_MOD_OSGGRAPH);
-    GfParmReleaseHandle(re);
     GfuiMenuDefaultKeysAdd(hscr);
     void *commonTextHdle = GfuiMenuLoad("commontext.xml");
     const char* backToPrevMenu = GfuiGetTranslatedText(commonTextHdle, "translatable/backtoprevmenu");

@@ -1,0 +1,13 @@
+Fabrique la spéciale Lannes - Champigny (contenu/tracks/circuit/lannes-champigny). À lancer dans ce dossier, après outils/preparer.sh.
+Il faut python3 avec numpy, scipy, shapely, pyproj et pillow.
+
+  bash cale.sh        tout refaire, une minute
+  bash cale.sh vite   sans refaire les images
+
+Dans l'ordre : photos.py (recolle les photos IGN de releves/), cale.py (cale l'axe de la BD TOPO sur la photo), virages.py (droites et virages, fit.npz),
+bois.py (bois lus sur la photo), build.py (route, bas-côtés, terrain, bouts cachés), decor.py (arbres, clôtures, panneaux, public), tex.py, sol.py, fond.py (images).
+alt_url.py et alt_loin.py préparent les demandes d'altitudes ; les réponses de l'IGN sont dans z/ et dem.txt (x, y, altitude, famille).
+photos.py et cale.py ne servent qu'une fois ; bois.py, sol.py et build.py repartent de leurs résultats.
+
+Pour une autre spéciale : changer axe_ign.txt, les photos, les altitudes, et en haut de build.py TOUT, DEP et LONG (longueur totale, départ, longueur).
+Les deux bouts : voir « tete » et « queue » dans build.py. Essayés : une minute plein gaz contre chaque bout, la voiture ne passe pas.

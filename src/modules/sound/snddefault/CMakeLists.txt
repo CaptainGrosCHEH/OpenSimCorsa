@@ -15,11 +15,11 @@ SET(_HEADERS snddefault.h
                        EngineSynth.h
                        grsound.h)
 FIND_PACKAGE(PLIB)
-IF(PLIB_FOUND AND OPTION_SSGGRAPH)
+IF(PLIB_FOUND)
    SET(_SOURCES ${_SOURCES} PlibSound.cpp PlibSoundInterface.cpp)
    SET(_HEADERS ${_HEADERS} PlibSound.h PlibSoundInterface.h)
    ADD_PLIB_INCLUDEDIR()
-ENDIF(PLIB_FOUND AND OPTION_SSGGRAPH)
+ENDIF(PLIB_FOUND)
 
 SET(_OTHER_SOURCES )
 

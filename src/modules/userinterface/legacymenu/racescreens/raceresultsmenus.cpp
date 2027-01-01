@@ -37,18 +37,11 @@
 
 
 static int	rmSaveButtonId;
-static int	rmReplayButtonId;
 static void	*rmScrHdle = NULL;
 
 static void rmPracticeResults(void *prevHdle, tRmInfo *info, int start);
 static void rmRaceResults(void *prevHdle, tRmInfo *info, int start);
 static void rmQualifResults(void *prevHdle, tRmInfo *info, const char*pszTitle, int start);
-
-static const int DefaultSimuVersion = 0;
-static const char *SimuVersionList[] =
-    {RM_VAL_MOD_SIMU_V5, RM_VAL_MOD_SIMU_REPLAY};
-static const int NbSimuVersions = sizeof(SimuVersionList) / sizeof(SimuVersionList[0]);
-static int CurSimuVersion = DefaultSimuVersion;
 
 typedef struct
 {
@@ -73,34 +66,6 @@ rmCarName(void *results, const char *path)
         name += std::string(" (") + GfParmGetStr(results, path, RE_ATTR_CATEGORY, "") + " P" + std::to_string(place) + ")";
 
     return name;
-}
-
-static void
-rmReplayRace(void * /* dummy */)
-{
-    const char *simuVersionName;
-    int i;
-    void *paramHandle = GfParmReadFileLocal(RACE_ENG_CFG, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
-
-    // Temporarily overwrite Simulation Type
-    CurSimuVersion = DefaultSimuVersion;
-    simuVersionName = GfParmGetStr(paramHandle, RM_SECT_MODULES, RM_ATTR_MOD_SIMU, SimuVersionList[DefaultSimuVersion]);
-    for (i = 0; i < NbSimuVersions; i++) {
-        if (strcmp(simuVersionName, SimuVersionList[i]) == 0) {
-            CurSimuVersion = i;
-            break;
-        }
-    }
-
-    GfParmSetStr(paramHandle, RM_SECT_MODULES, RM_ATTR_MOD_SIMU, RM_VAL_MOD_SIMU_REPLAY);
-    GfParmWriteFile(NULL, paramHandle, "raceengine");
-
-    LmRaceEngine().startNewRace();
-
-    // Restore original Simulation type
-    GfParmSetStr(paramHandle, RM_SECT_MODULES, RM_ATTR_MOD_SIMU, SimuVersionList[CurSimuVersion]);
-    GfParmWriteFile(NULL, paramHandle, "raceengine");
-    GfParmReleaseHandle(paramHandle);
 }
 
 static void
@@ -152,8 +117,6 @@ rmPracticeResults(void *prevHdle, tRmInfo *info, int start)
     static char		path[1024];
     char		*str;
     int 		damages;
-    void		*paramHandle;
-    const char		*replayRateSchemeName;
 
     // Create screen, load menu XML descriptor and create static controls.
     rmScrHdle = GfuiScreenCreate();
@@ -251,15 +214,6 @@ rmPracticeResults(void *prevHdle, tRmInfo *info, int start)
     // Add "Continue" button
     GfuiMenuCreateButtonControl(rmScrHdle, hmenu, "ContinueButton", prevHdle, GfuiScreenReplace);
 
-    // Add "Replay" button (if available)
-    paramHandle = GfParmReadFileLocal(RACE_ENG_CFG, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
-    replayRateSchemeName = GfParmGetStr(paramHandle, RM_SECT_RACE_ENGINE, RM_ATTR_REPLAY_RATE, RM_VAL_REPLAY_OFF);
-
-    rmReplayButtonId = GfuiMenuCreateButtonControl(rmScrHdle, hmenu, "ReplayButton", prevHdle, rmReplayRace);
-    if (strcmp(replayRateSchemeName, RM_VAL_REPLAY_OFF) == 0)
-        GfuiEnable(rmScrHdle, rmReplayButtonId, GFUI_DISABLE);
-    GfParmReleaseHandle(paramHandle);
-
     //Create 'save' button in the bottom right
     //rmSaveButtonId = GfuiMenuCreateButtonControl(rmScrHdle, hmenu, "SaveButton", info, rmSaveRes);
 
@@ -302,8 +256,6 @@ rmRaceResults(void *prevHdle, tRmInfo *info, int start)
     static char		buf[256];
     static char		path[512];
     char		*str;
-    void		*paramHandle;
-    const char		*replayRateSchemeName;
 
     GfLogTrace("Entering Race Results menu\n");
 
@@ -428,14 +380,6 @@ rmRaceResults(void *prevHdle, tRmInfo *info, int start)
 
     // Add "Continue" button
     GfuiMenuCreateButtonControl(rmScrHdle, hmenu, "ContinueButton", prevHdle, GfuiScreenReplace);
-
-    // Add "Replay" button (if available)
-    paramHandle = GfParmReadFileLocal(RACE_ENG_CFG, GFPARM_RMODE_REREAD | GFPARM_RMODE_CREAT);
-    replayRateSchemeName = GfParmGetStr(paramHandle, RM_SECT_RACE_ENGINE, RM_ATTR_REPLAY_RATE, RM_VAL_REPLAY_OFF);
-
-    if (strcmp(replayRateSchemeName, RM_VAL_REPLAY_OFF) != 0)
-        rmReplayButtonId = GfuiMenuCreateButtonControl(rmScrHdle, hmenu, "ReplayButton", prevHdle, rmReplayRace);
-    GfParmReleaseHandle(paramHandle);
 
     //Create 'save' button in the bottom right
     //rmSaveButtonId = GfuiMenuCreateButtonControl(rmScrHdle, hmenu, "SaveButton", info, rmSaveRes);
