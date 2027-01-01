@@ -16,11 +16,19 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <cmath>
+#include <iterator>
+#include <set>
+#include <string>
+#include <vector>
+
 #include <osg/Geometry>
 #include <osg/Texture2D>
 #include <osgDB/ReadFile>
 
 #include "OsgScenery.h"
+
+#include <car.h> // RM_FLAG_*
 
 namespace osggraph {
 
@@ -29,47 +37,33 @@ class SDTrackLights::Internal
 public:
     struct Light
     {
-        int index;
+        const tGraphicLightInfo *info;
+        int rank;       // of a red light of the start: 0 for the first one to be lit
+        int shown;      // 0 off, 1 or 2 on: the two lamps of a post flash in turn
         osg::ref_ptr<osg::Geode> node;
         osg::ref_ptr<osg::StateSet> states[3];
-        Light(): index() { }
-        void setState(int index);
     };
 
-    typedef std::vector<Light> LightList;
+    std::vector<Light> lights;
+    int nbReds;
+    std::string folder;     // of the track
 
-    int  onoff_red_index;
-    bool onoff_red;
-    bool onoff_green;
-    bool onoff_green_st;
-    bool onoff_yellow;
-    bool onoff_phase;
-
-    LightList red;
-    LightList green;
-    LightList green_st;
-    LightList yellow;
-
-    Internal():
-        onoff_red_index(-1),
-        onoff_red(),
-        onoff_green(),
-        onoff_green_st(),
-        onoff_yellow(),
-        onoff_phase()
-    { }
-
-    ~Internal() { }
+    Internal(): nbReds(0) { }
 
     osg::ref_ptr<osg::StateSet> initStateSet(char const *textureFilename);
     void addLight(const osg::ref_ptr<osg::Group> &group, tGraphicLightInfo *info);
-    void update(double currentTime, double totTime, int raceType);
+    void rankReds();
+    void update(const tSituation *s, const tTrackLocalInfo &local);
 };
 
 osg::ref_ptr<osg::StateSet>
 SDTrackLights::Internal::initStateSet(char const *textureFilename)
 {
-    osg::ref_ptr<osg::Image> image = osgDB::readImageFile(textureFilename);
+    // Beside the track, or among the textures that all the tracks share
+    osg::ref_ptr<osg::Image> image = osgDB::readImageFile(folder + textureFilename);
+
+    if (!image)
+        image = osgDB::readImageFile(std::string("data/textures/") + textureFilename);
 
     if (!image)
         GfLogError("Failed to load track lights texture: %s\n", textureFilename);
@@ -94,40 +88,12 @@ SDTrackLights::Internal::initStateSet(char const *textureFilename)
 void
 SDTrackLights::Internal::addLight(const osg::ref_ptr<osg::Group> &group, tGraphicLightInfo *info)
 {
-    Light *new_light = 0;
-
-    switch( info->role )
-    {
-    case GR_TRACKLIGHT_START_RED:
-        red.push_back(Light());
-        new_light = &red.back();
-        break;
-    case GR_TRACKLIGHT_START_GREEN:
-        green.push_back(Light());
-        new_light = &green.back();
-        break;
-    case GR_TRACKLIGHT_START_GREENSTART:
-        green_st.push_back(Light());
-        new_light = &green_st.back();
-        break;
-    case GR_TRACKLIGHT_START_YELLOW:
-        yellow.push_back(Light());
-        new_light = &yellow.back();
-        break;
-    case GR_TRACKLIGHT_POST_YELLOW:
-    case GR_TRACKLIGHT_POST_GREEN:
-    case GR_TRACKLIGHT_POST_RED:
-    case GR_TRACKLIGHT_POST_BLUE:
-    case GR_TRACKLIGHT_POST_WHITE:
-    case GR_TRACKLIGHT_PIT_RED:
-    case GR_TRACKLIGHT_PIT_GREEN:
-    case GR_TRACKLIGHT_PIT_BLUE:
-    default:
-        break;
-    }
-
-    if (!new_light)
+    if (!info->role)
         return;
+
+    lights.push_back(Light());
+
+    Light *new_light = &lights.back();
 
     int states = 2;
 
@@ -139,7 +105,6 @@ SDTrackLights::Internal::addLight(const osg::ref_ptr<osg::Group> &group, tGraphi
     osg::Vec3 vertex;
     osg::Vec3 normal;
     osg::Vec4 colour;
-    osg::Vec2 texcoord;
 
     colour[ 0 ] = info->red;
     colour[ 1 ] = info->green;
@@ -167,18 +132,11 @@ SDTrackLights::Internal::addLight(const osg::ref_ptr<osg::Group> &group, tGraphi
     normal.normalize();
     normalArray->push_back( normal );
 
-    texcoord[ 0 ] = 0.0;
-    texcoord[ 1 ] = 0.0;
-    texArray->push_back( texcoord );
-    texcoord[ 0 ] = 0.0;
-    texcoord[ 1 ] = 1.0;
-    texArray->push_back( texcoord );
-    texcoord[ 0 ] = 1.0;
-    texcoord[ 1 ] = 0.0;
-    texArray->push_back( texcoord );
-    texcoord[ 0 ] = 1.0;
-    texcoord[ 1 ] = 1.0;
-    texArray->push_back( texcoord );
+    // The top of the image at the top
+    texArray->push_back( osg::Vec2(0.0f, 1.0f) );
+    texArray->push_back( osg::Vec2(0.0f, 0.0f) );
+    texArray->push_back( osg::Vec2(1.0f, 1.0f) );
+    texArray->push_back( osg::Vec2(1.0f, 0.0f) );
 
     if( info->role == GR_TRACKLIGHT_START_YELLOW || info->role == GR_TRACKLIGHT_POST_YELLOW ||
         info->role == GR_TRACKLIGHT_POST_GREEN || info->role == GR_TRACKLIGHT_POST_RED ||
@@ -199,7 +157,8 @@ SDTrackLights::Internal::addLight(const osg::ref_ptr<osg::Group> &group, tGraphi
     osg::ref_ptr<osg::StateSet> onState = initStateSet(info->onTexture);
     osg::ref_ptr<osg::StateSet> offState= initStateSet(info->offTexture);
 
-    new_light->index = info->index;
+    new_light->info = info;
+    new_light->rank = new_light->shown = 0;
     if (states == 3 && info->index % 2)
     {
         new_light->states[0] = offState;
@@ -221,62 +180,102 @@ SDTrackLights::Internal::addLight(const osg::ref_ptr<osg::Group> &group, tGraphi
     group->addChild( new_light->node );
 }
 
+// The greatest index is lit first. Those with the same one are lit together.
 void
-SDTrackLights::Internal::update(double currentTime, double totTime, int raceType)
+SDTrackLights::Internal::rankReds()
 {
-    bool onoff;
-    int current_index;
+    std::set<int> known;
 
-    bool active = currentTime >= 0.0f && ( totTime < 0.0f || currentTime < totTime );
-    bool phase = (int)floor( fmod( currentTime + 120.0f, (double)0.3f ) / 0.3f ) % 2 == 1;
+    for (const Light &l : lights)
+        if (l.info->role == GR_TRACKLIGHT_START_RED)
+            known.insert(-l.info->index);
+    nbReds = (int)known.size();
+    for (Light &l : lights)
+        if (l.info->role == GR_TRACKLIGHT_START_RED)
+            l.rank = (int)std::distance(known.begin(), known.find(-l.info->index));
+}
 
-    if( currentTime < 0.0f )
-        current_index = (int)floor( currentTime * (-10.0f) );
-    else
-        current_index = -1;
+void
+SDTrackLights::Internal::update(const tSituation *s, const tTrackLocalInfo &local)
+{
+    const double now = s->currentTime;
+    const bool race = s->_raceType == RM_TYPE_RACE, before = now < 0 || s->_formation;
+    const bool open = now >= 0 && (s->_totTime < 0 || now < s->_totTime);
+    const int phase = fmod(now + 120.0, 0.6) < 0.3 ? 1 : 2;
 
-    onoff = !active && raceType != RM_TYPE_RACE;
-    if( current_index != onoff_red_index || onoff != onoff_red )
+    for (Light &l : lights)
     {
-        onoff_red_index = current_index;
-        onoff_red = onoff;
-        for(LightList::iterator i = red.begin(); i != red.end(); ++i)
+        const int sector = l.info->sector;
+        const int flags = sector >= 0 && sector < local.nbFlagSectors ? local.sectorFlags[sector] : 0;
+        const bool yellow = flags & (RM_FLAG_YELLOW | RM_FLAG_DOUBLE_YELLOW);
+        bool on = false, flashes = true;
+
+        switch (l.info->role)
         {
-            int index = onoff || (current_index >= 0 && current_index < i->index) ? 1 : 0;
-            i->node->setStateSet( i->states[index] );
+        case GR_TRACKLIGHT_START_RED:
+            flashes = false;
+            if (!race)
+                on = !open;
+            else if (s->_startType == RM_START_LIGHTS)
+                on = l.rank * 5 < s->_startLights * nbReds;
+            else if (s->_startType == RM_START_ROLLING)
+                on = before;    // red, then green
+            else
+                on = now < 0 && l.rank < -now * nbReds / 2;
+            break;
+        case GR_TRACKLIGHT_START_GREEN:
+            flashes = false;
+            on = race ? s->_startType == RM_START_ROLLING && !before && now < s->_greenTime + 30 : open;
+            break;
+        case GR_TRACKLIGHT_START_GREENSTART:
+            flashes = false;
+            on = open && !before && (!race || now < s->_greenTime + 30);
+            break;
+        case GR_TRACKLIGHT_START_YELLOW:
+            on = race && now >= 0 && s->_formation;
+            break;
+        case GR_TRACKLIGHT_POST_YELLOW:
+            on = yellow;
+            break;
+        case GR_TRACKLIGHT_POST_GREEN:
+            on = flags & RM_FLAG_GREEN && !yellow;
+            break;
+        case GR_TRACKLIGHT_POST_RED:
+            on = flags & RM_FLAG_RED;
+            break;
+        case GR_TRACKLIGHT_POST_BLUE:
+            on = flags & RM_FLAG_BLUE && !yellow;
+            break;
+        case GR_TRACKLIGHT_POST_WHITE:
+            on = flags & RM_FLAG_WHITE && !yellow;
+            break;
+        case GR_TRACKLIGHT_PIT_RED:
+            flashes = false;
+            on = local.pitExit == 0;
+            break;
+        case GR_TRACKLIGHT_PIT_GREEN:
+            flashes = false;
+            on = local.pitExit != 0;
+            break;
+        case GR_TRACKLIGHT_PIT_BLUE:
+            on = local.pitExit == 2;
+            break;
+        default:
+            break;
+        }
+
+        const int shown = !on ? 0 : flashes ? phase : 1;
+
+        if (shown != l.shown)
+        {
+            l.shown = shown;
+            l.node->setStateSet(l.states[shown]);
         }
     }
-
-    onoff = active && raceType != RM_TYPE_RACE;
-    if( onoff_green != onoff )
-    {
-        onoff_green = onoff;
-        for(LightList::iterator i = green.begin(); i != green.end(); ++i)
-            i->node->setStateSet( i->states[onoff ? 1 : 0] );
-    }
-
-    onoff = active && ( raceType != RM_TYPE_RACE || currentTime < 30.0f );
-    if( onoff_green_st != onoff )
-    {
-        onoff_green_st = onoff;
-        for(LightList::iterator i = green_st.begin(); i != green_st.end(); ++i)
-            i->node->setStateSet( i->states[onoff ? 1 : 0] );
-    }
-
-    onoff = false;
-    if( onoff_yellow != onoff || ( onoff && phase != onoff_phase ) )
-    {
-        onoff_yellow = onoff;
-        int index = !onoff ? 0 : (phase ? 2 : 1);
-        for(LightList::iterator i = yellow.begin(); i != yellow.end(); ++i)
-            i->node->setStateSet( i->states[index] );
-    }
-
-    onoff_phase = phase;
 }
 
 SDTrackLights::SDTrackLights(void):
-    internal()
+    internal(), track(NULL)
 {
 }
 
@@ -290,15 +289,23 @@ void SDTrackLights::build(const tTrack *track)
     if (internal) delete internal;
 
     internal = new Internal;
+    if (track->filename)
+    {
+        const std::string file = track->filename;
+
+        internal->folder = file.substr(0, file.find_last_of("/\\") + 1);
+    }
     _osgtracklight = new osg::Group;
 
     for(int i = 0; i < track->graphic.nb_lights; ++i)
         internal->addLight( _osgtracklight, &track->graphic.lights[i] );
+    internal->rankReds();
+    this->track = track;
 }
 
-void SDTrackLights::update(double currentTime, double totTime, int raceType)
+void SDTrackLights::update(const tSituation *s)
 {
-    if (internal) internal->update(currentTime, totTime, raceType);
+    if (internal) internal->update(s, track->local);
 }
 
 } // namespace osggraph

@@ -520,11 +520,13 @@ int refresh(tSituation *s)
     cars->updateCars(s, curCar, drawCurrent, drawDriver, cam);
 
     scenery->reposition(X, Y, Z );
-    scenery->update_tracklights(s->currentTime, s->_totTime, s->_raceType);
+    scenery->update_tracklights(s);
 
     // Button of the wheel, or key chosen in the launcher
     if (GfuiRequested(GFUI_REQ_CAMERA))
         screens->nextView();
+    if (GfuiRequested(GFUI_REQ_MIRROR))
+        screens->getActiveView()->switchMirror();
 
     screens->update(s, &frameInfo, osg::Vec4f(render->getFogColor(),1.0f));
 

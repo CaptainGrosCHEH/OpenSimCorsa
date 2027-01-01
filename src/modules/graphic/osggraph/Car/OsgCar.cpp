@@ -21,6 +21,7 @@
 #include <osg/Group>
 #include <osgUtil/Simplifier>
 #include <osgViewer/Viewer>
+#include <osg/PolygonOffset>
 #include <osg/Program>
 #include <osg/Geode>
 #include <osg/Geometry>
@@ -842,6 +843,10 @@ osg::ref_ptr<osg::Node> SDCar::loadCar(tCarElt *Car, bool tracktype,
     if(_tachometer && TachometerSelector)
         gCar->addChild(TachometerSelector.get());
 
+    loadWipers(gCar.get(), loader, loaded);
+    wetWindscreen(gCar.get());
+    loadMirrors(gCar.get());
+
     this->cockpit = new SDCockpit(car);
     if (!this->cockpit->empty())
         gCar->addChild(this->cockpit->getNode());
@@ -1182,7 +1187,7 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
                 GfLogDebug(" # update steer branch\n");
             }
 
-            if (!showSteeringWheel)
+            if (!showSteeringWheel || !cam->showsWheel())
                 this->SteerSelector->setAllChildrenOff();
         }
     }
@@ -1205,6 +1210,8 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
     if (TachometerSelector)
         TachometerSelector->setStateSet(needles);
 
+    updateWipers(s->currentTime);
+    updateWindscreen(s->currentTime);
     wheels.updateWheels();
 
     this->carTransform->setMatrix(mat);
@@ -1245,6 +1252,292 @@ void SDCar::updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, S
         }
         quad->setVertexArray(vertices);
     }*/
+}
+
+namespace {
+
+// Shows or hides a part of the model, by its name
+class NamedPart : public osg::NodeVisitor
+{
+public:
+    NamedPart(const std::string &n, unsigned int m) : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), name(n), mask(m)
+    {
+        setNodeMaskOverride(~0u);
+    }
+
+    virtual void apply(osg::Group &group)
+    {
+        if (group.getName() == name)
+            group.setNodeMask(mask);
+        traverse(group);
+    }
+
+private:
+    const std::string name;
+    const unsigned int mask;
+};
+
+} // namespace
+
+void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded)
+{
+    const std::string section = std::string(SECT_GROBJECTS) + "/Wipers";
+    void *handle = car->_carHandle;
+    const int nb = GfParmGetEltNb(handle, section.c_str());
+
+    wipers.clear();
+    wiperPhase = wiperRest = 0.0;
+    wiperLast = -1000.0;
+    wiperStart = -1.0;
+    for (int i = 1; i <= nb; i++)
+    {
+        const std::string path = section + "/" + std::to_string(i);
+        const std::string file = std::string("cars/models/") + car->_carName + "/" + GfParmGetStr(handle, path.c_str(), "model", "");
+        osg::ref_ptr<osg::Node> model = loader.Load3dFile(loaded, GfLocalDir() + file, true, "", "");
+        Wiper w;
+
+        if (!model)
+            model = loader.Load3dFile(loaded, file, true, "", "");
+        if (!model)
+        {
+            GfLogError("Failed to load %s\n", file.c_str());
+            continue;
+        }
+        w.place.set(GfParmGetNum(handle, path.c_str(), PRM_XPOS, NULL, 0), GfParmGetNum(handle, path.c_str(), PRM_YPOS, NULL, 0),
+            GfParmGetNum(handle, path.c_str(), PRM_ZPOS, NULL, 0));
+        w.axis.set(GfParmGetNum(handle, path.c_str(), "xaxis", NULL, 0), GfParmGetNum(handle, path.c_str(), "yaxis", NULL, 0),
+            GfParmGetNum(handle, path.c_str(), "zaxis", NULL, 1));
+        w.axis.normalize();
+        w.angle = osg::DegreesToRadians((float)GfParmGetNum(handle, path.c_str(), "angle", NULL, 90));
+        w.blade = new osg::MatrixTransform(osg::Matrix::translate(w.place));
+        w.blade->setDataVariance(osg::Object::DYNAMIC);
+        w.blade->setName("WIPER");
+        w.blade->addChild(model.get());
+        body->addChild(w.blade.get());
+        wipers.push_back(w);
+    }
+
+    // The model may have a fixed one, for the versions of the game that did not move them
+    if (!wipers.empty())
+    {
+        NamedPart hide("essuie-glace", 0);
+        LODSelector->accept(hide);
+    }
+}
+
+namespace {
+
+// A second skin on the windscreen, where the drops are drawn
+class DropSkin : public osg::NodeVisitor
+{
+public:
+    DropSkin() : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), found(false) {}
+
+    virtual void apply(osg::Group &group)
+    {
+        if (group.getName() != "pare-brise")
+        {
+            traverse(group);
+            return;
+        }
+        found = true;
+        // Cars of the same model share it
+        for (unsigned int i = 0; i < group.getNumChildren(); i++)
+            if (group.getChild(i)->getName() == "gouttes")
+                return;
+
+        osg::ref_ptr<osg::Group> skin = new osg::Group;
+        osg::ref_ptr<osg::Program> program = SDEffects::program("car.vert", "pare-brise.frag", "");
+
+        if (!program)
+            return;
+        for (unsigned int i = 0; i < group.getNumChildren(); i++)
+            if (osg::Geode *geode = group.getChild(i)->asGeode())
+            {
+                osg::ref_ptr<osg::Geode> copy = osg::clone(geode, osg::CopyOp::SHALLOW_COPY);
+
+                copy->setStateSet(NULL);
+                skin->addChild(copy.get());
+            }
+
+        osg::StateSet *state = skin->getOrCreateStateSet();
+
+        state->setAttributeAndModes(program.get(), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setAttributeAndModes(new osg::Depth(osg::Depth::LEQUAL, 0.0, 1.0, false), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setAttributeAndModes(new osg::PolygonOffset(-1.0f, -2.0f), osg::StateAttribute::ON);
+        state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF | osg::StateAttribute::OVERRIDE);
+        state->setRenderBinDetails(14, "RenderBin");
+        SDEffects::receiveLastImage(state);
+        skin->setName("gouttes");
+        skin->setDataVariance(osg::Object::DYNAMIC);
+        group.addChild(skin.get());
+    }
+
+    bool found;
+};
+
+} // namespace
+
+void SDCar::wetWindscreen(osg::Node *body)
+{
+    static const char *const Names[] = { "gouttes", "temps", "balai", "retour", "dernierCoup", "dureeCoup", "sensBalai", "vitesse" };
+    DropSkin skin;
+
+    glassWet = 0.0f;
+    glass[0] = NULL;
+    if (!SDEffects::finalImage || !SDEffects::sceneryLight)
+        return;
+    LODSelector->accept(skin);
+    if (!skin.found)
+        return;
+    for (int i = 0; i < NbGlass; i++)
+    {
+        glass[i] = new osg::Uniform(Names[i], 0.0f);
+        glass[i]->setDataVariance(osg::Object::DYNAMIC);
+        body->getOrCreateStateSet()->addUniform(glass[i].get());
+    }
+    glass[Side]->set(!wipers.empty() && wipers[0].angle < 0.0f ? 1.0f : -1.0f);
+}
+
+namespace {
+
+// Surfaces that show what is behind. See habillage/COCKPIT.md
+class Mirrors : public osg::NodeVisitor
+{
+public:
+    Mirrors(void *h) : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), field(0.0f), handle(h) { setNodeMaskOverride(~0u); }
+
+    virtual void apply(osg::Group &group)
+    {
+        static const struct { const char *name, *section; float yaw, width; } Places[] =
+        {
+            // The outer ones show a little of the side, from straight behind to 20 degrees outwards
+            { "retro-centre", "centre", 0.0f, 24.0f }, { "retro-gauche", "left", 10.0f, 20.0f }, { "retro-droit", "right", -10.0f, 20.0f }
+        };
+
+        for (const auto &p : Places)
+            if (group.getName() == p.name)
+            {
+                const std::string path = std::string(SECT_GROBJECTS) + "/Mirrors/" + p.section;
+                const float yaw = GfParmGetNum(handle, path.c_str(), "yaw", NULL, p.yaw);
+                const float pitch = GfParmGetNum(handle, path.c_str(), "pitch", NULL, 0.0f);
+                const float width = GfParmGetNum(handle, path.c_str(), "fov", NULL, p.width);
+
+                field = std::max(field, std::min(150.0f, 2.0f * (float)fabs(yaw) + width + 2.0f));
+                show(group, osg::Vec4(osg::DegreesToRadians(yaw), osg::DegreesToRadians(pitch), osg::DegreesToRadians(width), 0.0f));
+                return;
+            }
+        traverse(group);
+    }
+
+    float field;    // deg
+
+private:
+    static void show(osg::Group &group, osg::Vec4 angles)
+    {
+        osg::BoundingBox box;
+        osg::ref_ptr<osg::Program> program = SDEffects::program("", "retro.frag", "");
+
+        if (!program)
+            return;
+        for (unsigned int i = 0; i < group.getNumChildren(); i++)
+            if (osg::Geode *geode = group.getChild(i)->asGeode())
+                box.expandBy(geode->getBoundingBox());
+        // In the model, y is upwards
+        angles[3] = (box.yMax() - box.yMin()) / std::max(0.01f, hypotf(box.xMax() - box.xMin(), box.zMax() - box.zMin()));
+
+        osg::StateSet *state = group.getOrCreateStateSet();
+
+        state->setAttributeAndModes(program.get(), osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
+        state->setTextureAttribute(BehindUnit, getScreens()->getBehind());
+        state->addUniform(new osg::Uniform("diffusemap", 0));
+        state->addUniform(new osg::Uniform("arriere", (int)BehindUnit));
+        state->addUniform(new osg::Uniform("miroir", angles));
+    }
+
+    enum { BehindUnit = 12 };
+    void *handle;
+};
+
+} // namespace
+
+// Cars of the same model share these surfaces: what changes is set on the whole car
+void SDCar::loadMirrors(osg::Node *body)
+{
+    Mirrors mirrors(car->_carHandle);
+
+    LODSelector->accept(mirrors);
+    mirrorField = mirrors.field;
+    mirrorsInUse = new osg::Uniform("actif", 0.0f);
+    mirrorsTangents = new osg::Uniform("champ", osg::Vec2(1.0f, 1.0f));
+    mirrorsInUse->setDataVariance(osg::Object::DYNAMIC);
+    mirrorsTangents->setDataVariance(osg::Object::DYNAMIC);
+    if (!hasMirrors())
+        return;
+    body->getOrCreateStateSet()->addUniform(mirrorsInUse.get());
+    body->getOrCreateStateSet()->addUniform(mirrorsTangents.get());
+}
+
+void SDCar::useMirrors(bool yes)
+{
+    mirrorsInUse->set(yes ? 1.0f : 0.0f);
+}
+
+void SDCar::setMirrorTangents(const osg::Vec2 &t)
+{
+    mirrorsTangents->set(t);
+}
+
+void SDCar::updateWindscreen(double now)
+{
+    if (!glass[0])
+        return;
+
+    // It stays wet for a while after the rain, and the cars ahead throw water on it too
+    const float rain = std::min(1.0f, getRender()->getRain() / 2.0f);
+
+    glassWet += (rain - glassWet) * (rain > glassWet ? 0.05f : 0.002f);
+    glass[Drops]->set(glassWet < 0.02f ? 0.0f : 0.25f + 0.6f * glassWet);
+    glass[Time]->set((float)fmod(now + 10.0, 3600.0));
+    glass[Open]->set((float)(0.5 - 0.5 * cos(2.0 * osg::PI * wiperPhase)));
+    glass[Back]->set(wiperPhase > 0.5 ? 1.0f : 0.0f);
+    glass[Start]->set(wiperStart < 0.0 ? -1.0f : (float)fmod(wiperStart + 10.0, 3600.0));
+    glass[Length]->set(getRender()->getRain() < 1.5f ? 60.0f / 45.0f : 60.0f / 65.0f);
+    glass[Speed]->set(std::min(1.0f, (float)fabs(car->_speed_x) / 45.0f));
+}
+
+void SDCar::updateWipers(double now)
+{
+    const double dt = now - wiperLast;
+
+    wiperLast = now;
+    if (wipers.empty() || dt <= 0.0 || dt > 1.0)
+        return;
+
+    // Three speeds, as on a real car: a sweep now and then, 45 and 65 a minute
+    const float rain = getRender()->getRain();
+
+    if (wiperPhase <= 0.0)
+    {
+        wiperRest -= dt;
+        if (rain < 0.15f || wiperRest > 0.0)
+            return;
+        wiperStart = now;
+    }
+    wiperPhase += dt * (rain < 1.5f ? 45.0 : 65.0) / 60.0;
+    if (wiperPhase >= 1.0)
+    {
+        wiperPhase = rain > 0.8f ? wiperPhase - 1.0 : 0.0;
+        if (wiperPhase > 0.0)
+            wiperStart = now;
+        wiperRest = rain > 0.5f ? 1.5 : 4.0;
+    }
+
+    const double open = 0.5 - 0.5 * cos(2.0 * osg::PI * wiperPhase);
+
+    for (const Wiper &w : wipers)
+        w.blade->setMatrix(osg::Matrix::rotate(w.angle * open, w.axis) * osg::Matrix::translate(w.place));
 }
 
 bool SDCar::getBeam(SDBeams::Beam &beam) const
@@ -1321,7 +1614,7 @@ void SDCars::loadCars(tSituation *pSituation, bool trackType, bool subCat,
 SDCar *SDCars::getCar(tCarElt *car)
 {
     std::vector<SDCar *>::iterator it;
-    SDCar *res = new SDCar;
+    SDCar *res = NULL;
 
     for(it = the_cars.begin(); it!= the_cars.end(); ++it)
     {

@@ -13,6 +13,7 @@ uniform vec4 specularColor;
 uniform float smoothness;
 uniform vec3 lightvector;
 uniform vec4 lightpower;
+uniform float astre;     // how bright the sun looks in the varnish: 1, and almost nothing for the moon
 uniform vec4 ambientColor;
 
 uniform int reflectionMappingMethod;
@@ -86,7 +87,7 @@ void main()
         }
     }
 #endif
-    fcolor = vec4(vec3(ambientColor) * vec3(diffuse) + (body + shine) * sun, ambientColor.a * diffuse.a + diffuse.a * lightpower.a * cosTi);
+    fcolor = vec4(vec3(ambientColor) * vec3(diffuse) + (body + shine * astre) * sun, ambientColor.a * diffuse.a + diffuse.a * lightpower.a * cosTi);
 #endif
 #ifdef LUMINEUX
     // Only the shine is brighter than white, not the paint
@@ -94,7 +95,7 @@ void main()
 #if !(defined(OMBRES) || defined(METAL))
         vec3 sun = vec3(lightpower) * cosTi, body = vec3(diffuse), shine = vec3(smoothness * specularColor * pow(cosTh, smoothness));
 #endif
-        fcolor.rgb = min(vec3(ambientColor) * vec3(diffuse) + body * sun, vec3(0.95)) + min(shine * sun, vec3(1.5));
+        fcolor.rgb = min(vec3(ambientColor) * vec3(diffuse) + body * sun, vec3(0.95)) + min(shine * sun * astre, vec3(1.5));
     }
 #endif
 

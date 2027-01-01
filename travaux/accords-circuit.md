@@ -29,7 +29,7 @@ Une lampe est un rectangle vertical, donné par deux coins opposés, en mètres 
 
 | `role` | Lampe | Quand |
 | --- | --- | --- |
-| `st_red` | feu rouge du portique de départ | allumés un par un, puis tous éteints : c'est le départ |
+| `st_red` | feu rouge du portique de départ | allumés un par un, puis tous éteints : c'est le départ. Départ lancé : allumés jusqu'au feu vert |
 | `st_green` | feu vert du portique | essais et qualifications, départ lancé |
 | `st_green_st` | feu vert du portique | les 30 premières secondes de course |
 | `st_yellow` | feu jaune du portique | départ retardé, tour de formation |
@@ -54,3 +54,7 @@ L'eau suit le relief **de la piste** (pente et dévers) : elle s'écoule du haut
 ## Grille et départ lancé
 
 Rien de nouveau à déclarer : le moteur se sert de la section `Starting Grid` et de la ligne de départ. Le tour de formation part de la grille.
+
+## Où mettre les images des lampes
+
+Dans le dossier du circuit, à côté du `.xml`. Sinon le jeu les cherche dans `data/textures`. Le haut de l'image est au coin `topleft`.

@@ -124,7 +124,7 @@ Chacun n'est que la surface réfléchissante. Il manque un objet : ce rétrovise
   l'inversion du miroir : ne pas la prévoir. L'image donnée dans le `.acc` est remplacée.
 - Faces visibles depuis le siège du pilote, 1 mm devant la coque du rétroviseur.
 - Facultatif, section `Mirrors` de `Graphic Objects`, puis `centre`, `left`, `right` : `yaw` et `pitch` en degrés (0 : droit derrière, `yaw` positif vers la gauche), et `fov`, largeur vue
-  en degrés. Sans elle : 24 degrés au centre, 20 degrés vers l'extérieur sur les côtés.
+  en degrés. Sans elle : 24 degrés au centre, et sur les côtés 20 degrés à partir de l'arrière vers l'extérieur (`yaw` de 10 ou -10, `fov` de 20).
 
 ## Vue tableau de bord
 

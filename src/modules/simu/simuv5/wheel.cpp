@@ -865,7 +865,12 @@ void SimWheelUpdateForce(tCar *car, int index)
 
     stmp = MIN(s, 150.0f);
 
-    const tGroundGrip ground = SimSurfaceGrip(wheel->trkPos.seg->surface, wheel->tireSet, v, wheel->ownMu);
+    // The water of this very place: there may be a dry line
+    const tdble wetHere = SimSurfaceWetAt(wheel->pos.x, wheel->pos.y);
+    const tGroundGrip ground = SimSurfaceGrip(wheel->trkPos.seg->surface, wheel->tireSet, v, wheel->ownMu, wetHere);
+
+    if (wheel->forces.z > 100.0f)
+        SimSurfaceRoll(wheel->pos.x, wheel->pos.y, v * SimDeltaTime);
 
     // The slip of maximum force grows with the load, and on loose grounds. It is
     // reached sooner along the wheel than across it.

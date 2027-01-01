@@ -67,6 +67,8 @@ struct Race
     // Rules
     int damage, fuel, tyres;
     bool cutPenalty, cutInvalid, wallInvalid;
+    int startType;      ///< 0: five red lights, 1: rolling, 2: countdown
+    bool flags;
 
     // Rally
     int stageStart, stageLength, interval;

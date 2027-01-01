@@ -73,6 +73,8 @@ class SoundInterface {
 	Sound* curb_ride_sound; ///< riding on curb
 	Sound* dirt_ride_sound; ///< rolling on dirt/gravel
 	Sound* dirt_skid_sound; ///< skidding on dirt/gravel
+	Sound* water_sound; ///< tyres on a wet road
+	Sound* roof_sound; ///< rain on the roof
 	Sound* snow_ride_sound; ///< rolling on snow/ice
 	Sound* metal_skid_sound; ///< metal skidding on metal 
 	Sound* axle_sound; ///< axle/gear spinning sound
@@ -93,6 +95,8 @@ class SoundInterface {
 	QueueSoundMap curb;
 	QueueSoundMap dirt;
 	QueueSoundMap snow;
+	QueueSoundMap water;
+	QueueSoundMap roof;
 	QueueSoundMap dirt_skid;
 	QueueSoundMap metal_skid;
 	QueueSoundMap backfire_loop;
@@ -141,6 +145,7 @@ class SoundInterface {
 	void setDirtRideSound(const char* sound_name);
 	void setDirtSkidSound(const char* sound_name);
 	void setSnowRideSound(const char* sound_name);
+	void setRainSounds(const char* tyres, const char* on_roof);
 	void setMetalSkidSound (const char* sound_name);
 	void setAxleSound (const char* sound_name);
 	void setTurboSound (const char* sound_name);

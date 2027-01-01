@@ -216,6 +216,23 @@ GetTrackHeader(void *TrackHandle) {
           graphic->lights[ i ].role = GR_TRACKLIGHT_START_GREENSTART;
         else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "st_yellow" ) == 0 )
           graphic->lights[ i ].role = GR_TRACKLIGHT_START_YELLOW;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "post_yellow" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_POST_YELLOW;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "post_green" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_POST_GREEN;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "post_red" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_POST_RED;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "post_blue" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_POST_BLUE;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "post_white" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_POST_WHITE;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "pit_red" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_PIT_RED;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "pit_green" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_PIT_GREEN;
+        else if( strcmp( GfParmGetStr(TrackHandle, buf, TRK_ATT_ROLE, ""), "pit_blue" ) == 0 )
+          graphic->lights[ i ].role = GR_TRACKLIGHT_PIT_BLUE;
+        graphic->lights[ i ].sector = -1;
         graphic->lights[ i ].red = GfParmGetNum(TrackHandle, buf, TRK_ATT_RED, (char*)NULL, 1.0f);
         graphic->lights[ i ].green = GfParmGetNum(TrackHandle, buf, TRK_ATT_GREEN, (char*)NULL, 1.0f);
         graphic->lights[ i ].blue = GfParmGetNum(TrackHandle, buf, TRK_ATT_BLUE, (char*)NULL, 1.0f);

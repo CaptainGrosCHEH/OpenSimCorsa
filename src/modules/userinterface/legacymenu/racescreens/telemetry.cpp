@@ -43,6 +43,8 @@
 #include "racescreens.h"
 
 static const char *ConfigFile = "config/telemetry.xml";
+static std::string corner = "top right";    // of the screen, where the panel is
+static float size = 0.7f;
 static const char *Folder = "telemetrie/";
 static const size_t MaxFiles = 10;
 static const float Trail = 3.0f; // s, trace of the accelerations
@@ -255,6 +257,8 @@ void RmTelemetryUpdate(tSituation *s)
         if (h)
         {
             shown = !strcmp(GfParmGetStr(h, "Telemetry", "shown", "no"), "yes");
+            corner = GfParmGetStr(h, "Telemetry", "corner", "top right");
+            size = clamp(GfParmGetNum(h, "Telemetry", "size", "%", 70.0f) / 100.0f, 0.4f, 1.0f);
             GfParmReleaseHandle(h);
         }
     }
@@ -514,6 +518,90 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
         text(x, y, 19, Grey, GFUI_ALIGN_HL, "%s", Rows[i]);
 }
 
+// ---------------------------------------------------------------- race control
+
+static void disc(float x, float y, float r, const float *c)
+{
+    glColor4f(c[0], c[1], c[2], c[3]);
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2f(x, y);
+    for (int i = 0; i <= 32; i++)
+        glVertex2f(x + r * cosf(i * 0.19635f), y + r * sinf(i * 0.19635f));
+    glEnd();
+}
+
+// The five red lights of the start
+static void drawLights(int lit, float W)
+{
+    static const float On[4] = { 1.0f, 0.10f, 0.05f, 1.0f }, Off[4] = { 0.16f, 0.05f, 0.05f, 1.0f };
+    const float y = std::min(720.0f, 900 * (1 - GfuiTopUsed()) - 108);
+
+    box(W / 2 - 185, y - 38, 370, 76, Black, 0.85f);
+    for (int i = 0; i < 5; i++)
+        disc(W / 2 + (i - 2) * 72, y, 28, i < lit ? On : Off);
+}
+
+// The most important of the flags shown to this driver
+static void drawFlag(const tCarElt *car, float W)
+{
+    static const float Blue[4] = { 0.10f, 0.35f, 1.0f, 1.0f };
+    static const struct { int flag; const char *name; const float *color; bool waved; } Flags[] =
+    {
+        { RM_FLAG_BLACK, "Disqualifié", Black, false },
+        { RM_FLAG_RED, "Arrêt de la séance", Red, true },
+        { RM_FLAG_CHEQUERED, "Arrivée", White, false },
+        { RM_FLAG_DOUBLE_YELLOW, "Danger sur la piste", Yellow, true },
+        { RM_FLAG_YELLOW, "Danger", Yellow, true },
+        { RM_FLAG_BLUE, "Laisse passer", Blue, true },
+        { RM_FLAG_ORANGE, "Va au stand", Black, false },
+        { RM_FLAG_WHITE, "Voiture lente", White, true },
+        { RM_FLAG_GREEN, "Vert", Green, true },
+        { RM_FLAG_WARNING, "Dernier avertissement", Black, false }
+    };
+    const float w = 120, h = 76, x = 0.28f * W - w / 2, y = 765;
+
+    for (const auto &f : Flags)
+    {
+        if (!(car->_marshalFlags & f.flag))
+            continue;
+
+        const float light = f.waved && fmod(GfTimeClock(), 0.6) > 0.3 ? 0.65f : 1.0f;
+        const float color[3] = { f.color[0] * light, f.color[1] * light, f.color[2] * light };
+
+        box(x - 3, y - 3, w + 6, h + 6, f.color == Black ? White : Black, 0.8f);
+        box(x, y, w, h, color);
+        if (f.flag == RM_FLAG_ORANGE)
+            disc(x + w / 2, y + h / 2, 24, Orange);
+        else if (f.flag == RM_FLAG_DOUBLE_YELLOW)
+            box(x + w / 2 - 3, y, 6, h, Black);
+        else if (f.flag == RM_FLAG_CHEQUERED)
+        {
+            for (int i = 0; i < 6; i++)
+                for (int j = 0; j < 4; j++)
+                    if ((i + j) % 2)
+                        box(x + i * w / 6, y + j * h / 4, w / 6, h / 4, Black);
+        }
+        else if (f.flag == RM_FLAG_WARNING)
+        {
+            glColor4f(1, 1, 1, 1);
+            glBegin(GL_TRIANGLES);
+            glVertex2f(x, y);
+            glVertex2f(x + w, y + h);
+            glVertex2f(x, y + h);
+            glEnd();
+        }
+        box(x - 40, y - 34, w + 80, 28, Black, 0.75f);
+        text(x + w / 2, y - 29, 20, White, GFUI_ALIGN_HC, "%s", f.name);
+        break;
+    }
+
+    if (car->_penaltyTime > 0)
+    {
+        box(x - 40, y - 66, w + 80, 28, Red, 0.85f);
+        text(x + w / 2, y - 61, 20, White, GFUI_ALIGN_HC, "Pénalité : +%.0f s", car->_penaltyTime);
+    }
+}
+
 void RmTelemetryDraw(tSituation *s)
 {
     const double now = GfTimeClock();
@@ -545,7 +633,12 @@ void RmTelemetryDraw(tSituation *s)
 
     const char *notice = GfuiCurrentNotice();
 
-    if ((!shown && !notice) || !car)
+    if (!car)
+        return;
+
+    const bool lights = s->_startType == RM_START_LIGHTS && s->currentTime < 0;
+
+    if (!shown && !notice && !lights && !car->_marshalFlags && car->_penaltyTime <= 0)
         return;
 
     int sw, sh, vw, vh;
@@ -574,7 +667,19 @@ void RmTelemetryDraw(tSituation *s)
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     if (shown)
+    {
+        // Drawn in the top right corner, then put where the player wants it: see the box of drawPanel
+        const bool left = corner.find("left") != std::string::npos, bottom = corner.find("bottom") != std::string::npos;
+
+        glPushMatrix();
+        glTranslatef(left ? 8 - (W - 420) * size : W - 8 - (W - 8) * size, bottom ? 8 - 302 * size : 828 - 828 * size, 0);
+        glScalef(size, size, 1);
         drawPanel(s, car, W);
+        glPopMatrix();
+    }
+    if (lights)
+        drawLights(s->_startLights, W);
+    drawFlag(car, W);
     if (notice)
     {
         const float w = GfuiTextWidth(notice, 30) + 40;

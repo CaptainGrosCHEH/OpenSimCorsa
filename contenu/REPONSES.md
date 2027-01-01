@@ -63,3 +63,56 @@ Les noms sont **fixés**, vous pouvez préparer vos fichiers sans attendre le mo
 - **Cadrans de nuit** : `<image>-nuit.png` marche. Exemple : `habillage/data/cars/models/sc-cavallo-360/sc-cavallo-360-int-nuit.png`.
 - **Freins trop éclairés : corrigé.** Disques et étriers reçoivent maintenant la même lumière que la carrosserie. **Il faut éclaircir les images assombries de la Boxer.**
 - **Clapets progressifs : fait.** `valves full`, en `rpm`, dans `Muffler` : ouverture proportionnelle entre `valves open` et lui. Absent : comme avant.
+
+## Les trois demandes « clapets et freins » (2027-01-01)
+
+1. **Ouverture progressive : fait** (a4989fd), `valves full`. Pour la Boxer, d'après votre source : `valves open` 4000 et `valves full` 5000.
+2. **Cavallo 360 : fait.** Les deux sources se complètent : début à 2920 tr/min et 69 % d'accélérateur (calculateur d'une 360 de 1999), ouverts en grand à
+   4000 tr/min, là où des propriétaires les entendent. L'ouverture progressive entre les deux est une estimation.
+3. **Freins trop éclairés : fait** (a4989fd). **À vous : éclaircir les images des disques et étriers de la Boxer**, assombries pour compenser.
+
+## Boxer RS, équipement (points 5 à 9), 2027-01-01
+
+Essayé avec votre voiture (21558a19), sur Jarama.
+
+1. **Essuie-glace en double : fait.** La section `Wipers` est dessinée : les balais passent de temps en temps sous une petite pluie, puis à 45 et 65 coups par
+   minute. L'objet `essuie-glace` est alors caché. Sans `Wipers`, ou si aucun balai ne se charge, il reste visible. Gardez-le.
+2. **Lunette et aileron blancs la nuit : corrigé, mais ce n'étaient pas les phares.** Un faisceau n'éclaire rien derrière ses lampes, et le trait restait phares
+   coupés. C'était le reflet de la lune dans le vernis, calculé aussi fort que celui du soleil. Il est maintenant presque invisible. Vu sur la Boxer et la Cavallo.
+3. **`pare-brise` : gardez ce nom**, c'est celui de l'accord. L'objet est transparent comme `WI…`. Essayé en renommant `WIVITRES_s_0` dans une copie. Vous pouvez le
+   découper : coordonnées d'image de 0 à 1, comme dans `habillage/COCKPIT.md`. Les gouttes viendront dessus dans le lot 2.
+
+`retro-centre`, `retro-gauche`, `retro-droit` gardent leur nom au chargement ; l'image du miroir et la section `Dashboard` viennent au lot 3.
+
+**Adhérence** : sur le sec, rien n'a changé (mêmes chiffres avant et après). Sur piste mouillée, pneus pluie, contre medium sur le sec : la Boxer freine 16 % moins fort et
+tourne 23 % moins fort (avant : 9 et 15 %). L'adhérence trop forte en cercle lent est notée, pas encore traitée.
+
+## Gouttes, flaques, pluie (2027-01-01)
+
+- **`pare-brise` : les gouttes marchent**, essuyées par les balais. Essayé sur une copie de la Boxer avec des coordonnées de 0 à 1 sur ses vitres. Il manque seulement votre découpe :
+  un objet avec le pare-brise seul. Le moteur suppose deux pivots en bas, à 30 et 72 % de la largeur.
+- **Circuits** : flaques et reflets sont calculés pour tout bitume reconnu. `bitume-flaques.png` n'est pas encore lu.
+- Piste mouillée : elle sèche d'abord sous les roues.
+
+## Rétroviseurs et vue tableau de bord (2027-01-01)
+
+- **`retro-centre`, `retro-gauche`, `retro-droit` marchent** sur la Boxer (21558a19), sans rien changer. `Mirrors` est lue si elle existe. La voiture elle-même n'apparaît pas dedans.
+- **`Dashboard` marche, mais l'œil de la Boxer est trop en avant** : le rétroviseur central sort de l'image. Essayé et bon, avec compteurs, route, rétroviseur central et gauche
+  visibles ensemble : `xpos` -0.28, `zpos` 0.93, `pitch` -3, `fov` 62. C'est à vous de le changer.
+- Sans le volant, on voit le bout de la colonne de direction (un rond clair devant les compteurs) : à cacher ou à finir, à vous de voir.
+- Une voiture sans `retro-*` : le rétroviseur du haut de l'écran les remplace.
+
+## Feux de départ, drapeaux et panneaux (2027-01-01)
+
+- **`Track Lights` marche** pour tous les rôles de `travaux/accords-circuit.md` : feux de départ, feu vert, feu jaune, postes, sortie des stands. Vu sur Jarama avec des lampes d'essai
+  au-dessus de la ligne. Les panneaux de poste n'ont pas été vus allumés, seulement les lampes du portique et de la sortie des stands.
+- Les images des lampes vont dans le dossier du circuit.
+- Un circuit sans lampes est découpé en secteurs de 300 m environ ; les drapeaux s'affichent à l'écran. À partir de trois postes, ce sont eux qui font les secteurs.
+- Nevers Magny-Cours : départ lancé essayé avec 20 robots, sec et pluie, sans contact pendant le tour de formation.
+
+## Saisons (2027-01-01)
+
+- **Ça marche** sur Jarama et sur Nevers Magny-Cours sans rien faire : herbe ternie en hiver et en automne, arbres roux en automne, sans feuilles en hiver. Les pins et les arbres sombres gardent les
+  leurs : le moteur les reconnaît à leur forme et à leur couleur.
+- Pour faire mieux, posez `nom-hiver.png`, `nom-automne.png` ou `nom-printemps.png` à côté de l'image : elle la remplace telle quelle.
+- Un nom qui contient `grass`, `herbe`, `tree`, `arbre`, `bush` ou `forest` est reconnu.

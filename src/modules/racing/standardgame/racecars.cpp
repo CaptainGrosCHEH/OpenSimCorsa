@@ -45,6 +45,7 @@
 #include "raceresults.h"
 #include "racecars.h"
 #include "racestage.h"
+#include "racecontrol.h"
 
 int ghostcarActive;
 double ghostcarTimeOffset;
@@ -192,16 +193,6 @@ reCarsRemovePenalty(tCarElt *car, tCarPenalty *penalty)
     FREEZ(penalty);
 }
 
-static double penaltyFactor(tCarPenalty *penalty) {
-    if (penalty == NULL)
-        return 1.0;
-    if (penalty->thr2)
-        return RM_SLOW_THRESHOLD_2_FACTOR;
-    if (penalty->thr1)
-        return RM_SLOW_THRESHOLD_1_FACTOR;
-    return 1.0;
-}
-
 static bool reCarsPenaltyEnabled(const tCarElt *car, int penalty)
 {
     return !(car->_disabledPenalties & (1 << penalty));
@@ -209,7 +200,7 @@ static bool reCarsPenaltyEnabled(const tCarElt *car, int penalty)
 
 /* Compute the race rules and penalties */
 static void
-reCarsApplyRaceRules(tCarElt *car, double deltaTime)
+reCarsApplyRaceRules(tCarElt *car)
 {
     char msg[128];
     tCarPenalty		*penalty;
@@ -259,139 +250,6 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
         }
 
         car->_simcollision &= ~SEM_COLLISION_XYSCENE;
-    }
-
-    if (car->_skillLevel < AMATEUR)
-        return;
-
-    // If the car cuts a corner the lap time is invalidated. Cutting a corner means: the center of gravity is more than 0.7 times the car width
-    // away from the main track segment on the inside of a turn. The rule does not apply on the outside and on straights, pit entry and exit
-    // count as well as track.
-    tTrackSeg *mainseg = car->_trkPos.seg;
-    bool pit = false;
-    tTrackPitInfo pitInfo = track->pits;
-    tdble toborder = 0.0f;
-    tdble minradius = 1.0f;
-
-    if (mainseg->type != TR_STR)
-    {
-        if (track->pits.type == TR_PIT_ON_TRACK_SIDE)
-        {
-            if (pitInfo.pitEntry->id < pitInfo.pitExit->id)
-            {
-                if ((mainseg->id >= pitInfo.pitEntry->id) && (mainseg->id <= pitInfo.pitExit->id))
-                {
-                    pit = true;
-                }
-            } else
-            {
-                if ((mainseg->id >= pitInfo.pitEntry->id) || (mainseg->id <= pitInfo.pitExit->id))
-                {
-                    pit = true;
-                }
-            }
-        }
-
-        if (mainseg->type == TR_LFT)
-        {
-            if (!(pit && (pitInfo.side == TR_LFT)))
-            {
-                toborder = car->_trkPos.toLeft;
-                minradius = mainseg->radiusl;
-            }
-        } else if (mainseg->type == TR_RGT)
-        {
-            if (!(pit && (pitInfo.side == TR_RGT)))
-            {
-                toborder = car->_trkPos.toRight;
-                minradius = mainseg->radiusr;
-            }
-        }
-    }
-
-    penalty = GF_TAILQ_LAST(&(car->_penaltyList), CarPenaltyHead);
-    const bool human = car->_driverType == RM_DRV_HUMAN;
-    bool lastPenaltyIsSlowdown = penalty && penalty->penalty == RM_PENALTY_SLOWDOWN;
-    tdble cuttinglimit = car->_dimension_y*0.7f;
-    if (toborder < -cuttinglimit)
-    {
-        // Do not add another penalty if the current one hasn't been served yet.
-        // Instead, accrue penalty time.
-        if (lastPenaltyIsSlowdown) {
-            // If the penalty was clearing and we went offtrack again, reset
-            // the threshold flags
-            if (penalty->clearing == true) {
-                penalty->thr1 = false;
-                penalty->thr2 = false;
-                penalty->accum_thr1 = 0.0;
-                penalty->accum_thr2 = 0.0;
-            }
-            penalty->clearing = false;
-
-            double cutDistance = (-toborder) - cuttinglimit; // How much did we cut by? In meters
-            // if it's <=1meter, assume 1 meter.
-            if (cutDistance < 1) cutDistance = 1;
-
-            // 100 meters offtrack at cutDistance=1 gives 5 seconds of penalty
-            double constant = 5.0/100.0;
-            double speed = sqrt(car->_speed_x*car->_speed_x + car->_speed_y*car->_speed_y + car->_speed_z*car->_speed_z);
-
-            if (speed < RM_SLOW_THRESHOLD_1)
-                penalty->accum_thr1 += deltaTime;
-            if (speed < RM_SLOW_THRESHOLD_2)
-                penalty->accum_thr2 += deltaTime;
-
-            // The instant a certain threshold's minmum time is reached,
-            //  multiply the penalty by its factor.
-            // If threshold 2 is already active, threshold 1 is ignored.
-            if (!penalty->thr2 && penalty->accum_thr2 > RM_SLOW_THRESHOLD_2_TIME) {
-                penalty->thr2 = true;
-                penalty->timeToClear = penalty->timeToClear*penaltyFactor(penalty);
-
-                if (human)
-                    ReSituation::self().setRaceMessage(GfuiTranslate("Penalty reduced, you slowed down"), 3);
-            }
-            if (!penalty->thr2 && !penalty->thr1 && penalty->accum_thr1 > RM_SLOW_THRESHOLD_1_TIME) {
-                penalty->thr1 = true;
-                penalty->timeToClear = penalty->timeToClear*penaltyFactor(penalty);
-            }
-
-            penalty->timeToClear += log2(cutDistance+1) * constant * speed * deltaTime * penaltyFactor(penalty);
-            double maxPenalty = 15*penaltyFactor(penalty);
-            if (penalty->timeToClear > maxPenalty) penalty->timeToClear = maxPenalty;
-
-            if (human && penalty->timeToClear > 0.1) {
-                snprintf(msg, sizeof(msg), GfuiTranslate("Track limits: %.0f s of penalty"),
-                         MAX(3.0, ceil(penalty->timeToClear)));
-                ReSituation::self().setRaceMessage(msg, 2);
-            }
-        } else if (reCarsPenaltyEnabled(car, RM_PENALTY_SLOWDOWN)) {
-            car->_commitBestLapTime = false;
-            reCarsAddPenalty(car, RM_PENALTY_SLOWDOWN);
-            GfLogInfo("%s Got a slowdown.\n", car->_name);
-        }
-    } else if (lastPenaltyIsSlowdown){
-        if (penalty->clearing == false) {
-            if (penalty->timeToClear > 0.1 && penalty->timeToClear < 3)  penalty->timeToClear = 3;
-            penalty->clearing = true;
-        } else if (penalty->clearing == true) {
-            if (penalty->timeToClear <= 0) {
-                penalty->timeToClear = 0;
-                if (human)
-                    ReSituation::self().setRaceMessage(GfuiTranslate("Penalty over, full throttle is back"), 3);
-                reCarsRemovePenalty(car, penalty);
-                GfLogInfo("%s should get its slowdown penalty cleared.\n", car->_name);
-            } else {
-                // The player must know why the car does not accelerate any more, and until when.
-                if (human) {
-                    snprintf(msg, sizeof(msg), GfuiTranslate("Penalty %.0f s: throttle limited to 20 %%"),
-                             ceil(penalty->timeToClear));
-                    ReSituation::self().setRaceMessage(msg, 1);
-                }
-                if (car->ctrl.accelCmd > 0.2) car->ctrl.accelCmd = 0.2;
-                penalty->timeToClear -= deltaTime;
-            }
-        }
     }
 
     // Stop here (no more rules) if not in "Pro" skill level.
@@ -576,7 +434,7 @@ reCarsApplyRaceRules(tCarElt *car, double deltaTime)
     }
 
     // Check for jumping starting lights
-    if (ReInfo->s->_raceState & RM_RACE_PRESTART  && car->_speed_x > 1)
+    if (ReInfo->s->_raceState & RM_RACE_PRESTART && ReInfo->s->_startType == RM_START_COUNTDOWN && car->_speed_x > 1)
     {
         if (reCarsPenaltyEnabled(car, RM_PENALTY_STOPANDGO)
             && !(rules->ruleState & (RM_PNST_STOPANDGO)))
@@ -824,7 +682,7 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
     /* Start Line Crossing */
     if (ReStageActive())
         ReStageManage(car);
-    else if (info->prevTrkPos.seg != car->_trkPos.seg)
+    else if (info->prevTrkPos.seg != car->_trkPos.seg && !ReControlFormation())
     {
 
         if ((info->prevTrkPos.seg->raceInfo & TR_LAST)
@@ -845,6 +703,7 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
                         NetGetNetwork()->SendLapStatusPacket(car);*/
 
                     car->_remainingLaps--;
+                    ReControlLine(car);
                     if (car->_pos == 1 && s->currentTime < s->_totTime
                         && s->_raceType == RM_TYPE_RACE)
                     {
@@ -1061,7 +920,11 @@ ReCarsManageCar(tCarElt *car, bool& bestLapChanged, double deltaTime)
 
 
     // Apply race rules (penalties if enabled).
-    reCarsApplyRaceRules(car, deltaTime);
+    if (!ReControlFormation())
+    {
+        reCarsApplyRaceRules(car);
+        ReControlCar(car);
+    }
 
     // Update misc car info.
     info->prevTrkPos = car->_trkPos;
@@ -1115,6 +978,9 @@ ReCarsSortCars(void)
         s->cars[i]->_wrongWayTime = s->currentTime + 1.9;
     }
     }
+
+    if (ReControlFormation())
+        return;
 
     int allfinish = (s->cars[0]->_state & RM_CAR_STATE_FINISH) ? 1 : 0;
     if (ReStageActive())

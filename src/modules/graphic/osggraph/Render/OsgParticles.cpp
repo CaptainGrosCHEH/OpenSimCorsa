@@ -21,10 +21,9 @@
 #include <osg/BlendFunc>
 #include <osg/Depth>
 #include <osg/PolygonOffset>
+#include <osg/Program>
 #include <osg/Texture2D>
 #include <osgDB/ReadFile> // before car.h, which defines _name
-#include <osgParticle/AccelOperator>
-#include <osgParticle/Particle>
 
 #include <robottools.h>
 #include <track.h>
@@ -370,6 +369,104 @@ void SDFlames::update(double now)
         visible->setAllChildrenOff();
 }
 
+/* ---- Puffs ---- */
+
+osg::Node *SDPuffs::create(osg::Texture2D *image, bool falls, bool glows)
+{
+    falling = falls;
+    puffs.clear();
+    geometry = new osg::Geometry;
+    centres = new osg::Vec3Array(4 * Most);
+    corners = new osg::Vec2Array(4 * Most);
+    colors = new osg::Vec4Array(4 * Most);
+
+    osg::ref_ptr<osg::Vec2Array> places = new osg::Vec2Array(4 * Most);
+
+    for (int i = 0; i < 4 * Most; i++)
+        (*places)[i].set(i % 4 == 1 || i % 4 == 2 ? 1.0f : 0.0f, i % 4 >= 2 ? 1.0f : 0.0f);
+    geometry->setDataVariance(osg::Object::DYNAMIC);
+    geometry->setUseDisplayList(false);
+    geometry->setUseVertexBufferObjects(true);
+    geometry->setVertexArray(centres.get());
+    geometry->setTexCoordArray(0, places.get(), osg::Array::BIND_PER_VERTEX);
+    geometry->setTexCoordArray(1, corners.get(), osg::Array::BIND_PER_VERTEX);
+    geometry->setColorArray(colors.get(), osg::Array::BIND_PER_VERTEX);
+    quads = new osg::DrawArrays(GL_QUADS, 0, 0);
+    geometry->addPrimitiveSet(quads.get());
+
+    osg::Geode *geode = new osg::Geode;
+    osg::StateSet *state = geode->getOrCreateStateSet();
+
+    geode->setCullingActive(false);
+    geometry->setCullingActive(false);
+    geode->addDrawable(geometry.get());
+    if (osg::ref_ptr<osg::Program> program = SDEffects::program("bouffee.vert", "bouffee.frag", ""))
+        state->setAttributeAndModes(program.get());
+    state->addUniform(new osg::Uniform("image0", 0));
+    state->addUniform(new osg::Uniform("lueur", glows ? 1.0f : 0.0f));
+    state->setTextureAttributeAndModes(0, image);
+    state->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
+    state->setMode(GL_CULL_FACE, osg::StateAttribute::OFF);
+    // Else the threshold of whatever was drawn before would rub out the faint ones
+    state->setMode(GL_ALPHA_TEST, osg::StateAttribute::OFF | osg::StateAttribute::PROTECTED);
+    state->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, glows ? GL_ONE : GL_ONE_MINUS_SRC_ALPHA));
+    state->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false));
+    state->setRenderBinDetails(11, "DepthSortedBin");
+    return geode;
+}
+
+void SDPuffs::add(const Puff &puff)
+{
+    if (puffs.size() < Most)
+        puffs.push_back(puff);
+}
+
+void SDPuffs::advance(float dt)
+{
+    size_t left = 0;
+
+    for (Puff &p : puffs)
+    {
+        p.age += dt;
+        if (p.age >= p.life)
+            continue;
+        if (falling)
+            p.speed.z() -= 9.81f * dt;
+        else
+            p.speed *= std::max(0.0f, 1.0f - 0.9f * dt); // the air slows them down
+        p.pos += p.speed * dt;
+        p.angle += p.spin * dt;
+        puffs[left++] = p;
+    }
+    puffs.resize(left);
+}
+
+void SDPuffs::draw()
+{
+    const size_t left = puffs.size();
+
+    for (size_t i = 0; i < left; i++)
+    {
+        const Puff &p = puffs[i];
+        const float k = p.age / p.life, size = p.size0 + (p.size1 - p.size0) * sqrtf(k);
+        const float c = cosf(p.angle) * size, s = sinf(p.angle) * size;
+        const osg::Vec4 color(p.color, (p.alpha0 + (p.alpha1 - p.alpha0) * k) * std::min(1.0f, 0.5f + 8.0f * k));
+        const osg::Vec2 corner[] = { osg::Vec2(-c + s, -s - c), osg::Vec2(c + s, s - c), osg::Vec2(c - s, s + c), osg::Vec2(-c - s, -s + c) };
+
+        for (int q = 0; q < 4; q++)
+        {
+            (*centres)[4 * i + q] = p.pos;
+            (*corners)[4 * i + q] = corner[q];
+            (*colors)[4 * i + q] = color;
+        }
+    }
+    quads->setCount((GLsizei)(4 * left));
+    quads->dirty();
+    centres->dirty();
+    corners->dirty();
+    colors->dirty();
+}
+
 /* ---- All of them ---- */
 
 void SDParticleSystemManager::initialize(tSituation *s, const tTrack *t)
@@ -380,47 +477,12 @@ void SDParticleSystemManager::initialize(tSituation *s, const tTrack *t)
     node = new osg::Group;
     node->setDataVariance(osg::Object::DYNAMIC);
 
-    osg::ref_ptr<osgParticle::ParticleSystemUpdater> updater = new osgParticle::ParticleSystemUpdater;
-    osg::ref_ptr<osg::Geode> geode = new osg::Geode;
     osg::ref_ptr<osg::Texture2D> soft = puffTexture(false), round = puffTexture(true);
 
-    geode->setCullingActive(false);
-
-    for (int e = 0; e < NbEffects; e++)
-    {
-        osgParticle::ParticleSystem *system = new osgParticle::ParticleSystem;
-        const bool solid = e == Stones || e == Clods;
-        osg::StateSet *state;
-
-        system->setDefaultAttributes("", e == Sparks, false);
-        state = system->getOrCreateStateSet();
-        state->setTextureAttributeAndModes(0, e == Smoke || e == Dust ? soft.get() : round.get(), osg::StateAttribute::ON);
-        state->setMode(GL_LIGHTING, osg::StateAttribute::OFF);
-        state->setRenderBinDetails(11, "DepthSortedBin");
-        system->setFreezeOnCull(false);
-        system->setDataVariance(osg::Object::DYNAMIC);
-        systems[e] = system;
-        geode->addDrawable(system);
-        updater->addParticleSystem(system);
-
-        // Stones and sparks fall down
-        if (solid || e == Sparks)
-        {
-            osg::ref_ptr<osgParticle::ModularProgram> program = new osgParticle::ModularProgram;
-            osg::ref_ptr<osgParticle::AccelOperator> gravity = new osgParticle::AccelOperator;
-
-            gravity->setAcceleration(osg::Vec3(0.0f, 0.0f, -9.81f));
-            program->setParticleSystem(system);
-            program->setReferenceFrame(osgParticle::ParticleProcessor::ABSOLUTE_RF);
-            program->addOperator(gravity.get());
-            program->setCullingActive(false);
-            node->addChild(program.get());
-        }
-    }
-
     node->addChild(marks.create(4 * s->_ncars));
-    node->addChild(geode.get());
-    node->addChild(updater.get());
+    for (int e = 0; e < NbEffects; e++)
+        node->addChild(systems[e].create(e == Smoke || e == Dust || e == Spray ? soft.get() : round.get(),
+            e == Stones || e == Clods || e == Sparks, e == Sparks));
 
     osg::ref_ptr<osg::StateSet> side = flameState(true), front = flameState(false);
 
@@ -441,7 +503,7 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
 
     for (int n = 0; due >= 1.0f && n < 12; due -= 1.0f, n++)
     {
-        osgParticle::Particle model;
+        SDPuffs::Puff puff;
         osg::Vec3 v = velocity;
         const float shade = 0.90f + 0.10f * random01();
         // Smoke and dust give no light: dark at night, a little lit by the lamps around
@@ -451,41 +513,58 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
         switch (effect)
         {
         case Smoke:
-            model.setLifeTime(1.0f + 1.6f * strength + 0.6f * random01());
-            model.setSizeRange(osgParticle::rangef(0.35f * size, (1.6f + 1.8f * strength) * size));
-            model.setAlphaRange(osgParticle::rangef(0.07f + 0.15f * strength, 0.0f));
+            puff.life = 1.0f + 1.6f * strength + 0.6f * random01();
+            puff.size0 = 0.35f * size;
+            puff.size1 = (1.6f + 1.8f * strength) * size;
+            puff.alpha0 = 0.07f + 0.15f * strength;
+            puff.alpha1 = 0.0f;
             v += osg::Vec3(0.7f * random11(), 0.7f * random11(), 0.4f + 0.8f * random01());
             break;
         case Dust:
-            model.setLifeTime(1.2f + 1.2f * random01());
-            model.setSizeRange(osgParticle::rangef(0.35f * size, (1.8f + 1.4f * strength) * size));
-            model.setAlphaRange(osgParticle::rangef(0.10f + 0.16f * strength, 0.0f));
+            puff.life = 1.2f + 1.2f * random01();
+            puff.size0 = 0.35f * size;
+            puff.size1 = (1.8f + 1.4f * strength) * size;
+            puff.alpha0 = 0.10f + 0.16f * strength;
+            puff.alpha1 = 0.0f;
             v += osg::Vec3(0.9f * random11(), 0.9f * random11(), 0.4f + 1.0f * random01());
             break;
         case Stones:
         case Clods:
-            model.setLifeTime(0.55f + 0.35f * random01());
-            model.setSizeRange(osgParticle::rangef(size, size));
-            model.setAlphaRange(osgParticle::rangef(1.0f, 0.9f));
+            puff.life = 0.55f + 0.35f * random01();
+            puff.size0 = size;
+            puff.size1 = size;
+            puff.alpha0 = 1.0f;
+            puff.alpha1 = 0.9f;
             v += osg::Vec3(1.2f * random11(), 1.2f * random11(), 1.6f + 2.2f * random01());
             break;
+        case Spray:
+            // Fine drops, which the air behind the car carries along
+            puff.life = 1.1f + 1.5f * strength + 0.5f * random01();
+            puff.size0 = 0.60f * size;
+            puff.size1 = (2.4f + 3.6f * strength) * size;
+            puff.alpha0 = 0.20f + 0.42f * strength;
+            puff.alpha1 = 0.0f;
+            v += osg::Vec3(0.8f * random11(), 0.8f * random11(), 0.6f + 2.4f * strength * random01());
+            break;
         default:
-            model.setLifeTime(0.25f + 0.35f * random01());
-            model.setSizeRange(osgParticle::rangef(size, size * 0.6f));
-            model.setAlphaRange(osgParticle::rangef(1.0f, 0.3f));
+            puff.life = 0.25f + 0.35f * random01();
+            puff.size0 = size;
+            puff.size1 = size * 0.6f;
+            puff.alpha0 = 1.0f;
+            puff.alpha1 = 0.3f;
             v += osg::Vec3(2.5f * random11(), 2.5f * random11(), 0.5f + 2.5f * random01());
             break;
         }
-        model.setColorRange(osgParticle::rangev4(osg::Vec4(c, 1.0f), osg::Vec4(c, 1.0f)));
-
-        osgParticle::Particle *particle = systems[effect]->createParticle(&model);
-
-        if (!particle)
-            break;
-        particle->setPosition(pos + osg::Vec3(0.12f * random11(), 0.12f * random11(), 0.04f));
-        particle->setVelocity(v);
-        particle->setAngle(osg::Vec3(0.0f, 0.0f, 6.28f * random01()));
-        particle->setAngularVelocity(osg::Vec3(0.0f, 0.0f, effect <= Dust ? random11() : 0.0f));
+        puff.color = c;
+        // All along the way since the last picture, not in a heap. What is thrown has 0.45 of the speed of the car.
+        puff.pos = pos + osg::Vec3(0.12f * random11(), 0.12f * random11(), 0.04f);
+        if (effect == Spray)
+            puff.pos -= velocity * (dt * random01() / 0.45f);
+        puff.speed = v;
+        puff.angle = 6.28f * random01();
+        puff.spin = effect <= Dust || effect == Spray ? random11() : 0.0f;
+        puff.age = 0.0f;
+        systems[effect].add(puff);
     }
     if (due >= 1.0f)
         due = 0.0f;
@@ -495,7 +574,7 @@ void SDParticleSystemManager::update(tSituation *s)
 {
     static const osg::Vec3 White(0.86f, 0.87f, 0.89f), Sand(0.74f, 0.62f, 0.45f), Earth(0.42f, 0.33f, 0.22f),
         Snow(0.95f, 0.96f, 1.0f), Rubber(0.035f, 0.035f, 0.04f), Furrow(0.33f, 0.25f, 0.16f),
-        Spark(1.0f, 0.62f, 0.18f), Pebble(0.55f, 0.47f, 0.36f), Clod(0.20f, 0.14f, 0.07f);
+        Mist(0.74f, 0.77f, 0.81f), Spark(1.0f, 0.62f, 0.18f), Pebble(0.55f, 0.47f, 0.36f), Clod(0.20f, 0.14f, 0.07f);
 
     if (!node)
         return;
@@ -509,8 +588,10 @@ void SDParticleSystemManager::update(tSituation *s)
     last = s->currentTime;
     for (size_t i = 0; i < flames.size(); i++)
         flames[i].update(s->currentTime);
-    if (dt <= 0.0f || dt > 0.5f)
+    if (dt <= 0.0f || dt > 1.5f)
         return;
+    for (int e = 0; e < NbEffects; e++)
+        systems[e].advance(dt);
 
     for (int i = 0; i < s->_ncars; i++)
     {
@@ -570,6 +651,14 @@ void SDParticleSystemManager::update(tSituation *s)
                 if (heat > 0.02f)
                     emit(Smoke, wheel, (8.0f + 34.0f * heat) * (1.0f - 0.8f * wet), dt, ground, thrown,
                          0.45f + 0.35f * heat, heat, White);
+
+                // Water thrown up by the treads, from 50 km/h on, and much more when fast
+                const float deep = clamp01(car->priv.wetHere * 1.5f - 0.15f);
+                const float cloud = deep * clamp01((speed - 9.0f) / 42.0f);
+
+                if (cloud > 0.01f)
+                    emit(Spray, wheel, 30.0f + 90.0f * cloud, dt, ground + osg::Vec3(0.0f, 0.0f, 0.15f),
+                         osg::Vec3(0.45f * car->_speed_X, 0.45f * car->_speed_Y, 0.0f), 0.7f, cloud, Mist);
             }
             else if (touching && kind == TR_KIND_GRAVEL)
             {
@@ -624,6 +713,8 @@ void SDParticleSystemManager::update(tSituation *s)
         }
     }
     marks.flush();
+    for (int e = 0; e < NbEffects; e++)
+        systems[e].draw();
 }
 
 void SDParticleSystemManager::shutdown()
@@ -632,8 +723,6 @@ void SDParticleSystemManager::shutdown()
         while (node->getNumParents() > 0)
             node->getParent(0)->removeChild(node.get());
     node = NULL;
-    for (int e = 0; e < NbEffects; e++)
-        systems[e] = NULL;
     flames.clear();
     pending.clear();
 }

@@ -486,8 +486,9 @@ TDriver::TDriver(const std::string &name, const std::string &car,
     oXXX(1.0),
     oRain(false),
     oRainIntensity(0.0),
-    oScaleMuRain(0.85),
-    oScaleBrakeRain(0.75),
+    // The friction of the track already tells how wet it is: only some margin here
+    oScaleMuRain(0.96),
+    oScaleBrakeRain(0.90),
     oWeatherCode(0),
     oDryCode(0),
     oJumping(0),
@@ -1996,7 +1997,9 @@ void TDriver::InitDriveTrain()
 //--------------------------------------------------------------------------*
 int	TDriver::GetWeather()
 {
-    return	(oTrack->local.rain	<< 4) +	oTrack->local.water;
+    // The racing lines are saved under this number: a wet ground without rain is not a dry one
+    return	(oTrack->local.state > TR_STATE_DRY ? oTrack->local.state << 8 : 0)
+        + (oTrack->local.rain	<< 4) +	oTrack->local.water;
     //	 tTrackSeg*	Seg	= oTrack->seg;
     //	 return	(int) (100000 *	Seg->surface->kFriction);
 };

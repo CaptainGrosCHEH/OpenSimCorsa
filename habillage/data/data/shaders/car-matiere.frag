@@ -19,6 +19,7 @@ uniform vec4 specularColor;
 uniform float smoothness;
 uniform vec3 lightvector;
 uniform vec4 lightpower;
+uniform float astre;     // how bright the sun looks in the varnish: 1, and almost nothing for the moon
 uniform vec4 ambientColor;
 
 uniform int reflectionMappingMethod;
@@ -93,11 +94,11 @@ void main()
 
     // In the shade too, a grain has a lit side and a dark one
     float shade = 1.0 + 0.6 * dot(n - flat_n, l);
-    vec4 color = vec4(ambientColor.rgb * shade, ambientColor.a) * diffuse + (diffuse + shine) * lightpower * cosTi * ombre(pos, 0.00006);
+    vec4 color = vec4(ambientColor.rgb * shade, ambientColor.a) * diffuse + (diffuse + shine * astre) * lightpower * cosTi * ombre(pos, 0.00006);
 #ifdef LUMINEUX
     {
         vec3 sun = lightpower.rgb * cosTi * ombre(pos, 0.00006);
-        color.rgb = min(ambientColor.rgb * shade * diffuse.rgb + diffuse.rgb * sun, vec3(0.95)) + min(shine.rgb * sun, vec3(1.5));
+        color.rgb = min(ambientColor.rgb * shade * diffuse.rgb + diffuse.rgb * sun, vec3(0.95)) + min(shine.rgb * sun * astre, vec3(1.5));
     }
 #endif
 

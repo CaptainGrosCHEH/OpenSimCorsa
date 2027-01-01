@@ -245,6 +245,7 @@ static const tControlCmd CmdControlRef[] = {
     {HM_ATT_LIGHT2_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_LIGHT2_MIN, 0.0, 0.0, HM_ATT_LIGHT2_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_INDLEFT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_INDLEFT_MIN, 0.0, 0.0, HM_ATT_INDLEFT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
     {HM_ATT_INDRIGHT_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_INDRIGHT_MIN, 0.0, 0.0, HM_ATT_INDRIGHT_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
+    {HM_ATT_MIRROR_CMD,GFCTRL_TYPE_NOT_AFFECTED, -1, HM_ATT_MIRROR_MIN, 0.0, 0.0, HM_ATT_MIRROR_MAX, 1.0, NULL, 0.0, NULL, 0.0, NULL, 0.0, NULL, 0.0},
 };
 
 static const int NbCmdControl = sizeof(CmdControlRef) / sizeof(CmdControlRef[0]);
@@ -1266,6 +1267,9 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     {
         GfuiRequest(GFUI_REQ_CAMERA);
     }
+
+    if (pressed(cmd[CMD_MIRROR]))
+        GfuiRequest(GFUI_REQ_MIRROR);
 
     // Until the player touches them, the lights follow the night and the rain : ReLightsUpdate.
     if (pressed(cmd[CMD_LIGHT1]))

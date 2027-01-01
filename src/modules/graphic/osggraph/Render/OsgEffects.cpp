@@ -66,6 +66,17 @@ osg::ref_ptr<osg::Uniform> SDEffects::water;
 osg::ref_ptr<osg::Uniform> SDEffects::rainy;
 osg::ref_ptr<osg::Uniform> SDEffects::sky;
 
+// The last picture and its depth, half as wide, for what water reflects or bends. FinalImage puts them
+// in these units itself: OSG never uses them.
+enum { LastUnit = 10, LastDepthUnit = 11, DryingUnit = 7 };
+static osg::ref_ptr<osg::Uniform> lastView, lastSize;
+static bool lastWanted = false;
+
+// Water left on each square of the ground, drawn by the shader
+static osg::ref_ptr<osg::Texture2D> dryingTexture;
+static osg::ref_ptr<osg::Uniform> dryingPlace;
+static double dryingTime = -10.0;
+
 /* ---- Shaders ---- */
 
 static std::string readFile(const std::string &name)
@@ -97,7 +108,7 @@ static std::string source(const std::string &file, const std::string &defines)
             head += "#define " + name + "\n";
 
     // Parts that several shaders share
-    for (const std::string part : { "ombres", "phares" })
+    for (const std::string part : { "ombres", "phares", "reflets", "courbe" })
     {
         const std::string::size_type place = text.find("//@" + part);
 
@@ -485,6 +496,25 @@ void SDEffects::lightScenery(osg::Node *scenery)
     state->addUniform(water.get());
     state->addUniform(rainy.get());
     state->addUniform(sky.get());
+
+    dryingTexture = new osg::Texture2D;
+    dryingTexture->setDataVariance(osg::Object::DYNAMIC);
+    dryingTexture->setResizeNonPowerOfTwoHint(false);
+    dryingTexture->setFilter(osg::Texture::MIN_FILTER, osg::Texture::LINEAR);
+    dryingTexture->setFilter(osg::Texture::MAG_FILTER, osg::Texture::LINEAR);
+    dryingTexture->setWrap(osg::Texture::WRAP_S, osg::Texture::CLAMP_TO_EDGE);
+    dryingTexture->setWrap(osg::Texture::WRAP_T, osg::Texture::CLAMP_TO_EDGE);
+    osg::ref_ptr<osg::Image> full = new osg::Image;
+    full->allocateImage(1, 1, 1, GL_LUMINANCE, GL_UNSIGNED_BYTE);
+    full->data()[0] = 255;
+    dryingTexture->setImage(full.get());
+    dryingTime = -10.0;
+    dryingPlace = new osg::Uniform("placeSechage", osg::Vec4(0.0f, 0.0f, 0.0f, 0.0f));
+    dryingPlace->setDataVariance(osg::Object::DYNAMIC);
+    state->setTextureAttribute(DryingUnit, dryingTexture.get());
+    state->addUniform(new osg::Uniform("sechage", (int)DryingUnit));
+    state->addUniform(dryingPlace.get());
+    receiveLastImage(state);
     state->setTextureAttribute(Describe::Grain, grainTexture());
     for (int i = 0; i < 3; i++)
         state->addUniform(new osg::Uniform(i == 0 ? "image0" : i == 1 ? "image1" : "image2", i));
@@ -499,13 +529,59 @@ void SDEffects::lightScenery(osg::Node *scenery)
     receiveShadows(state);
 }
 
+void SDEffects::receiveLastImage(osg::StateSet *state)
+{
+    if (!lastView)
+    {
+        lastView = new osg::Uniform("vueDerniere", osg::Vec4(0.0f, 0.0f, 0.0f, 0.0f));
+        lastSize = new osg::Uniform("tailleDerniere", osg::Vec2(1.0f, 1.0f));
+        lastView->setDataVariance(osg::Object::DYNAMIC);
+        lastSize->setDataVariance(osg::Object::DYNAMIC);
+    }
+    state->addUniform(lastView.get());
+    state->addUniform(lastSize.get());
+    state->addUniform(new osg::Uniform("derniere", (int)LastUnit));
+    state->addUniform(new osg::Uniform("dernierFond", (int)LastDepthUnit));
+}
+
+void SDEffects::updateDrying(const float *left, int w, int h, float x, float y, float cell, double now)
+{
+    if (!dryingTexture || !left || w < 2 || h < 2 || fabs(now - dryingTime) < 1.0)
+        return;
+    dryingTime = now;
+
+    osg::Image *image = dryingTexture->getImage();
+
+    if (!image || image->s() != w || image->t() != h)
+    {
+        osg::ref_ptr<osg::Image> bigger = new osg::Image;
+
+        bigger->allocateImage(w, h, 1, GL_LUMINANCE, GL_UNSIGNED_BYTE);
+        image = bigger.get();
+        dryingTexture->setImage(image);
+        dryingPlace->set(osg::Vec4(x, y, 1.0f / (w * cell), 1.0f / (h * cell)));
+    }
+    for (int j = 0; j < h; j++)
+    {
+        unsigned char *p = image->data(0, j);
+
+        for (int i = 0; i < w; i++)
+            p[i] = (unsigned char)(255.0f * std::max(0.0f, std::min(1.0f, *left++)) + 0.5f);
+    }
+    image->dirty();
+}
+
 void SDEffects::update(float wetness, float rain, const osg::Vec3 &zenith)
 {
+    lastWanted = finalImage && (wetness > 0.02f || rain > 0.02f);
+
     if (!sceneryLight || !water)
         return;
     water->set(std::max(0.0f, std::min(1.0f, wetness)));
     rainy->set(std::max(0.0f, std::min(1.0f, rain)));
-    sky->set(zenith);
+    // Clouds are grey, and water shows them: no blue on a wet road
+    const float clouds = std::max(0.0f, std::min(1.0f, rain)), grey = (zenith.x() + zenith.y() + zenith.z()) / 3.0f;
+    sky->set(zenith * (1.0f - 0.85f * clouds) + osg::Vec3(grey, grey, grey * 1.03f) * (1.15f * 0.85f * clouds));
 }
 
 void SDEffects::glow(osg::StateSet *state, float strength, bool fog)
@@ -567,6 +643,22 @@ public:
         if (broken)
             return;
 
+        // What water reflects: the former picture, as the new one is not there yet
+        const osg::Viewport *v = scene->getViewport();
+        const bool last = lastKept && lastWanted && v;
+
+        if (lastView)
+        {
+            lastView->set(last ? osg::Vec4(v->x() / w, v->y() / h, v->width() / w, v->height() / h) : osg::Vec4());
+            lastSize->set(osg::Vec2(w, h));
+        }
+        if (last)
+        {
+            use(gl, LastUnit, lastTexture);
+            use(gl, LastDepthUnit, lastDepth);
+            gl->glActiveTexture(GL_TEXTURE0 + state.getActiveTextureUnit());
+        }
+
         context->setDefaultFboId(target);
         gl->glBindFramebuffer(GL_FRAMEBUFFER_EXT, target);
         // The scene only clears the parts of its cameras
@@ -595,7 +687,16 @@ public:
         gl->glBindFramebuffer(GL_DRAW_FRAMEBUFFER_EXT, resolved);
         glDisable(GL_SCISSOR_TEST);
         gl->glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
-            GL_COLOR_BUFFER_BIT | (SDEffects::hollows ? GL_DEPTH_BUFFER_BIT : 0), GL_NEAREST);
+            GL_COLOR_BUFFER_BIT | (withDepth() ? GL_DEPTH_BUFFER_BIT : 0), GL_NEAREST);
+
+        lastKept = lastWanted && lastBuffer;
+        if (lastKept)
+        {
+            gl->glBindFramebuffer(GL_READ_FRAMEBUFFER_EXT, resolved);
+            gl->glBindFramebuffer(GL_DRAW_FRAMEBUFFER_EXT, lastBuffer);
+            gl->glBlitFramebuffer(0, 0, width, height, 0, 0, width / 2, height / 2, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+            gl->glBlitFramebuffer(0, 0, width, height, 0, 0, width / 2, height / 2, GL_DEPTH_BUFFER_BIT, GL_NEAREST);
+        }
 
         glDisable(GL_DEPTH_TEST);
         glDisable(GL_BLEND);
@@ -661,6 +762,8 @@ public:
 
 private:
     enum { Levels = 6 };
+
+    static bool withDepth() { return SDEffects::hollows || SDEffects::sceneryLight; }
 
     static void fill()
     {
@@ -750,6 +853,11 @@ private:
         GLuint buffers[] = { target, resolved, aoBuffer }, textures[] = { sceneTexture, depthTexture, aoTexture };
 
         gl->glDeleteFramebuffers(3, buffers);
+        gl->glDeleteFramebuffers(1, &lastBuffer);
+        glDeleteTextures(1, &lastTexture);
+        glDeleteTextures(1, &lastDepth);
+        lastBuffer = lastTexture = lastDepth = 0;
+        lastKept = false;
         glDeleteTextures(3, textures);
         gl->glDeleteRenderbuffers(1, &colour);
         gl->glDeleteRenderbuffers(1, &depth);
@@ -833,7 +941,7 @@ private:
         {
             sceneTexture = texture(GL_RGBA16F_ARB, w, h, GL_RGBA, GL_FLOAT, GL_LINEAR);
             resolved = buffer(gl, sceneTexture);
-            if (SDEffects::hollows)
+            if (withDepth())
             {
                 depthTexture = texture(GL_DEPTH24_STENCIL8_EXT, w, h, GL_DEPTH_STENCIL_EXT, GL_UNSIGNED_INT_24_8_EXT, GL_NEAREST);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_NONE);
@@ -841,6 +949,22 @@ private:
                 gl->glFramebufferTexture2D(GL_FRAMEBUFFER_EXT, GL_STENCIL_ATTACHMENT_EXT, GL_TEXTURE_2D, depthTexture, 0);
             }
             broken = !complete(gl);
+
+            if (SDEffects::sceneryLight && !broken)
+            {
+                lastTexture = texture(GL_RGBA16F_ARB, w / 2, h / 2, GL_RGBA, GL_FLOAT, GL_LINEAR);
+                lastBuffer = buffer(gl, lastTexture);
+                lastDepth = texture(GL_DEPTH24_STENCIL8_EXT, w / 2, h / 2, GL_DEPTH_STENCIL_EXT, GL_UNSIGNED_INT_24_8_EXT, GL_NEAREST);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_NONE);
+                gl->glFramebufferTexture2D(GL_FRAMEBUFFER_EXT, GL_DEPTH_ATTACHMENT_EXT, GL_TEXTURE_2D, lastDepth, 0);
+                gl->glFramebufferTexture2D(GL_FRAMEBUFFER_EXT, GL_STENCIL_ATTACHMENT_EXT, GL_TEXTURE_2D, lastDepth, 0);
+                if (!complete(gl))
+                {
+                    GfLogError("No reflections on water: refused by the graphics card\n");
+                    gl->glDeleteFramebuffers(1, &lastBuffer);
+                    lastBuffer = 0;
+                }
+            }
 
             int a = w, b = h;
 
@@ -883,6 +1007,8 @@ private:
     GLuint haloBuffer[Levels], haloTexture[Levels], haloProgram[3];
     int haloWidth[Levels], haloHeight[Levels];
     GLuint finalProgram, darkProgram;
+    GLuint lastBuffer = 0, lastTexture = 0, lastDepth = 0;
+    bool lastKept = false;
 };
 
 class Begin : public osg::Camera::DrawCallback

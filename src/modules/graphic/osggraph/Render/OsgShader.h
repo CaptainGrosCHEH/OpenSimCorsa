@@ -39,6 +39,7 @@ private :
     osg::ref_ptr<osg::Uniform> lightPower;
     osg::ref_ptr<osg::Uniform> ambientColor;
     osg::ref_ptr<osg::Uniform> dials;
+    osg::ref_ptr<osg::Uniform> glint;
     osg::ref_ptr<osg::Uniform> shininess;
 
     osg::ref_ptr<osg::Uniform> reflectionMappingMethod;

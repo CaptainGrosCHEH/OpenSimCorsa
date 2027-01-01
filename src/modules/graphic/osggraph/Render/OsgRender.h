@@ -128,6 +128,7 @@ public:
     // 0: daylight, 1: nothing but the lamps and the moon. Then the share of the moon, which clouds hide.
     float getNight() const { return night; }
     float getMoonlight() const { return moonlight; }
+    float getRain() const { return track ? track->local.rainLevel : 0.0f; }
 
     inline SDSky * getSky() { return thesky; }
     inline int getShader() const { return carsShader; }

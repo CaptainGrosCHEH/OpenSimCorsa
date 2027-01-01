@@ -372,8 +372,19 @@ void pageDrive()
     slider("Usure des pneus", &race.tyres, 0, 500, "%d %%", "0 : pneus toujours neufs et à bonne température.");
     if (race.mode != Race::Rally)
     {
-        ImGui::Checkbox("Pénalité quand on coupe un virage", &race.cutPenalty);
-        ImGui::Checkbox("Tour non compté quand on coupe un virage", &race.cutInvalid);
+        if (race.mode != Race::Practice && race.mode != Race::Network)
+        {
+            static const char *const Starts[] = { "Arrêté, cinq feux rouges", "Lancé, après un tour de formation", "Arrêté, compte à rebours" };
+            label("Départ");
+            combo("##startType", &race.startType, Starts, 3);
+            if (race.startType == 0)
+                ImGui::TextColored(Grey, "Les feux s'éteignent après un délai au hasard. Départ volé : +5 s.");
+            else if (race.startType == 1)
+                ImGui::TextColored(Grey, "Suis la voiture devant toi jusqu'au feu vert. On ne double qu'après la ligne.");
+        }
+        ImGui::Checkbox("Drapeaux", &race.flags);
+        ImGui::Checkbox("Limites de piste : 3 avertissements, puis +5 s à chaque fois", &race.cutPenalty);
+        ImGui::Checkbox("Tour non compté hors des limites de piste", &race.cutInvalid);
         ImGui::Checkbox("Tour non compté quand on touche un mur", &race.wallInvalid);
     }
 }
@@ -699,7 +710,7 @@ void pageTrack()
     help("Télécharge les relevés de la station la plus proche. Il faut internet ;\nsans réponse, la météo est tirée du climat du lieu.");
     if (!race.realWeather)
     {
-        label("Évolution", "Stable : la même du début à la fin.\nLes autres changent pendant la séance : la piste se mouille puis sèche.");
+        label("Évolution", "Stable : la même du début à la fin.\nLes autres changent pendant la séance : la piste se mouille, puis une trajectoire sèche sous les roues.");
         combo("##scenario", &race.scenario, Scenarios, 5);
         label(race.scenario ? "Force des averses" : "Pluie");
         if (race.scenario && (race.rain == 0 || race.rain == 4))
@@ -712,6 +723,15 @@ void pageTrack()
         }
         else
             combo("##rain", &race.rain, Rains, 5);
+        static const char *const When[] = { "", "Départ au sec, puis la pluie s'installe.", "Départ sous la pluie, puis elle s'arrête.",
+            "Première averse dans la minute et demie, ou dès le départ. Les autres suivent toutes les 3 à 15 minutes, selon la durée.",
+            "La pluie va et vient sans prévenir. Elle peut arriver dans la minute, ou dès le départ." };
+        if (race.scenario)
+        {
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextColored(Grey, "%s", When[race.scenario]);
+            ImGui::PopTextWrapPos();
+        }
         if (race.scenario == 1 || race.scenario == 2)
             slider("Change vers", &race.changeAt, 0, 100, "%d %% de la séance");
         if (!race.scenario)

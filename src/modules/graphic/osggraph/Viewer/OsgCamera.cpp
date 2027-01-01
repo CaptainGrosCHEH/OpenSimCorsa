@@ -372,6 +372,63 @@ public:
 };
 
 
+// The dashboard, the road and the mirrors, without the steering wheel nor the driver
+class SDCarCamDashboard : public SDCarCamInsideDriverEye
+{
+public:
+    using SDCarCamInsideDriverEye::SDCarCamInsideDriverEye;
+
+    void update(tCarElt *car, tSituation * /* s */)
+    {
+        if (car->_carHandle != known)
+            read(car);
+
+        sgVec3 p, P;
+        const float turn = 2.0f * (float)PI / 3.0f * car->_glance;
+
+        sgSetVec3(p, place[0], place[1], place[2]);
+        sgSetVec3(P, place[0] + 30.0f * cosf(turn) * cosf(pitch), place[1] - 30.0f * sinf(turn) * cosf(pitch), place[2] + 30.0f * sinf(pitch));
+        sgXformPnt3(p, car->_posMat);
+        sgXformPnt3(P, car->_posMat);
+        for (int i = 0; i < 3; i++)
+        {
+            eye[i] = p[i];
+            center[i] = P[i];
+            up[i] = car->_posMat[2][i];
+        }
+        speed[0] = car->pub.DynGCg.vel.x;
+        speed[1] = car->pub.DynGCg.vel.y;
+        speed[2] = car->pub.DynGCg.vel.z;
+        Speed = car->_speed_x * 3.6;
+    }
+
+    virtual bool showsWheel() const { return false; }
+
+private:
+    void read(tCarElt *car)
+    {
+        static const char Section[] = "Dashboard";
+        void *h = car->_carHandle;
+
+        known = h;
+        place[0] = GfParmGetNum(h, Section, PRM_XPOS, NULL, car->_drvPos_x) + setting(GR_ATT_DASH_FORWARD, 0.0f) / 100.0f;
+        place[1] = GfParmGetNum(h, Section, PRM_YPOS, NULL, car->_drvPos_y);
+        place[2] = GfParmGetNum(h, Section, PRM_ZPOS, NULL, car->_drvPos_z) + setting(GR_ATT_DASH_HEIGHT, 0.0f) / 100.0f;
+        pitch = DEG2RAD(GfParmGetNum(h, Section, "pitch", NULL, 0.0f));
+        // The player's choice, else the one of the car
+        fovy = fovydflt = setting(GR_ATT_DASH_FIELD, GfParmGetNum(h, Section, "fov", NULL, 65.0f));
+        setProjection();
+    }
+
+    static float setting(const char *name, float by_default)
+    {
+        return GfParmGetNum(grHandle, GR_SCT_GRAPHIC, name, NULL, by_default);
+    }
+
+    void *known = NULL;
+    float place[3] = {0.0f, 0.0f, 0.0f}, pitch = 0.0f;
+};
+
 // cGrCarCamInsideDynDriverEye ====================================================
 // Change define value to choose desired dynamic behaviour of the CamInsideDriverEye cameras
 // * 1 = Torcs's one : strange rotation of the camera around speed vector axis
@@ -1600,6 +1657,7 @@ public:
 
 // cGrCarCamMirror ================================================================
 
+// One wide picture of what is behind, in an image of its own, from which each mirror takes its part.
 SDCarCamMirror::SDCarCamMirror(SDView *myscreen, int id, int drawCurr, int drawBG,
                                float myfovy, float myfovymin, float myfovymax,
                                float myfnear, float myffar,
@@ -1607,86 +1665,40 @@ SDCarCamMirror::SDCarCamMirror(SDView *myscreen, int id, int drawCurr, int drawB
     : SDPerspCamera(myscreen, id, 0, 0, drawBG, 1,
                     myfovy, myfovymin, myfovymax,
                     myfnear, myffar, myfogstart, myfogend)
-    , origFovY(myfovy)
+    , field(110.0f)
 {
-    this->adaptScreenSize();
 }
 
 void SDCarCamMirror::setModelView(void)
 {
-    osg::Matrix m;
-    m.makeLookAt(eye,center,up);
+    osg::Camera *cam = screen->getOsgMirrorCam();
 
-    osg::Matrix mir(1,0,0,0,
-                    0,1,0,0,
-                    0,0,-1,0,
-                    0,0,0,1);
+    cam->setViewMatrixAsLookAt(eye, center, up);
+    cam->setProjectionMatrixAsPerspective(RAD2DEG(2.0 * atan(tangents().y())), 4.0, fnear, ffar);
+}
 
-    osg::Matrix res = m*mir;
+osg::Vec2 SDCarCamMirror::tangents() const
+{
+    const float t = tanf(DEG2RAD(field) / 2.0f);
 
-    screen->getOsgMirrorCam()->setViewMatrix(res);
-    screen->getOsgMirrorCamFrontFace()->setMode(osg::FrontFace::CLOCKWISE);
-    screen->getOsgCam()->setUserValue("eye",eye);
+    return osg::Vec2(t, t / 4.0f);
 }
 
 void SDCarCamMirror::update(tCarElt *car, tSituation * /* s */)
 {
-    sgVec3 P, p;
+    // From the eyes of the driver, in the middle: cars look as far as they are. His own car is not drawn.
+    sgVec3 p, P;
 
-    P[0] = car->_bonnetPos_x - (car->_dimension_x/2); // behind car
-    P[1] = car->_bonnetPos_y;
-    P[2] = car->_bonnetPos_z;
-    sgXformPnt3(P, car->_posMat);
-
-    eye[0] = P[0];
-    eye[1] = P[1];
-    eye[2] = P[2];
-
-    p[0] = car->_bonnetPos_x + 30.0;
-    p[1] = car->_bonnetPos_y;
-    p[2] = car->_bonnetPos_z;
+    sgSetVec3(p, car->_drvPos_x, 0.0f, car->_drvPos_z + 0.05f);
+    sgSetVec3(P, car->_drvPos_x - 30.0f, 0.0f, car->_drvPos_z + 0.05f - 0.6f);
     sgXformPnt3(p, car->_posMat);
-
-    center[0] = p[0];
-    center[1] = p[1];
-    center[2] = p[2];
-
-    up[0] = car->_posMat[2][0];
-    up[1] = car->_posMat[2][1];
-    up[2] = car->_posMat[2][2];
-
-    speed[0] =car->pub.DynGCg.vel.x;
-    speed[1] =car->pub.DynGCg.vel.y;
-    speed[2] =car->pub.DynGCg.vel.z;
-}
-
-void SDCarCamMirror::adaptScreenSize()
-{
-    vpx = screen->getScreenXPos();
-    vpy = screen->getScreenYPos();
-    vpw = screen->getScreenWidth();
-    vph = screen->getScreenHeight();
-
-    // mirror width adjusted to fit board size
-    // int boardW = screen->getBoardWidth();
-
-    int boardW =70;
-    mx = vpx + vpw / 2 - (vpw * boardW /400);
-    my = ( vpy +  5.3 * vph / 6 ) - ( vph / 10 );
-    mw = vpw * boardW /200;
-    mh = vph / 10;
-
-    aspectRatio = float(mw) / mh;
-
-    limitFov();
-
-    screen->getOsgMirrorCam()->setProjectionMatrixAsPerspective(fovy,aspectRatio , this->fnear, ffar);
-    screen->getOsgMirrorCam()->setViewport(new osg::Viewport(mx,my,mw,mh));
-}
-
-void SDCarCamMirror::limitFov(void)
-{
-    fovy = origFovY / getAspectRatio();
+    sgXformPnt3(P, car->_posMat);
+    for (int i = 0; i < 3; i++)
+    {
+        eye[i] = p[i];
+        center[i] = P[i];
+        up[i] = car->_posMat[2][i];
+    }
 }
 
 // SDCarCamRoadZoomTVD ================================================================
@@ -1998,6 +2010,21 @@ SDCameras::SDCameras(SDView *c, int ncars)
                                                    fixedFar ? fixedFar : 600.0 * fovFactor	/* fogend */
                                                    ));
 
+
+    id++;
+    /* Number 6, see SDScreens::nextView */
+    cameras[0].push_back(new SDCarCamDashboard(myscreen,
+                                               id,
+                                               1,	/* drawCurr */
+                                               1,	/* drawBG  */
+                                               65.0f,	/* fovy */
+                                               10.0f,	/* fovymin */
+                                               95.0f,	/* fovymax */
+                                               0.08f,	/* near */
+                                               fixedFar,	/* far */
+                                               fixedFar / 2,	/* fogstart */
+                                               fixedFar	/* fogend */
+                                               ));
 
     /* F3 - 3rd Person Views - cameras index 1*/
     id=0;
@@ -2554,7 +2581,6 @@ void SDCameras::nextCamera(int list)
 
     cameras[selectedList][selectedCamera]->setViewOffset(screen->getViewOffset());
     cameras[selectedList][selectedCamera]->setProjection();
-    this->screen->de_activateMirror();
     screen->saveCamera();
 }
 
@@ -2574,7 +2600,6 @@ void SDCameras::selectCamera(int list,int cam)
 
     cameras[selectedList][selectedCamera]->setViewOffset(screen->getViewOffset());
     cameras[selectedList][selectedCamera]->setProjection();
-    this->screen->de_activateMirror();
     screen->saveCamera();
 }
 

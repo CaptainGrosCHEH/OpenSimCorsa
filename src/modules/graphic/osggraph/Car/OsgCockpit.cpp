@@ -549,6 +549,17 @@ void SDCockpit::updateFuel()
 
 void SDCockpit::updateScreen(Display &d)
 {
+    // The same unit as on the screen
+    static const bool psi = []
+    {
+        void *h = GfParmReadFileLocal("config/osghudconfig.xml", GFPARM_RMODE_STD);
+        const bool chosen = h && !strcmp(GfParmGetStr(h, "settings/pressure", "unit", "bar"), "psi");
+
+        if (h)
+            GfParmReleaseHandle(h);
+        return chosen;
+    }();
+
     static const int Wheels[] = { FRNT_LFT, FRNT_RGT, REAR_LFT, REAR_RGT };
     const float w = d.width, h = d.height;
     char buf[32];
@@ -572,7 +583,10 @@ void SDCockpit::updateScreen(Display &d)
         snprintf(buf, sizeof(buf), "%.0f\xC2\xB0", t);
         d.write(3 * k, buf);
         d.texts[3 * k]->setColor(rgba(c));
-        snprintf(buf, sizeof(buf), "%.2f bar", car->_tyreCurrentPressure(i) / 100000.0f);
+        if (psi)
+            snprintf(buf, sizeof(buf), "%.1f psi", car->_tyreCurrentPressure(i) / 6894.76f);
+        else
+            snprintf(buf, sizeof(buf), "%.2f bar", car->_tyreCurrentPressure(i) / 100000.0f);
         d.write(3 * k + 1, buf);
         snprintf(buf, sizeof(buf), "frein %.0f\xC2\xB0", car->_brakeTemp(i) * 1000.0f);
         d.write(3 * k + 2, buf);

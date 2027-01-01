@@ -69,6 +69,8 @@ public:
 	QSoundChar dirt_skid;
 	QSoundChar dirt;
 	QSoundChar snow;
+	QSoundChar water;	///< tyres on a wet road
+	QSoundChar roof;	///< rain on the car, heard from inside
 	QSoundChar road;
 	QSoundChar road_scrub;
 	QSoundChar skid_metal;

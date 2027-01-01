@@ -102,6 +102,7 @@ extern void SimDifferentialUpdate(tCar *car, tDifferential *differential, int fi
 extern void SimEngineConfig(tCar *car);
 extern void SimEngineReConfig(tCar *car);
 extern void SimEngineUpdateTq(tCar *car);
+extern bool SimFormation; // the cars are on their formation lap
 extern tdble SimEngineUpdateRpm(tCar *car, tdble axleRpm);
 extern tdble SimEngineUpdateWater(tCar *car);
 extern void SimEngineShutdown(tCar *car);
