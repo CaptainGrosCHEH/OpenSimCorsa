@@ -148,6 +148,9 @@ avec `unit="deg"` ils seraient convertis deux fois. De même pour `Mirrors` et `
 Section facultative `Cabin` de `son.xml` : l'air de l'habitacle bourdonne à une ou deux notes. `resonance` (Hz, 95 par défaut) et `level` (0.9), puis `resonance 2` et `level 2` (0 : aucune).
 Sans mesure, prendre 343 / (2 x longueur de l'habitacle en mètres) et l'écrire comme une estimation. L'écho des murs et des stands est calculé d'après le circuit : ne rien déclarer.
 
+`wall`, dans la même section : fréquence (Hz) à partir de laquelle la paroi de l'habitacle arrête le bruit du dehors, de 6 dB par octave (loi de masse). 400 par défaut, une
+voiture ordinaire ; plus haut, moins d'isolant. Ce qui vient du moteur et de l'admission passe deux fois plus haut. Sans mesure, l'écrire comme une estimation.
+
 ## Nuit, pluie
 
 - **Cadrans rétroéclairés** : à côté de `cadran.png`, poser `cadran-nuit.png`, aux mêmes coordonnées : ce qui s'éclaire avec les feux, en couleur sur fond **noir**. Ajouté à l'image de

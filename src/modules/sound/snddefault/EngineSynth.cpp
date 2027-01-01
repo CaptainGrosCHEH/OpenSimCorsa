@@ -256,6 +256,7 @@ static void readMuffler(void *h, fo::EngineSpec &spec)
 }
 
 // The notes at which the air of the cabin hums, and how much. Without the section: one, at 95 Hz.
+// Then the frequency from which its walls stop the noise outside, by 6 dB per octave.
 static void readCabin(void *h, fo::EngineSpec &spec)
 {
     static const char Sect[] = "Cabin";
@@ -266,6 +267,7 @@ static void readCabin(void *h, fo::EngineSpec &spec)
     spec.cabinLevel[0] = std::max(0.0f, std::min(3.0f, GfParmGetNum(h, Sect, "level", NULL, 0.9f)));
     spec.cabinHz[1] = std::max(30.0f, std::min(400.0f, GfParmGetNum(h, Sect, "resonance 2", NULL, 130.0f)));
     spec.cabinLevel[1] = std::max(0.0f, std::min(3.0f, GfParmGetNum(h, Sect, "level 2", NULL, 0.0f)));
+    spec.cabinWall = std::max(100.0f, std::min(3000.0f, GfParmGetNum(h, Sect, "wall", NULL, 400.0f)));
 }
 
 // Where the engine is: said by son.xml, else guessed from the weight on the front wheels.
@@ -510,6 +512,7 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
             }
             v.studio.reset(new fo::Studio);
             v.studio->cabin(v.engine->spec.cabinHz[0], v.engine->spec.cabinLevel[0], v.engine->spec.cabinHz[1], v.engine->spec.cabinLevel[1]);
+            v.studio->walls(v.engine->spec.cabinWall);
             v.studio->ahead = ahead[w.car];
             v.studio->facing = w.in.facing;
             v.studio->face();
