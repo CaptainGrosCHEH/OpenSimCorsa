@@ -146,7 +146,7 @@ osg::Uniform *ownForce(osg::Node *node, const osg::StateSet &shared)
 }
 
 // How much the fog hides it, compared to what gives no light. Estimates, from the law of Allard: in heavy rain
-// 300 cd show a little farther than the bodywork, 3000 cd almost half as far again. Less than 0: light in the mist.
+// 300 cd show a little farther than the bodywork, 3000 cd almost half as far again. Less than 0: light in the mist, and "force" then says how much of it there is.
 void reach(osg::StateSet *state, float fog)
 {
     state->removeUniform("brume");
@@ -190,20 +190,20 @@ osg::ref_ptr<osg::Node> SDCarLight::init(const Shape &shape, osg::StateSet *stat
         halo->setReach(100.0);
         halo->setMatrix(osg::Matrix::scale(2.0 * size, 2.0 * size, 1.0));
         // With a real shape, the halo is only the dazzle around it
-        halo->addChild(quad(1.0, 1.0, osg::Vec4(look.color, glass ? 0.45f : 0.85f)));
+        halo->addChild(quad(1.0, 1.0, osg::Vec4(type == CAR_LIGHT_TYPE_RAIN ? osg::Vec3(1.0f, 0.30f, 0.25f) : look.color, glass ? 0.45f : 0.85f)));
         haloForce = ownForce(halo->getChild(0), *state);
         node->addChild(halo.get());
 
         if (type == CAR_LIGHT_TYPE_RAIN)
         {
-            // Water in the air, which the lamp makes red all around: added over the spray, so seen through it
+            // Water in the air, which the lamp makes red all around: over the spray, so seen through it.
+            // Not added to what is behind: on a green car, red and green gave orange
             osg::ref_ptr<osg::StateSet> mist = new osg::StateSet(*state, osg::CopyOp::SHALLOW_COPY);
 
-            mist->setAttributeAndModes(new osg::BlendFunc(GL_SRC_ALPHA, GL_ONE), osg::StateAttribute::ON);
             mist->setRenderBinDetails(12, "DepthSortedBin");
             reach(mist.get(), flash ? -0.55f : -0.70f);
 
-            osg::Geode *wide = quad(3.4, 3.4, osg::Vec4(look.color, 0.55f));
+            osg::Geode *wide = quad(3.4, 3.4, osg::Vec4(Red, 0.60f));
             mistForce = ownForce(wide, *mist);
             mistForce->set(0.0f);
             halo->addChild(wide);
@@ -339,7 +339,7 @@ void SDCarLight::update(const SDCar &car, double now)
     if (haloForce)
         haloForce->set(look.force * level);
     if (mistForce)
-        mistForce->set(0.80f * level * std::min(1.0f, 0.5f * c->priv.rainHere + 0.6f * c->priv.wetHere));
+        mistForce->set( std::min(1.0f, 0.5f * c->priv.rainHere + 0.6f * c->priv.wetHere));
     if (glassForce)
         glassForce->set(look.force * level);
 }

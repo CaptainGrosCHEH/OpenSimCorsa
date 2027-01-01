@@ -314,6 +314,7 @@ struct EngineSpec {
     Muff   muffler = Muff::None;                 // None = nothing at all changes, neither sound nor load
     bool   valves = false;                       // passage around the muffler, opened by revs and gas
     double cabinHz[2] = {95, 0}, cabinLevel[2] = {0.9, 0};   // OpenSimRacing: hum of the cabin
+    double cabinWall = 400;                      // OpenSimRacing: Hz, from where its walls stop the sound
     double valvesOpen = 4000, valvesThrottle = 0.6;      // rpm, 0..1
     double valvesFull = 0;                               // rpm where they are wide open, 0: at once
 
@@ -2460,11 +2461,10 @@ public:
 
     Studio() {
         for (int c = 0; c < 2; ++c) {
-            wall[c].lowpass(620, 0.6, RATE); exLp[c].lowpass(1500, 0.6, RATE);
-            hissWall[c] = wall[c]; hissEx[c] = exLp[c];
+            exLp[c].lowpass(1500, 0.6, RATE);
+            hissEx[c] = exLp[c];
         }
-        inLp.lowpass(1500, 0.6, RATE); meLp.lowpass(1400, 0.6, RATE);
-        hissIn = inLp;
+        walls(400);
         for (auto& o : shade) o.set(900, RATE);
         // half-band low-pass that takes the 96 kHz simulation down to 48 kHz
         double sum = 0;
@@ -2477,6 +2477,12 @@ public:
         for (double& h : fir) h /= sum;
     }
 
+    // OpenSimRacing: a wall follows the mass law, 6 dB per octave. The engine and its inlet are closer to the
+    // firewall than the tailpipe: twice as high. The hiss goes through the same walls, or it would not fit any more.
+    void walls(double hz) {
+        kEx = 1 - std::exp(-2 * PI * hz / RATE);
+        kIn = 1 - std::exp(-2 * PI * 2 * hz / RATE);
+    }
     void cabin(double hz1, double level1, double hz2, double level2) {
         for (Space* s : {&scene, &airPath, &hissPath}) s->cabin(hz1, level1, hz2, level2);
     }
@@ -2517,8 +2523,10 @@ public:
             if (m == 0)      { L = s[0] + 0.55 * s[2] + 0.8 * s[3]; R = s[1] + 0.55 * s[2] + 0.8 * s[3]; L += roadLevel * s[4]; R += roadLevel * s[4]; wet = 0.16; }
             else if (m == 1) { double x = 1.5 * s[2] + 2.6 * s[3] + roadLevel * s[4]; L = 0.45 * exLp[0].run(s[0]) + x; R = 0.45 * exLp[1].run(s[1]) + x; wet = 0.10; }
             else {
-                double x = 1.2 * inLp.run(s[2]) + 1.2 * meLp.run(s[3]) + 0.10 * s[2] + roadLevel * s[4];
-                L = wall[0].run(s[0]) * 0.85 + 0.05 * s[0] + x; R = wall[1].run(s[1]) * 0.85 + 0.05 * s[1] + x;
+                through[0] += kEx * (s[0] - through[0]); through[1] += kEx * (s[1] - through[1]);
+                through[2] += kIn * (s[2] + s[3] - through[2]);
+                const double x = 1.2 * through[2] + roadLevel * s[4];
+                L = through[0] + x; R = through[1] + x;
                 wet = 0.05;
             }
             scene.run(L, R, m, wet);
@@ -2544,9 +2552,10 @@ public:
             // Match the microphone and room without changing the recorder gain.
             for (int i = 6; i < 8; ++i) {
                 if (m == 1) s[i] = 0.45 * hissEx[i - 6].run(s[i]);
-                if (m == 2) s[i] = 0.85 * hissWall[i - 6].run(s[i]) + 0.05 * s[i];
+                if (m == 2) s[i] = hissThrough[i - 6] += kEx * (s[i] - hissThrough[i - 6]);
             }
-            const double inlet = m == 0 ? 0.55 * s[8] : m == 1 ? 1.5 * s[8] : 1.2 * hissIn.run(s[8]) + 0.1 * s[8];
+            if (m == 2) hissThrough[2] += kIn * (s[8] - hissThrough[2]);
+            const double inlet = m == 0 ? 0.55 * s[8] : m == 1 ? 1.5 * s[8] : 1.2 * hissThrough[2];
             double dl = s[6] + inlet, dr = s[7] + inlet;
             hissPath.run(dl, dr, m, wet);
             const double amount = gain * vol * fade * 1.15 * smooth01(e.hissBlend);
@@ -2560,8 +2569,8 @@ private:
     static constexpr int TAPS = 47;
     double fir[TAPS]{}, hist[9][TAPS]{};
     int pos = 0;
-    Biquad wall[2], exLp[2], inLp, meLp;
-    Biquad hissWall[2], hissEx[2], hissIn;
+    Biquad exLp[2], hissEx[2];
+    double kEx = 0, kIn = 0, through[3]{}, hissThrough[3]{};   // walls of the cabin: exhaust L/R, then engine and inlet
     OnePole shade[4];                            // exhaust heard from the front
     double turn = 0;
     double env = 0.0, gain = 0.3;
