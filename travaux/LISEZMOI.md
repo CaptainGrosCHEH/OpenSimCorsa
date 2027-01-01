@@ -7,6 +7,9 @@
 | Son de l'échappement | [`son-echappement.md`](son-echappement.md) | `src/modules/sound/snddefault/` |
 | Lumière de la piste et image | [`lumiere.md`](lumiere.md) | `src/modules/graphic/osggraph/` |
 
+**Ordre voulu par Sébastien : une seule discussion fait le son (étapes 1 à 3), puis enchaîne directement sur la lumière (étapes 1 à 3),
+sans attendre son accord entre les deux.** Lui envoyer un zip quand le son est fini, continuer, puis un second zip à la fin.
+
 Rien n'est commencé. Les deux touchent des dossiers différents : deux discussions peuvent les faire en même temps, chacune sur
 une branche à elle (`son` et `lumiere`, parties de `launcher`), fusionnée dans `launcher` quand c'est fini. Les seuls fichiers
 communs sont `src/launcher/settings.cpp`, `ci/LISEZMOI.txt` et `habillage/COCKPIT.md`. Une seule à la fois : rester sur `launcher`.

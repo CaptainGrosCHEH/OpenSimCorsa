@@ -3,7 +3,8 @@
 Demande de Sébastien : « comment augmenter la qualité graphique du jeu ? ». Le plus vieux dans l'image est l'éclairage du décor.
 Étapes 1 à 3 ensemble ou l'une après l'autre ; 4 et 5 ensuite.
 
-Il manque deux informations, à lui demander au début : sa **carte graphique** et ses images par seconde actuelles, en 2560x1440.
+Il manque deux informations, à lui demander dès le début du son : sa **carte graphique** et ses images par seconde actuelles, en
+2560x1440. Sans réponse, continuer quand même, avec des réglages prudents.
 
 ## Ce qui existe
 
