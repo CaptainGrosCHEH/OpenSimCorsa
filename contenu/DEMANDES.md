@@ -74,3 +74,14 @@ Restent, du plus gênant au moins gênant :
    `pole position side rolling`.
 6. **Course sans fin.** Avec `outils/course-ia.sh`, si tous les robots sont éliminés, la course en mode texte ne se termine jamais.
 7. **Ligne d'arrivée.** La vraie est 186 m avant la ligne de départ, et elle est peinte là. Le jeu compte à la ligne de départ. Peu urgent.
+
+## 2027-01-01, 16 h : Boxer RS, tout est branché, merci
+
+Vu en jeu sur la Boxer : rétroviseur central, vue tableau de bord à vos valeurs, gouttes sur `pare-brise`, essuie-glaces.
+
+1. **Zone essuyée** : `pare-brise.frag` suppose des pivots à 30 et 72 % de la largeur. Ceux de la Boxer sont à 21 et 54 %, balais de 530 et 575 mm comme les vrais
+   (wiperblades.co.uk, Porsche 911 2011 à 2024). Les gouttes ne disparaissent donc pas exactement là où passe le balai. Proposé : calculer pivots, rayon et angle
+   depuis la section `Wipers` et la taille de `pare-brise`.
+2. **Unités de `Dashboard`** : avec `unit="deg"`, `pitch` et `fov` sont convertis deux fois et l'image devient un télescope de 1 degré. À préciser dans
+   `habillage/COCKPIT.md` : « sans unité ». La Boxer est corrigée.
+3. Peintures métallisées : aucune pour la Boxer. À ma connaissance ses trois teintes sont unies sur la vraie voiture ; pas vérifié sur un nuancier.
