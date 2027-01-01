@@ -31,6 +31,11 @@ Règles :
 4. Petits commits en français, qui disent ce qui change pour le joueur.
 5. Quand le contenu est essayé, et que Sébastien est d'accord : `git merge origin/contenu` dans `launcher`.
 
+## Travaux en attente
+
+`travaux/LISEZMOI.md` : son de l'échappement et lumière, prêts à être pris par une nouvelle discussion « moteur ».
+Retirer un travail de ce dossier quand il est livré.
+
 ## Où est quoi
 
 - `contenu/` : contenu ajouté, copié tel quel dans le jeu. **Lire `contenu/README.md`.**
@@ -57,6 +62,7 @@ outils/preparer.sh                 # paquets, compilation, installation dans .tr
 outils/course-ia.sh laps=2         # course entre robots : la voiture ou le circuit tient-il la route ?
 outils/essai.sh car=sc-cavallo-360 # vraie course avec faux volant, puis captures (voir le script)
 outils/telemetrie.py               # vitesses, G, suspensions de cet essai
+outils/niveau-son.py               # niveaux du son de cet essai, par bande de fréquences
 outils/windows.sh                  # .travail/OpenSimRacing-Windows.zip, pour Sébastien
 ```
 
