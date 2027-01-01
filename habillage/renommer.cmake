@@ -32,3 +32,7 @@ STRING(REPLACE "val=\"Development team\"" "val=\"Based on Speed Dreams and TORCS
 FILE(WRITE ${DATA_DIR}/data/credits.xml "${_TEXT}")
 
 FILE(REMOVE ${DATA_DIR}/data/img/sd-logo.png ${DATA_DIR}/data/img/sd-logo-big.png ${DATA_DIR}/data/icons/icon.xpm)
+
+# Files of what was removed from the game: the former graphics engine and its pages
+FILE(REMOVE ${DATA_DIR}/data/menu/graphicsconfigmenu.xml ${DATA_DIR}/data/menu/ssggraphinfomenu.xml ${DATA_DIR}/data/menu/osggraphinfomenu.xml
+	${DATA_DIR}/data/img/ssggraph-demo.jpg ${DATA_DIR}/data/img/ssggraph-multiscreen.jpg ${DATA_DIR}/data/img/osggraph-demo.jpg ${DATA_DIR}/data/img/osggraph-demo2.jpg)

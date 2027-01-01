@@ -513,7 +513,6 @@ enum { RM_SCENARIO_STEADY, RM_SCENARIO_RAIN, RM_SCENARIO_CLEAR, RM_SCENARIO_SHOW
 #define RM_VAL_MOD_SIMU_V5      "simuv5"
 #define RM_VAL_MOD_SIMU_REPLAY	"simureplay"
 #define RM_VAL_MOD_TRACK		"track"
-#define RM_VAL_MOD_SSGRAPH		"ssggraph"
 #define RM_VAL_MOD_OSGGRAPH		"osggraph"
 
 /* Replay Settings */

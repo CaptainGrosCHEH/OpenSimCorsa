@@ -21,7 +21,6 @@
 
 #include <displayconfig.h>
 #include <monitorconfig.h>
-#include <graphicsconfig.h>
 #include <soundconfig.h>
 #include <simuconfig.h>
 #include <languageconfig.h>
@@ -60,12 +59,6 @@ onMonitorMenuActivate(void * /* dummy */)
 #endif
 
 static void
-onGraphMenuActivate(void * /* dummy */)
-{
-    new GraphicsConfig(MenuHandle);
-}
-
-static void
 onSoundMenuActivate(void * /* dummy */)
 {
     GfuiScreenActivate(SoundMenuInit(MenuHandle));
@@ -95,8 +88,7 @@ OptionsMenuInit(void *prevMenu)
 #else
     GfuiMenuCreateButtonControl(MenuHandle, param, "display", NULL, onDisplayMenuActivate);
 #endif
-    GfuiMenuCreateButtonControl(MenuHandle, param, "graphic", NULL, onGraphMenuActivate);
-
+    // No "graphic" button: these settings are those of the launcher.
     GfuiMenuCreateButtonControl(MenuHandle, param, "sound", NULL, onSoundMenuActivate);
     GfuiMenuCreateButtonControl(MenuHandle, param, "simulation", NULL, onSimuMenuActivate);
     GfuiMenuCreateButtonControl(MenuHandle, param, "language", NULL, onLangMenuActivate);

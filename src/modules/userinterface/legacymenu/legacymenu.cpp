@@ -652,7 +652,11 @@ bool LegacyMenu::initializeGraphics()
 
     // Load the graphics module
 	const char* pszModName =
-		GfParmGetStr(_piRaceEngine->inData()->_reParam, "Modules", "graphic", "ssggraph");
+		GfParmGetStr(_piRaceEngine->inData()->_reParam, RM_SECT_MODULES, RM_ATTR_MOD_GRAPHIC, RM_VAL_MOD_OSGGRAPH);
+
+    // Former settings may still name the engine that was removed.
+    if (!strcmp(pszModName, "ssggraph"))
+        pszModName = RM_VAL_MOD_OSGGRAPH;
     GfModule* pmodGrEngine = GfModule::load("modules/graphic", pszModName);
 
     // Check that it implements IGraphicsEngine.
@@ -801,10 +805,7 @@ void LegacyMenu::shutdownGraphics(bool bUnloadModule)
 	{
         // Unload the graphics module.
         GfModule* pmodGrEngine = dynamic_cast<GfModule*> (_piGraphicsEngine);
-#ifndef UNLOAD_SSGGRAPH
-        if (pmodGrEngine->getSharedLibName().find("ssggraph") == std::string::npos)
-#endif
-            GfModule::unload(pmodGrEngine);
+        GfModule::unload(pmodGrEngine);
 
         // And remember it was.
         _piGraphicsEngine = 0;

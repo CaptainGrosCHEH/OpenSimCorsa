@@ -238,13 +238,6 @@ The Speed Dreams Team.
             (traces with higher level are not logged ;
              0=Fatal, 1=Error, 2=Warning, 3=Info, 4=Trace, 5=Debug, ...) (def: 5)
 
-        - OPTION_UNLOAD_SSGGRAPH:BOOL :
-            The 'ssggraph' graphics engine module will never be unloaded if OFF (def: ON)
-            Usefull under some Linux configurations where this unloading badly crashes XOrg
-            (see http://sourceforge.net/p/speed-dreams/tickets/209),
-            or simply makes SD crash because PLib is shipped as a set of shared libraries
-            (see http://sourceforge.net/p/speed-dreams/tickets/459).
-
         - OPTION_FORCE_DEBUG:BOOL :
             Enable debug symbols even in Release builds (def: OFF)
             (see http://sourceforge.net/p/speed-dreams/tickets/356).
@@ -319,18 +312,7 @@ The Speed Dreams Team.
 
     $ speed-dreams-2 --help
 
-  Note: Running the next-generation graphics module "osggraph" :
-        There's currently no GUI for selecting the graphics engine ;
-        you have to manually change the "graphic" attribute of the "Modules" section
-        in <user settings>/config/raceengine.xml, and give it the "osggraph" value,
-        where <user settings> is what you set in SD_LOCALDIR,
-        by default it is ~/.speed-dreams-2.
-
 5 - Known run-time issues :
-
-  * Under some Linux configurations, the game crashes after restarting a race,
-    or when exiting; we have a build-time workaround for this :
-    see above, in II-2-c-2, the OPTION_UNLOAD_SSGGRAPH CMake option.
 
   * If you get all white rectangles or ugly fonts in the menus,
     it's likely that some game data was not properly installed;
