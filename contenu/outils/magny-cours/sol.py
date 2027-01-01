@@ -13,7 +13,7 @@ def saisons(c,f):
     # seules les parties vertes ou seches changent
     from PIL import Image as I
     p=np.clip((c[...,1]-c[...,2]-14)/18,0,1)[...,None];L=c.mean(-1,keepdims=True)
-    for s,t,k in (('hiver',(1.04,1.03,.80),.62),('automne',(1.05,1.10,.68),.5),('printemps',(.92,1.22,.58),.7)):
+    for s,t,k in (('hiver',(1.07,1.02,.74),.88),('automne',(1.05,1.10,.68),.5),('printemps',(.92,1.22,.58),.7)):
         q=c*(1-p*k)+L*np.array(t)*p*k;a=np.clip(q/B*255,0,255).astype(np.uint8);im=I.fromarray(a);im.resize((im.width//2,im.height//2),I.BOX).save(f'{O}/{f[:-4]}-{s}.png',optimize=True)
 def herbe(x,y):
     a=1/(1+np.exp(-(bruit(x,y,1.6,2)*1.5+bruit(x,y,.9,1)*.9-.55)))[...,None]      # taches seches

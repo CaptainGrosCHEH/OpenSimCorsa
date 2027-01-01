@@ -18075,8 +18075,8 @@
     <section name="1">
       <attstr name="role" val="st_red" />
       <attnum name="index" val="50" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-rouge.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18094,8 +18094,8 @@
     <section name="2">
       <attstr name="role" val="st_red" />
       <attnum name="index" val="40" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-rouge.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18113,8 +18113,8 @@
     <section name="3">
       <attstr name="role" val="st_red" />
       <attnum name="index" val="30" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-rouge.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18132,8 +18132,8 @@
     <section name="4">
       <attstr name="role" val="st_red" />
       <attnum name="index" val="20" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-rouge.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18151,8 +18151,8 @@
     <section name="5">
       <attstr name="role" val="st_red" />
       <attnum name="index" val="10" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-rouge.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18168,10 +18168,105 @@
       </section>
     </section>
     <section name="6">
+      <attstr name="role" val="st_yellow" />
+      <attnum name="index" val="0" />
+      <attstr name="texture on" val="nm-feu-jaune.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="601.089" />
+        <attnum name="z" unit="m" val="15.392" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="600.529" />
+        <attnum name="z" unit="m" val="14.832" />
+      </section>
+    </section>
+    <section name="7">
+      <attstr name="role" val="st_green" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-feu-vert.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="600.269" />
+        <attnum name="z" unit="m" val="15.392" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="599.709" />
+        <attnum name="z" unit="m" val="14.832" />
+      </section>
+    </section>
+    <section name="8">
+      <attstr name="role" val="st_green" />
+      <attnum name="index" val="0" />
+      <attstr name="texture on" val="nm-feu-vert.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="599.449" />
+        <attnum name="z" unit="m" val="15.392" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="598.889" />
+        <attnum name="z" unit="m" val="14.832" />
+      </section>
+    </section>
+    <section name="9">
+      <attstr name="role" val="st_green" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-feu-vert.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="598.629" />
+        <attnum name="z" unit="m" val="15.392" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="598.069" />
+        <attnum name="z" unit="m" val="14.832" />
+      </section>
+    </section>
+    <section name="10">
+      <attstr name="role" val="st_yellow" />
+      <attnum name="index" val="0" />
+      <attstr name="texture on" val="nm-feu-jaune.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="597.809" />
+        <attnum name="z" unit="m" val="15.392" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="394.064" />
+        <attnum name="y" unit="m" val="597.249" />
+        <attnum name="z" unit="m" val="14.832" />
+      </section>
+    </section>
+    <section name="11">
       <attstr name="role" val="pit_blue" />
       <attnum name="index" val="0" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-bleu.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18186,11 +18281,11 @@
         <attnum name="z" unit="m" val="11.123" />
       </section>
     </section>
-    <section name="7">
+    <section name="12">
       <attstr name="role" val="pit_red" />
       <attnum name="index" val="0" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-rouge.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18205,11 +18300,11 @@
         <attnum name="z" unit="m" val="12.003" />
       </section>
     </section>
-    <section name="8">
+    <section name="13">
       <attstr name="role" val="pit_green" />
       <attnum name="index" val="0" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-feu-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-feu-eteint.png" />
+      <attstr name="texture on" val="nm-feu-vert.png" />
+      <attstr name="texture off" val="nm-feu-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
@@ -18224,2094 +18319,2094 @@
         <attnum name="z" unit="m" val="11.563" />
       </section>
     </section>
-    <section name="9">
-      <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="1" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
-      <attnum name="red" val="1" />
-      <attnum name="green" val="1" />
-      <attnum name="blue" val="1" />
-      <section name="topleft">
-        <attnum name="x" unit="m" val="593.125" />
-        <attnum name="y" unit="m" val="632.033" />
-        <attnum name="z" unit="m" val="11.073" />
-      </section>
-      <section name="bottomright">
-        <attnum name="x" unit="m" val="593.749" />
-        <attnum name="y" unit="m" val="631.008" />
-        <attnum name="z" unit="m" val="10.193" />
-      </section>
-    </section>
-    <section name="10">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="1" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
-      <attnum name="red" val="1" />
-      <attnum name="green" val="1" />
-      <attnum name="blue" val="1" />
-      <section name="topleft">
-        <attnum name="x" unit="m" val="593.125" />
-        <attnum name="y" unit="m" val="632.033" />
-        <attnum name="z" unit="m" val="11.073" />
-      </section>
-      <section name="bottomright">
-        <attnum name="x" unit="m" val="593.749" />
-        <attnum name="y" unit="m" val="631.008" />
-        <attnum name="z" unit="m" val="10.193" />
-      </section>
-    </section>
-    <section name="11">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="1" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
-      <attnum name="red" val="1" />
-      <attnum name="green" val="1" />
-      <attnum name="blue" val="1" />
-      <section name="topleft">
-        <attnum name="x" unit="m" val="593.125" />
-        <attnum name="y" unit="m" val="632.033" />
-        <attnum name="z" unit="m" val="11.073" />
-      </section>
-      <section name="bottomright">
-        <attnum name="x" unit="m" val="593.749" />
-        <attnum name="y" unit="m" val="631.008" />
-        <attnum name="z" unit="m" val="10.193" />
-      </section>
-    </section>
-    <section name="12">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="1" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
-      <attnum name="red" val="1" />
-      <attnum name="green" val="1" />
-      <attnum name="blue" val="1" />
-      <section name="topleft">
-        <attnum name="x" unit="m" val="593.125" />
-        <attnum name="y" unit="m" val="632.033" />
-        <attnum name="z" unit="m" val="11.073" />
-      </section>
-      <section name="bottomright">
-        <attnum name="x" unit="m" val="593.749" />
-        <attnum name="y" unit="m" val="631.008" />
-        <attnum name="z" unit="m" val="10.193" />
-      </section>
-    </section>
-    <section name="13">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="1" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
-      <attnum name="red" val="1" />
-      <attnum name="green" val="1" />
-      <attnum name="blue" val="1" />
-      <section name="topleft">
-        <attnum name="x" unit="m" val="593.125" />
-        <attnum name="y" unit="m" val="632.033" />
-        <attnum name="z" unit="m" val="11.073" />
-      </section>
-      <section name="bottomright">
-        <attnum name="x" unit="m" val="593.749" />
-        <attnum name="y" unit="m" val="631.008" />
-        <attnum name="z" unit="m" val="10.193" />
-      </section>
-    </section>
     <section name="14">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="2" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.188" />
-        <attnum name="y" unit="m" val="744.789" />
-        <attnum name="z" unit="m" val="6.615" />
+        <attnum name="x" unit="m" val="593.005" />
+        <attnum name="y" unit="m" val="632.229" />
+        <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="724.074" />
-        <attnum name="y" unit="m" val="743.980" />
-        <attnum name="z" unit="m" val="5.735" />
+        <attnum name="x" unit="m" val="593.431" />
+        <attnum name="y" unit="m" val="631.529" />
+        <attnum name="z" unit="m" val="10.843" />
       </section>
     </section>
     <section name="15">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="2" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.188" />
-        <attnum name="y" unit="m" val="744.789" />
-        <attnum name="z" unit="m" val="6.615" />
+        <attnum name="x" unit="m" val="593.442" />
+        <attnum name="y" unit="m" val="631.512" />
+        <attnum name="z" unit="m" val="11.423" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="724.074" />
-        <attnum name="y" unit="m" val="743.980" />
-        <attnum name="z" unit="m" val="5.735" />
+        <attnum name="x" unit="m" val="593.868" />
+        <attnum name="y" unit="m" val="630.812" />
+        <attnum name="z" unit="m" val="10.843" />
       </section>
     </section>
     <section name="16">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="2" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.188" />
-        <attnum name="y" unit="m" val="744.789" />
-        <attnum name="z" unit="m" val="6.615" />
+        <attnum name="x" unit="m" val="593.005" />
+        <attnum name="y" unit="m" val="632.229" />
+        <attnum name="z" unit="m" val="10.823" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="724.074" />
-        <attnum name="y" unit="m" val="743.980" />
-        <attnum name="z" unit="m" val="5.735" />
+        <attnum name="x" unit="m" val="593.286" />
+        <attnum name="y" unit="m" val="631.768" />
+        <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
     <section name="17">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="2" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.188" />
-        <attnum name="y" unit="m" val="744.789" />
-        <attnum name="z" unit="m" val="6.615" />
+        <attnum name="x" unit="m" val="593.296" />
+        <attnum name="y" unit="m" val="631.751" />
+        <attnum name="z" unit="m" val="10.823" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="724.074" />
-        <attnum name="y" unit="m" val="743.980" />
-        <attnum name="z" unit="m" val="5.735" />
+        <attnum name="x" unit="m" val="593.577" />
+        <attnum name="y" unit="m" val="631.290" />
+        <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
     <section name="18">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="2" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="1" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="723.188" />
-        <attnum name="y" unit="m" val="744.789" />
-        <attnum name="z" unit="m" val="6.615" />
+        <attnum name="x" unit="m" val="593.588" />
+        <attnum name="y" unit="m" val="631.273" />
+        <attnum name="z" unit="m" val="10.823" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="724.074" />
-        <attnum name="y" unit="m" val="743.980" />
-        <attnum name="z" unit="m" val="5.735" />
+        <attnum name="x" unit="m" val="593.868" />
+        <attnum name="y" unit="m" val="630.812" />
+        <attnum name="z" unit="m" val="10.243" />
       </section>
     </section>
     <section name="19">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="3" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="2" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.531" />
-        <attnum name="y" unit="m" val="814.478" />
-        <attnum name="z" unit="m" val="4.223" />
+        <attnum name="x" unit="m" val="723.018" />
+        <attnum name="y" unit="m" val="744.944" />
+        <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.204" />
-        <attnum name="y" unit="m" val="813.323" />
-        <attnum name="z" unit="m" val="3.343" />
+        <attnum name="x" unit="m" val="723.624" />
+        <attnum name="y" unit="m" val="744.391" />
+        <attnum name="z" unit="m" val="6.385" />
       </section>
     </section>
     <section name="20">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="3" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="2" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.531" />
-        <attnum name="y" unit="m" val="814.478" />
-        <attnum name="z" unit="m" val="4.223" />
+        <attnum name="x" unit="m" val="723.638" />
+        <attnum name="y" unit="m" val="744.378" />
+        <attnum name="z" unit="m" val="6.965" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.204" />
-        <attnum name="y" unit="m" val="813.323" />
-        <attnum name="z" unit="m" val="3.343" />
+        <attnum name="x" unit="m" val="724.244" />
+        <attnum name="y" unit="m" val="743.825" />
+        <attnum name="z" unit="m" val="6.385" />
       </section>
     </section>
     <section name="21">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="3" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="2" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.531" />
-        <attnum name="y" unit="m" val="814.478" />
-        <attnum name="z" unit="m" val="4.223" />
+        <attnum name="x" unit="m" val="723.018" />
+        <attnum name="y" unit="m" val="744.944" />
+        <attnum name="z" unit="m" val="6.365" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.204" />
-        <attnum name="y" unit="m" val="813.323" />
-        <attnum name="z" unit="m" val="3.343" />
+        <attnum name="x" unit="m" val="723.417" />
+        <attnum name="y" unit="m" val="744.580" />
+        <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
     <section name="22">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="3" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="2" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.531" />
-        <attnum name="y" unit="m" val="814.478" />
-        <attnum name="z" unit="m" val="4.223" />
+        <attnum name="x" unit="m" val="723.432" />
+        <attnum name="y" unit="m" val="744.566" />
+        <attnum name="z" unit="m" val="6.365" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.204" />
-        <attnum name="y" unit="m" val="813.323" />
-        <attnum name="z" unit="m" val="3.343" />
+        <attnum name="x" unit="m" val="723.830" />
+        <attnum name="y" unit="m" val="744.202" />
+        <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
     <section name="23">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="3" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="2" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="831.531" />
-        <attnum name="y" unit="m" val="814.478" />
-        <attnum name="z" unit="m" val="4.223" />
+        <attnum name="x" unit="m" val="723.845" />
+        <attnum name="y" unit="m" val="744.189" />
+        <attnum name="z" unit="m" val="6.365" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="831.204" />
-        <attnum name="y" unit="m" val="813.323" />
-        <attnum name="z" unit="m" val="3.343" />
+        <attnum name="x" unit="m" val="724.244" />
+        <attnum name="y" unit="m" val="743.825" />
+        <attnum name="z" unit="m" val="5.785" />
       </section>
     </section>
     <section name="24">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="4" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="3" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.916" />
-        <attnum name="y" unit="m" val="729.589" />
-        <attnum name="z" unit="m" val="8.262" />
+        <attnum name="x" unit="m" val="831.594" />
+        <attnum name="y" unit="m" val="814.699" />
+        <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="931.876" />
-        <attnum name="y" unit="m" val="728.989" />
-        <attnum name="z" unit="m" val="7.382" />
+        <attnum name="x" unit="m" val="831.370" />
+        <attnum name="y" unit="m" val="813.910" />
+        <attnum name="z" unit="m" val="3.993" />
       </section>
     </section>
     <section name="25">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="4" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="3" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.916" />
-        <attnum name="y" unit="m" val="729.589" />
-        <attnum name="z" unit="m" val="8.262" />
+        <attnum name="x" unit="m" val="831.365" />
+        <attnum name="y" unit="m" val="813.891" />
+        <attnum name="z" unit="m" val="4.573" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="931.876" />
-        <attnum name="y" unit="m" val="728.989" />
-        <attnum name="z" unit="m" val="7.382" />
+        <attnum name="x" unit="m" val="831.142" />
+        <attnum name="y" unit="m" val="813.102" />
+        <attnum name="z" unit="m" val="3.993" />
       </section>
     </section>
     <section name="26">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="4" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="3" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.916" />
-        <attnum name="y" unit="m" val="729.589" />
-        <attnum name="z" unit="m" val="8.262" />
+        <attnum name="x" unit="m" val="831.594" />
+        <attnum name="y" unit="m" val="814.699" />
+        <attnum name="z" unit="m" val="3.973" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="931.876" />
-        <attnum name="y" unit="m" val="728.989" />
-        <attnum name="z" unit="m" val="7.382" />
+        <attnum name="x" unit="m" val="831.447" />
+        <attnum name="y" unit="m" val="814.179" />
+        <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
     <section name="27">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="4" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="3" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.916" />
-        <attnum name="y" unit="m" val="729.589" />
-        <attnum name="z" unit="m" val="8.262" />
+        <attnum name="x" unit="m" val="831.441" />
+        <attnum name="y" unit="m" val="814.160" />
+        <attnum name="z" unit="m" val="3.973" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="931.876" />
-        <attnum name="y" unit="m" val="728.989" />
-        <attnum name="z" unit="m" val="7.382" />
+        <attnum name="x" unit="m" val="831.294" />
+        <attnum name="y" unit="m" val="813.641" />
+        <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
     <section name="28">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="4" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="3" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="932.916" />
-        <attnum name="y" unit="m" val="729.589" />
-        <attnum name="z" unit="m" val="8.262" />
+        <attnum name="x" unit="m" val="831.289" />
+        <attnum name="y" unit="m" val="813.621" />
+        <attnum name="z" unit="m" val="3.973" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="931.876" />
-        <attnum name="y" unit="m" val="728.989" />
-        <attnum name="z" unit="m" val="7.382" />
+        <attnum name="x" unit="m" val="831.142" />
+        <attnum name="y" unit="m" val="813.102" />
+        <attnum name="z" unit="m" val="3.393" />
       </section>
     </section>
     <section name="29">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="5" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="4" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="882.552" />
-        <attnum name="y" unit="m" val="566.391" />
-        <attnum name="z" unit="m" val="11.891" />
+        <attnum name="x" unit="m" val="933.115" />
+        <attnum name="y" unit="m" val="729.704" />
+        <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.361" />
-        <attnum name="y" unit="m" val="566.542" />
-        <attnum name="z" unit="m" val="11.011" />
+        <attnum name="x" unit="m" val="932.405" />
+        <attnum name="y" unit="m" val="729.294" />
+        <attnum name="z" unit="m" val="8.032" />
       </section>
     </section>
     <section name="30">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="5" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="4" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="882.552" />
-        <attnum name="y" unit="m" val="566.391" />
-        <attnum name="z" unit="m" val="11.891" />
+        <attnum name="x" unit="m" val="932.387" />
+        <attnum name="y" unit="m" val="729.284" />
+        <attnum name="z" unit="m" val="8.612" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.361" />
-        <attnum name="y" unit="m" val="566.542" />
-        <attnum name="z" unit="m" val="11.011" />
+        <attnum name="x" unit="m" val="931.677" />
+        <attnum name="y" unit="m" val="728.874" />
+        <attnum name="z" unit="m" val="8.032" />
       </section>
     </section>
     <section name="31">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="5" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="4" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="882.552" />
-        <attnum name="y" unit="m" val="566.391" />
-        <attnum name="z" unit="m" val="11.891" />
+        <attnum name="x" unit="m" val="933.115" />
+        <attnum name="y" unit="m" val="729.704" />
+        <attnum name="z" unit="m" val="8.012" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.361" />
-        <attnum name="y" unit="m" val="566.542" />
-        <attnum name="z" unit="m" val="11.011" />
+        <attnum name="x" unit="m" val="932.647" />
+        <attnum name="y" unit="m" val="729.434" />
+        <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
     <section name="32">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="5" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="4" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="882.552" />
-        <attnum name="y" unit="m" val="566.391" />
-        <attnum name="z" unit="m" val="11.891" />
+        <attnum name="x" unit="m" val="932.630" />
+        <attnum name="y" unit="m" val="729.424" />
+        <attnum name="z" unit="m" val="8.012" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.361" />
-        <attnum name="y" unit="m" val="566.542" />
-        <attnum name="z" unit="m" val="11.011" />
+        <attnum name="x" unit="m" val="932.162" />
+        <attnum name="y" unit="m" val="729.154" />
+        <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
     <section name="33">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="5" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="4" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="882.552" />
-        <attnum name="y" unit="m" val="566.391" />
-        <attnum name="z" unit="m" val="11.891" />
+        <attnum name="x" unit="m" val="932.145" />
+        <attnum name="y" unit="m" val="729.144" />
+        <attnum name="z" unit="m" val="8.012" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="881.361" />
-        <attnum name="y" unit="m" val="566.542" />
-        <attnum name="z" unit="m" val="11.011" />
+        <attnum name="x" unit="m" val="931.677" />
+        <attnum name="y" unit="m" val="728.874" />
+        <attnum name="z" unit="m" val="7.432" />
       </section>
     </section>
     <section name="34">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="6" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="5" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.521" />
-        <attnum name="y" unit="m" val="320.443" />
-        <attnum name="z" unit="m" val="18.993" />
+        <attnum name="x" unit="m" val="882.780" />
+        <attnum name="y" unit="m" val="566.362" />
+        <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="666.821" />
-        <attnum name="y" unit="m" val="321.418" />
-        <attnum name="z" unit="m" val="18.113" />
+        <attnum name="x" unit="m" val="881.966" />
+        <attnum name="y" unit="m" val="566.465" />
+        <attnum name="z" unit="m" val="11.661" />
       </section>
     </section>
     <section name="35">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="6" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="5" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.521" />
-        <attnum name="y" unit="m" val="320.443" />
-        <attnum name="z" unit="m" val="18.993" />
+        <attnum name="x" unit="m" val="881.947" />
+        <attnum name="y" unit="m" val="566.468" />
+        <attnum name="z" unit="m" val="12.241" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="666.821" />
-        <attnum name="y" unit="m" val="321.418" />
-        <attnum name="z" unit="m" val="18.113" />
+        <attnum name="x" unit="m" val="881.133" />
+        <attnum name="y" unit="m" val="566.571" />
+        <attnum name="z" unit="m" val="11.661" />
       </section>
     </section>
     <section name="36">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="6" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="5" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.521" />
-        <attnum name="y" unit="m" val="320.443" />
-        <attnum name="z" unit="m" val="18.993" />
+        <attnum name="x" unit="m" val="882.780" />
+        <attnum name="y" unit="m" val="566.362" />
+        <attnum name="z" unit="m" val="11.641" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="666.821" />
-        <attnum name="y" unit="m" val="321.418" />
-        <attnum name="z" unit="m" val="18.113" />
+        <attnum name="x" unit="m" val="882.244" />
+        <attnum name="y" unit="m" val="566.430" />
+        <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
     <section name="37">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="6" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="5" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.521" />
-        <attnum name="y" unit="m" val="320.443" />
-        <attnum name="z" unit="m" val="18.993" />
+        <attnum name="x" unit="m" val="882.224" />
+        <attnum name="y" unit="m" val="566.432" />
+        <attnum name="z" unit="m" val="11.641" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="666.821" />
-        <attnum name="y" unit="m" val="321.418" />
-        <attnum name="z" unit="m" val="18.113" />
+        <attnum name="x" unit="m" val="881.689" />
+        <attnum name="y" unit="m" val="566.501" />
+        <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
     <section name="38">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="6" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="5" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="667.521" />
-        <attnum name="y" unit="m" val="320.443" />
-        <attnum name="z" unit="m" val="18.993" />
+        <attnum name="x" unit="m" val="881.669" />
+        <attnum name="y" unit="m" val="566.503" />
+        <attnum name="z" unit="m" val="11.641" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="666.821" />
-        <attnum name="y" unit="m" val="321.418" />
-        <attnum name="z" unit="m" val="18.113" />
+        <attnum name="x" unit="m" val="881.133" />
+        <attnum name="y" unit="m" val="566.571" />
+        <attnum name="z" unit="m" val="11.061" />
       </section>
     </section>
     <section name="39">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="7" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="6" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.611" />
-        <attnum name="y" unit="m" val="179.812" />
-        <attnum name="z" unit="m" val="23.521" />
+        <attnum name="x" unit="m" val="667.656" />
+        <attnum name="y" unit="m" val="320.256" />
+        <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="566.648" />
-        <attnum name="y" unit="m" val="180.527" />
-        <attnum name="z" unit="m" val="22.641" />
+        <attnum name="x" unit="m" val="667.177" />
+        <attnum name="y" unit="m" val="320.922" />
+        <attnum name="z" unit="m" val="18.763" />
       </section>
     </section>
     <section name="40">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="7" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="6" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.611" />
-        <attnum name="y" unit="m" val="179.812" />
-        <attnum name="z" unit="m" val="23.521" />
+        <attnum name="x" unit="m" val="667.165" />
+        <attnum name="y" unit="m" val="320.939" />
+        <attnum name="z" unit="m" val="19.343" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="566.648" />
-        <attnum name="y" unit="m" val="180.527" />
-        <attnum name="z" unit="m" val="22.641" />
+        <attnum name="x" unit="m" val="666.687" />
+        <attnum name="y" unit="m" val="321.604" />
+        <attnum name="z" unit="m" val="18.763" />
       </section>
     </section>
     <section name="41">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="7" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="6" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.611" />
-        <attnum name="y" unit="m" val="179.812" />
-        <attnum name="z" unit="m" val="23.521" />
+        <attnum name="x" unit="m" val="667.656" />
+        <attnum name="y" unit="m" val="320.256" />
+        <attnum name="z" unit="m" val="18.743" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="566.648" />
-        <attnum name="y" unit="m" val="180.527" />
-        <attnum name="z" unit="m" val="22.641" />
+        <attnum name="x" unit="m" val="667.341" />
+        <attnum name="y" unit="m" val="320.695" />
+        <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
     <section name="42">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="7" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="6" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.611" />
-        <attnum name="y" unit="m" val="179.812" />
-        <attnum name="z" unit="m" val="23.521" />
+        <attnum name="x" unit="m" val="667.329" />
+        <attnum name="y" unit="m" val="320.711" />
+        <attnum name="z" unit="m" val="18.743" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="566.648" />
-        <attnum name="y" unit="m" val="180.527" />
-        <attnum name="z" unit="m" val="22.641" />
+        <attnum name="x" unit="m" val="667.014" />
+        <attnum name="y" unit="m" val="321.150" />
+        <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
     <section name="43">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="7" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="6" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="567.611" />
-        <attnum name="y" unit="m" val="179.812" />
-        <attnum name="z" unit="m" val="23.521" />
+        <attnum name="x" unit="m" val="667.002" />
+        <attnum name="y" unit="m" val="321.166" />
+        <attnum name="z" unit="m" val="18.743" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="566.648" />
-        <attnum name="y" unit="m" val="180.527" />
-        <attnum name="z" unit="m" val="22.641" />
+        <attnum name="x" unit="m" val="666.687" />
+        <attnum name="y" unit="m" val="321.604" />
+        <attnum name="z" unit="m" val="18.163" />
       </section>
     </section>
     <section name="44">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="8" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="7" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.737" />
-        <attnum name="y" unit="m" val="38.637" />
-        <attnum name="z" unit="m" val="30.001" />
+        <attnum name="x" unit="m" val="567.796" />
+        <attnum name="y" unit="m" val="179.675" />
+        <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="372.779" />
-        <attnum name="y" unit="m" val="39.361" />
-        <attnum name="z" unit="m" val="29.121" />
+        <attnum name="x" unit="m" val="567.138" />
+        <attnum name="y" unit="m" val="180.163" />
+        <attnum name="z" unit="m" val="23.291" />
       </section>
     </section>
     <section name="45">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="8" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="7" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.737" />
-        <attnum name="y" unit="m" val="38.637" />
-        <attnum name="z" unit="m" val="30.001" />
+        <attnum name="x" unit="m" val="567.121" />
+        <attnum name="y" unit="m" val="180.175" />
+        <attnum name="z" unit="m" val="23.871" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="372.779" />
-        <attnum name="y" unit="m" val="39.361" />
-        <attnum name="z" unit="m" val="29.121" />
+        <attnum name="x" unit="m" val="566.463" />
+        <attnum name="y" unit="m" val="180.664" />
+        <attnum name="z" unit="m" val="23.291" />
       </section>
     </section>
     <section name="46">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="8" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="7" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.737" />
-        <attnum name="y" unit="m" val="38.637" />
-        <attnum name="z" unit="m" val="30.001" />
+        <attnum name="x" unit="m" val="567.796" />
+        <attnum name="y" unit="m" val="179.675" />
+        <attnum name="z" unit="m" val="23.271" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="372.779" />
-        <attnum name="y" unit="m" val="39.361" />
-        <attnum name="z" unit="m" val="29.121" />
+        <attnum name="x" unit="m" val="567.362" />
+        <attnum name="y" unit="m" val="179.996" />
+        <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
     <section name="47">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="8" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="7" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.737" />
-        <attnum name="y" unit="m" val="38.637" />
-        <attnum name="z" unit="m" val="30.001" />
+        <attnum name="x" unit="m" val="567.346" />
+        <attnum name="y" unit="m" val="180.008" />
+        <attnum name="z" unit="m" val="23.271" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="372.779" />
-        <attnum name="y" unit="m" val="39.361" />
-        <attnum name="z" unit="m" val="29.121" />
+        <attnum name="x" unit="m" val="566.913" />
+        <attnum name="y" unit="m" val="180.330" />
+        <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
     <section name="48">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="8" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="7" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="373.737" />
-        <attnum name="y" unit="m" val="38.637" />
-        <attnum name="z" unit="m" val="30.001" />
+        <attnum name="x" unit="m" val="566.897" />
+        <attnum name="y" unit="m" val="180.342" />
+        <attnum name="z" unit="m" val="23.271" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="372.779" />
-        <attnum name="y" unit="m" val="39.361" />
-        <attnum name="z" unit="m" val="29.121" />
+        <attnum name="x" unit="m" val="566.463" />
+        <attnum name="y" unit="m" val="180.664" />
+        <attnum name="z" unit="m" val="22.691" />
       </section>
     </section>
     <section name="49">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="9" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="8" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="332.474" />
-        <attnum name="y" unit="m" val="121.442" />
-        <attnum name="z" unit="m" val="28.639" />
+        <attnum name="x" unit="m" val="373.921" />
+        <attnum name="y" unit="m" val="38.499" />
+        <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.666" />
-        <attnum name="y" unit="m" val="121.303" />
-        <attnum name="z" unit="m" val="27.759" />
+        <attnum name="x" unit="m" val="373.266" />
+        <attnum name="y" unit="m" val="38.993" />
+        <attnum name="z" unit="m" val="29.771" />
       </section>
     </section>
     <section name="50">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="9" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="8" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="332.474" />
-        <attnum name="y" unit="m" val="121.442" />
-        <attnum name="z" unit="m" val="28.639" />
+        <attnum name="x" unit="m" val="373.250" />
+        <attnum name="y" unit="m" val="39.005" />
+        <attnum name="z" unit="m" val="30.351" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.666" />
-        <attnum name="y" unit="m" val="121.303" />
-        <attnum name="z" unit="m" val="27.759" />
+        <attnum name="x" unit="m" val="372.596" />
+        <attnum name="y" unit="m" val="39.499" />
+        <attnum name="z" unit="m" val="29.771" />
       </section>
     </section>
     <section name="51">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="9" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="8" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="332.474" />
-        <attnum name="y" unit="m" val="121.442" />
-        <attnum name="z" unit="m" val="28.639" />
+        <attnum name="x" unit="m" val="373.921" />
+        <attnum name="y" unit="m" val="38.499" />
+        <attnum name="z" unit="m" val="29.751" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.666" />
-        <attnum name="y" unit="m" val="121.303" />
-        <attnum name="z" unit="m" val="27.759" />
+        <attnum name="x" unit="m" val="373.490" />
+        <attnum name="y" unit="m" val="38.824" />
+        <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
     <section name="52">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="9" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="8" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="332.474" />
-        <attnum name="y" unit="m" val="121.442" />
-        <attnum name="z" unit="m" val="28.639" />
+        <attnum name="x" unit="m" val="373.474" />
+        <attnum name="y" unit="m" val="38.836" />
+        <attnum name="z" unit="m" val="29.751" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.666" />
-        <attnum name="y" unit="m" val="121.303" />
-        <attnum name="z" unit="m" val="27.759" />
+        <attnum name="x" unit="m" val="373.043" />
+        <attnum name="y" unit="m" val="39.162" />
+        <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
     <section name="53">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="9" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="8" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="332.474" />
-        <attnum name="y" unit="m" val="121.442" />
-        <attnum name="z" unit="m" val="28.639" />
+        <attnum name="x" unit="m" val="373.027" />
+        <attnum name="y" unit="m" val="39.174" />
+        <attnum name="z" unit="m" val="29.751" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="333.666" />
-        <attnum name="y" unit="m" val="121.303" />
-        <attnum name="z" unit="m" val="27.759" />
+        <attnum name="x" unit="m" val="372.596" />
+        <attnum name="y" unit="m" val="39.499" />
+        <attnum name="z" unit="m" val="29.171" />
       </section>
     </section>
     <section name="54">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="10" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="9" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.126" />
-        <attnum name="y" unit="m" val="292.102" />
-        <attnum name="z" unit="m" val="22.637" />
+        <attnum name="x" unit="m" val="332.246" />
+        <attnum name="y" unit="m" val="121.468" />
+        <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="491.211" />
-        <attnum name="y" unit="m" val="291.591" />
-        <attnum name="z" unit="m" val="21.757" />
+        <attnum name="x" unit="m" val="333.060" />
+        <attnum name="y" unit="m" val="121.373" />
+        <attnum name="z" unit="m" val="28.409" />
       </section>
     </section>
     <section name="55">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="10" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="9" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.126" />
-        <attnum name="y" unit="m" val="292.102" />
-        <attnum name="z" unit="m" val="22.637" />
+        <attnum name="x" unit="m" val="333.080" />
+        <attnum name="y" unit="m" val="121.371" />
+        <attnum name="z" unit="m" val="28.989" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="491.211" />
-        <attnum name="y" unit="m" val="291.591" />
-        <attnum name="z" unit="m" val="21.757" />
+        <attnum name="x" unit="m" val="333.895" />
+        <attnum name="y" unit="m" val="121.276" />
+        <attnum name="z" unit="m" val="28.409" />
       </section>
     </section>
     <section name="56">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="10" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="9" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.126" />
-        <attnum name="y" unit="m" val="292.102" />
-        <attnum name="z" unit="m" val="22.637" />
+        <attnum name="x" unit="m" val="332.246" />
+        <attnum name="y" unit="m" val="121.468" />
+        <attnum name="z" unit="m" val="28.389" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="491.211" />
-        <attnum name="y" unit="m" val="291.591" />
-        <attnum name="z" unit="m" val="21.757" />
+        <attnum name="x" unit="m" val="332.782" />
+        <attnum name="y" unit="m" val="121.406" />
+        <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
     <section name="57">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="10" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="9" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.126" />
-        <attnum name="y" unit="m" val="292.102" />
-        <attnum name="z" unit="m" val="22.637" />
+        <attnum name="x" unit="m" val="332.802" />
+        <attnum name="y" unit="m" val="121.403" />
+        <attnum name="z" unit="m" val="28.389" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="491.211" />
-        <attnum name="y" unit="m" val="291.591" />
-        <attnum name="z" unit="m" val="21.757" />
+        <attnum name="x" unit="m" val="333.339" />
+        <attnum name="y" unit="m" val="121.341" />
+        <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
     <section name="58">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="10" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="9" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="490.126" />
-        <attnum name="y" unit="m" val="292.102" />
-        <attnum name="z" unit="m" val="22.637" />
+        <attnum name="x" unit="m" val="333.358" />
+        <attnum name="y" unit="m" val="121.339" />
+        <attnum name="z" unit="m" val="28.389" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="491.211" />
-        <attnum name="y" unit="m" val="291.591" />
-        <attnum name="z" unit="m" val="21.757" />
+        <attnum name="x" unit="m" val="333.895" />
+        <attnum name="y" unit="m" val="121.276" />
+        <attnum name="z" unit="m" val="27.809" />
       </section>
     </section>
     <section name="59">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="11" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="10" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="645.781" />
-        <attnum name="y" unit="m" val="426.066" />
-        <attnum name="z" unit="m" val="18.069" />
+        <attnum name="x" unit="m" val="489.918" />
+        <attnum name="y" unit="m" val="292.201" />
+        <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.482" />
-        <attnum name="y" unit="m" val="425.093" />
-        <attnum name="z" unit="m" val="17.189" />
+        <attnum name="x" unit="m" val="490.659" />
+        <attnum name="y" unit="m" val="291.851" />
+        <attnum name="z" unit="m" val="22.407" />
       </section>
     </section>
     <section name="60">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="11" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="10" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="645.781" />
-        <attnum name="y" unit="m" val="426.066" />
-        <attnum name="z" unit="m" val="18.069" />
+        <attnum name="x" unit="m" val="490.677" />
+        <attnum name="y" unit="m" val="291.842" />
+        <attnum name="z" unit="m" val="22.987" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.482" />
-        <attnum name="y" unit="m" val="425.093" />
-        <attnum name="z" unit="m" val="17.189" />
+        <attnum name="x" unit="m" val="491.419" />
+        <attnum name="y" unit="m" val="291.493" />
+        <attnum name="z" unit="m" val="22.407" />
       </section>
     </section>
     <section name="61">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="11" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="10" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="645.781" />
-        <attnum name="y" unit="m" val="426.066" />
-        <attnum name="z" unit="m" val="18.069" />
+        <attnum name="x" unit="m" val="489.918" />
+        <attnum name="y" unit="m" val="292.201" />
+        <attnum name="z" unit="m" val="22.387" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.482" />
-        <attnum name="y" unit="m" val="425.093" />
-        <attnum name="z" unit="m" val="17.189" />
+        <attnum name="x" unit="m" val="490.406" />
+        <attnum name="y" unit="m" val="291.970" />
+        <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
     <section name="62">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="11" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="10" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="645.781" />
-        <attnum name="y" unit="m" val="426.066" />
-        <attnum name="z" unit="m" val="18.069" />
+        <attnum name="x" unit="m" val="490.424" />
+        <attnum name="y" unit="m" val="291.962" />
+        <attnum name="z" unit="m" val="22.387" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.482" />
-        <attnum name="y" unit="m" val="425.093" />
-        <attnum name="z" unit="m" val="17.189" />
+        <attnum name="x" unit="m" val="490.913" />
+        <attnum name="y" unit="m" val="291.731" />
+        <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
     <section name="63">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="11" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="10" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="645.781" />
-        <attnum name="y" unit="m" val="426.066" />
-        <attnum name="z" unit="m" val="18.069" />
+        <attnum name="x" unit="m" val="490.931" />
+        <attnum name="y" unit="m" val="291.723" />
+        <attnum name="z" unit="m" val="22.387" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="646.482" />
-        <attnum name="y" unit="m" val="425.093" />
-        <attnum name="z" unit="m" val="17.189" />
+        <attnum name="x" unit="m" val="491.419" />
+        <attnum name="y" unit="m" val="291.493" />
+        <attnum name="z" unit="m" val="21.807" />
       </section>
     </section>
     <section name="64">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="12" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="11" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="726.561" />
-        <attnum name="y" unit="m" val="519.940" />
-        <attnum name="z" unit="m" val="14.518" />
+        <attnum name="x" unit="m" val="645.646" />
+        <attnum name="y" unit="m" val="426.253" />
+        <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.474" />
-        <attnum name="y" unit="m" val="519.161" />
-        <attnum name="z" unit="m" val="13.638" />
+        <attnum name="x" unit="m" val="646.126" />
+        <attnum name="y" unit="m" val="425.588" />
+        <attnum name="z" unit="m" val="17.839" />
       </section>
     </section>
     <section name="65">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="12" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="11" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="726.561" />
-        <attnum name="y" unit="m" val="519.940" />
-        <attnum name="z" unit="m" val="14.518" />
+        <attnum name="x" unit="m" val="646.137" />
+        <attnum name="y" unit="m" val="425.571" />
+        <attnum name="z" unit="m" val="18.419" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.474" />
-        <attnum name="y" unit="m" val="519.161" />
-        <attnum name="z" unit="m" val="13.638" />
+        <attnum name="x" unit="m" val="646.616" />
+        <attnum name="y" unit="m" val="424.906" />
+        <attnum name="z" unit="m" val="17.839" />
       </section>
     </section>
     <section name="66">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="12" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="11" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="726.561" />
-        <attnum name="y" unit="m" val="519.940" />
-        <attnum name="z" unit="m" val="14.518" />
+        <attnum name="x" unit="m" val="645.646" />
+        <attnum name="y" unit="m" val="426.253" />
+        <attnum name="z" unit="m" val="17.819" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.474" />
-        <attnum name="y" unit="m" val="519.161" />
-        <attnum name="z" unit="m" val="13.638" />
+        <attnum name="x" unit="m" val="645.962" />
+        <attnum name="y" unit="m" val="425.815" />
+        <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
     <section name="67">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="12" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="11" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="726.561" />
-        <attnum name="y" unit="m" val="519.940" />
-        <attnum name="z" unit="m" val="14.518" />
+        <attnum name="x" unit="m" val="645.974" />
+        <attnum name="y" unit="m" val="425.799" />
+        <attnum name="z" unit="m" val="17.819" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.474" />
-        <attnum name="y" unit="m" val="519.161" />
-        <attnum name="z" unit="m" val="13.638" />
+        <attnum name="x" unit="m" val="646.289" />
+        <attnum name="y" unit="m" val="425.360" />
+        <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
     <section name="68">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="12" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="11" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="726.561" />
-        <attnum name="y" unit="m" val="519.940" />
-        <attnum name="z" unit="m" val="14.518" />
+        <attnum name="x" unit="m" val="646.301" />
+        <attnum name="y" unit="m" val="425.344" />
+        <attnum name="z" unit="m" val="17.819" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="727.474" />
-        <attnum name="y" unit="m" val="519.161" />
-        <attnum name="z" unit="m" val="13.638" />
+        <attnum name="x" unit="m" val="646.616" />
+        <attnum name="y" unit="m" val="424.906" />
+        <attnum name="z" unit="m" val="17.239" />
       </section>
     </section>
     <section name="69">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="13" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="12" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.168" />
-        <attnum name="y" unit="m" val="681.120" />
-        <attnum name="z" unit="m" val="9.814" />
+        <attnum name="x" unit="m" val="726.386" />
+        <attnum name="y" unit="m" val="520.089" />
+        <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="836.270" />
-        <attnum name="y" unit="m" val="680.643" />
-        <attnum name="z" unit="m" val="8.934" />
+        <attnum name="x" unit="m" val="727.010" />
+        <attnum name="y" unit="m" val="519.557" />
+        <attnum name="z" unit="m" val="14.288" />
       </section>
     </section>
     <section name="70">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="13" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="12" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.168" />
-        <attnum name="y" unit="m" val="681.120" />
-        <attnum name="z" unit="m" val="9.814" />
+        <attnum name="x" unit="m" val="727.025" />
+        <attnum name="y" unit="m" val="519.544" />
+        <attnum name="z" unit="m" val="14.868" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="836.270" />
-        <attnum name="y" unit="m" val="680.643" />
-        <attnum name="z" unit="m" val="8.934" />
+        <attnum name="x" unit="m" val="727.649" />
+        <attnum name="y" unit="m" val="519.012" />
+        <attnum name="z" unit="m" val="14.288" />
       </section>
     </section>
     <section name="71">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="13" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="12" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.168" />
-        <attnum name="y" unit="m" val="681.120" />
-        <attnum name="z" unit="m" val="9.814" />
+        <attnum name="x" unit="m" val="726.386" />
+        <attnum name="y" unit="m" val="520.089" />
+        <attnum name="z" unit="m" val="14.268" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="836.270" />
-        <attnum name="y" unit="m" val="680.643" />
-        <attnum name="z" unit="m" val="8.934" />
+        <attnum name="x" unit="m" val="726.797" />
+        <attnum name="y" unit="m" val="519.739" />
+        <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
     <section name="72">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="13" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="12" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.168" />
-        <attnum name="y" unit="m" val="681.120" />
-        <attnum name="z" unit="m" val="9.814" />
+        <attnum name="x" unit="m" val="726.812" />
+        <attnum name="y" unit="m" val="519.726" />
+        <attnum name="z" unit="m" val="14.268" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="836.270" />
-        <attnum name="y" unit="m" val="680.643" />
-        <attnum name="z" unit="m" val="8.934" />
+        <attnum name="x" unit="m" val="727.223" />
+        <attnum name="y" unit="m" val="519.375" />
+        <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
     <section name="73">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="13" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="12" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="835.168" />
-        <attnum name="y" unit="m" val="681.120" />
-        <attnum name="z" unit="m" val="9.814" />
+        <attnum name="x" unit="m" val="727.238" />
+        <attnum name="y" unit="m" val="519.362" />
+        <attnum name="z" unit="m" val="14.268" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="836.270" />
-        <attnum name="y" unit="m" val="680.643" />
-        <attnum name="z" unit="m" val="8.934" />
+        <attnum name="x" unit="m" val="727.649" />
+        <attnum name="y" unit="m" val="519.012" />
+        <attnum name="z" unit="m" val="13.688" />
       </section>
     </section>
     <section name="74">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="14" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="13" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="698.263" />
-        <attnum name="y" unit="m" val="599.934" />
-        <attnum name="z" unit="m" val="11.884" />
+        <attnum name="x" unit="m" val="834.957" />
+        <attnum name="y" unit="m" val="681.211" />
+        <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.360" />
-        <attnum name="y" unit="m" val="600.724" />
-        <attnum name="z" unit="m" val="11.004" />
+        <attnum name="x" unit="m" val="835.710" />
+        <attnum name="y" unit="m" val="680.886" />
+        <attnum name="z" unit="m" val="9.584" />
       </section>
     </section>
     <section name="75">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="14" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="13" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="698.263" />
-        <attnum name="y" unit="m" val="599.934" />
-        <attnum name="z" unit="m" val="11.884" />
+        <attnum name="x" unit="m" val="835.728" />
+        <attnum name="y" unit="m" val="680.878" />
+        <attnum name="z" unit="m" val="10.164" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.360" />
-        <attnum name="y" unit="m" val="600.724" />
-        <attnum name="z" unit="m" val="11.004" />
+        <attnum name="x" unit="m" val="836.481" />
+        <attnum name="y" unit="m" val="680.552" />
+        <attnum name="z" unit="m" val="9.584" />
       </section>
     </section>
     <section name="76">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="14" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="13" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="698.263" />
-        <attnum name="y" unit="m" val="599.934" />
-        <attnum name="z" unit="m" val="11.884" />
+        <attnum name="x" unit="m" val="834.957" />
+        <attnum name="y" unit="m" val="681.211" />
+        <attnum name="z" unit="m" val="9.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.360" />
-        <attnum name="y" unit="m" val="600.724" />
-        <attnum name="z" unit="m" val="11.004" />
+        <attnum name="x" unit="m" val="835.453" />
+        <attnum name="y" unit="m" val="680.997" />
+        <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
     <section name="77">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="14" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="13" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="698.263" />
-        <attnum name="y" unit="m" val="599.934" />
-        <attnum name="z" unit="m" val="11.884" />
+        <attnum name="x" unit="m" val="835.471" />
+        <attnum name="y" unit="m" val="680.989" />
+        <attnum name="z" unit="m" val="9.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.360" />
-        <attnum name="y" unit="m" val="600.724" />
-        <attnum name="z" unit="m" val="11.004" />
+        <attnum name="x" unit="m" val="835.967" />
+        <attnum name="y" unit="m" val="680.774" />
+        <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
     <section name="78">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="14" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="13" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="698.263" />
-        <attnum name="y" unit="m" val="599.934" />
-        <attnum name="z" unit="m" val="11.884" />
+        <attnum name="x" unit="m" val="835.985" />
+        <attnum name="y" unit="m" val="680.766" />
+        <attnum name="z" unit="m" val="9.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="697.360" />
-        <attnum name="y" unit="m" val="600.724" />
-        <attnum name="z" unit="m" val="11.004" />
+        <attnum name="x" unit="m" val="836.481" />
+        <attnum name="y" unit="m" val="680.552" />
+        <attnum name="z" unit="m" val="8.984" />
       </section>
     </section>
     <section name="79">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="15" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="14" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="556.181" />
-        <attnum name="y" unit="m" val="411.433" />
-        <attnum name="z" unit="m" val="17.969" />
+        <attnum name="x" unit="m" val="698.436" />
+        <attnum name="y" unit="m" val="599.782" />
+        <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.058" />
-        <attnum name="y" unit="m" val="411.856" />
-        <attnum name="z" unit="m" val="17.089" />
+        <attnum name="x" unit="m" val="697.819" />
+        <attnum name="y" unit="m" val="600.322" />
+        <attnum name="z" unit="m" val="11.654" />
       </section>
     </section>
     <section name="80">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="15" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="14" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="556.181" />
-        <attnum name="y" unit="m" val="411.433" />
-        <attnum name="z" unit="m" val="17.969" />
+        <attnum name="x" unit="m" val="697.804" />
+        <attnum name="y" unit="m" val="600.336" />
+        <attnum name="z" unit="m" val="12.234" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.058" />
-        <attnum name="y" unit="m" val="411.856" />
-        <attnum name="z" unit="m" val="17.089" />
+        <attnum name="x" unit="m" val="697.187" />
+        <attnum name="y" unit="m" val="600.876" />
+        <attnum name="z" unit="m" val="11.654" />
       </section>
     </section>
     <section name="81">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="15" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="14" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="556.181" />
-        <attnum name="y" unit="m" val="411.433" />
-        <attnum name="z" unit="m" val="17.969" />
+        <attnum name="x" unit="m" val="698.436" />
+        <attnum name="y" unit="m" val="599.782" />
+        <attnum name="z" unit="m" val="11.634" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.058" />
-        <attnum name="y" unit="m" val="411.856" />
-        <attnum name="z" unit="m" val="17.089" />
+        <attnum name="x" unit="m" val="698.030" />
+        <attnum name="y" unit="m" val="600.138" />
+        <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
     <section name="82">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="15" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="14" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="556.181" />
-        <attnum name="y" unit="m" val="411.433" />
-        <attnum name="z" unit="m" val="17.969" />
+        <attnum name="x" unit="m" val="698.015" />
+        <attnum name="y" unit="m" val="600.151" />
+        <attnum name="z" unit="m" val="11.634" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.058" />
-        <attnum name="y" unit="m" val="411.856" />
-        <attnum name="z" unit="m" val="17.089" />
+        <attnum name="x" unit="m" val="697.608" />
+        <attnum name="y" unit="m" val="600.507" />
+        <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
     <section name="83">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="15" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="14" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="556.181" />
-        <attnum name="y" unit="m" val="411.433" />
-        <attnum name="z" unit="m" val="17.969" />
+        <attnum name="x" unit="m" val="697.593" />
+        <attnum name="y" unit="m" val="600.520" />
+        <attnum name="z" unit="m" val="11.634" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="555.058" />
-        <attnum name="y" unit="m" val="411.856" />
-        <attnum name="z" unit="m" val="17.089" />
+        <attnum name="x" unit="m" val="697.187" />
+        <attnum name="y" unit="m" val="600.876" />
+        <attnum name="z" unit="m" val="11.054" />
       </section>
     </section>
     <section name="84">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="16" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="15" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.747" />
-        <attnum name="y" unit="m" val="246.525" />
-        <attnum name="z" unit="m" val="24.167" />
+        <attnum name="x" unit="m" val="556.396" />
+        <attnum name="y" unit="m" val="411.351" />
+        <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="424.639" />
-        <attnum name="y" unit="m" val="246.986" />
-        <attnum name="z" unit="m" val="23.287" />
+        <attnum name="x" unit="m" val="555.629" />
+        <attnum name="y" unit="m" val="411.641" />
+        <attnum name="z" unit="m" val="17.739" />
       </section>
     </section>
     <section name="85">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="16" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="15" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.747" />
-        <attnum name="y" unit="m" val="246.525" />
-        <attnum name="z" unit="m" val="24.167" />
+        <attnum name="x" unit="m" val="555.610" />
+        <attnum name="y" unit="m" val="411.648" />
+        <attnum name="z" unit="m" val="18.319" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="424.639" />
-        <attnum name="y" unit="m" val="246.986" />
-        <attnum name="z" unit="m" val="23.287" />
+        <attnum name="x" unit="m" val="554.843" />
+        <attnum name="y" unit="m" val="411.938" />
+        <attnum name="z" unit="m" val="17.739" />
       </section>
     </section>
     <section name="86">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="16" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="15" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.747" />
-        <attnum name="y" unit="m" val="246.525" />
-        <attnum name="z" unit="m" val="24.167" />
+        <attnum name="x" unit="m" val="556.396" />
+        <attnum name="y" unit="m" val="411.351" />
+        <attnum name="z" unit="m" val="17.719" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="424.639" />
-        <attnum name="y" unit="m" val="246.986" />
-        <attnum name="z" unit="m" val="23.287" />
+        <attnum name="x" unit="m" val="555.891" />
+        <attnum name="y" unit="m" val="411.542" />
+        <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
     <section name="87">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="16" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="15" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.747" />
-        <attnum name="y" unit="m" val="246.525" />
-        <attnum name="z" unit="m" val="24.167" />
+        <attnum name="x" unit="m" val="555.872" />
+        <attnum name="y" unit="m" val="411.549" />
+        <attnum name="z" unit="m" val="17.719" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="424.639" />
-        <attnum name="y" unit="m" val="246.986" />
-        <attnum name="z" unit="m" val="23.287" />
+        <attnum name="x" unit="m" val="555.367" />
+        <attnum name="y" unit="m" val="411.740" />
+        <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
     <section name="88">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="16" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="15" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="425.747" />
-        <attnum name="y" unit="m" val="246.525" />
-        <attnum name="z" unit="m" val="24.167" />
+        <attnum name="x" unit="m" val="555.348" />
+        <attnum name="y" unit="m" val="411.747" />
+        <attnum name="z" unit="m" val="17.719" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="424.639" />
-        <attnum name="y" unit="m" val="246.986" />
-        <attnum name="z" unit="m" val="23.287" />
+        <attnum name="x" unit="m" val="554.843" />
+        <attnum name="y" unit="m" val="411.938" />
+        <attnum name="z" unit="m" val="17.139" />
       </section>
     </section>
     <section name="89">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="17" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="16" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="285.117" />
-        <attnum name="y" unit="m" val="142.835" />
-        <attnum name="z" unit="m" val="30.214" />
+        <attnum name="x" unit="m" val="425.959" />
+        <attnum name="y" unit="m" val="246.437" />
+        <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="283.971" />
-        <attnum name="y" unit="m" val="143.192" />
-        <attnum name="z" unit="m" val="29.334" />
+        <attnum name="x" unit="m" val="425.202" />
+        <attnum name="y" unit="m" val="246.752" />
+        <attnum name="z" unit="m" val="23.937" />
       </section>
     </section>
     <section name="90">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="17" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="16" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="285.117" />
-        <attnum name="y" unit="m" val="142.835" />
-        <attnum name="z" unit="m" val="30.214" />
+        <attnum name="x" unit="m" val="425.184" />
+        <attnum name="y" unit="m" val="246.760" />
+        <attnum name="z" unit="m" val="24.517" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="283.971" />
-        <attnum name="y" unit="m" val="143.192" />
-        <attnum name="z" unit="m" val="29.334" />
+        <attnum name="x" unit="m" val="424.426" />
+        <attnum name="y" unit="m" val="247.074" />
+        <attnum name="z" unit="m" val="23.937" />
       </section>
     </section>
     <section name="91">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="17" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="16" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="285.117" />
-        <attnum name="y" unit="m" val="142.835" />
-        <attnum name="z" unit="m" val="30.214" />
+        <attnum name="x" unit="m" val="425.959" />
+        <attnum name="y" unit="m" val="246.437" />
+        <attnum name="z" unit="m" val="23.917" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="283.971" />
-        <attnum name="y" unit="m" val="143.192" />
-        <attnum name="z" unit="m" val="29.334" />
+        <attnum name="x" unit="m" val="425.461" />
+        <attnum name="y" unit="m" val="246.644" />
+        <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
     <section name="92">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="17" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="16" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="285.117" />
-        <attnum name="y" unit="m" val="142.835" />
-        <attnum name="z" unit="m" val="30.214" />
+        <attnum name="x" unit="m" val="425.442" />
+        <attnum name="y" unit="m" val="246.652" />
+        <attnum name="z" unit="m" val="23.917" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="283.971" />
-        <attnum name="y" unit="m" val="143.192" />
-        <attnum name="z" unit="m" val="29.334" />
+        <attnum name="x" unit="m" val="424.944" />
+        <attnum name="y" unit="m" val="246.859" />
+        <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
     <section name="93">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="17" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="16" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="285.117" />
-        <attnum name="y" unit="m" val="142.835" />
-        <attnum name="z" unit="m" val="30.214" />
+        <attnum name="x" unit="m" val="424.925" />
+        <attnum name="y" unit="m" val="246.867" />
+        <attnum name="z" unit="m" val="23.917" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="283.971" />
-        <attnum name="y" unit="m" val="143.192" />
-        <attnum name="z" unit="m" val="29.334" />
+        <attnum name="x" unit="m" val="424.426" />
+        <attnum name="y" unit="m" val="247.074" />
+        <attnum name="z" unit="m" val="23.337" />
       </section>
     </section>
     <section name="94">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="18" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="17" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="210.222" />
-        <attnum name="y" unit="m" val="49.813" />
-        <attnum name="z" unit="m" val="33.235" />
+        <attnum name="x" unit="m" val="285.336" />
+        <attnum name="y" unit="m" val="142.766" />
+        <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.194" />
-        <attnum name="y" unit="m" val="50.432" />
-        <attnum name="z" unit="m" val="32.355" />
+        <attnum name="x" unit="m" val="284.554" />
+        <attnum name="y" unit="m" val="143.010" />
+        <attnum name="z" unit="m" val="29.984" />
       </section>
     </section>
     <section name="95">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="18" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="17" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="210.222" />
-        <attnum name="y" unit="m" val="49.813" />
-        <attnum name="z" unit="m" val="33.235" />
+        <attnum name="x" unit="m" val="284.535" />
+        <attnum name="y" unit="m" val="143.016" />
+        <attnum name="z" unit="m" val="30.564" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.194" />
-        <attnum name="y" unit="m" val="50.432" />
-        <attnum name="z" unit="m" val="32.355" />
+        <attnum name="x" unit="m" val="283.752" />
+        <attnum name="y" unit="m" val="143.260" />
+        <attnum name="z" unit="m" val="29.984" />
       </section>
     </section>
     <section name="96">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="18" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="17" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="210.222" />
-        <attnum name="y" unit="m" val="49.813" />
-        <attnum name="z" unit="m" val="33.235" />
+        <attnum name="x" unit="m" val="285.336" />
+        <attnum name="y" unit="m" val="142.766" />
+        <attnum name="z" unit="m" val="29.964" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.194" />
-        <attnum name="y" unit="m" val="50.432" />
-        <attnum name="z" unit="m" val="32.355" />
+        <attnum name="x" unit="m" val="284.821" />
+        <attnum name="y" unit="m" val="142.927" />
+        <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
     <section name="97">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="18" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="17" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="210.222" />
-        <attnum name="y" unit="m" val="49.813" />
-        <attnum name="z" unit="m" val="33.235" />
+        <attnum name="x" unit="m" val="284.802" />
+        <attnum name="y" unit="m" val="142.933" />
+        <attnum name="z" unit="m" val="29.964" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.194" />
-        <attnum name="y" unit="m" val="50.432" />
-        <attnum name="z" unit="m" val="32.355" />
+        <attnum name="x" unit="m" val="284.286" />
+        <attnum name="y" unit="m" val="143.094" />
+        <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
     <section name="98">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="18" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="17" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="210.222" />
-        <attnum name="y" unit="m" val="49.813" />
-        <attnum name="z" unit="m" val="33.235" />
+        <attnum name="x" unit="m" val="284.267" />
+        <attnum name="y" unit="m" val="143.100" />
+        <attnum name="z" unit="m" val="29.964" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="209.194" />
-        <attnum name="y" unit="m" val="50.432" />
-        <attnum name="z" unit="m" val="32.355" />
+        <attnum name="x" unit="m" val="283.752" />
+        <attnum name="y" unit="m" val="143.260" />
+        <attnum name="z" unit="m" val="29.384" />
       </section>
     </section>
     <section name="99">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="19" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="18" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="134.895" />
-        <attnum name="y" unit="m" val="166.133" />
-        <attnum name="z" unit="m" val="30.907" />
+        <attnum name="x" unit="m" val="210.419" />
+        <attnum name="y" unit="m" val="49.695" />
+        <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="136.016" />
-        <attnum name="y" unit="m" val="166.561" />
-        <attnum name="z" unit="m" val="30.027" />
+        <attnum name="x" unit="m" val="209.717" />
+        <attnum name="y" unit="m" val="50.117" />
+        <attnum name="z" unit="m" val="33.005" />
       </section>
     </section>
     <section name="100">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="19" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="18" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="134.895" />
-        <attnum name="y" unit="m" val="166.133" />
-        <attnum name="z" unit="m" val="30.907" />
+        <attnum name="x" unit="m" val="209.700" />
+        <attnum name="y" unit="m" val="50.128" />
+        <attnum name="z" unit="m" val="33.585" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="136.016" />
-        <attnum name="y" unit="m" val="166.561" />
-        <attnum name="z" unit="m" val="30.027" />
+        <attnum name="x" unit="m" val="208.997" />
+        <attnum name="y" unit="m" val="50.550" />
+        <attnum name="z" unit="m" val="33.005" />
       </section>
     </section>
     <section name="101">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="19" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="18" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="134.895" />
-        <attnum name="y" unit="m" val="166.133" />
-        <attnum name="z" unit="m" val="30.907" />
+        <attnum name="x" unit="m" val="210.419" />
+        <attnum name="y" unit="m" val="49.695" />
+        <attnum name="z" unit="m" val="32.985" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="136.016" />
-        <attnum name="y" unit="m" val="166.561" />
-        <attnum name="z" unit="m" val="30.027" />
+        <attnum name="x" unit="m" val="209.957" />
+        <attnum name="y" unit="m" val="49.973" />
+        <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
     <section name="102">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="19" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="18" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="134.895" />
-        <attnum name="y" unit="m" val="166.133" />
-        <attnum name="z" unit="m" val="30.907" />
+        <attnum name="x" unit="m" val="209.940" />
+        <attnum name="y" unit="m" val="49.983" />
+        <attnum name="z" unit="m" val="32.985" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="136.016" />
-        <attnum name="y" unit="m" val="166.561" />
-        <attnum name="z" unit="m" val="30.027" />
+        <attnum name="x" unit="m" val="209.477" />
+        <attnum name="y" unit="m" val="50.262" />
+        <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
     <section name="103">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="19" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="18" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="134.895" />
-        <attnum name="y" unit="m" val="166.133" />
-        <attnum name="z" unit="m" val="30.907" />
+        <attnum name="x" unit="m" val="209.460" />
+        <attnum name="y" unit="m" val="50.272" />
+        <attnum name="z" unit="m" val="32.985" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="136.016" />
-        <attnum name="y" unit="m" val="166.561" />
-        <attnum name="z" unit="m" val="30.027" />
+        <attnum name="x" unit="m" val="208.997" />
+        <attnum name="y" unit="m" val="50.550" />
+        <attnum name="z" unit="m" val="32.405" />
       </section>
     </section>
     <section name="104">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="20" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="19" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="115.725" />
-        <attnum name="y" unit="m" val="419.987" />
-        <attnum name="z" unit="m" val="20.629" />
+        <attnum name="x" unit="m" val="134.680" />
+        <attnum name="y" unit="m" val="166.051" />
+        <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.831" />
-        <attnum name="y" unit="m" val="420.454" />
-        <attnum name="z" unit="m" val="19.749" />
+        <attnum name="x" unit="m" val="135.447" />
+        <attnum name="y" unit="m" val="166.343" />
+        <attnum name="z" unit="m" val="30.677" />
       </section>
     </section>
     <section name="105">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="20" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="19" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="115.725" />
-        <attnum name="y" unit="m" val="419.987" />
-        <attnum name="z" unit="m" val="20.629" />
+        <attnum name="x" unit="m" val="135.465" />
+        <attnum name="y" unit="m" val="166.351" />
+        <attnum name="z" unit="m" val="31.257" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.831" />
-        <attnum name="y" unit="m" val="420.454" />
-        <attnum name="z" unit="m" val="19.749" />
+        <attnum name="x" unit="m" val="136.231" />
+        <attnum name="y" unit="m" val="166.643" />
+        <attnum name="z" unit="m" val="30.677" />
       </section>
     </section>
     <section name="106">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="20" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="19" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="115.725" />
-        <attnum name="y" unit="m" val="419.987" />
-        <attnum name="z" unit="m" val="20.629" />
+        <attnum name="x" unit="m" val="134.680" />
+        <attnum name="y" unit="m" val="166.051" />
+        <attnum name="z" unit="m" val="30.657" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.831" />
-        <attnum name="y" unit="m" val="420.454" />
-        <attnum name="z" unit="m" val="19.749" />
+        <attnum name="x" unit="m" val="135.185" />
+        <attnum name="y" unit="m" val="166.244" />
+        <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
     <section name="107">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="20" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="19" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="115.725" />
-        <attnum name="y" unit="m" val="419.987" />
-        <attnum name="z" unit="m" val="20.629" />
+        <attnum name="x" unit="m" val="135.204" />
+        <attnum name="y" unit="m" val="166.251" />
+        <attnum name="z" unit="m" val="30.657" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.831" />
-        <attnum name="y" unit="m" val="420.454" />
-        <attnum name="z" unit="m" val="19.749" />
+        <attnum name="x" unit="m" val="135.708" />
+        <attnum name="y" unit="m" val="166.443" />
+        <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
     <section name="108">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="20" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="19" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="115.725" />
-        <attnum name="y" unit="m" val="419.987" />
-        <attnum name="z" unit="m" val="20.629" />
+        <attnum name="x" unit="m" val="135.727" />
+        <attnum name="y" unit="m" val="166.450" />
+        <attnum name="z" unit="m" val="30.657" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="116.831" />
-        <attnum name="y" unit="m" val="420.454" />
-        <attnum name="z" unit="m" val="19.749" />
+        <attnum name="x" unit="m" val="136.231" />
+        <attnum name="y" unit="m" val="166.643" />
+        <attnum name="z" unit="m" val="30.077" />
       </section>
     </section>
     <section name="109">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="21" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="20" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.288" />
-        <attnum name="y" unit="m" val="616.954" />
-        <attnum name="z" unit="m" val="14.472" />
+        <attnum name="x" unit="m" val="115.514" />
+        <attnum name="y" unit="m" val="419.898" />
+        <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="13.351" />
-        <attnum name="y" unit="m" val="617.509" />
-        <attnum name="z" unit="m" val="13.592" />
+        <attnum name="x" unit="m" val="116.269" />
+        <attnum name="y" unit="m" val="420.217" />
+        <attnum name="z" unit="m" val="20.399" />
       </section>
     </section>
     <section name="110">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="21" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="20" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.288" />
-        <attnum name="y" unit="m" val="616.954" />
-        <attnum name="z" unit="m" val="14.472" />
+        <attnum name="x" unit="m" val="116.287" />
+        <attnum name="y" unit="m" val="420.225" />
+        <attnum name="z" unit="m" val="20.979" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="13.351" />
-        <attnum name="y" unit="m" val="617.509" />
-        <attnum name="z" unit="m" val="13.592" />
+        <attnum name="x" unit="m" val="117.043" />
+        <attnum name="y" unit="m" val="420.544" />
+        <attnum name="z" unit="m" val="20.399" />
       </section>
     </section>
     <section name="111">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="21" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="20" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.288" />
-        <attnum name="y" unit="m" val="616.954" />
-        <attnum name="z" unit="m" val="14.472" />
+        <attnum name="x" unit="m" val="115.514" />
+        <attnum name="y" unit="m" val="419.898" />
+        <attnum name="z" unit="m" val="20.379" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="13.351" />
-        <attnum name="y" unit="m" val="617.509" />
-        <attnum name="z" unit="m" val="13.592" />
+        <attnum name="x" unit="m" val="116.011" />
+        <attnum name="y" unit="m" val="420.108" />
+        <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
     <section name="112">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="21" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="20" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.288" />
-        <attnum name="y" unit="m" val="616.954" />
-        <attnum name="z" unit="m" val="14.472" />
+        <attnum name="x" unit="m" val="116.029" />
+        <attnum name="y" unit="m" val="420.116" />
+        <attnum name="z" unit="m" val="20.379" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="13.351" />
-        <attnum name="y" unit="m" val="617.509" />
-        <attnum name="z" unit="m" val="13.592" />
+        <attnum name="x" unit="m" val="116.527" />
+        <attnum name="y" unit="m" val="420.326" />
+        <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
     <section name="113">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="21" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="20" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="12.288" />
-        <attnum name="y" unit="m" val="616.954" />
-        <attnum name="z" unit="m" val="14.472" />
+        <attnum name="x" unit="m" val="116.545" />
+        <attnum name="y" unit="m" val="420.334" />
+        <attnum name="z" unit="m" val="20.379" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="13.351" />
-        <attnum name="y" unit="m" val="617.509" />
-        <attnum name="z" unit="m" val="13.592" />
+        <attnum name="x" unit="m" val="117.043" />
+        <attnum name="y" unit="m" val="420.544" />
+        <attnum name="z" unit="m" val="19.799" />
       </section>
     </section>
     <section name="114">
       <attstr name="role" val="post_yellow" />
-      <attnum name="index" val="22" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-jaune.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attnum name="index" val="21" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.462" />
-        <attnum name="y" unit="m" val="615.850" />
-        <attnum name="z" unit="m" val="14.174" />
+        <attnum name="x" unit="m" val="12.084" />
+        <attnum name="y" unit="m" val="616.848" />
+        <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.612" />
-        <attnum name="y" unit="m" val="614.659" />
-        <attnum name="z" unit="m" val="13.294" />
+        <attnum name="x" unit="m" val="12.811" />
+        <attnum name="y" unit="m" val="617.227" />
+        <attnum name="z" unit="m" val="14.242" />
       </section>
     </section>
     <section name="115">
-      <attstr name="role" val="post_green" />
-      <attnum name="index" val="22" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-vert.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="21" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.462" />
-        <attnum name="y" unit="m" val="615.850" />
-        <attnum name="z" unit="m" val="14.174" />
+        <attnum name="x" unit="m" val="12.828" />
+        <attnum name="y" unit="m" val="617.236" />
+        <attnum name="z" unit="m" val="14.822" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.612" />
-        <attnum name="y" unit="m" val="614.659" />
-        <attnum name="z" unit="m" val="13.294" />
+        <attnum name="x" unit="m" val="13.555" />
+        <attnum name="y" unit="m" val="617.615" />
+        <attnum name="z" unit="m" val="14.242" />
       </section>
     </section>
     <section name="116">
-      <attstr name="role" val="post_red" />
-      <attnum name="index" val="22" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-rouge.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="21" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.462" />
-        <attnum name="y" unit="m" val="615.850" />
-        <attnum name="z" unit="m" val="14.174" />
+        <attnum name="x" unit="m" val="12.084" />
+        <attnum name="y" unit="m" val="616.848" />
+        <attnum name="z" unit="m" val="14.222" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.612" />
-        <attnum name="y" unit="m" val="614.659" />
-        <attnum name="z" unit="m" val="13.294" />
+        <attnum name="x" unit="m" val="12.562" />
+        <attnum name="y" unit="m" val="617.097" />
+        <attnum name="z" unit="m" val="13.642" />
       </section>
     </section>
     <section name="117">
-      <attstr name="role" val="post_blue" />
-      <attnum name="index" val="22" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-bleu.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="21" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.462" />
-        <attnum name="y" unit="m" val="615.850" />
-        <attnum name="z" unit="m" val="14.174" />
+        <attnum name="x" unit="m" val="12.580" />
+        <attnum name="y" unit="m" val="617.107" />
+        <attnum name="z" unit="m" val="14.222" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.612" />
-        <attnum name="y" unit="m" val="614.659" />
-        <attnum name="z" unit="m" val="13.294" />
+        <attnum name="x" unit="m" val="13.059" />
+        <attnum name="y" unit="m" val="617.356" />
+        <attnum name="z" unit="m" val="13.642" />
       </section>
     </section>
     <section name="118">
-      <attstr name="role" val="post_white" />
-      <attnum name="index" val="22" />
-      <attstr name="texture on" val="tracks/circuit/magny-cours/nm-panneau-blanc.png" />
-      <attstr name="texture off" val="tracks/circuit/magny-cours/nm-panneau-eteint.png" />
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="21" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
       <attnum name="red" val="1" />
       <attnum name="green" val="1" />
       <attnum name="blue" val="1" />
       <section name="topleft">
-        <attnum name="x" unit="m" val="103.462" />
-        <attnum name="y" unit="m" val="615.850" />
-        <attnum name="z" unit="m" val="14.174" />
+        <attnum name="x" unit="m" val="13.077" />
+        <attnum name="y" unit="m" val="617.366" />
+        <attnum name="z" unit="m" val="14.222" />
       </section>
       <section name="bottomright">
-        <attnum name="x" unit="m" val="103.612" />
-        <attnum name="y" unit="m" val="614.659" />
-        <attnum name="z" unit="m" val="13.294" />
+        <attnum name="x" unit="m" val="13.555" />
+        <attnum name="y" unit="m" val="617.615" />
+        <attnum name="z" unit="m" val="13.642" />
+      </section>
+    </section>
+    <section name="119">
+      <attstr name="role" val="post_yellow" />
+      <attnum name="index" val="22" />
+      <attstr name="texture on" val="nm-panneau-jaune.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="103.434" />
+        <attnum name="y" unit="m" val="616.078" />
+        <attnum name="z" unit="m" val="14.524" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="103.536" />
+        <attnum name="y" unit="m" val="615.265" />
+        <attnum name="z" unit="m" val="13.944" />
+      </section>
+    </section>
+    <section name="120">
+      <attstr name="role" val="post_blue" />
+      <attnum name="index" val="22" />
+      <attstr name="texture on" val="nm-panneau-bleu.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="103.539" />
+        <attnum name="y" unit="m" val="615.245" />
+        <attnum name="z" unit="m" val="14.524" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="103.641" />
+        <attnum name="y" unit="m" val="614.431" />
+        <attnum name="z" unit="m" val="13.944" />
+      </section>
+    </section>
+    <section name="121">
+      <attstr name="role" val="post_green" />
+      <attnum name="index" val="22" />
+      <attstr name="texture on" val="nm-panneau-vert.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="103.434" />
+        <attnum name="y" unit="m" val="616.078" />
+        <attnum name="z" unit="m" val="13.924" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="103.501" />
+        <attnum name="y" unit="m" val="615.543" />
+        <attnum name="z" unit="m" val="13.344" />
+      </section>
+    </section>
+    <section name="122">
+      <attstr name="role" val="post_white" />
+      <attnum name="index" val="22" />
+      <attstr name="texture on" val="nm-panneau-blanc.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="103.504" />
+        <attnum name="y" unit="m" val="615.523" />
+        <attnum name="z" unit="m" val="13.924" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="103.571" />
+        <attnum name="y" unit="m" val="614.987" />
+        <attnum name="z" unit="m" val="13.344" />
+      </section>
+    </section>
+    <section name="123">
+      <attstr name="role" val="post_red" />
+      <attnum name="index" val="22" />
+      <attstr name="texture on" val="nm-panneau-rouge.png" />
+      <attstr name="texture off" val="nm-panneau-eteint.png" />
+      <attnum name="red" val="1" />
+      <attnum name="green" val="1" />
+      <attnum name="blue" val="1" />
+      <section name="topleft">
+        <attnum name="x" unit="m" val="103.574" />
+        <attnum name="y" unit="m" val="614.967" />
+        <attnum name="z" unit="m" val="13.924" />
+      </section>
+      <section name="bottomright">
+        <attnum name="x" unit="m" val="103.641" />
+        <attnum name="y" unit="m" val="614.431" />
+        <attnum name="z" unit="m" val="13.344" />
       </section>
     </section>
   </section>

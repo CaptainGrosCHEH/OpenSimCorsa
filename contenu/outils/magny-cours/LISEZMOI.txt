@@ -19,5 +19,4 @@ Il faut python3 avec numpy, scipy, shapely, pyproj, pillow et matplotlib.
 Après une modification du tracé, avec un jeu d'avant le 2027-01-01, effacer drivers/simplix_common/racinglines/*/*/*magny-cours*.json dans le dossier du
 joueur : simplix y garde l'ancienne trajectoire et peut faire planter le jeu.
 
-Feux : decor.py (fonction lampe) remplit la section « Track Lights » du circuit. Leurs images ont le chemin complet
-(tracks/circuit/magny-cours/...), sinon le moteur ne les trouve pas.
+Feux : decor.py (fonction lampe) remplit la section « Track Lights » du circuit, avec les noms de travaux/accords-circuit.md.

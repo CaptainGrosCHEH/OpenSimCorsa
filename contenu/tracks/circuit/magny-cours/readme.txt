@@ -16,14 +16,14 @@ Données
 - Ligne d'arrivée peinte 186 m avant la ligne de départ, et temps intermédiaires à 1 610 et 3 219 m : présentation aux pilotes du
   Championnat de France FFSA GT, 2024. Le jeu n'a qu'une ligne : il compte les tours à la ligne de départ.
 - Feux de départ sous la passerelle, mâts, drapeaux, bâtiment de la chicane : vidéo embarquée d'Olivier Panis (sans doute les Classic Days 2021).
-- Estimés, faute de mesure : la place exacte des postes et de leurs panneaux, celle des mâts, la hauteur des bâtiments, des
+- Estimés, faute de mesure : la rangée de feux verts et jaunes sous les feux rouges, la taille des panneaux des postes et leurs cases par couleur, la place exacte des postes et de leurs panneaux, celle des mâts, la hauteur des bâtiments, des
   tribunes et des vibreurs (2 cm), les petites bosses.
 
 Images
 - Arbres, rail, grillage et base de l'herbe : circuit Jarama de Speed Dreams, L. Vergara (leillo1975), Licence Art Libre,
   certaines modifiées.
 - nm-sol-pres.png : d'après la photo aérienne de l'IGN (Licence Ouverte 2.0), herbe reverdie.
-- Images d'hiver, d'automne et de printemps : le jeu les choisira quand il saura changer de saison.
+- Images d'hiver, d'automne et de printemps : sol, arbres et horizon.
 - Les autres images (nm-*.png, background-sky.png) sont créées pour ce circuit. Pas de vraies marques.
 
 Les scripts et les relevés qui ont servi à le fabriquer sont dans contenu/outils/magny-cours du dépôt OpenSimRacing.
