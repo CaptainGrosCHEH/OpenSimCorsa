@@ -38,6 +38,7 @@
 #include "racestate.h"
 #include "raceresults.h"
 #include "racestage.h"
+#include "racecontrol.h"
 
 
 //TODO: is it still necessary?
@@ -265,6 +266,8 @@ void ReCalculateClassPoints(char const *race)
 void
 ReStoreRaceResults(const char *race)
 {
+    ReControlResults();
+
     int		i;
     int		nCars;
     tCarElt	*car;

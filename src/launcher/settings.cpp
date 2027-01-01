@@ -311,6 +311,9 @@ void pageDisplay()
 {
     static const char Selected[] = "OpenGL Selected Features";
     static const Choice units[] = { {"kph", "km/h"}, {"mph", "mph"}, {0, 0} };
+    static const Choice pressures[] = { {"bar", "bar"}, {"psi", "psi"}, {0, 0} };
+    static const Choice corners[] = { {"top right", "En haut à droite"}, {"bottom right", "En bas à droite"},
+        {"top left", "En haut à gauche"}, {"bottom left", "En bas à gauche"}, {0, 0} };
     static const Choice quality[] = { {GR_ATT_AGR_LITTLE, "Basse"}, {GR_ATT_AGR_MEDIUM, "Moyenne"},
         {GR_ATT_AGR_FULL, "Haute"}, {0, 0} };
     static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
@@ -359,7 +362,33 @@ void pageDisplay()
         { "Densité de la pluie", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_PRECIPDENSITY, "%", 0, 0, 100, 20, "%.0f %%" },
         { "Fumée des pneus", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SMOKENB, 0, 0, 0, 600, 0, "%d" },
         { "Traces de pneus par roue", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MAXSTRIPBYWHEEL, 0, 0, 0, 50, 0, "%d" },
-        { "Vitesse affichée en", 0, "config/osghudconfig.xml", "settings/speed", "unit", 0, units, 0, 0, 0 }
+        { "Vitesse affichée en", 0, "config/osghudconfig.xml", "settings/speed", "unit", 0, units, 0, 0, 0 },
+        { "Pression des pneus en", "À l'écran et dans la voiture.", "config/osghudconfig.xml", "settings/pressure", "unit", 0, pressures, 0, 0, 0 },
+        { "Télémétrie : place", "Touche I en course.", "config/telemetry.xml", "Telemetry", "corner", 0, corners, 0, 0, 0 },
+        { "Télémétrie : taille", 0, "config/telemetry.xml", "Telemetry", "size", "%", 0, 40, 100, 70, "%.0f %%" }
+    };
+    static const Choice mirrors[] = { {GR_VAL_MIRRORS_CAR, "Voiture"}, {GR_VAL_MIRRORS_VIRTUAL, "Virtuel, en haut de l'écran"},
+        {GR_VAL_MIRRORS_BOTH, "Les deux"}, {GR_VAL_MIRRORS_NONE, "Aucun"}, {0, 0} };
+    static const Choice mirrorQuality[] = { {GR_VAL_MIRROR_LOW, "Basse"}, {GR_VAL_MIRROR_MEDIUM, "Moyenne"},
+        {GR_VAL_MIRROR_HIGH, "Haute"}, {0, 0} };
+    static const Option views[] =
+    {
+        { "Rétroviseurs", "Touche 9 en course. « Voiture » : ceux de l'habitacle. Si la voiture n'en a pas, ou vue de l'extérieur, celui du haut de l'écran les remplace.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRRORS, 0, mirrors, 0, 0, 0 },
+        { "Qualité des rétroviseurs", "L'arrière est dessiné une deuxième fois. « Basse » : une image sur deux.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRROR_QUALITY, 0, mirrorQuality, 0, 0, 1 },
+        { "Rétroviseur virtuel : largeur", "Part de la largeur de l'écran.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRROR_WIDTH, "%", 0, 15, 60, 32, "%.0f %%" },
+        { "Rétroviseur virtuel : distance du haut", "Part de la hauteur de l'écran.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRROR_TOP, "%", 0, 0, 40, 7, "%.0f %%" },
+        { "Rétroviseur virtuel : angle", "Un vrai rétroviseur central montre environ 24 degrés. Plus large : les voitures paraissent plus loin.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRROR_FIELD, 0, 0, 20, 100, 50, "%.0f°" },
+        { "Vue tableau de bord : hauteur", "Ajoutée à la place prévue pour la voiture. Vue sans volant ni pilote, touche E en course.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_HEIGHT, 0, 0, -20, 20, 0, "%.0f cm" },
+        { "Vue tableau de bord : avance", "Vers le pare-brise.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_FORWARD, 0, 0, -30, 50, 0, "%.0f cm" },
+        { "Vue tableau de bord : angle", "Hauteur de l'image. Tant que tu n'y touches pas, celle prévue pour la voiture. Le plus juste dépend de la taille de ton écran et de ta distance.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_FIELD, 0, 0, 30, 90, 65, "%.0f°" }
     };
     static const Option snd[] =
     {
@@ -399,6 +428,9 @@ void pageDisplay()
     choiceNum("Filtrage des textures", "Rend la route nette au loin.", GFSCR_CONF_FILE, Selected, "anisotropic filtering", an, ann, 3, 1);
     choiceNum("Finesse des ombres", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADOW_SIZE, sh, shn, 5, 1024);
     DRAW(gfx);
+
+    part("VUES ET RÉTROVISEURS");
+    DRAW(views);
 
     part("SON");
     DRAW(snd);

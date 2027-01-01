@@ -15,6 +15,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 
 #include <portability.h>
 #include <raceman.h>
@@ -29,13 +30,15 @@ static const char *const Scenarios[] = RM_VALS_SCENARIO;
 static const char *const Rains[] = RM_VALS_RAIN;
 
 // How long the rain takes to get one level stronger or weaker.
-static const double SecondsPerLevel = 40.0;
+static const double SecondsPerLevel = 30.0;
 
 static int scenario = RM_SCENARIO_STEADY;
 static double peak = 0.0;       // level of the heaviest rain
 static double changeAt = 0.0;   // s
 static double duration = 0.0;   // s, expected
 static double lastUpdate = 0.0; // s
+static double cycle = 0.0;     // s, from a shower to the next one
+static double ahead = 0.0;     // s, place in the cycle when the session starts
 static double target = 0.0;     // level the rain is going to
 static double nextTarget = 0.0; // s, "unsettled" only
 
@@ -53,11 +56,8 @@ static double wanted(double t)
     case RM_SCENARIO_CLEAR:
         return t < changeAt ? peak : 0.0;
     case RM_SCENARIO_SHOWERS:
-    {
-        // Two or three showers, not shorter than what can be noticed.
-        const double period = MAX(240.0, duration / 2.5), phase = fmod(t, period) / period;
-        return phase > 0.3 && phase < 0.65 ? peak : 0.0;
-    }
+        // The first 40 % of each cycle is a shower
+        return fmod(t + ahead, cycle) < 0.4 * cycle ? peak : 0.0;
     case RM_SCENARIO_UNSETTLED:
         if (t >= nextTarget)
         {
@@ -113,7 +113,24 @@ void ReWeatherInit()
     lastUpdate = 0.0;
     nextTarget = 0.0;
 
-    publish(scenario == RM_SCENARIO_CLEAR ? peak : 0.0);
+    // Two or three showers, or one every ten minutes in a long race. One time out of three the session
+    // starts under the first one, else it comes within a minute and a half. Not rand(): over the
+    // network, all the computers must have the same one.
+    unsigned dice = (unsigned)(time(NULL) / 86400) * 2654435761u + (unsigned)duration * 40503u;
+    for (const char *c = ReInfo->track->name; c && *c; c++)
+        dice = dice * 31u + (unsigned char)*c;
+    for (int i = 0; i < 2; i++)
+        dice = (dice ^ dice >> 16) * 0x45d9f3bu;
+    dice ^= dice >> 16;
+    cycle = MAX(200.0, MIN(900.0, duration / 2.5));
+    ahead = dice % 3 == 0 ? 0.02 * cycle : cycle - 20.0 - (dice / 3) % 70;
+    target = scenario == RM_SCENARIO_UNSETTLED && dice % 3 == 0 ? peak : 0.0;
+    if (scenario == RM_SCENARIO_UNSETTLED)
+        nextTarget = 20.0 + (dice / 3) % 70;
+
+    const bool raining = scenario == RM_SCENARIO_CLEAR || target > 0.0
+        || (scenario == RM_SCENARIO_SHOWERS && wanted(0.0) > 0.0);
+    publish(raining ? peak : 0.0);
     local->water = local->rain;
     if (local->clouds < TR_CLOUDS_BROKEN)
         local->clouds = TR_CLOUDS_BROKEN;

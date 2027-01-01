@@ -300,6 +300,23 @@ rmUpdateRaceMessages()
 	if (!rmScreenHandle)
 		return;
 
+	// Under the mirror, if there is one at the top. Places and height (480): see raceglscreen.xml
+	static float topUsed = 0.0f;
+	static void *placed = NULL;
+	if (topUsed != GfuiTopUsed() || placed != rmScreenHandle)
+	{
+		topUsed = GfuiTopUsed();
+		placed = rmScreenHandle;
+
+		const int down = topUsed > 0.0f ? std::max(0, 440 - (int)(480 * (1.0f - topUsed)) + 4) : 0;
+
+		GfuiSetPosition(rmScreenHandle, rmMsgId, GFUI_TPL_X, 420 - down);
+		GfuiSetPosition(rmScreenHandle, rmMsgBgId, GFUI_TPL_X, 416 - down);
+		GfuiSetPosition(rmScreenHandle, rmBigMsgId, GFUI_TPL_X, 360 - down);
+		GfuiSetPosition(rmScreenHandle, rmBigMsgBgId, GFUI_TPL_X, 356 - down);
+		rmbMenuChanged = true;
+	}
+
 	// Set the new text for the "message" label if it changed.
 	const char *pszMsg = LmRaceEngine().outData()->_reMessage;
 	if ((pszMsg && rmStrCurMsg != pszMsg) || (!pszMsg && !rmStrCurMsg.empty()))
@@ -512,7 +529,7 @@ rmSkipPreStart(void * /* dummy */)
 {
 	// TODO: move this to a new LmRaceEngine().skipRacePreStart() ...
 	tRmInfo* reInfo = LmRaceEngine().inData();
-    if (reInfo->s->currentTime < -1.0) {
+    if (reInfo->s->currentTime < -1.0 && reInfo->s->_startType == RM_START_COUNTDOWN) {
 		reInfo->s->currentTime = -1.0;
 		reInfo->_reLastRobTime = -1.0;
     }

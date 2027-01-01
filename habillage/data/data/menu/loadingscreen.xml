@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    file                 : loadingscreen.xml
+    created              : 2009
+    copyright            : (C) 2009 by Brian Gavin, Eckhard M. Jaeger
+    web                  : speed-dreams.sourceforge.net
+-->
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+<!--
+
+	Race loading screen (to help the user stay patient)
+
+-->
+<!DOCTYPE params SYSTEM "../tgf/params.dtd">
+<params name="loadingscreen">
+  <section name="tips">
+    <attstr name="text" val="Tip"/>
+    <attstr name="text-fra" val="Conseil"/>
+    <attstr name="text-spa" val="Consejo"/>
+    <attstr name="text-cat" val="Consell"/>
+    <attstr name="text-ru" val="Совет"/>
+    <section name="strings">
+      <section name="1">
+        <attstr name="text" val="Key E: next view. Key 9: mirrors."/>
+        <attstr name="text-fra" val="Touche E : vue suivante. Touche 9 : rétroviseurs."/>
+      </section>
+      <section name="2">
+        <attstr name="text" val="Keys F2 to F11 choose the camera."/>
+        <attstr name="text-fra" val="Les touches F2 à F11 choisissent la caméra."/>
+      </section>
+      <section name="3">
+        <attstr name="text" val="Five red lights: wait until they all go out. Too early: +5 s."/>
+        <attstr name="text-fra" val="Cinq feux rouges : attends qu'ils s'éteignent tous. Trop tôt : +5 s."/>
+      </section>
+      <section name="4">
+        <attstr name="text" val="Yellow flag: slow down, no overtaking."/>
+        <attstr name="text-fra" val="Drapeau jaune : ralentis, interdit de doubler."/>
+      </section>
+      <section name="5">
+        <attstr name="text" val="Blue flag: let the faster car pass."/>
+        <attstr name="text-fra" val="Drapeau bleu : laisse passer, il a un tour d'avance."/>
+      </section>
+      <section name="6">
+        <attstr name="text" val="Track limits: three warnings, then +5 s each time."/>
+        <attstr name="text-fra" val="Limites de piste : trois avertissements, puis +5 s à chaque fois."/>
+      </section>
+      <section name="7">
+        <attstr name="text" val="Rolling start: no overtaking before the start line."/>
+        <attstr name="text-fra" val="Départ lancé : on ne double pas avant la ligne de départ."/>
+      </section>
+      <section name="8">
+        <attstr name="text" val="Cold tyres grip less: be careful during the first lap."/>
+        <attstr name="text-fra" val="Pneus froids : moins d'adhérence. Prudence au premier tour."/>
+      </section>
+      <section name="9">
+        <attstr name="text" val="On a wet track, brake earlier and avoid the puddles."/>
+        <attstr name="text-fra" val="Piste mouillée : freine plus tôt et évite les flaques."/>
+      </section>
+      <section name="10">
+        <attstr name="text" val="The track dries first where the cars drive."/>
+        <attstr name="text-fra" val="La piste sèche d'abord là où passent les voitures."/>
+      </section>
+      <section name="11">
+        <attstr name="text" val="Key I: telemetry. Its place and its size are in the launcher."/>
+        <attstr name="text-fra" val="Touche I : télémétrie. Sa place et sa taille se règlent dans le launcher."/>
+      </section>
+      <section name="12">
+        <attstr name="text" val="Keys 1 to 8 show or hide the parts of the display."/>
+        <attstr name="text-fra" val="Les touches 1 à 8 montrent ou cachent les éléments de l'écran."/>
+      </section>
+      <section name="13">
+        <attstr name="text" val="Ctrl+8: move the parts of the display with the mouse."/>
+        <attstr name="text-fra" val="Ctrl+8 : déplace les éléments de l'écran à la souris."/>
+      </section>
+      <section name="14">
+        <attstr name="text" val="Key L: lights. Key G: high beams."/>
+        <attstr name="text-fra" val="Touche L : phares. Touche G : feux de route."/>
+      </section>
+      <section name="15">
+        <attstr name="text" val="Keys A and T: ABS and traction control."/>
+        <attstr name="text-fra" val="Touches A et T : ABS et antipatinage."/>
+      </section>
+      <section name="16">
+        <attstr name="text" val="Not smooth? Launcher, Display page: lower the effects one by one."/>
+        <attstr name="text-fra" val="Ça rame ? Launcher, page Affichage : baisse les effets un par un."/>
+      </section>
+      <section name="17">
+        <attstr name="text" val="Key F1: all the keys."/>
+        <attstr name="text-fra" val="Touche F1 : toutes les touches."/>
+      </section>
+    </section>
+  </section>
+  <section name="properties">
+    <!-- Number of lines -->
+    <attnum name="nLines" val="15"/>
+    <!-- Y coordinate of the top line, and number of pixels separating the lines-->
+    <attnum name="yTopLine" val="275"/>
+    <attnum name="yLineShift" val="16"/>
+    <!-- for each line i, from 0 (top) to nLines-1 (bottom),
+         alpha color field = alpha0 + alphaSlope * i -->
+    <attnum name="alpha0" val="0.2"/>
+    <attnum name="alphaSlope" val="0.0533"/>
+  </section>
+  <section name="template controls">
+    <!-- Each line -->
+    <section name="line">
+      <attstr name="type" val="label"/>
+      <attnum name="max len" val="100"/>
+      <attnum name="x" val="100"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="font" val="small_t"/>
+    </section>
+  </section>
+  <section name="dynamic controls">
+    <section name="titlelabel">
+      <attstr name="type" val="label"/>
+      <attstr name="text" val=""/>
+      <attnum name="x" val="300"/>
+      <attnum name="y" val="430"/>
+      <attnum name="width" val="400"/>
+      <attstr name="color" val="0xFFFFFF"/>
+      <attstr name="font" val="medium_t"/>
+      <attstr name="h align" val="left"/>
+      <attstr name="bg image" val="data/img/header-background.png"/>
+      <attnum name="bg image padding top" val="15"/>
+      <attnum name="bg image padding bottom" val="15"/>
+      <attnum name="bg image padding left" val="30"/>
+      <attnum name="bg image padding right" val="15"/>
+    </section>
+    <section name="tiplabel">
+      <attstr name="type" val="label"/>
+      <attnum name="x" val="0"/>
+      <attnum name="y" val="300"/>
+      <attstr name="text" val=""/>
+      <attstr name="h align" val="center"/>
+      <attnum name="width" val="640"/>
+      <attstr name="font" val="medium_t"/>
+      <attstr name="color" val="0xFFFFFF"/>
+    </section>
+  </section>
+  <section name="static controls">
+    <section name="1">
+      <attstr name="type" val="static image"/>
+      <attnum name="x" val="-10"/>
+      <attnum name="y" val="375"/>
+      <attnum name="width" val="130"/>
+      <attnum name="height" val="95"/>
+      <attstr name="use x margin" val="no"/>
+      <attstr name="image" val="data/img/sd-logo-big.png"/>
+    </section>
+  </section>
+</params>

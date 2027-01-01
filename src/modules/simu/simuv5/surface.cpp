@@ -11,7 +11,9 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <cmath>
 #include <cstring>
+#include <vector>
 #include "sim.h"
 #include "surface.h"
 
@@ -33,17 +35,22 @@ const tCompound SimCompounds[TYRE_NB] =
     {4.0f, 273.15f + 15.0f, 42.0f, 0.70f}  // snow
 };
 
-// Grip on asphalt when dry, wet and flooded, below the speed of aquaplaning.
+// Grip on asphalt when dry, wet and flooded, at 50 km/h. Aquaplaning comes on top.
+// Rain tyres on a wet track against slicks on a dry one: about three quarters. Rubber loses 20 to 30 %
+// of its friction on wet asphalt (Persson et al., "Sealing is at the origin of rubber slipping on
+// wet roads"), and the GT3 cars at the Nurburgring in 2024 lapped 13 s slower, 11 %, in the
+// heavy rain: with lap times going as the square root of the grip, 20 %. Slicks in the wet, and the
+// split between the compounds, are estimates.
 static const tdble Tarmac[TYRE_NB][3] =
 {
-    {1.00f, 0.66f, 0.46f},
-    {1.06f, 0.64f, 0.42f},
-    {1.00f, 0.66f, 0.46f},
-    {0.95f, 0.63f, 0.44f},
-    {0.90f, 0.83f, 0.66f},
-    {0.80f, 0.82f, 0.76f},
-    {0.80f, 0.70f, 0.60f},
-    {0.76f, 0.66f, 0.56f}
+    {1.00f, 0.60f, 0.42f},
+    {1.06f, 0.56f, 0.35f},
+    {1.00f, 0.58f, 0.38f},
+    {0.95f, 0.56f, 0.37f},
+    {0.90f, 0.75f, 0.57f},
+    {0.80f, 0.77f, 0.67f},
+    {0.80f, 0.64f, 0.53f},
+    {0.76f, 0.60f, 0.49f}
 };
 
 // On the other grounds, relative to the friction given by the track.
@@ -62,6 +69,92 @@ static const tdble Loose[TYRE_NB][4] =
 
 static tTrack *Track = NULL;
 static double SinceRefresh = 0.0;
+
+// The dry line: how much of the water is left on each square of the ground, seen from above.
+static std::vector<float> Drying;
+static size_t DryingNext = 0;   // squares are filled again little by little, a part of them at each step
+static bool DryingUsed = false;
+
+static void startDrying(tTrack *track)
+{
+    tTrackLocalInfo *local = &track->local;
+    const float w = MAX(50.0f, track->max.x - track->min.x + 20.0f), h = MAX(50.0f, track->max.y - track->min.y + 20.0f);
+
+    local->dryingCell = MAX(0.75f, MAX(w, h) / 2048.0f);
+    local->dryingW = (int)ceilf(w / local->dryingCell);
+    local->dryingH = (int)ceilf(h / local->dryingCell);
+    local->dryingX = track->min.x - 10.0f;
+    local->dryingY = track->min.y - 10.0f;
+    Drying.assign((size_t)local->dryingW * local->dryingH, 1.0f);
+    local->drying = &Drying[0];
+    DryingNext = 0;
+    DryingUsed = false;
+}
+
+static int square(tdble x, tdble y)
+{
+    const tTrackLocalInfo *local = &Track->local;
+    const int i = (int)((x - local->dryingX) / local->dryingCell), j = (int)((y - local->dryingY) / local->dryingCell);
+
+    return i < 1 || j < 1 || i >= local->dryingW - 1 || j >= local->dryingH - 1 ? -1 : j * local->dryingW + i;
+}
+
+tdble SimSurfaceWetAt(tdble x, tdble y)
+{
+    if (!DryingUsed || SimWetness <= 0.0f)
+        return SimWetness;
+
+    const int i = square(x, y);
+
+    return i < 0 ? SimWetness : SimWetness * Drying[i];
+}
+
+// Each tyre throws away or wipes off about 2 % of the water it rolls on, an estimate: a dry line shows
+// after some fifty passages, as when a field of cars laps for ten minutes.
+void SimSurfaceRoll(tdble x, tdble y, tdble distance)
+{
+    if (SimWetness < 0.02f)
+        return;
+
+    const int i = square(x, y);
+
+    if (i < 0)
+        return;
+
+    const float part = 0.018f * MIN(1.0f, distance / Track->local.dryingCell);
+
+    DryingUsed = true;
+    for (int dy = -1; dy <= 1; dy++)
+        for (int dx = -1; dx <= 1; dx++)
+            Drying[i + dy * Track->local.dryingW + dx] *= 1.0f - part * (dx || dy ? 0.4f : 1.0f);
+}
+
+// Rain falls on the line as elsewhere, and water runs back to it.
+static void wetAgain(double dt)
+{
+    if (!DryingUsed || Drying.empty())
+        return;
+
+    const size_t nb = MIN(Drying.size(), Drying.size() / 500 + 1);
+    const float back = (float)MIN(1.0, dt * ((double)Drying.size() / nb)
+        * (SimWetness < 0.02f ? 1.0 : 0.0006 + 0.020 * Track->local.rainLevel));
+
+    for (size_t n = 0; n < nb; n++)
+    {
+        Drying[DryingNext] += (1.0f - Drying[DryingNext]) * back;
+        if (++DryingNext >= Drying.size())
+            DryingNext = 0;
+    }
+}
+
+void SimSurfaceShutdown(void)
+{
+    if (Track)
+        Track->local.drying = NULL;
+    Track = NULL;
+    Drying.clear();
+    DryingUsed = false;
+}
 
 static int kindOf(const char *material)
 {
@@ -222,6 +315,7 @@ void SimSurfaceInit(tTrack *track)
         cover(surf, state);
     }
 
+    startDrying(track);
     refreshFriction();
     track->local.wetness = SimWetness;
     GfLogInfo("Track state %d, wetness %.2f, best tyre %d\n", state, SimWetness,
@@ -230,11 +324,11 @@ void SimSurfaceInit(tTrack *track)
 
 void SimSurfaceUpdate(double dt)
 {
-    // Rain wets the track in a couple of minutes, it takes longer to dry. The cars
-    // help: with a changing weather, a dry line comes back during the race.
+    // Rain wets the track in a couple of minutes. Without cars it takes the best part of an hour to
+    // dry, standing water running off sooner: they make a dry line long before, see SimSurfaceRoll.
     SimRain = Track->local.rainLevel;
     const tdble target = rainWetness(SimRain);
-    const tdble tau = target > SimWetness ? 120.0f : Track->local.changing ? 300.0f : 800.0f;
+    const tdble tau = target > SimWetness ? 120.0f : SimWetness > 0.6f ? 700.0f : 2400.0f;
 
     if (Track->local.state != TR_STATE_FLOODED || target > 0.0f || SimWetness > 0.0f)
         SimWetness += (target - SimWetness) * (tdble)(dt / tau);
@@ -242,6 +336,7 @@ void SimSurfaceUpdate(double dt)
     // The friction of the surfaces, which the robots planned their lines and speeds with,
     // is left alone : see SimSurfaceAdvise.
     Track->local.wetness = SimWetness;
+    wetAgain(dt);
 }
 
 void SimSurfaceAdvise(tSituation *s)
@@ -265,7 +360,7 @@ void SimSurfaceAdvise(tSituation *s)
         const tdble grip = SimSurfaceGrip(&road, car->wheel[0].tireSet, 45.0f, false).grip;
 
         // Robots need some margin when the ground does not forgive.
-        tdble margin = 1.0f - 0.25f * MIN(1.0f, 2.0f * SimWetness);
+        tdble margin = 1.0f - 0.08f * MIN(1.0f, 2.0f * SimWetness);
         if (road.kind == TR_KIND_SNOW || road.kind == TR_KIND_ICE)
             margin = 0.70f;
         else if (road.kind == TR_KIND_DIRT)
@@ -276,9 +371,12 @@ void SimSurfaceAdvise(tSituation *s)
     }
 }
 
-tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry)
+tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet)
 {
     tGroundGrip g;
+
+    if (wet < 0.0f)
+        wet = SimWetness;
 
     if (compound < 0 || compound >= TYRE_NB)
         compound = 0;
@@ -310,18 +408,22 @@ tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble spe
         g.stiffness *= 0.95f;
         break;
     default:
-        g.grip = surface->kFrictionDry * interpolate(Tarmac[compound], SimWetness);
+        g.grip = surface->kFrictionDry * interpolate(Tarmac[compound], wet);
         if (ownDry)
             g.grip /= Tarmac[compound][0];
         // Painted kerbs are slippery as soon as they are damp
         if (surface->kind == TR_KIND_KERB)
-            g.grip *= 1.0f - 0.30f * MIN(1.0f, 3.0f * SimWetness);
-        g.stiffness *= 1.0f - 0.12f * SimWetness;
+            g.grip *= 1.0f - 0.30f * MIN(1.0f, 3.0f * wet);
+        g.stiffness *= 1.0f - 0.12f * wet;
+
+        // The less time the tread has to drive the water away, the less it grips: nothing below
+        // 50 km/h, a lot near 100 (measures of Gallaway and others). Fewer grooves, more loss.
+        g.grip *= 1.0f - MIN(1.0f, 1.5f * wet) * MIN(0.30f, 0.14f * MAX(0.0f, speed - 14.0f) / SimCompounds[compound].hydro);
 
         // Aquaplaning: standing water lifts the tyre, the more so as it is fast
-        if (SimWetness > 0.4f)
+        if (wet > 0.4f)
         {
-            const tdble depth = (SimWetness - 0.4f) / 0.6f;
+            const tdble depth = (wet - 0.4f) / 0.6f;
             const tdble excess = (speed - SimCompounds[compound].hydro * (1.3f - 0.3f * depth)) / 18.0f;
 
             g.grip *= 1.0f - 0.65f * depth * MAX(0.0f, MIN(1.0f, excess));

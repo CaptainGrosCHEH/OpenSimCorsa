@@ -46,6 +46,7 @@
 #include "racesituation.h"
 #include "raceweather.h"
 #include "racestage.h"
+#include "racecontrol.h"
 
 #include "raceresults.h"
 #include "racemessage.h"
@@ -215,7 +216,9 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
         }
     }
 
-    if (s->currentTime < -2.0)
+    const bool countdown = s->_startType == RM_START_COUNTDOWN;
+
+    if (countdown && s->currentTime < -2.0)
     {
         std::ostringstream ossMsg;
         ossMsg << ReSituation::self().tr("racestart");
@@ -225,7 +228,9 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
     }
 
     //GfLogDebug("ReSituationUpdater::runOneStep: currTime=%.3f\n", s->currentTime);
-    if (s->currentTime >= -2.0 && s->currentTime < deltaTimeIncrement - 2.0) {
+    if (!countdown)
+        ; // See racecontrol.cpp
+    else if (s->currentTime >= -2.0 && s->currentTime < deltaTimeIncrement - 2.0) {
         const char *text = ReSituation::self().tr("ready");
         ReRaceMsgSetBig(pCurrReInfo, text, 1.0);
         GfLogInfo("Ready.\n");
@@ -282,6 +287,8 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
         s->accelTime = s->currentTime;
 
     ReWeatherUpdate();
+    if (replayReplay == 0)
+        ReControlStep(deltaTimeIncrement);
 
     GfProfStartProfile("rbDrive*");
     GfSchedBeginEvent("raceupdate", "robots");
@@ -301,6 +308,8 @@ void ReSituationUpdater::runOneStep(double deltaTimeIncrement)
                     s->cars[i]->_brakeCmd = 1.0f;
                     s->cars[i]->_gearCmd = 0;
                 }
+                else if (replayReplay == 0)
+                    ReControlDrive(s->cars[i]);
             }
             else if (! (s->cars[i]->_state & RM_CAR_STATE_ENDRACE_CALLED ) && ( s->cars[i]->_state & RM_CAR_STATE_OUT ) == RM_CAR_STATE_OUT )
             { // No simu, look if it is out

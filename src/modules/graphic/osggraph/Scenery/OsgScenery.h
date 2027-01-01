@@ -79,6 +79,7 @@ class SDTrackLights
 private:
     class Internal;
     Internal *internal;
+    const tTrack *track;
 
     osg::ref_ptr<osg::Group> _osgtracklight;
 
@@ -90,7 +91,7 @@ public:
     ~SDTrackLights(void);
 
     void build(const tTrack *track);
-    void update(double currentTime, double totTime, int raceType);
+    void update(const tSituation *s);
 
     osg::ref_ptr<osg::Group> getTrackLight() { return _osgtracklight.get(); }
 };
@@ -134,7 +135,7 @@ public:
     int LoadScene(const tTrack *track);
     void ShutdownScene(void);
     void reposition(double X, double Y, double Z);
-    void update_tracklights(double currentTime, double totTime, int raceType);
+    void update_tracklights(const tSituation *s);
 
     inline static double getWorldX(){return grWrldX;}
     inline static double getWorldY(){return grWrldY;}

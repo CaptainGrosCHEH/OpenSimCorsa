@@ -50,6 +50,8 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
     dirt.f = 0.0f;
 	snow.a = 0.0f;
 	snow.f = 0.0f;
+	water.a = roof.a = 0.0f;
+	water.f = roof.f = 1.0f;
     road.a = 0.0f;
     road.f = 0.0f;
     skid_metal.a = 0.0f;
@@ -330,6 +332,17 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
 	road_scrub.f = 0.0f;
 	snow.a = 0.0;
 	snow.f = 0.0f;
+	{
+		// The hiss of the water thrown by the tread grows with the speed, and covers the noise of the road
+		const float fast = MIN(1.0f, (float)fabs(car->_speed_x) / 45.0f), wet = MIN(1.0f, 2.0f * car->priv.wetHere);
+		const bool inside = listener_place == Camera::InCabin && listener_car == car->index;
+
+		water.a = 0.55f * wet * fast * sqrtf(fast);
+		water.f = 0.75f + 0.45f * fast;
+		// Drops hit harder as the car goes towards them
+		roof.a = inside ? 0.65f * MIN(1.0f, car->priv.rainHere / 2.5f) * (1.0f + 0.5f * fast) : 0.0f;
+		roof.f = 1.0f;
+	}
 
     float car_speed2 = car->_speed_x * car->_speed_x + car->_speed_y * car->_speed_y;
     bool flag = false;

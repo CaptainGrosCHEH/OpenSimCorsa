@@ -140,6 +140,16 @@ class SDHUD
         std::string selectedWidgetGroup;
         void *paramHandle;
 
+        // Beside the boxes of the place and of the lap: the time left, and the one of this lap
+        struct SmallBox
+        {
+            osg::ref_ptr<osg::Geometry> image;
+            osg::ref_ptr<osgText::Text> title, value;
+        } timeLeft, lapTime;
+
+        void addSmallBox(SmallBox &box, const char *title);
+        void updateSmallBox(SmallBox &box, bool visible, const std::string &value, const osg::BoundingBox &beside);
+
         static osg::Vec3 calculatePosition(osg::BoundingBox mybb, const std::string &objPoint,
                                            osg::BoundingBox bb, const std::string &referenceObjPoint,
                                            float verticalModifier, float horizontalModifier);

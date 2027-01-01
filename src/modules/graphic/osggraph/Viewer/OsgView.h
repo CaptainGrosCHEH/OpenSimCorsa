@@ -22,7 +22,11 @@
 
 #include "OsgCamera.h"		//SDCameras
 
+#include <string>
 #include <osg/FrontFace>
+#include <osg/Geode>
+#include <osg/Texture2D>
+#include <osg/Uniform>
 
 struct Situation;
 struct CarElt;
@@ -39,7 +43,6 @@ protected:
     osg::Camera *cam;
     osg::Camera *mirrorCam;
     osg::FrontFace *camFrontFace;
-    osg::FrontFace *mirrorCamFrontFace;
 
     int id;
     int x, y, width, height;
@@ -50,8 +53,15 @@ protected:
 
     bool selectNextFlag;
     bool selectPrevFlag;
-    bool mirrorFlag;
-    bool hasChangedMirrorFlag;
+    std::string mirrors;        // GR_VAL_MIRRORS_*
+    float mirrorWidth, mirrorTop, mirrorField;
+    bool mirrorEveryOther;      // drawn every other time
+    unsigned frames;
+    osg::ref_ptr<osg::Geode> virtualMirror;
+    osg::ref_ptr<osg::Uniform> virtualField;
+
+    bool inCabin() const;
+    void updateMirrors(tSituation *s);
 
     SDCameras *cameras;
     SDCarCamMirror * mirror;
@@ -80,7 +90,7 @@ public:
     inline void selectPrevCar(void) { selectPrevFlag = true; }
 
     void switchMirror(void);
-    void de_activateMirror();
+    osg::Geode *createVirtualMirror(osg::Texture2D *behind);
 
     inline tCarElt *getCurrentCar(void) { return curCar; }
     inline SDCameras *getCameras() { return cameras; }
@@ -93,7 +103,6 @@ public:
     inline osg::Camera *  getOsgMirrorCam(void) { return mirrorCam; }
 
     inline osg::FrontFace *  getOsgCamFrontFace(void) { return camFrontFace; }
-    inline osg::FrontFace *  getOsgMirrorCamFrontFace(void) { return mirrorCamFrontFace; }
 
     inline int  getScreenXPos(void) const { return x; }
     inline int  getScreenYPos(void) const { return y; }

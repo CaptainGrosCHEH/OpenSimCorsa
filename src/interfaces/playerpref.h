@@ -69,6 +69,9 @@
 #define HM_ATT_INDRIGHT_CMD	"right indicator cmd"
 #define HM_ATT_INDRIGHT_MIN	"right indicator min"
 #define HM_ATT_INDRIGHT_MAX	"right indicator max"
+#define HM_ATT_MIRROR_CMD	"mirror cmd"
+#define HM_ATT_MIRROR_MIN	"mirror min"
+#define HM_ATT_MIRROR_MAX	"mirror max"
 #define HM_ATT_SPDLIM_CMD	"Speed Limiter"
 #define HM_ATT_SPDLIM_MIN	"Speed Limiter min"
 #define HM_ATT_SPDLIM_MAX	"Speed Limiter max"
@@ -232,9 +235,10 @@ typedef enum {
 #define CMD_LOOKBACK 28
 #define CMD_TELEMETRY 29	/* only set in the launcher, not part of the list of the in-game menu below */
 #define CMD_CAMERA 30	/* the same */
-#define CMD_LIGHT2 31	/* the same, and the two next ones */
+#define CMD_LIGHT2 31	/* the same, and the next ones */
 #define CMD_INDLEFT 32
 #define CMD_INDRIGHT 33
+#define CMD_MIRROR 34
 
 #define CMD_END_OF_LIST 28	/* Change this to same value as last item */
 

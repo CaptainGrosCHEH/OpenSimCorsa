@@ -53,6 +53,7 @@ Règles :
   `src/modules/graphic/osggraph/` : image. `src/modules/sound/snddefault/` : sons, moteur simulé.
   `src/libs/robottools/rthumandriver.cpp` : commandes du joueur, boîte. `src/libs/tgfclient/` :
   volant, retour de force. `src/modules/userinterface/legacymenu/racescreens/telemetry.cpp` : télémétrie.
+- `src/modules/racing/standardgame/racecontrol.cpp` : départs, drapeaux, limites de piste, pénalités, robots qui obéissent.
 - `src/libs/tgfclient/french.cpp` : textes français de ce que les données n'ont qu'en anglais.
   `src/modules/graphic/osggraph/Render/OsgParticles.cpp` : fumée, poussière, traces de pneus, flammes.
   `src/modules/graphic/osggraph/Car/OsgCockpit.cpp` : instruments du cockpit.

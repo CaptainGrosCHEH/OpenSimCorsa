@@ -48,6 +48,7 @@
 #include "racemain.h"
 #include "raceweather.h"
 #include "racestage.h"
+#include "racecontrol.h"
 
 // Initialise state
 bool NoCleanupNeeded = true;
@@ -182,6 +183,12 @@ ReRaceEventInit(void)
 
 void ReInitRules(tRmInfo* ReInfo)
 {
+    ReInfo->raceRules.enabled = 0;
+
+    // Flags of the marshals?
+    if (!strcmp(GfParmGetStr(ReInfo->params, ReInfo->_reRaceName, RM_ATTR_FLAGS, RM_VAL_YES), RM_VAL_YES))
+        ReInfo->raceRules.enabled |= RmRaceRules::FLAGS;
+
     // Invalidate best lap time when wall is hit?
     const char* value = GfParmGetStr(ReInfo->params, ReInfo->_reRaceName, RM_ATTR_INVALIDATE_BEST_LAP_WALL_TOUCH, RM_VAL_YES);
     if (!strcmp(value, RM_VAL_YES)) {
@@ -922,11 +929,14 @@ ReRaceRealStart(void)
 
     // More initializations.
     ReInfo->_reTimeMult = 1.0;
-    ReInfo->_reLastRobTime = -1.0;
     if (NetGetNetwork())
+    {
+        ReControlBegin();
         ReInfo->s->currentTime = GfTimeClock() - NetGetNetwork()->GetRaceStartTime();
+    }
     else
-        ReInfo->s->currentTime = -2.0;	// We start 2 seconds before the real race start
+        ReInfo->s->currentTime = ReControlBegin();
+    ReInfo->_reLastRobTime = MIN(-1.0, ReInfo->s->currentTime);
     ReInfo->s->deltaTime = RCM_MAX_DT_SIMU;
     ReInfo->s->_raceState = RM_RACE_STARTING;
 

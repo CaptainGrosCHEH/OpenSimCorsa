@@ -57,6 +57,7 @@ static const Command Commands[] =
     { Button, "Feux de route (touche G)", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_LIGHT2_CMD, 0, 0, 0 },
     { Button, "Clignotant gauche", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_INDLEFT_CMD, 0, 0, 0 },
     { Button, "Clignotant droit", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_INDRIGHT_CMD, 0, 0, 0 },
+    { Button, "Rétroviseurs (touche 9)", "Appuie sur le bouton ou la touche du clavier voulus.", HM_ATT_MIRROR_CMD, 0, 0, 0 },
     { Button, "Regarder à gauche", "Appuie sur le bouton voulu.", HM_ATT_LEFTGLANCE, 0, 0, 0 },
     { Button, "Regarder à droite", "Appuie sur le bouton voulu.", HM_ATT_RIGHTGLANCE, 0, 0, 0 },
     { Button, "Regarder derrière", "Appuie sur le bouton voulu.", HM_ATT_CAM_LOOKBACK, 0, 0, 0 },

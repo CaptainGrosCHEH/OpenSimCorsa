@@ -24,6 +24,17 @@ uniform vec3 zenith;          // colour of the sky
 
 //@ombres
 //@phares
+//@reflets
+uniform sampler2D sechage;    // water left by the cars, seen from above
+uniform vec4 placeSechage;    // its corner, and 1 / its size
+
+// Smooth noise over tens of metres that does not seem to repeat itself
+float taches(vec2 p)
+{
+    vec2 q = vec2(0.80 * p.x - 0.60 * p.y, 0.60 * p.x + 0.80 * p.y);
+    float t = 0.50 * texture2D(grain, p * 0.0113).a + 0.30 * texture2D(grain, q * 0.0371 + 0.31).a + 0.20 * texture2D(grain, q * 0.0917 + 0.77).a;
+    return clamp((t - 0.5) * 2.6 + 0.5, 0.0, 1.0);
+}
 
 vec3 bumped(vec3 n, vec2 uv)
 {
@@ -61,19 +72,27 @@ void main()
     float gris = max(base.r, max(base.g, base.b)) - min(base.r, min(base.g, base.b));
     float bitume = route * (1.0 - smoothstep(0.06, 0.16, gris)) * smoothstep(0.7, 0.9, dot(n, up));
     vec3 lisse = n;
-    float creux = 1.0, flaque = 0.0;
+    float creux = 1.0, flaque = 0.0, mouille = eau;
+
+    if (eau > 0.01 && placeSechage.z > 0.0)
+    {
+        mouille = eau * texture2D(sechage, (sol - placeSechage.xy) * placeSechage.zw).r;
+        // The images are darkened for the wetness of the whole track, see TrackCover
+        base.rgb *= mix(1.0, (1.0 - 0.45 * min(1.0, 1.6 * mouille)) / (1.0 - 0.45 * min(1.0, 1.6 * eau)), route);
+    }
 
     if (bitume > 0.01)
     {
         vec4 g1 = texture2D(grain, sol * 0.61), g2 = texture2D(grain, sol * 0.173 + vec2(0.37, 0.71));
-        float tache = texture2D(grain, sol * 0.021).a;
+        float tache = taches(sol * 1.8);
         vec2 bosse = (g1.rg - 0.5) * 1.1 + (g2.rg - 0.5) * 0.5;
         vec3 x = normalize(cote), y = cross(up, x);
 
-        n = normalize(n + bitume * (1.0 - 0.75 * min(1.0, eau * 1.4)) * (x * bosse.x + y * bosse.y));
+        n = normalize(n + bitume * (1.0 - 0.75 * min(1.0, mouille * 1.4)) * (x * bosse.x + y * bosse.y));
         creux = mix(1.0, 0.80 + 0.40 * g1.b, bitume * 0.75) * mix(1.0, 0.94 + 0.12 * tache, bitume);
         // Water stays in the hollows first
-        flaque = smoothstep(0.95 - 0.75 * eau, 1.15 - 0.75 * eau, 0.6 * tache + 0.4 * g2.b + 0.25 * eau);
+        float niveau = mix(0.82, 0.40, mouille);
+        flaque = smoothstep(niveau, niveau + 0.10, taches(sol) + 0.10 * (0.5 - g2.b)) * smoothstep(0.15, 0.35, mouille);
     }
 
     // Same colours as the fixed lighting: in the shade, and flat in the sun.
@@ -93,7 +112,7 @@ void main()
 
     // A wet road is a mirror: it sends the light of the headlights away, not back
     if (nbPhares > 0)
-        color += base.rgb * creux * phares(pos, n, mix(0.45, 0.30 * (1.0 - 0.65 * eau), bitume));
+        color += base.rgb * creux * phares(pos, n, mix(0.45, 0.30 * (1.0 - 0.65 * mouille), bitume));
 
     vec3 h = normalize(l + v);
     float rasant = 1.0 - clamp(dot(lisse, v), 0.0, 1.0);
@@ -104,12 +123,19 @@ void main()
         float eclat = pow(max(dot(n, h), 0.0), 28.0) * (0.10 + 0.75 * pow(rasant, 4.0));
         color += bitume * eclat * vu * soleil * (1.0 - 0.6 * pluie);
     }
-    if (eau > 0.02 && route > 0.5)
+    if (mouille > 0.02 && route > 0.5)
     {
-        float film = clamp(eau * 1.5, 0.0, 1.0) * mix(0.45, 1.0, flaque) * smoothstep(0.7, 0.9, dot(lisse, up));
+        float film = clamp(mouille * 1.5, 0.0, 1.0) * mix(0.72, 1.0, flaque) * smoothstep(0.7, 0.9, dot(lisse, up));
         vec3 m = normalize(mix(n, lisse, 0.55 + 0.40 * flaque));
         vec3 r = reflect(-v, m);
         vec3 reflet = mix(gl_Fog.color.rgb, zenith, sqrt(clamp(dot(r, up), 0.0, 1.0)));
+
+        // Cars, lights, trees: near, where the eye tells them apart
+        if (film > 0.05 && pos.z > -140.0 && imageUtile(pos))
+        {
+            vec4 vrai = reflets(pos + up * 0.02, reflect(-v, lisse), mix(0.16, 0.03, flaque));
+            reflet = mix(reflet, vrai.rgb, vrai.a);
+        }
         float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(m, v), 0.0, 1.0), 5.0);
 
         color = mix(color, reflet, clamp(f * film, 0.0, 0.85));

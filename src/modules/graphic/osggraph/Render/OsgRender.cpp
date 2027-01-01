@@ -355,6 +355,9 @@ void SDRender::Init(const tTrack *track)
     if (SDRain > 0 || track->local.changing)
     {
         precipitation = new osgParticle::PrecipitationEffect;
+        // Drops hide nothing: with their depth, they made holes in the reflections and in the hollows
+        precipitation->getOrCreateStateSet()->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false),
+            osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
         m_Root->addChild(precipitation.get());
     }
 
@@ -850,6 +853,9 @@ void SDRender::UpdateRain()
 
     TrackCover::update(track->local.wetness);
     SDEffects::update(track->local.wetness, track->local.rainLevel, SkyColor);
+    if (track->local.wetness > 0.02f)
+        SDEffects::updateDrying(track->local.drying, track->local.dryingW, track->local.dryingH,
+            track->local.dryingX, track->local.dryingY, track->local.dryingCell, GfTimeClock());
 
     // Building the drops takes time: not at each frame.
     if (!precipitation.valid() || (fabs(level - shownRain) < 0.2f && (level > 0.0f) == (shownRain > 0.0f)))

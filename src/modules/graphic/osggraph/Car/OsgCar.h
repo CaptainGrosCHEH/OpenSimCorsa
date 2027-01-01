@@ -78,6 +78,32 @@ private :
 
     std::vector<SDCarLight> lights;
     osg::ref_ptr<osg::StateSet> needlesLit;
+
+    struct Wiper
+    {
+        osg::ref_ptr<osg::MatrixTransform> blade;
+        osg::Vec3 place, axis;
+        float angle;    // rad, of a whole sweep
+    };
+    std::vector<Wiper> wipers;
+    double wiperPhase;  // 0 to 1: there and back
+    double wiperRest;   // s, before the next sweep
+    double wiperLast;
+    double wiperStart;  // s, last time they left their place
+
+    enum { Drops, Time, Open, Back, Start, Length, Side, Speed, NbGlass };
+    osg::ref_ptr<osg::Uniform> glass[NbGlass];  // for the drops on the windscreen
+    float glassWet;
+
+    void wetWindscreen(osg::Node *car);
+    void updateWindscreen(double now);
+
+    osg::ref_ptr<osg::Uniform> mirrorsInUse, mirrorsTangents;
+    float mirrorField;      // deg, what they all show together. 0: no mirrors
+    void loadMirrors(osg::Node *body);
+
+    void loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded);
+    void updateWipers(double now);
     int headlights;         // how many
     osg::Vec3 headPlace;    // the middle of them, in the axes of the car
     float headHalf;         // m, from there to each side
@@ -133,6 +159,11 @@ public :
     void updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, SDCamera *cam);
     void updateShadingParameters(const osg::Matrixf &modelview);
     bool getBeam(SDBeams::Beam &beam) const;
+
+    bool hasMirrors() const { return mirrorField > 0.0f; }
+    float getMirrorField() const { return mirrorField; }
+    void useMirrors(bool yes);
+    void setMirrorTangents(const osg::Vec2 &t);
 
     SDWheels    wheels;
 };

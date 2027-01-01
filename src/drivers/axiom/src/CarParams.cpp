@@ -97,6 +97,18 @@ void CarParams::readPrivateSection(const MyParam& param, bool qualif, int rain)
         mRain = 3;
     }
 
+    // Most cars have no setting for the rain: zero, and the robot could neither turn nor brake.
+    // The friction of the track already tells how wet it is, only some margin is needed.
+    if (rain > 0)
+    {
+        if (mMuScale <= 0)
+            mMuScale = 0.95 * param.getNum("private", "mu scale");
+        if (mBrakeMuFactor <= 0)
+            mBrakeMuFactor = 0.90 * param.getNum("private", "brake mu factor");
+        if (mBrakeMuFactorCold <= 0)
+            mBrakeMuFactorCold = 0.90 * param.getNum("private", "brake mu factor cold");
+    }
+
     if(mBrakeMuPitFactor == 0)
         mBrakeMuPitFactor = 0.70;
 

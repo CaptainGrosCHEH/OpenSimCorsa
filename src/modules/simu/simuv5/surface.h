@@ -55,7 +55,16 @@ void SimSurfaceUpdate(double dt);
 void SimSurfaceAdvise(tSituation *s);
 
 // ownDry: whether the mu of the tyre is already the one of its compound.
-tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry);
+// Wet: of this place, or the one of the whole track.
+tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet = -1.0f);
+
+// How wet the tarmac is at a place, where the cars have driven the water away or not.
+tdble SimSurfaceWetAt(tdble x, tdble y);
+
+// A tyre rolls there, over that distance.
+void SimSurfaceRoll(tdble x, tdble y, tdble distance);
+
+void SimSurfaceShutdown(void);
 
 // The compound with the best grip on the main track now.
 int SimSurfaceBestCompound(void);

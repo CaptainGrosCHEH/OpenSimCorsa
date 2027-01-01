@@ -423,6 +423,18 @@ void GfuiNotice(const char *text)
 	noticeEnd = GfTimeClock() + 2.5;
 }
 
+static float topUsed = 0.0f;
+
+void GfuiSetTopUsed(float part)
+{
+	topUsed = part;
+}
+
+float GfuiTopUsed()
+{
+	return topUsed;
+}
+
 const char *GfuiCurrentNotice()
 {
 	return GfTimeClock() < noticeEnd ? notice.c_str() : NULL;

@@ -18,9 +18,7 @@
 #include <osg/Geometry>
 #include <osg/MatrixTransform>
 #include <osg/Switch>
-#include <osgParticle/ModularProgram>
-#include <osgParticle/ParticleSystem>
-#include <osgParticle/ParticleSystemUpdater>
+#include <osg/Texture2D>
 
 #include <vector>
 
@@ -60,6 +58,36 @@ private:
     size_t next;
 };
 
+/** Puffs of smoke, drops, stones, all of one kind. Not osgParticle: its puffs cannot be lit by the
+    headlights, nor fade near the eye. */
+class SDPuffs
+{
+public:
+    struct Puff
+    {
+        osg::Vec3 pos, speed, color;
+        float life, age;        // s
+        float size0, size1;     // m, half of a side, when it is born and when it dies
+        float alpha0, alpha1;
+        float angle, spin;      // rad, rad/s
+    };
+
+    osg::Node *create(osg::Texture2D *image, bool falls, bool glows);
+    void advance(float dt);
+    void add(const Puff &puff);
+    void draw();    ///< once all of them have been added
+
+private:
+    enum { Most = 3000 };
+    std::vector<Puff> puffs;
+    bool falling;
+    osg::ref_ptr<osg::Geometry> geometry;
+    osg::ref_ptr<osg::Vec3Array> centres;
+    osg::ref_ptr<osg::Vec2Array> corners;
+    osg::ref_ptr<osg::Vec4Array> colors;
+    osg::ref_ptr<osg::DrawArrays> quads;
+};
+
 /** Flames at the end of the exhaust pipes of a car. */
 class SDFlames
 {
@@ -86,13 +114,13 @@ public:
     void shutdown();
 
 private:
-    enum { Smoke, Dust, Stones, Clods, Sparks, NbEffects };
+    enum { Smoke, Dust, Stones, Clods, Sparks, Spray, NbEffects };
 
     void emit(int effect, int wheel, float rate, float dt, const osg::Vec3 &pos, const osg::Vec3 &velocity,
               float size, float strength, const osg::Vec3 &color);
 
     osg::ref_ptr<osg::Group> node;
-    osg::ref_ptr<osgParticle::ParticleSystem> systems[NbEffects];
+    SDPuffs systems[NbEffects];
     std::vector<float> pending;
     std::vector<SDFlames> flames;
     SDSkidMarks marks;
