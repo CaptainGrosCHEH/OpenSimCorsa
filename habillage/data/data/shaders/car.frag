@@ -26,6 +26,7 @@ uniform float paillettes;
 
 //@ombres
 //@phares
+uniform vec3 lueurMats;  // lux of the lamps of the track where the car is
 
 vec4 reflectionMappingContribution(vec3 reflectDirection)
 {
@@ -99,8 +100,8 @@ void main()
     }
 #endif
 
-    if (nbPhares > 0)
-        fcolor.rgb += vec3(diffuse) * phares(pos, normalize(normal), 0.03);
+    if (nbPhares > 0 || matsAllumes > 0.0)
+        fcolor.rgb += vec3(diffuse) * phares(pos, normalize(normal), 0.03, lueurMats);
 
     if(reflectionMappingMethod!=0)
 	{

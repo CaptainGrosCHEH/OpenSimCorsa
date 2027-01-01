@@ -542,6 +542,9 @@ void SimWheelUpdateRide(tCar *car, int index)
     // compute suspension travel
     RtTrackGlobal2Local(car->trkPos.seg, wheel->pos.x, wheel->pos.y, &(wheel->trkPos), TR_LPOS_SEGMENT);
     wheel->zRoad = Zroad = RtTrackHeightL(&(wheel->trkPos));
+    // On a kerb laid along a side: its surface, not the one of the side
+    if (wheel->trkPos.seg->kerb)
+        wheel->trkPos.seg = RtTrackGetSeg(&(wheel->trkPos));
 
     // Wheel susp.x is not the wheel movement, look at SimSuspCheckIn, it becomes there scaled with
     // susp->spring.bellcrank, so we invert this here.

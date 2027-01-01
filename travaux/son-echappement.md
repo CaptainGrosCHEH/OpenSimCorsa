@@ -6,10 +6,9 @@
 **Vérifié depuis** : clapets de la Cavallo à 2920 tr/min et 69 %, d'après la table d'une 360 Modena de 1999 ; GT2 sans clapets, comme la 360 Challenge
 (sources dans chaque `son.xml`). **Encore estimés** : longueurs et laine des silencieux, niveau sonore. Il faudrait un enregistrement de la vraie voiture.
 
-4. **Bourdonnement dans l'habitacle** propre à chaque voiture : une ou deux résonances (fréquence, niveau) au lieu de 95 Hz fixe
-   (`Space` dans `firing-order.cpp`, la même pour toutes).
-5. **Écho du décor** : murs, stands, tunnels. Un retard et un niveau d'après la distance au mur à gauche et à droite (le
-   simulateur connaît les bords de piste). Coupé en rase campagne.
+**Étapes 4 et 5 livrées le 2027-01-01** : bourdonnement propre à chaque habitacle (section `Cabin`, `habillage/COCKPIT.md`) et écho des murs et des stands
+(`EngineSynth::Private::fill`, distances dans `CarSoundData.cpp`). Retard juste (343 m/s) ; **estimés** : ce que renvoie un mur (90 %) ou un grillage (12 %), l'effet d'un mur bas,
+ce qui entre dans l'habitacle. Pas encore écouté. Reste : les tunnels et les ponts, que le circuit ne déclare pas.
 
 ## Vérifier
 

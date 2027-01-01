@@ -5,13 +5,19 @@
 // by 15 degrees to the right. Intensities of a good pair of lamps, an estimate: 40 000 cd for the low beam,
 // 160 000 cd for the high one.
 uniform int nbPhares;
+uniform float matsAllumes;   // lamps of the track: 0 off, else as gl_LightSource[2].diffuse.a
 
 // Lux received at p. retour: part of the light that rough ground sends back to the driver even when it
 // comes almost flat: without it a road would be black at 30 m, and it is not.
-vec3 phares(vec3 p, vec3 n, float retour)
+// mats: lux of the lamps of the track on flat ground there.
+vec3 phares(vec3 p, vec3 n, float retour, vec3 mats)
 {
     vec3 total = vec3(0.0);
     vec3 haut = normalize(gl_LightSource[0].position.xyz);
+
+    // They come from above: a wall gets about half of it
+    if (matsAllumes > 0.0)
+        total = mats * (0.6 + 0.4 * dot(n, haut));
 
     for (int i = 0; i < 6; i++)
     {
@@ -44,5 +50,7 @@ vec3 phares(vec3 p, vec3 n, float retour)
     // The eye and the screen: 0.3 lux is seen, 300 lux do not burn.
     float lux = max(total.r, max(total.g, total.b));
 
-    return lux > 0.0 ? total / lux * 1.15 * pow(lux / (lux + 9.0), 0.8) * gl_LightSource[2].diffuse.a : total;
+    float nuitLa = nbPhares > 0 ? gl_LightSource[2].diffuse.a : matsAllumes;
+
+    return lux > 0.0 ? total / lux * 1.15 * pow(lux / (lux + 9.0), 0.8) * nuitLa : total;
 }

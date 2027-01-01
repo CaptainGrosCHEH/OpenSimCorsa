@@ -86,6 +86,7 @@ private:
     unsigned int SDRain;
     float shownRain;        ///< level of the rain now drawn
     osg::ref_ptr<osgParticle::PrecipitationEffect> precipitation;
+    static float rainFrom;  // m from the eye: no drop is drawn nearer, 0 in the open
     unsigned ShadowIndex;
     unsigned TexSizeIndex;
     unsigned QualityIndex;
@@ -126,6 +127,8 @@ public:
     static const osg::Vec4f Moon;
 
     // 0: daylight, 1: nothing but the lamps and the moon. Then the share of the moon, which clouds hide.
+    static void setRainFrom(float distance) { rainFrom = distance; }
+    static float getRainFrom() { return rainFrom; }
     float getNight() const { return night; }
     float getMoonlight() const { return moonlight; }
     float getRain() const { return track ? track->local.rainLevel : 0.0f; }

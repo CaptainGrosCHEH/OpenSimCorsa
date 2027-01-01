@@ -125,6 +125,18 @@ bool atPits(const tCarElt *car)
         || car->_trkPos.seg->raceInfo & (TR_PITENTRY | TR_PITEXIT);
 }
 
+// Where the road is wider than its main strip, the border holds the rest of the tarmac, up to the
+// white line: flat, and with the very surface of the track. Another tarmac is a run-off area.
+float tarmac(const tTrackSeg *seg, int side)
+{
+    const tTrackSeg *border = seg->side[side];
+
+    if (!border || (border->type2 != TR_LBORDER && border->type2 != TR_RBORDER) || border->style != TR_PLAN
+        || border->surface != seg->surface || border->surface->kind != TR_KIND_ASPHALT)
+        return 0;
+    return border->width;
+}
+
 bool racing()
 {
     return ReInfo->s->_raceType == RM_TYPE_RACE;
@@ -961,7 +973,8 @@ void ReControlCar(tCarElt *car)
         return;
 
     const int rules = ReInfo->raceRules.enabled;
-    const float left = car->_trkPos.toLeft, right = car->_trkPos.toRight, half = car->_dimension_y / 2;
+    const float left = car->_trkPos.toLeft + tarmac(car->_trkPos.seg, TR_SIDE_LFT);
+    const float right = car->_trkPos.toRight + tarmac(car->_trkPos.seg, TR_SIDE_RGT), half = car->_dimension_y / 2;
     const bool out = std::min(left, right) < -half - 0.1f;     // the four wheels over the white line
 
     if (out && !f.out)

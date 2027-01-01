@@ -8,6 +8,10 @@ uniform float retour;       // 1: on their way back
 uniform float dernierCoup;  // s, when the last sweep began. Negative: never
 uniform float dureeCoup;    // s, there and back
 uniform float sensBalai;    // 1 or -1: side they lie on
+uniform vec4 pivots;        // axes of the two blades
+uniform vec2 tailleVitre;   // m, of the whole image
+uniform vec3 balai1;        // reach (m), direction at rest and sweep (rad), anticlockwise
+uniform vec3 balai2;
 uniform float vitesse;      // 0 stopped to 1 fast: the air flattens the drops and pushes them up
 
 //@reflets
@@ -17,22 +21,32 @@ float hasard(vec2 p)
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
-// When a blade last went over this place. -1e3: never
-float essuye(vec2 uv)
+// How far along its sweep this blade wipes that place: 0 at rest, 1 at the end. Negative: never
+float passage(vec2 uv, vec2 pivot, vec3 b)
 {
-    vec2 g = vec2((uv.x - 0.30) * 1.9, uv.y + 0.08), d = vec2((uv.x - 0.72) * 1.9, uv.y + 0.08);
-    vec2 q = length(g) < length(d) ? g : d;
-    float r = length(q), a = atan(q.y, q.x * sensBalai) / 3.14159;  // 0: lying, 0.55: end of the sweep
+    vec2 q = (uv - pivot) * tailleVitre;
+    float r = length(q), a = mod((atan(q.y, q.x) - b.y) * sign(b.z) + 0.2, 6.28318) - 0.2;
 
-    if (r > 0.86 || a > 0.56 || dernierCoup < 0.0)
+    return r > b.x || r < 0.12 * b.x || a < 0.0 || a > abs(b.z) ? -1.0 : a / abs(b.z);
+}
+
+// When this blade last went over a place
+float dernier(float a)
+{
+    if (a < 0.0 || dernierCoup < 0.0)
         return -1000.0;
 
-    // open = (1 - cos(2 pi x)) / 2, so the blades pass twice
-    float aller = acos(1.0 - 2.0 * clamp(a / 0.56, 0.0, 1.0)) / 6.28318, maintenant = (temps - dernierCoup) / dureeCoup;
+    // open = (1 - cos(2 pi x)) / 2, so the blade passes twice
+    float aller = acos(1.0 - 2.0 * clamp(a, 0.0, 1.0)) / 6.28318, maintenant = (temps - dernierCoup) / dureeCoup;
 
     if (maintenant >= 1.0 - aller) return dernierCoup + (1.0 - aller) * dureeCoup;
     if (maintenant >= aller) return dernierCoup + aller * dureeCoup;
     return dernierCoup - aller * dureeCoup;     // the sweep before, if it was raining already
+}
+
+float essuye(vec2 uv)
+{
+    return max(dernier(passage(uv, pivots.xy, balai1)), dernier(passage(uv, pivots.zw, balai2)));
 }
 
 // One drop at most in each square. xy: which way it bends, z: how solid

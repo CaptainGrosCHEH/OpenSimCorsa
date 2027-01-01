@@ -84,6 +84,8 @@ private :
         osg::ref_ptr<osg::MatrixTransform> blade;
         osg::Vec3 place, axis;
         float angle;    // rad, of a whole sweep
+        float length;   // m, from the axis to the tip
+        osg::Vec3 tip;  // at rest, from the axis
     };
     std::vector<Wiper> wipers;
     double wiperPhase;  // 0 to 1: there and back
@@ -158,6 +160,7 @@ public :
     void markCarCurrent(const tCarElt *Car);
     void updateCar(tSituation *s, tCarElt *CurCar, int current, int driver, SDCamera *cam);
     void updateShadingParameters(const osg::Matrixf &modelview);
+    osg::Vec3 getPlace() const { return carTransform->getMatrix().getTrans(); }
     bool getBeam(SDBeams::Beam &beam) const;
 
     bool hasMirrors() const { return mirrorField > 0.0f; }

@@ -1277,6 +1277,45 @@ private:
     const unsigned int mask;
 };
 
+// All the points of a model, and their place on its image, in the axes of the node it is applied to
+class Corners : public osg::NodeVisitor
+{
+public:
+    Corners(const std::string &part = "") : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), name(part) {}
+
+    virtual void apply(osg::Geode &geode)
+    {
+        const osg::NodePath &path = getNodePath();
+        bool wanted = name.empty();
+
+        for (const osg::Node *node : path)
+            wanted = wanted || node->getName() == name;
+        if (!wanted)
+            return;
+
+        const osg::Matrix place = osg::computeLocalToWorld(path);
+
+        for (unsigned int i = 0; i < geode.getNumDrawables(); i++)
+        {
+            const osg::Geometry *g = geode.getDrawable(i)->asGeometry();
+            const osg::Vec3Array *v = g ? dynamic_cast<const osg::Vec3Array *>(g->getVertexArray()) : NULL;
+            const osg::Vec2Array *t = g ? dynamic_cast<const osg::Vec2Array *>(g->getTexCoordArray(0)) : NULL;
+
+            for (size_t k = 0; v && k < v->size(); k++)
+            {
+                points.push_back((*v)[k] * place);
+                images.push_back(t && k < t->size() ? (*t)[k] : osg::Vec2());
+            }
+        }
+    }
+
+    std::vector<osg::Vec3> points;
+    std::vector<osg::Vec2> images;
+
+private:
+    const std::string name;
+};
+
 } // namespace
 
 void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedModels &loaded)
@@ -1309,6 +1348,18 @@ void SDCar::loadWipers(osg::Group *body, osgLoader &loader, osgLoader::loadedMod
             GfParmGetNum(handle, path.c_str(), "zaxis", NULL, 1));
         w.axis.normalize();
         w.angle = osg::DegreesToRadians((float)GfParmGetNum(handle, path.c_str(), "angle", NULL, 90));
+
+        // The far end of the blade: the point furthest from the axis
+        Corners reach;
+
+        model->accept(reach);
+        w.length = 0.0f;
+        for (const osg::Vec3 &p : reach.points)
+            if ((p - w.axis * (p * w.axis)).length() > w.length)
+            {
+                w.tip = p;
+                w.length = (p - w.axis * (p * w.axis)).length();
+            }
         w.blade = new osg::MatrixTransform(osg::Matrix::translate(w.place));
         w.blade->setDataVariance(osg::Object::DYNAMIC);
         w.blade->setName("WIPER");
@@ -1397,6 +1448,68 @@ void SDCar::wetWindscreen(osg::Node *body)
         glass[i]->setDataVariance(osg::Object::DYNAMIC);
         body->getOrCreateStateSet()->addUniform(glass[i].get());
     }
+    // Where each blade goes on the image of the glass: its axis, how far it reaches, where it rests and how far
+    // it turns. The glass is taken as flat: u grows to the right of the driver, v upwards.
+    osg::Vec2 axis[2] = { osg::Vec2(0.30f, -0.08f), osg::Vec2(0.72f, -0.08f) }, size(1.9f, 1.0f);
+    osg::Vec3 sweep[2] = { osg::Vec3(0.86f, 0.0f, 1.76f), osg::Vec3(0.86f, 0.0f, 1.76f) };    // reach, rest, turn
+    Corners pane("pare-brise");
+
+    LODSelector->accept(pane);
+    if (!wipers.empty() && pane.points.size() > 2)
+    {
+        osg::Vec3 mean;
+        osg::Vec2 middle;
+        double yy = 0, hh = 0, yu = 0, hv = 0;
+        const double n = pane.points.size();
+
+        for (size_t i = 0; i < pane.points.size(); i++)
+        {
+            mean += pane.points[i] / n;
+            middle += pane.images[i] / n;
+        }
+        // Up along the glass: it leans, x counts as well as z
+        float xz = 0, zz = 0;
+        for (const osg::Vec3 &p : pane.points)
+        {
+            xz += (p.x() - mean.x()) * (p.z() - mean.z());
+            zz += (p.z() - mean.z()) * (p.z() - mean.z());
+        }
+        osg::Vec3 up(zz > 0 ? xz / zz : 0.0f, 0.0f, 1.0f);
+        up.normalize();
+        for (size_t i = 0; i < pane.points.size(); i++)
+        {
+            const osg::Vec3 p = pane.points[i] - mean;
+            const osg::Vec2 t = pane.images[i] - middle;
+
+            yy += p.y() * p.y(); yu += p.y() * t.x();
+            hh += (p * up) * (p * up); hv += (p * up) * t.y();
+        }
+        if (yy > 0 && hh > 0 && fabs(yu) > 1e-6 && fabs(hv) > 1e-6)
+        {
+            const double u = yu / yy, v = hv / hh;      // per metre
+            const auto at = [&](const osg::Vec3 &p) { return osg::Vec2(middle.x() + (p - mean).y() * u, middle.y() + ((p - mean) * up) * v); };
+
+            size.set(fabs(1.0 / u), fabs(1.0 / v));
+            for (int i = 0; i < 2; i++)
+            {
+                const Wiper &w = wipers[std::min((size_t)i, wipers.size() - 1)];
+                const osg::Vec3 end = w.tip * osg::Matrix::rotate(w.angle * 0.5, w.axis);
+                const osg::Vec2 a = at(w.place), b = osg::componentMultiply(at(w.place + w.tip) - a, size), c = osg::componentMultiply(at(w.place + end) - a, size);
+
+                axis[i] = a;
+                sweep[i].set(w.length, atan2f(b.y(), b.x()), 2.0 * atan2(b.x() * c.y() - b.y() * c.x(), b * c));
+            }
+            GfLogInfo("Wipers of %s: %.2f %.2f and %.2f %.2f on a glass of %.2f x %.2f m, %.2f and %.2f m long, %.0f and %.0f degrees\n",
+                car->_carName, axis[0].x(), axis[0].y(), axis[1].x(), axis[1].y(), size.x(), size.y(), sweep[0].x(), sweep[1].x(),
+                osg::RadiansToDegrees(sweep[0].z()), osg::RadiansToDegrees(sweep[1].z()));
+        }
+    }
+    osg::StateSet *own = body->getOrCreateStateSet();
+    own->addUniform(new osg::Uniform("pivots", osg::Vec4(axis[0].x(), axis[0].y(), axis[1].x(), axis[1].y())));
+    own->addUniform(new osg::Uniform("tailleVitre", size));
+    own->addUniform(new osg::Uniform("balai1", sweep[0]));
+    own->addUniform(new osg::Uniform("balai2", sweep[1]));
+
     glass[Side]->set(!wipers.empty() && wipers[0].angle < 0.0f ? 1.0f : -1.0f);
 }
 
@@ -1509,10 +1622,10 @@ void SDCar::updateWindscreen(double now)
 
 void SDCar::updateWipers(double now)
 {
-    const double dt = now - wiperLast;
+    const double dt = std::min(now - wiperLast, 0.3);   // no jump after a pause
 
     wiperLast = now;
-    if (wipers.empty() || dt <= 0.0 || dt > 1.0)
+    if (wipers.empty() || dt <= 0.0)
         return;
 
     // Three speeds, as on a real car: a sweep now and then, 45 and 65 a minute

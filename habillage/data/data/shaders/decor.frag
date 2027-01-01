@@ -27,6 +27,10 @@ uniform vec3 zenith;          // colour of the sky
 //@reflets
 uniform sampler2D sechage;    // water left by the cars, seen from above
 uniform vec4 placeSechage;    // its corner, and 1 / its size
+uniform sampler2D carteMats;  // light of the lamps of the track, seen from above: square root of lux / 400
+uniform vec4 placeMats;
+uniform sampler2D flaquesmap; // "bitume-flaques.png": white where water stays
+uniform float cuvette;        // 1: there is one
 
 // Smooth noise over tens of metres that does not seem to repeat itself
 float taches(vec2 p)
@@ -93,6 +97,15 @@ void main()
         // Water stays in the hollows first
         float niveau = mix(0.82, 0.40, mouille);
         flaque = smoothstep(niveau, niveau + 0.10, taches(sol) + 0.10 * (0.5 - g2.b)) * smoothstep(0.15, 0.35, mouille);
+        if (cuvette > 0.5)
+        {
+            // Basins that the track declares: they fill first, and the tyres empty them last
+            float fond = texture2D(flaquesmap, gl_TexCoord[0].xy).r, reste = mix(mouille, eau, 0.7 * fond);
+            float bord = mix(0.80, 0.15, smoothstep(0.03, 0.5, reste));
+
+            flaque = max(flaque, smoothstep(bord, bord + 0.12, fond + 0.06 * (0.5 - g2.b)) * smoothstep(0.02, 0.10, reste));
+            mouille = mix(mouille, max(mouille, 0.9 * eau), flaque * fond);
+        }
     }
 
     // Same colours as the fixed lighting: in the shade, and flat in the sun.
@@ -111,8 +124,18 @@ void main()
     vec3 color = base.rgb * creux * (ciel + soleil * face * vu);
 
     // A wet road is a mirror: it sends the light of the headlights away, not back
-    if (nbPhares > 0)
-        color += base.rgb * creux * phares(pos, n, mix(0.45, 0.30 * (1.0 - 0.65 * mouille), bitume));
+    if (nbPhares > 0 || matsAllumes > 0.0)
+    {
+        vec2 ici = (sol - placeMats.xy) * placeMats.zw;
+        vec3 mats = vec3(0.0);
+
+        if (matsAllumes > 0.0 && ici.x > 0.0 && ici.y > 0.0 && ici.x < 1.0 && ici.y < 1.0)
+        {
+            mats = texture2D(carteMats, ici).rgb;
+            mats *= mats * 400.0;
+        }
+        color += base.rgb * creux * phares(pos, n, mix(0.45, 0.30 * (1.0 - 0.65 * mouille), bitume), mats);
+    }
 
     vec3 h = normalize(l + v);
     float rasant = 1.0 - clamp(dot(lisse, v), 0.0, 1.0);

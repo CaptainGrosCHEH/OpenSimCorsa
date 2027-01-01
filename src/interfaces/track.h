@@ -516,6 +516,8 @@ typedef struct trackSeg
 		struct trackSeg* side[2];
 	};
 
+	struct trackSeg *kerb;	/**< On a side: kerb laid along its inner edge, NULL if none. Only its
+								 surface, width and height (at the far edge) matter. */
 } tTrackSeg;
 
 /* selection for local position structure */

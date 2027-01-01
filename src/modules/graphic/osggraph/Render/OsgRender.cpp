@@ -76,6 +76,53 @@ static const int NbShadersValues = sizeof(ShadersValues) / sizeof(ShadersValues[
 //static const int CloudsTextureIndices[TR_CLOUDS_FULL+1] = {1, 3, 5, 7, 8};
 //static const int NCloudsTextureIndices = sizeof(CloudsTextureIndices) / sizeof(int);
 
+float SDRender::rainFrom = 0.0f;
+static float seenBrightness(float height);
+
+namespace {
+
+// Keeps the rain out of a car seen from inside: OSG fills all the space around the eye with drops. The
+// near plane is moved forward for them alone, and the range of depths with it, so that what is left is
+// hidden by the scene exactly as before. Applied after the matrices of a picture, undone by the default one.
+class RainOutside : public osg::StateAttribute
+{
+public:
+    RainOutside(bool s = false) : shifts(s) {}
+    RainOutside(const RainOutside &o, const osg::CopyOp &op = osg::CopyOp::SHALLOW_COPY) : osg::StateAttribute(o, op), shifts(o.shifts) {}
+    META_StateAttribute(osggraph, RainOutside, (osg::StateAttribute::Type)(osg::StateAttribute::CAPABILITY + 900));
+
+    virtual int compare(const osg::StateAttribute &o) const
+    {
+        COMPARE_StateAttribute_Types(RainOutside, o)
+        COMPARE_StateAttribute_Parameter(shifts)
+        return 0;
+    }
+
+    virtual void apply(osg::State &state) const
+    {
+        osg::Matrixd m = state.getProjectionMatrix();
+        double from = 0.0;
+        const double a = m(2, 2), b = m(3, 2), nearest = b / (a - 1.0), furthest = b / (a + 1.0), wanted = SDRender::getRainFrom();
+
+        // Perspective only
+        if (shifts && m(2, 3) == -1.0 && wanted > nearest && wanted < furthest)
+        {
+            from = 0.5 * ((a * -wanted + b) / wanted + 1.0);    // depth of this distance, 0 to 1
+            m(2, 2) = -(furthest + wanted) / (furthest - wanted);
+            m(3, 2) = -2.0 * furthest * wanted / (furthest - wanted);
+        }
+        glMatrixMode(GL_PROJECTION);
+        glLoadMatrixd(m.ptr());
+        glMatrixMode(GL_MODELVIEW);
+        glDepthRange(from, 1.0);
+    }
+
+private:
+    bool shifts;
+};
+
+} // namespace
+
 SDRender::SDRender(void) :
     m_Root(NULL),
     m_Scene(NULL),
@@ -355,6 +402,7 @@ void SDRender::Init(const tTrack *track)
     if (SDRain > 0 || track->local.changing)
     {
         precipitation = new osgParticle::PrecipitationEffect;
+        precipitation->getOrCreateStateSet()->setAttribute(new RainOutside(true));
         // Drops hide nothing: with their depth, they made holes in the reflections and in the hollows
         precipitation->getOrCreateStateSet()->setAttributeAndModes(new osg::Depth(osg::Depth::LESS, 0.0, 1.0, false),
             osg::StateAttribute::ON | osg::StateAttribute::OVERRIDE);
@@ -401,7 +449,7 @@ void SDRender::Init(const tTrack *track)
     stateSet = m_Scene->getOrCreateStateSet();
     stateSet->setMode(GL_DEPTH_TEST, osg::StateAttribute::ON);
 
-    sky_brightness = thesky->get_brightness();
+    sky_brightness = std::max(thesky->get_brightness(), seenBrightness(90.0f - (float)fabs(RAD2DEG(sol_angle))));
     float light_source_brightness = std::max(MIN_MAIN_LIGHT_BRIGHTNESS, sky_brightness);
 
     float emis = 0.5f * light_source_brightness;
@@ -560,6 +608,26 @@ void SDRender::addCars(osg::Node* cars, osg::Node* carLights)
     optimizer.optimize(m_Root.get());
 }
 
+// How bright the day looks when the sun is low. Light on the ground under a clear sky, in lux, for heights of
+// the sun in degrees: 400 at sunset and 3.4 at the end of the civil twilight are measured values, the others
+// are rounded. The eye and the cameras make up for most of the difference: the power is an estimate.
+static float seenBrightness(float height)
+{
+    static const float Table[][2] = { {-12, 0.01f}, {-6, 3.4f}, {-3, 40}, {0, 400}, {5, 6000}, {10, 12000}, {20, 30000}, {40, 75000}, {60, 100000}, {90, 120000} };
+    const int nb = sizeof(Table) / sizeof(Table[0]);
+    int i = 0;
+
+    if (height <= Table[0][0])
+        return 0.0f;
+    while (i < nb - 2 && height > Table[i + 1][0])
+        i++;
+
+    const float k = std::min(1.0f, (height - Table[i][0]) / (Table[i + 1][0] - Table[i][0]));
+    const float lux = expf(logf(Table[i][1]) * (1.0f - k) + logf(Table[i + 1][1]) * k);
+
+    return std::min(1.0f, powf(lux / 75000.0f, 0.12f)) * std::min(1.0f, (height + 12.0f) / 4.0f);
+}
+
 const osg::Vec4f SDRender::Moon(0.15f, 0.18f, 0.25f, 1.0f);
 
 void SDRender::UpdateLight(const tTrack *track)
@@ -567,7 +635,7 @@ void SDRender::UpdateLight(const tTrack *track)
     sol_angle = (float)thesky->getSA();
     moon_angle = (float)thesky->getMA();
 
-    sky_brightness = thesky->get_brightness();
+    sky_brightness = std::max(thesky->get_brightness(), seenBrightness(90.0f - (float)fabs(RAD2DEG(sol_angle))));
     float light_source_brightness = std::max(MIN_MAIN_LIGHT_BRIGHTNESS, sky_brightness);
 
     // Grey and darker with the rain, little by little.
@@ -598,6 +666,8 @@ void SDRender::UpdateLight(const tTrack *track)
     osg::Vec3f sun_color = osg::Vec3f(suncolor._v[0], suncolor._v[1], suncolor._v[2]);
     // A low sun is orange; what it lights also gets the blue of the sky, or it all turned brown.
     const float low = std::max(0.0f, std::min(1.0f, (18.0f - (90.0f - (float)fabs(RAD2DEG(sol_angle)))) / 14.0f));
+    // The brightness is already in the colours of the sky: counted twice, the ground was too dark then
+    light_source_brightness = powf(light_source_brightness, 1.0f - 0.8f * low);
     const float mean = (sun_color[0] + sun_color[1] + sun_color[2]) / 3.0f;
     const osg::Vec3f shared = sun_color * 0.5f + osg::Vec3f(0.95f, 0.98f, 1.15f) * (0.5f * std::max(mean, 0.55f));
     sun_color = sun_color * (1.0f - low) + shared * low;
@@ -606,7 +676,14 @@ void SDRender::UpdateLight(const tTrack *track)
     {
         if (SDVisibility > 1000 /*&& cloudsTextureIndex < 8*/)
         {
-            CloudsColor = osg::componentMultiply(CloudsColor, sun_color);
+        {
+            // A low sun only tints them: they are mostly lit by the blue sky above. They were all
+            // of one yellow or brown.
+            const float most = std::max(0.01f, std::max(sun_color[0], std::max(sun_color[1], sun_color[2])));
+            const osg::Vec3f tint = sun_color * (0.35f / most) + osg::Vec3f(0.90f, 0.92f, 1.02f) * 0.65f;
+
+            CloudsColor = osg::componentMultiply(CloudsColor, sun_color * (1.0f - low) + tint * low);
+        }
         }
         else
         {
