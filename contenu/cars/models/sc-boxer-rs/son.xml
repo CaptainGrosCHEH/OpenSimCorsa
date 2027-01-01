@@ -182,5 +182,10 @@
 	<section name="Afterfire">
 		<attstr name="kind" in="street,sport,race" val="street"/>
 	</section>
+	<!-- Paroi de l'habitacle : frequence a partir de laquelle elle coupe, de 6 dB par octave. 400 : voiture ordinaire.
+	     600 : estimation, l'isolant est reduit sur une GT3 RS. Demande au moteur dans DEMANDES.md, ignore en attendant. -->
+	<section name="Cabin">
+		<attnum name="wall" val="600"/>
+	</section>
 
 </params>

@@ -123,3 +123,30 @@ Tous en `mode` `steady`. Vus allumés sous la pluie sur Jarama, de jour et de nu
 - **Cavallo 360** : deux, bas de l'anneau rouge des feux ronds intérieurs (`feu-brouillard.png`). Sources : propriétaire d'une 360 européenne (ferrarichat.com, sujet 478379, lu en extrait) ;
   superformance.co.uk, feu intérieur « Fog/Reverse », gauche et droit ; photo d'une 360 anglaise de 2003 sur Wikimedia Commons.
 - `sc-cavallo-360.xml` a changé sur `contenu` : le reprendre avec `git merge origin/contenu`. Le feu de recul, au centre des mêmes ronds, n'existe pas encore sur la Cavallo.
+
+## 2027-01-01, 21 h 30 : le moteur est trop étouffé dans l'habitacle (remarque de Sébastien, vérifiée)
+
+Différence dedans moins dehors, à plein gaz, échappement et admission seuls (calcul hors jeu avec `firing-order.cpp` et les `son.xml` ; même spectre que le son enregistré en jeu, à 2 dB près dans l'aigu) :
+
+| Bande, à 6500 tr/min | Boxer, actuel | Boxer, `wall` 600 | Cavallo, actuel | Cavallo, `wall` 400 |
+| --- | --- | --- | --- | --- |
+| 600 à 1200 Hz | -5 dB | -3 | 0 | -1 |
+| 1200 à 2400 Hz | -13 | -7 | -15 | -11 |
+| 2400 à 5000 Hz | **-30** | -14 | **-26** | -15 |
+| 5000 à 12000 Hz | -27 | -17 | -25 | -19 |
+
+**Cause** : `Studio`, micro `Cabin`. `wall` (620 Hz), `inLp` (1500) et `meLp` (1400) sont des filtres à 12 dB par octave. Une paroi suit la loi de masse : 6 dB par octave, soit 20 dB par décade.
+Mesure publiée du bruit qui entre dans une voiture par l'air : 20 dB par décade (« On a simple technique to measure the airborne noise in a car interior using substitution source », ResearchGate 259482880, lu en extrait).
+
+**Demande**, dans `render`, `m == 2`, à la place des deux lignes `x` et `L` / `R` (essayé hors jeu) :
+
+```cpp
+// k1 = 1 - exp(-2 PI wall / RATE), k2 = 1 - exp(-2 PI 2 wall / RATE) ; z : trois etats, a zero au depart
+z[0] += k1 * (s[0] - z[0]); z[1] += k1 * (s[1] - z[1]); z[2] += k2 * (s[2] + s[3] - z[2]);
+L = z[0] + 1.2 * z[2] + roadLevel * s[4]; R = z[1] + 1.2 * z[2] + roadLevel * s[4];
+```
+
+- Le souffle (`hissWall`, `hissIn`) doit suivre la même paroi, sinon les deux ne vont plus ensemble. Pas essayé.
+- Nouveau réglage `wall` (Hz) dans `Cabin` de `son.xml`, 400 par défaut. La Boxer l'a déjà, à 600 : GT3 RS peu isolée, **estimation**.
+- Volume d'ensemble : presque le même. Ne pas toucher aux adversaires entendus de l'intérieur, ni à la pluie.
+- Limite : pas de vrai enregistrement de cockpit pour comparer. La pente vient de la mesure, les 400 Hz sont une estimation.
