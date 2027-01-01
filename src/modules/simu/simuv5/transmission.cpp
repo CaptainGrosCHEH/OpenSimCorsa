@@ -38,6 +38,7 @@ SimTransmissionConfig(tCar *car)
 
     //clutchI		= GfParmGetNum(hdle, SECT_CLUTCH, PRM_INERTIA, (char*)NULL, 0.12f);
     transType		= GfParmGetStr(hdle, SECT_DRIVETRAIN, PRM_TYPE, VAL_TRANS_RWD);
+    trans->handbrakeClutch = strcmp(GfParmGetStr(hdle, SECT_DRIVETRAIN, "handbrake clutch", "no"), "yes") == 0;
     trans->gearbox.shiftTime = clutch->releaseTime = GfParmGetNum(hdle, SECT_GEARBOX, PRM_SHIFTTIME, (char*)NULL, 0.2f);
 
     /* Link between the differentials */
@@ -354,7 +355,23 @@ SimTransmissionUpdate(tCar *car)
 		differential->inAxis[0]->brkTq = 0;
 		differential->inAxis[1]->brkTq = 0;
 
+		// Rally cars : the hydraulic hand brake also opens a clutch towards the rear axle, or the engine
+		// and the front wheels would keep the rear ones turning. All the torque then goes to the front.
+		const bool freeRear = trans->handbrakeClutch && car->ctrl->ebrakeCmd > 0;
+		if (freeRear)
+			differential->inAxis[1]->spinVel = differential->inAxis[0]->spinVel;
+
 		SimDifferentialUpdate(car, differential, 1);
+		if (freeRear)
+		{
+			differential0->in.Tq += differential1->in.Tq;
+			differential1->in.Tq = 0;
+			for (int i = 0; i < 2; i++)
+			{
+				differential0->outAxis[i]->I += trans->curI / 4.0f;
+				differential1->outAxis[i]->I -= trans->curI / 4.0f;
+			}
+		}
 		/* 	printf("\nCentral : s0 %f - s1 %f (%f)	inTq %f -- Tq0 %f - Tq1 %f (%f)\n", */
 		/* 	       differential->outAxis[0]->spinVel, differential->outAxis[1]->spinVel, differential->outAxis[0]->spinVel - differential->outAxis[1]->spinVel, */
 		/* 	       differential->in.Tq, */
