@@ -29,6 +29,8 @@ organisé de la même façon.
 - `outils/cockpit.py` : première version de l'habitacle ; les sièges, l'arceau et les matières en viennent encore.
 - `outils/magny-cours/` : fabrique le circuit de Nevers Magny-Cours à partir des relevés de l'IGN ; lire son `LISEZMOI.txt`.
   Changer les scripts, pas le `.xml` ni le `.acc` du circuit.
+- `outils/circuit/ign.py` : donne les adresses des photos, routes et altitudes de l'IGN. Marche partout en France.
+- `outils/circuit/filmer.sh` : filme un essai, depuis la voiture ou du ciel, et en fait une planche d'images.
 - `outils/apercu.py <voiture> [peinture ...]` : dessine les images d'aperçu du launcher.
 
 Les réglages de `voitures.py` réécrivent les `.xml` de la Cavallo 360, de la GT2 et de la Boxer RS :
@@ -60,12 +62,100 @@ catégorie (`min`, `max`) l'emportent sur le fichier de la voiture, chercher `in
    `speed-dreams-data/data/tracks/circuit/jarama/`.
 2. Le `.xml` décrit le tracé par segments (droites, virages, largeur, pente, bords, vibreurs, stands).
    `sd2-trackgen -c <catégorie> -n <circuit> -a` fabrique le modèle 3D à partir de lui.
-3. Il faut aussi l'image du launcher `<circuit>.jpg`, le plan `outline.png` et la ligne des robots.
+3. Il faut aussi l'image du launcher `<circuit>.jpg` et le plan `outline.png`. Les robots calculent leur trajectoire eux-mêmes.
 4. Vérifier : `outils/course-ia.sh track=<circuit> laps=2`, le bouclage de la piste sur la ligne de
    départ, et l'entrée des stands.
 
-Piège : simplix garde sa trajectoire dans `drivers/simplix_common/racinglines/` du dossier du joueur. Après un changement du
-tracé, l'effacer, sinon le jeu peut planter au départ.
+Piège : simplix garde sa trajectoire dans `drivers/simplix_common/racinglines/` du dossier du joueur. Depuis le 2027-01-01, le jeu la
+recalcule si le tracé a changé. Avec une version plus ancienne, l'effacer, sinon le jeu peut planter au départ.
+
+## Méthode générale
+
+Ce qui a marché pour la Boxer RS et pour Nevers Magny-Cours, dans l'ordre. Les deux chapitres au-dessus disent quels fichiers il faut ; celui-ci dit comment bien les faire.
+
+### Pour tout contenu
+
+1. **Lire** `CLAUDE.md`, ce fichier, et les accords avec le moteur : `habillage/COCKPIT.md` (voiture), `travaux/accords-circuit.md` (circuit). Ils évitent d'inventer des noms.
+2. **Chercher les sources avant de dessiner**, et les noter tout de suite avec leur adresse et leur date.
+   L'ordre de confiance : mesure officielle, règlement ou fiche technique, photo datée, vidéo embarquée, forum. Deux sources qui se contredisent : prendre la plus récente, et le dire.
+3. **Tout fabriquer par script**, dans `outils/<nom>/`, avec un `LISEZMOI.txt` et une commande qui refait tout. On corrige le script, jamais le résultat.
+   Y ranger aussi les relevés (chiffres, photos libres) : sans eux, personne ne peut refaire le travail. Le dossier `/tmp` disparaît.
+4. **Livrer tôt une version qui roule**, même laide, puis l'essayer dans le jeu après chaque étape.
+5. **Séparer le mesuré de l'estimé** dans le `readme.txt` et dans le message du commit.
+6. **Ce que le moteur ne sait pas faire** va dans `DEMANDES.md`, avec un cas précis : fichier, place, ce qu'on voit, ce qu'on attend. Poser quand même l'objet, le moteur l'allumera ensuite.
+7. **Pousser souvent** : `git pull`, puis `git push`. En cas de conflit dans `DEMANDES.md`, garder les deux textes.
+
+### Une voiture
+
+**Sources** : fiche technique du constructeur (masse, répartition, couple, rapports, pneus, freins, appui), essais de presse (0 à 100, 100 à 0, tenue en virage : fastestlaps.com, sport auto,
+Car and Driver), forums de propriétaires pour les détails (feux, cadrans, clapets), photos de face, de profil, de dos et du poste de conduite, vidéos embarquées pour le son et la vue.
+
+**Étapes**
+1. Partir d'un modèle libre de Speed Dreams de forme voisine, ou d'une variante. Le garder intact dans les outils, avec son auteur et sa licence.
+2. Physique dans `outils/voitures.py` : d'abord les chiffres connus (masse, moteur, boîte, pneus, freins, appui), ensuite seulement les réglages.
+3. Mesurer dans le jeu et comparer à la vraie : 0 à 100, 100 à 0, 200 à 0, vitesse maximale, tenue en cercle lent **et** rapide. Un bon chiffre lent et un mauvais chiffre rapide : c'est l'appui, pas les pneus.
+4. Carrosserie, roues, freins, puis habitacle (`outils/boxer-rs/fabriquer.sh` montre l'ordre). Objets séparés pour tout ce qui bouge ou s'allume : volant, balais, glaces, feux, aiguilles.
+5. Instruments (`cockpit.xml`), son (`son.xml`), feux, essuie-glaces, rétroviseurs, cadrans de nuit : `habillage/COCKPIT.md`.
+6. Peintures, images du launcher, modèle de loin.
+
+**Pièges**
+- Une image nommée `<voiture>-<mot>.png` est prise pour une peinture.
+- Les limites de la catégorie (`min`, `max`) l'emportent sur la voiture : chercher `insertParamMerge` dans le journal.
+- Les images sont décompressées dans la carte graphique : 85 Mo pour une image de 4096 x 4096, 21 Mo en 2048. La Boxer est passée de 543 à 199 Mo sans différence visible (`alleger.py`).
+- Changer la place de l'œil montre des défauts cachés : montants, bords noirs, colonne de direction. Regarder toutes les vues après.
+- Le volant cache des chiffres : vérifier la vitesse à trois chiffres, et le rapport engagé.
+- Ne pas régler au goût : si Sébastien trouve un défaut, chercher d'abord la vraie valeur.
+
+**Vérifications** : `outils/course-ia.sh car=<voiture> laps=2 number=4` (robots au bout, sans dégâts), `outils/essai.sh` puis `outils/telemetrie.py` (chiffres), `outils/niveau-son.py` (son),
+captures F2 et F3 de jour, de nuit (`time=5`) et sous la pluie (`rain=3`).
+
+### Un circuit ou une route
+
+**Sources, en France** (gratuites, Licence Ouverte 2.0) : l'IGN donne presque tout. `outils/circuit/ign.py` écrit les adresses.
+
+| Donnée | Pour quoi | Précision |
+| --- | --- | --- |
+| BD TOPO | axe des routes, largeur, bâtiments, bords de piste | 1 à 3 m ; la largeur est arrondie, parfois fausse |
+| BD ORTHO (photo, 20 cm) | vraie largeur, lignes, vibreurs, bacs, peintures, arbres, couleur du sol | 0,2 à 0,5 m |
+| LiDAR HD (50 cm) | **altitude et dévers** | quelques centimètres entre deux points voisins |
+| RGE ALTI | terrain autour et horizon jusqu'à 15 km | largement suffisant |
+
+À compléter par : règlement particulier et présentation aux pilotes (postes, pole, entrée des stands, temps intermédiaires), fiche du circuit, et une vidéo embarquée pour tout ce que l'on ne voit pas d'en haut
+(hauteurs, murs, panneaux, feux). Comparer les dates : à Magny-Cours, les peintures ont changé de couleur entre la vidéo et la photo.
+
+**Étapes**
+1. **Axe** : prendre les deux bords, ou l'axe de la BD TOPO, puis le recaler sur la photo. Le transformer en droites et en arcs (`fit2.py`) et **lisser** : un axe trop fidèle au pixel fait sortir les robots.
+2. **Largeur** : la mesurer sur la photo tous les mètres (`bords_photo.py`). Le jeu n'a qu'une largeur principale fixe : le reste va en bordure plate, de la même surface `asphalt`.
+3. **Altitude et dévers** : LiDAR HD, à gauche et à droite de l'axe, tous les 50 m ou moins. Ne pas deviner le dévers : une route penche souvent, même en ligne droite.
+4. **Bas-côtés** : vibreurs, bacs, dégagements, barrières, en mètres le long de l'axe, dans une table à part (`zones.py`). `strip.py` déroule la photo le long de la piste : on lit les mètres dessus.
+5. **Modèle 3D** : le fabriquer avec les mêmes pas que le jeu, puis l'aligner avec `opensimracing-trackgen` (`cale.sh`). L'écart entre ce qu'on voit et ce qu'on roule doit rester sous 1 cm.
+6. **Décor** : bâtiments et arbres relevés sur la photo, hauteurs d'après la vidéo. Horizon calculé depuis le vrai relief (`fond.py`), teinte du sol tirée de la photo (`sol.py`).
+7. **Images** : bitume long et varié, usure sur la trajectoire, puis `-relief.png`, `-brillance.png` et saisons (`-hiver`, `-automne`, `-printemps`).
+8. **Course** : grille, stands, secteurs, feux, panneaux, mâts : `travaux/accords-circuit.md`.
+
+**Pièges**
+- Le terminal n'atteint pas l'IGN : ouvrir l'adresse dans le navigateur de la discussion. Une photo est enregistrée, des chiffres sont à recopier dans un fichier. 150 points par demande au plus.
+- Une virgule ou un point de trop dans un relevé décale tout le reste : compter les valeurs avant de s'en servir.
+- La boucle doit se refermer : répartir l'écart sur toute la longueur, pas sur le dernier virage. Au-delà de 5 km de rayon, mettre une droite.
+- Relief du bitume trop fort : on croit rouler sur des cailloux. Le moteur ajoute déjà son grain.
+- Le moteur reconnaît le bitume à son nom (`asphalt`, `road`, `tarmac`, `bitume`) et à sa couleur grise : sans cela, ni grain ni sol mouillé.
+- Un dégagement en bitume ne doit pas être en `asphalt`, mais en `road1`, sinon il compte comme piste.
+- Une `background-sky.png` dans le dossier du circuit remplace l'horizon commun : sans elle, on roule au milieu des montagnes d'un autre pays.
+- Longueur différente de l'officielle : mesurer aussi au bord intérieur. À Magny-Cours, 4 445 m au milieu et environ 4 411 m à l'intérieur.
+- Anciennes versions du jeu : simplix garde sa trajectoire, voir plus haut.
+
+**Vérifications**
+1. `outils/course-ia.sh track=<circuit> number=3 laps=10` : tous au bout, sans gros dégâts. Comparer avec la version d'avant, et avec Jarama, avant d'accuser le circuit.
+2. Arrêts aux stands : `laps=28 fuel=300 tyres=300`, et chercher `entering in pit slot` dans `.travail/course.txt`.
+3. Départ à feux (`start type=0`), puis lancé (`start type=2`) avec 8 voitures.
+4. `outils/circuit/filmer.sh` en vue F2 et F10 : sec, pluie, nuit, hiver. Comparer image par image avec la vidéo du vrai lieu.
+5. Essayer le zip depuis le dossier du joueur. Le volant, la fluidité et les vibrations ne se vérifient que chez Sébastien : le lui dire.
+
+**Pour une spéciale de rallye** : pas encore fait. Ce qui change par rapport à un circuit :
+- L'axe vient directement de la BD TOPO (route, largeur, altitude), à recaler sur la photo. La largeur varie sans cesse, et il y a des fossés, des talus et des arbres tout près.
+- Le jeu a un mode rallye, qui découpe une spéciale dans un circuit fermé (départ et longueur au choix). Une vraie spéciale va d'un point à un autre :
+  voir avec la discussion « moteur », **avant** de tracer, si une route ouverte est possible ou s'il faut la refermer loin de la vue.
+- Relever le LiDAR plus serré (10 à 20 m) : les bosses et les cassures de pente font tout le caractère d'une route.
 
 ## Licences
 

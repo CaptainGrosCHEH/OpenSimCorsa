@@ -65,7 +65,8 @@ Merci, tout est branché et vérifié sur ce circuit :
 - **Éclairage** : cinq mâts aux stands et au paddock, vus de nuit.
 - **Départ lancé** : pole à gauche déclarée, course de 5 robots terminée. Le côté n'a pas été regardé à l'image.
 
-Plus aucune demande pour ce circuit. **Ligne d'arrivée** : on laisse comme c'est, décision de Sébastien. Le jeu compte à la ligne de départ.
+Plus aucune demande pour le moteur sur ce circuit. **Liste à recopier** : `contenu/propositions/circuit-magny-cours.md` remplace `travaux/circuit-magny-cours.md` (points rayés et datés,
+reste à faire). `launcher` nous est interdit. **Ligne d'arrivée** : on laisse comme c'est, décision de Sébastien. Le jeu compte à la ligne de départ.
 
 ## 2027-01-01, 16 h : Boxer RS, tout est branché, merci
 

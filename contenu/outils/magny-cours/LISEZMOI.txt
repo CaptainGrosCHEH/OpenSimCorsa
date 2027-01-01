@@ -3,7 +3,7 @@ Il faut python3 avec numpy, scipy, shapely, pyproj, pillow et matplotlib.
 
 - axe2.py : milieu de la piste, à partir des deux bords donnés par l'IGN (bords.txt).
 - fit.py 60 : transforme cet axe en virages et en droites (fit.npz).
-- Largeur réelle (2e version) : bords_photo.py relève les deux bords sur les photos aériennes de l'IGN (photos non fournies), axe3.py
+- Largeur réelle (2e version) : bords_photo.py relève les deux bords sur les photos aériennes de l'IGN (dossier releves/, septembre 2023, Licence Ouverte 2.0), axe3.py
   recale l'axe dessus, fit2.py 60 refait les virages, conv.py fait la correspondance entre l'ancien et le nouvel axe.
   Résultat : fit.npz (virages), largeur.npy (vrais bords), repere.npy. fit-v1.npz est le premier axe. Le jeu n'accepte qu'une
   largeur fixe (10,7 m) : ce qui dépasse est ajouté en bitume dans les bords (fonction ext() de build.py).
@@ -21,3 +21,4 @@ joueur : simplix y garde l'ancienne trajectoire et peut faire planter le jeu.
 
 Feux : decor.py (fonction lampe) remplit la section « Track Lights » du circuit, avec les noms de travaux/accords-circuit.md.
 Mâts allumés la nuit : decor.py (mat_, lampe_=True), section « Track Lamps ». Vibreurs et limites de piste : build.py (quatrième bande).
+strip.py : déroule les photos le long de la piste, pour lire les mètres de zones.py. alt_url.py : axe de la piste et adresses des altitudes.
