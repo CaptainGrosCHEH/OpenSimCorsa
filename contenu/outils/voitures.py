@@ -206,12 +206,13 @@ rs.set('Bonnet', 'zpos', 1.05)
 rs.set('Driver', 'xpos', -0.17)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
-# The view of the dials, without the wheel : the same seat, leaning forward a little
+# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : further back, so that dials, road and mirrors are all in view
 rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
-\t\t<attnum name="xpos" unit="m" val="-0.06"/>
+\t\t<attnum name="xpos" unit="m" val="-0.28"/>
 \t\t<attnum name="ypos" unit="m" val="0.2924"/>
-\t\t<attnum name="zpos" unit="m" val="0.89"/>
-\t\t<attnum name="pitch" unit="deg" val="-7"/>
+\t\t<attnum name="zpos" unit="m" val="0.93"/>
+\t\t<attnum name="pitch" val="-3"/>
+		<attnum name="fov" val="62"/>
 \t</section>
 
 \t<section name="Driver">\n''', 1)

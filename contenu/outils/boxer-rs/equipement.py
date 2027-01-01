@@ -26,20 +26,37 @@ def glaces(O):
     for nom,P,T in out:
         u=sorted({i for t in T for i in t}); q=P[u].copy(); ix={a:b for b,a in enumerate(u)}; q[:,0]-=.001; lo,hi=q.min(0),q.max(0); UV=(q[:,[2,1]]-lo[[2,1]])/(hi-lo)[[2,1]]
         O.append(objet(nom,'retro.png',cen,q,[[ix[a] for a in t] for t in T],UV)); print(nom,len(T),'faces',(hi-lo).round(3),'centre',q.mean(0).round(3))
-# ---- essuie-glaces : deux balais, pivots devant le pare-brise, couches vers la droite au repos
+# ---- pare-brise seul, pour les gouttes ; colonne de direction finie en noir, on la voit dans la vue sans volant
+def parebrise(O,D):
+    O[:]=[o for o in O if o.nom!='pare-brise']; k=next(j for j,o in enumerate(O) if o.nom=='WIVITRES_s_0'); w=O[k]; f=lambda r:r[0].split()[1:3]==['0.25000','0.75000']
+    T=[[int(x.split()[0]) for x in r] for e,r in w.S if f(r)]; w.S=[q for q in w.S if not f(q[1])]; u=sorted({i for t in T for i in t}); ix={a:b for b,a in enumerate(u)}; P=w.P[u].copy(); lo,hi=P.min(0),P.max(0)
+    o=objet('pare-brise','pare-brise.png',w,P,[[ix[a] for a in t] for t in T],(P[:,[2,1]]-lo[[2,1]])/(hi-lo)[[2,1]]); o.v=[w.v[i] for i in u]; O.insert(k+1,o)
+    im=Image.open(D+'verre.png' if __import__('os').path.exists(D+'verre.png') else 'sortie/verre.png').convert('RGBA'); Image.new('RGBA',(8,8),im.getpixel((im.width//4,im.height//4))).save(D+'pare-brise.png')
+    print('pare-brise :',len(T),'faces, pivots a',[round((z-lo[2])/(hi-lo)[2],2) for z in(-.42,.06)],'de la largeur')
+def colonne(O,D):
+    import cv2
+    im=cv2.imread(D+'habitacle.png'); H,W=im.shape[:2]; m=np.zeros((H,W),'uint8')
+    for o in O:
+        if not o.nom.startswith('HABITACLE'): continue
+        for e,r in o.S:
+            q=[x.split() for x in r]; c=o.P[[int(x[0]) for x in q]].mean(0)
+            if .34<c[0]<.40 and np.hypot(c[1]-.667,c[2]+.2924)<.036: cv2.fillPoly(m,[np.array([[float(x[1])*W,(1-float(x[2]))*H] for x in q]).round().astype(int)],255)
+    m=cv2.dilate(m,np.ones((3,3),'uint8'))>0; l=im[m].mean(); im[m]=(im[m]*min(1,30/l)).astype('uint8'); cv2.imwrite(D+'habitacle.png',im,[cv2.IMWRITE_PNG_COMPRESSION,9]); p=D+'habitacle-brillance.png'; b=cv2.imread(p if __import__('os').path.exists(p) else 'sortie/habitacle-brillance.png',cv2.IMREAD_UNCHANGED); M_=cv2.resize(m.astype('uint8'),b.shape[1::-1],interpolation=cv2.INTER_NEAREST)>0; avant=b[M_].mean(0); b[M_]=np.percentile(b.reshape(-1,*b.shape[2:]),30,axis=0).astype('uint8'); cv2.imwrite(p,b,[cv2.IMWRITE_PNG_COMPRESSION,9]); print('brillance :',avant.round(),'->',b[M_][0])
+    print('colonne :',int(m.sum()),'points, teinte',round(l),'-> 30')
+# ---- essuie-glaces : 530 mm cote conducteur, 575 cote passager (wiperblades.co.uk, Porsche 911 2011-2024) ; deux balais, pivots devant le pare-brise, couches vers la droite au repos
 def balais(O,dossier):
     import outils3d as U,maille as M
     O[:]=[o for o in O if o.nom!='essuie-glace']; D={o.nom:o for o in O}; de=D['DETAILS_s_0']; n0=len(de.S)
     if dossier: de.S=[(e,r) for e,r in de.S if not(lambda P:P[:,0].min()>.70 and P[:,0].max()<.94 and P[:,1].min()>.785 and P[:,2].min()>-.056 and P[:,2].max()<.506)(de.P[[int(x.split()[0]) for x in r]])]
     b,_=R.arbre([D['WIVITRES_s_0'],D['JOINTS_s_0'],D['CARROSSERIE_s_0']]); sol=lambda x,z:np.array(b.ray_cast(Ve((x,1.6,z)),Ve((0,-1,0)))[0]); J=[]; st=[]
-    for k,(zp,r0,r1) in enumerate(((-.42,.09,.56),(.10,.08,.50))):
+    for k,(zp,r0,r1) in enumerate(((-.42,.075,.605),(.06,.045,.620))):
         bord=lambda z:.768-.52*max(0,abs(z)-.05)**2      # juste au-dessus du joint bas
         a=sol(.60,zp+.05);c_=sol(.60,zp+.30);d=sol(.50,zp+.18); nv=np.cross(c_-a,d-a); nv*=np.sign(nv[1]); nv/=np.linalg.norm(nv)
-        Z=np.linspace(zp+r0,zp+r1,15); g=[sol(bord(z),z) for z in Z]; lame=U.tube([p+nv*.005 for p in g],.0028,8); arma=U.tube([p+nv*.0125 for p in g[1:-1]],np.interp(np.linspace(0,1,13),[0,.5,1],[.0035,.0070,.0035]),8)
+        Z=np.linspace(zp+r0,zp+r1,15); g=[sol(bord(z),z) for z in Z]; lame=U.tube([p+nv*.007 for p in g],.0028,8); arma=U.tube([p+nv*.0145 for p in g[1:-1]],np.interp(np.linspace(0,1,13),[0,.5,1],[.0035,.0070,.0035]),8)
         pv=sol(.875,zp)+nv*.022; mi=g[7]+nv*.021; bras=U.tube(U.lisse([pv,pv*.72+mi*.28+nv*.007,mi],8),np.linspace(.0085,.0055,17),10); cap=U.dehors(U.tour([(0,-.018),(.0125,-.018),(.0135,.004),(.010,.011),(0,.012)],pv,nv,20)); cl=U.boite(mi-nv*.006,(.012,.012,.040),.003,2)
         V,T=M.join(lame,arma,bras,cap,cl); st.append((V,T)); uv=np.tile((.047,.985),(len(V),1))
         if dossier: R.ecrire(dossier+'balai-%s.acc'%'gd'[k],['AC3Db']+O.tete[1:4]+['OBJECT world','kids 1'],[objet('BALAI_s_0','plastiques.png',D['JOINTS_s_0'],V-pv,T,uv)])
-        J.append(dict(model='balai-%s.acc'%'gd'[k],xpos=pv[0],ypos=-pv[2],zpos=pv[1],xaxis=nv[0],yaxis=-nv[2],zaxis=nv[1],angle=-95.0))
+        J.append(dict(model='balai-%s.acc'%'gd'[k],xpos=pv[0],ypos=-pv[2],zpos=pv[1],xaxis=nv[0],yaxis=-nv[2],zaxis=nv[1],angle=-86.0))
     V,T=M.join(*st); O.append(objet('essuie-glace','plastiques.png',D['JOINTS_s_0'],V,T,np.tile((.047,.985),(len(V),1)))); print('essuie-glaces :',n0-len(de.S),'anciennes faces retirees,',len(T),'nouvelles'); return J
 # ---- feux : place et direction de chaque verre (axes du jeu : x avant, y gauche, z haut)
 def feux(O):
@@ -76,5 +93,5 @@ def nuit(D):
 if __name__=='__main__':
     D=sys.argv[1].rstrip('/')+'/'; images(D); nuit(D)
     class Liste(list): pass
-    t,O=R.lire(D+'sc-boxer-rs.acc'); O=Liste(O); O.tete=t; glaces(O); w=balais(O,D); L=feux(O); R.ecrire(D+'sc-boxer-rs.acc',[('kids %d'%len(O) if l.startswith('kids') else l) for l in t],O)
+    t,O=R.lire(D+'sc-boxer-rs.acc'); O=Liste(O); O.tete=t; glaces(O); w=balais(O,D); parebrise(O,D); colonne(O,D); L=feux(O); R.ecrire(D+'sc-boxer-rs.acc',[('kids %d'%len(O) if l.startswith('kids') else l) for l in t],O)
     json.dump(dict(feux=L,balais=w),open(sys.argv[2],'w'),indent=1,default=float); print(len(L),'feux'); [print(q) for q in L if q['ypos']<=0]
