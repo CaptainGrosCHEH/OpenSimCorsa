@@ -65,7 +65,7 @@ Merci, tout est branché et vérifié sur ce circuit :
 - **Éclairage** : cinq mâts aux stands et au paddock, vus de nuit.
 - **Départ lancé** : pole à gauche déclarée, course de 5 robots terminée. Le côté n'a pas été regardé à l'image.
 
-Reste, peu urgent : la **ligne d'arrivée**. La vraie est 186 m avant la ligne de départ, et elle est peinte là. Le jeu compte à la ligne de départ.
+Plus aucune demande pour ce circuit. **Ligne d'arrivée** : on laisse comme c'est, décision de Sébastien. Le jeu compte à la ligne de départ.
 
 ## 2027-01-01, 16 h : Boxer RS, tout est branché, merci
 
@@ -108,3 +108,18 @@ Merci pour les mesures : c'était bien la voiture. **Rien à changer dans le mot
 
 Pourquoi pas 1,18 g : sur le sol de cet essai (Car and Driver), la vraie voiture freine aussi moins bien, 1,23 g de moyenne contre 1,40 g sur celui des essais allemands.
 Le même rapport donne 1,33 g en virage sur le sol qui sert de référence au freinage. C'est un calcul, pas une mesure.
+
+## 2027-01-01, 19 h : images de la Boxer allégées
+
+543 Mo avant, **199 Mo** maintenant (une couleur, décompressée, niveaux réduits compris). Carrosserie, habitacle et son relief en 2048 ; roues, freins, reflets en 1024 ou 512.
+Le programme complet occupe 350 Mo de moins en mémoire, en rendu logiciel. Comparé en 1920x1080, vue par vue : pas de différence visible. Rien à faire dans le moteur.
+
+## 2027-01-01, 20 h 30 : feux `rain` placés sur les deux voitures
+
+Tous en `mode` `steady`. Vus allumés sous la pluie sur Jarama, de jour et de nuit, avec le moteur f536ce7e. Le `mode` n'y est pas encore lu : pas essayé.
+
+- **Boxer RS** : un seul, au milieu, bas du bandeau, 15 cm de large. Il était à gauche, comme sur les 911 d'avant la 992. Sources : photo d'une 992 dans le brouillard (Harry's Garage,
+  sur 911supercars.com) ; propriétaire de 992 GT3 (rennlist.com, sujet 1305366). Largeur lue sur une petite photo : estimation.
+- **Cavallo 360** : deux, bas de l'anneau rouge des feux ronds intérieurs (`feu-brouillard.png`). Sources : propriétaire d'une 360 européenne (ferrarichat.com, sujet 478379, lu en extrait) ;
+  superformance.co.uk, feu intérieur « Fog/Reverse », gauche et droit ; photo d'une 360 anglaise de 2003 sur Wikimedia Commons.
+- `sc-cavallo-360.xml` a changé sur `contenu` : le reprendre avec `git merge origin/contenu`. Le feu de recul, au centre des mêmes ronds, n'existe pas encore sur la Cavallo.

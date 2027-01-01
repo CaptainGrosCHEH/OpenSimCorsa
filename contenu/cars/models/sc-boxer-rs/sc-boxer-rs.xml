@@ -43,10 +43,10 @@
 	</section>
 
 	<section name="Dashboard">
-		<attnum name="xpos" unit="m" val="-0.035"/>
+		<attnum name="xpos" unit="m" val="-0.12"/>
 		<attnum name="ypos" unit="m" val="0.2924"/>
-		<attnum name="zpos" unit="m" val="0.92"/>
-		<attnum name="pitch" val="-2.5"/>
+		<attnum name="zpos" unit="m" val="0.955"/>
+		<attnum name="pitch" val="-1.7"/>
 		<attnum name="fov" val="55"/>
 	</section>
 
@@ -539,15 +539,16 @@
 			</section>
 			<section name="27">
 				<attstr name="type" val="rain"/>
-				<attnum name="xpos" val="-2.1304"/>
-				<attnum name="ypos" val="0.5766"/>
-				<attnum name="zpos" val="0.5338"/>
+				<attnum name="xpos" val="-2.1906"/>
+				<attnum name="ypos" val="0"/>
+				<attnum name="zpos" val="0.6017"/>
 				<attnum name="size" val="0.1"/>
-				<attnum name="width" val="0.1079"/>
-				<attnum name="height" val="0.03"/>
+				<attnum name="width" val="0.1515"/>
+				<attnum name="height" val="0.016"/>
 				<attstr name="texture" val="feu-barre.png"/>
-				<attnum name="yaw" val="32.587"/>
-				<attnum name="pitch" val="16.109"/>
+				<attnum name="yaw" val="0.0043"/>
+				<attnum name="pitch" val="34.398"/>
+				<attstr name="mode" val="steady"/>
 			</section>
 			<section name="28">
 				<attstr name="type" val="rear"/>

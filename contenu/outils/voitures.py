@@ -86,7 +86,30 @@ base = engine.text
 
 road = Car(base)
 ranges(road, (20, 120), 80, 14, (70, 140))
-write(road, 'contenu/cars/models/sc-cavallo-360/sc-cavallo-360.xml')
+# The no-wheel view and the wipers are added to this file by habillage/cavallo-360/equiper.py : keep them
+ROAD = 'contenu/cars/models/sc-cavallo-360/sc-cavallo-360.xml'
+now = open(ROAD, encoding='utf-8').read()
+for pat, before in ((r'(?:\t<!-- Vue sans volant[^\n]*\n)?\t<section name="Dashboard">\n.*?\n\t</section>\n\n?', '\t<section name="Sound">\n'),
+                    (r'\t\t<section name="Wipers">\n.*?\n\t\t</section>\n\n?', '\t\t<section name="Steer Wheel">\n')):
+    m = re.search(pat, now, re.S)
+    if m: road.text = road.text.replace(before, m[0] + before, 1)
+# Rear fog lamps : two, the lower half of the red ring of the inner round lights, as on a European 360 (ferrarichat.com, thread 478379 : an owner ;
+# superformance.co.uk : inner lamp "Fog/Reverse", left and right). Steady. Place and size measured on the model.
+LAMP = '''\t\t\t<section name="%d">
+\t\t\t\t<attstr name="type" val="rain"/>
+\t\t\t\t<attstr name="mode" val="steady"/>
+\t\t\t\t<attnum name="xpos" val="-2.106"/>
+\t\t\t\t<attnum name="ypos" val="%s"/>
+\t\t\t\t<attnum name="zpos" val="0.589"/>
+\t\t\t\t<attnum name="size" val="0.12"/>
+\t\t\t\t<attnum name="width" val="0.13"/>
+\t\t\t\t<attnum name="height" val="0.13"/>
+\t\t\t\t<attstr name="texture" val="feu-brouillard.png"/>
+\t\t\t</section>
+'''
+road.text, n = re.subn(r'(\t\t<section name="Light">\n.*?\n)(\t\t</section>)', lambda m: m[1] + LAMP % (12, '0.557') + LAMP % (13, '-0.557') + m[2], road.text, count=1, flags=re.S)
+assert n == 1
+write(road, ROAD)
 
 gt = Car(base.replace('sc-cavallo-360', 'gt2-cavallo-360').replace('name="Cavallo 360"', 'name="Cavallo 360 GT2"'))
 gt.set('Car', 'category', 'LS-GT2')
@@ -214,12 +237,12 @@ rs.set('Bonnet', 'zpos', 1.05)
 rs.set('Driver', 'xpos', -0.11)
 rs.set('Driver', 'ypos', 0.2924)
 rs.set('Driver', 'zpos', 0.90)
-# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : high and close, the warning lamps just above the bottom of the screen
+# No unit on the angles : the game would turn them into radians. The view of the dials, without the wheel : high, 57 cm from the dials, the warning lamps just above the bottom of the screen
 rs.text = rs.text.replace('\t<section name="Driver">\n', '''\t<section name="Dashboard">
-\t\t<attnum name="xpos" unit="m" val="-0.035"/>
+\t\t<attnum name="xpos" unit="m" val="-0.12"/>
 \t\t<attnum name="ypos" unit="m" val="0.2924"/>
-\t\t<attnum name="zpos" unit="m" val="0.92"/>
-\t\t<attnum name="pitch" val="-2.5"/>
+\t\t<attnum name="zpos" unit="m" val="0.955"/>
+\t\t<attnum name="pitch" val="-1.7"/>
 		<attnum name="fov" val="55"/>
 \t</section>
 

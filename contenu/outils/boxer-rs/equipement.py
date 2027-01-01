@@ -89,7 +89,9 @@ def feux(O):
         for z0,z1,y in((.440,.545,.583),(.545,.645,.583),(.645,.735,.588)):
             verre('rear',y,z0,z1,.040,.05,'feu-ligne.png',s); verre('brake',y,z0,z1,.115 if z1<.7 else .100,.11,'feu-diodes.png',s)
         verre('indicator '+('right' if s>0 else 'left'),.597,.742,.786,.070,.10,'feu-barre.png',s); verre('reverse',.533,.455,.515,.026,.06,'feu-barre.png',s)
-    verre('rain',.533,.530,.620,.030,.10,'feu-barre.png',-1); [verre('rear',.605,z0,z1,.022,.03,'feu-bande.png',q) for q in(1,-1) for z0,z1 in((0,.218),(.218,.434))]; L.append(dict(type='brake2',xpos=-1.625,ypos=0,zpos=.868,size=.07,width=.25,height=.028,texture='feu-diodes1.png',yaw=0,pitch=12)); return L
+    # Brouillard arriere : un seul, au milieu, dans le bas du bandeau, comme la 992 (essai sous la pluie de Harry's Garage, photo sur 911supercars.com ; rennlist.com, 992 GT3,
+    # sujet 1305366). Les 911 d'avant l'avaient a gauche. Largeur lue sur la photo, a 3 cm pres : 15 cm
+    verre('rain',.600,-.075,.075,.016,.10,'feu-barre.png',1); L[-1]['mode']='steady'; [verre('rear',.605,z0,z1,.022,.03,'feu-bande.png',q) for q in(1,-1) for z0,z1 in((0,.218),(.218,.434))]; L.append(dict(type='brake2',xpos=-1.625,ypos=0,zpos=.868,size=.07,width=.25,height=.028,texture='feu-diodes1.png',yaw=0,pitch=12)); return L
 def images(D):
     def s(n,a): Image.fromarray(np.dstack([np.full(a.shape+(3,),255),np.clip(a,0,1)*255]).astype('uint8'),'RGBA').save(D+n,optimize=True)
     g=lambda h,w:np.mgrid[0:h,0:w]+.5; y,x=g(128,128); q=np.hypot(x-64,y-64)/64; s('feu-rond.png',np.clip((1-q)/.10,0,1)*(.55+.45*np.exp(-(q/.45)**2))); s('feu-anneau.png',np.clip(1-abs(q-.90)/.085,0,1)**.6)
