@@ -45,7 +45,7 @@
 	<section name="Dashboard">
 		<attnum name="xpos" unit="m" val="-0.035"/>
 		<attnum name="ypos" unit="m" val="0.2924"/>
-		<attnum name="zpos" unit="m" val="0.94"/>
+		<attnum name="zpos" unit="m" val="0.92"/>
 		<attnum name="pitch" val="-2.5"/>
 		<attnum name="fov" val="55"/>
 	</section>
