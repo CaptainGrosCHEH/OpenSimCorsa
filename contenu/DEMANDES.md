@@ -315,3 +315,21 @@ La Boxer RS est juste (0,37 + 0,09 = 0,46 m), la GT2 passe de 0,48 à 0,45 m (`G
    - assistance réglée pour 2,6 Nm à 0,3 g (Atlantis Press 25883937, conception d'une direction électrique) ;
    - Dodge Viper SRT-10 assistée, à l'arrêt : 4,5 Nm (designjudges.com, « Cockpit Control Forces »).
    Sur terre, l'adhérence est à peu près la moitié de celle de la route. **Proposé, estimation** : 2 à 4 Nm en virage sur terre, les pointes au-dessus.
+
+## 2027-01-02, 16 h 30 : motricité de la Frelon terre entre 60 et 80 km/h, vérifiée, rien de changé
+
+Banc, terre, ligne droite, pied à fond, sans aide :
+
+| | 60 à 80 km/h |
+| --- | --- |
+| départ arrêté, 1re puis 2e | 0,54 à 0,56 g |
+| reprise à 52 km/h en 2e | 0,60 g |
+| reprise à 52 km/h en 3e | 0,56 g |
+| reprise à 52 km/h en 4e | 0,44 g |
+
+- La voiture peut donc faire mieux que les 0,51 g de la vidéo. Les 0,35 g mesurés avec Sébastien ne viennent pas des rapports, du turbo ni des différentiels en ligne droite : même en 4e, elle fait 0,44 g.
+- Jusqu'à 50 km/h, c'est le sol qui limite (0,68 g, les quatre roues patinent). Au-delà, c'est le moteur de la voiture.
+- **À regarder de votre côté**, dans son enregistrement, aux moments à 0,35 g : position de l'accélérateur, rapport et régime, angle du volant, pente. Un accélérateur à moitié ou des roues encore braquées suffisent
+  à l'expliquer, mais c'est une supposition : nous n'avons pas l'enregistrement. Si l'accélérateur est à fond, roues droites, en 2e ou 3e, dites-le-nous avec la vitesse et le régime.
+- **Comparaison** : la Xsara WRC a 568 Nm pour 1230 kg (juwra.com), un moteur de 2 litres. Les 1.6 de 2011 donnent 350 à 400 Nm. Elle doit mieux reprendre que la Frelon ; il ne faut donc pas viser ses chiffres.
+- **ABS** : rien d'ajouté à la Frelon. **Adhérence** : pas touchée.

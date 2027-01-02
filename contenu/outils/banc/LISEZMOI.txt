@@ -23,6 +23,7 @@ Référence du 2027-01-01 (moteur 0a17b699), pour voir si un changement du moteu
 Frein à main : `mesurer.py voiture h`. Sans antipatinage : BANC_TCS=-1 devant la commande (voiture qui n'en a pas).
 Frelon WRC, 2027-01-01 : 0-100 en 4,2 s, 216 km/h, 100-0 en 31,6 m, 1,25 g ; avec turbo et lien rigide (2027-01-02), frein à main à 60 km/h : roues arrière ralenties de 31 %, dérive de 55 degrés.
 `mesurer.py voiture p` : freinage de 30 à 100 % de pédale, quelles roues bloquent. `d` : frein à main tout droit. `c` : appel-contre-appel, pied levé. `u` : bosses, charge des roues (SOL=terre). `e` : épingle, volant tenu à 171 degrés. `v` : coup de volant à 150 km/h. `r` : volant lâché en plein virage.
+BANC_G=3 devant `mesurer.py voiture a` : reprise en 3e à 52 km/h, à lire dans mesure.csv.
 `b` : pédale qui bloque, à quatre vitesses (BANC_TF=300 : freins chauds ; BOSSES=0.02 : grosses bosses). `m` : levier de frein à main qui bloque. `i` : frein à l'entrée d'un virage.
 Frelon, 2027-01-02, sans aides : asphalte sur route, rien ne bloque à 100 % ; asphalte sur terre, blocage dès 50 % ; terre sur terre, dès 80 %.
 Un type de différentiel absent de la liste de la catégorie est remplacé sans message : vérifier que les quatre roues poussent (colonnes s0 et s2).
