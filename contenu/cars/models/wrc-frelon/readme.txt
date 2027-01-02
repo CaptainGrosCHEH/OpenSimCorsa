@@ -24,9 +24,17 @@ Turbo, d'apres les vraies WRC de 2011 (reglages : section Engine de wrc-frelon.x
 
 Version terre : variante "wrc-frelon-terre" (contenu/variantes/), categorie WRC-Terre.
   Publie : jantes 7x15, disques de 300 mm, amortisseurs a quatre reglages (dossier de presse) ; roue de 650 mm au plus (FIA).
-  Estime : debattement 270 mm, ressorts 30 et 26 N/mm, hauteur de caisse 180 mm (110 sur asphalte), pont plus court, pneus de 185 mm.
-    Reperes : 210 a 220 mm de debattement sur d'anciennes WRC, 26 N/mm sur une S2000 d'usine (forum specialstage.com, peu sur).
+  Debattement 270 mm et disques de 300 mm : maximum de la FIA sur terre (annexe J, article 262, Rally1 2024, pris comme repere).
+  Ressorts 37 et 33 N/mm : 37 a 57 sur une R5 de pointe, le plus souple pour la terre (myfocusrs.blogspot.com, 2018) ; l'arriere est estime.
+  Centre de gravite 0,42 m : 0,40 m sur une WRC (Croft-White, these, Cranfield, 2006, annexe C) ; plus haut ici car la caisse l'est : estimation.
+  Estime aussi : hauteur de caisse 180 mm (110 sur asphalte), amortisseurs, barres, pont plus court, pneus de 185 mm.
+  Suspension provisoire : a refaire quand le moteur aura l'ecrasement vertical du pneu.
   Sur la terre, la version asphalte garde des pneus de route : il n'y a pas de pneu terre pour ses jantes de 18 pouces.
+
+Aides, freins, inertie (les deux versions) :
+  Ni ABS, ni antipatinage, ni ESP : interdits (FIA, annexe J, article 262, paragraphe 20, Rally1 2024).
+  Inertie en lacet 2250 kg.m2 : 2700 publies par Croft-White pour une WRC plus lourde et plus longue, ramenes a cette voiture : estimation.
+  Frein a main 13000 kPa : bloque l'arriere en 0,1 a 0,25 s, sur route et sur terre. Pressions de frein reglees au banc : estimation.
 
 Valeurs publiees et valeurs estimees : liste en tete de contenu/outils/wrc.py.
 

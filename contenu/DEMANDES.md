@@ -211,3 +211,17 @@ Liste de la voiture à recopier : `contenu/propositions/voiture-frelon-wrc.md`.
 - Mesuré à Lannes - Champigny : 201 s aujourd'hui, 178 à 181 s avec le seuil à 30 cm. Aucun autre réglage de la voiture ne change ce temps.
 - Demande : compter cette hauteur **en plus** de la garde de la voiture (`ride height`), pour `shadow`, et vérifier `fly height` dans `simplix` (6 cm) et les autres.
 - Pour information : la version terre est une variante, dans sa propre catégorie `WRC-Terre`, pour que le jeu ne mélange pas les deux versions parmi les adversaires.
+
+## 2027-01-02, 13 h : une voiture sans ABS ni antipatinage les a quand même
+
+La Frelon WRC (asphalte et terre) a maintenant `enable abs`, `enable tcl` et `enable esp` à `no` : la FIA interdit ces aides en Rally1 (annexe J, article 262, paragraphe 20).
+Mais si le joueur a ces aides cochées, le jeu les lui donne et les affiche. Lu dans le code, et `ABS` `TCS` vus à l'écran avec la Frelon :
+
+- **ABS** : `rthumandriver.cpp`, `if (paramAbs && !absInCar)` lance l'ancien ABS du jeu, justement pour les voitures qui n'en ont pas.
+- **Antipatinage** : même fichier, `ctrl.tcs = paramAsr ? 1 : -1` ; `SimWheelUpdateTcs` (`wheel.cpp`) ne regarde pas `enable tcl`.
+- **Affichage** : `_msgCmd[0]` et `telemetry.cpp` suivent le choix du joueur, pas la voiture.
+
+Demande : si la voiture dit `no`, ne pas donner l'aide et ne pas l'afficher. Une voiture qui ne dit rien garde le comportement d'aujourd'hui.
+À décider avec Sébastien : garder ou non un moyen de forcer l'aide pour un débutant.
+
+**À nous dire quand c'est fait** : la commande progressive du frein à main, et l'écrasement vertical du pneu. La suspension de la Frelon terre est provisoire jusque-là.

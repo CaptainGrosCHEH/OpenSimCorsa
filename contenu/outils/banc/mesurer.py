@@ -3,6 +3,7 @@
 
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
   mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
+            p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve)
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
 Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc. SOL=terre : la meme piste, en terre.
 """
@@ -68,9 +69,25 @@ if 's' in quoi:
     for v, b in ((105, .14), (150, .09), (200, .06)):
         o = []
         for f in (.0001, .3, .6):
-            r = [q for q in essai('s', v, b, f) if q['phase'] == 2]; o.append('%.0f' % max(abs(math.degrees(q['beta'])) for q in r if q['t'] - r[0]['t'] > 1.5))
+            r = [q for q in essai('s', v, b, f) if q['phase'] == 2]
+            if not r: o.append('vitesse non atteinte'); continue
+            o.append('%.0f' % max(abs(math.degrees(q['beta'])) for q in r if q['t'] - r[0]['t'] > 1.5))
         print('frein en virage a %d km/h : derive maximale %s degres (frein 0, 30, 60 %%) ; plus de 15 : tete-a-queue probable' % (v, ' / '.join(o)))
 if 'h' in quoi:
     for v in (60, 90):
         r = [q for q in essai('h', v, .25) if q['phase'] == 2]; t0 = r[0]['t']; a = [q for q in r if .9 < q['t'] - t0 < 1.8]
         print('frein a main a %d km/h : roues arriere ralenties de %.0f %%, roues avant de %.0f %%, lacet %.0f degres/s, derive %.0f degres' % (v, 100 * max(q['s2'] for q in a), 100 * max(q['s0'] for q in a), max(abs(math.degrees(q['yaw'])) for q in r), max(abs(math.degrees(q['beta'])) for q in r)))
+if 'p' in quoi:          # une roue est dite bloquee quand elle tourne trois fois moins vite que la route ; glissements releves entre 60 et 30 km/h
+    for v in (80,):
+        for f in (.3, .4, .5, .6, .7, .8, .9, 1):
+            r = [q for q in essai('b', v, 0, f) if q['phase'] == 2]; t0 = r[0]['t']; a = [q for q in r if 30 < q['v'] < 60]; k = [next((q['t'] - t0 for q in r if q[s] > .67 and q['v'] > 15), None) for s in ('s0', 's2')]
+            d = r[-1]['d'] - r[0]['d']; print('pedale %3d %% a %d km/h : %.1f m, %.2f g ; glissement avant %.0f %%, arriere %.0f %% ; %s' % (100 * f, v, d, (v / 3.6) ** 2 / 2 / 9.81 / d, 100 * statistics.mean(q['s0'] for q in a), 100 * statistics.mean(q['s2'] for q in a),
+                  ', '.join('%s bloque a %.2f s' % (n, x) for n, x in zip(('avant', 'arriere'), k) if x is not None) or 'rien ne bloque'))
+if 'd' in quoi:
+    for v in (60, 100):
+        r = [q for q in essai('d', v) if q['phase'] == 2]; t0 = r[0]['t'] + .5; k = next((q['t'] - t0 for q in r if q['s2'] > .9), None)
+        print('frein a main, tout droit, a %d km/h : arriere %s, avant ralenti de %.0f %%' % (v, 'bloque en %.2f s' % k if k is not None else 'ralenti de %.0f %% seulement' % (100 * max(q['s2'] for q in r)), 100 * max(q['s0'] for q in r)))
+if 'c' in quoi:
+    for v, b in ((70, .5), (90, .35)):
+        r = [q for q in essai('c', v, b) if q['phase'] == 2]; t0 = r[0]['t']; a = [q for q in r if 1 < q['t'] - t0 < 1.7]
+        print('appel-contre-appel a %d km/h, pied leve : lacet %.0f degres/s, derive %.0f degres a la remise des gaz, %.0f au plus' % (v, max(abs(math.degrees(q['yaw'])) for q in a), abs(math.degrees(a[-1]['beta'])), max(abs(math.degrees(q['beta'])) for q in r)))

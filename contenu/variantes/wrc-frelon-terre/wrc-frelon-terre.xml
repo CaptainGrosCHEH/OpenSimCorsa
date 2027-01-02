@@ -30,9 +30,9 @@
 		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
 		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
 		<!-- Optional Features -->
-		<attstr name="enable abs" in="yes,no" val="yes"/>
-		<attstr name="enable tcl" in="yes,no" val="yes"/>
-		<attstr name="enable esp" in="yes,no" val="yes"/>
+		<attstr name="enable abs" in="yes,no" val="no"/>
+		<attstr name="enable tcl" in="yes,no" val="no"/>
+		<attstr name="enable esp" in="yes,no" val="no"/>
 	</section>
 
 	<section name="Bonnet">
@@ -525,6 +525,8 @@
 	</section>
 
 	<section name="Car">
+		<attnum name="pitch rotational inertia" unit="kg.m2" val="2070"/>
+		<attnum name="yaw rotational inertia" unit="kg.m2" val="2250"/>
 		<attstr name="category" val="WRC-Terre"/>
 		<attnum name="body length" unit="m" val="3.948"/>
 		<attnum name="body width" unit="m" val="1.82"/>
@@ -533,7 +535,7 @@
 		<attnum name="overall length" unit="m" val="3.948"/>
 		<attnum name="overall width" unit="m" val="1.82"/>
 		<attnum name="mass" unit="kg" val="1360"/>
-		<attnum name="GC height" unit="m" val="0.44"/>
+		<attnum name="GC height" unit="m" val="0.42"/>
 		<!-- weight bias -->
 		<attnum name="front-rear weight repartition" val="0.56"/>
 		<attnum name="front right-left weight repartition" val="0.5"/>
@@ -708,9 +710,9 @@
 	</section>
 
 	<section name="Brake System">
-		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.62"/>
-		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="9000"/>
-		<attnum name="emergency brake pressure" unit="kPa" val="7000"/>
+		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.7"/>
+		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="11500"/>
+		<attnum name="emergency brake pressure" unit="kPa" val="13000"/>
 	</section>
 
 	<section name="Front Axle">
@@ -882,50 +884,50 @@
 	</section>
 
 	<section name="Front Right Suspension">
-		<attnum name="spring" unit="kN/m" min="15" max="80" val="30"/>
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="37"/>
 		<attnum name="suspension course" unit="m" val="0.27"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
-		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.9"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.2"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.1"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.2"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="3.2"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.8"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.3"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.5"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Front Left Suspension">
-		<attnum name="spring" unit="kN/m" min="15" max="80" val="30"/>
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="37"/>
 		<attnum name="suspension course" unit="m" val="0.27"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
-		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.9"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.2"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.1"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.2"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="3.2"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.8"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.3"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.5"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Rear Right Suspension">
-		<attnum name="spring" unit="kN/m" min="15" max="80" val="26"/>
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="33"/>
 		<attnum name="suspension course" unit="m" val="0.27"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
-		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.5"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="4.6"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="1.8"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="2.8"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.8"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.1"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.0"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.1"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>
 	<section name="Rear Left Suspension">
-		<attnum name="spring" unit="kN/m" min="15" max="80" val="26"/>
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="33"/>
 		<attnum name="suspension course" unit="m" val="0.27"/>
 		<attnum name="bellcrank" val="1"/>
 		<attnum name="packers" unit="mm" val="0"/>
-		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.5"/>
-		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="4.6"/>
-		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="1.8"/>
-		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="2.8"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.8"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.1"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.0"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.1"/>
 		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
 		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
 	</section>

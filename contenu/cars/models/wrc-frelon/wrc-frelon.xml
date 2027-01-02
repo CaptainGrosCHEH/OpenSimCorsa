@@ -30,9 +30,9 @@
 		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
 		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
 		<!-- Optional Features -->
-		<attstr name="enable abs" in="yes,no" val="yes"/>
-		<attstr name="enable tcl" in="yes,no" val="yes"/>
-		<attstr name="enable esp" in="yes,no" val="yes"/>
+		<attstr name="enable abs" in="yes,no" val="no"/>
+		<attstr name="enable tcl" in="yes,no" val="no"/>
+		<attstr name="enable esp" in="yes,no" val="no"/>
 	</section>
 
 	<section name="Bonnet">
@@ -525,6 +525,8 @@
 	</section>
 
 	<section name="Car">
+		<attnum name="pitch rotational inertia" unit="kg.m2" val="2070"/>
+		<attnum name="yaw rotational inertia" unit="kg.m2" val="2250"/>
 		<attstr name="category" val="WRC"/>
 		<attnum name="body length" unit="m" val="3.948"/>
 		<attnum name="body width" unit="m" val="1.82"/>
@@ -710,7 +712,7 @@
 	<section name="Brake System">
 		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.7"/>
 		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="13500"/>
-		<attnum name="emergency brake pressure" unit="kPa" val="9000"/>
+		<attnum name="emergency brake pressure" unit="kPa" val="13000"/>
 	</section>
 
 	<section name="Front Axle">
