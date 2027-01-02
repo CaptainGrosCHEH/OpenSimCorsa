@@ -1,6 +1,8 @@
 """Speciale Lannes - Champigny : ecrit le circuit (.xml) et son modele 3D (.acc). Lance par cale.sh.
 Repere du monde : Lambert 93 moins ORG. s = metres le long de la vraie route ; la tete cachee est avant 0, la queue apres LR."""
 import os,math,random,numpy as np
+from PIL import Image
+from scipy.ndimage import binary_erosion
 from scipy.interpolate import CubicSpline,CloughTocher2DInterpolator,LinearNDInterpolator
 from scipy.ndimage import gaussian_filter1d,minimum_filter1d
 from scipy.spatial import Delaunay,cKDTree
@@ -232,10 +234,13 @@ def herbe(ch,V,T):
     ex=[(q[0]/9,q[1]/9,0,0,*(((x-X0)/(X1-X0),(y-Y0)/(Y1-Y0)) if pres else ((x+2600)/9000,(y+2600)/9000))) for q,(x,y) in zip(V,w)]
     M.add('lc-herbe.png',f'{ch}{"p" if pres else "l"}',list(V),T,ex,layers='lc-sol-pres.png' if pres else 'lc-sol-loin.png')
 bord=[];corr=[];TR=HW+BD
+# ornieres en relief : le gravier pousse depasse de 3 cm entre et a cote des traces ; les roues restent a la hauteur de la physique, qui ne change pas
+ORN=[-TR,-2.3,-1.9,-1.55,-1.15,-.78,-.42,-.18,.18,.42,.78,1.15,1.55,1.9,2.3,TR]
+def orn(o): a=abs(o);return .030*math.exp(-((a-1.75)/.34)**2)+.024*math.exp(-(a/.26)**2)
 for A,C in zip(RS[:-1],RS[1:]):
     ch=int((A[0]+20)//160);a,c=A[0],C[0]
-    for o1,o2 in ((-TR,-.75),(-.75,.75),(.75,TR)):
-        V=[P3(A,o1),P3(C,o1),P3(C,o2),P3(A,o2)];ex=[(s/12,(o+TR)/(2*TR),0,0,s/230,(o+TR)/(2*TR)) for s,o in ((a,o1),(c,o1),(c,o2),(a,o2))]
+    for o1,o2 in zip(ORN[:-1],ORN[1:]):
+        V=[P3(A,o1)+UP*orn(o1),P3(C,o1)+UP*orn(o1),P3(C,o2)+UP*orn(o2),P3(A,o2)+UP*orn(o2)];ex=[(s/6,(o+TR)/(2*TR),0,0,s/230,(o+TR)/(2*TR)) for s,o in ((a,o1),(c,o1),(c,o2),(a,o2))]
         M.add('lc-terre.png',ch,V,[(0,1,2),(0,2,3)],ex,layers='lc-nuance.png')
     for sd in (1,-1):
         da,dc=lim(sd,a),lim(sd,c);V=[P3(A,sd*TR),P3(C,sd*TR),P3(C,sd*dc),P3(A,sd*da)];V=V if sd>0 else V[::-1];herbe(f'B{ch}_',V,[(0,1,2),(0,2,3)])
@@ -265,7 +270,7 @@ def gz(x,y):
     z=float(ground(x,y));return z if z==z else 0.
 exec(open('decor.py').read())
 def write(fn):
-    f=open(fn,'w');f.write('AC3Db\nMATERIAL "" rgb 0.60 0.60 0.60  amb 0.80 0.80 0.80  emis 0.40 0.40 0.40  spec 0.05 0.05 0.05  shi 50  trans 0\n'+f'OBJECT world\nkids {len(M.o)}\n');nT=0
+    FL.o={k_:b_ for k_,b_ in FL.o.items() if b_['f']};f=open(fn,'w');f.write('AC3Db\nMATERIAL "" rgb 0.60 0.60 0.60  amb 0.80 0.80 0.80  emis 0.40 0.40 0.40  spec 0.05 0.05 0.05  shi 50  trans 0\n'+f'OBJECT world\nkids {len(M.o)+len(FL.o)}\n');nT=0
     for j,((tex,c_,two,flat),m) in enumerate(sorted(M.o.items(),key=lambda x:(x[0][0].endswith('_n.png'),str(x[0])))):
         f.write(f'OBJECT poly\nname "{"TKMN" if m["ex"] else "OBJ"}{j}"\n')
         if m['ex']: f.write(f'texture "{tex}" base\ntexture empty_texture_no_mapping tiled\ntexture "{m["ex"]}" skids\ntexture empty_texture_no_mapping shad\n')
@@ -275,6 +280,6 @@ def write(fn):
         f.write(f'numsurf {len(m["t"])}\n');fl=(0 if flat else 0x10)|(0x20 if two else 0)
         for t in m['t']: f.write(f'SURF 0x{fl:02x}\nmat 0\nrefs 3\n'+''.join(f'{i} '+' '.join(f'{v:.4f}' for v in u)+'\n' for i,u in t));nT+=1
         f.write('kids 0\n')
-    f.close();print('triangles',nT,'objets',len(M.o))
+    nF=ecrire_flore(f);f.close();print('triangles',nT,'+ flore',nF,'objets',len(M.o),'+',len(FL.o),'Mo',os.path.getsize(fn)//2**20)
 SH=[float(v) for v in open('shift.txt').read().split()] if os.path.exists('shift.txt') else [0,0,0]
 write(f'{OUT}/{NAME}.acc')

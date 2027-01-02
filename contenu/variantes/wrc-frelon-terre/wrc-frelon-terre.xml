@@ -43,11 +43,11 @@
 	</section>
 
 	<section name="Dashboard">
-		<attnum name="xpos" unit="m" val="-0.05"/>
+		<attnum name="xpos" unit="m" val="0.05"/>
 		<attnum name="ypos" unit="m" val="0.36"/>
-		<attnum name="zpos" unit="m" val="0.985"/>
+		<attnum name="zpos" unit="m" val="1.03"/>
 		<attnum name="pitch" val="2"/>
-		<attnum name="fov" val="50"/>
+		<attnum name="fov" val="62"/>
 	</section>
 
 	<section name="Driver">
@@ -757,7 +757,7 @@
 	</section>
 
 	<section name="Front Right Wheel">
-		<attnum name="loose mu factor" val="0.96"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -786,7 +786,7 @@
 	</section>
 
 	<section name="Front Left Wheel">
-		<attnum name="loose mu factor" val="0.96"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -815,7 +815,7 @@
 	</section>
 
 	<section name="Rear Right Wheel">
-		<attnum name="loose mu factor" val="1.04"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -844,7 +844,7 @@
 	</section>
 
 	<section name="Rear Left Wheel">
-		<attnum name="loose mu factor" val="1.04"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -873,13 +873,13 @@
 	</section>
 
 	<section name="Front Anti-Roll Bar">
-		<attnum name="spring" unit="kN/m" min="0" max="80" val="12"/>
+		<attnum name="spring" unit="kN/m" min="0" max="80" val="6"/>
 		<attnum name="suspension course" unit="m" val="0.0"/>
 		<attnum name="bellcrank" val="1.0"/>
 	</section>
 
 	<section name="Rear Anti-Roll Bar">
-		<attnum name="spring" unit="kN/m" min="0" max="80" val="6"/>
+		<attnum name="spring" unit="kN/m" min="0" max="80" val="12"/>
 		<attnum name="suspension course" unit="m" val="0.0"/>
 		<attnum name="bellcrank" val="1.0"/>
 	</section>

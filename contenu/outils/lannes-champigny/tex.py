@@ -7,38 +7,81 @@ def n(h,w,s): a=gf(rg.standard_normal((h,w)),s,mode='wrap');return a/a.std()
 def save(a,f): Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(f'{O}/lc-{f}.png',optimize=True)
 def relief(h,f,force):
     gx=(np.roll(h,-1,1)-np.roll(h,1,1))*force;gy=(np.roll(h,-1,0)-np.roll(h,1,0))*force;m=np.stack([-gx,gy,np.ones_like(h)],-1);m/=np.linalg.norm(m,axis=-1,keepdims=True);save(m*127.5+128,f+'-relief')
-# --- route : calcaire blanc casse, deux traces de roues, cailloux au milieu et sur les bords. Largeur de l'image : 5,7 m ; longueur : 12 m
-H,Wd=1024,2048;y=((np.arange(H)+.5)/H-.5)*5.7;Y=np.repeat(y[:,None],Wd,1)+g1(rg.standard_normal(Wd),90,mode='wrap')[None]*.6
+# --- route : calcaire concasse, pierre par pierre. Largeur de l'image : 5,7 m ; longueur : 6 m ; un pixel = 3 mm
+from scipy.spatial import cKDTree
+H=Wd=2048;PX=H/5.7;y=((np.arange(H)+.5)/H-.5)*5.7;Y=np.repeat(y[:,None],Wd,1)+g1(rg.standard_normal(Wd),90,mode='wrap')[None]*.6
 roue=np.exp(-((np.abs(Y)-.78)/.42)**2);cord=np.exp(-((np.abs(Y)-1.75)/.42)**2)   # traces balayees et gravier pousse : comme looseAtStart() dans surface.cpp du moteur
-mil=np.exp(-(Y/.34)**2);b=np.clip((np.abs(Y)-1.95)/.9,0,1)
-def cailloux(s,seuil): a=n(H,Wd,s);return np.clip((a-seuil)*1.6,0,1)
-c1=cailloux(2.2,1.0)*(1-roue*.85);c2=cailloux(4.,1.5)*(.7*mil+cord*1.15+b*.8+.05)*(1-roue*.8);fin=n(H,Wd,.8);moy=n(H,Wd,9.)
-h=c1*1.0+c2*2.0+fin*.22-roue*1.1+moy*.25
-base=np.array((203,192,170.));col=base+(fin*6+moy*4)[...,None]+(c1*17+c2*20)[...,None]*np.array((1,1,1.02))+((cord+mil*.6)*n(H,Wd,2.6)*9)[...,None]-(roue*(34+n(H,Wd,30)*5))[...,None]*np.array((.85,1,1.15))+((cord+mil)*7)[...,None]
-omb=np.clip(gf(h,3)-h,0,None);col-=(omb*26)[...,None]
-t=np.clip(b*2.3+n(H,Wd,14)*.42+n(H,Wd,4)*.2-1.05,0,1)[...,None];col=col*(1-t*.9)+(np.array((112,118,66.))+(n(H,Wd,1.3)*15)[...,None])*t*.9   # herbe qui gagne les bords
-t=np.clip(mil*1.1+n(H,Wd,22)*.45-1.05,0,1)[...,None];col=col*(1-t*.5)+(np.array((138,132,90.))+(n(H,Wd,1.3)*13)[...,None])*t*.5
-save(col,'terre');relief(h,'terre',.55);save(np.clip(26+roue*10+n(H,Wd,20)*4,0,255),'terre-brillance');save(col[700:,:324],'bord')
+mil=np.exp(-(Y/.34)**2);b=np.clip((np.abs(Y)-1.95)/.9,0,1);loose=np.clip(.30+.55*mil+.85*cord+.35*b-.42*roue,.03,1)
+col=np.zeros((H,Wd,3))+np.array((188,176,152.));col+=(n(H,Wd,1.)*7+n(H,Wd,5.)*5+n(H,Wd,26.)*4)[...,None]-(roue*30)[...,None]*np.array((.85,1,1.2))-(np.exp(-((np.abs(np.abs(Y)-.78)-.36)/.09)**2)*13*(1+.5*n(H,Wd,18)))[...,None];h=n(H,Wd,1.)*.18+n(H,Wd,6.)*.3-roue*1.0
+qx,qy=np.meshgrid(np.arange(Wd)+.5,np.arange(H)+.5);Q=np.c_[qx.ravel(),qy.ravel()]
+for cm,pres,ht in ((1.3,.95,1.5),(2.3,.60,2.8),(4.2,.24,5.),(7.5,.05,7.5)):      # du gravillon a la pierre
+    c=cm/100*PX;nc=int(round(Wd/c));g=Wd/nc;gx,gy=np.meshgrid(np.arange(nc),np.arange(nc));S_=((np.c_[gx.ravel(),gy.ravel()]+rg.uniform(.08,.92,(nc*nc,2)))*g)%Wd
+    d,ix=cKDTree(S_,boxsize=Wd).query(Q,k=2,workers=-1);f=((d[:,1]-d[:,0])/g).reshape(H,Wd);i0=ix[:,0].reshape(H,Wd)
+    la=loose[np.minimum(H-1,S_[:,1].astype(int)),np.minimum(Wd-1,S_[:,0].astype(int))];la=np.where(np.arange(nc*nc)>=0,la,0);ok=rg.random(nc*nc)<pres*la
+    tn=rg.normal(0,1,nc*nc);pe=rg.normal(0,.5,(nc*nc,2));m=np.clip((f-.10)/.10,0,1)*ok[i0];dx=(((Q-S_[ix[:,0]]+Wd/2)%Wd-Wd/2)/g).reshape(H,Wd,2)
+    bo=(1-np.clip(1-f*2.2,0,1)**2)*ht*(.8+.2*np.clip(tn,-2,2)[i0])+(dx*pe[i0]).sum(-1)*ht*.8   # facettes inclinees
+    ton=np.array((206,198,180.))+tn[i0][...,None]*np.array((15,15.5,16.))+(dx*pe[i0]).sum(-1)[...,None]*55+(n(H,Wd,1.2)*4)[...,None];col=col*(1-m[...,None])+ton*m[...,None];h=h*(1-m)+(bo+h*.3)*m
+col-=(np.clip(gf(h,4,mode='wrap')-h,0,3)*15+np.clip(gf(h,1.5,mode='wrap')-h,0,3)*12)[...,None]                # ombre au pied des pierres
+t=np.clip(b*2.3+n(H,Wd,22)*.42+n(H,Wd,6)*.2-1.05,0,1)[...,None];v_=np.array((112,118,66.))+(gf(rg.standard_normal((H,Wd)),(3.5,.8),mode='wrap')*60)[...,None];col=col*(1-t*.88)+v_*t*.88   # herbe qui gagne les bords
+t=np.clip(mil*1.1+n(H,Wd,30)*.45-1.05,0,1)[...,None];col=col*(1-t*.55)+v_*t*.55
+save(col,'terre');hr=np.asarray(Image.fromarray(h.astype(np.float32)).resize((1024,1024),Image.BOX));relief(hr,'terre',.42);save(np.asarray(Image.fromarray(np.clip(24+roue*10+n(H,Wd,30)*4,0,255).astype(np.float32)).resize((512,512),Image.BOX)),'terre-brillance');save(col[1500:,:548][:512,:512],'bord')
 # grandes nuances, multipliees : passages plus bruns, plus humides
 a=.93+n(128,2048,26)*.045+n(128,2048,7)*.02;save((np.clip(a,.72,1)[...,None]*np.array((1,.985,.955))*255),'nuance')
 # --- herbe de base (celle de Magny-Cours)
 Image.open(f'{NM}/nm-grass.png').save(f'{O}/lc-herbe.png')
-# --- arbres : ceux de Magny-Cours (circuit Jarama, L. Vergara), recolores
-def teinte(src,dst,f):
-    for s in ('','-hiver','-automne','-printemps'):
-        im=np.asarray(Image.open(f'{NM}/nm-tree-{src}_n{s}.png').convert('RGBA'),float).copy();im[...,:3]=f(im[...,:3],s);Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save(f'{O}/lc-{dst}_n{s}.png',optimize=True)
-g_=lambda c:c.mean(-1,keepdims=True)
-teinte('a','arbre-a',lambda c,s:c*(.95,1.02,.85) if s in('','-printemps') else c)
-teinte('b','arbre-b',lambda c,s:(c*.55+g_(c)*.45)*(.74,.80,.70) if s in('','-printemps') else c)
-im=np.asarray(Image.open(f'{NM}/nm-tree-c_n.png').convert('RGBA'),float).copy();im[...,:3]=g_(im[...,:3])*(.86,1.12,.78)*1.15+(2,6,4);Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save(f'{O}/lc-pin_n.png',optimize=True)
-for s in ('','-hiver','-automne','-printemps'):
-    im=Image.open(f'{O}/lc-arbre-a_n{s}.png');w,h_=im.size;im.crop((0,int(h_*.02),w,int(h_*.78))).resize((256,256),Image.LANCZOS).save(f'{O}/lc-buisson_n{s}.png',optimize=True)
-# --- herbes hautes
-S=4;im=Image.new('RGBA',(512*S,128*S),(150,142,92,0));d=ImageDraw.Draw(im)
-for i in range(620):
-    x=rg.uniform(0,512)*S;l=rg.uniform(28,118)*S*(1 if rg.random()<.3 else .62);q=rg.uniform(-.35,.35)*l;c=np.array((rg.uniform(112,176),rg.uniform(118,160),rg.uniform(58,98)))*rg.uniform(.75,1.05);P=[(x+q*t*t+k,128*S-l*t) for t,k in ((0,0),(.35,0),(.7,0),(1,0))]
-    for dx in (-512*S,0,512*S): d.line([(u+dx,v) for u,v in P],fill=(*map(int,c),255),width=int(rg.uniform(1.3,2.4)*S))
-im.resize((512,128),Image.LANCZOS).save(f'{O}/lc-hautes_n.png',optimize=True)
+# --- rameaux de feuilles : quatre, du vert clair au vert sombre ; un jeu par saison. Dessines, pas photographies
+def planche(nom,sz,dess,fond):
+    im=Image.new('RGBA',(sz*2,sz*2),(*fond,0));dess(ImageDraw.Draw(im),sz);a=im.resize((1024,1024) if sz==1024 else (sz,sz),Image.LANCZOS);x=np.asarray(a,float).copy()
+    # couleur etendue sous les bords transparents, pour ne pas avoir de lisere clair
+    al=x[...,3:]/255;c=x[...,:3]*al;w=al.copy();r=c.copy()
+    for s_ in (2,6,18): k=gf(w,(s_,s_,0))+1e-4;r_=gf(c,(s_,s_,0))/k;c=np.where(w>.02,c,r_*.999);w=np.where(w>.02,w,np.minimum(1,gf(w,(s_,s_,0))*40))
+    x[...,:3]=np.where(al>.02,x[...,:3],np.clip(c/np.maximum(w,.02),0,255));Image.fromarray(np.clip(x,0,255).astype(np.uint8)).save(f'{O}/lc-{nom}.png',optimize=True)
+VERT=[(112,134,66),(92,116,58),(76,98,52),(106,120,54)];ROUX=[(172,140,66),(160,106,54),(134,100,58),(132,132,66)];JEUNE=[(134,170,62),(118,158,58),(100,142,54),(140,166,70)]
+def feuilles(pal,nu=False):
+    def f(d,sz):
+        r=np.random.default_rng(31)
+        for k in range(4):
+            X_,Y_=(k%2)*sz,(1-k//2)*sz;cx,cy=X_+sz/2,Y_+sz/2;c0=np.array(pal[k],float);bois_c=(74,62,48,255)
+            tip=[]
+            for q in range(22 if nu else 13):       # petites branches, du centre bas vers le tour
+                a=r.uniform(-2.5,2.5);l=sz*r.uniform(.3,.47);p=[(cx,cy+sz*.22)];m=(cx+math.sin(a)*l*.45,cy+sz*.1-math.cos(a)*l*.45);e=(cx+math.sin(a)*l,cy-math.cos(a)*l*.98);d.line([p[0],m,e],fill=bois_c,width=int(sz/210)+1,joint='curve');tip.append((m,e))
+                if nu:
+                    for _ in range(7): t=r.uniform(.25,1);o_=(m[0]+(e[0]-m[0])*t,m[1]+(e[1]-m[1])*t);a2=a+r.uniform(-1,1);l2=sz*r.uniform(.05,.14);g_=(min(X_+sz*.97,max(X_+sz*.03,o_[0]+math.sin(a2)*l2)),min(Y_+sz*.97,max(Y_+sz*.03,o_[1]-math.cos(a2)*l2)));d.line([o_,g_],fill=bois_c,width=max(2,int(sz/330)))
+            if nu: continue
+            N=3000;am=[(r.uniform(-.30,.30)*sz+cx,r.uniform(-.32,.30)*sz+cy,r.uniform(.10,.17)*sz) for _ in range(15)]   # quinze bouquets, eclaires par le haut, sombres dessous
+            for q in range(N):
+                a=r.uniform(0,6.283);B3=am[int(q/N*15)];rr=math.sqrt(r.uniform(0,1));ra=B3[2]*rr*1.15;x,y_=B3[0]+math.cos(a)*ra*1.15,B3[1]+math.sin(a)*ra;a2=a+r.uniform(-1.1,1.1);L_=sz*r.uniform(.012,.021);wl=L_*r.uniform(.36,.5);f_=(q%200)/200
+                c=c0*(.60-.42*math.sin(a)*rr+.22*f_+r.normal(0,.09))+r.normal(0,5,3);c=tuple(int(v) for v in np.clip(c,0,255));u=(math.cos(a2),math.sin(a2));v=(-u[1],u[0]);x=min(max(x,X_+L_),X_+sz-L_);y_=min(max(y_,Y_+L_),Y_+sz-L_)
+                P=[(x+u[0]*L_*t+v[0]*wl*g,y_+u[1]*L_*t+v[1]*wl*g) for t,g in ((-1,0),(-.45,.8),(.15,1),(.65,.6),(1,0),(.65,-.6),(.15,-1),(-.45,-.8))];d.polygon(P,fill=(*c,255))
+                cl=tuple(int(min(255,v_*1.18+6)) for v_ in c);d.polygon(P[:5],fill=(*cl,255))
+    return f
+import math
+planche('arbre-feuilles_n',1024,feuilles(VERT),(70,96,40));planche('arbre-feuilles_n-printemps',1024,feuilles(JEUNE),(100,140,54));planche('arbre-feuilles_n-automne',1024,feuilles(ROUX),(150,104,40));planche('arbre-feuilles_n-hiver',1024,feuilles(VERT,True),(74,62,48))
+def aiguilles(d,sz):                                # deux branches de pin sombre ; bas de l'image : cote tronc
+    r=np.random.default_rng(5)
+    for k in range(2):
+        cx=k*sz+sz/2;d.line([(cx,2*sz),(cx,sz*.06)],fill=(70,54,40,255),width=int(sz/60))
+        for q in range(84):
+            t=r.uniform(.02,.97);y0=2*sz*(1-t)+sz*.06*t;sg=r.choice((-1,1));l=sz*(.47*(1-t*.55)*r.uniform(.6,1)*min(1,.45+t*3));e=(cx+sg*l,y0-l*r.uniform(.45,.9));e=(e[0],max(sz*.03,e[1]));d.line([(cx,y0),e],fill=(66,54,38,255),width=int(sz/130))
+            for m in range(34):
+                u=r.uniform(.08,1);x,y_=cx+(e[0]-cx)*u,y0+(e[1]-y0)*u;a=math.atan2(e[1]-y0,e[0]-cx)+r.uniform(-1.05,1.05);ll=sz*r.uniform(.045,.085);g=r.uniform(.6,1.2);x2=min(max(x+math.cos(a)*ll,k*sz+4),(k+1)*sz-4);d.line([(x,y_),(x2,max(4,y_+math.sin(a)*ll))],fill=(int(50*g),int(78*g),int(50*g),255),width=int(sz/80))
+planche('arbre-pin_n',1024,aiguilles,(44,68,44))
+# ecorce : sillons en long, mousse
+a=gf(rg.standard_normal((256,128)),(9,1.3),mode='wrap');a/=a.std();c=np.array((112,100,84.))+(a*17+n(256,128,2)*6)[...,None];m=np.clip(n(256,128,14)-.5,0,1)[...,None];save(c*(1-m*.5)+np.array((92,104,62.))*m*.5,'ecorce')
+# pierres de la route
+save(np.array((204,197,180.))+(n(64,256,1.4)*11+n(64,256,9)*12)[...,None],'pierre')
+# --- touffes d'herbe : deux vertes, deux seches
+def touffes(vert,seche):
+    S=4;im=Image.new('RGBA',(1024*S,256*S),(*[int(v*.8) for v in vert],0));d=ImageDraw.Draw(im);r=np.random.default_rng(12)
+    for k in range(4):
+        c0=np.array(vert if k<2 else seche,float)
+        for q in range(210):
+            f_=q/210;x=(k*256+128+r.normal(0,46))*S;x=min(max(x,(k*256+20)*S),(k*256+236)*S);l=256*S*r.uniform(.42,.97)*(1-.35*abs(x/S-k*256-128)/90);q_=(x/S-k*256-128)/128*.55+r.uniform(-.16,.16);w=r.uniform(1.,2.3)*S;c=c0*(.56+.55*f_+r.normal(0,.06))
+            P=[(x+q_*l*t*t,256*S-l*t*(1-.10*t)) for t in np.linspace(0,1,7)];P=[(min(max(u,(k*256+3)*S),(k*256+253)*S),v) for u,v in P]
+            G=[(u-w*(1-t)**.6,v) for (u,v),t in zip(P,np.linspace(0,1,7))]+[(u+w*(1-t)**.6,v) for (u,v),t in reversed(list(zip(P,np.linspace(0,1,7))))];d.polygon(G,fill=(*[int(v) for v in np.clip(c,0,255)],255))
+            if k in (1,3) and q>190: u,v=P[-1];d.ellipse((u-2.6*S,v-1*S,u+2.6*S,v+16*S),fill=(*[int(v_) for v_ in np.clip(np.array((168,150,98.))*r.uniform(.85,1.1),0,255)],255))
+    return im.resize((1024,256),Image.LANCZOS)
+for s_,v_,w_ in (('',(104,122,62),(166,152,98)),('-printemps',(112,156,58),(140,160,76)),('-automne',(128,132,66),(170,150,98)),('-hiver',(150,144,90),(158,144,100))): touffes(v_,w_).save(f'{O}/lc-herbe-touffes_n{s_}.png',optimize=True)
 # --- cloture : deux poteaux par image, trois fils
 im=Image.new('RGBA',(512,256),(120,112,98,0));d=ImageDraw.Draw(im)
 for v in (38,104,170): d.line([(0,v),(512,v+2)],fill=(122,118,110,255),width=4)
@@ -64,6 +107,16 @@ def fl(sens):
         for i in range(2):
             x=70+i*116;d.polygon([(x+30*sens,64),(x-34*sens,18),(x-34*sens,46),(x-4*sens,64),(x-34*sens,82),(x-34*sens,110)],fill=R)
     return f
+def triangle(sens):             # panneau routier de virage (A1a, A1b), celui des petites routes francaises
+    def f(d,im):
+        d.polygon([(128,16),(246,222),(10,222)],fill=R);d.polygon([(128,58),(210,200),(46,200)],fill=B_);d.line([(128-sens*16,190),(128-sens*16,140),(128+sens*4,118),(128+sens*18,96)],fill=N_,width=15,joint='curve');d.polygon([(128+sens*36,100),(128+sens*4,92),(128+sens*26,72)],fill=N_)
+    return f
+def tri_png(nm,sens):
+    im=Image.new('RGBA',(256,256),(206,38,34,0));d=ImageDraw.Draw(im);triangle(sens)(d,im);im.save(f'{O}/lc-p-{nm}_n.png',optimize=True)
+tri_png('virage-g',-1);tri_png('virage-d',1)
+pan('attention',J,lambda d,i:(d.rectangle((6,6,249,249),outline=N_,width=8),texte(d,128,122,'!',F(190),N_)));pan('attention2',J,lambda d,i:(d.rectangle((6,6,249,249),outline=N_,width=8),texte(d,128,122,'!!',F(190),N_)))
+a=np.zeros((128,32,3))+np.array((232,232,226.));a[18:44]=R;save(a+n(128,32,2)[...,None]*3,'balise')
+a=np.zeros((64,64,3))+np.array((186,180,164.));a[:22]=(196,60,44);a+=n(64,64,1.3)[...,None]*9;save(a,'borne')
 pan('gauche',B_,fl(-1),(256,128));pan('droite',B_,fl(1),(256,128))
 def barree(d,im): d.rectangle((5,5,506,130),outline=R,width=10);texte(d,256,68,'ROUTE BARRÉE',F(52),N_)
 pan('barree',B_,barree,(512,136))

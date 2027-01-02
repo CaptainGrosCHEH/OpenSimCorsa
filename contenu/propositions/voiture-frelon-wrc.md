@@ -21,9 +21,11 @@
 - ~~Centre de gravité~~ : 0,42 m du sol sur terre, 0,37 m sur asphalte ; il était 11 et 18 cm trop haut (2027-01-02)
 - ~~Suspension terre refaite avec l'écrasement du pneu~~ : détente plus douce, compression rapide plus ferme (2027-01-02)
 - ~~Frein à main revérifié avec la commande progressive~~ : à fond, l'arrière bloque sur route et sur terre (2027-01-02)
+- ~~Sous-virage sur terre~~ : même adhérence aux quatre roues ; épingle à 60 km/h, rayon de 51 à 32 m (2027-01-02)
+- ~~Vue tableau de bord~~ : 62°, 10 cm plus avant et 4,5 cm plus haut, l'afficheur reste seul visible (2027-01-02)
 
 ## Reste à faire
 
-
+- Démultiplication de la direction : 9:1 ici, 12:1 publié pour la Fiesta RS WRC ; à décider par Sébastien
 - Rampe de phares amovible : demande au moteur un objet qu'on montre ou cache
 - Vérifier sous Windows 11 64 bits et au volant T300RS
