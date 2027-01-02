@@ -17,7 +17,7 @@ fin=rg.standard_normal((H,W))*.5+gf(rg.standard_normal((H,W)),1.2)*1.6
 for d in np.geomspace(3600,15000,700):
     j=np.searchsorted(dist,d)-1;t=(d-dist[j])/(dist[j+1]-dist[j]);t=t*t*(3-2*t)
     x=1900+d*np.sin(az);y=2200+d*np.cos(az);alt=Z[:,j]*(1-t)+Z[:,j+1]*t+bruit(x,y,90.,2)*4+bruit(x,y,30.,1)*1.2
-    c,bord,_=parcelle(x,y);b=bois(x,y)&(d>1750);haie=(bord<9)&(bruit(x,y,20.,0)>-.5)&(d>1650)
+    c,bord,_=parcelle(x,y);c=c*.82;b=bois(x,y)&(d>1750);haie=(bord<9)&(bruit(x,y,20.,0)>-.5)&(d>1650)
     c=np.where(b[:,None],(58,76,42),np.where(haie[:,None],(66,86,46),c*(1+.05*bruit(x,y,6.,0))[:,None]))
     dent=cime[(np.arange(W)*1+int(d*7))%W]*min(1.,2500/d)
     h=np.where(b,14+2.5*bruit(x,y,9.,0)+2.2*dent,np.where(haie,7+3*bruit(x,y,7.,0)+1.5*dent,0)).clip(0)

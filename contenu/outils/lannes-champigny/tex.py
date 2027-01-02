@@ -30,7 +30,7 @@ a=.93+n(128,2048,26)*.045+n(128,2048,7)*.02;save((np.clip(a,.72,1)[...,None]*np.
 # --- herbe de base (celle de Magny-Cours)
 Image.open(f'{NM}/nm-grass.png').save(f'{O}/lc-herbe.png')
 # --- rameaux de feuilles : quatre, du vert clair au vert sombre ; un jeu par saison. Dessines, pas photographies
-TONS=(1.16,.96,.71,.46)        # quatre tons dans la meme image : dehors et en haut, puis vers l'interieur et le bas de la couronne. Ombre sans direction.
+TONS=(1.34,1.02,.62,.33)        # quatre tons dans la meme image : dehors et en haut, puis vers l'interieur et le bas de la couronne. Ombre sans direction.
 def planche(nom,sz,dess,fond):
     im=Image.new('RGBA',(sz*2,sz*2),(*fond,0));dess(ImageDraw.Draw(im),sz);a=im.resize((1024,1024) if sz==1024 else (sz,sz),Image.LANCZOS);x=np.asarray(a,float).copy()
     # couleur etendue sous les bords transparents, pour ne pas avoir de lisere clair
@@ -38,7 +38,7 @@ def planche(nom,sz,dess,fond):
     for s_ in (2,6,18): k=gf(w,(s_,s_,0))+1e-4;r_=gf(c,(s_,s_,0))/k;c=np.where(w>.02,c,r_*.999);w=np.where(w>.02,w,np.minimum(1,gf(w,(s_,s_,0))*40))
     x[...,:3]=np.where(al>.02,x[...,:3],np.clip(c/np.maximum(w,.02),0,255));x[...,3]=np.where(x[...,3]<10,0,x[...,3]);y=[np.concatenate([x[...,:3]*t*np.array((1,1+.05*(1-t),1+.06*(1-t))),x[...,3:]],-1) for t in TONS]
     a=np.vstack([np.hstack([y[2],y[3]]),np.hstack([y[0],y[1]])]);a=np.clip(a,0,255).astype(np.uint8);a[a[...,3]==0,:3]=(a[a[...,3]==0,:3]//12)*12+6;Image.fromarray(a).save(f'{O}/lc-{nom}.png',optimize=True)
-VERT=[(112,134,66),(92,116,58),(76,98,52),(106,120,54)];ROUX=[(172,140,66),(160,106,54),(134,100,58),(132,132,66)];JEUNE=[(134,170,62),(118,158,58),(100,142,54),(140,166,70)]
+VERT=[(106,126,66),(88,109,58),(74,93,53),(101,113,56)];ROUX=[(144,120,64),(136,94,54),(116,89,55),(112,113,62)];JEUNE=[(114,136,66),(100,124,60),(86,110,56),(116,132,68)]
 def feuilles(pal,nu=False):
     def f(d,sz):
         r=np.random.default_rng(31)
@@ -86,7 +86,7 @@ def touffes(vert,seche):
             G=[(u-w*(1-t)**.6,v) for (u,v),t in zip(P,np.linspace(0,1,7))]+[(u+w*(1-t)**.6,v) for (u,v),t in reversed(list(zip(P,np.linspace(0,1,7))))];d.polygon(G,fill=(*[int(v) for v in np.clip(c,0,255)],255))
             if k in (1,3) and q>190: u,v=P[-1];d.ellipse((u-2.6*S,v-1*S,u+2.6*S,v+16*S),fill=(*[int(v_) for v_ in np.clip(np.array((168,150,98.))*r.uniform(.85,1.1),0,255)],255))
     a=np.asarray(im.resize((1024,256),Image.LANCZOS),float).copy();a[...,:3]*=pied(256,.42,1.10,.30)[:,None,None];return Image.fromarray(np.clip(a,0,255).astype(np.uint8))      # pied des touffes sombre
-for s_,v_,w_ in (('',(104,122,62),(166,152,98)),('-printemps',(112,156,58),(140,160,76)),('-automne',(128,132,66),(170,150,98)),('-hiver',(150,144,90),(158,144,100))): touffes(v_,w_).save(f'{O}/lc-herbe-touffes_n{s_}.png',optimize=True)
+for s_,v_,w_ in (('',(95,109,60),(146,133,90)),('-printemps',(98,126,58),(122,134,74)),('-automne',(128,132,66),(170,150,98)),('-hiver',(150,144,90),(158,144,100))): touffes(v_,w_).save(f'{O}/lc-herbe-touffes_n{s_}.png',optimize=True)
 # --- cloture : deux poteaux par image, trois fils
 im=Image.new('RGBA',(512,256),(120,112,98,0));d=ImageDraw.Draw(im)
 for v in (38,104,170): d.line([(0,v),(512,v+2)],fill=(122,118,110,255),width=4)
