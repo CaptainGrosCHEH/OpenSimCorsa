@@ -262,6 +262,7 @@ Source des temps : Honda R&D Technical Review 21-2, figure 3. Bride : débit son
 
 - `SPOOL` dans `Central Differential` : vrai lien rigide entre l'avant et l'arrière. Avant le 2027-01-02, l'arrière était entraîné gratuitement et on ne pouvait pas le bloquer.
 - `handbrake clutch` = `yes` dans `Drivetrain` (quatre roues motrices) : le frein à main débraye l'arrière, tout le couple va à l'avant.
+- `GC height` dans `Car` se compte depuis le bas de caisse : le jeu y ajoute `ride height`. Centre de gravité au-dessus du sol = les deux ensemble.
 - `emergency brake pressure` dans `Brake System` : pression du frein à main **levier tiré à fond**. Elle suit le levier, donc viser un peu plus que ce qui bloque l'arrière sur le sol le plus accrocheur. L'ABS n'y touche pas.
 - ABS : il n'agit que si `enable abs` vaut `yes` dans `Features` **et** 1 dans le frein de chaque roue. Sinon le jeu affiche « pas d'ABS », et la touche A propose l'aide au freinage (coupée au départ).
 - Un `type` de différentiel absent de la liste de la catégorie est remplacé sans message par celui de la catégorie : vérifier `contenu/cars/categories`.

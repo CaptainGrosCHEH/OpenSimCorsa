@@ -238,3 +238,31 @@ Mode d'emploi : `contenu/README.md`, « Hybride ». Aucune voiture ne s'en sert 
 
 - **Limites** : les robots ne savent pas qu'ils ont une batterie, ils l'utilisent comme elle vient. Pas de réglage en roulant (niveau de récupération, cartes moteur) : à demander si une voiture en a besoin.
 - Trouvé avant l'hybride, pas corrigé : sur une longue course avec arrêts à Jarama, `simplix` et parfois `dandroid` n'arrivent pas au bout.
+
+## Essai de Sébastien du 02/01, Frelon WRC Terre (2027-01-02)
+
+Mode d'emploi : `contenu/README.md` (« Écrasement du pneu », « Moteur et transmission »). Cinq points, un commit chacun.
+
+1. **Pneu élastique** : fait. Ligne droite à 150 km/h sur la terre, roue avant droite : écart type de 139 à 87 kg, statique 370 ; roue en l'air moins de 0,2 % du temps. Asphalte lisse : à 1 % près.
+2. **Retour de force sur terre** : fait. En virage, les secousses font un cinquième du poids (avant : la moitié). En glisse, le volant tire vers le contre-braquage.
+3. **Frein à main** : fait, il suit le levier. L'ABS n'y touche plus et la Frelon garde son avant en prise.
+4. **ABS** : fait. « pas d'ABS » pour les Frelon. La touche A y met une aide au freinage, coupée au départ.
+5. **Transfert de masse** : mesuré, rien de changé. Appel-contre-appel à 80 km/h sur la terre, volant seul :
+
+| | sans appel | appel de 0,4 s | appel de 0,4 s, grand angle |
+| --- | --- | --- | --- |
+| lacet maximal (degrés/s) | 25 | 51 | 61 |
+| dérive maximale (degrés) | 4 | 12 | 23 |
+| roulis maximal (degrés) | 3,5 | 3,7 | 3,6 |
+| roue arrière intérieure, au plus léger (kg, statique 320) | 100 | 88 | 86 |
+
+   L'appel fait donc bien tourner la voiture. Transfert latéral : 507 kg par g mesurés, 532 calculés (masse x hauteur / voie). Sur asphalte, autre Frelon : 398 et 415.
+   L'avant glisse plus que l'arrière (20 degrés contre 14). Les articles sur le rallye (Acosta, 2016) parlent de dérives jusqu'à 35 à 40 degrés en épingle, en freinant en plus : pas essayé. Les courbes de la thèse Croft-White n'ont pas pu être lues.
+
+**À vous, discussion « voiture » :**
+
+- **Centre de gravité de la Frelon terre : 0,62 m au-dessus du sol.** Le jeu ajoute `ride height` (0,18) à `GC height` (0,44). La version asphalte est à 0,48. Avec 0,37, la version terre serait à 0,55, rehaussée de 7 cm comme la caisse. Essayé au banc : 0,4 degré de roulis en moins, même glisse.
+- **`emergency brake pressure`** : sur asphalte, 9000 (Frelon) et 7000 (terre) ne bloquent pas tout à fait l'arrière en ligne droite. 11000 suffit pour les deux ; le levier dose maintenant.
+
+**`shadow` croyait voler** : corrigé, mais autrement que demandé. Il mesurait la hauteur du centre de la voiture ; il part maintenant de celle à l'arrêt. Lannes - Champigny : Frelon terre 206 -> 185 s,
+Cavallo 208 -> 191 s (elle aussi « volait »). `simplix` se cale déjà ainsi, et les autres ne mesurent pas le vol.
