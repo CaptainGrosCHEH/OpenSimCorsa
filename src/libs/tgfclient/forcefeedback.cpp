@@ -395,7 +395,7 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     in.speed = std::fabs(car->_speed_x);
     in.alignTorque = car->_steerTqAlign;
     in.lateral = 0.0f;
-    in.lockSlip = 0.0f;
+    in.lockSlip = in.lockNear = 0.0f;
     in.slip = 0.0f;
 
     for (int i = FRNT_RGT; i <= FRNT_LFT; i++)
@@ -415,7 +415,14 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
         const float surface = car->_wheelSpinVel(i) * car->_wheelRadius(i);
 
         if (car->_brakeCmd > 0.0f && in.speed > 1.0f && car->_wheelFz(i) > 0.0f)
-            in.lockSlip = std::max(in.lockSlip, 1.0f - std::fabs(surface) / in.speed);
+        {
+            const float locking = 1.0f - std::fabs(surface) / in.speed;
+
+            in.lockSlip = std::max(in.lockSlip, locking);
+            // Along the wheel, the best braking comes sooner than the best cornering: see wheel.cpp of the physics
+            if (optimum > 0.0f && (car->ctrl.absOff || car->priv.aids & RM_AID_ABS_NONE))
+                in.lockNear = std::max(in.lockNear, 1.25f * locking / optimum);
+        }
     }
 
     in.loadRight = car->_wheelFz(FRNT_RGT);

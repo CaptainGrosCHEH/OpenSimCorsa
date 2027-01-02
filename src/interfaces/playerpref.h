@@ -24,6 +24,8 @@
 #ifndef _PLAYERPREF_H_
 #define _PLAYERPREF_H_
 
+#include <math.h>
+
 #define HM_DRV_FILE  		"drivers/human/human.xml"
 #define HM_PREF_FILE		"drivers/human/preferences.xml"
 
@@ -47,6 +49,9 @@
 #define HM_ATT_ABS_CMD		"ABS cmd"
 #define HM_ATT_ABS_MIN		"ABS min"
 #define HM_ATT_ABS_MAX		"ABS max"
+#define HM_ATT_BRAKE_EFFORT	"brake effort"		// %, see HmPedalCurve
+#define HM_ATT_EBRAKE_SENS	"ebrake sensitivity"
+#define HM_ATT_EBRAKE_EFFORT	"ebrake effort"
 #define HM_ATT_EBRAKE_CMD	"ebrake cmd"
 #define HM_ATT_EBRAKE_MIN	"ebrake min"
 #define HM_ATT_EBRAKE_MAX	"ebrake max"
@@ -263,13 +268,22 @@ static inline void HmHandbrakeRange(float min, float max, float *rest, float *fu
     if (*rest > 1.0f) *rest = 1.0f;
 }
 
-// Pull of the lever from 0 to 1, with 5 % of play at the start and 3 % at the end
+// Brakes, from the position of the pedal or of the lever (1: where it was when it was calibrated, more if pressed harder).
+// Effort: how much of this it takes to brake fully. Sensitivity: 1 straight, 0.5 for a square, gentle at the beginning.
+static inline float HmPedalCurve(float x, float effort, float sens)
+{
+    x /= effort > 0.1f ? effort : 1.0f;
+    x = x < 0.0f ? 0.0f : x > 1.0f ? 1.0f : x;
+    return sens > 0.05f && sens != 1.0f ? powf(x, 1.0f / sens) : x;
+}
+
+// Pull of the lever from 0 to 1, or more if pulled harder than when it was calibrated, with 5 % of play at the start and 3 % at the end
 static inline float HmHandbrakePull(float ax, float rest, float full)
 {
     if (rest == full)
         return 0.0f;
     const float x = ((ax - rest) / (full - rest) - 0.05f) / 0.92f;
-    return x < 0.0f ? 0.0f : x > 1.0f ? 1.0f : x;
+    return x < 0.0f ? 0.0f : x;
 }
 
 #endif /* _PLAYERPREF_H_ */

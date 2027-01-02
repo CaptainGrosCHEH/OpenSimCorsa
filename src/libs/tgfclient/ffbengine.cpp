@@ -85,6 +85,7 @@ void FfbEngine::reset()
     age = torqueBase = torqueSlow = loadSlow = prevSteer = rate1 = rate2 = 0.0f;
     prevBeyond = beyondRate = 0.0f;
     lockPhase = enginePhase = scrubPhase = absPhase = filtered = output = 0.0f;
+    nearPhase = nearNow = 0.0f;
     impactLeft = jitter = torqueFast = 0.0f;
     looseNow = shakePower = weightNow = 0.0f;
     scaleNow = 1.0f;
@@ -309,6 +310,12 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     const float lock = clampf((in.lockSlip - 0.25f) / 0.35f, 0.0f, 1.0f);
     advance(lockPhase, LockFreq, dt);
     force += 0.12f * set.lockup * lock * rolling * std::sin(lockPhase);
+
+    // Before that: the front tyres close to their best braking begin to rumble, the more so as they come near it. This
+    // is the moment to stop pressing. Once they are past it, it gives way to the judder of the locked wheels.
+    lowpass(nearNow, clampf((in.lockNear - 0.38f) / 0.50f, 0.0f, 1.0f), dt, 0.020f);
+    advance(nearPhase, 16.0f + 5.0f * nearNow, dt);
+    force += 0.12f * set.lockup * nearNow * rolling * (1.0f - lock) * std::sin(nearPhase);
 
     // Tyres at their limit let go and grip again: a dry judder, irregular.
     jitter += (random() - jitter) * 0.05f;

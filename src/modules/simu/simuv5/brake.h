@@ -22,6 +22,7 @@
 typedef struct
 {
     tdble	pressure;
+    tdble	line;		/* pressure at the piston: that of the master cylinder, a moment later */
     tdble	Tq;
     tdble	coeff;
     tdble	I;

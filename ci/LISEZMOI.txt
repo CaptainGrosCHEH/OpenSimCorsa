@@ -135,6 +135,11 @@ Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 1re, point mort (N), marche arriere (R). Palette de droite dans l'autre sens.
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.
 En boite automatique, les palettes prennent la main quelques secondes.
+Frein et frein a main : launcher, page Pilotage. La courbe montre ou est ton pied et
+ce que la voiture recoit. "Progressivite" : plus doux au debut. "Force maximale" :
+au-dessus de 100 %, il faut appuyer plus fort. "Refaire l'etalonnage" : appuie a fond
+une fois, puis relache. Sans ABS, le volant gronde juste avant que les roues avant se
+bloquent : c'est le moment de ne plus appuyer.
 Frein a main sur un levier a axe : le freinage suit le levier, avec 5 % de jeu au
 debut. Ton reglage actuel est repris ; refais-le dans le launcher si la barre
 "F. main" de la telemetrie ne va pas de 0 a 100 %. Bouton ou touche : tout ou rien.

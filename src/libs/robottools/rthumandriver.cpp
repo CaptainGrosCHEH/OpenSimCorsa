@@ -123,6 +123,7 @@ typedef struct HumanContext
     float		idle;           // rad/s
     bool		handbrakeClutch; // the hand brake only frees the rear axle
     float		ebrakeRest, ebrakeFull; // ends of the travel of its lever
+    float		ebrakeEffort, ebrakeSens, brakeEffort; // see HmPedalCurve
     tControlCmd		*cmdControl;
     bool		mouseControlUsed;
     int			lightCmd;
@@ -1664,19 +1665,14 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     case GFCTRL_TYPE_JOY_AXIS:
         brake = joyInfo->ax[cmd[CMD_BRAKE].val];
 
-        if (brake > cmd[CMD_BRAKE].max)
         {
-            brake = cmd[CMD_BRAKE].max;
-        }
-        else if (brake < cmd[CMD_BRAKE].min)
-        {
-            brake = cmd[CMD_BRAKE].min;
-        }
+            // Not clamped at the calibrated end: a load cell can be pressed harder
+            const float from = cmd[CMD_BRAKE].minVal;
+            const float to = fabs(from - cmd[CMD_BRAKE].min) < fabs(from - cmd[CMD_BRAKE].max) ? cmd[CMD_BRAKE].max : cmd[CMD_BRAKE].min;
 
-        car->_brakeCmd = fabs(cmd[CMD_BRAKE].pow *
-                pow(fabs((brake - cmd[CMD_BRAKE].minVal) /
-                        (cmd[CMD_BRAKE].max - cmd[CMD_BRAKE].min)),
-                    1.0f / cmd[CMD_BRAKE].sens));
+            car->_brakeCmd = to == from ? 0.0f : MIN(1.0f, (float)fabs(cmd[CMD_BRAKE].pow)
+                * HmPedalCurve((brake - from) / (to - from), HCtx[idx]->brakeEffort, cmd[CMD_BRAKE].sens));
+        }
         break;
     case GFCTRL_TYPE_MOUSE_AXIS:
         ax0 = mouseInfo->ax[cmd[CMD_BRAKE].val] - cmd[CMD_BRAKE].deadZone;
@@ -1769,7 +1765,8 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         car->_ebrakeCmd = 1.0f;
     else if (cmd[CMD_EBRAKE].type == GFCTRL_TYPE_JOY_ATOB)
         // A lever: as much as it is pulled
-        car->_ebrakeCmd = HmHandbrakePull(joyInfo->ax[cmd[CMD_EBRAKE].val], HCtx[idx]->ebrakeRest, HCtx[idx]->ebrakeFull);
+        car->_ebrakeCmd = HmPedalCurve(HmHandbrakePull(joyInfo->ax[cmd[CMD_EBRAKE].val], HCtx[idx]->ebrakeRest, HCtx[idx]->ebrakeFull),
+                                       HCtx[idx]->ebrakeEffort, HCtx[idx]->ebrakeSens);
     else
         car->_ebrakeCmd = 0.0f;
 
@@ -2749,6 +2746,11 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
 
         /* 0 < sensitivity */
         if (cmdCtrl[cmd].sensName) {
+            // The brake and the clutch of the default joystick have a sensitivity of 0.2: a fifth power, nothing at half the travel
+            // and everything at its end. Straight, unless the player chose something else.
+            if (cmdCtrl[cmd].type == GFCTRL_TYPE_JOY_AXIS && (cmd == CMD_BRAKE || cmd == CMD_CLUTCH))
+                cmdCtrl[cmd].sens = 1.0f;
+            else
             cmdCtrl[cmd].sens = (float)GfParmGetNum(PrefHdle, defaultSettings, cmdCtrl[cmd].sensName, (char*)NULL, (tdble)cmdCtrl[cmd].sens);
             cmdCtrl[cmd].sens = (float)GfParmGetNum(PrefHdle, sstring,		 cmdCtrl[cmd].sensName, (char*)NULL, (tdble)cmdCtrl[cmd].sens);
             if (cmdCtrl[cmd].sens <= 0.0)
@@ -2799,6 +2801,12 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
     HmHandbrakeRange(GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_MIN, (char*)NULL, (tdble)cmdCtrl[CMD_EBRAKE].min),
                      GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_MAX, (char*)NULL, (tdble)cmdCtrl[CMD_EBRAKE].max),
                      &HCtx[idx]->ebrakeRest, &HCtx[idx]->ebrakeFull);
+
+    HCtx[idx]->brakeEffort = GfParmGetNum(PrefHdle, sstring, HM_ATT_BRAKE_EFFORT, "%", 100.0f) / 100.0f;
+    HCtx[idx]->ebrakeEffort = GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_EFFORT, "%", 100.0f) / 100.0f;
+    HCtx[idx]->ebrakeSens = GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_SENS, (char*)NULL, 1.0f);
+    GfLogInfo("Brake: curve %.2f, effort %.0f %%. Handbrake: curve %.2f, effort %.0f %%, from %.2f to %.2f.\n", 1.0f / cmdCtrl[CMD_BRAKE].sens,
+              100.0f * HCtx[idx]->brakeEffort, 1.0f / HCtx[idx]->ebrakeSens, 100.0f * HCtx[idx]->ebrakeEffort, HCtx[idx]->ebrakeRest, HCtx[idx]->ebrakeFull);
 
     prm = GfParmGetStr(PrefHdle, defaultSettings, HM_ATT_REL_BUT_NEUTRAL, Yn[HCtx[idx]->relButNeutral].c_str());
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_REL_BUT_NEUTRAL, prm);
