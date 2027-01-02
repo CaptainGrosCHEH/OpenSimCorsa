@@ -122,21 +122,25 @@ c.set('Car', 'category', CAT + '-Terre')      # a part : sinon le jeu mele les d
 # Chasse au sol : 27 mm, soit 5 degres sur un rayon de 0,31 m sous charge. Voitures de course 3 a 6 degres (ds3wrc.over-blog.com), C3 de route 3,95. Terre seulement. ESTIMATION
 c.add('Steer', '<attnum name="mechanical trail" unit="mm" val="27"/>')
 c.set('Car', 'GC height', 0.24); c.set('Central Differential', 'ratio', PONT_TERRE)
-# Banc, terre, 80 km/h : blocage a 80 % de pedale (cible 75-85 % : estimation). Lien rigide : l'avant et l'arriere bloquent a 0,1 s pres de 68 a 80 % devant.
-# 70 % (maximum permis par le fichier) : l'arriere part un peu moins en freinant dans un virage qu'avec 68 %. Frein a main : 13000, comme sur asphalte (7000 ne bloquait pas sur route)
-c.set('Brake System', 'max pressure', 11500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 13000)
+# PUBLIE : disques de 300 mm et etriers a quatre pistons aux quatre roues (fiche de la DS3 WRC ; C3 WRC) ; pistons de 36 et 42 mm sur la Ford Focus WRC terre
+# (catalogue Brembo Racing 2012), soit 48,1 cm2 par etrier. L'etrier AP Racing CP6840, fait pour les WRC et S2000, a 45,9 cm2.
+# ESTIME : aucune pression de freinage de WRC trouvee. 8900 kPa au plus : blocage vers 85 % de pedale, freins chauds, de 80 a 150 km/h (banc, essai b).
+# Repartition 68 % devant : la charge sur l'avant en freinant a 0,7 g (calcul, 67 a 68 %). Frein a main : blocage de l'arriere vers 60 a 65 % du levier sur terre
+# (banc, essai m). A fond, il ne bloque plus l'arriere sur route : il faudrait le double de pression
+c.set('Brake System', 'max pressure', 8900); c.set('Brake System', 'front-rear brake repartition', 0.68); c.set('Brake System', 'emergency brake pressure', 5500)
 c.set('Front Differential', 'coast max slip bias', 0.15); c.set('Rear Differential', 'coast max slip bias', 0.60)
 # Barres : l'arriere plus ferme que l'avant aide a tourner (usage en rallye, focaljet.com, forum) ; valeurs estimees. Petit effet au banc
 c.set('Front Anti-Roll Bar', 'spring', 6); c.set('Rear Anti-Roll Bar', 'spring', 12)
 for w in WHEELS:
     av = w.startswith('Front'); cote = -1 if 'Right' in w else 1; s = w + ' Wheel'
     for k, v in (('rim diameter', 15), ('tire width', 185), ('tire height-width ratio', 0.727), ('camber', -1.5 if av else -1.0), ('mass', 20), ('inertia', 1.15), ('wear', 0.9)): c.set(s, k, v)
-    # Meme pneu aux quatre roues, comme la vraie, et le moteur monte deja des pneus terre (surface.cpp) : 1 partout. Avant : 0,96 et 1,04, sans source ; ca sous-virait
-    c.set(s, 'loose mu factor', 1)
+    # Les quatre pneus sont identiques sur la vraie : 1 partout serait juste, mais l'arriere part trop vite en freinant dans un virage. 0,98 et 1,02 : ESTIMATION,
+    # reglee au banc avec le moteur (essais i et r). Avant le 2027-01-02, 0,96 et 1,04 : ca sous-virait trop
+    c.set(s, 'loose mu factor', 0.98 if av else 1.02)
     c.range(s, 'ride height', 120, 220); c.set(s, 'ride height', 180); c.range(w + ' Suspension', 'spring', 15, 80)
     s = w + ' Suspension'
     for k, v in (('spring', 37 if av else 33), ('suspension course', 0.27), ('slow bump', 3.2 if av else 2.8), ('slow rebound', 4.3 if av else 3.8), ('fast bump', 3.3 if av else 2.9), ('fast rebound', 2.7 if av else 2.4)): c.set(s, k, v)
-    c.set(w + ' Brake', 'disk diameter', 300)
+    c.set(w + ' Brake', 'disk diameter', 300); c.set(w + ' Brake', 'piston area', 48.1)
 c.text = c.text.replace('val="roue-fr"', 'val="roue-te"')
 os.makedirs('contenu/variantes/' + IDT, exist_ok=True); write(c, 'contenu/variantes/%s/%s.xml' % (IDT, IDT))
 open('contenu/variantes/%s/base.txt' % IDT, 'w', newline='\n').write(ID + '\n')

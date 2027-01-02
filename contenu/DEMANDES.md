@@ -274,3 +274,24 @@ Aucune cote de train avant d'une vraie WRC n'a été trouvée. Ce qui est publi�
 Il était à 0,56 m du sol (0,46 + 0,10 de garde). Maintenant 0,47 m (`GC height` 0,37) : **estimation**, rien de publié pour une 360. Repères : Toyota MR2 1986, 0,485 à 0,508 m mesurés (NHTSA, SAE 1999-01-1336) ;
 Ferrari 308, 16 à 19 pouces (ferrarichat.com, sujet 129173). Pression de frein 14800 (14000 avant) : 100 à 0 toujours en 38,6 m. `sc-cavallo-360.xml` a changé sur `contenu` : le reprendre avec un `git merge`.
 La Boxer RS est juste (0,37 + 0,09 = 0,46 m), la GT2 passe de 0,48 à 0,45 m (`GC height` 0,37, freins 17100) : 2 cm sous la voiture de route, estimation. Rien à changer dans le moteur.
+
+## 2027-01-02, 16 h : Frelon terre, freins refaits, frein à main et volant
+
+1. **Freins** : 8900 kPa (11500 avant), étriers de 48,1 cm2 aux quatre roues, 68 % devant. Pédale à partir de laquelle une roue bloque, au banc, sur terre :
+
+| | 60 km/h | 80 km/h | 110 km/h | 150 km/h |
+| --- | --- | --- | --- | --- |
+| avant, freins chauds (300 degrés) | 80 % | 75 % | 70 % | 70 % |
+| maintenant, freins froids | 100 % | 95 % | 90 % | 90 % |
+| maintenant, freins chauds | 90 % | 90 % | 85 % | 85 % |
+| maintenant, chauds, bosses de 20 mm | 85 % | 85 % | 75 % | 75 % |
+
+2. **Frein à main, pour ne pas corriger deux fois** : réglé chez nous à 5500 kPa (13000 avant) avec votre levier d'aujourd'hui, pression proportionnelle. L'arrière bloque à 60 % du levier à 50 km/h, 65 % à 80 km/h.
+   Si vous ajoutez une courbe, faites-la passer par 0, par 65 % de levier = 65 % de pression, et par 100 % : elle change le toucher sans déplacer le blocage. Sinon, dites-le-nous et nous referons la pression.
+   Sur route, 5500 ne bloque plus l'arrière de la version terre. C'est voulu.
+3. **Équilibre** : `loose mu factor` à 0,98 et 1,02, votre valeur. Frein à 40 % en virage à 80 km/h : dérive de 16 degrés au lieu de 19. Nous n'avons pas pu reproduire le tête-à-queue volant lâché, même à 1 partout.
+4. **Effort au volant** : rien trouvé pour une WRC. Autour, pour le couple au volant :
+   - voitures sportives à direction hydraulique, en roulant : 5 à 10 Nm ; voitures ordinaires à assistance électrique : 2 à 3 Nm (fanatec.com, « How realistic is Fanatec torque compared to a real car? », un fabricant de volants) ;
+   - assistance réglée pour 2,6 Nm à 0,3 g (Atlantis Press 25883937, conception d'une direction électrique) ;
+   - Dodge Viper SRT-10 assistée, à l'arrêt : 4,5 Nm (designjudges.com, « Cockpit Control Forces »).
+   Sur terre, l'adhérence est à peu près la moitié de celle de la route. **Proposé, estimation** : 2 à 4 Nm en virage sur terre, les pointes au-dessus.

@@ -24,6 +24,8 @@
 - ~~Sous-virage sur terre~~ : même adhérence aux quatre roues ; épingle à 60 km/h, rayon de 51 à 32 m (2027-01-02)
 - ~~Vue tableau de bord~~ : 62°, 10 cm plus avant et 4,5 cm plus haut, l'afficheur reste seul visible (2027-01-02)
 - ~~Direction à 12:1, 540° au volant, 22,5° aux roues~~ : comme la Fiesta RS WRC ; choix de Sébastien (2027-01-02)
+- ~~Freins terre refaits~~ : étriers d'une vraie WRC aux quatre roues, blocage vers 85-90 % de pédale à chaud au lieu de 70-75 % ; frein à main vers 60-65 % du levier (2027-01-02)
+- ~~Équilibre terre~~ : adhérence 0,98 et 1,02, l'arrière part moins en freinant dans un virage (2027-01-02)
 
 ## Reste à faire
 
