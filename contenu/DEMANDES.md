@@ -268,3 +268,9 @@ Aucune cote de train avant d'une vraie WRC n'a été trouvée. Ce qui est publi�
 
 **Sous-virage, réglé dans la voiture** : `loose mu factor` à 1 partout (0,96 et 1,04 n'avaient pas de source). Volant à 171 degrés, épingle prise à 60 km/h : rayon de 51 à 32 m (mesuré à 9:1 ; 45 m à 12:1, car les roues braquent moins) ; aux gaz, l'avant glisse à
 24 degrés et l'arrière à 14, contre 18 et 6. Ressorts et différentiels : presque aucun effet.
+
+## 2027-01-02, 15 h 30 : Cavallo 360, centre de gravité corrigé, pour information
+
+Il était à 0,56 m du sol (0,46 + 0,10 de garde). Maintenant 0,47 m (`GC height` 0,37) : **estimation**, rien de publié pour une 360. Repères : Toyota MR2 1986, 0,485 à 0,508 m mesurés (NHTSA, SAE 1999-01-1336) ;
+Ferrari 308, 16 à 19 pouces (ferrarichat.com, sujet 129173). Pression de frein 14800 (14000 avant) : 100 à 0 toujours en 38,6 m. `sc-cavallo-360.xml` a changé sur `contenu` : le reprendre avec un `git merge`.
+La Boxer RS est juste (0,37 + 0,09 = 0,46 m), la GT2 n'est pas touchée (0,40 + 0,08 = 0,48 m). Rien à changer dans le moteur.

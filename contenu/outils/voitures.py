@@ -86,6 +86,11 @@ base = engine.text
 
 road = Car(base)
 ranges(road, (20, 120), 80, 14, (70, 140))
+# Height of the centre of gravity : the game adds the ride height, 0.37 + 0.10 = 0.47 m from the ground (it was 0.56). ESTIMATE, nothing published for
+# a 360. Around it : Toyota MR2 1986, also mid-engined, 0.485 to 0.508 m measured (NHTSA, SAE 1999-01-1336) ; Ferrari 308, 16 to 19 inches (ferrarichat.com, 129173)
+road.set('Car', 'GC height', 0.37)
+# Less load goes to the front when braking : more pressure for the same distance as before, 100 to 0 in 38.6 m
+road.set('Brake System', 'max pressure', 14800)
 # The no-wheel view and the wipers are added to this file by habillage/cavallo-360/equiper.py : keep them
 ROAD = 'contenu/cars/models/sc-cavallo-360/sc-cavallo-360.xml'
 now = open(ROAD, encoding='utf-8').read()
