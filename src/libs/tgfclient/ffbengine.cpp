@@ -373,7 +373,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     const float base = torqueBase * set.gain;
     // Only this weight is compressed near full force, and stops a little before it: otherwise
     // the details vanished in the fast corners, where they tell the most.
-    const float weight = softclip(std::copysign(1.15f * (1.0f - 0.38f * loose) * std::pow(std::fabs(base), 1.4f - 0.35f * loose), base), 0.70f, 0.93f);
+    const float weight = softclip(std::copysign(1.15f * (1.0f - 0.14f * loose) * std::pow(std::fabs(base), 1.4f - 0.35f * loose), base), 0.70f, 0.93f);
     float target = weight + 1.15f * (filtered * set.gain - base);
 
     if (loose > 0.0f)

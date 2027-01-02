@@ -117,8 +117,8 @@ write(c, 'contenu/cars/models/%s/%s.xml' % (ID, ID))
 IDT = ID + '-terre'; PONT_TERRE = 4.3
 c.text = c.text.replace(ID, IDT).replace('name="%s"' % NOM, 'name="%s Terre"' % NOM)
 c.set('Car', 'category', CAT + '-Terre')      # a part : sinon le jeu mele les deux versions parmi les adversaires
-# Chasse au sol : 45 mm, soit 8 degres (valeur entendue pour une WRC, forum tentenths.com, peu sur) sur un rayon de 0,33 m. Une auto de route a 2 a 4 degres. Terre seulement. ESTIMATION
-c.add('Steer', '<attnum name="mechanical trail" unit="mm" val="45"/>')
+# Chasse au sol : 27 mm, soit 5 degres sur un rayon de 0,31 m sous charge. Voitures de course 3 a 6 degres (ds3wrc.over-blog.com), C3 de route 3,95. Terre seulement. ESTIMATION
+c.add('Steer', '<attnum name="mechanical trail" unit="mm" val="27"/>')
 c.set('Car', 'GC height', 0.24); c.set('Central Differential', 'ratio', PONT_TERRE)
 # Banc, terre, 80 km/h : blocage a 80 % de pedale (cible 75-85 % : estimation). Lien rigide : l'avant et l'arriere bloquent a 0,1 s pres de 68 a 80 % devant.
 # 70 % (maximum permis par le fichier) : l'arriere part un peu moins en freinant dans un virage qu'avec 68 %. Frein a main : 13000, comme sur asphalte (7000 ne bloquait pas sur route)
