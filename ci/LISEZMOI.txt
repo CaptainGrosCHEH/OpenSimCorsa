@@ -44,8 +44,8 @@ Il n'y a pas d'adversaires de l'ordinateur en reseau.
 
 AJOUTER DES VOITURES ET DES CIRCUITS
 Page CONTENU : glisse un .zip ou un dossier dans la fenetre. Le contenu fourni
-est deux voitures (Cavallo 360, aussi en version GT2, et Boxer RS), deux
-circuits (Jarama et Nevers Magny-Cours) et une speciale (Lannes - Champigny).
+est trois voitures (Cavallo 360, aussi en version GT2, Boxer RS et Frelon WRC),
+deux circuits (Jarama et Nevers Magny-Cours) et une speciale (Lannes - Champigny).
 D'autres se telechargent depuis les menus du jeu.
 
 PREMIER ESSAI AVEC UN VOLANT
