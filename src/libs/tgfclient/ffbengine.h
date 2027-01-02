@@ -35,6 +35,8 @@ struct FfbInput
     float texture;     // size of the asperities of the ground, 1 for gravel
     float grain;       // m, distance between them
     float abs;         // [0, 1], activity of the ABS
+    float loose;       // [0, 1], earth, gravel, snow or ice under the front wheels
+    float groundMu;    // usual friction of that ground, for loose > 0
     float shiftUp;     // [0, 1], gear changed up just now
     float shiftDown;   // [0, 1], gear changed down just now
     float impact;      // [-1, 1], collision just now
@@ -48,6 +50,7 @@ struct FfbSettings
     float trail;        // m, mechanical (caster) trail
     float refTorque;    // N.m giving full force at gain 1
     float refLoad;      // N, static load on the front axle
+    float refMu;        // friction of the tyres of the car, used for refTorque
     float understeer;   // how much the wheel lightens beyond maximum grip
     float detail;       // boost of fast variations
     float bumps;        // kerbs and bumps hitting one wheel
@@ -92,6 +95,8 @@ private:
     float upSize, downSize;
     float loadFast[2], torqueFast;
     float jitter, grit[2];
+    float looseNow, scaleNow;   // the ground, followed without a jolt
+    float shakePower, weightNow;
     unsigned seed;
 
     float random();

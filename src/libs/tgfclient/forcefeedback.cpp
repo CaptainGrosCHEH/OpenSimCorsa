@@ -357,6 +357,7 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     // arm when the torque is at its highest, somewhat before the limit, for the
     // tyres of the physics engine and the nominal caster trail: otherwise
     // changing it would be compensated here.
+    set.refMu = mu;
     // Some room is left: at full force all the time, the limit cannot be felt.
     set.refTorque = 1.45f * set.refLoad * mu * 0.036f;
     state.configured = true;
@@ -431,6 +432,9 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     };
 
     in.texture = in.grain = 0.0f;
+    // Friction of the usual tyres there, see surface.cpp of the physics
+    static const struct { float loose, mu; } Loose[] = {{0, 1}, {0, 1}, {0, 1}, {1, 0.70f}, {1, 0.45f}, {1, 0.25f}, {0, 1}};
+    in.loose = in.groundMu = 0.0f;
 
     for (int i = FRNT_RGT; i <= FRNT_LFT; i++)
     {
@@ -443,6 +447,8 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
             in.texture += 0.5f * Grounds[k].texture * (kind == TR_KIND_DIRT
                 ? 0.55f + 0.45f * std::min(1.0f, (float)car->priv.wheel[i].loose / 0.02f) : 1.0f);
         in.grain += 0.5f * Grounds[k].grain;
+        in.loose += 0.5f * Loose[k].loose;
+        in.groundMu += 0.5f * Loose[k].mu;
     }
 
     in.abs = car->ctrl.absOff || car->_brakeCmd <= 0.0f ? 0.0f
