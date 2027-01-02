@@ -154,11 +154,12 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     const float light = 1.0f - 0.6f * set.understeer * smoothstep((in.slip - 0.9f) / 1.1f);
     // On loose ground, the caster is all that is left near the limit. When the rear slides more than the front, the wheels go by
     // themselves towards where the car is heading, and pull the hands to the opposite lock: it stays whole. When the front
-    // slides more, the wheel lightens at once: both must not be taken for one another.
+    // slides more, the wheel lightens at once, from 2 degrees before the best angle to 3 after it: a slow fade went unnoticed, and the
+    // player kept turning. Both must not be taken for one another.
     // The pull to the opposite lock is raised: an exaggeration, as the seat does not tell that the rear leaves.
     const float rear = smoothstep((in.rearSlip - 0.80f * in.slip) / (0.50f * in.slip + 0.1f));
-    const float plough = smoothstep((in.slip - 0.90f) / 0.75f) * (1.0f - rear);
-    const float caster = light + (1.0f - 0.80f * set.understeer * plough + 0.90f * rear * smoothstep((in.rearSlip - 1.0f) / 0.5f) - light) * loose;
+    const float plough = smoothstep((in.slip - 0.85f) / 0.40f) * (1.0f - rear);
+    const float caster = light + (1.0f - std::min(0.90f, 1.40f * set.understeer) * plough + 0.90f * rear * smoothstep((in.rearSlip - 1.0f) / 0.5f) - light) * loose;
     const float torque = loose > 0.0f
         ? rolling / reference * (light * in.alignTorque * set.pneumatic - caster * in.lateral * set.trail)
         : light * rolling / set.refTorque * (in.alignTorque * set.pneumatic - in.lateral * set.trail);
