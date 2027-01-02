@@ -36,8 +36,8 @@ for sd in (1,-1):
         l=lim(sd,s);p=off(s,sd*(l+rg.uniform(.1,1.2)));w=unloc(p)
         if masque(FO,w)[0] or l<HW+5:
             h=rg.uniform(1.3,3.2);z=gz(*p)-.25;v=np.r_[dr(s)[1],0]*h*.75;quad('lc-buisson_n.png',f'H{int(s//160)}{sd}',np.r_[p,z]-v,np.r_[p,z]+v,np.r_[p,z+h]+v,np.r_[p,z+h]-v,(.01,.01),(.99,.01),(.99,.99),(.01,.99),two=True,flat=True);nb+=1
-        o=TR+rg.uniform(.0,.35);a_,b_=off(s,sd*o),off(s+2.6,sd*(TR+rg.uniform(0,.35)));z1,z2=ZS(s)-.05,ZS(s+2.6)-.05;h=rg.uniform(.22,.5)
-        if not(SA-6<s<SA+6 or SD-6<s<SD+6): quad('lc-hautes_n.png',f'H{int(s//160)}{sd}',np.r_[a_,z1],np.r_[b_,z2],np.r_[b_,z2+h],np.r_[a_,z1+h],two=True,flat=True)
+        o=TR+rg.uniform(-.25,.9);a_,b_=off(s,sd*o),off(s+2.6,sd*(o+rg.uniform(-.3,.3)));z1,z2=ZS(s)-.05,ZS(s+2.6)-.05;h=rg.uniform(.22,.5)
+        if rg.random()<.5 and not(SA-6<s<SA+6 or SD-6<s<SD+6): quad('lc-hautes_n.png',f'H{int(s//160)}{sd}',np.r_[a_,z1],np.r_[b_,z2],np.r_[b_,z2+h],np.r_[a_,z1+h],two=True,flat=True)
         s+=rg.uniform(2.,3.)
 print('buissons',nb)
 # --- cloture de pature en terrain ouvert

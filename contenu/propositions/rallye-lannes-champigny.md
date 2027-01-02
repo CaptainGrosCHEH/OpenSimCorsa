@@ -4,4 +4,5 @@
 - ~~Tracé, relief, photos IGN ; piste, terrain, décor, bouts fermés, saisons, nuit~~ (2027-01-01)
 - ~~Essais : robots, murs des deux bouts, hiver, nuit~~ (2027-01-01)
 - Reste : l'avis de Sébastien au volant (largeur, adhérence, bosses).
-- Reste, moteur : section `Rally Stage` (déjà dans le `.xml` du circuit), mode Rallye seul, robots `shadow` et `usr` sur route étroite.
+- ~~Moteur : section `Rally Stage`, mode Rallye seul, nombre de voitures, robots sur route étroite~~ (2027-01-01, vérifié le 2027-01-02)
+- ~~Traces de roues de l'image accordées à la physique ; essais avec la Frelon WRC, sous la pluie et sur la neige~~ (2027-01-02)

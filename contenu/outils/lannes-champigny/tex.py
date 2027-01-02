@@ -8,14 +8,15 @@ def save(a,f): Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(f'{O}/lc-
 def relief(h,f,force):
     gx=(np.roll(h,-1,1)-np.roll(h,1,1))*force;gy=(np.roll(h,-1,0)-np.roll(h,1,0))*force;m=np.stack([-gx,gy,np.ones_like(h)],-1);m/=np.linalg.norm(m,axis=-1,keepdims=True);save(m*127.5+128,f+'-relief')
 # --- route : calcaire blanc casse, deux traces de roues, cailloux au milieu et sur les bords. Largeur de l'image : 5,7 m ; longueur : 12 m
-H,Wd=1024,2048;y=((np.arange(H)+.5)/H-.5)*5.7;Y=np.repeat(y[:,None],Wd,1)+g1(rg.standard_normal(Wd),90,mode='wrap')[None]*1.1
-roue=np.exp(-((np.abs(Y)-.82)/.36)**2);mil=np.exp(-(Y/.34)**2);b=np.clip((np.abs(Y)-1.95)/.9,0,1)
+H,Wd=1024,2048;y=((np.arange(H)+.5)/H-.5)*5.7;Y=np.repeat(y[:,None],Wd,1)+g1(rg.standard_normal(Wd),90,mode='wrap')[None]*.6
+roue=np.exp(-((np.abs(Y)-.78)/.42)**2);cord=np.exp(-((np.abs(Y)-1.75)/.42)**2)   # traces balayees et gravier pousse : comme looseAtStart() dans surface.cpp du moteur
+mil=np.exp(-(Y/.34)**2);b=np.clip((np.abs(Y)-1.95)/.9,0,1)
 def cailloux(s,seuil): a=n(H,Wd,s);return np.clip((a-seuil)*1.6,0,1)
-c1=cailloux(2.2,1.0)*(1-roue*.85);c2=cailloux(4.,1.5)*(.35*mil+b*1.1+.12);fin=n(H,Wd,.8);moy=n(H,Wd,9.)
+c1=cailloux(2.2,1.0)*(1-roue*.85);c2=cailloux(4.,1.5)*(.7*mil+cord*1.15+b*.8+.05)*(1-roue*.8);fin=n(H,Wd,.8);moy=n(H,Wd,9.)
 h=c1*1.0+c2*2.0+fin*.22-roue*1.1+moy*.25
-base=np.array((203,192,170.));col=base+(fin*6+moy*4)[...,None]+(c1*17+c2*20)[...,None]*np.array((1,1,1.02))-(roue*9)[...,None]*np.array((.8,1,1.3))
+base=np.array((203,192,170.));col=base+(fin*6+moy*4)[...,None]+(c1*17+c2*20)[...,None]*np.array((1,1,1.02))+((cord+mil*.6)*n(H,Wd,2.6)*9)[...,None]-(roue*(34+n(H,Wd,30)*5))[...,None]*np.array((.85,1,1.15))+((cord+mil)*7)[...,None]
 omb=np.clip(gf(h,3)-h,0,None);col-=(omb*26)[...,None]
-t=np.clip(b*2.3+n(H,Wd,14)*.42+n(H,Wd,4)*.2-1.05,0,1)[...,None];col=col*(1-t*.9)+(np.array((126,122,76.))+(n(H,Wd,1.3)*15)[...,None])*t*.9   # herbe qui gagne les bords
+t=np.clip(b*2.3+n(H,Wd,14)*.42+n(H,Wd,4)*.2-1.05,0,1)[...,None];col=col*(1-t*.9)+(np.array((112,118,66.))+(n(H,Wd,1.3)*15)[...,None])*t*.9   # herbe qui gagne les bords
 t=np.clip(mil*1.1+n(H,Wd,22)*.45-1.05,0,1)[...,None];col=col*(1-t*.5)+(np.array((138,132,90.))+(n(H,Wd,1.3)*13)[...,None])*t*.5
 save(col,'terre');relief(h,'terre',.55);save(np.clip(26+roue*10+n(H,Wd,20)*4,0,255),'terre-brillance');save(col[700:,:324],'bord')
 # grandes nuances, multipliees : passages plus bruns, plus humides

@@ -180,6 +180,7 @@ Route **ouverte**, de A à B, essayée le 2027-01-01 avec `outils/circuit/essai_
   avec une bordure de style `wall`, du côté d'où viennent les voitures. La même chose, à l'envers, avant l'attente. Ne pas dessiner cette queue : mettre à sa place des bottes, un talus ou un camion.
   Essayé avec la voiture du joueur : arrêtée net à 88 km/h, et toujours bloquée après une minute plein gaz ; en marche arrière au départ, bloquée aussi.
 - **Départ et arrivée** : section `Rally Stage`, à la racine du `.xml`. `start` et `finish` en mètres depuis le début du tracé, queues comprises. Le launcher cache alors ses deux réglages.
+- **Traces de roues** : avec `cars before`, la physique balaie deux bandes à 78 cm du milieu et pousse le gravier à 1,75 m. Les dessiner au même endroit dans l'image de la route (voir `tex.py` de Lannes - Champigny).
   Sans cette section, ils se règlent en % dans la page Course.
 - **Mode Rallye obligatoire** : `only` = `yes` dans la même section. Les autres modes sont grisés, avec une phrase qui dit pourquoi.
 - **Nombre de voitures** : `max cars` dans la même section, celle du joueur comprise (0 ou absent : pas de limite).

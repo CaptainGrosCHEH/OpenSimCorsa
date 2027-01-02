@@ -17,7 +17,7 @@ Données
   Licence Ouverte 2.0 (Etalab). Source : IGN, géoplateforme, janvier 2027.
 - Mesurés sur la photo : axe (écart de moins de 50 cm), bois, haies, clairières, place de la ferme, de la bergerie et des pylônes.
 - Largeur : 4,5 m, plus 60 cm de cailloux de chaque côté. Mesure sur la photo : environ 3,75 m, souvent entre 3 et 5 m. Un peu élargie pour le jeu.
-- Estimés ou inventés : adhérence de la terre (valeurs du jeu), petites bosses, dévers (aucun), hauteur des arbres et des bâtiments, clôtures,
+- Estimés ou inventés : épaisseur de gravier, nombre de voitures déjà passées (10), petites bosses, dévers (aucun), hauteur des arbres et des bâtiments, clôtures,
   panneaux, public, camionnettes, arches, champs au-delà de 2 km.
 
 Images
@@ -26,6 +26,7 @@ Images
 - Les autres images (lc-*.png, background-sky.png) sont créées pour ce circuit. Pas de vraies marques.
 
 Limites connues
-- Route trop étroite pour doubler : avec 12 voitures, des robots se bloquent. Le robot « shadow » est trop lent ici et se fait éliminer.
+- Route trop étroite pour doubler : d'où les 6 voitures au plus.
+- Les traces de roues et le gravier de l'image sont là où la physique les met au départ. Ce qui bouge pendant la course se sent, mais ne se voit pas.
 
 Les scripts et les relevés sont dans contenu/outils/lannes-champigny du dépôt OpenSimRacing.
