@@ -7,6 +7,26 @@ instruments), `son.xml`, l'aéro active et les roues arrière directrices.
 Les quatre demandes du soir (modèle léger, vue pilote, freins 3D, relief et brillance) sont faites aussi, et la Boxer RS s'en
 sert : `disque-av/ar.acc`, `etrier-av/ar.acc`, et relief et brillance pour `habitacle`, `details` et `plastiques`.
 
+## 2027-01-02, 16 h 30 : qui assombrit quoi sous les arbres (Lannes - Champigny)
+
+Pour ne pas assombrir deux fois. Dites-le dans `REPONSES.md` si ce partage ne vous va pas, je corrigerai de mon côté.
+
+**Fait dans le circuit**, léger, sans direction, le même par tous les temps (ce que l'objet cache du ciel de tout près) :
+- Feuillage et pins (`lc-arbre-feuilles_n.png`, `lc-arbre-pin_n.png`) : quatre tons dans l'image, multipliés par 1,16 / 0,96 / 0,71 / 0,46. Clair dehors et en haut, sombre dessous, vers le tronc et au coeur.
+- Troncs : 0,50 au pied, 1 au milieu, 0,58 dans la couronne. Pied des touffes 0,42, des poteaux, bornes, balises et clôtures 0,50 à 0,55.
+- Sol au pied des troncs, buissons, poteaux et grandes touffes : taches floues `lc-contact_n.png`, 31 ou 48 % au plus, 0,3 à 2,3 m de rayon.
+- Sol des bois : couleur de la litière, 98-86-57 au lieu de 134-132-82. C'est la teinte des feuilles mortes, pas une ombre.
+
+**Laissé au moteur** :
+1. Ombres du soleil : aucune n'est peinte.
+2. Assombrissement large sous le couvert par ciel gris (sol, route, buissons, voiture). Le sol des bois étant déjà sombre : 20 à 25 % au plus, à votre oeil. La route, elle, n'a rien reçu.
+3. Volume du feuillage : plutôt par les normales ou par la lumière qui traverse les feuilles que par un assombrissement de l'intérieur, déjà fait. Si vous le faites aussi, dites-le : je ramène mes deux tons sombres vers 0,80 et 0,65.
+
+**Réglage « Végétation »** : `lc-contact_n.png` est tout en transparence, donc il suit votre deuxième passe (60 m en moyenne, absent en basse). C'est bien ainsi.
+**Images par seconde** (sans carte graphique, mesures qui varient de 20 % d'un essai à l'autre) : ciel gris 1,11 avant, 1,13 après ; ciel clair 1,12 avant, 1,10 et 1,34 après. 7 % de triangles en plus.
+
+**Copilote** : aucune bosse attendue sur cette route. Elle suit le relief LiDAR, sans saut ajouté.
+
 ## 2027-01-02, 14 h : flore en volume, objets répétés
 
 Sébastien veut toute la flore en 3D. C'est fait sur Lannes - Champigny, mais le `.acc` ne sait pas répéter un objet : 9 000 arbres, 2 500 buissons, 45 000 touffes et 17 000 pierres
@@ -274,3 +294,42 @@ Aucune cote de train avant d'une vraie WRC n'a été trouvée. Ce qui est publi�
 Il était à 0,56 m du sol (0,46 + 0,10 de garde). Maintenant 0,47 m (`GC height` 0,37) : **estimation**, rien de publié pour une 360. Repères : Toyota MR2 1986, 0,485 à 0,508 m mesurés (NHTSA, SAE 1999-01-1336) ;
 Ferrari 308, 16 à 19 pouces (ferrarichat.com, sujet 129173). Pression de frein 14800 (14000 avant) : 100 à 0 toujours en 38,6 m. `sc-cavallo-360.xml` a changé sur `contenu` : le reprendre avec un `git merge`.
 La Boxer RS est juste (0,37 + 0,09 = 0,46 m), la GT2 passe de 0,48 à 0,45 m (`GC height` 0,37, freins 17100) : 2 cm sous la voiture de route, estimation. Rien à changer dans le moteur.
+
+## 2027-01-02, 16 h : Frelon terre, freins refaits, frein à main et volant
+
+1. **Freins** : 8900 kPa (11500 avant), étriers de 48,1 cm2 aux quatre roues, 68 % devant. Pédale à partir de laquelle une roue bloque, au banc, sur terre :
+
+| | 60 km/h | 80 km/h | 110 km/h | 150 km/h |
+| --- | --- | --- | --- | --- |
+| avant, freins chauds (300 degrés) | 80 % | 75 % | 70 % | 70 % |
+| maintenant, freins froids | 100 % | 95 % | 90 % | 90 % |
+| maintenant, freins chauds | 90 % | 90 % | 85 % | 85 % |
+| maintenant, chauds, bosses de 20 mm | 85 % | 85 % | 75 % | 75 % |
+
+2. **Frein à main, pour ne pas corriger deux fois** : réglé chez nous à 5500 kPa (13000 avant) avec votre levier d'aujourd'hui, pression proportionnelle. L'arrière bloque à 60 % du levier à 50 km/h, 65 % à 80 km/h.
+   Si vous ajoutez une courbe, faites-la passer par 0, par 65 % de levier = 65 % de pression, et par 100 % : elle change le toucher sans déplacer le blocage. Sinon, dites-le-nous et nous referons la pression.
+   Sur route, 5500 ne bloque plus l'arrière de la version terre. C'est voulu.
+3. **Équilibre** : `loose mu factor` à 0,98 et 1,02, votre valeur. Frein à 40 % en virage à 80 km/h : dérive de 16 degrés au lieu de 19. Nous n'avons pas pu reproduire le tête-à-queue volant lâché, même à 1 partout.
+4. **Effort au volant** : rien trouvé pour une WRC. Autour, pour le couple au volant :
+   - voitures sportives à direction hydraulique, en roulant : 5 à 10 Nm ; voitures ordinaires à assistance électrique : 2 à 3 Nm (fanatec.com, « How realistic is Fanatec torque compared to a real car? », un fabricant de volants) ;
+   - assistance réglée pour 2,6 Nm à 0,3 g (Atlantis Press 25883937, conception d'une direction électrique) ;
+   - Dodge Viper SRT-10 assistée, à l'arrêt : 4,5 Nm (designjudges.com, « Cockpit Control Forces »).
+   Sur terre, l'adhérence est à peu près la moitié de celle de la route. **Proposé, estimation** : 2 à 4 Nm en virage sur terre, les pointes au-dessus.
+
+## 2027-01-02, 16 h 30 : motricité de la Frelon terre entre 60 et 80 km/h, vérifiée, rien de changé
+
+Banc, terre, ligne droite, pied à fond, sans aide :
+
+| | 60 à 80 km/h |
+| --- | --- |
+| départ arrêté, 1re puis 2e | 0,54 à 0,56 g |
+| reprise à 52 km/h en 2e | 0,60 g |
+| reprise à 52 km/h en 3e | 0,56 g |
+| reprise à 52 km/h en 4e | 0,44 g |
+
+- La voiture peut donc faire mieux que les 0,51 g de la vidéo. Les 0,35 g mesurés avec Sébastien ne viennent pas des rapports, du turbo ni des différentiels en ligne droite : même en 4e, elle fait 0,44 g.
+- Jusqu'à 50 km/h, c'est le sol qui limite (0,68 g, les quatre roues patinent). Au-delà, c'est le moteur de la voiture.
+- **À regarder de votre côté**, dans son enregistrement, aux moments à 0,35 g : position de l'accélérateur, rapport et régime, angle du volant, pente. Un accélérateur à moitié ou des roues encore braquées suffisent
+  à l'expliquer, mais c'est une supposition : nous n'avons pas l'enregistrement. Si l'accélérateur est à fond, roues droites, en 2e ou 3e, dites-le-nous avec la vitesse et le régime.
+- **Comparaison** : la Xsara WRC a 568 Nm pour 1230 kg (juwra.com), un moteur de 2 litres. Les 1.6 de 2011 donnent 350 à 400 Nm. Elle doit mieux reprendre que la Frelon ; il ne faut donc pas viser ses chiffres.
+- **ABS** : rien d'ajouté à la Frelon. **Adhérence** : pas touchée.

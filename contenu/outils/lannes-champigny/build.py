@@ -229,10 +229,11 @@ def quad(tex,ch,a,b,c,d,ua=(0,0),ub=(1,0),uc=(1,1),ud=(0,1),two=False,flat=False
 RS=[(-12.,)+axr(-12.)+(ZS(0),),]+[x[:4] for x in stn if x[4]=='route']+[(LR,)+axr(LR)+(ZS(LR),),(LR+12.,)+axr(LR+12.)+(ZS(LR),)]
 X0,Y0,X1,Y1=100.,200.,3800.,4200.         # cadre de la photo du sol, repere du monde (voir sol.py)
 def P3(r,o): s,p,h,z=r;q=loc(p+o*np.array([-math.sin(h),math.cos(h)]))[0];return np.array([q[0],q[1],z])
-def herbe(ch,V,T):
+def herbe(ch,V,T,lit=False):
     w=unloc(np.array(V));pres=(w[:,0]>=X0).all() and (w[:,0]<=X1).all() and (w[:,1]>=Y0).all() and (w[:,1]<=Y1).all()
-    ex=[(q[0]/9,q[1]/9,0,0,*(((x-X0)/(X1-X0),(y-Y0)/(Y1-Y0)) if pres else ((x+2600)/9000,(y+2600)/9000))) for q,(x,y) in zip(V,w)]
-    M.add('lc-herbe.png',f'{ch}{"p" if pres else "l"}',list(V),T,ex,layers='lc-sol-pres.png' if pres else 'lc-sol-loin.png')
+    lit=lit and pres;e_=4.5 if lit else 9
+    ex=[(q[0]/e_,q[1]/e_,0,0,*(((x-X0)/(X1-X0),(y-Y0)/(Y1-Y0)) if pres else ((x+2600)/9000,(y+2600)/9000))) for q,(x,y) in zip(V,w)]
+    M.add('lc-herbe-litiere.png' if lit else 'lc-herbe.png',f'{ch}{"p" if pres else "l"}',list(V),T,ex,layers='lc-sol-pres.png' if pres else 'lc-sol-loin.png')
 bord=[];corr=[];TR=HW+BD
 # ornieres en relief : le gravier pousse depasse de 3 cm entre et a cote des traces ; les roues restent a la hauteur de la physique, qui ne change pas
 ORN=[-TR,-2.3,-1.9,-1.55,-1.15,-.78,-.42,-.18,.18,.42,.78,1.15,1.55,1.9,2.3,TR]
@@ -243,7 +244,9 @@ for A,C in zip(RS[:-1],RS[1:]):
         V=[P3(A,o1)+UP*orn(o1),P3(C,o1)+UP*orn(o1),P3(C,o2)+UP*orn(o2),P3(A,o2)+UP*orn(o2)];ex=[(s/6,(o+TR)/(2*TR),0,0,s/230,(o+TR)/(2*TR)) for s,o in ((a,o1),(c,o1),(c,o2),(a,o2))]
         M.add('lc-terre.png',ch,V,[(0,1,2),(0,2,3)],ex,layers='lc-nuance.png')
     for sd in (1,-1):
-        da,dc=lim(sd,a),lim(sd,c);V=[P3(A,sd*TR),P3(C,sd*TR),P3(C,sd*dc),P3(A,sd*da)];V=V if sd>0 else V[::-1];herbe(f'B{ch}_',V,[(0,1,2),(0,2,3)])
+        da,dc=lim(sd,a),lim(sd,c);sb=da<HW+6 and all(masque(FO,unloc(P3(A,sd*(da+x_))[:2]))[0] for x_ in (0,2.5));wa,wc=(TR+.55+.35*math.sin(a/7.)+.2*math.sin(a/2.9),TR+.55+.35*math.sin(c/7.)+.2*math.sin(c/2.9)) if sb else (da,dc)
+        for u1,u2,v1,v2,lt in (((TR,TR,wa,wc,False),(wa,wc,da,dc,True)) if sb else ((TR,TR,da,dc,False),)):
+            V=[P3(A,sd*u1),P3(C,sd*u2),P3(C,sd*v2),P3(A,sd*v1)];V=V if sd>0 else V[::-1];herbe(f'B{ch}_',V,[(0,1,2),(0,2,3)],lt)
         bord.append((P3(A,sd*da),P3(C,sd*dc)))
     corr.append(Polygon([P3(A,-lim(-1,a))[:2],P3(C,-lim(-1,c))[:2],P3(C,lim(1,c))[:2],P3(A,lim(1,a))[:2]]).buffer(.02))
 CO=unary_union(corr);CP=prepared.prep(CO)
@@ -264,7 +267,7 @@ ground=LinearNDInterpolator(tri,TP[:,2]);dans=contains_xy(CI,cen[:,0],cen[:,1]);
 for t,c in zip(tri.simplices[~dans],cen[~dans]):
     V=TP[t];e1,e2=V[1]-V[0],V[2]-V[0]
     if e1[0]*e2[1]-e1[1]*e2[0]<0: V=V[::-1]
-    far=AX.query(unloc(c)[0])[0]>800;c_=1400 if far else 350;herbe(f'T{int(c[0]//c_)}_{int(c[1]//c_)}{"L" if far else ""}_',V,[(0,1,2)]);nt+=1
+    far=AX.query(unloc(c)[0])[0]>800;c_=1400 if far else 350;herbe(f'T{int(c[0]//c_)}_{int(c[1]//c_)}{"L" if far else ""}_',V,[(0,1,2)],not far and masque(FO,unloc(V)).all());nt+=1
 print('terrain',nt)
 def gz(x,y):
     z=float(ground(x,y));return z if z==z else 0.

@@ -1,7 +1,7 @@
 diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.cpp
---- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 15:13:59.725735845 +0100
-+++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 15:13:59.726485275 +0100
-@@ -286,10 +286,107 @@
+--- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 16:22:10.197175017 +0100
++++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 16:22:10.197821557 +0100
+@@ -286,10 +286,114 @@
      driver[index]->NewRace(index, car, s);
  }
  
@@ -9,6 +9,7 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +#include <cstdlib>
 +#include <cstdio>
 +#include <cmath>
++static bool parti_ = false;
 +static void banc(tCarElt *car, tSituation *s)
 +{
 +    static FILE *f = 0;
@@ -89,10 +90,16 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +    float rpm = car->_enginerpm * 9.549f;
 +    if (phase == 1 && v > 60 && rpm > car->_enginerpmRedLine * 9.43f && car->_gear + 1 < car->_gearNb) car->ctrl.gear = car->_gear + 1;
 +    if (phase == 2 && car->_gear > 1 && rpm * car->_gearRatio[car->_gear + car->_gearOffset - 1] / car->_gearRatio[car->_gear + car->_gearOffset] < car->_enginerpmRedLine * 8.0f) car->ctrl.gear = car->_gear - 1;
++    if (phase == 1 && getenv("BANC_G"))   // a given gear from 55 km/h on, foot off between 50 and 55 as out of a corner
++    {
++        static bool pris = false; const int g = atoi(getenv("BANC_G"));
++        if (v > 58) pris = true;
++        if (pris) { car->ctrl.gear = g; if (v < 52) parti_ = true; if (!parti_) gas = 0; }
++    }
 +    car->ctrl.clutchCmd = phase == 0 ? 1 : (phase == 1 && s->currentTime - t0 < 0.5) ? 0.5 - (s->currentTime - t0) : 0;
 +    if (phase == 1) { const double t = s->currentTime - t0; car->ctrl.clutchCmd = t < 1.3 ? std::max(0., 0.72 - 0.55 * t) : 0; if (t < 1.3) car->ctrl.tcs = -1; }
 +    car->ctrl.accelCmd = phase ? gas : 0.7; car->ctrl.brakeCmd = phase ? brk : 1; car->ctrl.steer = st;
-+    car->ctrl.ebrakeCmd = tirer ? 1 : 0;
++    car->ctrl.ebrakeCmd = tirer ? (getenv("BANC_L") ? atof(getenv("BANC_L")) : 1) : 0;
 +    fprintf(f, "%.3f,%d,%.2f,%.0f,%d,%.3f,%.3f,%.4f,%.4f,%.4f,%.2f", s->currentTime, phase, v, rpm, car->_gear, car->_DynGC.acc.x / 9.81, car->_DynGC.acc.y / 9.81, car->_yaw_rate, atan2(car->_speed_y, std::max(1.f, car->_speed_x)), st, car->_trkPos.toMiddle);
 +    for (int i = 0; i < 4; i++) fprintf(f, ",%.0f", car->priv.wheel[i].Fz / 9.81);
 +    fprintf(f, ",%.3f,%.3f", car->_tyreEffMu(0), car->_tyreEffMu(2));
@@ -109,3 +116,20 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
  }
  
  // Pitstop callback.
+diff -u -r a/src/modules/simu/simuv5/brake.cpp b/src/modules/simu/simuv5/brake.cpp
+--- a/src/modules/simu/simuv5/brake.cpp	2027-01-02 16:22:10.198475597 +0100
++++ b/src/modules/simu/simuv5/brake.cpp	2027-01-02 16:22:10.199190407 +0100
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ /***************************************************************************
+ 
+     file                 : brake.cpp
+@@ -61,6 +62,8 @@
+ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
+ {
+     brake->Tq = brake->coeff * brake->pressure;
++    static const float banc = getenv("BANC_TF") ? atof(getenv("BANC_TF")) / 1000.0f : 0.0f;   // BANC
++    if (brake->temp < banc) brake->temp = banc;
+ 
+     // Pads bite less when cold, and fade when they are too hot.
+     // In a hybrid car, the discs work less: the computer of the brakes makes up for it, and the pedal stays the same.

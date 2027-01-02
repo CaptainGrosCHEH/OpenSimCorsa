@@ -31,6 +31,9 @@ Repères (inventés, mais du type qu'on trouve sur ces routes)
   au début du freinage (calculé), balises blanches et rouges le long du virage. Les piquets, balises et herbes n'arrêtent pas la voiture.
 - Ornières : le gravier dépasse de 3 cm à l'image. La physique n'en tient pas compte.
 
+Ombres
+- L'intérieur et le bas des plantes, le pied des objets et le sol des bois sont assombris dans les images, sans direction. Les ombres du soleil viennent du jeu.
+
 Limites connues
 - Route trop étroite pour doubler : d'où les 6 voitures au plus.
 - Les traces de roues et le gravier de l'image sont là où la physique les met au départ. Ce qui bouge pendant la course se sent, mais ne se voit pas.
