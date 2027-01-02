@@ -377,8 +377,8 @@ void pageDisplay()
     static const Choice quality[] = { {GR_ATT_AGR_LITTLE, "Basse"}, {GR_ATT_AGR_MEDIUM, "Moyenne"},
         {GR_ATT_AGR_FULL, "Haute"}, {0, 0} };
     static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
-    static const Choice shadowOf[] = { {GR_ATT_AGR_NULL, "Voitures"}, {GR_ATT_AGR_LITTLE, "Voitures et piste"},
-        {GR_ATT_AGR_FULL, "Tout"}, {0, 0} };
+    static const Choice shadowOf[] = { {GR_ATT_AGR_LITTLE, "Voitures seulement"},
+        {GR_ATT_AGR_FULL, "Tout (arbres, talus...)"}, {0, 0} };
     static const Choice plants[] = { {"low", "Basse"}, {"medium", "Moyenne"}, {"high", "Haute"}, {0, 0} };
     static const Choice reflections[] = { {"256", "Simples"}, {"512", "Nets"}, {"1024", "Très nets"}, {0, 0} };
     static const Choice monitors[] = { {GR_VAL_MONITOR_NONE, "Automatique"}, {GR_VAL_MONITOR_16BY9, "16:9"},
@@ -408,7 +408,7 @@ void pageDisplay()
         { "Ombres", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADOW_TYPE, 0, shadows, 0, 0, 1 },
         { "Ombres douces", "Bords plus doux, et les voitures reçoivent l'ombre du décor.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SOFTSHADOWS, 0, YesNo, 0, 0, 0 },
-        { "Ombres sur", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
+        { "Ombres de", "Tout : arbres, haies, poteaux et talus aussi. Plus beau, mais plus lourd : si le jeu saccade, garde Voitures seulement.", GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
         { "Éclairage de la piste", "Grain du bitume, soleil rasant, route mouillée, faisceaux des phares la nuit.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCENERYLIGHT, 0, YesNo, 0, 0, 0 },
         { "Image finale", "Hautes lumières plus douces, halo du soleil, des phares et des flammes.",

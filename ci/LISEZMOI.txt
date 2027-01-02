@@ -206,6 +206,10 @@ est celle d'avant. Si le jeu rame, coupe dans cet ordre :
 5. "Image finale" : hautes lumieres moins brulees, leger halo des lumieres.
 "Finesse des ombres" n'agissait pas quand on la reglait dans le launcher : c'est
 corrige. 2048 ou 4096 donnent des ombres plus nettes, mais plus lourdes.
+"Ombres de" : "Voitures seulement" ou "Tout". Avec "Tout", les arbres, les haies, les
+poteaux et les talus font de l'ombre sur la route, jusqu'a 400 m. Plus lourd : si le
+jeu saccade, reviens a "Voitures seulement". Dans les deux cas, l'interieur et le
+dessous des arbres sont sombres. Ciel couvert : plus d'ombres nettes.
 Un effet refuse par la carte graphique est coupe tout seul, et note dans
 journal.txt.
 

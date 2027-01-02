@@ -42,8 +42,10 @@ public:
     static void receiveShadows(osg::StateSet *state);
 
     // Light of the track and of what is around
-    static void lightScenery(osg::Node *scenery);
-    static void update(float wetness, float rain, const osg::Vec3 &zenith);
+    // allShadows: the scenery is drawn in the shadow map too, up to "range" metres
+    static void lightScenery(osg::Node *scenery, bool allShadows, float range);
+    // cover: part of the sky hidden by the clouds, whether it rains or not
+    static void update(float wetness, float rain, float cover, const osg::Vec3 &zenith);
 
     // Dry line: see tTrackLocalInfo
     static void updateDrying(const float *left, int w, int h, float x, float y, float cell, double now);
@@ -65,7 +67,7 @@ public:
     static void correctImage(osg::Camera *scene, osg::Camera *mirror, osg::Camera *hud);
 
 private:
-    static osg::ref_ptr<osg::Uniform> water, rainy, sky, veil;
+    static osg::ref_ptr<osg::Uniform> water, rainy, covered, sky, veil;
     static int shadowSize;
     static bool shadows;
 };

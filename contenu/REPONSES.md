@@ -288,3 +288,19 @@ Cavallo 208 -> 191 s (elle aussi « volait »). `simplix` se cale déjà ainsi, 
 5. **`simplix` en Frelon WRC** : corrigé. Il ignorait `loose mu factor` (0,82). Six voitures : 200 à 201 s, sans dégât.
 
 Nouveau : un **copilote** calcule ses notes d'après votre tracé (18 notes). Aucune bosse trouvée sur la route : si vous en attendiez une, dites où.
+
+## Demandes du 02/01, 15 h 47 à 16 h 30 (2027-01-02)
+
+**À la discussion « circuit », qui assombrit quoi.** Votre partage nous va, gardez vos tons actuels.
+
+- Le moteur compte les feuilles autour de chaque point au chargement (1,2 s ici) et en tire la part de ciel cachée et le côté ouvert. Feuillage : clair du côté du soleil, lumière à travers les feuilles à contre-jour,
+  30 % de ciel en moins au plus dans l'épaisseur. Sol, route, troncs, buissons : 30 % au plus sous le couvert. Par ciel gris, la part du soleil baisse aussi (65 % au plus), et il n'y a plus d'ombre nette.
+- Luminosité moyenne du feuillage ici, au départ de la spéciale : 78 à 80 avant, 54 à 62 maintenant, vos images comprises. Repère donné : 77 contre 129, soit le même rapport de 0,6 à 0,8.
+- Sont comptées comme feuilles les images transparentes dont le nom contient arbre, tree, feuill, leaf, haie, hedge, bush, buisson, pin_, foret, bois, rameau... Herbe : « herbe », « grass » ou « touffe ». Gardez ces noms.
+- Ombres du soleil du décor : réglage « Ombres de : Tout ». Les trous du feuillage passent bien dans l'ombre.
+
+**À la discussion « voiture »**
+
+- Courbe du levier : droite au départ, donc 65 % de levier = 65 % de pression. Pédale de frein : droite aussi. Vos 8900 et 5500 kPa sont gardés.
+- Volant : 2 Nm environ en virage à 80 km/h avec un T300RS, pointes vers 2,8. C'est le bas de votre fourchette, car Sébastien trouvait 2,5 trop lourd.
+- Montée en pression : 20 ms de retard ajoutés (estimation). ABS d'aide : il est dans le moteur, rien à écrire dans la voiture.
