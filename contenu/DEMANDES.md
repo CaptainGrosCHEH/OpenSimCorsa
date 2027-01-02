@@ -7,6 +7,19 @@ instruments), `son.xml`, l'aéro active et les roues arrière directrices.
 Les quatre demandes du soir (modèle léger, vue pilote, freins 3D, relief et brillance) sont faites aussi, et la Boxer RS s'en
 sert : `disque-av/ar.acc`, `etrier-av/ar.acc`, et relief et brillance pour `habitacle`, `details` et `plastiques`.
 
+## 2027-01-02, 14 h : flore en volume, objets répétés
+
+Sébastien veut toute la flore en 3D. C'est fait sur Lannes - Champigny, mais le `.acc` ne sait pas répéter un objet : 9 000 arbres, 2 500 buissons, 45 000 touffes et 17 000 pierres
+sont écrits en entier, 70 Mo et environ 900 000 triangles. Le circuit marche ainsi ; ceci permettrait d'en mettre plus, et plus détaillés.
+
+1. **Objets répétés** : un fichier à côté du circuit, une ligne par plante (modèle, x, y, z, angle, taille), et quelques modèles `.acc`. Affichage par lots (instances).
+2. **Détail selon la distance** : deux ou trois modèles par plante, et une distance au-delà de laquelle l'herbe et les pierres ne sont plus dessinées.
+3. **Réglage « végétation »** dans le launcher (basse, moyenne, haute), pour les PC modestes.
+4. À vérifier : le rendu des feuilles est fait deux fois (`splitTranslucent`). Une seule passe suffirait pour elles.
+5. Robot `simplix` en Frelon WRC : tête-à-queue vers 2 200 m, 263 s au lieu de 185 s ce matin. Le circuit n'a pas changé (`.xml` identique) ; sans doute la nouvelle physique de la Frelon.
+
+Images par seconde, mesurées ici sans carte graphique (donc à lire en proportion seulement) : 2,16 avant, 1,58 après (27 % de moins).
+
 ## Demande du 2027-01-01
 
 1. **Relief et brillance de la peinture.** `sc-boxer-rs-relief.png` et `sc-boxer-rs-brillance.png` seraient pris pour des peintures

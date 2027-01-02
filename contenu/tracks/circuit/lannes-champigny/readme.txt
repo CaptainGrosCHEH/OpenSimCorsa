@@ -21,9 +21,15 @@ Données
   panneaux, public, camionnettes, arches, champs au-delà de 2 km.
 
 Images
-- Arbres et base de l'herbe : circuit Jarama de Speed Dreams, L. Vergara (leillo1975), Licence Art Libre, recolorés.
+- Base de l'herbe du sol : circuit Jarama de Speed Dreams, L. Vergara (leillo1975), Licence Art Libre.
+- Arbres, pins, buissons, herbe et pierres : objets en volume fabriqués par flore.py ; feuilles, écorce et cailloux dessinés par tex.py.
 - lc-sol-pres.png : d'après la photo aérienne de l'IGN (Licence Ouverte 2.0), éclaircie et reverdie.
 - Les autres images (lc-*.png, background-sky.png) sont créées pour ce circuit. Pas de vraies marques.
+
+Repères (inventés, mais du type qu'on trouve sur ces routes)
+- Bornes tous les 100 m, piquets, herbes hautes. Avant chaque gros freinage : panneau de virage, puis panneau « ! » de rallye
+  au début du freinage (calculé), balises blanches et rouges le long du virage. Les piquets, balises et herbes n'arrêtent pas la voiture.
+- Ornières : le gravier dépasse de 3 cm à l'image. La physique n'en tient pas compte.
 
 Limites connues
 - Route trop étroite pour doubler : d'où les 6 voitures au plus.
