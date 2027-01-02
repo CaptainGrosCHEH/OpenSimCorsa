@@ -81,6 +81,16 @@ void SndDefault::refresh(Situation *s, Camera	*camera){
     grRefreshSound(s, camera);
 }
 
+void SndDefault::say(const char *names, float volume)
+{
+    grSay(names, volume);
+}
+
+bool SndDefault::speaking() const
+{
+    return grSpeaking();
+}
+
 void SndDefault::mute(bool bOn)
 {
 	::grMuteSound(bOn);

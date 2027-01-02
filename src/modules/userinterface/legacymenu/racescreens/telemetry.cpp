@@ -41,6 +41,7 @@
 
 #include "legacymenu.h"
 #include "racescreens.h"
+#include "copilot.h"
 
 static const char *ConfigFile = "config/telemetry.xml";
 static std::string corner = "top right";    // of the screen, where the panel is
@@ -270,6 +271,7 @@ void RmTelemetryUpdate(tSituation *s)
 
     const tCarElt *car = playerCar(s);
 
+    RmCopilotUpdate(s, car);
     if (!shown || !car)
         return;
 
@@ -314,6 +316,7 @@ void RmTelemetryUpdate(tSituation *s)
 
 void RmTelemetryStop()
 {
+    RmCopilotStop();
     closeFile();
     trail.clear();
     lastTime = -1000.0;
@@ -688,6 +691,16 @@ static void drawFlag(const tCarElt *car, float W)
     }
 }
 
+void RmOverlayBox(float x, float y, float w, float h, const float *color, float alpha)
+{
+    box(x, y, w, h, color, alpha);
+}
+
+void RmOverlayText(float x, float y, float size, const float *color, int align, const char *what)
+{
+    text(x, y, size, color, align, "%s", what);
+}
+
 void RmTelemetryDraw(tSituation *s)
 {
     const double now = GfTimeClock();
@@ -724,7 +737,7 @@ void RmTelemetryDraw(tSituation *s)
 
     const bool lights = s->_startType == RM_START_LIGHTS && s->currentTime < 0;
 
-    if (!shown && !notice && !lights && !car->_marshalFlags && car->_penaltyTime <= 0)
+    if (!shown && !notice && !lights && !RmCopilotShown() && !car->_marshalFlags && car->_penaltyTime <= 0)
         return;
 
     int sw, sh, vw, vh;
@@ -766,6 +779,8 @@ void RmTelemetryDraw(tSituation *s)
     if (lights)
         drawLights(s->_startLights, W);
     drawFlag(car, W);
+    if (RmCopilotShown() && !lights)
+        RmCopilotDraw(car, W);
     if (notice)
     {
         const float w = GfuiTextWidth(notice, 30) + 40;

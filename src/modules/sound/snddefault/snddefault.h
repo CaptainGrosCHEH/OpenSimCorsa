@@ -58,6 +58,8 @@ class SNDDEFAULT_API SndDefault : public GfModule, public ISoundEngine
         virtual float getSystemVolume() const;
         virtual void setSystemVolume(float vol);
         virtual void setVolume(float vol);
+        virtual void say(const char *names, float volume);
+        virtual bool speaking() const;
 
 	// Accessor to the singleton.
 	static SndDefault& self();

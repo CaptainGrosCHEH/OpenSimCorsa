@@ -210,6 +210,13 @@ l'essence non brulee. Donc apres un vrai plein gaz a haut regime, quand tu leves
 le pied d'un coup, passes un rapport ou restes au limiteur. La GT2 en fait plus
 que la Cavallo 360. Les flammes ne sortent que sur les plus fortes.
 
+COPILOTE
+En rallye, des fleches en haut de l'ecran et une voix annoncent la route : gauche ou
+droite, de 1 (tres lent) a 6 (presque a fond), epingle, long, se referme, s'ouvre,
+bosse, puis la distance jusqu'au virage suivant. La voix parle plus tot quand tu vas
+vite. Les notes sont calculees d'apres le trace, pas ecrites par un vrai copilote.
+Launcher, page Pilotage : images, voix, avance, et "Partout" pour l'avoir sur circuit.
+
 SENSATION DE VITESSE
 La tete du pilote bouge un peu au freinage, en virage et sur les bosses (vues
 interieure et tableau de bord). Le bruit de la terre, des cailloux sous la voiture

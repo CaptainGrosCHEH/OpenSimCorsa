@@ -297,6 +297,17 @@ void grSetVolume(float vol)
     sound_interface->setVolume(vol);
 }
 
+void grSay(const char *names, float volume)
+{
+    if (sound_mode != DISABLED && soundInitialized)
+        sound_interface->say(names, volume);
+}
+
+bool grSpeaking()
+{
+    return sound_mode != DISABLED && soundInitialized && sound_interface->speaking();
+}
+
 void grMuteSound(bool bOn)
 {
     if (sound_mode == DISABLED) {

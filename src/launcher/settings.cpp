@@ -241,6 +241,19 @@ void pageControls()
     ImGui::Dummy(ImVec2(0, 4 * ui));
     DRAW(steer);
 
+    static const Choice when[] = { {"stage", "En rallye"}, {"always", "Partout"}, {"never", "Jamais"}, {0, 0} };
+    static const Option codriver[] =
+    {
+        { "Copilote", "Il annonce la route, de 1 (très lent) à 6 (presque à fond). Ses notes sont calculées d'après le tracé, pas écrites par un vrai copilote.",
+          "config/codriver.xml", "Co-driver", "when", 0, when, 0, 0, 0 },
+        { "Copilote : images", "Les flèches en haut de l'écran.", "config/codriver.xml", "Co-driver", "pictures", 0, YesNo, 0, 0, 0 },
+        { "Copilote : voix", "0 : muet.", "config/codriver.xml", "Co-driver", "voice", "%", 0, 0, 120, 100, "%.0f %%" },
+        { "Copilote : avance de la voix", "Combien de temps avant le virage il commence à parler.", "config/codriver.xml", "Co-driver", "early", "s", 0, 2, 8, 4.5f, "%.1f s" }
+    };
+
+    part("COPILOTE");
+    DRAW(codriver);
+
     part("CONDUITE");
     char name[32];
     snprintf(name, sizeof(name), "%s", Cfg::str(HM_DRV_FILE, "Robots/index/1", ROB_ATTR_NAME, "Player").c_str());

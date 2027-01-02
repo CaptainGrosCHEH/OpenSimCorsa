@@ -26,6 +26,8 @@
 #include <AL/alc.h>
 #endif
 
+#include <map>
+#include <string>
 #include "SoundInterface.h"
 
 class SharedSourcePool;
@@ -60,6 +62,8 @@ class OpenalSoundInterface : public SoundInterface
     virtual void setMaxSoundCar(CarSoundData** car_sound_data, QueueSoundMap* smap);
 
  	EngineSynth *synth; ///< simulated engines, or NULL
+	ALuint voice;                            ///< source of the co-driver, 0 if not used yet
+	std::map<std::string, ALuint> spoken;    ///< what he can say, as buffers
 	void updateSynth(CarSoundData** car_sound_data, int n_cars);
 
  public:
@@ -80,6 +84,8 @@ class OpenalSoundInterface : public SoundInterface
 	virtual SharedSourcePool* getSourcePool(void);
 
 	virtual void mute(bool bOn = true);
+	virtual void say(const char *names, float volume);
+	virtual bool speaking() const;
 	virtual float getLevel() const;
 };
 

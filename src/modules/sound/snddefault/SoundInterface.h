@@ -177,6 +177,8 @@ class SoundInterface {
 	virtual void setVolume(float vol);
 
 	virtual void mute(bool bOn = true);
+	virtual void say(const char *, float) {}        ///< see ISoundEngine
+	virtual bool speaking() const { return false; }
 };
 
 

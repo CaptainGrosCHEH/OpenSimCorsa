@@ -64,6 +64,7 @@ SET(RACESCREENS_SOURCES ${RS}/humanselect.cpp
                         ${RS}/raceparamsmenu.cpp ${RS}/carsetupmenu.cpp
                         ${RS}/raceloadingmenu.cpp ${RS}/racerunningmenus.cpp
                         ${RS}/telemetry.cpp
+                        ${RS}/copilot.cpp
                         ${RS}/raceoptimizationmenu.cpp
                         ${RS}/racestopmenu.cpp ${RS}/racestartmenu.cpp ${RS}/racepitmenu.cpp
                         ${RS}/raceresultsmenus.cpp ${RS}/racenexteventmenu.cpp)
@@ -103,7 +104,7 @@ ELSE(OPTION_CLIENT_SERVER)
    SET(NETWORKING_LIB networking)
 ENDIF(OPTION_CLIENT_SERVER)
 
-ADD_SDLIB_INCLUDEDIR(math portability tgf tgfclient tgfdata ${NETWORKING_INC})
+ADD_SDLIB_INCLUDEDIR(math portability tgf tgfclient tgfdata robottools ${NETWORKING_INC})
 
 ADD_PLIB_INCLUDEDIR()
 ADD_SDL2_INCLUDEDIR()
@@ -137,6 +138,7 @@ SD_ADD_LIBRARY(legacymenu MODULE ${LEGACYMENU_SOURCES} ${LEGACYMENU_HEADERS})
 
 ADD_SDLIB_LIBRARY(legacymenu
     portability
+    robottools
     tgf
     tgfclient
     tgfdata

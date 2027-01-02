@@ -30,5 +30,7 @@ extern void grMuteSound(bool bOn = true);
 extern float grGetVolume();
 extern float grGetLevel();
 extern void grSetVolume(float vol);
+extern void grSay(const char *names, float volume);
+extern bool grSpeaking();
 
 #endif /* _GRSOUND_H_ */

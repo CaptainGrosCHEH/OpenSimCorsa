@@ -36,6 +36,9 @@ public:
     // Volume of this game in the mixer of the system (0 to 1), or -1 if unknown.
     virtual float getSystemVolume() const { return -1.0f; }
     virtual void setSystemVolume(float) {}
+    // Voice of the co-driver: names of files of data/sound/copilote, separated by spaces, said one after the other.
+    virtual void say(const char *, float /* volume, 1: normal */) {}
+    virtual bool speaking() const { return false; }
 };
 
  #endif // __ISOUNDENGINE__H__

@@ -21,11 +21,15 @@
 #include <atomic>
 #include <cmath>
 #include <cstring>
+#include <map>
+#include <sstream>
+#include <string>
 
 #include <SDL2/SDL.h>
 #include <AL/alext.h>
 
 #include <sound.h>
+#include <tgf.h>
 
 #include "CarSoundData.h"
 #include "EngineSynth.h"
@@ -150,6 +154,7 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 	sourcepool = NULL;
 	output = 0;
 	outputLevel = -1.0f;
+	voice = 0;
 
 	ALfloat far_away[] = { 0.0f, 0.0f,  1000.0f };
 	ALfloat zeroes[] = { 0.0f, 0.0f,  0.0f };
@@ -309,6 +314,16 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 OpenalSoundInterface::~OpenalSoundInterface()
 {
 	delete synth;
+	if (voice) {
+		alSourceStop(voice);
+		alSourcei(voice, AL_BUFFER, 0);
+		alDeleteSources(1, &voice);
+	}
+	for (std::map<std::string, ALuint>::iterator it = spoken.begin(); it != spoken.end(); ++it) {
+		if (it->second) {
+			alDeleteBuffers(1, &it->second);
+		}
+	}
 	delete sourcepool;
 	for (unsigned int i=0; i<sound_list.size(); i++) {
 		delete sound_list[i];
@@ -736,9 +751,86 @@ SharedSourcePool* OpenalSoundInterface::getSourcePool(void)
 	return sourcepool;
 }
 
+/// The co-driver, heard in the helmet: in the middle, whatever the view.
+void OpenalSoundInterface::say(const char *names, float volume)
+{
+	if (silent || volume <= 0.0f) {
+		return;
+	}
+	if (!voice) {
+		// Made when the race is loaded, or at the first word
+		alGenSources(1, &voice);
+		if (alGetError() != AL_NO_ERROR || !voice) {
+			voice = 0;
+			return;
+		}
+		alSourcei(voice, AL_SOURCE_RELATIVE, AL_TRUE);
+		alSource3f(voice, AL_POSITION, 0.0f, 0.0f, 0.0f);
+		alSourcef(voice, AL_ROLLOFF_FACTOR, 0.0f);
+	}
+
+	ALint done = 0, state = 0;
+
+	alGetSourcei(voice, AL_BUFFERS_PROCESSED, &done);
+	while (done-- > 0) {
+		ALuint old = 0;
+		alSourceUnqueueBuffers(voice, 1, &old);
+	}
+
+	std::istringstream list(names);
+	std::string name;
+
+	while (list >> name) {
+		std::map<std::string, ALuint>::iterator it = spoken.find(name);
+
+		if (it == spoken.end()) {
+			SDL_AudioSpec spec;
+			Uint8 *data = NULL;
+			Uint32 size = 0;
+			ALuint buffer = 0;
+			const std::string path = std::string(GfDataDir()) + "data/sound/copilote/" + name + ".wav";
+
+			if (SDL_LoadWAV(path.c_str(), &spec, &data, &size)) {
+				if (spec.format == AUDIO_S16LSB && spec.channels == 1) {
+					alGenBuffers(1, &buffer);
+					alBufferData(buffer, AL_FORMAT_MONO16, data, size, spec.freq);
+				}
+				SDL_FreeWAV(data);
+			}
+			if (!buffer) {
+				GfLogError("No voice: %s\n", path.c_str());
+			}
+			it = spoken.insert(std::make_pair(name, buffer)).first;
+		}
+		if (it->second) {
+			alSourceQueueBuffers(voice, 1, &it->second);
+		}
+	}
+	alSourcef(voice, AL_GAIN, MIN(1.0f, 0.85f * volume));
+	alGetSourcei(voice, AL_SOURCE_STATE, &state);
+	if (state != AL_PLAYING) {
+		alSourcePlay(voice);
+	}
+	alGetError();
+}
+
+bool OpenalSoundInterface::speaking() const
+{
+	ALint state = 0;
+
+	if (voice) {
+		alGetSourcei(voice, AL_SOURCE_STATE, &state);
+	}
+	return state == AL_PLAYING;
+}
+
 void OpenalSoundInterface::mute(bool bOn)
 {
 	SoundInterface::mute(bOn);
+
+	if (bOn && voice) {
+		alSourceStop(voice);
+	}
 
 	if (synth) {
 		synth->mute(bOn);
