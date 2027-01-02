@@ -350,7 +350,7 @@
 		<attnum name="overall length" unit="m" val="4.45"/>
 		<attnum name="overall width" unit="m" val="2.050"/>
 		<attnum name="mass" unit="kg" val="1450"/>
-		<attnum name="GC height" unit="m" val="0.46"/>
+		<attnum name="GC height" unit="m" val="0.37"/>
 		<!-- weight bias -->
 		<attnum name="front-rear weight repartition" val="0.425"/>
 		<attnum name="front right-left weight repartition" val="0.5"/>
@@ -519,7 +519,7 @@
 
 	<section name="Brake System">
 		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.54"/>
-		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="14000"/>
+		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="14800"/>
 		<attnum name="emergency brake pressure" unit="kPa" val="5000"/>
 	</section>
 

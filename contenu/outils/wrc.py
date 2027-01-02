@@ -65,7 +65,9 @@ for k in ('enable abs', 'enable tcl', 'enable esp'): c.text, n = re.subn(r'(<att
 # Inertie. Mesure : WRC de 2006, 2700 kg.m2 en lacet, centre de gravite a 0,40 m de haut et 1,10 m de l'essieu avant (M. Croft-White, these, Cranfield 2006, tableau C.1).
 # Estime : ramene a cette voiture, plus courte, en proportion de masse x distances aux deux essieux : 2250. Tangage : 0,92 fois le lacet.
 c.add('Car', '<attnum name="yaw rotational inertia" unit="kg.m2" val="2250"/>'); c.add('Car', '<attnum name="pitch rotational inertia" unit="kg.m2" val="2070"/>')
-c.set('Steer', 'steer lock', 30); c.set('Steer', 'steering wheel rotation', 540)
+# Direction de la Ford Fiesta RS WRC 2011 : 12:1, un tour et demi de butee a butee (fiche technique, crash.net), donc 22,5 degres aux roues. DS3 WRC : rapport non publie.
+# Choix de Sebastien : 540 degres au volant
+c.set('Steer', 'steer lock', 22.5); c.set('Steer', 'steering wheel rotation', 540)
 c.set('Brake System', 'max pressure', 13500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 13000)      # bloque l'arriere sur route en 0,16 s a 60 km/h (9000 ne suffit pas) ; estimation, reglee au banc
 c.set('Front Axle', 'xpos', 1.083); c.set('Rear Axle', 'xpos', -1.378)
 c.set('Front Anti-Roll Bar', 'spring', 30); c.set('Rear Anti-Roll Bar', 'spring', 8)

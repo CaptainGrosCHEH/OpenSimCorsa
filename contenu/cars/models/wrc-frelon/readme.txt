@@ -34,7 +34,8 @@ Version terre : variante "wrc-frelon-terre" (contenu/variantes/), categorie WRC-
   Amortisseurs refaits le 2027-01-02 avec le pneu qui s'ecrase : regles au banc sur les bosses, et pour encaisser une chute de 0,6 m (calcul).
   Sur la terre, la version asphalte garde des pneus de route : il n'y a pas de pneu terre pour ses jantes de 18 pouces.
 
-Aides, freins, inertie (les deux versions) :
+Aides, direction, freins, inertie (les deux versions) :
+  Direction 12:1, 540 degres de butee a butee, donc 22,5 aux roues : Ford Fiesta RS WRC 2011 (crash.net). Celle de la DS3 WRC n'est pas publiee.
   Ni ABS, ni antipatinage, ni ESP : interdits (FIA, annexe J, article 262, paragraphe 20, Rally1 2024).
   Inertie en lacet 2250 kg.m2 : 2700 publies par Croft-White pour une WRC plus lourde et plus longue, ramenes a cette voiture : estimation.
   Frein a main 13000 kPa : bloque l'arriere en 0,1 a 0,25 s, sur route et sur terre. Pressions de frein reglees au banc : estimation.
