@@ -161,6 +161,14 @@ static void closeFile()
     file = NULL;
 }
 
+// Part of the load that the front wheels carry, in %. 0 in the air
+static float frontLoad(const tCarElt *car)
+{
+    const float front = car->_wheelFz(FRNT_RGT) + car->_wheelFz(FRNT_LFT), all = front + car->_wheelFz(REAR_RGT) + car->_wheelFz(REAR_LFT);
+
+    return all > 1.0f ? 100.0f * front / all : 0.0f;
+}
+
 static void openFile(const tCarElt *car)
 {
     const std::string dir = std::string(GfLocalDir()) + Folder;
@@ -204,7 +212,7 @@ static void openFile(const tCarElt *car)
     for (int k = 0; k < 4; k++)
         fprintf(file, ",%s_susp_mm,%s_charge_kg,%s_gliss,%s_angle_deg,%s_adherence,%s_pneu_c,%s_frein_c,%s_usure,%s_frein_nm,%s_sol",
                 Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k]);
-    fprintf(file, ",echappement_c,petarades,force_petarade,flamme,turbo_bar,batterie_pct,electrique_kw,energie_tour_mj,recupere_tour_mj,ffb_poids,ffb_sol,ffb_suspension,ffb_grain\n");
+    fprintf(file, ",echappement_c,petarades,force_petarade,flamme,turbo_bar,batterie_pct,electrique_kw,energie_tour_mj,recupere_tour_mj,ffb_poids,ffb_sol,ffb_suspension,ffb_grain,poids_avant_pct\n");
 }
 
 static void writeLine(const tSituation *s, const tCarElt *car)
@@ -225,9 +233,9 @@ static void writeLine(const tSituation *s, const tCarElt *car)
         fprintf(file, ",%.1f,%.0f,%.1f,%.2f,%.2f,%.1f,%.0f,%.2f,%.0f,%s", d.travel, d.load, d.slip, d.angle,
                 d.grip, d.tyre, d.brake, d.wear, car->priv.wheel[Order[k]].brakeTq, d.ground);
     }
-    fprintf(file, ",%.0f,%d,%.2f,%d,%.3f,%.1f,%.1f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame,
+    fprintf(file, ",%.0f,%d,%.2f,%d,%.3f,%.1f,%.1f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.1f\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame,
             car->priv.boost, car->priv.charge * 100.0f, car->priv.electricPower, car->priv.energyLap, car->priv.energyBack,
-            car->priv.steerPart[0], car->priv.steerPart[1], car->priv.steerPart[2], car->priv.steerPart[3]);
+            car->priv.steerPart[0], car->priv.steerPart[1], car->priv.steerPart[2], car->priv.steerPart[3], frontLoad(car));
 }
 
 /* ---- State ---- */
@@ -398,7 +406,7 @@ static bool offTarmac(const tCarElt *car)
 
 static float moreLines(const tCarElt *car)
 {
-    return (offTarmac(car) ? 80.0f : 0.0f) + (car->priv.boostMax > 0.0f ? 20.0f : 0.0f) + (car->priv.hybrid ? 20.0f : 0.0f);
+    return 20.0f + (offTarmac(car) ? 80.0f : 0.0f) + (car->priv.boostMax > 0.0f ? 20.0f : 0.0f) + (car->priv.hybrid ? 20.0f : 0.0f);
 }
 
 static void drawPanel(const tSituation *s, const tCarElt *car, float W)
@@ -545,6 +553,8 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
         text(x + 390, ly, 19, volume > 5.0f && level < 0.0f ? White : Red, GFUI_ALIGN_HR, "volume %.0f %%", volume);
 
     // Wheels
+    static float calm[4];
+
     y = ly - 27;
     for (int k = 0; k < 4; k++)
     {
@@ -560,7 +570,6 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
         box(right - 64, wy + 2, 6, 15 * clamp(d.range > 0.0f ? d.travel / d.range : 0.0f, 0.0f, 1.0f), Blue);
         wy -= 20;
         // Over a third of a second: the bumps hide the weight that goes from one wheel to another. The file has every value.
-        static float calm[4];
         static double before = -1e9;
         static float share = 1.0f;
 
@@ -591,6 +600,12 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
 
     for (int i = 0; i < 9; i++, y -= 20)
         text(x, y, 19, Grey, GFUI_ALIGN_HL, "%s", Rows[i]);
+
+    const float all = calm[0] + calm[1] + calm[2] + calm[3];
+
+    text(x, y, 19, Grey, GFUI_ALIGN_HL, "Poids avant");
+    text(x + 390, y, 19, White, GFUI_ALIGN_HR, "%.0f %%", all > 1.0f ? 100.0f * (calm[0] + calm[1]) / all : 0.0f);
+    y -= 20;
 
     // Only the cars that have them
     if (car->priv.boostMax > 0.0f)
