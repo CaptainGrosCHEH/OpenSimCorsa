@@ -29,6 +29,7 @@ struct FfbInput
     float loadLeft;    // N
     float slip;        // front tyre slip, 1 being the slip of maximum grip
     float lockSlip;    // worst front braking slip: 0 rolling, 1 locked
+    float lockNear;    // the same, 1 being the slip of maximum braking; 0 if an ABS takes care of it
     float steer;       // [-1, 1]
     float beyond;      // rad, how far the wheel is turned beyond the lock of the car
     float engineSpeed; // rad/s
@@ -98,6 +99,7 @@ private:
     float prevSteer;
     float rate1, rate2; // filtered steering speed
     float prevBeyond, beyondRate;
+    float nearPhase, nearNow;
     float lockPhase, enginePhase, scrubPhase, absPhase;
     double travelled;   // m
     float impactLeft;

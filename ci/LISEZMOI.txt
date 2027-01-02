@@ -130,11 +130,18 @@ Un message confirme a l'ecran. Un bouton du volant peut aussi etre choisi dans l
 launcher, page Pilotage, "Autres boutons".
 La Frelon WRC n'a ni ABS ni antipatinage, comme les vraies (interdits par la FIA) :
 ses roues se bloquent et patinent. Les touches A et T y mettent une aide ;
-les deux sont coupees au depart (launcher, page Pilotage).
+les deux sont coupees au depart (launcher, page Pilotage). "ABS d'aide" relache
+chaque roue juste avant qu'elle se bloque : tu peux tourner en freinant a fond, mais
+tu t'arretes un peu plus loin sur la terre. Le frein a main bloque toujours l'arriere.
 Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 1re, point mort (N), marche arriere (R). Palette de droite dans l'autre sens.
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.
 En boite automatique, les palettes prennent la main quelques secondes.
+Frein et frein a main : launcher, page Pilotage. La courbe montre ou est ton pied et
+ce que la voiture recoit. "Progressivite" : plus doux au debut. "Force maximale" :
+au-dessus de 100 %, il faut appuyer plus fort. "Refaire l'etalonnage" : appuie a fond
+une fois, puis relache. Sans ABS, le volant gronde juste avant que les roues avant se
+bloquent : c'est le moment de ne plus appuyer.
 Frein a main sur un levier a axe : le freinage suit le levier, avec 5 % de jeu au
 debut. Ton reglage actuel est repris ; refais-le dans le launcher si la barre
 "F. main" de la telemetrie ne va pas de 0 a 100 %. Bouton ou touche : tout ou rien.
@@ -199,6 +206,10 @@ est celle d'avant. Si le jeu rame, coupe dans cet ordre :
 5. "Image finale" : hautes lumieres moins brulees, leger halo des lumieres.
 "Finesse des ombres" n'agissait pas quand on la reglait dans le launcher : c'est
 corrige. 2048 ou 4096 donnent des ombres plus nettes, mais plus lourdes.
+"Ombres de" : "Voitures seulement" ou "Tout". Avec "Tout", les arbres, les haies, les
+poteaux et les talus font de l'ombre sur la route, jusqu'a 400 m. Plus lourd : si le
+jeu saccade, reviens a "Voitures seulement". Dans les deux cas, l'interieur et le
+dessous des arbres sont sombres. Ciel couvert : plus d'ombres nettes.
 Un effet refuse par la carte graphique est coupe tout seul, et note dans
 journal.txt.
 
@@ -220,8 +231,9 @@ Launcher, page Pilotage : images, voix, avance, et "Partout" pour l'avoir sur ci
 SENSATION DE VITESSE
 La tete du pilote bouge un peu au freinage, en virage et sur les bosses (vues
 interieure et tableau de bord). Le bruit de la terre, des cailloux sous la voiture
-et du vent monte avec la vitesse. Deux reglages dans le launcher, page Affichage et
-son, 0 pour les couper. Au meme endroit, "Angle de vue d'apres ton ecran" calcule
+et du vent reste derriere le moteur. Trois reglages dans le launcher, page Affichage
+et son : "Roulement sur la terre", "Cailloux sous la caisse", "Vent". 0 pour couper.
+Au meme endroit, "Angle de vue d'apres ton ecran" calcule
 l'angle avec la taille de ton ecran et ta distance. Aucun flou de mouvement.
 
 COCKPIT

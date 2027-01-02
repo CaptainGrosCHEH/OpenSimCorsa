@@ -66,6 +66,7 @@ namespace osggraph {
 #define MIN_MAIN_LIGHT_BRIGHTNESS 0.25f
 
 static const char* ShadowValues[] = { GR_ATT_SHADOW_NONE, GR_ATT_SHADOW_SM, GR_ATT_SHADOW_SSM, GR_ATT_SHADOW_PSSM, GR_ATT_SHADOW_LSPM, GR_ATT_SHADOW_VDSM};
+static const float ShadowRange = 400.0f; // m. Further, the plants are still darker inside, see OsgCanopy
 static const int NbShadowValues = sizeof(ShadowValues) / sizeof(ShadowValues[0]);
 static const char* TexSizeValues[] = { GR_ATT_SHADOW_512, GR_ATT_SHADOW_1024, GR_ATT_SHADOW_2048, GR_ATT_SHADOW_4096, GR_ATT_SHADOW_8192 };
 static const int NbTexSizeValues = sizeof(TexSizeValues) / sizeof(TexSizeValues[0]);
@@ -412,7 +413,7 @@ void SDRender::Init(const tTrack *track)
     osg::ref_ptr<osg::Group> scene = new osg::Group;
     osg::ref_ptr<osg::Group> cargroup = new osg::Group;
     scene->addChild(scenery->getScene());
-    SDEffects::lightScenery(scene.get());
+    SDEffects::lightScenery(scene.get(), QualityIndex >= 2, ShadowRange);
     cargroup->addChild(m_CarRoot.get());
 
     switch (QualityIndex)
@@ -571,7 +572,7 @@ void SDRender::ShadowedScene()
         unsigned int shadowTexUnit = 3;
 
         lspsm->setMinLightMargin(0.5f);
-        lspsm->setMaxFarPlane(2048.0f);
+        lspsm->setMaxFarPlane(ShadowRange);
         lspsm->setTextureSize(osg::Vec2s(ShadowTexSize, ShadowTexSize));
         lspsm->setShadowTextureCoordIndex(shadowTexUnit);
         lspsm->setShadowTextureUnit(shadowTexUnit);
@@ -934,7 +935,8 @@ void SDRender::UpdateRain()
     const float level = track->local.rainLevel;
 
     TrackCover::update(track->local.wetness);
-    SDEffects::update(track->local.wetness, track->local.rainLevel, SkyColor);
+    const int clouds = track->local.clouds;
+    SDEffects::update(track->local.wetness, track->local.rainLevel, clouds == TR_CLOUDS_FULL ? 1.0f : clouds == TR_CLOUDS_BROKEN ? 0.5f : 0.0f, SkyColor);
     if (track->local.wetness > 0.02f)
         SDEffects::updateDrying(track->local.drying, track->local.dryingW, track->local.dryingH,
             track->local.dryingX, track->local.dryingY, track->local.dryingCell, GfTimeClock());

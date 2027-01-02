@@ -22,7 +22,9 @@
 
 float CarSoundData::roofVolume = 0.0f;
 float CarSoundData::waterVolume = 1.0f;
-float CarSoundData::speedVolume = 1.0f;
+float CarSoundData::earthVolume = 1.0f;
+float CarSoundData::stonesVolume = 1.0f;
+float CarSoundData::windVolume = 1.0f;
 
 static const float SkidLevel = 0.30f;
 static const float ScrubLevel = 0.10f;
@@ -292,7 +294,9 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
         // Mud is quieter, and holds the stones
         synth.stones += 0.25f * (kind == TR_KIND_GRAVEL ? 1.0f : MIN(1.0f, 0.15f + car->priv.wheel[i].loose / 0.03f)) * (1.0f - 0.7f * MIN(1.0f, 2.0f * car->priv.wheel[i].wet));
     }
-    synth.around = speedVolume;
+    synth.earthLevel = earthVolume;
+    synth.stonesLevel = stonesVolume;
+    synth.windLevel = windVolume;
     synth.limiter = car->_enginerpmRedLine > 0.0f
         && car->_enginerpm > 0.995f * car->_enginerpmRedLine && car->ctrl.accelCmd > 0.2f;
 
@@ -626,6 +630,10 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
         }
 
     }
+
+    // The recordings too: 0 cuts everything
+    for (QSoundChar *ground : { &grass, &dirt, &dirt_skid, &snow })
+        ground->a *= earthVolume;
 
     for (i = 0; i<4; i++) {
         tdble az = car->_yaw;

@@ -213,7 +213,7 @@ static float position(const Command &c)
     {
         float rest = value(HM_ATT_EBRAKE_REST, 0), full = value(HM_ATT_EBRAKE_FULL, 0);
         HmHandbrakeRange(from, to, &rest, &full);
-        return HmHandbrakePull(ax, rest, full);
+        return HmPedalCurve(HmHandbrakePull(ax, rest, full), 1, 1);
     }
     if (ref.type == GFCTRL_TYPE_JOY_ATOB)
         return p >= 0 ? 1.0f : 0.0f;
@@ -419,6 +419,73 @@ static void bar(float v, bool centred, float width)
     ImGui::Dummy(ImVec2(width, h));
 }
 
+// How the brake or the hand brake answers: the curve, where the foot is on it, and what the game gets.
+static void brakeCurve(const Command &c, const char *effortAtt, const char *sensAtt)
+{
+    const tCtrlRef ref = assigned(c.att);
+
+    if (ref.type != GFCTRL_TYPE_JOY_AXIS && ref.type != GFCTRL_TYPE_JOY_ATOB)
+        return;
+
+    float raw;
+    const float ax = ref.index >= 0 && ref.index < NbAxes ? joy->ax[ref.index] : 0.0f;
+    if (c.kind == Hand)
+    {
+        float rest = value(HM_ATT_EBRAKE_REST, 0), full = value(HM_ATT_EBRAKE_FULL, 0);
+        HmHandbrakeRange(value(c.min, 0), value(c.max, 1), &rest, &full);
+        raw = HmHandbrakePull(ax, rest, full);
+    }
+    else
+    {
+        const float from = value(c.min, 0), to = value(c.max, 1);
+        raw = from == to ? 0.0f : std::max(0.0f, (ax - from) / (to - from));
+    }
+
+    float effort = Cfg::num(HM_PREF_FILE, Sect, effortAtt, "%", 100), power = 1.0f / std::max(0.2f, value(sensAtt, 1));
+    const float got = HmPedalCurve(raw, effort / 100.0f, 1.0f / power);
+
+    ImGui::PushID(c.name);
+    ImGui::Dummy(ImVec2(0, 4 * ui));
+    ImGui::BeginGroup();
+
+    // The curve
+    const float s = 128 * ui;
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    ImDrawList *l = ImGui::GetWindowDrawList();
+    const auto at = [&](float x, float y) { return ImVec2(p.x + s * std::min(1.0f, x / 1.25f), p.y + s * (1 - y)); };
+
+    l->AddRectFilled(p, ImVec2(p.x + s, p.y + s), IM_COL32(44, 44, 48, 255));
+    l->AddLine(at(1, 0), at(1, 1), IM_COL32(90, 90, 96, 255)); // where it was when calibrated
+    for (int i = 0; i < 40; i++)
+    {
+        const float a = i / 32.0f, b = (i + 1) / 32.0f;
+        l->AddLine(at(a, HmPedalCurve(a, effort / 100.0f, 1.0f / power)), at(b, HmPedalCurve(b, effort / 100.0f, 1.0f / power)), IM_COL32(200, 200, 200, 255), 2 * ui);
+    }
+    l->AddCircleFilled(at(raw, got), 5 * ui, ImGui::GetColorU32(Red));
+    ImGui::Dummy(ImVec2(s, s));
+    ImGui::EndGroup();
+    ImGui::SameLine(0, 18 * ui);
+    ImGui::BeginGroup();
+    ImGui::Text("%s : tu appuies à %.0f %%, la voiture freine à %.0f %%", c.name, raw * 100, got * 100);
+    bar(got, false, 300 * ui);
+    ImGui::SetNextItemWidth(300 * ui);
+    if (ImGui::SliderFloat("Progressivité", &power, 1, 3, power < 1.05f ? "droite" : "%.1f", ImGuiSliderFlags_AlwaysClamp))
+        Cfg::setNum(HM_PREF_FILE, Sect, sensAtt, 0, 1.0f / power);
+    help("Plus haut : doux au début, fort à la fin. Droite : deux fois plus d'appui, deux fois plus de frein, comme une vraie voiture de course avec un capteur de force.");
+    ImGui::SetNextItemWidth(300 * ui);
+    if (ImGui::SliderFloat("Force maximale", &effort, 50, 200, "%.0f %%", ImGuiSliderFlags_AlwaysClamp))
+        Cfg::setNum(HM_PREF_FILE, Sect, effortAtt, "%", effort);
+    help("L'appui qu'il faut pour freiner à fond. 100 : comme pendant l'étalonnage. Plus haut : il faut appuyer plus fort, les roues se bloquent moins vite. Si la pédale est déjà au bout, elle ne donnera plus tout le frein.");
+    if (ImGui::Button("Refaire l'étalonnage") && step < 0)
+    {
+        guided = false;
+        taken.clear();
+        begin((int)(&c - Commands));
+    }
+    ImGui::EndGroup();
+    ImGui::PopID();
+}
+
 static void assistant()
 {
     const Command &c = Commands[step];
@@ -547,5 +614,12 @@ void wheelSection()
         ImGui::SameLine(col + 430 * ui);
         ImGui::TextColored(Grey, "%s", describe(ref).c_str());
         ImGui::PopID();
+
+        if (i == NbGuided - 1)
+        {
+            brakeCurve(Commands[2], HM_ATT_BRAKE_EFFORT, HM_ATT_BRAKE_SENS);
+            brakeCurve(Commands[4], HM_ATT_EBRAKE_EFFORT, HM_ATT_EBRAKE_SENS);
+            ImGui::Dummy(ImVec2(0, 6 * ui));
+        }
     }
 }

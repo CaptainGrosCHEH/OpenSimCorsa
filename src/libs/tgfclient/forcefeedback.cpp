@@ -367,8 +367,23 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     set.refTorque = 1.45f * set.refLoad * mu * 0.036f;
     state.configured = true;
 
-    GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m\n",
-              wheel.name, state.rate, set.gain, set.refTorque);
+    GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m, trail %.0f mm\n",
+              wheel.name, state.rate, set.gain, set.refTorque, set.trail * 1000.0f);
+
+    // All the settings, as the player has them: -1 stands for the one of the wheel
+    std::string all;
+    static const char *const Groups[] = {"globalEffect", "advanced"};
+
+    for (const char *group : Groups)
+        for (const auto &value : this->effectsConfig[group])
+            all += (all.empty() ? "" : ", ") + value.first + " " + std::to_string(value.second);
+    GfLogInfo("Force feedback settings: %s\n", all.c_str());
+}
+
+// That of the car, or the one that the player asked for
+static bool absWorks(const tCarElt *car)
+{
+    return car->priv.aids & RM_AID_ABS_NONE ? car->ctrl.brakeHelp != 0 : !car->ctrl.absOff;
 }
 
 void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float beyond)
@@ -395,7 +410,7 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     in.speed = std::fabs(car->_speed_x);
     in.alignTorque = car->_steerTqAlign;
     in.lateral = 0.0f;
-    in.lockSlip = 0.0f;
+    in.lockSlip = in.lockNear = 0.0f;
     in.slip = 0.0f;
 
     for (int i = FRNT_RGT; i <= FRNT_LFT; i++)
@@ -415,7 +430,14 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
         const float surface = car->_wheelSpinVel(i) * car->_wheelRadius(i);
 
         if (car->_brakeCmd > 0.0f && in.speed > 1.0f && car->_wheelFz(i) > 0.0f)
-            in.lockSlip = std::max(in.lockSlip, 1.0f - std::fabs(surface) / in.speed);
+        {
+            const float locking = 1.0f - std::fabs(surface) / in.speed;
+
+            in.lockSlip = std::max(in.lockSlip, locking);
+            // Along the wheel, the best braking comes sooner than the best cornering: see wheel.cpp of the physics
+            if (optimum > 0.0f && !absWorks(car))
+                in.lockNear = std::max(in.lockNear, 1.25f * locking / optimum);
+        }
     }
 
     in.loadRight = car->_wheelFz(FRNT_RGT);
@@ -471,7 +493,7 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
     const float lock = std::max(0.05f, (float)car->_steerLock), ratio = car->_steerWheelRot / 2.0f / lock;
     in.wheelAngle = in.steer * (ratio >= 7.0f && ratio <= 25.0f ? car->_steerWheelRot / 2.0f : std::min(14.0f * lock, 7.85f));
 
-    in.abs = car->ctrl.absOff || car->priv.aids & RM_AID_ABS_NONE || car->_brakeCmd <= 0.0f ? 0.0f
+    in.abs = !absWorks(car) || car->_brakeCmd <= 0.0f ? 0.0f
         : clampf((in.lockSlip - 0.06f) / 0.05f, 0.0f, 1.0f);
     // Some gearboxes go through neutral: compare with the last gear engaged
     in.shiftUp = in.shiftDown = 0.0f;

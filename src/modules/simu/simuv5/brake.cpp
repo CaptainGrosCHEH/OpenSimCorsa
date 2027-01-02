@@ -54,7 +54,15 @@ SimBrakeConfig(void *hdle, const char *section, tBrake *brake)
     brake->radius = diam/2.0f;
     brake->electric = 0.0f;
     brake->byHand = false;
+    brake->line = 0.0f;
     brake->felt = -1.0f;
+}
+
+// The ABS of the car, or the one that the player asked for in a car without any
+bool
+SimBrakeHasAbs(const tCar *car, const tBrake *brake)
+{
+    return (car->features & FEAT_ABSINSIMU && brake->EnableABS) || car->ctrl->brakeHelp;
 }
 
 void
@@ -73,11 +81,8 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
         brake->Tq *= MAX(0.45f, 1.0f - 1.3f * (temp - 0.65f));
 
     // Option ABS ...
-    if (car->features & FEAT_ABSINSIMU)
-    {
-        if (brake->EnableABS && !brake->byHand)
-            brake->Tq *= brake->ABS;
-    }
+    if (SimBrakeHasAbs(car, brake) && !brake->byHand)
+        brake->Tq *= brake->ABS;
     // ... Option ABS
 
     // Option TCL ...
@@ -235,8 +240,26 @@ SimBrakeSystemUpdate(tCar *car)
     {
         tBrake *brake = &(car->wheel[i].brake);
 
-        brake->byHand = hand > 0.0f && hand >= brake->pressure;
-        if (brake->byHand)
+        const bool harder = hand > 0.0f && hand >= brake->pressure;
+
+        // As soon as the lever is pulled, the help never releases the rear wheels: the player wants them locked
+        brake->byHand = harder || (car->ctrl->brakeHelp && hand > 0.02f * brkSyst->ebrake_pressure);
+        if (harder)
             brake->pressure = hand;
+    }
+
+    // The fluid needs some time to push the pistons and to stretch the hoses. Simulations of hydraulic circuits give 3 ms for
+    // the pressure to travel and up to 32 ms of delay (The University of Danang, Journal of Science and Technology,
+    // jst-ud.vn, article 10773); electric boosters reach 100 bar in 100 to 120 ms. A race car has no booster. ESTIMATE: 20 ms.
+    static const tdble Share = 1.0f - exp(-SimDeltaTime / 0.020f);
+
+    for (int i = 0; i < 4; i++)
+    {
+        tBrake *brake = &(car->wheel[i].brake);
+
+        brake->line += (brake->pressure - brake->line) * Share;
+        if (brake->line < 1000.0f && brake->pressure <= 0.0f)
+            brake->line = 0.0f;
+        brake->pressure = brake->line;
     }
 }

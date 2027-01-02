@@ -193,7 +193,7 @@ void pageControls()
         { "Boîte de vitesses", 0, PREF, HM_ATT_TRANS, 0, gears, 0, 0, 0 },
         { "Marche arrière automatique", "En boîte automatique seulement.", PREF, HM_ATT_AUTOREVERSE, 0, YesNo, 0, 0, 0 },
         { "ABS au départ", "En course : touche A, ou un bouton du volant.", PREF, HM_ATT_ABS, 0, YesNo, 0, 0, 0 },
-        { "Aide au freinage sans ABS", "Pour les voitures qui n'ont pas d'ABS, comme la Frelon WRC : relâche un peu les freins\nquand une roue se bloque. Non : comme en vrai. En course : touche A.", PREF, HM_ATT_BRAKE_HELP, 0, YesNo, 0, 0, 1 },
+        { "ABS d'aide (voitures sans ABS)", "ABS d'aide pour les voitures sans ABS, comme la Frelon WRC : chaque roue est relâchée juste\navant de se bloquer. Interdit en vrai sur une WRC. En course : touche A, ou le bouton ABS du volant.", PREF, HM_ATT_BRAKE_HELP, 0, YesNo, 0, 0, 1 },
         { "Antipatinage (TCS) au départ", "En course : touche T, ou un bouton du volant.", PREF, HM_ATT_ASR, 0, YesNo, 0, 0, 0 },
         { "Aide antipatinage sans TCS", "Pour les voitures qui n'ont pas d'antipatinage, comme la Frelon WRC.\nNon : comme en vrai. En course : touche T.", PREF, HM_ATT_TRACTION_HELP, 0, YesNo, 0, 0, 1 },
         { "Niveau du pilote", "La physique est la même à tous les niveaux.\nLe niveau change les dégâts subis et la sévérité des règles.",
@@ -377,8 +377,8 @@ void pageDisplay()
     static const Choice quality[] = { {GR_ATT_AGR_LITTLE, "Basse"}, {GR_ATT_AGR_MEDIUM, "Moyenne"},
         {GR_ATT_AGR_FULL, "Haute"}, {0, 0} };
     static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
-    static const Choice shadowOf[] = { {GR_ATT_AGR_NULL, "Voitures"}, {GR_ATT_AGR_LITTLE, "Voitures et piste"},
-        {GR_ATT_AGR_FULL, "Tout"}, {0, 0} };
+    static const Choice shadowOf[] = { {GR_ATT_AGR_LITTLE, "Voitures seulement"},
+        {GR_ATT_AGR_FULL, "Tout (arbres, talus...)"}, {0, 0} };
     static const Choice plants[] = { {"low", "Basse"}, {"medium", "Moyenne"}, {"high", "Haute"}, {0, 0} };
     static const Choice reflections[] = { {"256", "Simples"}, {"512", "Nets"}, {"1024", "Très nets"}, {0, 0} };
     static const Choice monitors[] = { {GR_VAL_MONITOR_NONE, "Automatique"}, {GR_VAL_MONITOR_16BY9, "16:9"},
@@ -408,7 +408,7 @@ void pageDisplay()
         { "Ombres", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SHADOW_TYPE, 0, shadows, 0, 0, 1 },
         { "Ombres douces", "Bords plus doux, et les voitures reçoivent l'ombre du décor.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SOFTSHADOWS, 0, YesNo, 0, 0, 0 },
-        { "Ombres sur", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
+        { "Ombres de", "Tout : arbres, haies, poteaux et talus aussi. Plus beau, mais plus lourd : si le jeu saccade, garde Voitures seulement.", GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_AGR_QUALITY, 0, shadowOf, 0, 0, 1 },
         { "Éclairage de la piste", "Grain du bitume, soleil rasant, route mouillée, faisceaux des phares la nuit.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCENERYLIGHT, 0, YesNo, 0, 0, 0 },
         { "Image finale", "Hautes lumières plus douces, halo du soleil, des phares et des flammes.",
@@ -460,8 +460,12 @@ void pageDisplay()
         { "Volume", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SOUND_VOLUME, "%", 0, 0, 100, 100, "%.0f %%" },
         { "Gouttes sur le toit", "Bruit de la pluie, entendu de l'habitacle. 0 : aucun.",
           SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ROOF_VOLUME, "%", 0, 0, 100, 0, "%.0f %%" },
-        { "Terre, graviers et vent", "Ce que l'on entend avec la vitesse : pneus sur la terre, cailloux sous la voiture, air. 100 : réglage prévu. 0 : aucun.",
-          SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SPEED_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
+        { "Roulement sur la terre", "Le bruit des pneus qui écrasent la terre. 0 : coupé.",
+          SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_EARTH_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
+        { "Cailloux sous la caisse", "Les pierres lancées par les roues, entendues à travers le plancher. 0 : coupé.",
+          SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_STONES_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
+        { "Vent", "L'air autour de la voiture. 0 : coupé.",
+          SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_WIND_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
         { "Eau sous les pneus", "Bruit de la route mouillée et des flaques. 100 : le plus proche du réel. 0 : aucun.",
           SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_TYREWATER_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
         { "Bruit des moteurs", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ENGINE_SYNTH, 0, synth, 0, 0, 0 },

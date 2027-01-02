@@ -59,7 +59,7 @@ static const int QuickShiftCut = 6;  // buffers: 60 ms
 static const float FadeTime = 0.12f; // s, when a voice changes
 
 SynthInput::SynthInput() :
-    rpm(0.0f), gas(0.0f), speed(0.0f), loose(0.0f), stones(0.0f), around(1.0f), pitch(1.0f), gain(0.0f), on(false),
+    rpm(0.0f), gas(0.0f), speed(0.0f), loose(0.0f), stones(0.0f), earthLevel(1.0f), stonesLevel(1.0f), windLevel(1.0f), pitch(1.0f), gain(0.0f), on(false),
     limiter(false), gearChanges(0), upShifts(0), place(Outside), facing(0.0f), muffled(false)
 {
     pos[0] = pos[1] = pos[2] = 0.0f;
@@ -85,7 +85,7 @@ struct Voice
     double body[4];   // low pass of the cabin, for the other cars
     double muffle;    // [0, 1]
     double windGain;
-    double hiss[4], earthGain, earthSlow, earth[6];
+    double hiss[4], earthGain, earthSlow, earth[6], floor[4];
     struct Stone { double y1, y2, a, b; float left; } stones[10];   // ringing under the floor
     int nextStone;
     double boost;     // extra level of an engine that coasts
@@ -102,6 +102,7 @@ struct Voice
         std::fill(wind, wind + 4, 0.0);
         std::fill(hiss, hiss + 4, 0.0);
         std::fill(earth, earth + 6, 0.0);
+        std::fill(floor, floor + 4, 0.0);
         earthGain = earthSlow = 0.0;
         nextStone = 0;
         for (Stone &s : stones)
@@ -654,19 +655,22 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
         // Wind around the car: low rumble and a hiss which comes with speed
         const double x = v.car == w.car ? std::min(1.5f, w.in.speed / 60.0f) : 0.0;
         const bool cabin = w.in.place == SynthInput::Cabin;
-        const double level = w.in.around * x * x * (cabin ? 0.16 : 0.34);
+        const double level = w.in.windLevel * x * x * (cabin ? 0.16 : 0.34);
         // Its high notes rise much faster than its rumble: the power of the noise of the wind grows with the fifth or
         // sixth power of the speed, that of tyres with the third or fourth (usual figures of road noise).
-        const double sharp = 8.0 * x * (cabin ? 0.45 : 0.9);
+        const double sharp = 2.8 * x * (cabin ? 0.45 : 0.9);
 
-        // Earth and gravel. The tread crushes it, a rough noise whose high notes come with speed; the stones that the
-        // wheels throw hit the floor and the arches, one by one, more often and harder as the car goes faster.
-        const double v45 = v.car == w.car ? std::min(1.4, w.in.speed / 45.0) : 0.0;
-        const double crush = w.in.around * w.in.loose * pow(v45, 1.8) * (0.7 + 0.5 * w.in.stones) * (cabin ? 1.75 : 2.1);
-        const double tone = 0.05 + 0.22 * v45;
-        const double often = w.in.loose * (0.25 + 0.75 * w.in.stones) * 130.0 * pow(v45, 1.5) / fo::RATE;
-        const double hit = w.in.around * (cabin ? 0.75 : 0.55) * pow(v45, 1.3);
-
+        // Earth and gravel, behind the engine. In recordings made inside cars on gravel roads, the rolling noise peaks between
+        // 500 and 900 Hz whatever the speed, with 20 to 35 little crunches per second, 4 to 9 dB above it, and 1.5 to 3 stones
+        // per second that ring in the arches (analysis of recordings by github.com/sidlakkoju/phone-racer, 31). Its high notes
+        // change by 1 dB only from 50 to 90 km/h (Chalmers, master thesis 183450). So it hardly gets sharper with speed.
+        const double v30 = v.car == w.car ? std::min(1.5, w.in.speed / 30.0) : 0.0;
+        const double crush = w.in.earthLevel * w.in.loose * v30 / (0.35 + 0.65 * v30) * (v30 < 1.0 ? v30 : 1.0 + 0.35 * (v30 - 1.0))
+            * (0.75 + 0.35 * w.in.stones) * (cabin ? 0.60 : 0.80);
+        // Stones: a few per second, dull through the floor, its mats and the sump guard. Levels are ESTIMATES.
+        const double often = w.in.loose * (0.15 + 0.85 * w.in.stones) * 6.0 * std::min(1.2, v30) / fo::RATE;
+        const double hit = w.in.stonesLevel * (cabin ? 0.32 : 0.35) * std::min(1.2, v30);
+        const double dull = cabin ? 0.11 : 0.28; // 900 Hz in the cabin
         for (int i = 0; i < Frames; i++)
         {
             v.windGain += (level - v.windGain) * 0.0005;
@@ -684,16 +688,16 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
             v.earthGain += (crush - v.earthGain) * 0.0008;
             if (v.earthGain > 1e-5)
             {
-                // Never even: it swells and fades some ten times per second
-                v.earthSlow += 0.0011 * (v.noise() - v.earthSlow);
+                // The crunches: it swells some thirty times per second
+                v.earthSlow += 0.0040 * (v.noise() - v.earthSlow);
 
-                const double swell = v.earthGain * std::max(0.3, 1.0 + 14.0 * v.earthSlow);
+                const double swell = v.earthGain * std::max(0.45, std::min(2.2, 1.0 + 11.0 * v.earthSlow));
 
                 for (int c = 0; c < 2; c++)
                 {
-                    v.earth[c] += tone * (v.noise() - v.earth[c]);
-                    v.earth[c + 2] += tone * (v.earth[c] - v.earth[c + 2]);
-                    v.earth[c + 4] += 0.022 * (v.earth[c + 2] - v.earth[c + 4]); // nothing below 150 Hz
+                    v.earth[c] += 0.085 * (v.noise() - v.earth[c]);          // nothing much above 800 Hz
+                    v.earth[c + 2] += 0.085 * (v.earth[c] - v.earth[c + 2]);
+                    v.earth[c + 4] += 0.045 * (v.earth[c + 2] - v.earth[c + 4]); // nor below 350 Hz
                     out[2 * i + c] += (float)(swell * (v.earth[c + 2] - v.earth[c + 4]));
                 }
             }
@@ -701,15 +705,18 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
             {
                 Voice::Stone &s = v.stones[v.nextStone = (v.nextStone + 1) % 10];
                 const double pick = 0.5 + 0.5 * v.noise(), hard = 0.5 + 0.5 * v.noise();
-                const double f = 420.0 * pow(9.0, pick);                     // 420 to 3800 Hz: metal sheets, small and large
-                const double keep = exp(-1.0 / (fo::RATE * (0.003 + 0.006 * (1.0 - pick))));
+                const double f = 110.0 * pow(9.0, pick * pick);              // 110 to 1000 Hz, mostly low
+                const double keep = exp(-1.0 / (fo::RATE * (0.006 + 0.012 * (1.0 - pick))));
 
                 s.a = 2.0 * keep * cos(2.0 * PI * f / fo::RATE);
                 s.b = -keep * keep;
                 s.y2 = 0.0;
-                s.y1 = hit * (0.15 + 0.85 * hard * hard * hard) * sin(2.0 * PI * f / fo::RATE);
+                s.y1 = hit * (0.10 + 0.90 * hard * hard * hard * hard) * sin(2.0 * PI * f / fo::RATE);
                 s.left = 0.25f + 0.5f * (0.5f + 0.5f * v.noise());
             }
+
+            double struck[2] = { 0.0, 0.0 };
+
             for (Voice::Stone &s : v.stones)
             {
                 if (s.y1 * s.y1 + s.y2 * s.y2 < 1e-10)
@@ -719,8 +726,14 @@ bool EngineSynth::Private::fill(Voice &v, const Wanted &w, bool silent, ALuint b
 
                 s.y2 = s.y1;
                 s.y1 = y;
-                out[2 * i] += (float)(y * 1.6 * s.left);
-                out[2 * i + 1] += (float)(y * 1.6 * (1.0f - s.left));
+                struck[0] += y * 1.6 * s.left;
+                struck[1] += y * 1.6 * (1.0f - s.left);
+            }
+            for (int c = 0; c < 2; c++)
+            {
+                v.floor[c] += dull * (struck[c] - v.floor[c]);
+                v.floor[c + 2] += dull * (v.floor[c] - v.floor[c + 2]);
+                out[2 * i + c] += (float)v.floor[c + 2];
             }
         }
     }

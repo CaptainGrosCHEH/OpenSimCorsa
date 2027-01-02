@@ -34,6 +34,7 @@
 #include <graphic.h>
 #include <tgf.h>
 
+#include "OsgCanopy.h"
 #include "OsgEffects.h"
 #include "../Sky/OsgDome.h"
 #include "OsgMemory.h"
@@ -66,6 +67,7 @@ int SDEffects::reflectionSize = 256;
 int SDEffects::shadowSize = 1024;
 osg::ref_ptr<osg::Uniform> SDEffects::water;
 osg::ref_ptr<osg::Uniform> SDEffects::rainy;
+osg::ref_ptr<osg::Uniform> SDEffects::covered;
 osg::ref_ptr<osg::Uniform> SDEffects::veil;
 osg::ref_ptr<osg::Uniform> SDEffects::sky;
 
@@ -510,7 +512,7 @@ private:
 
 bool SDEffects::shadows = false;
 
-void SDEffects::lightScenery(osg::Node *scenery)
+void SDEffects::lightScenery(osg::Node *scenery, bool allShadows, float range)
 {
     if (!sceneryLight)
         return;
@@ -524,12 +526,22 @@ void SDEffects::lightScenery(osg::Node *scenery)
 
     scenery->accept(describe);
 
+    const bool plants = Canopy::measure(scenery);
+
+    light->addBindAttribLocation("abrite", Canopy::Attribute);
+
     osg::StateSet *state = scenery->getOrCreateStateSet();
 
     water = new osg::Uniform("eau", 0.0f);
     rainy = new osg::Uniform("pluie", 0.0f);
     sky = new osg::Uniform("zenith", osg::Vec3(0.31f, 0.43f, 0.69f));
     water->setDataVariance(osg::Object::DYNAMIC);
+    covered = new osg::Uniform("couvert", 0.0f);
+    covered->setDataVariance(osg::Object::DYNAMIC);
+    state->addUniform(covered.get());
+    state->addUniform(new osg::Uniform("plantes", plants ? 1.0f : 0.0f));
+    state->addUniform(new osg::Uniform("decorOmbres", shadows && allShadows ? 1.0f : 0.0f));
+    state->addUniform(new osg::Uniform("porteeOmbres", range));
     veil = new osg::Uniform("voile", 0.0f);
     veil->setDataVariance(osg::Object::DYNAMIC);
     state->addUniform(veil.get());
@@ -637,7 +649,7 @@ void SDEffects::updateDrying(const float *left, int w, int h, float x, float y, 
     image->dirty();
 }
 
-void SDEffects::update(float wetness, float rain, const osg::Vec3 &zenith)
+void SDEffects::update(float wetness, float rain, float cover, const osg::Vec3 &zenith)
 {
     lastWanted = finalImage && (wetness > 0.02f || rain > 0.02f);
 
@@ -646,6 +658,7 @@ void SDEffects::update(float wetness, float rain, const osg::Vec3 &zenith)
     water->set(std::max(0.0f, std::min(1.0f, wetness)));
     veil->set(SDSkyDome::veilDepth(rain));
     rainy->set(std::max(0.0f, std::min(1.0f, rain)));
+    covered->set(std::max(0.0f, std::min(1.0f, std::max(rain, cover))));
     // Clouds are grey, and water shows them: no blue on a wet road
     const float clouds = std::max(0.0f, std::min(1.0f, rain)), grey = (zenith.x() + zenith.y() + zenith.z()) / 3.0f;
     sky->set(zenith * (1.0f - 0.85f * clouds) + osg::Vec3(grey, grey, grey * 1.03f) * (1.15f * 0.85f * clouds));

@@ -20,6 +20,10 @@ uniform float route;          // 1: some tarmac
 uniform float feuillage;      // 1: trees, fences: no side is darker
 uniform float eau;            // wetness of the ground
 uniform float pluie;          // 0: clear sky, 1: covered
+uniform float couvert;         // clouds: 0: clear sky, 1: covered, with or without rain
+uniform float decorOmbres;     // 1: trees and all the scenery are in the shadow map
+uniform float porteeOmbres;    // m, how far the map goes
+varying vec4 toit;             // open side of the plants, and part of the sky that they hide
 uniform vec3 zenith;          // colour of the sky
 uniform float voile;          // how much the rain hides it, see SDSkyDome
 
@@ -115,14 +119,34 @@ void main()
     vec3 plein = clamp(gl_FrontLightModelProduct.sceneColor.rgb
         + gl_FrontLightProduct[1].ambient.rgb + gl_FrontLightProduct[1].diffuse.rgb, 0.0, 1.0);
     float incline = max(dot(up, l), 0.25);
-    float face = mix(clamp(dot(n, l) / incline, 0.0, 1.35), 1.0, max(feuillage, 0.6 * pluie));
-    float vu = mix(ombre(pos, 0.00004), 1.0, 0.6 * pluie);
+    float face = mix(clamp(dot(n, l) / incline, 0.0, 1.35), 1.0, max(feuillage, 0.6 * couvert));
+    // Under plants: from the map if they are in it, else, and far away, from what stands around
+    float cache = toit.w, flou = 1.0 - 0.55 * cache;
+    float vu = mix(ombre(pos, 0.00004), 1.0, smoothstep(0.70, 0.95, -pos.z / porteeOmbres));
+    vu *= mix(flou, 1.0, decorOmbres * (1.0 - smoothstep(0.70, 0.95, -pos.z / porteeOmbres)));
+    // Clouds: no more sharp shadows, the light comes from the whole sky
+    vu = mix(vu, 1.0 - 0.65 * cache, smoothstep(0.1, 0.9, couvert));
     // Strong sun: the shade is deeper than it was. No sun to speak of: the sky lights as before.
     vec3 ecart = plein - abri;
-    float fort = (1.0 - pluie) * smoothstep(0.05, 0.30, max(ecart.r, max(ecart.g, ecart.b)));
+    float fort = (1.0 - couvert) * smoothstep(0.05, 0.30, max(ecart.r, max(ecart.g, ecart.b)));
     float bas = mix(0.84, 0.62, fort), dessus = mix(1.0, 0.86, fort);
     vec3 ciel = abri * mix(mix(bas, dessus, 0.5 + 0.5 * dot(n, up)), dessus, feuillage);
     vec3 soleil = max(plein - abri * dessus, 0.0);
+
+    ciel *= 1.0 - 0.30 * cache;
+    if (feuillage > 0.5)
+    {
+        // A tree is round: its open side catches the light, the inside and the underside do not. A leaf lets
+        // some light through: seen against the sun, it shines, yellower.
+        vec3 dehors = normalize(toit.xyz);
+        float direct = 1.0 - 0.8 * couvert;
+
+        ciel *= 1.06 + 0.18 * dot(dehors, up);
+        face = mix(1.0, 0.70 + 0.55 * dot(dehors, l), 0.9 * direct);
+        float travers = pow(clamp(dot(-v, l), 0.0, 1.0), 4.0) * direct;
+        soleil *= max(face, 0.15) + 0.9 * travers * vec3(1.05, 1.15, 0.45);
+        face = 1.0;
+    }
     vec3 color = base.rgb * creux * (ciel + soleil * face * vu);
 
     // A wet road is a mirror: it sends the light of the headlights away, not back
