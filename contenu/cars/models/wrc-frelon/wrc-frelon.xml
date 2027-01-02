@@ -754,6 +754,7 @@
 	</section>
 
 	<section name="Front Right Wheel">
+		<attnum name="loose mu factor" val="0.82"/>
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="18"/>
 		<attnum name="tire width" unit="mm" val="200"/>
@@ -782,6 +783,7 @@
 	</section>
 
 	<section name="Front Left Wheel">
+		<attnum name="loose mu factor" val="0.82"/>
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="18"/>
 		<attnum name="tire width" unit="mm" val="200"/>
@@ -810,6 +812,7 @@
 	</section>
 
 	<section name="Rear Right Wheel">
+		<attnum name="loose mu factor" val="0.82"/>
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="18"/>
 		<attnum name="tire width" unit="mm" val="200"/>
@@ -838,6 +841,7 @@
 	</section>
 
 	<section name="Rear Left Wheel">
+		<attnum name="loose mu factor" val="0.82"/>
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="18"/>
 		<attnum name="tire width" unit="mm" val="200"/>

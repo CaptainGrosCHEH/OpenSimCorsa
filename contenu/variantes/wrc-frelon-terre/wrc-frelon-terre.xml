@@ -1,0 +1,960 @@
+<?xml version="1.0"?>
+<!--
+       wrc-frelon-terre.xml
+
+       Speed-Dreams V2.1 setup file
+       Converted:  2013-03-04 11:54
+       >>> UnitConverter  V1.00 <<<
+       Copyright 2013 W.-D. Beelitz
+
+-->
+<!--
+    file                 : wrc-frelon-terre.xml
+    created              : Sun Jan 13 09:42:04 CET 2002
+    Copyright            : Eric Espie, Jean-Christophe Durieu, 2002
+                           Olaf Sassnick, Bernhard Wymann, 2005
+                           Bernhard Wymann, 2006
+                           Andrew Sumner, 2007
+                           Eckhard M. Jaeger (Bart) 2009
+                           Chad Phillips 2021
+    web                  : http://torcs-ng.sourceforge.net/
+-->
+<!--    This program is free software; you can redistribute it and/or modify  -->
+<!--    it under the terms of the GNU General Public License as published by  -->
+<!--    the Free Software Foundation; either version 2 of the License, or     -->
+<!--    (at your option) any later version.                                   -->
+<!DOCTYPE params SYSTEM "../../../../src/libs/tgf/params.dtd">
+<params name="Frelon WRC Terre" type="template">
+	<section name="Features">
+		<!-- Mandatory Features -->
+		<attstr name="shifting aero coordinate" in="yes" val="yes"/>
+		<attstr name="tire temperature and degradation" in="yes" val="yes"/>
+		<!-- Optional Features -->
+		<attstr name="enable abs" in="yes,no" val="yes"/>
+		<attstr name="enable tcl" in="yes,no" val="yes"/>
+		<attstr name="enable esp" in="yes,no" val="yes"/>
+	</section>
+
+	<section name="Bonnet">
+		<!-- Position of the driver -->
+		<attnum name="xpos" val="0.95" unit="m"/>
+		<attnum name="ypos" val="0" unit="m"/>
+		<attnum name="zpos" val="0.98" unit="m"/>
+	</section>
+
+	<section name="Dashboard">
+		<attnum name="xpos" unit="m" val="-0.30"/>
+		<attnum name="ypos" unit="m" val="0.36"/>
+		<attnum name="zpos" unit="m" val="0.985"/>
+		<attnum name="pitch" val="-5"/>
+		<attnum name="fov" val="55"/>
+	</section>
+
+	<section name="Driver">
+		<attnum name="xpos" val="-0.42" unit="m"/>
+		<attnum name="ypos" val="0.36" unit="m"/>
+		<attnum name="zpos" val="0.955" unit="m"/>
+	</section>
+
+	<section name="Sound">
+		<attstr name="engine sample" val="frelon.wav"/>
+		<attstr name="engine model" val="2.0 TSI EA888"/>
+		<attnum name="rpm scale" val="1.0"/>
+	</section>
+
+	<section name="Graphic Objects">
+		<attstr name="rear brake caliper 3d" val="etrier-ar.acc"/>
+		<attstr name="rear brake disc 3d" val="disque-ar.acc"/>
+		<attstr name="front brake caliper 3d" val="etrier-av.acc"/>
+		<attstr name="front brake disc 3d" val="disque-av.acc"/>
+		<attstr name="3d wheel" val="roue-te"/>
+		<attstr name="env" val="wrc-frelon-terre.acc"/>
+		<attstr name="shadow texture" val="shadow.png"/>
+		<attstr name="tachometer texture" val="wrc-frelon-terre-rpm.png"/>
+		<attnum name="tachometer min value" val="0" unit="rpm"/>
+		<attnum name="tachometer max value" val="10000" unit="rpm"/>
+		<attstr name="speedometer texture" val="wrc-frelon-terre-speed.png"/>
+		<attnum name="speedometer min value" val="0" unit="km/h"/>
+		<attnum name="speedometer max value" val="350" unit="km/h"/>
+
+		<section name="Ranges">
+			<section name="1">
+				<attnum name="threshold" val="30"/>
+				<attstr name="car" val="wrc-frelon-terre.acc"/>
+				<attstr name="wheels" val="yes"/>
+			</section>
+			<section name="2">
+				<attnum name="threshold" val="0"/>
+				<attstr name="car" val="wrc-frelon-terre-loin.acc"/>
+				<attstr name="wheels" val="yes"/>
+			</section>
+		</section>
+
+		<section name="Wipers">
+			<section name="1">
+				<attstr name="model" val="balai-g.acc"/>
+				<attnum name="xpos" val="0.97648"/>
+				<attnum name="ypos" val="0.50238"/>
+				<attnum name="zpos" val="0.83908"/>
+				<attnum name="xaxis" val="0.48069"/>
+				<attnum name="yaxis" val="0.1081"/>
+				<attnum name="zaxis" val="0.8702"/>
+				<attnum name="angle" val="-82"/>
+			</section>
+			<section name="2">
+				<attstr name="model" val="balai-d.acc"/>
+				<attnum name="xpos" val="1.0444"/>
+				<attnum name="ypos" val="-0.095998"/>
+				<attnum name="zpos" val="0.84363"/>
+				<attnum name="xaxis" val="0.50142"/>
+				<attnum name="yaxis" val="-0.045364"/>
+				<attnum name="zaxis" val="0.86401"/>
+				<attnum name="angle" val="-84"/>
+			</section>
+		</section>
+
+		<section name="Steer Wheel">
+			<attstr name="model" val="steerlr.acc"/>
+			<attstr name="hi res model" val="steerhr.acc"/>
+			<attnum name="xpos" val="0.08"/>
+			<attnum name="ypos" val="0.36"/>
+			<attnum name="zpos" val="0.685"/>
+			<attnum name="angle" val="17.0"/>
+		</section>
+
+
+		<section name="Driver">
+			<section name="1">
+				<attnum name="steer" val="0.0"/>
+				<attstr name="driver" val="driver.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="2">
+				<attnum name="steer" val="0.03"/>
+				<attstr name="driver" val="driverL0.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="3">
+				<attnum name="steer" val="0.07"/>
+				<attstr name="driver" val="driverL1.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="4">
+				<attnum name="steer" val="0.13"/>
+				<attstr name="driver" val="driverL2.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="5">
+				<attnum name="steer" val="0.21"/>
+				<attstr name="driver" val="driverL3.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="6">
+				<attnum name="steer" val="0.3"/>
+				<attstr name="driver" val="driverL4.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="7">
+				<attnum name="steer" val="0.45"/>
+				<attstr name="driver" val="driverL5.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="8">
+				<attnum name="steer" val="0.7"/>
+				<attstr name="driver" val="driverL6.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="9">
+				<attnum name="steer" val="-0.03"/>
+				<attstr name="driver" val="driverR0.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="10">
+				<attnum name="steer" val="-0.07"/>
+				<attstr name="driver" val="driverR1.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="11">
+				<attnum name="steer" val="-0.13"/>
+				<attstr name="driver" val="driverR2.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="12">
+				<attnum name="steer" val="-0.21"/>
+				<attstr name="driver" val="driverR3.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="13">
+				<attnum name="steer" val="-0.3"/>
+				<attstr name="driver" val="driverR4.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="14">
+				<attnum name="steer" val="-0.45"/>
+				<attstr name="driver" val="driverR5.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+			<section name="15">
+				<attnum name="steer" val="-0.7"/>
+				<attstr name="driver" val="driverR6.acc"/>
+				<attnum name="xpos" val="-0.05"/>
+				<attnum name="ypos" val="0.36"/>
+				<attnum name="zpos" val="0.235"/>
+			</section>
+		</section>
+
+		<section name="Light">
+			<section name="1">
+				<attstr name="type" val="head1"/>
+				<attnum name="size" val="0.2"/>
+				<attnum name="width" val="0.082"/>
+				<attnum name="height" val="0.082"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.504"/>
+				<attnum name="ypos" val="-0.7009"/>
+				<attnum name="zpos" val="0.643"/>
+				<attnum name="yaw" val="-13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="2">
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.108"/>
+				<attnum name="height" val="0.108"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.504"/>
+				<attnum name="ypos" val="-0.7009"/>
+				<attnum name="zpos" val="0.643"/>
+				<attnum name="yaw" val="-13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="3">
+				<attstr name="type" val="indicator right"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.112"/>
+				<attnum name="height" val="0.112"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.504"/>
+				<attnum name="ypos" val="-0.7009"/>
+				<attnum name="zpos" val="0.643"/>
+				<attnum name="yaw" val="-13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="4">
+				<attstr name="type" val="head2"/>
+				<attnum name="size" val="0.16"/>
+				<attnum name="width" val="0.072"/>
+				<attnum name="height" val="0.072"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.6368"/>
+				<attnum name="ypos" val="-0.5859"/>
+				<attnum name="zpos" val="0.623"/>
+				<attnum name="yaw" val="-13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="5">
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.098"/>
+				<attnum name="height" val="0.098"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.6368"/>
+				<attnum name="ypos" val="-0.5859"/>
+				<attnum name="zpos" val="0.623"/>
+				<attnum name="yaw" val="-13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="6">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-1.906"/>
+				<attnum name="ypos" val="-0.5736"/>
+				<attnum name="zpos" val="0.6806"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1001"/>
+				<attnum name="height" val="0.03"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="-16.475"/>
+				<attnum name="pitch" val="8.8305"/>
+			</section>
+			<section name="7">
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-1.906"/>
+				<attnum name="ypos" val="-0.5736"/>
+				<attnum name="zpos" val="0.6807"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1001"/>
+				<attnum name="height" val="0.078"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="-16.475"/>
+				<attnum name="pitch" val="9.9493"/>
+			</section>
+			<section name="8">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-1.8454"/>
+				<attnum name="ypos" val="-0.6701"/>
+				<attnum name="zpos" val="0.6804"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1273"/>
+				<attnum name="height" val="0.03"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="-41.098"/>
+				<attnum name="pitch" val="6.4427"/>
+			</section>
+			<section name="9">
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-1.8454"/>
+				<attnum name="ypos" val="-0.6701"/>
+				<attnum name="zpos" val="0.6809"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1273"/>
+				<attnum name="height" val="0.078"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="-41.098"/>
+				<attnum name="pitch" val="12.692"/>
+			</section>
+			<section name="10">
+				<attstr name="type" val="indicator right"/>
+				<attnum name="xpos" val="-1.7533"/>
+				<attnum name="ypos" val="-0.7751"/>
+				<attnum name="zpos" val="0.6859"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.0736"/>
+				<attnum name="height" val="0.05"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="-41.002"/>
+				<attnum name="pitch" val="13.574"/>
+			</section>
+			<section name="11">
+				<attstr name="type" val="reverse"/>
+				<attnum name="xpos" val="-1.9232"/>
+				<attnum name="ypos" val="-0.4936"/>
+				<attnum name="zpos" val="0.6805"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.0367"/>
+				<attnum name="height" val="0.045"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="-15.445"/>
+				<attnum name="pitch" val="7.0917"/>
+			</section>
+			<section name="12">
+				<attstr name="type" val="head1"/>
+				<attnum name="size" val="0.2"/>
+				<attnum name="width" val="0.082"/>
+				<attnum name="height" val="0.082"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.504"/>
+				<attnum name="ypos" val="0.7009"/>
+				<attnum name="zpos" val="0.643"/>
+				<attnum name="yaw" val="13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="13">
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.108"/>
+				<attnum name="height" val="0.108"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.504"/>
+				<attnum name="ypos" val="0.7009"/>
+				<attnum name="zpos" val="0.643"/>
+				<attnum name="yaw" val="13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="14">
+				<attstr name="type" val="indicator left"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.112"/>
+				<attnum name="height" val="0.112"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.504"/>
+				<attnum name="ypos" val="0.7009"/>
+				<attnum name="zpos" val="0.643"/>
+				<attnum name="yaw" val="13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="15">
+				<attstr name="type" val="head2"/>
+				<attnum name="size" val="0.16"/>
+				<attnum name="width" val="0.072"/>
+				<attnum name="height" val="0.072"/>
+				<attstr name="texture" val="feu-rond.png"/>
+				<attnum name="xpos" val="1.6368"/>
+				<attnum name="ypos" val="0.5859"/>
+				<attnum name="zpos" val="0.623"/>
+				<attnum name="yaw" val="13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="16">
+				<attstr name="type" val="drl"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.098"/>
+				<attnum name="height" val="0.098"/>
+				<attstr name="texture" val="feu-anneau.png"/>
+				<attnum name="xpos" val="1.6368"/>
+				<attnum name="ypos" val="0.5859"/>
+				<attnum name="zpos" val="0.623"/>
+				<attnum name="yaw" val="13.2"/>
+				<attnum name="pitch" val="15.1"/>
+			</section>
+			<section name="17">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-1.906"/>
+				<attnum name="ypos" val="0.5736"/>
+				<attnum name="zpos" val="0.6806"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1001"/>
+				<attnum name="height" val="0.03"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="16.475"/>
+				<attnum name="pitch" val="8.8305"/>
+			</section>
+			<section name="18">
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-1.906"/>
+				<attnum name="ypos" val="0.5736"/>
+				<attnum name="zpos" val="0.6807"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1001"/>
+				<attnum name="height" val="0.078"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="16.475"/>
+				<attnum name="pitch" val="9.9493"/>
+			</section>
+			<section name="19">
+				<attstr name="type" val="rear"/>
+				<attnum name="xpos" val="-1.8454"/>
+				<attnum name="ypos" val="0.6701"/>
+				<attnum name="zpos" val="0.6804"/>
+				<attnum name="size" val="0.05"/>
+				<attnum name="width" val="0.1273"/>
+				<attnum name="height" val="0.03"/>
+				<attstr name="texture" val="feu-ligne.png"/>
+				<attnum name="yaw" val="41.098"/>
+				<attnum name="pitch" val="6.4427"/>
+			</section>
+			<section name="20">
+				<attstr name="type" val="brake"/>
+				<attnum name="xpos" val="-1.8454"/>
+				<attnum name="ypos" val="0.6701"/>
+				<attnum name="zpos" val="0.6809"/>
+				<attnum name="size" val="0.11"/>
+				<attnum name="width" val="0.1273"/>
+				<attnum name="height" val="0.078"/>
+				<attstr name="texture" val="feu-diodes.png"/>
+				<attnum name="yaw" val="41.098"/>
+				<attnum name="pitch" val="12.692"/>
+			</section>
+			<section name="21">
+				<attstr name="type" val="indicator left"/>
+				<attnum name="xpos" val="-1.7533"/>
+				<attnum name="ypos" val="0.7751"/>
+				<attnum name="zpos" val="0.6859"/>
+				<attnum name="size" val="0.1"/>
+				<attnum name="width" val="0.0736"/>
+				<attnum name="height" val="0.05"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="41.002"/>
+				<attnum name="pitch" val="13.574"/>
+			</section>
+			<section name="22">
+				<attstr name="type" val="reverse"/>
+				<attnum name="xpos" val="-1.9232"/>
+				<attnum name="ypos" val="0.4936"/>
+				<attnum name="zpos" val="0.6805"/>
+				<attnum name="size" val="0.06"/>
+				<attnum name="width" val="0.0367"/>
+				<attnum name="height" val="0.045"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="15.445"/>
+				<attnum name="pitch" val="7.0917"/>
+			</section>
+			<section name="23">
+				<attstr name="type" val="brake2"/>
+				<attnum name="xpos" val="-1.632"/>
+				<attnum name="ypos" val="0"/>
+				<attnum name="zpos" val="1.125"/>
+				<attnum name="size" val="0.07"/>
+				<attnum name="width" val="0.25"/>
+				<attnum name="height" val="0.022"/>
+				<attstr name="texture" val="feu-diodes1.png"/>
+				<attnum name="yaw" val="0"/>
+				<attnum name="pitch" val="0"/>
+			</section>
+			<section name="24">
+				<attstr name="type" val="rain"/>
+				<attnum name="xpos" val="-2.0743"/>
+				<attnum name="ypos" val="0"/>
+				<attnum name="zpos" val="0.205"/>
+				<attnum name="size" val="0.12"/>
+				<attnum name="width" val="0.13"/>
+				<attnum name="height" val="0.036"/>
+				<attstr name="texture" val="feu-barre.png"/>
+				<attnum name="yaw" val="0"/>
+				<attnum name="pitch" val="0"/>
+				<attstr name="mode" val="steady"/>
+			</section>
+		</section>
+	</section>
+
+	<section name="Car">
+		<attstr name="category" val="WRC-Terre"/>
+		<attnum name="body length" unit="m" val="3.948"/>
+		<attnum name="body width" unit="m" val="1.82"/>
+		<attnum name="body height" unit="m" val="1.36"/>
+		<!-- collision bounding box -->
+		<attnum name="overall length" unit="m" val="3.948"/>
+		<attnum name="overall width" unit="m" val="1.82"/>
+		<attnum name="mass" unit="kg" val="1360"/>
+		<attnum name="GC height" unit="m" val="0.44"/>
+		<!-- weight bias -->
+		<attnum name="front-rear weight repartition" val="0.56"/>
+		<attnum name="front right-left weight repartition" val="0.5"/>
+		<attnum name="rear right-left weight repartition" val="0.5"/>
+		<!-- used for inertia, indicates the good mass centering (lower values) -->
+		<attnum name="mass repartition coefficient" val="0.85"/>
+		<attnum name="fuel tank" unit="l" val="75"/>
+		<attnum name="initial fuel" unit="l" min="1.0" max="75.0" val="25.0"/>
+	</section>
+
+	<section name="Exhaust">
+		<!-- for flames -->
+		<attnum name="power" val="1.5"/>
+		<section name="1">
+			<attnum name="xpos" val="-2.25"/>
+			<attnum name="ypos" val="-0.66"/>
+			<attnum name="zpos" val="0.30"/>
+		</section>
+		<section name="2">
+			<attnum name="xpos" val="-2.25"/>
+			<attnum name="ypos" val="0.66"/>
+			<attnum name="zpos" val="0.30"/>
+		</section>
+	</section>
+
+	<section name="Aerodynamics">
+		<attnum name="Cx" val="0.42"/>
+		<attnum name="front area" unit="m2" val="2.15"/>
+		<attnum name="front Clift" val="0.06999999999999999"/>
+		<attnum name="rear Clift" val="0.13"/>
+	</section>
+
+	<section name="Front Wing">
+		<attnum name="xpos" val="1.083"/>
+		<attnum name="area" unit="m2" val="0"/>
+	</section>
+
+	<section name="Rear Wing">
+		<attnum name="xpos" val="-1.378"/>
+		<attnum name="area" unit="m2" val="0"/>
+	</section>
+
+	<section name="Engine">
+		<attnum name="anti-lag" val="0.67"/>
+		<attnum name="turbo restrictor" val="33"/>
+		<attnum name="turbo pressure" val="2.5"/>
+		<attnum name="capacity" unit="l" val="1.6"/>
+		<attnum name="cylinders" val="4"/>
+		<attstr name="shape" in="v,l,h,w" val="l"/>
+		<attstr name="position" in="front,front-mid,mid,rear-mid,rear," val="front"/>
+		<attnum name="inertia" unit="kg.m2" val="0.06"/>
+		<attnum name="revs maxi" unit="rpm" val="8500"/>
+		<attnum name="revs limiter" unit="rpm" val="7800"/>
+		<attnum name="tickover" unit="rpm" val="1500"/>
+		<attnum name="fuel cons factor" val="1.25"/>
+		<attnum name="brake linear coefficient" val="0.04"/>
+		<attnum name="brake coefficient" val="0.05"/>
+		<attstr name="turbo" in="true,false" val="true"/>
+		<attnum name="turbo rpm" unit="rpm" val="3250"/>
+		<attnum name="turbo lag" val="0.5"/>
+		<attnum name="enable tcl" min="0" max="1" val="0"/>
+		<section name="data points">
+			<section name="1">
+				<attnum name="rpm" unit="rpm" val="0"/>
+				<attnum name="Tq" unit="N.m" val="60.0"/>
+			</section>
+			<section name="2">
+				<attnum name="rpm" unit="rpm" val="1000"/>
+				<attnum name="Tq" unit="N.m" val="130.0"/>
+			</section>
+			<section name="3">
+				<attnum name="rpm" unit="rpm" val="2000"/>
+				<attnum name="Tq" unit="N.m" val="235.0"/>
+			</section>
+			<section name="4">
+				<attnum name="rpm" unit="rpm" val="2500"/>
+				<attnum name="Tq" unit="N.m" val="295.0"/>
+			</section>
+			<section name="5">
+				<attnum name="rpm" unit="rpm" val="3250"/>
+				<attnum name="Tq" unit="N.m" val="350.0"/>
+			</section>
+			<section name="6">
+				<attnum name="rpm" unit="rpm" val="4500"/>
+				<attnum name="Tq" unit="N.m" val="356.0"/>
+			</section>
+			<section name="7">
+				<attnum name="rpm" unit="rpm" val="6000"/>
+				<attnum name="Tq" unit="N.m" val="356.0"/>
+			</section>
+			<section name="8">
+				<attnum name="rpm" unit="rpm" val="6500"/>
+				<attnum name="Tq" unit="N.m" val="328.0"/>
+			</section>
+			<section name="9">
+				<attnum name="rpm" unit="rpm" val="7000"/>
+				<attnum name="Tq" unit="N.m" val="300.0"/>
+			</section>
+			<section name="10">
+				<attnum name="rpm" unit="rpm" val="7500"/>
+				<attnum name="Tq" unit="N.m" val="272.0"/>
+			</section>
+			<section name="11">
+				<attnum name="rpm" unit="rpm" val="8000"/>
+				<attnum name="Tq" unit="N.m" val="235.0"/>
+			</section>
+			<section name="12">
+				<attnum name="rpm" unit="rpm" val="8500"/>
+				<attnum name="Tq" unit="N.m" val="190.0"/>
+			</section>
+		</section>
+	</section>
+
+	<section name="Clutch">
+		<!-- pressure plate -->
+		<attnum name="inertia" unit="kg.m2" val="0.1150"/>
+	</section>
+
+	<section name="Gearbox">
+		<attnum name="shift time" val="0.08" unit="s"/>
+		<section name="gears">
+			<section name="r">
+				<attnum name="ratio" val="-3.3"/>
+				<attnum name="inertia" val="0.0037"/>
+				<attnum name="efficiency" val="0.95"/>
+			</section>
+			<section name="1">
+				<attnum name="ratio" min="2.6" max="4.2" val="3.46"/>
+				<attnum name="inertia" val="0.003"/>
+				<attnum name="efficiency" val="0.97"/>
+			</section>
+			<section name="2">
+				<attnum name="ratio" min="1.9" max="3.2" val="2.58"/>
+				<attnum name="inertia" val="0.0037"/>
+				<attnum name="efficiency" val="0.97"/>
+			</section>
+			<section name="3">
+				<attnum name="ratio" min="1.5" max="2.5" val="2.01"/>
+				<attnum name="inertia" val="0.0048"/>
+				<attnum name="efficiency" val="0.97"/>
+			</section>
+			<section name="4">
+				<attnum name="ratio" min="1.2" max="2.0" val="1.62"/>
+				<attnum name="inertia" val="0.0064"/>
+				<attnum name="efficiency" val="0.97"/>
+			</section>
+			<section name="5">
+				<attnum name="ratio" min="1.0" max="1.7" val="1.33"/>
+				<attnum name="inertia" val="0.0107"/>
+				<attnum name="efficiency" val="0.97"/>
+			</section>
+			<section name="6">
+				<attnum name="ratio" min="0.8" max="1.4" val="1.1"/>
+				<attnum name="inertia" val="0.0150"/>
+				<attnum name="efficiency" val="0.97"/>
+			</section>
+		</section>
+	</section>
+
+	<section name="Drivetrain">
+		<attstr name="handbrake clutch" in="yes,no" val="yes"/>
+		<!-- allowed values RWD, FWD, 4WD -->
+		<attstr name="type" val="4WD"/>
+		<!-- drive shaft inertia -->
+		<attnum name="inertia" unit="kg.m2" val="0.0091"/>
+	</section>
+
+	<section name="Steer">
+		<attnum name="steer lock" unit="deg" min="1" max="45" val="30"/>
+		<attnum name="steering wheel rotation" unit="deg" min="5.092958" max="1200" val="540"/>
+		<attnum name="max steer speed" unit="deg/s" val="120"/>
+	</section>
+
+	<section name="Brake System">
+		<attnum name="front-rear brake repartition" min="0.4" max="0.7" val="0.62"/>
+		<attnum name="max pressure" unit="kPa" min="100" max="50000" val="9000"/>
+		<attnum name="emergency brake pressure" unit="kPa" val="7000"/>
+	</section>
+
+	<section name="Front Axle">
+		<attnum name="xpos" val="1.083"/>
+		<attnum name="inertia" unit="kg.m2" val="0.0056"/>
+	</section>
+
+	<section name="Rear Axle">
+		<attnum name="xpos" val="-1.378"/>
+		<attnum name="inertia" unit="kg.m2" val="0.0080"/>
+	</section>
+
+	<section name="Front Differential">
+		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="1.5 WAY LSD"/>
+		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
+		<attnum name="max slip bias" min="0.05" max="0.9" val="0.55"/>
+		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.15"/>
+		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
+		<attnum name="ratio" val="1.0"/>
+		<attnum name="efficiency" val="0.98"/>
+	</section>
+
+	<section name="Central Differential">
+		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="SPOOL"/>
+		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
+		<attnum name="max slip bias" min="0.05" max="0.9" val="0.5"/>
+		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.5"/>
+		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
+		<attnum name="ratio" min="3.0" max="5.5" val="4.3"/>
+		<attnum name="efficiency" val="0.98"/>
+	</section>
+
+	<section name="Rear Differential">
+		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="1.5 WAY LSD"/>
+		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
+		<attnum name="max slip bias" min="0.05" max="0.9" val="0.65"/>
+		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.6"/>
+		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
+		<attnum name="ratio" val="1.0"/>
+		<attnum name="efficiency" val="0.98"/>
+	</section>
+
+	<section name="Front Right Wheel">
+		<attnum name="loose mu factor" val="0.96"/>
+		<attnum name="ypos" unit="m" val="-0.809"/>
+		<attnum name="rim diameter" unit="in" val="15"/>
+		<attnum name="tire width" unit="mm" val="185"/>
+		<attnum name="tire height-width ratio" val="0.727"/>
+		<attnum name="inertia" unit="kg.m2" val="1.15"/>
+		<attnum name="mass" unit="kg" val="20"/>
+		<attnum name="ride height" unit="mm" min="120" max="220" val="180"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="-0.05"/>
+		<attnum name="camber" unit="deg" min="-4.5" max="0.5" val="-1.5"/>
+		<attnum name="pressure" unit="PSI" min="22" max="55" val="29.0"/>
+		<attnum name="stiffness" val="22.0"/>
+		<attnum name="dynamic friction" unit="%" val="35"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="operating load" unit="N" val="3800"/>
+		<attnum name="mu" val="1.2"/>
+		<!-- tire degradation -->
+		<attnum name="initial temperature" unit="C" val="60.0"/>
+		<attnum name="optimal temperature" unit="C" val="75"/>
+		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="tire cooling factor" val="0.000075"/>
+		<attnum name="lateral mu heat factor" val="0.5"/>
+		<attnum name="longitudinal mu heat factor" val="0.5"/>
+		<attnum name="tire speed cooling factor" val="1.0"/>
+		<attnum name="tread water drain speed" val="2.0"/>
+		<attnum name="wear" val="0.9"/>
+	</section>
+
+	<section name="Front Left Wheel">
+		<attnum name="loose mu factor" val="0.96"/>
+		<attnum name="ypos" unit="m" val="0.809"/>
+		<attnum name="rim diameter" unit="in" val="15"/>
+		<attnum name="tire width" unit="mm" val="185"/>
+		<attnum name="tire height-width ratio" val="0.727"/>
+		<attnum name="inertia" unit="kg.m2" val="1.15"/>
+		<attnum name="mass" unit="kg" val="20"/>
+		<attnum name="ride height" unit="mm" min="120" max="220" val="180"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="0.05"/>
+		<attnum name="camber" unit="deg" min="-4.5" max="0.5" val="-1.5"/>
+		<attnum name="pressure" unit="PSI" min="22" max="55" val="29.0"/>
+		<attnum name="stiffness" val="22.0"/>
+		<attnum name="dynamic friction" unit="%" val="35"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="operating load" unit="N" val="3800"/>
+		<attnum name="mu" val="1.2"/>
+		<!-- tire degradation -->
+		<attnum name="initial temperature" unit="C" val="60.0"/>
+		<attnum name="optimal temperature" unit="C" val="75"/>
+		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="tire cooling factor" val="0.000075"/>
+		<attnum name="lateral mu heat factor" val="0.5"/>
+		<attnum name="longitudinal mu heat factor" val="0.5"/>
+		<attnum name="tire speed cooling factor" val="1.0"/>
+		<attnum name="tread water drain speed" val="2.0"/>
+		<attnum name="wear" val="0.9"/>
+	</section>
+
+	<section name="Rear Right Wheel">
+		<attnum name="loose mu factor" val="1.04"/>
+		<attnum name="ypos" unit="m" val="-0.809"/>
+		<attnum name="rim diameter" unit="in" val="15"/>
+		<attnum name="tire width" unit="mm" val="185"/>
+		<attnum name="tire height-width ratio" val="0.727"/>
+		<attnum name="inertia" unit="kg.m2" val="1.15"/>
+		<attnum name="mass" unit="kg" val="20"/>
+		<attnum name="ride height" unit="mm" min="120" max="220" val="180"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="0.25"/>
+		<attnum name="camber" unit="deg" min="-4.5" max="0.5" val="-1.0"/>
+		<attnum name="pressure" unit="PSI" min="22" max="55" val="29.0"/>
+		<attnum name="stiffness" val="22.0"/>
+		<attnum name="dynamic friction" unit="%" val="35"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="operating load" unit="N" val="3000"/>
+		<attnum name="mu" val="1.38"/>
+		<!-- tire degradation -->
+		<attnum name="initial temperature" unit="C" val="60.0"/>
+		<attnum name="optimal temperature" unit="C" val="75"/>
+		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="tire cooling factor" val="0.000075"/>
+		<attnum name="lateral mu heat factor" val="0.5"/>
+		<attnum name="longitudinal mu heat factor" val="0.5"/>
+		<attnum name="tire speed cooling factor" val="1.0"/>
+		<attnum name="tread water drain speed" val="2.0"/>
+		<attnum name="wear" val="0.9"/>
+	</section>
+
+	<section name="Rear Left Wheel">
+		<attnum name="loose mu factor" val="1.04"/>
+		<attnum name="ypos" unit="m" val="0.809"/>
+		<attnum name="rim diameter" unit="in" val="15"/>
+		<attnum name="tire width" unit="mm" val="185"/>
+		<attnum name="tire height-width ratio" val="0.727"/>
+		<attnum name="inertia" unit="kg.m2" val="1.15"/>
+		<attnum name="mass" unit="kg" val="20"/>
+		<attnum name="ride height" unit="mm" min="120" max="220" val="180"/>
+		<attnum name="toe" unit="deg" min="-1" max="1" val="-0.25"/>
+		<attnum name="camber" unit="deg" min="-4.5" max="0.5" val="-1.0"/>
+		<attnum name="pressure" unit="PSI" min="22" max="55" val="29.0"/>
+		<attnum name="stiffness" val="22.0"/>
+		<attnum name="dynamic friction" unit="%" val="35"/>
+		<attnum name="elasticity factor" val="0.86"/>
+		<attnum name="operating load" unit="N" val="3000"/>
+		<attnum name="mu" val="1.38"/>
+		<!-- tire degradation -->
+		<attnum name="initial temperature" unit="C" val="60.0"/>
+		<attnum name="optimal temperature" unit="C" val="75"/>
+		<attnum name="hysteresis" val="1.00"/>
+		<attnum name="tire cooling factor" val="0.000075"/>
+		<attnum name="lateral mu heat factor" val="0.5"/>
+		<attnum name="longitudinal mu heat factor" val="0.5"/>
+		<attnum name="tire speed cooling factor" val="1.0"/>
+		<attnum name="tread water drain speed" val="2.0"/>
+		<attnum name="wear" val="0.9"/>
+	</section>
+
+	<section name="Front Anti-Roll Bar">
+		<attnum name="spring" unit="kN/m" min="0" max="80" val="12"/>
+		<attnum name="suspension course" unit="m" val="0.0"/>
+		<attnum name="bellcrank" val="1.0"/>
+	</section>
+
+	<section name="Rear Anti-Roll Bar">
+		<attnum name="spring" unit="kN/m" min="0" max="80" val="6"/>
+		<attnum name="suspension course" unit="m" val="0.0"/>
+		<attnum name="bellcrank" val="1.0"/>
+	</section>
+
+	<section name="Front Right Suspension">
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="30"/>
+		<attnum name="suspension course" unit="m" val="0.27"/>
+		<attnum name="bellcrank" val="1"/>
+		<attnum name="packers" unit="mm" val="0"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.9"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.2"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.1"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.2"/>
+		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
+		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
+	</section>
+	<section name="Front Left Suspension">
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="30"/>
+		<attnum name="suspension course" unit="m" val="0.27"/>
+		<attnum name="bellcrank" val="1"/>
+		<attnum name="packers" unit="mm" val="0"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.9"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="5.2"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="2.1"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="3.2"/>
+		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
+		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
+	</section>
+	<section name="Rear Right Suspension">
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="26"/>
+		<attnum name="suspension course" unit="m" val="0.27"/>
+		<attnum name="bellcrank" val="1"/>
+		<attnum name="packers" unit="mm" val="0"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.5"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="4.6"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="1.8"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="2.8"/>
+		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
+		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
+	</section>
+	<section name="Rear Left Suspension">
+		<attnum name="spring" unit="kN/m" min="15" max="80" val="26"/>
+		<attnum name="suspension course" unit="m" val="0.27"/>
+		<attnum name="bellcrank" val="1"/>
+		<attnum name="packers" unit="mm" val="0"/>
+		<attnum name="slow bump" unit="kN/m/s" min="0.5" max="20" val="2.5"/>
+		<attnum name="slow rebound" unit="kN/m/s" min="0.5" max="20" val="4.6"/>
+		<attnum name="fast bump" unit="kN/m/s" min="0.5" max="20" val="1.8"/>
+		<attnum name="fast rebound" unit="kN/m/s" min="0.5" max="20" val="2.8"/>
+		<attnum name="bump limit velocity" unit="m/s" val="0.1"/>
+		<attnum name="rebound limit velocity" unit="m/s" val="0.1"/>
+	</section>
+	<section name="Front Right Brake">
+		<attnum name="disk diameter" unit="mm" val="300"/>
+		<attnum name="piston area" unit="cm2" val="49.13"/>
+		<attnum name="mu" val="0.3"/>
+		<attnum name="inertia" unit="kg.m2" val="0.074"/>
+		<attnum name="enable abs" min="0" max="1" val="0"/>
+	</section>
+	<section name="Front Left Brake">
+		<attnum name="disk diameter" unit="mm" val="300"/>
+		<attnum name="piston area" unit="cm2" val="49.13"/>
+		<attnum name="mu" val="0.3"/>
+		<attnum name="inertia" unit="kg.m2" val="0.074"/>
+		<attnum name="enable abs" min="0" max="1" val="0"/>
+	</section>
+	<section name="Rear Right Brake">
+		<attnum name="disk diameter" unit="mm" val="300"/>
+		<attnum name="piston area" unit="cm2" val="32.67"/>
+		<attnum name="mu" val="0.3"/>
+		<attnum name="inertia" unit="kg.m2" val="0.057"/>
+		<attnum name="enable abs" min="0" max="1" val="0"/>
+	</section>
+	<section name="Rear Left Brake">
+		<attnum name="disk diameter" unit="mm" val="300"/>
+		<attnum name="piston area" unit="cm2" val="32.67"/>
+		<attnum name="mu" val="0.3"/>
+		<attnum name="inertia" unit="kg.m2" val="0.057"/>
+		<attnum name="enable abs" min="0" max="1" val="0"/>
+	</section>
+</params>

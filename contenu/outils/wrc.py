@@ -68,6 +68,8 @@ for w in WHEELS:
     av = w.startswith('Front'); cote = -1 if 'Right' in w else 1; s = w + ' Wheel'
     for k, v in (('ypos', cote * 0.809), ('rim diameter', 18), ('tire width', 200), ('tire height-width ratio', 0.48), ('ride height', 110), ('toe', -cote * (-0.05 if av else 0.25)),
                  ('camber', -3.0 if av else -2.0), ('mu', MU[0] if av else MU[1]), ('inertia', 1.05), ('mass', 18.5), ('operating load', 3800 if av else 3000), ('optimal temperature', 75), ('wear', 1.4)): c.set(s, k, v)
+    # Jantes de 18 pouces : pas de pneu terre possible. 0,82 : pneu de route contre pneu terre, table du moteur (0,62 / 0,76 et 0,46 / 0,56)
+    c.add(s, '<attnum name="loose mu factor" val="0.82"/>')
     s = w + ' Suspension'
     for k, v in (('spring', 62 if av else 50), ('suspension course', 0.19), ('slow bump', 3.4 if av else 2.9), ('slow rebound', 6.4 if av else 5.4), ('fast bump', 1.9), ('fast rebound', 3.6)): c.set(s, k, v)
     c.set(w + ' Brake', 'disk diameter', 355 if av else 300); c.set(w + ' Brake', 'enable abs', 0)
@@ -98,6 +100,29 @@ import os
 os.makedirs('contenu/cars/models/' + ID, exist_ok=True)
 write(c, 'contenu/cars/models/%s/%s.xml' % (ID, ID))
 
+# ---- version terre : une variante (contenu/variantes/) qui reprend le modele de la version asphalte ; ne change que ce qui suit
+# PUBLIE : jantes 7x15, disques de 300 mm, amortisseurs a quatre reglages (dossier de presse 2010) ; roue complete 650 mm au plus (FIA 255A).
+# ESTIME : tout le reste. Debattement : 210 a 220 mm sur d'anciennes WRC, davantage ensuite ; ressorts : 26 N/mm sur une S2000 d'usine (forum specialstage.com, peu sur).
+IDT = ID + '-terre'; PONT_TERRE = 4.3
+c.text = c.text.replace(ID, IDT).replace('name="%s"' % NOM, 'name="%s Terre"' % NOM)
+c.set('Car', 'category', CAT + '-Terre')      # a part : sinon le jeu mele les deux versions parmi les adversaires
+c.set('Car', 'GC height', 0.44); c.set('Central Differential', 'ratio', PONT_TERRE)
+c.set('Brake System', 'max pressure', 9000); c.set('Brake System', 'front-rear brake repartition', 0.62); c.set('Brake System', 'emergency brake pressure', 7000)
+c.set('Front Differential', 'coast max slip bias', 0.15); c.set('Rear Differential', 'coast max slip bias', 0.60)
+c.set('Front Anti-Roll Bar', 'spring', 12); c.set('Rear Anti-Roll Bar', 'spring', 6)
+for w in WHEELS:
+    av = w.startswith('Front'); cote = -1 if 'Right' in w else 1; s = w + ' Wheel'
+    for k, v in (('rim diameter', 15), ('tire width', 185), ('tire height-width ratio', 0.727), ('camber', -1.5 if av else -1.0), ('mass', 20), ('inertia', 1.15), ('wear', 0.9)): c.set(s, k, v)
+    # Le moteur monte deja des pneus terre a toutes les voitures sur la terre (surface.cpp) : 1 en moyenne ; un peu plus a l'arriere pour la stabilite au frein, estimation
+    c.set(s, 'loose mu factor', 0.96 if av else 1.04)
+    c.range(s, 'ride height', 120, 220); c.set(s, 'ride height', 180); c.range(w + ' Suspension', 'spring', 15, 80)
+    s = w + ' Suspension'
+    for k, v in (('spring', 30 if av else 26), ('suspension course', 0.27), ('slow bump', 2.9 if av else 2.5), ('slow rebound', 5.2 if av else 4.6), ('fast bump', 2.1 if av else 1.8), ('fast rebound', 3.2 if av else 2.8)): c.set(s, k, v)
+    c.set(w + ' Brake', 'disk diameter', 300)
+c.text = c.text.replace('val="roue-fr"', 'val="roue-te"')
+os.makedirs('contenu/variantes/' + IDT, exist_ok=True); write(c, 'contenu/variantes/%s/%s.xml' % (IDT, IDT))
+open('contenu/variantes/%s/base.txt' % IDT, 'w', newline='\n').write(ID + '\n')
+
 # Categorie : limites larges du jeu, sans aucune aide electronique
 k = open('contenu/cars/categories/Supercars-RS.xml', encoding='utf-8').read().replace('Supercars-RS', CAT)
 for a in ('abs', 'tcl', 'esp'): k = re.sub(r'(name="enable %s" in="yes,no" val=")yes' % a, r'\1no', k)
@@ -105,4 +130,5 @@ for a in ('abs', 'tcl', 'esp'): k = re.sub(r'(name="enable %s" in="yes,no" val="
 for n, v in (('Front', '1.5 WAY LSD'), ('Central', 'SPOOL'), ('Rear', '1.5 WAY LSD')):
     k, q = re.subn(r'(<section name="%s Differential">.*?<attstr name="type" in=")[^"]*(" val=")[^"]*' % n, r'\1SPOOL,FREE,LIMITED SLIP,VISCOUS COUPLER,1.5 WAY LSD\g<2>%s' % v, k, count=1, flags=re.S); assert q == 1
 open('contenu/cars/categories/%s.xml' % CAT, 'w', encoding='utf-8', newline='\n').write(k)
-print(ID, 'ecrite')
+open('contenu/cars/categories/%s-Terre.xml' % CAT, 'w', encoding='utf-8', newline='\n').write(k.replace(CAT, CAT + '-Terre'))
+print(ID, 'et', IDT, 'ecrites')

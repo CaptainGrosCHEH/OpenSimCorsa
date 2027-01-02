@@ -1,9 +1,9 @@
 """Place de la caisse dans l'image (trois vues a plat : cotes, dessus, bouts), ombres, et peintures calculees d'apres la position de chaque point :
-aucun raccord visible. Les phares et feux sont aussi peints : on les voit sur la version allegee.  peinture.py <sortie>"""
+aucun raccord visible. Les phares et feux sont aussi peints : on les voit sur la version allegee.  peinture.py <sortie> [terre] [-o : garde les ombres deja calculees]"""
 from details import *
 from PIL import Image,ImageDraw,ImageFont
 import cv2
-N,E1,E2=2048,430.,390.; LC=1742; F1='/usr/share/fonts/opentype/inter/InterDisplay-ExtraBoldItalic.otf'; F2='/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'; ID='wrc-frelon'
+N,E1,E2=2048,430.,390.; LC=1742; F1='/usr/share/fonts/opentype/inter/InterDisplay-ExtraBoldItalic.otf'; F2='/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'; TERRE='terre' in sys.argv; ID='wrc-frelon-terre' if TERRE else 'wrc-frelon'
 def classe(n):
     """0 gauche, 1 droite, 2 dessus, 3 avant, 4 arriere, 5 dessous"""
     a=np.abs(n); c=np.where(a[...,2]>=np.maximum(a[...,0],n[...,1]),np.where(n[...,2]>0,1,0),np.where(n[...,1]>=a[...,0],2,np.where(n[...,0]>0,3,4))); return np.where(n[...,1]<-.80,5,c)
@@ -87,6 +87,11 @@ def peindre(Q,C,ao,cls,coul,nom,jo,num='21'):
     # joints, ombres, plis
     c,d,a=jo; L=c.lu(x,y)*(cls<2)*(y<.80)+d.lu(-z,-x)*((cls==2)|(cls==3))*(x>.79)+a.lu(z,y)*(cls==4); L=np.clip(L,0,1); cl=np.roll(np.roll(L,-2,0),-1,1); img=melange(img,(5,5,6),L*.92); img=img+((np.clip(cl-L,0,1)*26)[...,None])
     img=img*np.clip(.30+.74*ao,0,1.03)[...,None]
+    if TERRE:            # poussiere : bas de caisse, derriere les roues, et tout l'arriere, ou elle est aspiree
+        rng=np.random.default_rng(5); b=sum(cv2.resize(rng.random((n_,n_)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC)*a_ for n_,a_ in((40,.5),(160,.3),(700,.2))); g=lambda q:np.clip(q,0,1); s_=(z>-9)*1.
+        d=.85*g(1-(y-.02)/.42)**1.5; 
+        for xr in(AV,AR): d=np.maximum(d,.95*np.exp(-((x-(xr-.44))/.20)**2)*g(1-(y-.10)/.55)*(cls<2)*((x<xr-.25)))
+        d=np.maximum(d,.60*(cls==4)*g(1.15-y)); d=np.maximum(d,.10); k=g(d*(.35+1.25*b))*.90; img=melange(img,(150,118,84),k)
     # phares et feux peints, caches par les vrais de pres
     fz=np.stack([np.abs(z),y],-1); dp=P2(PHARE,fz); k=net(dp,.004)*(x>1.25); img=melange(img,(14,15,17),k)
     for a_,b_,r in((.700,.642,.045),(.585,.622,.040)): img=melange(img,(214,222,232),net(np.hypot(np.abs(z)-a_,y-b_)-r,.01)*k)

@@ -26,7 +26,7 @@ organisé de la même façon.
 - `outils/boxer-rs/` : fabrique la Boxer RS (carrosserie, roues, cockpit, instruments) avec Blender ; `fabriquer.sh` donne
   l'ordre, compter une demi-heure. `depart.acc` est la carrosserie d'origine, `outils/boxer/` sa source (Boxer 96 RSR de
   Speed Dreams). Sa physique est dans `voitures.py`.
-- `outils/wrc.py` et `outils/frelon/` : la Frelon WRC, fiche puis modèle ; `fabriquer.sh` refait tout. Peinture calculée d'après la position de chaque point : pas de raccord.
+- `outils/wrc.py` et `outils/frelon/` : la Frelon WRC (asphalte) et sa variante terre, fiches puis modèle ; `fabriquer.sh` refait tout. Peinture calculée d'après la position de chaque point : pas de raccord.
 - `outils/cockpit.py` : première version de l'habitacle ; les sièges, l'arceau et les matières en viennent encore.
 - `outils/banc/` : mesure une voiture avec des chiffres (accélération, freinage, appui, virages, son) et photographie ses six vues. Lire son `LISEZMOI.txt`.
 - `outils/magny-cours/` : fabrique le circuit de Nevers Magny-Cours à partir des relevés de l'IGN ; lire son `LISEZMOI.txt`.

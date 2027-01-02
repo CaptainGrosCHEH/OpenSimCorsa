@@ -90,6 +90,7 @@ if __name__=='__main__':
             put('carbone',O.dehors(O.grille(g,ferme_v=True,bouts=True)))
     # ---- bas de caisse
         put('carbone',O.prisme(R([(-.90,.004),(.60,.004),(.60,.020),(-.90,.020)],.004),(0,0,s*.855),(1,0,0),(0,1,0),.075,.005,2)) 
+        put('carbone',O.prisme(R([(-.89,.010),(.59,.010),(.63,.110),(-.93,.110)],.012),(0,0,s*.772),(1,0,0),(0,1,0),.030,.005,2))      # joue qui relie la lame au bas de porte
     # ---- diffuseur et echappement
         for z in(.12,.34): put('carbone',O.prisme(R([(-1.72,.030),(-2.035,.055),(-2.045,.135),(-1.98,.150),(-1.72,.085)],[.004,.02,.02,.02,.004]),(0,0,s*z),(1,0,0),(0,1,0),.006,.002,1))
     g=[]

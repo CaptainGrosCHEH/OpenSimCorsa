@@ -4,15 +4,21 @@
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
   mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
-Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc.
+Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc. SOL=terre : la meme piste, en terre.
 """
 import csv, math, os, re, statistics, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 D = os.environ.get('BANC', '/tmp/banc'); G = D + '/.travail/jeu/share/games/opensimracing/cars/'
+PISTE = 'essai-terre' if os.environ.get('SOL') == 'terre' else 'essai-long'
+if PISTE == 'essai-terre':     # la meme piste, sur la terre de Lannes - Champigny : 12 mm de gravier, bosses de 8 mm
+    P = D + '/.travail/jeu/share/games/opensimracing/tracks/circuit/'; os.makedirs(P + PISTE, exist_ok=True); t = open(P + 'essai-long/essai-long.xml', encoding='latin1').read().replace('essai-long', PISTE)
+    t = t.replace('&default-surfaces;', '&default-surfaces;<section name="essai-dirt"><attnum name="friction" val="0.8"/><attnum name="rolling resistance" val="0.03"/><attnum name="loose depth" unit="m" val="0.012"/>'
+                  '<attnum name="roughness" unit="m" val="0.008"/><attnum name="roughness wavelength" unit="m" val="3"/></section>', 1).replace('val="asphalt"', 'val="essai-dirt"')
+    open(P + PISTE + '/' + PISTE + '.xml', 'w', encoding='latin1').write(t)
 car = sys.argv[1]; reste = sys.argv[2:]
 quoi = reste.pop(0) if reste and '=' not in reste[0] else 'afls'
 
-src = next(p for p in (R + '/%s/cars/models/%s/%s.xml' % (d, car, car) for d in ('contenu', 'habillage/data', 'speed-dreams-data/data')) if os.path.exists(p))
+src = next(p for p in [R + '/contenu/variantes/%s/%s.xml' % (car, car)] + [R + '/%s/cars/models/%s/%s.xml' % (d, car, car) for d in ('contenu', 'habillage/data', 'speed-dreams-data/data')] if os.path.exists(p))
 x = open(src, encoding='latin1').read()
 for a in reste:
     cle, v = a.rsplit('=', 1); sec, att = cle.rsplit(':', 1)
@@ -29,7 +35,7 @@ def essai(mode, v=0, braquage=0, frein=None):
     if os.path.exists(f): os.remove(f)
     e = dict(os.environ, TRAVAIL=D + '/.travail', BANC=mode, BANC_V=str(v), BANC_R=str(braquage), BANC_F=f, DUREE='90'); e.pop('BANC_B', 0)
     if frein is not None: e['BANC_B'] = str(frein)
-    subprocess.run([D + '/outils/course-ia.sh', 'car=' + car, 'track=essai-long', 'laps=3', 'number=1', 'robots=shadow', 'classes=%s=50;' % cat, 'practice=0', 'qualif=0'],
+    subprocess.run([D + '/outils/course-ia.sh', 'car=' + car, 'track=' + PISTE, 'laps=3', 'number=1', 'robots=shadow', 'classes=%s=50;' % cat, 'practice=0', 'qualif=0'],
                    env=e, cwd=D, stdout=subprocess.DEVNULL)
     return [{k: float(w) for k, w in r.items()} for r in csv.DictReader(open(f)) if None not in r.values() and None not in r and '' not in r.values()]
 
@@ -48,7 +54,9 @@ if 'a' in quoi:
         if q: print('  a %d km/h, en acceleration (aero active ouverte, s il y en a) : %s' % (v, appui(q, z, False)))
 if 'f' in quoi:
     for v in (100, 200):
-        r = [q for q in essai('b', v + .5) if q['phase'] == 2]; r = r[max(i for i, q in enumerate(r) if q['v'] >= v):]; d = r[-1]['d'] - r[0]['d']
+        r = [q for q in essai('b', v + .5) if q['phase'] == 2]
+        if not r: print('freinage de %d : vitesse non atteinte' % v); continue
+        r = r[max(i for i, q in enumerate(r) if q['v'] >= v):]; d = r[-1]['d'] - r[0]['d']
         print('freinage %d a 0 : %.1f m, %.2f g de moyenne' % (v, d, (v / 3.6) ** 2 / 2 / 9.81 / d))
 if 'l' in quoi:
     for v in (83, 150, 230):
