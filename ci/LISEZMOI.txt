@@ -210,6 +210,13 @@ l'essence non brulee. Donc apres un vrai plein gaz a haut regime, quand tu leves
 le pied d'un coup, passes un rapport ou restes au limiteur. La GT2 en fait plus
 que la Cavallo 360. Les flammes ne sortent que sur les plus fortes.
 
+SENSATION DE VITESSE
+La tete du pilote bouge un peu au freinage, en virage et sur les bosses (vues
+interieure et tableau de bord). Le bruit de la terre, des cailloux sous la voiture
+et du vent monte avec la vitesse. Deux reglages dans le launcher, page Affichage et
+son, 0 pour les couper. Au meme endroit, "Angle de vue d'apres ton ecran" calcule
+l'angle avec la taille de ton ecran et ta distance. Aucun flou de mouvement.
+
 COCKPIT
 Cavallo 360 et GT2 : aiguilles d'eau, d'huile et d'essence, rapport engage, et
 voyants frein a main, ABS, ESP, moteur, huile, eau, essence, feux, limiteur.

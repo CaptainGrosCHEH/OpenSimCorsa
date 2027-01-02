@@ -27,6 +27,9 @@ struct SynthInput
     float rpm;
     float gas;       // [0, 1]
     float speed;     // m/s, for the wind
+    float loose;     // [0, 1]: part of the wheels that roll on earth or gravel
+    float stones;    // [0, 1]: how much gravel lies there
+    float around;    // level of the ground and the wind, chosen by the player, 1: as it should be
     float pitch;     // Doppler effect
     float gain;
     float pos[3];

@@ -103,6 +103,49 @@ static const Choice Enabled[] = { {"enabled", "Oui"}, {"disabled", "Non"}, {0, 0
 
 // ---------------------------------------------------------------- driving
 
+// Field of view that makes the picture as large as the real thing, seen from where the player sits.
+static void fieldHelp()
+{
+    static const Option seat[] =
+    {
+        { "Taille de ton écran", "La diagonale, en pouces. Elle est écrite sur la boîte : 24, 27, 32...", GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCREEN_SIZE, 0, 0, 15, 65, 27, "%.0f pouces" },
+        { "Distance de tes yeux à l'écran", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCREEN_AWAY, 0, 0, 30, 250, 75, "%.0f cm" }
+    };
+    const float w = Cfg::num(GFSCR_CONF_FILE, GFSCR_SECT_VALIDPROPS, GFSCR_ATT_WIN_X, 0, 1920), h = Cfg::num(GFSCR_CONF_FILE, GFSCR_SECT_VALIDPROPS, GFSCR_ATT_WIN_Y, 0, 1080);
+
+    ImGui::Dummy(ImVec2(0, 4 * ui));
+    ImGui::TextUnformatted("Angle de vue d'après ton écran");
+    DRAW(seat);
+
+    const float inches = Cfg::num(GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCREEN_SIZE, 0, 27), away = Cfg::num(GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_SCREEN_AWAY, 0, 75);
+    const float height = inches * 2.54f * h / sqrtf(w * w + h * h);
+    const float exact = 2.0f * atanf(0.5f * height / away) * 57.29578f;
+    // Half as tall again, as most players do with a single screen: the mirrors and the dashboard come into view
+    const float wide = std::min(90.0f, 2.0f * atanf(1.5f * 0.5f * height / away) * 57.29578f);
+    const float choice[2] = { std::max(15.0f, exact), std::max(15.0f, wide) };
+    char text[2][80];
+
+    snprintf(text[0], sizeof(text[0]), "Mettre l'angle exact : %.0f°", choice[0]);
+    snprintf(text[1], sizeof(text[1]), "Mettre un peu plus large : %.0f°", choice[1]);
+    for (int i = 0; i < 2; i++)
+    {
+        if (i)
+            ImGui::SameLine();
+        if (ImGui::Button(text[i]))
+        {
+            const float field = floorf(choice[i] + 0.5f);
+
+            // The views from inside: the driver's eye with and without moves, and the dashboard
+            Cfg::setNum(GR_PARAM_FILE, GR_SCT_DISPMODE "/0", GR_ATT_FOVY "-0-0", 0, field);
+            Cfg::setNum(GR_PARAM_FILE, GR_SCT_DISPMODE "/0", GR_ATT_FOVY "-0-1", 0, field);
+            Cfg::setNum(GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_FIELD, 0, field);
+            notice = "Angle de vue réglé pour les vues intérieures.";
+            noticeBad = false;
+        }
+    }
+    help("L'angle exact montre la route à sa vraie taille : distances et vitesse des virages sont justes, mais on voit peu sur les côtés.\nPlus large : on voit mieux autour et le bord de la route défile plus vite, mais tout paraît plus loin.\nEn course, les touches habituelles du zoom changent encore cet angle.");
+}
+
 static void importSettings()
 {
     // Settings of a former version, kept in another folder.
@@ -386,12 +429,14 @@ void pageDisplay()
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRROR_TOP, "%", 0, 0, 40, 7, "%.0f %%" },
         { "Rétroviseur virtuel : angle", "Un vrai rétroviseur central montre environ 24 degrés. Plus large : les voitures paraissent plus loin.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_MIRROR_FIELD, 0, 0, 20, 100, 50, "%.0f°" },
+        { "Mouvements de tête", "Vue intérieure et vue tableau de bord : la tête suit un peu les freinages, les virages et les bosses.\n100 : environ 3 cm pour 1 g. 0 : caméra fixe.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_HEAD_MOVES, "%", 0, 0, 200, 100, "%.0f %%" },
         { "Vue tableau de bord : hauteur", "Ajoutée à la place prévue pour la voiture. Vue sans volant ni pilote, touche E en course.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_HEIGHT, 0, 0, -20, 20, 0, "%.0f cm" },
         { "Vue tableau de bord : avance", "Vers le pare-brise.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_FORWARD, 0, 0, -30, 50, 0, "%.0f cm" },
         { "Vue tableau de bord : angle", "Hauteur de l'image. Tant que tu n'y touches pas, celle prévue pour la voiture. Le plus juste dépend de la taille de ton écran et de ta distance.",
-          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_FIELD, 0, 0, 30, 90, 65, "%.0f°" }
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_DASH_FIELD, 0, 0, 15, 90, 65, "%.0f°" }
     };
     static const Option snd[] =
     {
@@ -399,6 +444,8 @@ void pageDisplay()
         { "Volume", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SOUND_VOLUME, "%", 0, 0, 100, 100, "%.0f %%" },
         { "Gouttes sur le toit", "Bruit de la pluie, entendu de l'habitacle. 0 : aucun.",
           SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ROOF_VOLUME, "%", 0, 0, 100, 0, "%.0f %%" },
+        { "Terre, graviers et vent", "Ce que l'on entend avec la vitesse : pneus sur la terre, cailloux sous la voiture, air. 100 : réglage prévu. 0 : aucun.",
+          SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_SPEED_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
         { "Eau sous les pneus", "Bruit de la route mouillée et des flaques. 100 : le plus proche du réel. 0 : aucun.",
           SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_TYREWATER_VOLUME, "%", 0, 0, 200, 100, "%.0f %%" },
         { "Bruit des moteurs", 0, SND_PARAM_FILE, SND_SCT_SOUND, SND_ATT_ENGINE_SYNTH, 0, synth, 0, 0, 0 },
@@ -437,6 +484,7 @@ void pageDisplay()
 
     part("VUES ET RÉTROVISEURS");
     DRAW(views);
+    fieldHelp();
 
     part("SON");
     DRAW(snd);

@@ -317,8 +317,94 @@ void SDPerspCamera::setZoom(int cmd)
 }
 
 
+// The head of the driver, held by his neck: a mass on a damped spring, pushed by what the car really does. 1 g moves it some
+// 3 cm. The neck sways about twice per second and is well damped; the seat and the belts take the fastest shocks. Both are
+// estimates, near what is measured on seated people (sway 2 to 3 Hz, damping 0.5 to 0.7).
+// The eyes stay on the horizon, as real ones do: the view moves and hardly turns.
+class HeadMoves
+{
+public:
+    void step(const tCarElt *car, double now, float size)
+    {
+        float dt = (float)(now - last);
+
+        last = now;
+        if (dt == 0.0f)
+            return;
+        if (dt < 0.0f || dt > 0.25f || size <= 0.0f)
+        {
+            for (int i = 0; i < 3; i++)
+                at[i] = v[i] = 0.0f;
+            calm = car->_pitch;
+            steady = car->_accel_z;
+            return;
+        }
+
+        static const float Sway[3] = {2.2f, 2.2f, 3.2f}, Damping[3] = {0.65f, 0.65f, 0.55f};
+        static const float Most[3] = {0.055f, 0.050f, 0.030f};
+        // The head goes on when the car slows down
+        const float push[3] = {-clip(car->_accel_x), -clip(car->_accel_y), -clip(car->_accel_z - steady)};
+
+        steady += (car->_accel_z - steady) * std::min(1.0f, dt / 1.5f);
+        calm += (car->_pitch - calm) * std::min(1.0f, dt / 0.35f);
+        for (float left = dt; left > 0.0f; left -= 0.004f)
+        {
+            const float h = std::min(left, 0.004f);
+
+            for (int i = 0; i < 3; i++)
+            {
+                const float w = 2.0f * (float)PI * Sway[i];
+
+                v[i] += h * (0.60f * push[i] - 2.0f * Damping[i] * w * v[i] - w * w * at[i]);
+                at[i] += h * v[i];
+            }
+        }
+        for (int i = 0; i < 3; i++)
+            shown[i] = size * Most[i] * tanhf(at[i] / Most[i]);
+        // It nods a little: about 1 degree for 1 g, and the eyes make up for half of the quick pitch of the car
+        nod = size * std::max(-0.030f, std::min(0.030f, -0.45f * at[0])) + std::min(1.0f, size) * 0.5f * clip3(car->_pitch - calm);
+    }
+
+    void apply(const tCarElt *car, osg::Vec3 &eye, osg::Vec3 &center) const
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            const float d = shown[0] * car->_posMat[0][i] + shown[1] * car->_posMat[1][i] + shown[2] * car->_posMat[2][i];
+
+            eye[i] += d;
+            center[i] += d;
+        }
+        center[2] += 30.0f * nod;
+    }
+
+private:
+    static float clip(float a) { return std::max(-25.0f, std::min(25.0f, a)); }
+    static float clip3(float a) { return std::max(-0.05f, std::min(0.05f, a)); }
+
+    double last = -1e9;
+    float at[3] = {0.0f, 0.0f, 0.0f}, v[3] = {0.0f, 0.0f, 0.0f}, shown[3] = {0.0f, 0.0f, 0.0f};
+    float calm = 0.0f, steady = 0.0f, nod = 0.0f;
+};
+
 class SDCarCamInsideDriverEye : public SDPerspCamera
 {
+protected:
+    HeadMoves head;
+    void *headCar = NULL;
+    float headSize = 0.0f;
+
+    void moveHead(tCarElt *car, double now)
+    {
+        if (car->_carHandle != headCar)
+        {
+            headCar = car->_carHandle;
+            headSize = std::max(0.0f, std::min(2.0f, (float)GfParmGetNum(grHandle, GR_SCT_GRAPHIC, GR_ATT_HEAD_MOVES, "%", 100.0f) / 100.0f));
+        }
+        head.step(car, now, headSize);
+        if (headSize > 0.0f)
+            head.apply(car, eye, center);
+    }
+
 public:
     SDCarCamInsideDriverEye(SDView *myscreen, int id, int drawCurr, int drawBG,
                             float myfovy, float myfovymin, float myfovymax,
@@ -378,7 +464,7 @@ class SDCarCamDashboard : public SDCarCamInsideDriverEye
 public:
     using SDCarCamInsideDriverEye::SDCarCamInsideDriverEye;
 
-    void update(tCarElt *car, tSituation * /* s */)
+    void update(tCarElt *car, tSituation *s)
     {
         if (car->_carHandle != known)
             read(car);
@@ -396,6 +482,7 @@ public:
             center[i] = P[i];
             up[i] = car->_posMat[2][i];
         }
+        moveHead(car, s->currentTime);
         speed[0] = car->pub.DynGCg.vel.x;
         speed[1] = car->pub.DynGCg.vel.y;
         speed[2] = car->pub.DynGCg.vel.z;
@@ -558,6 +645,7 @@ public:
         center[0] = P[0];
         center[1] = P[1];
         center[2] = P[2];
+        moveHead(car, s->currentTime);
 #endif
 
 #if (CamDriverEyeDynamicBehaviour != 1)

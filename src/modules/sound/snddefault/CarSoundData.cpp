@@ -22,6 +22,7 @@
 
 float CarSoundData::roofVolume = 0.0f;
 float CarSoundData::waterVolume = 1.0f;
+float CarSoundData::speedVolume = 1.0f;
 
 static const float SkidLevel = 0.30f;
 static const float ScrubLevel = 0.10f;
@@ -274,6 +275,24 @@ void CarSoundData::calculateSynthInput (tCarElt* car)
     // The automatic clutch closes the throttle as the gear changes: remember it for a moment
     synthFoot = MAX(car->ctrl.accelCmd, 0.85f * synthFoot);
     synth.speed = car->_speed_xy;
+    synth.loose = synth.stones = 0.0f;
+    for (int i = 0; i < 4; i++)
+    {
+        const tTrackSeg *under = car->_wheelSeg(i);
+        const int kind = under && under->surface ? under->surface->kind : TR_KIND_ASPHALT;
+
+        if (car->_wheelFz(i) <= 0.0f || (kind != TR_KIND_DIRT && kind != TR_KIND_GRAVEL && kind != TR_KIND_GRASS))
+            continue;
+        if (kind == TR_KIND_GRASS)
+        {
+            synth.loose += 0.10f;
+            continue;
+        }
+        synth.loose += 0.25f;
+        // Mud is quieter, and holds the stones
+        synth.stones += 0.25f * (kind == TR_KIND_GRAVEL ? 1.0f : MIN(1.0f, 0.15f + car->priv.wheel[i].loose / 0.03f)) * (1.0f - 0.7f * MIN(1.0f, 2.0f * car->priv.wheel[i].wet));
+    }
+    synth.around = speedVolume;
     synth.limiter = car->_enginerpmRedLine > 0.0f
         && car->_enginerpm > 0.995f * car->_enginerpmRedLine && car->ctrl.accelCmd > 0.2f;
 
