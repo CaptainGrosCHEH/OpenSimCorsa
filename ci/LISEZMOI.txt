@@ -44,8 +44,8 @@ Il n'y a pas d'adversaires de l'ordinateur en reseau.
 
 AJOUTER DES VOITURES ET DES CIRCUITS
 Page CONTENU : glisse un .zip ou un dossier dans la fenetre. Le contenu fourni
-est deux voitures (Cavallo 360, aussi en version GT2, et Boxer RS), deux
-circuits (Jarama et Nevers Magny-Cours) et une speciale (Lannes - Champigny).
+est trois voitures (Cavallo 360, aussi en version GT2, Boxer RS et Frelon WRC),
+deux circuits (Jarama et Nevers Magny-Cours) et une speciale (Lannes - Champigny).
 D'autres se telechargent depuis les menus du jeu.
 
 PREMIER ESSAI AVEC UN VOLANT
@@ -133,7 +133,7 @@ Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.
 En boite automatique, les palettes prennent la main quelques secondes.
 Telemetrie (touche I) : les voitures a turbo montrent leur pression, en bar, et
-les hybrides leur batterie. Aucune voiture fournie n'en a encore.
+les hybrides leur batterie. La Frelon WRC a un turbo ; aucune n'est encore hybride.
 
 TELEMETRIE
 I : affiche ou cache la telemetrie en course (pedales, volant, retour de force,
