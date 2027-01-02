@@ -22,6 +22,95 @@
 
 static void SimEngineBackfireConfig(tCar *car);
 
+// Turbocharger. The torque curve of the file is the one of full boost: what is done here only takes torque away while
+// the pressure is not there yet, and never adds any.
+static void
+SimEngineTurboConfig(tCar *car)
+{
+    void *hdle = car->params;
+    tEngine *engine = &(car->engine);
+
+    engine->boostMax = GfParmGetNum(hdle, SECT_ENGINE, "turbo pressure", (char*)NULL, 0.0f);
+    engine->turbo = engine->boostMax > 1.05f && strcmp(GfParmGetStr(hdle, SECT_ENGINE, PRM_TURBO, "true"), "false") != 0;
+    engine->boost = 1.0f;
+    car->carElt->priv.boost = car->carElt->priv.boostMax = 0.0f;
+    if (!engine->turbo)
+        return;
+
+    engine->boostRads = MAX(50.0f, GfParmGetNum(hdle, SECT_ENGINE, PRM_TURBO_RPM, (char*)NULL, 300.0f));
+    // The charge that the engine burns goes as the absolute pressure: without boost, 1 / pressure is left
+    engine->boostShare = MAX(0.0f, MIN(0.9f, GfParmGetNum(hdle, SECT_ENGINE, PRM_TURBO_FACTOR, (char*)NULL,
+                                                          1.0f - 1.0f / engine->boostMax)));
+    engine->boostLag = MAX(0.02f, GfParmGetNum(hdle, SECT_ENGINE, PRM_TURBO_LAG, (char*)NULL, 0.8f));
+    engine->antiLag = MAX(0.0f, MIN(1.0f, GfParmGetNum(hdle, SECT_ENGINE, "anti-lag", (char*)NULL, 0.0f)));
+
+    // Restrictor: the air cannot go faster than sound through it. 0.0404 p A / sqrt(T) for air, at 1013 hPa and 15 deg C, and
+    // 3 % lost at the edges: 33 mm let 0.2 kg/s through. The engine takes its volume every two turns, of a charge at
+    // 50 deg C, filled at 95 %, an estimate.
+    const tdble restrictor = GfParmGetNum(hdle, SECT_ENGINE, "turbo restrictor", (char*)NULL, 0.0f);
+    const tdble litres = GfParmGetNum(hdle, SECT_ENGINE, PRM_CAPACITY, (char*)NULL, 0.0f);
+
+    engine->boostFlow = 0.0f;
+    if (restrictor > 0.0f && litres > 0.0f)
+    {
+        const double flow = 0.97 * 0.0404 * 101325.0 * PI * restrictor * restrictor / 4.0e6 / sqrt(288.0);
+
+        engine->boostFlow = (tdble)(flow / (0.95 * litres * 0.001 / (4.0 * PI) * 1.0e5 / (287.0 * 323.0)));
+    }
+    else if (restrictor > 0.0f)
+        GfLogWarning("%s: \"turbo restrictor\" needs \"capacity\", in litres\n", car->carElt->_carName);
+    car->carElt->priv.boostMax = engine->boostMax;
+    car->carElt->priv.boost = engine->boost;
+    GfLogInfo("%s: turbo, %.2f bar from %.0f rpm, %.0f %% of the torque, %.2f s, restrictor from %.0f rpm, anti-lag %.0f %%\n",
+              car->carElt->_carName, engine->boostMax, RADS2RPM(engine->boostRads), 100.0f * engine->boostShare, engine->boostLag,
+              RADS2RPM(engine->boostFlow / engine->boostMax), 100.0f * engine->antiLag);
+}
+
+// The pressure at which the engine gives the torque of its curve, at this speed
+static tdble
+fullBoost(const tEngine *engine)
+{
+    const tdble x = engine->rads / engine->boostRads;
+    tdble full = x >= 1.0f ? engine->boostMax : 1.0f + (engine->boostMax - 1.0f) * x * x * x;
+
+    if (engine->boostFlow > 0.0f)
+        full = MIN(full, MAX(1.0f, engine->boostFlow / engine->rads));
+    return full;
+}
+
+// Pressure wanted by the throttle, and the time it takes. Returns the most that the throttle can have now, 0 to 1.
+// Honda, Technical Review 21-2, fig. 3: a 2 litre petrol engine gets its boost in about 0.5 s at 3000 rpm, 1 s near 2000
+// and 2.5 s near 1200. The time goes as the square of the speed, as the gas that turns the turbine.
+static tdble
+SimEngineTurbo(tCar *car, tdble alpha)
+{
+    tEngine *engine = &(car->engine);
+    const tdble full = fullBoost(engine), x = engine->rads / engine->boostRads;
+    // The anti-lag burns fuel in the exhaust once the engine is up
+    const bool running = engine->antiLag > 0.0f && x > 0.6f && !(car->carElt->_state & RM_CAR_STATE_FINISH);
+    // A little more than needed: the computer of the engine keeps some in reserve
+    const tdble wanted = MAX(1.10f * alpha * full, running ? 1.0f + engine->antiLag * (full - 1.0f) : 1.0f);
+    const tdble target = MAX(1.0f, MIN(full, wanted));
+    const tdble slow = MAX(0.35f, MIN(6.0f, 1.0f / MAX(0.1f, x * x)));
+    // Going down, the turbine keeps turning for a while. Estimate.
+    const tdble tau = engine->boostLag / 2.3f * (target > engine->boost ? slow : 2.5f);
+
+    engine->boost += (target - engine->boost) * MIN(1.0f, SimDeltaTime / tau);
+    if (engine->boost > full)
+        engine->boost = full;
+    car->carElt->priv.boost = engine->boost;
+
+    if (running && alpha < 0.3f && !SimFormation)
+        car->fuel -= (tdble)(0.12f * engine->curve.maxTq * engine->antiLag * engine->rads * engine->fuelcons * 0.0000001f * SimDeltaTime);
+
+    if (full < 1.01f)
+        return 1.0f;
+
+    const tdble share = engine->boostShare * (1.0f - 1.0f / full) / (1.0f - 1.0f / engine->boostMax);
+
+    return 1.0f - share * (1.0f - (engine->boost - 1.0f) / (full - 1.0f));
+}
+
 float enginePressure;
 double engineCoefficient;
 
@@ -56,6 +145,7 @@ SimEngineConfig(tCar *car)
     car->engine.brakeLinCoeff= GfParmGetNum(hdle, SECT_ENGINE, PRM_ENGBRKLINCOEFF, (char*)NULL, 0.03f);
     car->engine.exhaust_pressure = 0.0f;
     SimEngineBackfireConfig(car);
+    SimEngineTurboConfig(car);
     car->engine.exhaust_refract = 0.1f;
     car->engine.Tq_response = 0.0f;
     car->engine.I_joint = car->engine.I;
@@ -205,6 +295,13 @@ SimEngineUpdateTq(tCar *car)
         return;
     }
 
+    // Electric drive in the pit lane
+    if (car->hybrid.engineOff)
+    {
+        engine->Tq = 0.0f;
+        return;
+    }
+
     // set clutch on when engine revs too low
     if (engine->rads < engine->tickover)
     {
@@ -265,6 +362,17 @@ SimEngineUpdateTq(tCar *car)
             alpha = 0.0;
             engine->timeInLimiter -= SimDeltaTime;
         }
+
+        // The pedal asks for a torque: as long as it is less than what the pressure allows, nothing is felt
+        if (engine->turbo)
+            alpha = MIN(alpha, SimEngineTurbo(car, alpha));
+
+        // A limit for the whole car: the engine leaves its place to the electric motor
+        const tdble allowed = SimHybridEnginePower(car);
+
+        if (allowed >= 0.0f)
+            alpha = MIN(alpha, MAX(0.0f, allowed / engine->rads / car->transmission.gearEff[car->transmission.gearbox.gear + 1] + EngBrkK)
+                        / MAX(1.0f, Tq_max + EngBrkK));
 
         tdble Tq_cur = (Tq_max + EngBrkK) * alpha;
         engine->Tq = Tq_cur;
@@ -353,7 +461,14 @@ SimEngineBackfire(tCar *car)
 
     // Heat follows the power, slowly down: the pipes keep it.
     const tdble power = engine->Tq > 0.0f ? MIN(1.0f, engine->Tq * engine->rads / MAX(1000.0f, car->carElt->_engineMaxPw)) : 0.0f;
-    const tdble target = 250.0f + 620.0f * sqrt(power);
+    tdble target = 250.0f + 620.0f * sqrt(power);
+
+    // Fuel that burns in the exhaust, to keep the turbine going: this pops as well
+    const bool antiLag = engine->turbo && engine->antiLag > 0.3f && accel < 0.1f && gear > 0
+        && engine->rads > 0.6f * engine->boostRads && car->DynGC.vel.xy > 3.0f;
+
+    if (antiLag)
+        target = MAX(target, 800.0f);
 
     temp += (target - temp) * SimDeltaTime / (target > temp ? 1.6f : 4.5f);
     const tdble hot = MAX(0.0f, MIN(1.0f, (temp - 560.0f) / 220.0f));
@@ -415,6 +530,12 @@ SimEngineBackfire(tCar *car)
         }
     }
 
+    if (antiLag && car->popLeft <= 0 && car->popWait <= 0.0f && hot > 0.3f && kind != POP_STREET)
+    {
+        pop(car, (0.25f + 0.40f * urandom()) * (kind == POP_RACE ? 1.0f : 0.6f));
+        car->popWait = (0.07f + 0.22f * urandom()) / engine->antiLag;
+    }
+
     // Held on the limiter
     car->inLimiter = speed > 0.99f && accel > 0.5f ? car->inLimiter + SimDeltaTime
         : MAX(0.0f, car->inLimiter - 2.0f * SimDeltaTime);
@@ -440,6 +561,17 @@ SimEngineUpdateRpm(tCar *car, tdble axleRpm)
     tEngine *engine = &(car->engine);
     float freerads;
     float transfer;
+
+    // Stopped for the electric drive of a hybrid car, then started again
+    if (car->hybrid.engineOff && car->fuel > 0.0f)
+    {
+        const bool starting = car->hybrid.starting < 0.30f;
+
+        engine->rads = starting ? MIN(engine->tickover, engine->rads + engine->tickover * SimDeltaTime / 0.30f)
+            : MAX(0.0f, engine->rads - 0.9f * engine->tickover * SimDeltaTime / 0.30f);
+        clutch->transferValue = 0.0f;
+        return 0.0f;
+    }
 
     if(car->options->engine_temperature)
         SimEngineUpdateWater(car);

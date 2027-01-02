@@ -330,7 +330,9 @@ typedef struct trackSurface
 #define TR_KIND_GRAVEL  6
 	int   covered;              /**< Whether the state of the track was applied, hence the original values below */
 	const char *origMaterial;
-	tdble origFriction, origRollRes, origRoughness, origRoughWaveLen;
+	tdble origFriction, origRollRes, origRoughness, origRoughWaveLen, origLoose;
+	tdble relief;               /**< Height of the uneven bumps of loose grounds (m, root mean square), 0 on tarmac. They replace the waves above */
+	tdble loose;                /**< Depth of the gravel, or of the snow, that lies on the ground (m). In files: "loose depth", < 0 if not given */
 
 } tTrackSurface;
 

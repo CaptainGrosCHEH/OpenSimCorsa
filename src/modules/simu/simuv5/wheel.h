@@ -80,6 +80,10 @@ typedef struct
     tdble   AlignTqFactor; /* aligning torque factor */
 	tdble   LatMuFactor; /* lateral mu factor */
 	tdble   LongMuFactor; /* longitudinal mu factor */
+	tdble   looseMu;     /* grip on loose grounds, 1: usual for the compound */
+    tdble	tcsSlip;	/* slip seen by the traction control */
+	tdble   studs;       /* of the tyres for snow, 1: rally */
+	tdble   relief;      /* bumps and ruts under it, in zRoad (m) */
     tdble	mass;		/* total wheel mass (incl. brake) (unsprung mass) */
     tdble	camber;		/* camber, negative toward exterior on both sides */
     tdble	pressure;	/* tire pressure */

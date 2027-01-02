@@ -117,6 +117,7 @@ typedef struct HumanContext
     bool		autoReverse;
     tDriveType	driveTrain;
     bool		autoClutch;
+    float		idle;           // rad/s
     tControlCmd		*cmdControl;
     bool		mouseControlUsed;
     int			lightCmd;
@@ -733,6 +734,7 @@ void HumanDriver::new_race(int index, tCarElt* car, tSituation *s)
     // Set up the autoclutch
     tControlCmd	*cmd = HCtx[idx]->cmdControl;
     HCtx[idx]->autoClutch = true;
+    HCtx[idx]->idle = GfParmGetNum(car->_carHandle, SECT_ENGINE, PRM_TICKOVER, (char*)NULL, 100.0f);
 
     HCtx[idx]->blipTime = 0.0f;
     HCtx[idx]->maxClutchTime = GfParmGetNum(car->_carHandle, SECT_GEARBOX, PRM_SHIFTTIME, (char*)NULL, 0.2f);
@@ -2067,10 +2069,15 @@ static tdble getAutoClutch(const int idx, int gear, int newGear, tCarElt *car)
         // Below its idle speed, the engine gives nothing: the clutch opens when the
         // throttle is released, instead of pushing the car, and slips as long as needed
         // when it is pressed. Without this, no start in a gravel trap or in reverse.
-        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < 120.0f)
+        if (gear != 0 && fabs(car->_speed_x * car->_gearRatio[gear + car->_gearOffset] / car->_wheelRadius(2)) < MAX(120.0f, 1.15f * HCtx[idx]->idle))
         {
             HCtx[idx]->clutchTime = HCtx[idx]->maxClutchTime / 2;
-            ret = car->_accelCmd < 0.02f ? 1.0f : 0.5f;
+            // A light engine that idles fast, as in rally cars, was held down at its idle speed by half a clutch: it
+            // first gets what it needs to go up.
+            const float bite = HCtx[idx]->idle + 0.25f * MAX(50.0f, car->_enginerpmRedLine - HCtx[idx]->idle);
+            const float low = MAX(0.0f, MIN(1.0f, (bite - car->_enginerpm) / (bite - HCtx[idx]->idle)));
+
+            ret = car->_accelCmd < 0.02f ? 1.0f : 0.5f + 0.28f * low;
         }
     }//if newGear
 

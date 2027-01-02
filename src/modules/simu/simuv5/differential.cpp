@@ -196,7 +196,10 @@ updateSpool(tCar *car, tDifferential *differential, int first)
     brkTq = differential->inAxis[0]->brkTq + differential->inAxis[1]->brkTq;
 
     ndot = SimDeltaTime * (DrTq - inTq) / I;
-    spinVel = differential->inAxis[0]->spinVel + ndot;
+    // Both sides turn together: each one pulls or holds back the other. The speed of the
+    // first side alone would drag the second one along without costing it anything.
+    spinVel = (differential->inAxis[0]->spinVel * differential->outAxis[0]->I
+               + differential->inAxis[1]->spinVel * differential->outAxis[1]->I) / I + ndot;
 
     BrTq = (tdble) (- SIGN(spinVel) * brkTq);
     ndot = SimDeltaTime * BrTq / I;

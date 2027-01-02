@@ -30,6 +30,7 @@ struct SynthInput
     float pitch;     // Doppler effect
     float gain;
     float pos[3];
+    float boost;     // [0, 1]: part of the boost that the physics gives, < 0 if it has none
     bool on;         // false: engine off, or car out of the race
     bool limiter;    // ignition cut by the rev limiter
     int gearChanges; // counter

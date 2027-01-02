@@ -207,3 +207,34 @@ Volume d'ensemble : 0,3 dB de différence au plus. En jeu : pas écouté, à vou
 3. **Nombre de voitures** : `max cars` est lu. Ajouté au circuit et à `build.py` (6), avec la description et le `readme.txt`, qui parlaient encore des réglages à la main.
 4. **Robots** : `shadow` n'était pas lent par prudence. Ses trajectoires pour doubler demandaient 4 m de chaque côté du milieu : sur 4,5 m de large elles zigzaguaient. Corrigé.
    Cavallo 360, 4 980 m, 30 s d'écart, 6 voitures : `axiom` 168 s, `usr` 167 à 174 s, `simplix` 178 s, `shadow` 180 à 183 s, `dandroid` 185 s. Aucun abandon.
+
+## Physique du rallye, étape 1 : terre et neige (2027-01-01)
+
+Mode d'emploi : `contenu/README.md`, « Sols meubles ». Ajouté par le moteur dans Lannes - Champigny : `loose depth` (0,012 sur la route, 0,030 sur les bords) et `cars before` = 10. **Estimations : à vous de les corriger.**
+
+- Les robots y mettent 20 à 30 s de plus qu'avant : la terre accrochait trop (1,05 pour une voiture ordinaire au lieu de 0,6 à 0,8).
+- Une voiture peut maintenant se coucher et se retourner. Après trois secondes sur le toit, elle est remise sur ses roues au même endroit.
+- **Limites** : les ornières et la trajectoire balayée se sentent mais ne se voient pas, sauf les traces de roues. En réseau, les bosses sont les mêmes partout, mais chaque ordinateur use le sol de son côté.
+- Sur la glace, le robot `simplix` ne sait pas rouler (c'était déjà le cas). Les autres, oui.
+
+## Turbo et transmission, étape 2 (2027-01-02)
+
+Mode d'emploi : `contenu/README.md`, « Moteur et transmission ». Réponse à « Frelon WRC, trois manques dans la transmission » :
+
+1. **Lien rigide : fait**, avec votre correctif. Vous pouvez mettre `SPOOL`.
+2. **Frein à main qui débraye : fait**, avec votre correctif et votre nom : `handbrake clutch` = `yes`.
+3. **Turbo : fait**. Noms définitifs : `turbo pressure` (2.5), `turbo restrictor` (33), `turbo rpm`, `turbo lag`, `turbo factor` (facultatif), `anti-lag`. Signal des cadrans : `boost` ou `boost gauge`.
+   Votre `turbo factor` de 0,55 marche, mais le laisser vide donne la valeur physique (0,60).
+
+Trouvé en essayant votre voiture : **avec la boîte automatique, le joueur ne pouvait pas démarrer** (1500 tr/min, 8 km/h). L'antipatinage prenait les vibrations des roues pour du patinage. Corrigé
+dans le moteur. Essayé avec une copie (turbo, `SPOOL`, frein à main) : les cinq robots finissent à Jarama, Magny-Cours et Lannes.
+
+Pas fait : l'avertissement pour un différentiel remplacé (écrit dans le README en attendant) et la rampe de phares amovible.
+
+## Hybride, étape 3 (2027-01-02)
+
+Mode d'emploi : `contenu/README.md`, « Hybride ». Aucune voiture ne s'en sert encore. Essayé sur des copies de la Cavallo, hors du jeu : moteur à l'avant (200 kW dès 190 km/h), à l'arrière, et sur la boîte
+(50 kW, 200 en récupération). Le joueur démarre et roule sans moteur thermique, et les robots traversent les stands de Jarama ainsi.
+
+- **Limites** : les robots ne savent pas qu'ils ont une batterie, ils l'utilisent comme elle vient. Pas de réglage en roulant (niveau de récupération, cartes moteur) : à demander si une voiture en a besoin.
+- Trouvé avant l'hybride, pas corrigé : sur une longue course avec arrêts à Jarama, `simplix` et parfois `dandroid` n'arrivent pas au bout.

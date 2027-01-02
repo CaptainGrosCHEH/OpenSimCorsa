@@ -27,6 +27,8 @@ typedef struct
     tdble	I;
     tdble	radius;
     tdble	temp;
+    tdble	felt;	/* temp that the disc would have without the motor of a hybrid car: the pedal goes by it */
+    tdble	electric;	/* part of Tq that a hybrid motor does, 0 to 1 */
 
 	// Options that can be enabled in simuV4
 	// by parameters in the car type setup file

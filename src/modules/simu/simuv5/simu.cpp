@@ -28,6 +28,7 @@
 
 #include "sim.h"
 #include "surface.h"
+#include "tumble.h"
 
 tCar   *SimCarTable = 0;
 
@@ -734,6 +735,9 @@ SimUpdate(tSituation *s, double deltaTime)
             }
             CHECK(car);
 
+            SimHybridUpdate(car);
+            CHECK(car);
+
             SimTransmissionUpdate(car);
             CHECK(car);
 
@@ -774,6 +778,7 @@ SimUpdate(tSituation *s, double deltaTime)
         carElt->pub.DynGCg = car->DynGCg;
         sgMakeCoordMat4(carElt->pub.posMat, carElt->_pos_X, carElt->_pos_Y, carElt->_pos_Z - carElt->_statGC_z,
                 (float) RAD2DEG(carElt->_yaw), (float) RAD2DEG(carElt->_roll), (float) RAD2DEG(carElt->_pitch));
+        SimTumbleMatrix(car);
         carElt->_trkPos = car->trkPos;
 
         for (i = 0; i < 4; i++)

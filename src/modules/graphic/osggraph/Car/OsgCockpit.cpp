@@ -39,7 +39,7 @@ enum Icon { IcPlain, IcAbs, IcTcs, IcEsp, IcHandbrake, IcEngine, IcFuel, IcWater
 
 enum Signal { None, Handbrake, Abs, Tcs, Esp, EngineLight, Fuel, Water, Oil, Lights, HighBeam, Limiter,
               Aero, Battery, Alert, Gear, Speed, Rpm, FuelLaps, LapTime, LastLap, BestLap, Lap, Position,
-              BrakeBias, AirTemp };
+              BrakeBias, AirTemp, Boost, BoostGauge, Charge, EnergyLap, ElectricPower };
 
 const struct { const char *name; Signal signal; Icon icon; } Signals[] =
 {
@@ -50,7 +50,11 @@ const struct { const char *name; Signal signal; Icon icon; } Signals[] =
     { "alert", Alert, IcAlert }, { "gear", Gear, IcPlain }, { "speed", Speed, IcPlain }, { "rpm", Rpm, IcPlain },
     { "fuel laps", FuelLaps, IcFuel }, { "lap time", LapTime, IcPlain }, { "last lap", LastLap, IcPlain },
     { "best lap", BestLap, IcPlain }, { "lap", Lap, IcPlain }, { "position", Position, IcPlain },
-    { "brake bias", BrakeBias, IcPlain }, { "air temperature", AirTemp, IcPlain }
+    { "brake bias", BrakeBias, IcPlain }, { "air temperature", AirTemp, IcPlain },
+    // Turbo: bar, absolute, then above the air outside, as most gauges show it
+    { "boost", Boost, IcPlain }, { "boost gauge", BoostGauge, IcPlain },
+    // Hybrid cars: %, MJ used since the start of the lap, kW (negative: the battery is charged)
+    { "charge", Charge, IcBattery }, { "energy lap", EnergyLap, IcPlain }, { "electric power", ElectricPower, IcPlain }
 };
 
 const unsigned int Off = 0xffffff16, Red = 0xff2418ff, Amber = 0xffa012ff, Green = 0x30e050ff, Blue = 0x3a7dffff,
@@ -351,9 +355,11 @@ SDCockpit::SDCockpit(tCarElt *c) : car(c), root(new osg::Switch), last(-1000.0),
 
         d->width = num("width", 0.012f);
         d->height = num("height", d->width);
-        d->min = num("min", d->type == Display::ShiftLights ? 0.80f : d->signal == Water ? 50.0f : d->signal == Oil ? 50.0f : 0.0f);
+        d->min = num("min", d->type == Display::ShiftLights ? 0.80f : d->signal == Water ? 50.0f : d->signal == Oil ? 50.0f
+                     : d->signal == ElectricPower ? -200.0f : 0.0f);
         d->max = num("max", d->type == Display::ShiftLights ? 0.98f : d->signal == Water ? 130.0f : d->signal == Oil ? 170.0f
-                     : d->signal == Fuel ? (float)car->_tank : d->signal == Speed ? 300.0f : 10000.0f);
+                     : d->signal == Fuel ? (float)car->_tank : d->signal == Speed ? 300.0f : d->signal == Boost ? 3.0f : d->signal == BoostGauge ? 2.0f
+                     : d->signal == Charge ? 100.0f : d->signal == EnergyLap ? 5.0f : d->signal == ElectricPower ? 200.0f : 10000.0f);
         d->warning = num("warning", d->signal == Water ? (float)car->_engineMaxTempWater + 2.0f : d->signal == Oil ? 140.0f : d->signal == Fuel ? 5.0f : 0.0f);
         d->below = d->signal == Fuel || d->signal == FuelLaps;
         d->minAngle = num("min angle", 225.0f);
@@ -447,6 +453,11 @@ double SDCockpit::value(int signal) const
     case LastLap: return car->_lastLapTime;
     case BestLap: return car->_bestLapTime;
     case AirTemp: return K2C(car->_airtemp);
+    case Boost: return car->priv.boost;
+    case BoostGauge: return car->priv.boostMax > 0.0f ? car->priv.boost - 1.0 : 0.0;
+    case Charge: return car->priv.charge * 100.0;
+    case EnergyLap: return car->priv.energyLap;
+    case ElectricPower: return car->priv.electricPower;
     case BrakeBias: return car->setup.brakeRepartition.value * 100.0;
     default: return 0.0;
     }
@@ -473,6 +484,11 @@ std::string SDCockpit::text(int signal) const
     case Fuel:
     case BrakeBias:
         snprintf(buf, sizeof(buf), "%.1f", v);
+        return buf;
+    case Boost:
+    case BoostGauge:
+    case EnergyLap:
+        snprintf(buf, sizeof(buf), "%.2f", v);
         return buf;
     case Water:
     case Oil:

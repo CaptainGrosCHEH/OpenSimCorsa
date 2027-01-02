@@ -39,6 +39,7 @@ SoundInterface::SoundInterface(float sampling_rate, int n_channels)
 	metal_skid_sound=NULL;
 	axle_sound=NULL;
 	turbo_sound=NULL;
+	electric_sound=NULL;
 	backfire_loop_sound=NULL;
 	for (i = 0; i<NB_CRASH_SOUND; i++) {
 		crash_sound[i]=NULL;
@@ -89,6 +90,7 @@ SoundInterface::SoundInterface(float sampling_rate, int n_channels)
 	turbo.snd=NULL;
 	turbo.max_vol=0.0f;
 	turbo.id=0;
+	electric=turbo;
 	axle.schar=NULL;
 	axle.snd=NULL;
 	axle.max_vol=0.0f;
@@ -220,6 +222,10 @@ void SoundInterface::setTurboSound (const char* sound_name)
 {
 	Sound* sound = addSample (sound_name, ACTIVE_VOLUME|ACTIVE_PITCH, true);
 	turbo_sound = sound;
+}
+void SoundInterface::setElectricSound (const char* sound_name)
+{
+	electric_sound = addSample (sound_name, ACTIVE_VOLUME|ACTIVE_PITCH, true);
 }
 void SoundInterface::setBackfireLoopSound (const char* sound_name)
 {

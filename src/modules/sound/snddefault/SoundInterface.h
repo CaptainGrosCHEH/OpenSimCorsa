@@ -81,6 +81,7 @@ class SoundInterface {
 	Sound* metal_skid_sound; ///< metal skidding on metal 
 	Sound* axle_sound; ///< axle/gear spinning sound
 	Sound* turbo_sound; ///< turbo spinning sound
+	Sound* electric_sound; ///< motor of hybrid cars
 	Sound* backfire_loop_sound; ///< exhaust backfire sound
 	Sound* crash_sound[NB_CRASH_SOUND]; ///< list of crash sounds
 	Sound* bang_sound; ///< sounds when suspension fully compressed
@@ -104,6 +105,7 @@ class SoundInterface {
 	QueueSoundMap metal_skid;
 	QueueSoundMap backfire_loop;
 	QueueSoundMap turbo;
+	QueueSoundMap electric;
 	QueueSoundMap axle;
 
 	/// Current global gain [0, 1] and mute flag. 
@@ -152,6 +154,7 @@ class SoundInterface {
 	void setMetalSkidSound (const char* sound_name);
 	void setAxleSound (const char* sound_name);
 	void setTurboSound (const char* sound_name);
+	void setElectricSound (const char* sound_name);
 	void setBackfireLoopSound (const char* sound_name);
 	void setCrashSound (const char* sound_name, int index);
 	void setBangSound (const char* sound_name);
