@@ -11,6 +11,7 @@ def dr(s): h=ang(s);return np.array([math.sin(h),-math.cos(h)]),np.array([math.c
 exec(open('flore.py').read())
 def arbre(x,y,h,k,niv=0):
     z=gz(x,y)-.1;CLE[0]=niv<1
+    if niv<1: contact(x,y,rg.uniform(1.5,2.3),True,.05)
     if k=='p': pin(x,y,z,h,niv)
     else: feuillu(x,y,z,h,niv,k,bas=rg.uniform(.08,.2) if niv<2 else .05)
 CB=CO.buffer(.9)   # troncs juste derriere la barriere ; les branches avancent jusqu'au bord de la route, pas dessus
@@ -41,15 +42,21 @@ for sd in (1,-1):
     s=-10.
     while s<LR+8:
         l=lim(sd,s);p=off(s,sd*(l+rg.uniform(.4,1.5)));w=unloc(p);bois_=masque(FO,w)[0]
-        if bois_ or l<HW+5: buisson(*p,gz(*p)-.12,rg.uniform(1.,2.9))
+        if bois_ or l<HW+5: h_=rg.uniform(1.,2.9);buisson(*p,gz(*p)-.12,h_);contact(*p,h_*.75,True,.045)
         s+=rg.uniform(2.1,3.2)
     s=-10.
     while s<LR+8:
         l=lim(sd,s);z=ZS(s);libre=not(SA-3<s<SA+3 or SD-3<s<SD+3)
         for o,pr in ((TR+rg.uniform(-.05,.3),.9),(TR+rg.uniform(-.25,.35),.6),(TR+rg.uniform(.3,1.1),.8),(TR+rg.uniform(1.,2.4),.6),(rg.uniform(TR+2,max(TR+2.1,l)),.4),(l+rg.uniform(0,4),.3)):
             if rg.random()<pr and libre:
-                p=off(s+rg.uniform(-.6,.6),sd*o);zz=z if o<l else gz(*p);w=unloc(p);touffe(*p,zz-.03,rg.uniform(.16,.42) if o<TR+.5 else rg.uniform(.2,.62),(not masque(FO,w)[0]) and sec(w))
+                p=off(s+rg.uniform(-.6,.6),sd*o);zz=z if o<l else gz(*p);w=unloc(p);ht=rg.uniform(.16,.42) if o<TR+.5 else rg.uniform(.2,.62)
+                if ht>.34 and o<l: contact(*p,ht*1.05,False,.02)
+                touffe(*p,zz-.03,ht,(not masque(FO,w)[0]) and sec(w))
         s+=rg.uniform(.75,1.1)
+for sd in (1,-1):                    # feuilles mortes sur les bas-cotes en foret
+    for s in np.arange(-8,LR+6,1.7):
+        l=lim(sd,s)
+        if masque(FO,unloc(off(s,sd*(l+1.))))[0]: o=rg.uniform(TR-.25,max(TR,l-.4));p=off(s+rg.uniform(-.7,.7),sd*o);mortes(*p,rg.uniform(.45,.85))
 for s in np.arange(-10,LR+10,.33):  # la ou la physique pousse le gravier : milieu, 1,75 m, et bords
     c=rg.random();o=rg.normal(0,.2) if c<.2 else rg.choice((-1,1))*(rg.normal(1.78,.26) if c<.8 else rg.uniform(2.3,3.4))
     p=off(s+rg.uniform(-.3,.3),o);pierre(*p,ZS(s)+orn(o),float(np.clip(rg.lognormal(-3.5,.42),.016,.075))*(1. if abs(o)<2.3 else 1.5))
@@ -74,17 +81,17 @@ def rond(p,z,h,r,tex,n=5,ch=None):      # petit poteau rond
     ch=ch or f'S{int(p[0]//160)}_{int(p[1]//160)}'
     for j in range(n): q,w=[np.array([p[0]+r*math.cos(2*math.pi*k/n),p[1]+r*math.sin(2*math.pi*k/n),z]) for k in (j,j+1)];quad(tex,ch,q,w,w+UP*h,q+UP*h)
     M.add(tex,ch,[np.array([p[0]+r*math.cos(2*math.pi*k/n),p[1]+r*math.sin(2*math.pi*k/n),z+h]) for k in range(n)],[(0,k,k+1) for k in range(1,n-1)],[(.5,.98)]*n,False,True)
-def balise(s,o): p=off(s,o);rond(p,ZS(s)-.1 if abs(o)<lim(1 if o>0 else -1,s) else gz(*p)-.1,1.1,.07,'lc-balise.png')      # balise J1 : souple, blanche a bande rouge
+def balise(s,o): p=off(s,o);rond(p,ZS(s)-.1 if abs(o)<lim(1 if o>0 else -1,s) else gz(*p)-.1,1.1,.07,'lc-balise.png');contact(*p,.3,True,.02)      # balise J1 : souple, blanche a bande rouge
 libre=lambda s:not(SA-25<s<SA+25 or SD-25<s<SD+12)
 # bornes de pierre tous les 100 m, piquets de bois irreguliers au bord des champs
 for i,s in enumerate(np.arange(SD+100,LR,100.)):
     sd=-1 if i%2 else 1
-    if libre(s): p=off(s,sd*(TR+.95));rond(p,ZS(s)-.15,.62,.15,'lc-borne.png',6)
+    if libre(s): p=off(s,sd*(TR+.95));rond(p,ZS(s)-.15,.62,.15,'lc-borne.png',6);contact(*p,.42,True,.02)
 np_=0
 for sd in (1,-1):
     s=-5.
     while s<LR:
-        if lim(sd,s)>HW+4 and libre(s): p=off(s,sd*(TR+rg.uniform(1.15,1.55)));rond(p,ZS(s)-.2,rg.uniform(.95,1.35),.045,'lc-bois.png',4);np_+=1
+        if lim(sd,s)>HW+4 and libre(s): p=off(s,sd*(TR+rg.uniform(1.15,1.55)));rond(p,ZS(s)-.2,rg.uniform(.95,1.35),.045,'lc-bois.png',4);contact(*p,.28,True,.02);np_+=1
         s+=rg.uniform(9,15) if rg.random()<.9 else rg.uniform(25,60)
 # vitesse estimee de chaque endroit, pour savoir ou l'on freine : 0,6 g en virage, freinage 5 m/s2, relance 4 m/s2, 185 km/h au plus
 vs=np.minimum(51.,np.sqrt(5.9/np.maximum(np.abs(gaussian_filter1d(GK,2.)),1e-4)));va=vs.copy()

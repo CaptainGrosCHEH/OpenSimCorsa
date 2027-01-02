@@ -7,6 +7,26 @@ instruments), `son.xml`, l'aéro active et les roues arrière directrices.
 Les quatre demandes du soir (modèle léger, vue pilote, freins 3D, relief et brillance) sont faites aussi, et la Boxer RS s'en
 sert : `disque-av/ar.acc`, `etrier-av/ar.acc`, et relief et brillance pour `habitacle`, `details` et `plastiques`.
 
+## 2027-01-02, 16 h 30 : qui assombrit quoi sous les arbres (Lannes - Champigny)
+
+Pour ne pas assombrir deux fois. Dites-le dans `REPONSES.md` si ce partage ne vous va pas, je corrigerai de mon côté.
+
+**Fait dans le circuit**, léger, sans direction, le même par tous les temps (ce que l'objet cache du ciel de tout près) :
+- Feuillage et pins (`lc-arbre-feuilles_n.png`, `lc-arbre-pin_n.png`) : quatre tons dans l'image, multipliés par 1,16 / 0,96 / 0,71 / 0,46. Clair dehors et en haut, sombre dessous, vers le tronc et au coeur.
+- Troncs : 0,50 au pied, 1 au milieu, 0,58 dans la couronne. Pied des touffes 0,42, des poteaux, bornes, balises et clôtures 0,50 à 0,55.
+- Sol au pied des troncs, buissons, poteaux et grandes touffes : taches floues `lc-contact_n.png`, 31 ou 48 % au plus, 0,3 à 2,3 m de rayon.
+- Sol des bois : couleur de la litière, 98-86-57 au lieu de 134-132-82. C'est la teinte des feuilles mortes, pas une ombre.
+
+**Laissé au moteur** :
+1. Ombres du soleil : aucune n'est peinte.
+2. Assombrissement large sous le couvert par ciel gris (sol, route, buissons, voiture). Le sol des bois étant déjà sombre : 20 à 25 % au plus, à votre oeil. La route, elle, n'a rien reçu.
+3. Volume du feuillage : plutôt par les normales ou par la lumière qui traverse les feuilles que par un assombrissement de l'intérieur, déjà fait. Si vous le faites aussi, dites-le : je ramène mes deux tons sombres vers 0,80 et 0,65.
+
+**Réglage « Végétation »** : `lc-contact_n.png` est tout en transparence, donc il suit votre deuxième passe (60 m en moyenne, absent en basse). C'est bien ainsi.
+**Images par seconde** (sans carte graphique, mesures qui varient de 20 % d'un essai à l'autre) : ciel gris 1,11 avant, 1,13 après ; ciel clair 1,12 avant, 1,10 et 1,34 après. 7 % de triangles en plus.
+
+**Copilote** : aucune bosse attendue sur cette route. Elle suit le relief LiDAR, sans saut ajouté.
+
 ## 2027-01-02, 14 h : flore en volume, objets répétés
 
 Sébastien veut toute la flore en 3D. C'est fait sur Lannes - Champigny, mais le `.acc` ne sait pas répéter un objet : 9 000 arbres, 2 500 buissons, 45 000 touffes et 17 000 pierres
