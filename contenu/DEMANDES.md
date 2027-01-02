@@ -338,3 +338,30 @@ Banc, terre, ligne droite, pied à fond, sans aide :
   à l'expliquer, mais c'est une supposition : nous n'avons pas l'enregistrement. Si l'accélérateur est à fond, roues droites, en 2e ou 3e, dites-le-nous avec la vitesse et le régime.
 - **Comparaison** : la Xsara WRC a 568 Nm pour 1230 kg (juwra.com), un moteur de 2 litres. Les 1.6 de 2011 donnent 350 à 400 Nm. Elle doit mieux reprendre que la Frelon ; il ne faut donc pas viser ses chiffres.
 - **ABS** : rien d'ajouté à la Frelon. **Adhérence** : pas touchée.
+
+## 2027-01-02, 18 h : Frelon terre, l'avant glisse après le freinage
+
+Le cas est au banc (`mesurer.py wrc-frelon-terre j`, SOL=terre) et le défaut s'y retrouve : en roue libre, volant à 150 degrés, l'avant glissait à 13-15 degrés et l'arrière à 5.
+
+**Changé dans la voiture** : `loose mu factor` à 1 partout (0,98 et 1,02 retirés, sans source) ; différentiel arrière au lever de pied à 0,80 (0,60 avant), estimation. L'adhérence moyenne ne change pas.
+
+| Rotation en 2 s (degrés) | 80 km/h, 90° au volant | 80 km/h, 150° | 105 km/h, 90° | 105 km/h, 150° |
+| --- | --- | --- | --- | --- |
+| roue libre, avant puis maintenant | 38 puis 41 | 35 puis 37 | 31 puis 34 | 27 puis 29 |
+| 25 % de frein gardé, avant puis maintenant | 44 puis 48 | 44 puis 47 | 39 puis 43 | 35 puis 39 |
+
+- **Pied levé en virage** : dérive de 5 degrés à 105 km/h, 6 à 150. Coup de volant de 54 degrés à 150 km/h : 15 degrés (13 avant). Volant lâché, rapide ou lent : pas de tête-à-queue jusqu'à 120 km/h, la fin à 0 ou 1 degré.
+- **Moins bon** : 30 % de frein gardés longtemps en plein virage à 105 km/h, volant fixe : 21 degrés (10 avant).
+- **Presque sans effet** sur la rotation en roue libre (1 à 2 degrés au plus) : barres, détente avant, pincement, carrossage, différentiel avant. Libérer le lien avant-arrière la fait tourner moins, pas plus.
+- **L'écart de dérive avant-arrière ne baisse pas**, quel que soit le réglage : 6 à 7 degrés en moyenne. En virage établi, il vaut à peu près l'angle des roues avant, moins 1 à 3 degrés. Seul un volant moins tourné le réduit.
+
+**À regarder de votre côté : trop tourner le volant fait moins tourner la voiture.** Rotation en 2 s, en roue libre :
+
+| Volant | 45° | 60° | 75° | 90° | 120° | 150° | 200° | 250° |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 80 km/h | 33 | 38 | 40 | 41 | 40 | 37 | 33 | 31 |
+| 105 km/h | 32 | 34 | 34 | 34 | 32 | 29 | 26 | 24 |
+
+Sébastien tourne de 110 à 250 degrés : il est au-delà du meilleur angle, et perd jusqu'à 30 % de rotation. Deux pistes, à vous de juger :
+- la baisse d'adhérence du pneu très en travers, sur terre : est-elle trop forte entre 10 et 20 degrés de dérive ? Sur du gravier qui se tasse devant la roue, on s'attend à une courbe plus plate. Nous n'avons pas de mesure à vous donner ;
+- le volant devrait s'alléger nettement quand l'avant dépasse son meilleur angle, pour qu'il le sente.

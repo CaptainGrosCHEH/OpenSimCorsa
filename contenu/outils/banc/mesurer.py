@@ -3,7 +3,7 @@
 
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
   mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
-            v (coup de volant a 150 km/h), b (pedale qui bloque, a 60, 80, 110 et 150 km/h), m (levier de frein a main qui bloque), i (frein a l'entree d'un virage), r (volant lache en plein virage ; BANC_LAG=0.4 : volant lent, 0.15 par defaut)
+            v (coup de volant a 150 km/h), b (pedale qui bloque, a 60, 80, 110 et 150 km/h), m (levier de frein a main qui bloque), i (frein a l'entree d'un virage), j (mise en virage juste apres un freinage : roue libre, 25 % de frein, plein gaz), r (volant lache en plein virage ; BANC_LAG=0.4 : volant lent, 0.15 par defaut)
             p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve), e (epingle, volant tenu a 171 degres sur 270 : glisse avant et arriere), u (bosses : charge des roues et secousses, avec SOL=terre)
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
 Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc. SOL=terre : la meme piste, en terre ; BOSSES=0.02 : bosses de 20 mm au lieu de 8.
@@ -130,6 +130,18 @@ if 'i' in quoi:          # frein a l'entree d'un virage : la voiture tourne-t-el
         for f in (.0001, .2, .3, .4):
             r = [q for q in essai('s', v, b, f) if q['phase'] == 2]; a = [q for q in r if 1.5 < q['t'] - r[0]['t'] < 3.5 and q['v'] > 25]
             print('entree de virage a %d km/h, frein %.0f %% : tourne de %.0f degres en 2 s, derive %.0f degres au plus' % (v, 100 * f, abs(math.degrees(sum(q['yaw'] * (w['t'] - q['t']) for q, w in zip(a, a[1:])))), max(abs(math.degrees(q['beta'])) for q in a)))
+if 'j' in quoi:          # mise en virage apres un freinage : pedale relachee en 0,3 s en braquant ; derive des pneus, et lacet
+    g = lambda r, k: math.degrees(math.asin(min(1, statistics.mean(abs(q[k]) for q in r)))) if r else 0
+    for w in (80, 105):
+        for deg in (90, 150):
+            for s, nom in (('r', 'roue libre'), ('f', '25 % de frein'), ('g', 'plein gaz')):
+                os.environ.update(BANC_W=str(w), BANC_S=s); r = [q for q in essai('j', w + 35, deg / 270) if q['phase'] == 2]
+                i = next((k for k, q in enumerate(r) if abs(q['steer']) > .1 and q['v'] <= w), None)
+                if i is None: print('mise en virage : vitesse non atteinte'); continue
+                t0 = r[i]['t'] - .1; f = [q for q in r[:i] if q['v'] < w + 15]; a = [q for q in r if .6 < q['t'] - t0 < 1.2]; b = [q for q in r if 1.5 < q['t'] - t0 < 2.5 and q['v'] > 25]
+                c = [q for q in r if 0 <= q['t'] - t0 < 2]; tourne = abs(math.degrees(sum(q['yaw'] * (n['t'] - q['t']) for q, n in zip(c, c[1:])))); ch = lambda r: 100 * statistics.mean((q['fz0'] + q['fz1']) / max(1, sum(q['fz%d' % k] for k in range(4))) for q in r) if r else 0
+                print('mise en virage a %3d km/h, %3d degres, %-13s : frein %.2f g, %2.0f %% devant ; a 0,9 s avant %4.1f arriere %4.1f ; a 2 s avant %4.1f arriere %4.1f, %2.0f %% devant ; lacet max %2.0f ; tourne de %2.0f degres en 2 s ; derive max %2.0f' % (w, deg, nom,
+                      -statistics.mean(q['gx'] for q in f) if f else 0, ch(f), g(a, 'a0'), g(a, 'a2'), g(b, 'a0'), g(b, 'a2'), ch(b), max(abs(math.degrees(q['yaw'])) for q in c), tourne, max(abs(math.degrees(q['beta'])) for q in r[i:])))
 if 'u' in quoi:          # ecart type de la charge : plus il est petit, plus le pneu accroche ; secousses : ce que sent le pilote
     for v in (80, 140):
         t = essai('u', v); z = t[0]; r = [q for q in t if q['phase'] == 2]; r = [q for q in r if q['t'] - r[0]['t'] > 2]

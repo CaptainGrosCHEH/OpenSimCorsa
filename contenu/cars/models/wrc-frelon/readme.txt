@@ -32,7 +32,8 @@ Version terre : variante "wrc-frelon-terre" (contenu/variantes/), categorie WRC-
   Freins : disques de 300 mm et etriers a quatre pistons aux quatre roues (fiche DS3 WRC), pistons de 36 et 42 mm comme la Ford Focus WRC terre (catalogue Brembo
     Racing 2012). Pression 8900 kPa, 68 % devant, frein a main 5500 kPa : estimations, reglees au banc. Blocage vers 85-90 % de pedale freins chauds, 60-65 % du levier.
     Sur la route, ce frein a main ne bloque pas l'arriere : prendre la version asphalte.
-  Adherence sur terre : 0,98 devant, 1,02 derriere. Estimation : une WRC a quatre pneus identiques, mais a 1 partout l'arriere part trop vite au frein en virage.
+  Adherence sur terre : la meme aux quatre roues (1), car une WRC a quatre pneus identiques.
+  Differentiel arriere, verrouillage au lever de pied : 0,80, comme la version asphalte. Estimation.
   Barres 6 et 12 kN/m, plus fermes derriere : usage en rallye (focaljet.com, forum), valeurs estimees.
   Amortisseurs refaits le 2027-01-02 avec le pneu qui s'ecrase : regles au banc sur les bosses, et pour encaisser une chute de 0,6 m (calcul).
   Sur la terre, la version asphalte garde des pneus de route : il n'y a pas de pneu terre pour ses jantes de 18 pouces.

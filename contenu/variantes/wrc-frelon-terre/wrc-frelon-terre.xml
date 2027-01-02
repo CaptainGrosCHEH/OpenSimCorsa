@@ -750,14 +750,14 @@
 		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="1.5 WAY LSD"/>
 		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
 		<attnum name="max slip bias" min="0.05" max="0.9" val="0.65"/>
-		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.6"/>
+		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.8"/>
 		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
 		<attnum name="ratio" val="1.0"/>
 		<attnum name="efficiency" val="0.98"/>
 	</section>
 
 	<section name="Front Right Wheel">
-		<attnum name="loose mu factor" val="0.98"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -786,7 +786,7 @@
 	</section>
 
 	<section name="Front Left Wheel">
-		<attnum name="loose mu factor" val="0.98"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -815,7 +815,7 @@
 	</section>
 
 	<section name="Rear Right Wheel">
-		<attnum name="loose mu factor" val="1.02"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="-0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>
@@ -844,7 +844,7 @@
 	</section>
 
 	<section name="Rear Left Wheel">
-		<attnum name="loose mu factor" val="1.02"/>
+		<attnum name="loose mu factor" val="1"/>
 		<attnum name="ypos" unit="m" val="0.809"/>
 		<attnum name="rim diameter" unit="in" val="15"/>
 		<attnum name="tire width" unit="mm" val="185"/>

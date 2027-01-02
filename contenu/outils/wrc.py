@@ -115,7 +115,6 @@ write(c, 'contenu/cars/models/%s/%s.xml' % (ID, ID))
 # ESTIME : centre de gravite a 0,42 m (caisse plus haute que sur asphalte), ressort arriere, barres, hauteur, pont, pneus, amortisseurs.
 # Amortisseurs, avec le pneu qui s'ecrase (banc, essai u, et speciale Lannes - Champigny) : detente plus douce qu'avant, la charge des roues varie moins ;
 # compression rapide plus ferme, pour encaisser une chute de 0,6 m sans talonner (calcul d'un quart de voiture). Ressorts de 30 a 45 N/mm et barres : presque sans effet.
-# Differentiel arriere au lever de pied : de 0,2 a 0,8, l'appel-contre-appel ne change que de 1 a 2 degres (banc, essai c) ; 0,6 garde.
 IDT = ID + '-terre'; PONT_TERRE = 4.3
 c.text = c.text.replace(ID, IDT).replace('name="%s"' % NOM, 'name="%s Terre"' % NOM)
 c.set('Car', 'category', CAT + '-Terre')      # a part : sinon le jeu mele les deux versions parmi les adversaires
@@ -128,15 +127,14 @@ c.set('Car', 'GC height', 0.24); c.set('Central Differential', 'ratio', PONT_TER
 # Repartition 68 % devant : la charge sur l'avant en freinant a 0,7 g (calcul, 67 a 68 %). Frein a main : blocage de l'arriere vers 60 a 65 % du levier sur terre
 # (banc, essai m). A fond, il ne bloque plus l'arriere sur route : il faudrait le double de pression
 c.set('Brake System', 'max pressure', 8900); c.set('Brake System', 'front-rear brake repartition', 0.68); c.set('Brake System', 'emergency brake pressure', 5500)
-c.set('Front Differential', 'coast max slip bias', 0.15); c.set('Rear Differential', 'coast max slip bias', 0.60)
+c.set('Front Differential', 'coast max slip bias', 0.15); c.set('Rear Differential', 'coast max slip bias', 0.80)     # comme sur asphalte ; ESTIMATION. Presque rien en roue libre, mais l'arriere part moins avec le frein en virage
 # Barres : l'arriere plus ferme que l'avant aide a tourner (usage en rallye, focaljet.com, forum) ; valeurs estimees. Petit effet au banc
 c.set('Front Anti-Roll Bar', 'spring', 6); c.set('Rear Anti-Roll Bar', 'spring', 12)
 for w in WHEELS:
     av = w.startswith('Front'); cote = -1 if 'Right' in w else 1; s = w + ' Wheel'
     for k, v in (('rim diameter', 15), ('tire width', 185), ('tire height-width ratio', 0.727), ('camber', -1.5 if av else -1.0), ('mass', 20), ('inertia', 1.15), ('wear', 0.9)): c.set(s, k, v)
-    # Les quatre pneus sont identiques sur la vraie : 1 partout serait juste, mais l'arriere part trop vite en freinant dans un virage. 0,98 et 1,02 : ESTIMATION,
-    # reglee au banc avec le moteur (essais i et r). Avant le 2027-01-02, 0,96 et 1,04 : ca sous-virait trop
-    c.set(s, 'loose mu factor', 0.98 if av else 1.02)
+    # Meme pneu aux quatre roues, comme la vraie : 1 partout. 0,96/1,04 puis 0,98/1,02 n'avaient pas de source et faisaient sous-virer a l'entree (banc, essai j)
+    c.set(s, 'loose mu factor', 1)
     c.range(s, 'ride height', 120, 220); c.set(s, 'ride height', 180); c.range(w + ' Suspension', 'spring', 15, 80)
     s = w + ' Suspension'
     for k, v in (('spring', 37 if av else 33), ('suspension course', 0.27), ('slow bump', 3.2 if av else 2.8), ('slow rebound', 4.3 if av else 3.8), ('fast bump', 3.3 if av else 2.9), ('fast rebound', 2.7 if av else 2.4)): c.set(s, k, v)

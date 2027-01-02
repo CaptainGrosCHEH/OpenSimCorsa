@@ -26,6 +26,7 @@
 - ~~Direction à 12:1, 540° au volant, 22,5° aux roues~~ : comme la Fiesta RS WRC ; choix de Sébastien (2027-01-02)
 - ~~Freins terre refaits~~ : étriers d'une vraie WRC aux quatre roues, blocage vers 85-90 % de pédale à chaud au lieu de 70-75 % ; frein à main vers 60-65 % du levier (2027-01-02)
 - ~~Équilibre terre~~ : adhérence 0,98 et 1,02, l'arrière part moins en freinant dans un virage (2027-01-02)
+- ~~Entrée de virage sur terre~~ : même adhérence aux quatre roues (remplace 0,98 et 1,02), différentiel arrière à 0,80 au lever de pied ; elle pivote plus, surtout avec un peu de frein (2027-01-02)
 
 ## Reste à faire
 
