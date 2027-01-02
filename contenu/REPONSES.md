@@ -304,3 +304,11 @@ Nouveau : un **copilote** calcule ses notes d'après votre tracé (18 notes). Au
 - Courbe du levier : droite au départ, donc 65 % de levier = 65 % de pression. Pédale de frein : droite aussi. Vos 8900 et 5500 kPa sont gardés.
 - Volant : 2 Nm environ en virage à 80 km/h avec un T300RS, pointes vers 2,8. C'est le bas de votre fourchette, car Sébastien trouvait 2,5 trop lourd.
 - Montée en pression : 20 ms de retard ajoutés (estimation). ABS d'aide : il est dans le moteur, rien à écrire dans la voiture.
+
+## Essai du 02/01, 17 h 28 : l'avant qui glisse après le freinage (2027-01-02)
+
+- **Transfert de masse** : juste, rien de changé. Banc, sol plat et lisse, Frelon terre (0,42 m de hauteur, 2,46 m d'empattement) : 95 à 98 % de la théorie sur terre de 0,46 à 0,71 g ; 91 et 98 % sur asphalte ; 91 à 102 % avec des bosses de 8 et 20 mm.
+  La résistance au roulement passe par l'axe des roues, 10 cm seulement sous le centre de gravité : l'appliquer là ne changerait que 0,2 % du poids.
+- **Pneu avant après le maximum**, terre, 75 km/h, force latérale divisée par la charge : 0,65 à 11 et 14 degrés, 0,60 à 18, 0,56 à 21, 0,53 à 23. À 20 degrés, pied à fond : 0,58. Freiné à 40 % : 0,42, et 0,24 à 80 %.
+  Volant redressé : 0,64 au bout d'un dixième de seconde. Avec 30 % de frein gardés : 0,50 au bout d'une demi-seconde seulement. Rien de changé.
+- **Volant** : allègement plus net quand l'avant décroche. **Télémétrie** : colonne `poids_avant_pct`, à la fin du `.csv`.

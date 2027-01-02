@@ -148,11 +148,13 @@ debut. Ton reglage actuel est repris ; refais-le dans le launcher si la barre
 Sur la Frelon WRC, il debraye seulement l'arriere : l'avant continue a tirer.
 Volant sur la terre : quatre messages, chacun avec son reglage dans le launcher
 (page Pilotage) et sa barre dans la telemetrie. Poids : il augmente dans le virage,
-baisse quand l'avant decroche, tire au contre-braquage quand l'arriere part. Sol :
+devient tout leger quand l'avant decroche (redresse un peu, il reprend), tire au
+contre-braquage quand l'arriere part. Sol :
 le gravier resiste quand tu tournes. Suspension : les grands mouvements. Grain :
 leger, different sur terre, gravier et herbe.
 Telemetrie (touche I) : les voitures a turbo montrent leur pression, en bar, et
 les hybrides leur batterie. La Frelon WRC a un turbo ; aucune n'est encore hybride.
+"Poids avant" : la part du poids sur les roues avant. Elle monte quand tu freines.
 
 TELEMETRIE
 I : affiche ou cache la telemetrie en course (pedales, volant, retour de force,
