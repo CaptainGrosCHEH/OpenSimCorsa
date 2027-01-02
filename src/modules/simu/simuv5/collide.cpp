@@ -40,10 +40,21 @@ void SimCarCollideZ(tCar *car)
     {
         wheel = &(car->wheel[i]);
 
+        if (wheel->settling > 0)
+        {
+            // Put there at the start or after a stop: on its wheels from the first step
+            dz = MAX(dz, wheel->susp.spring.x0 / wheel->susp.spring.bellcrank - wheel->rideHeight);
+            continue;
+        }
+
         if ( (wheel->state & SIM_SUSP_COMP)&&(!(wheel->state & SIM_WH_INAIR)) )
         {
-            dz = MAX(dz, wheel->susp.spring.packers - wheel->rideHeight);
-            wheel->rideHeight = wheel->susp.spring.packers;
+            // The tyre first takes what the suspension cannot: the shock is for the rim
+            const tdble deep = wheel->crush - wheel->tyreRoom - 0.01f;
+
+            if (deep <= 0.0f)
+                continue;
+            dz = MAX(dz, deep);
             RtTrackSurfaceNormalL(&(wheel->trkPos), &normal);
             dotProd = (car->DynGCg.vel.x * normal.x + car->DynGCg.vel.y * normal.y + car->DynGCg.vel.z * normal.z) * wheel->trkPos.seg->surface->kRebound;
             if (dotProd < 0.0f)
@@ -222,7 +233,6 @@ void SimCarCollideXYScene(tCar *car)
 		//SimSuspDamage(&wheel->susp, dotProd + SUSP_DAMAGE_CONST * SimDeltaTime);
 
 		SimWheelDamage(wheel, dotProd + WHEEL_ROT_DAMAGE * SimDeltaTime);
-		SimWheelUpdateRide(car, i);
 
         // If the car moves toward the barrier, rebound.
         if (dotProd < 0.0f)

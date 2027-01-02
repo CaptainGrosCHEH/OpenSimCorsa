@@ -662,12 +662,12 @@ SimCarUpdateForces(tCar *car)
         /* forces */
         F.F.x += car->wheel[i].forces.x;
         F.F.y += car->wheel[i].forces.y;
-        F.F.z += car->wheel[i].forces.z;
+        F.F.z += car->wheel[i].bodyFz;
         /* moments */
-        F.M.x += car->wheel[i].forces.z * car->wheel[i].staticPos.y +
+        F.M.x += car->wheel[i].bodyFz * car->wheel[i].staticPos.y +
             car->wheel[i].forces.y * (car->statGC.z + car->wheel[i].rideHeight);
         F.M.x += car->wheel[i].torques.x;
-        F.M.y -= car->wheel[i].forces.z * car->wheel[i].staticPos.x +
+        F.M.y -= car->wheel[i].bodyFz * car->wheel[i].staticPos.x +
             car->wheel[i].forces.x * (car->statGC.z + car->wheel[i].rideHeight);
         if (tumble > 0.0f)
         {
@@ -675,8 +675,8 @@ SimCarUpdateForces(tCar *car)
             tdble p[3];
 
             SimTumblePoint(car, car->wheel[i].staticPos.x, car->wheel[i].staticPos.y, -car->statGC.z, p);
-            F.M.x += tumble * car->wheel[i].forces.z * (p[1] - car->wheel[i].staticPos.y);
-            F.M.y -= tumble * car->wheel[i].forces.z * (p[0] - car->wheel[i].staticPos.x);
+            F.M.x += tumble * car->wheel[i].bodyFz * (p[1] - car->wheel[i].staticPos.y);
+            F.M.y -= tumble * car->wheel[i].bodyFz * (p[0] - car->wheel[i].staticPos.x);
         }
         F.M.y += car->wheel[i].torques.y;
         F.M.z += -car->wheel[i].forces.x * car->wheel[i].staticPos.y +

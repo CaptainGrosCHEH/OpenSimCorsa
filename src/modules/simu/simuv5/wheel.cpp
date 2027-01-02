@@ -30,6 +30,68 @@ static bool tyredeg_enabled(const tCar *car)
     return car->options->tyre_temperature && car->features & FEAT_TIRETEMPDEG;
 }
 
+// How much the tyre gives way under a load. T. B. Rhyne, Development of a Vertical Stiffness Relationship for Belted Radial
+// Tires, Tire Science and Technology 33 (2005): in kg/mm, from the pressure (kPa), the width and the rim (mm) and the height
+// of the sides (% of the width). Within a few % of the measures he gives.
+static void SimWheelTyreSpring(tCar *car, int index, tdble width)
+{
+    void *hdle = car->params;
+    tWheel *wheel = &(car->wheel[index]);
+    const tdble rim = GfParmGetNum(hdle, WheelSect[index], PRM_RIMDIAM, (char*)NULL, 0.33f) * 1000.0f;
+    const tdble side = MAX(0.02f, wheel->radius - rim / 2000.0f);
+    const tdble sn = width * 1000.0f, ar = MAX(20.0f, MIN(90.0f, 100.0f * side / width));
+    const tdble k = 0.00028f * (wheel->pressure / 1000.0f) * sqrt((1.03f - 0.004f * ar) * sn * (sn * ar / 50.0f + rim)) + 3.45f;
+
+    wheel->tyreK = MAX(60000.0f, GfParmGetNum(hdle, WheelSect[index], "tyre stiffness", (char*)NULL, k * 9807.0f));
+    // A few % of critical: rubber damps little. Usual order in quarter car models, an estimate for these tyres.
+    wheel->tyreC = MAX(0.0f, GfParmGetNum(hdle, WheelSect[index], "tyre damping", (char*)NULL,
+                                          2.0f * 0.05f * sqrt(wheel->tyreK * wheel->unsprung)));
+
+    const tdble still = wheel->weight0 / wheel->tyreK;
+
+    wheel->tyreRoom = MAX(0.01f, 0.70f * side - still);
+    // The belt is stiff: the contact is shorter than the chord of a circle crushed as much. 0.7: estimate.
+    wheel->patch = 0.7f * 2.0f * sqrt(2.0f * wheel->radius * still);
+    GfLogInfo("%s: wheel %d, tyre %.0f kN/m, %.0f N.s/m, unsprung mass %.0f kg, contact %.0f mm\n", car->carElt->_carName, index,
+              wheel->tyreK / 1000.0f, wheel->tyreC, wheel->unsprung, wheel->patch * 1000.0f);
+}
+
+// Load of the tyre on the ground, from how much it is crushed beyond the static one
+static tdble tyreLoad(const tWheel *wheel, tdble crush, tdble speed)
+{
+    const tdble spring = wheel->weight0 + wheel->tyreK * crush;
+
+    if (spring <= 0.0f)
+        return 0.0f;
+
+    // The rim through the tyre: a knock, that gives little back
+    const tdble rim = crush > wheel->tyreRoom ? 1.0e6f * (crush - wheel->tyreRoom) * (speed > 0.0f ? 1.0f : 0.15f) : 0.0f;
+
+    return MAX(0.0f, spring + wheel->tyreC * speed + rim);
+}
+
+// Bumps under the whole contact, and not at a point: the tyre swallows the shortest
+static tdble reliefUnder(const tCar *car, const tWheel *wheel, tdble width)
+{
+    const tTrackSurface *surface = wheel->trkPos.seg->surface;
+
+    if (surface->relief <= 0.0f)
+        return 0.0f;
+
+    static const tdble Along[3] = {-0.3873f, 0.0f, 0.3873f}, Weight[3] = {5.0f / 18.0f, 8.0f / 18.0f, 5.0f / 18.0f};
+    const tdble a = car->DynGCg.pos.az + wheel->steer, c = cos(a), s = sin(a);
+    tdble sum = 0.0f;
+
+    for (int i = 0; i < 3; i++)
+        for (int j = -1; j <= 1; j += 2)
+        {
+            const tdble x = Along[i] * wheel->patch, y = 0.2887f * j * width;
+
+            sum += 0.5f * Weight[i] * SimSurfaceRelief(surface, wheel->pos.x + x * c - y * s, wheel->pos.y + x * s + y * c);
+        }
+    return sum;
+}
+
 void SimWheelConfig(tCar *car, int index)
 {
     void *hdle = car->params;
@@ -224,6 +286,11 @@ void SimWheelConfig(tCar *car, int index)
     wheel->studs          = GfParmGetNum(hdle, WheelSect[index], "studs factor", (char*)NULL, 1.0f);
     wheel->relief         = 0.0f;
     wheel->tcsSlip        = 0.0f;
+    wheel->hubSet         = false;
+    wheel->settling       = 0;
+    wheel->crush = wheel->crushV = 0.0f;
+    // What hangs under the suspension besides the wheel: hub, caliper, half of the arms and of the shaft. 15 kg is an estimate.
+    wheel->unsprung       = MAX(8.0f, GfParmGetNum(hdle, WheelSect[index], "unsprung mass", (char*)NULL, wheel->mass + 15.0f));
 
     wheel->lfMin = MIN(0.9f, wheel->lfMin);
     wheel->lfMax = MAX(1.1f, wheel->lfMax);
@@ -506,6 +573,8 @@ void SimWheelReConfig(tCar *car, int index)
                   wheel->wearFactor);
     }
 
+    SimWheelTyreSpring(car, index, carElt->_tireWidth(index));
+
     x0 = setupRideHeight->value;
     SimSuspReConfig(car, &(wheel->susp), index, wheel->weight0, x0);
     GfLogInfo("SimuV4 MU = %.3f - Topt = %.2f - Tinit = %.2f - wear = %.2f\n",
@@ -552,7 +621,7 @@ void SimWheelUpdateRide(tCar *car, int index)
     if (wheel->trkPos.seg->kerb)
         wheel->trkPos.seg = RtTrackGetSeg(&(wheel->trkPos));
     {
-        const tdble relief = SimSurfaceRelief(wheel->trkPos.seg->surface, wheel->pos.x, wheel->pos.y);
+        const tdble relief = reliefUnder(car, wheel, car->carElt->_tireWidth(index));
 
         Zroad += relief;
         // What shakes the wheel, for the sound
@@ -561,29 +630,57 @@ void SimWheelUpdateRide(tCar *car, int index)
     }
     wheel->zRoad = Zroad;
 
-    // Wheel susp.x is not the wheel movement, look at SimSuspCheckIn, it becomes there scaled with
-    // susp->spring.bellcrank, so we invert this here.
-
-    tdble new_susp_x = (wheel->susp.x - wheel->susp.v * SimDeltaTime) / wheel->susp.spring.bellcrank;
-    tdble max_extend =  wheel->pos.z - Zroad;
     // On its side or on its roof, a car does not stand on its wheels
-    if (SimTumbleUp(car) < 0.5f)
-        max_extend = 10.0f;
-    wheel->rideHeight = max_extend;
+    const bool stands = SimTumbleUp(car) >= 0.5f;
+    const tdble bodyZ = wheel->pos.z;
+    const tdble height = bodyZ - Zroad;
+    const tdble most = wheel->susp.spring.xMax, least = wheel->susp.spring.packers;
 
-    if (max_extend > new_susp_x + 0.01)
+    wheel->rideHeight = stands ? height : 10.0f;
+    if (wheel->settling > 0)
+        wheel->settling--;
+    if (!wheel->hubSet || wheel->settling > 0 || fabs(bodyZ - wheel->lastZ) > 0.3f || fabs(bodyZ - wheel->hubZ) > most + 0.5f)
     {
-        wheel->susp.state = SIM_WH_INAIR;
-    }
-    else
-    {
-        wheel->susp.state = 0;
+        // First time, or the car has been moved
+        if (wheel->settling <= 0)
+            wheel->settling = 4;
+        wheel->hubSet = true;
+        wheel->hubZ = bodyZ - MAX(least, MIN(most, height));
+        wheel->hubV = 0.0f;
+        wheel->crush = Zroad - wheel->hubZ;
+        wheel->lastZ = bodyZ;
     }
 
-    if (max_extend < new_susp_x)
+    // The wheel moves first, as the body and the road under it have: comparing it with them a step late would take the load
+    // away on a climb.
+    const tdble bodyV = (bodyZ - wheel->lastZ) / SimDeltaTime;
+    tdble new_susp_x = bodyZ - (wheel->hubZ + wheel->hubV * SimDeltaTime);
+
+    wheel->lastZ = bodyZ;
+    wheel->susp.state = 0;
+    if (new_susp_x <= least || new_susp_x >= most)
     {
-        new_susp_x = max_extend;
+        // At the end of its travel, the wheel goes with the body
+        if (new_susp_x <= least)
+            wheel->susp.state |= SIM_SUSP_COMP;
+        new_susp_x = MAX(least, MIN(most, new_susp_x));
+        wheel->hubV = bodyV;
     }
+    wheel->hubZ = bodyZ - new_susp_x;
+    wheel->crushV = (Zroad - wheel->hubZ - wheel->crush) / SimDeltaTime;
+    wheel->crush = Zroad - wheel->hubZ;
+    wheel->forces.z = stands ? tyreLoad(wheel, wheel->crush, wheel->crushV) : 0.0f;
+    if (wheel->settling > 0)
+        wheel->forces.z = MIN(wheel->forces.z, wheel->weight0);
+    if (wheel->forces.z <= 0.0f)
+        wheel->susp.state |= SIM_WH_INAIR;
+
+    // Then its speed, from the suspension above and the tyre below. The dampers are so strong for its small mass that their
+    // change over the step has to be counted (linearly implicit), or the wheel would shake by itself at 500 Hz.
+    tdble slope;
+    const tdble pull = SimSuspForceAt(&(wheel->susp), new_susp_x, wheel->hubV - bodyV, &slope) + wheel->axleFz + wheel->axleFz3rd;
+
+    wheel->hubV += SimDeltaTime * (wheel->forces.z - pull) / (wheel->unsprung + SimDeltaTime * (slope + wheel->tyreC));
 
     tdble prex = wheel->susp.x;
     tdble prev = wheel->susp.v;
@@ -732,50 +829,14 @@ void SimWheelUpdateForce(tCar *car, int index)
     // check suspension state
     wheel->state |= wheel->susp.state;
 
-    if ( ((wheel->state & SIM_SUSP_EXT) == 0) && ((wheel->state & SIM_WH_INAIR) == 0) )
-    {
-        wheel->forces.z = axleFz + wheel->susp.force + wheel->axleFz3rd;
-
-        if (car->features & FEAT_FIXEDWHEELFORCE)
-        {
-            wheel->susp.v -= wheel->susp.spring.bellcrank * SimDeltaTime * wheel->forces.z / wheel->mass;
-        }
-        else
-        {
-            wheel->susp.v -= wheel->susp.spring.bellcrank * SimDeltaTime * wheel->susp.force / wheel->mass;
-        }
-
-        if (wheel->forces.z < 0.0f)
-        {
-            wheel->forces.z = 0.0f;
-        }
-    }
-    else
-    {
-        if (wheel->state & SIM_SUSP_EXT)
-        {
-            /* calculate the force needed to reach susp->spring.xMax
-             * it becomes 0 from the 2. time step being extended
-             * works even if both SIM_SUSP_EXT and SIM_WH_INAIR is set */
-            wheel->forces.z = -wheel->susp.a * wheel->mass / wheel->susp.spring.bellcrank;
-            wheel->susp.v = 0.0f;
-        }
-        else
-        { //SIM_WH_INAIR is set, but SIM_SUSP_EXT is not
-            wheel->forces.z = axleFz + wheel->susp.force + wheel->axleFz3rd;
-
-            if (car->features & FEAT_FIXEDWHEELFORCE)
-            {
-                wheel->susp.v -= wheel->susp.spring.bellcrank * SimDeltaTime * wheel->forces.z / wheel->mass;
-            }
-            else
-            {
-                wheel->susp.v -= wheel->susp.spring.bellcrank * SimDeltaTime * wheel->susp.force / wheel->mass;
-            }
-
-            wheel->forces.z = 0.0f; /* zero for zero grip and prevent getting into the air */
-        }
-    }
+    // forces.z, the load of the tyre, comes from SimWheelUpdateRide. The body feels the suspension, and at the end of the travel
+    // of the wheel, the ground.
+    wheel->bodyFz = axleFz + wheel->susp.force + wheel->axleFz3rd;
+    if (wheel->state & SIM_SUSP_EXT)
+        wheel->bodyFz = wheel->forces.z;
+    else if (wheel->state & SIM_SUSP_COMP)
+        // Through the bump stop, a rubber that gives back half of what it takes (estimate)
+        wheel->bodyFz = MAX(wheel->bodyFz, wheel->forces.z * (wheel->crushV > 0.0f ? 1.0f : 0.5f));
 
     reaction_force = wheel->forces.z;
 
@@ -808,7 +869,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     // slip ratio = the spin velocity divided by its actual world velocity. A slip ratio of -1 means full braking lock; a ratio of 0 means the tire is spinning at the exact same rate as the road is disappearing below it. A slip ratio of 1 means it's spinning.
     wrl = wheel->spinVel * wheel->radius;
 
-    if ((wheel->state & SIM_SUSP_EXT) != 0)
+    if ((wheel->state & SIM_SUSP_EXT) != 0 && wheel->forces.z <= 0.0f)
     {
         sx = sy = 0.0f;
     }
@@ -842,7 +903,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     // A tyre has to roll some distance before its carcass is deflected enough
     // to give the side force of a new slip angle. The more it is loaded, the
     // longer that distance.
-    if ((wheel->state & SIM_SUSP_EXT) != 0)
+    if ((wheel->state & SIM_SUSP_EXT) != 0 && wheel->forces.z <= 0.0f)
     {
         wheel->slipLat = 0.0f;
     }

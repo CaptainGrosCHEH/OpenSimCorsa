@@ -35,6 +35,7 @@ typedef struct
     tdble	rollRes;	/* Rolling Resistance (summed over the car) */
     tdble	rideHeight;	/* height of the bottom of the car */
     tdble	zRoad;		/* z of the road */
+    tdble	bodyFz;		/* what the suspension pushes the body with; forces.z is the load of the tyre on the ground */
     t3Dd   	pos;	   	/* world related */
     t3Dd	bodyVel;	/* world related */
     tdble  	driveTq;   	/* engine torque */
@@ -81,6 +82,17 @@ typedef struct
 	tdble   LatMuFactor; /* lateral mu factor */
 	tdble   LongMuFactor; /* longitudinal mu factor */
 	tdble   looseMu;     /* grip on loose grounds, 1: usual for the compound */
+    /* The wheel moves between the suspension and a tyre that gives way */
+    tdble	tyreK;		/* N/m */
+    tdble	tyreC;		/* N.s/m */
+    tdble	tyreRoom;	/* m that the tyre can still be crushed from its static height before the rim touches */
+    tdble	patch;		/* m, length of the contact with the ground */
+    tdble	unsprung;	/* kg: wheel, hub, brake, part of the arms */
+    tdble	hubZ, hubV;	/* height of the wheel in the world, less its loaded radius */
+    tdble	crush, crushV;	/* m, beyond the static one */
+    tdble	lastZ;		/* of the body above the wheel */
+    bool	hubSet;
+    int 	settling;	/* steps left: just put there, maybe too low, to be raised without a shock */
     tdble	tcsSlip;	/* slip seen by the traction control */
 	tdble   studs;       /* of the tyres for snow, 1: rally */
 	tdble   relief;      /* bumps and ruts under it, in zRoad (m) */

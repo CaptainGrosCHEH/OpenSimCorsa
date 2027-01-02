@@ -506,7 +506,20 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
         box(right - 64, wy + 2, 6, 15, Dark);
         box(right - 64, wy + 2, 6, 15 * clamp(d.range > 0.0f ? d.travel / d.range : 0.0f, 0.0f, 1.0f), Blue);
         wy -= 20;
-        text(right, wy, 19, d.load < 5.0f ? Red : White, GFUI_ALIGN_HR, "%.0f", d.load);
+        // Over a third of a second: the bumps hide the weight that goes from one wheel to another. The file has every value.
+        static float calm[4];
+        static double before = -1e9;
+        static float share = 1.0f;
+
+        if (k == 0)
+        {
+            const double gone = s->currentTime - before;
+
+            share = gone < 0.0 || gone > 1.0 ? 1.0f : (float)(1.0 - exp(-gone / 0.33));
+            before = s->currentTime;
+        }
+        calm[k] += (d.load - calm[k]) * share;
+        text(right, wy, 19, calm[k] < 5.0f ? Red : White, GFUI_ALIGN_HR, "%.0f", calm[k]);
         wy -= 20;
         text(right, wy, 19, state, GFUI_ALIGN_HR, "%+.0f", d.slip);
         wy -= 20;

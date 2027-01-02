@@ -59,6 +59,7 @@ extern void SimCarUpdate2(tCar *car, tSituation*);
 
 extern void SimSuspCheckIn(tSuspension *susp);
 extern void SimSuspDamage(tSuspension* susp, tdble dmg);
+extern tdble SimSuspForceAt(tSuspension *susp, tdble x, tdble v, tdble *slope);
 extern void SimSuspUpdate(tSuspension *susp);
 extern void SimSuspConfig(tCar *car, void *hdle, const char *section, tSuspension *susp, int index);
 extern void SimSuspReConfig(tCar *car, tSuspension *susp, int index, tdble F0, tdble X0);

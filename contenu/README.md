@@ -229,6 +229,10 @@ Pendant la course, chaque roue balaie le gravier (6 % par passage, estimation), 
 Sources : J. Y. Wong, *Theory of Ground Vehicles* ; essais ESV 98-S2-W-36 et SAE 1999-01-1287 pour le gravier ; Svendenius (Lund) et VTI pour la neige et les clous.
 **Estimations** : les pneus terre, la boue avec ces pneus, la neige profonde et les clous de rallye. Une roue bloquée ou en grand angle pousse le gravier devant elle et freine mieux : sur la terre, l'ABS allonge le freinage.
 
+**Écrasement du pneu.** La roue est une vraie masse entre la suspension et un pneu qui s'écrase, et les bosses sont prises sur toute la longueur du contact. Le moteur calcule la raideur avec la pression,
+la largeur, le flanc et la jante (formule de Rhyne, *Tire Science and Technology* 33, 2005) : 209 kN/m pour un pneu terre de 15 pouces à 2 bar. On peut la donner, pour chaque roue :
+`tyre stiffness` en N/m, `tyre damping` en N.s/m (environ 300 par défaut) et `unsprung mass` en kg (sans lui : `mass` + 15 kg pour le moyeu, l'étrier et la moitié des bras, estimation).
+
 **Dans le fichier de la voiture**, pour chaque roue : `loose mu factor` (pneus meilleurs ou moins bons que la normale sur sol meuble, 1 par défaut) et `studs factor` (clous, 1 : clous de rallye ; environ 0,5 : clous de route).
 
 ## Moteur et transmission

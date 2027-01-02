@@ -116,6 +116,24 @@ void SimSuspCheckIn(tSuspension *susp)
 	susp->x *= susp->spring.bellcrank;
 }
 
+// Force at the wheel for a travel and a speed given at the wheel (speed: positive when the suspension is compressed), and how
+// fast it grows with that speed
+tdble SimSuspForceAt(tSuspension *susp, tdble x, tdble v, tdble *slope)
+{
+	const tdble keptX = susp->x, keptV = susp->v, bc = susp->spring.bellcrank;
+
+	susp->x = x * bc;
+	susp->v = v * bc;
+
+	const tdble force = (springForce(susp) + damperForce(susp)) * bc;
+	const tDamperDef *def = v < 0.0f ? &(susp->damper.rebound) : &(susp->damper.bump);
+
+	*slope = (fabs(susp->v) < def->v1 ? def->C1 : def->C2) * susp->damper.efficiency * bc * bc;
+	susp->x = keptX;
+	susp->v = keptV;
+	return force;
+}
+
 void SimSuspUpdate(tSuspension *susp)
 {
 	tdble prevforce = susp->force;
