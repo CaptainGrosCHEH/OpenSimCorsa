@@ -11,15 +11,15 @@ Modifications et creations pour OpenSimRacing, 2027 (contenu/outils/frelon/ et c
 phares, feux, aileron, lame, ouies, diffuseur, roues, freins, habitacle, arceau, sieges, instruments, peintures, physique.
 Son (son.xml) : moteur firing-order, licence MIT. Lettres : police Inter, licence SIL OFL 1.1.
 
-Turbo, d'apres les vraies WRC de 2011 (a regler quand le moteur du jeu aura ses cles) :
+Turbo, d'apres les vraies WRC de 2011 (reglages : section Engine de wrc-frelon.xml) :
   Pression : 2,5 bar absolus au plus, soit 1,5 bar au manometre (FIA, annexe J, article 255A, 2012 ; en.wikipedia.org/wiki/World_Rally_Car).
   Bride : 33 mm (juwra.com/rules_2011.html ; FIA). Elle plafonne le debit d'air : plus de puissance au-dela de 6000 tr/min environ.
   Turbo : le meme Garrett pour tous, environ 150 000 tr/min (redbull.com, turbocharging-world-rally-championship).
   Pleine pression : le couple annonce est au maximum des 3250 tr/min (juwra.com). Debut de la montee, vers 2000 tr/min : estimation.
   Couple : 350 Nm publies ; 400 Nm environ vers 4500 tr/min pour les 1.6 de ce reglement (iol.co.za, 2017, meme pression). Courbe ecrite a pleine pression.
   Anti-lag : present sur les WRC, de l'air va droit a l'echappement (fr/en.wikipedia.org, Antilag_system). Pression gardee pied leve :
-    "jusqu'a la pleine pression" selon Fast Ford (pressreader.com, 2014) ; 1 bar retenu, estimation.
-  Temps de reponse : environ 1 s sans anti-lag (thedrive.com), 0,2 a 0,3 s avec : estimation, pas de mesure trouvee.
+    "jusqu'a la pleine pression" selon Fast Ford (pressreader.com, 2014) ; 1 bar retenu sur 1,5 (anti-lag 0.67), estimation.
+  Temps de reponse : environ 1 s sans anti-lag (thedrive.com), turbo lag 0.5 dans le jeu : estimation.
   Soupape de decharge : aucune dans son.xml (bov = none), l'anti-lag en tient lieu ; a revoir si une source dit le contraire.
 
 Terre, pas encore reglee. Valeurs de depart, presque toutes estimees :

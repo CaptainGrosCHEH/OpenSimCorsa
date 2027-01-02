@@ -5,7 +5,7 @@ import cv2
 OUT=sys.argv[1]; EXP=float(sys.argv[2]) if len(sys.argv)>2 else 2.6; F2='/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'; W=1024; PX=4400      # points par metre d'ecran
 CAD=dict(pilote=(0,0,.184,.100),rapport=(0,460,.140,.042),copilote=(0,660,.158,.076))      # coin dans l'image, taille vue
 def repere(n): c,l,h,an=AFF[n]; a=math.radians(an); return np.array(c),np.array([-math.cos(a),math.sin(a),0]),np.array([math.sin(a),math.cos(a),0])
-TURBO=''      # manometre de pression : nom du signal a mettre ici quand le moteur l'aura (contenu/REPONSES.md) ; la place est libre sous la vitesse
+TURBO='boost gauge'      # manometre : bar au-dessus de l'air exterieur, sous la vitesse
 def dessin():
     k=2; im=Image.new('RGB',(W*k,W*k),(6,7,8)); d=ImageDraw.Draw(im); nu=Image.new('RGB',(W*k,W*k)); dn=ImageDraw.Draw(nu); gris,bl,am=(128,132,138),(232,234,236),(236,150,20)
     def p(n,a,b): X,Y,l,h=CAD[n]; return (X+(a+l/2)*PX)*k,(Y+(h/2-b)*PX)*k
@@ -37,7 +37,7 @@ def instruments():
     if TURBO: d('Pression du turbo','pilote',-.056,-.0410,type='bar',signal=TURBO,min=0,max=1.5,width=.060,height=.0070)
     for n,s,a,b,c in(('Eau','water temperature',.006,.0070,'#f4f6f8'),('Huile','oil temperature',.006,-.0145,'#f4f6f8'),('Essence','fuel',.006,-.0365,'#f4f6f8'),('Temps','lap time',.063,.0070,'#ffb020'),('Meilleur tour','best lap',.063,-.0145,'#f4f6f8'),('Tour','lap',.063,-.0365,'#f4f6f8')): d(n,'pilote',a,b,type='text',signal=s,width=.048,height=.0100,color=c)
     for n,s,a,b in(('Copilote : temps','lap time',-.040,.0130),('Copilote : dernier tour','last lap',.040,.0130),('Copilote : tour','lap',-.040,-.0240),('Copilote : vitesse','speed',.040,-.0240)): d(n,'copilote',a,b,type='text',signal=s,width=.066,height=.0140,color='#ffb020')
-    o=['<?xml version="1.0" encoding="UTF-8"?>','<!-- Instruments de la Frelon WRC. Explications : habillage/COCKPIT.md. Fabrique par contenu/outils/frelon/fin_hab_wrc.py -->','<!DOCTYPE params SYSTEM "../../../params.dtd">','<!-- Manometre du turbo : sa place est libre sous la vitesse (ecran du pilote). Il attend le nom du signal. -->','<params name="Cockpit" type="template">','\t<section name="Cockpit Displays">']
+    o=['<?xml version="1.0" encoding="UTF-8"?>','<!-- Instruments de la Frelon WRC. Explications : habillage/COCKPIT.md. Fabrique par contenu/outils/frelon/fin_hab_wrc.py -->','<!DOCTYPE params SYSTEM "../../../params.dtd">','<params name="Cockpit" type="template">','\t<section name="Cockpit Displays">']
     for i,(nom,k) in enumerate(L,1): o+=['\t\t<!-- %s -->'%nom,'\t\t<section name="%d">'%i]+['\t\t\t<%s name="%s" val="%s"/>'%('attstr' if isinstance(v,str) else 'attnum',q,v if isinstance(v,str) else f(v)) for q,v in k.items()]+['\t\t</section>']
     open(OUT+'cockpit.xml','w',newline='\n').write('\n'.join(o+['\t</section>','</params>',''])); print(len(L),'instruments')
 if __name__=='__main__':

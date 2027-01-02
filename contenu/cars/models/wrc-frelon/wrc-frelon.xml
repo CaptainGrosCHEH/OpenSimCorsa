@@ -577,6 +577,9 @@
 	</section>
 
 	<section name="Engine">
+		<attnum name="anti-lag" val="0.67"/>
+		<attnum name="turbo restrictor" val="33"/>
+		<attnum name="turbo pressure" val="2.5"/>
 		<attnum name="capacity" unit="l" val="1.6"/>
 		<attnum name="cylinders" val="4"/>
 		<attstr name="shape" in="v,l,h,w" val="l"/>
@@ -589,9 +592,8 @@
 		<attnum name="brake linear coefficient" val="0.04"/>
 		<attnum name="brake coefficient" val="0.05"/>
 		<attstr name="turbo" in="true,false" val="true"/>
-		<attnum name="turbo rpm" unit="rpm" val="2800"/>
-		<attnum name="turbo factor" val="0.55"/>
-		<attnum name="turbo lag" val="0.35"/>
+		<attnum name="turbo rpm" unit="rpm" val="3250"/>
+		<attnum name="turbo lag" val="0.5"/>
 		<attnum name="enable tcl" min="0" max="1" val="0"/>
 		<section name="data points">
 			<section name="1">
@@ -692,6 +694,7 @@
 	</section>
 
 	<section name="Drivetrain">
+		<attstr name="handbrake clutch" in="yes,no" val="yes"/>
 		<!-- allowed values RWD, FWD, 4WD -->
 		<attstr name="type" val="4WD"/>
 		<!-- drive shaft inertia -->
@@ -724,14 +727,14 @@
 		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="1.5 WAY LSD"/>
 		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
 		<attnum name="max slip bias" min="0.05" max="0.9" val="0.55"/>
-		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.35"/>
+		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.1"/>
 		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
 		<attnum name="ratio" val="1.0"/>
 		<attnum name="efficiency" val="0.98"/>
 	</section>
 
 	<section name="Central Differential">
-		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="LIMITED SLIP"/>
+		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="SPOOL"/>
 		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
 		<attnum name="max slip bias" min="0.05" max="0.9" val="0.5"/>
 		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.5"/>
@@ -744,7 +747,7 @@
 		<attstr name="type" in="SPOOL,FREE,LIMITED SLIP,1.5 WAY LSD" val="1.5 WAY LSD"/>
 		<attnum name="locking input torque" unit="N.m" min="50" max="1500" val="300"/>
 		<attnum name="max slip bias" min="0.05" max="0.9" val="0.65"/>
-		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.45"/>
+		<attnum name="coast max slip bias" min="0.05" max="0.9" val="0.8"/>
 		<attnum name="inertia" unit="kg.m2" val="0.0488"/>
 		<attnum name="ratio" val="1.0"/>
 		<attnum name="efficiency" val="0.98"/>
@@ -821,7 +824,7 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3000"/>
-		<attnum name="mu" val="1.3"/>
+		<attnum name="mu" val="1.38"/>
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75"/>
@@ -849,7 +852,7 @@
 		<attnum name="dynamic friction" unit="%" val="35"/>
 		<attnum name="elasticity factor" val="0.86"/>
 		<attnum name="operating load" unit="N" val="3000"/>
-		<attnum name="mu" val="1.3"/>
+		<attnum name="mu" val="1.38"/>
 		<!-- tire degradation -->
 		<attnum name="initial temperature" unit="C" val="60.0"/>
 		<attnum name="optimal temperature" unit="C" val="75"/>

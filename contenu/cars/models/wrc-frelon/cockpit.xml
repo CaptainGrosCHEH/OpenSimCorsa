@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Instruments de la Frelon WRC. Explications : habillage/COCKPIT.md. Fabrique par contenu/outils/frelon/fin_hab_wrc.py -->
 <!DOCTYPE params SYSTEM "../../../params.dtd">
-<!-- Manometre du turbo : sa place est libre sous la vitesse (ecran du pilote). Il attend le nom du signal. -->
 <params name="Cockpit" type="template">
 	<section name="Cockpit Displays">
 		<!-- Rapport engage, sur la planche -->
@@ -111,8 +110,21 @@
 			<attnum name="zpos" val="0.71765"/>
 			<attnum name="angle" val="14"/>
 		</section>
-		<!-- Eau -->
+		<!-- Pression du turbo -->
 		<section name="11">
+			<attstr name="type" val="bar"/>
+			<attstr name="signal" val="boost gauge"/>
+			<attnum name="min" val="0"/>
+			<attnum name="max" val="1.5"/>
+			<attnum name="width" val="0.06"/>
+			<attnum name="height" val="0.007"/>
+			<attnum name="xpos" val="0.31736"/>
+			<attnum name="ypos" val="0.416"/>
+			<attnum name="zpos" val="0.6769"/>
+			<attnum name="angle" val="14"/>
+		</section>
+		<!-- Eau -->
+		<section name="12">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="water temperature"/>
 			<attnum name="width" val="0.048"/>
@@ -124,7 +136,7 @@
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Huile -->
-		<section name="12">
+		<section name="13">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="oil temperature"/>
 			<attnum name="width" val="0.048"/>
@@ -136,7 +148,7 @@
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Essence -->
-		<section name="13">
+		<section name="14">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="fuel"/>
 			<attnum name="width" val="0.048"/>
@@ -148,7 +160,7 @@
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Temps -->
-		<section name="14">
+		<section name="15">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="lap time"/>
 			<attnum name="width" val="0.048"/>
@@ -160,7 +172,7 @@
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Meilleur tour -->
-		<section name="15">
+		<section name="16">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="best lap"/>
 			<attnum name="width" val="0.048"/>
@@ -172,7 +184,7 @@
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Tour -->
-		<section name="16">
+		<section name="17">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="lap"/>
 			<attnum name="width" val="0.048"/>
@@ -184,7 +196,7 @@
 			<attnum name="angle" val="14"/>
 		</section>
 		<!-- Copilote : temps -->
-		<section name="17">
+		<section name="18">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="lap time"/>
 			<attnum name="width" val="0.066"/>
@@ -196,7 +208,7 @@
 			<attnum name="angle" val="12"/>
 		</section>
 		<!-- Copilote : dernier tour -->
-		<section name="18">
+		<section name="19">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="last lap"/>
 			<attnum name="width" val="0.066"/>
@@ -208,7 +220,7 @@
 			<attnum name="angle" val="12"/>
 		</section>
 		<!-- Copilote : tour -->
-		<section name="19">
+		<section name="20">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="lap"/>
 			<attnum name="width" val="0.066"/>
@@ -220,7 +232,7 @@
 			<attnum name="angle" val="12"/>
 		</section>
 		<!-- Copilote : vitesse -->
-		<section name="20">
+		<section name="21">
 			<attstr name="type" val="text"/>
 			<attstr name="signal" val="speed"/>
 			<attnum name="width" val="0.066"/>

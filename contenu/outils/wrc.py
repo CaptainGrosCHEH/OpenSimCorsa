@@ -19,7 +19,7 @@ MASSE = 1360                       # avec l'equipage ; l'essence s'ajoute
 AVANT = 0.56                       # part du poids a l'avant, estimation : moteur et boite en travers devant
 RAPPORTS = (3.46, 2.58, 2.01, 1.62, 1.33, 1.10); PONT = 4.0      # 205 km/h a 7500 tr/min en 6e
 COUPLE = ((0, 60), (1000, 130), (2000, 235), (2500, 295), (3250, 350), (4500, 356), (6000, 356), (6500, 328), (7000, 300), (7500, 272), (8000, 235), (8500, 190))
-MU = 1.20, 1.30; APPUI = 0.20, 0.35     # total, part avant
+MU = 1.20, 1.38; APPUI = 0.20, 0.35     # total, part avant
 
 c = Car(open(BASE, encoding='utf-8').read().replace('\r\n', '\n').replace('sc-cavallo-360', ID).replace('name="Cavallo 360"', 'name="%s"' % NOM))
 c.text = section(c.text, 'data points', points(COUPLE), '\t\t')
@@ -29,8 +29,13 @@ c._attr('Car', 'initial fuel', lambda l: '\t\t<attnum name="initial fuel" unit="
 for k, v in (('Cx', 0.42), ('front area', 2.15), ('front Clift', APPUI[0] * APPUI[1]), ('rear Clift', APPUI[0] * (1 - APPUI[1]))): c.set('Aerodynamics', k, v)
 c.set('Front Wing', 'xpos', 1.083); c.set('Rear Wing', 'xpos', -1.378)
 for k, v in (('capacity', 1.6), ('cylinders', 4), ('shape', 'l'), ('position', 'front'), ('inertia', 0.06), ('revs maxi', 8500), ('revs limiter', 7800), ('tickover', 1500), ('turbo', 'true'),
-             ('turbo rpm', 2800), ('turbo factor', 0.55), ('turbo lag', 0.35), ('enable tcl', 0), ('brake coefficient', 0.05)): c.set('Engine', k, v)
-# Turbo : la courbe de couple est celle de la pleine pression. Les autres cles (pression, bride, anti-lag) attendent leurs noms definitifs, voir contenu/REPONSES.md
+             ('turbo rpm', 3250), ('turbo lag', 0.5), ('enable tcl', 0), ('brake coefficient', 0.05)): c.set('Engine', k, v)
+# Turbo : la courbe de couple est celle de la pleine pression, le moteur en retire tant que la pression n'est pas la.
+# Publie : 2,5 bar absolus et bride de 33 mm (FIA 255A), couple maximal des 3250 tr/min (juwra). Estime : temps de reponse, anti-lag (1 bar garde sur 1,5).
+# Sans `turbo factor`, la part du couple due a la pression est la valeur physique : 1 - 1 / 2,5.
+c.text = re.sub(r'[ \t]*<attnum name="turbo factor"[^>]*/>\r?\n', '', c.text)
+for k, v in (('turbo pressure', 2.5), ('turbo restrictor', 33), ('anti-lag', 0.67)): c.add('Engine', '<attnum name="%s" val="%g"/>' % (k, v))
+c.add('Drivetrain', '<attstr name="handbrake clutch" in="yes,no" val="yes"/>')
 c.set('Sound', 'engine sample', 'frelon.wav'); c.set('Sound', 'engine model', '2.0 TSI EA888')
 c.set('Gearbox', 'shift time', 0.08)
 for i, r in enumerate(RAPPORTS, 1): c.set('Gearbox/gears/%d' % i, 'ratio', r); c.set('Gearbox/gears/%d' % i, 'efficiency', 0.97)
@@ -50,11 +55,11 @@ def pont(n, typ, couple, biais, roue_libre, ratio, rendement):
 \t</section>''' % (n, typ, couple, biais, roue_libre, 'min="3.0" max="5.5" ' if n == 'Central' else '', ratio, rendement)
 
 
-# La vraie n'a pas de differentiel central : l'avant et l'arriere tournent ensemble (SPOOL). Dans le jeu d'aujourd'hui, SPOOL entraine l'arriere sans rien
-# couter a l'avant : le frein a main ne sert plus a rien. En attendant le correctif demande (contenu/DEMANDES.md), un glissement limite, qui s'en approche.
+# Pas de differentiel central : l'avant et l'arriere tournent ensemble (SPOOL), et le frein a main debraye l'arriere (handbrake clutch).
+# Au lever de pied et au frein, l'arriere se bloque plus que l'avant (0,80 et 0,10) : avec le lien rigide, la voiture reste plus stable. Estimation, reglee au banc.
 # Le rapport de pont est lu au centre en 4 roues motrices.
-c.text = section(c.text, 'Front Differential', pont('Front', '1.5 WAY LSD', 300, 0.55, 0.35, 1.0, 0.98) + '\n\n' + pont('Central', 'LIMITED SLIP', 300, 0.5, 0.5, PONT, 0.98))
-c.text = section(c.text, 'Rear Differential', pont('Rear', '1.5 WAY LSD', 300, 0.65, 0.45, 1.0, 0.98))
+c.text = section(c.text, 'Front Differential', pont('Front', '1.5 WAY LSD', 300, 0.55, 0.10, 1.0, 0.98) + '\n\n' + pont('Central', 'SPOOL', 300, 0.5, 0.5, PONT, 0.98))
+c.text = section(c.text, 'Rear Differential', pont('Rear', '1.5 WAY LSD', 300, 0.65, 0.80, 1.0, 0.98))
 c.set('Steer', 'steer lock', 30); c.set('Steer', 'steering wheel rotation', 540)
 c.set('Brake System', 'max pressure', 13500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 9000)
 c.set('Front Axle', 'xpos', 1.083); c.set('Rear Axle', 'xpos', -1.378)
