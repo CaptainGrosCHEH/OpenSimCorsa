@@ -88,7 +88,7 @@ t = section(t, 'Light', nb('Light', E['feux']), '\t\t')
 t = re.sub(r'\t\t<section name="Wipers">\n.*?\n\t\t</section>\n\n?', '', t, flags=re.S); t = re.sub(r'\t<section name="Dashboard">\n.*?\n\t</section>\n\n?', '', t, flags=re.S)
 t = t.replace('\t\t<section name="Steer Wheel">', nb('Wipers', E['balais']) + '\n\n\t\t<section name="Steer Wheel">', 1)
 t = section(t, 'Ranges', nb('Ranges', [dict(threshold=30, car=ID + '.acc', wheels='yes'), dict(threshold=0, car=ID + '-loin.acc', wheels='yes')]), '\t\t')
-t = t.replace('\t<section name="Driver">\n', '\t<section name="Dashboard">\n\t\t<attnum name="xpos" unit="m" val="-0.30"/>\n\t\t<attnum name="ypos" unit="m" val="0.36"/>\n\t\t<attnum name="zpos" unit="m" val="0.985"/>\n\t\t<attnum name="pitch" val="-5"/>\n\t\t<attnum name="fov" val="55"/>\n\t</section>\n\n\t<section name="Driver">\n', 1)
+t = t.replace('\t<section name="Driver">\n', '\t<section name="Dashboard">\n\t\t<attnum name="xpos" unit="m" val="-0.05"/>\n\t\t<attnum name="ypos" unit="m" val="0.36"/>\n\t\t<attnum name="zpos" unit="m" val="0.985"/>\n\t\t<attnum name="pitch" val="2"/>\n\t\t<attnum name="fov" val="50"/>\n\t</section>\n\n\t<section name="Driver">\n', 1)
 c.text = t
 def place(sec, x, y, z):
     for k, v in zip(('xpos', 'ypos', 'zpos'), (x, y, z)): c.set(sec, k, v)
