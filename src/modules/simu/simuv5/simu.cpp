@@ -92,7 +92,15 @@ updateInstruments(tCar *car)
 
     int aids = 0;
 
-    if (ctrl->absOff)
+    bool absInCar = false;
+
+    for (int i = 0; i < 4; i++)
+        absInCar = absInCar || (car->features & FEAT_ABSINSIMU && car->wheel[i].brake.EnableABS);
+
+    // Only what really works is told
+    if (!absInCar)
+        aids |= RM_AID_ABS_NONE | (ctrl->brakeHelp > 1 ? RM_AID_ABS : 0);
+    else if (ctrl->absOff)
         aids |= RM_AID_ABS_OFF;
     else
         for (int i = 0; i < 4; i++)

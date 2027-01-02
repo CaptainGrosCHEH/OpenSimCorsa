@@ -111,6 +111,7 @@ typedef struct HumanContext
     bool		paramAsr;
     bool		paramAbs;
     bool		absInCar;           // the physics engine simulates the ABS of the car
+    bool		brakeHelp;          // for the cars without ABS
     bool		relButNeutral;
     bool		seqShftAllowNeutral;
     bool		seqShftAllowReverse;
@@ -598,7 +599,12 @@ void HumanDriver::init_track(int index,
     // simuV4 ...
     // The parameters of the player hold his settings only, the car has its own file:
     // without it, a second and rough ABS released the four brakes together.
-    HCtx[idx]->absInCar = !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_ABSINSIMU,
+    bool absOnWheels = false;
+    static const char *const BrakeSect[4] = {SECT_FRNTRGTBRAKE, SECT_FRNTLFTBRAKE, SECT_REARRGTBRAKE, SECT_REARLFTBRAKE};
+    for (int w = 0; w < 4; w++)
+        absOnWheels = absOnWheels || GfParmGetNum(*carParmHandle, BrakeSect[w], PRM_ABSINSIMU, (char*)NULL,
+            GfParmGetNum(carHandle, BrakeSect[w], PRM_ABSINSIMU, (char*)NULL, 0.0f)) > 0.0f;
+    HCtx[idx]->absInCar = absOnWheels && !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_ABSINSIMU,
         GfParmGetStr(carHandle, SECT_FEATURES, PRM_ABSINSIMU, VAL_NO)), VAL_YES);
     HCtx[idx]->brakeRep = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKREP, (char*)NULL, 0.5);
     HCtx[idx]->brakeCorr = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKCOR_FR, (char*)NULL, 0.0f);
@@ -1226,10 +1232,19 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
             || (cmd[CMD_ABS].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_ABS].deadZone == 1)
             || keyAbs)
     {
-        HCtx[idx]->paramAbs = !HCtx[idx]->paramAbs;
-        GfuiNotice(HCtx[idx]->paramAbs ? "ABS : en marche" : "ABS : coup\xC3\xA9");
         snprintf(sstring, sizeof(sstring), "%s/%s/%d", HM_SECT_PREF, HM_LIST_DRV, index);
-        GfParmSetStr(PrefHdle, sstring, HM_ATT_ABS, Yn[!HCtx[idx]->paramAbs].c_str());
+        if (HCtx[idx]->absInCar)
+        {
+            HCtx[idx]->paramAbs = !HCtx[idx]->paramAbs;
+            GfuiNotice(HCtx[idx]->paramAbs ? "ABS : en marche" : "ABS : coup\xC3\xA9");
+            GfParmSetStr(PrefHdle, sstring, HM_ATT_ABS, Yn[!HCtx[idx]->paramAbs].c_str());
+        }
+        else
+        {
+            HCtx[idx]->brakeHelp = !HCtx[idx]->brakeHelp;
+            GfuiNotice(HCtx[idx]->brakeHelp ? "Pas d'ABS. Aide au freinage : en marche" : "Pas d'ABS. Aide au freinage : coup\xC3\xA9""e");
+            GfParmSetStr(PrefHdle, sstring, HM_ATT_BRAKE_HELP, Yn[!HCtx[idx]->brakeHelp].c_str());
+        }
         GfParmWriteFile(NULL, PrefHdle, "Human");
     }
 
@@ -1246,7 +1261,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         GfParmWriteFile(NULL, PrefHdle, "Human");
     }
 
-    sprintf(car->_msgCmd[0], "%s %s", (HCtx[idx]->paramAbs ? "ABS" : ""), (HCtx[idx]->paramAsr ? "TCS" : ""));
+    sprintf(car->_msgCmd[0], "%s %s", ((HCtx[idx]->absInCar ? HCtx[idx]->paramAbs : HCtx[idx]->brakeHelp) ? "ABS" : ""), (HCtx[idx]->paramAsr ? "TCS" : ""));
     memcpy(car->_msgColorCmd, color, sizeof(car->_msgColorCmd));
 
     if ((cmd[CMD_SPDLIM].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_SPDLIM].val])
@@ -1878,7 +1893,9 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     // Much finer than what can be done here, once per frame
     car->ctrl.absOff = !HCtx[idx]->paramAbs;
 
-    if (HCtx[idx]->paramAbs && !HCtx[idx]->absInCar)
+    car->ctrl.brakeHelp = !HCtx[idx]->absInCar && HCtx[idx]->brakeHelp;
+
+    if (car->ctrl.brakeHelp)
     {
         if (fabs(car->_speed_x) > 10.0 && car->_brakeCmd > 0.0)
         {
@@ -1915,7 +1932,10 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
             if (slip > abs_slip)
                 brake3 = MAX(MIN(0.35, car->_brakeCmd), car->_brakeCmd - MIN(car->_brakeCmd*0.8, (slip - abs_slip) / abs_range));
 
-            car->_brakeCmd = MIN(brake1, MIN(brake2, brake3));
+            const tdble helped = MIN(brake1, MIN(brake2, brake3));
+            if (helped < 0.97f * car->_brakeCmd)
+                car->ctrl.brakeHelp = 2;
+            car->_brakeCmd = helped;
         }
     }
 
@@ -2652,6 +2672,7 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
     //ABS on/off
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_ABS, Yn[HCtx[idx]->paramAbs].c_str());
     HCtx[idx]->paramAbs = (prm == Yn[0]);
+    HCtx[idx]->brakeHelp = Yn[0] == GfParmGetStr(PrefHdle, sstring, HM_ATT_BRAKE_HELP, Yn[1].c_str());
 
     //ASR on/off
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_ASR, Yn[HCtx[idx]->paramAsr].c_str());

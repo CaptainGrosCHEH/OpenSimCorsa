@@ -403,9 +403,14 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
     const int mode = car->ctrl.shiftMode;
 
     text(x + 112, y, 19, White, GFUI_ALIGN_HR, "t = %.2f s", s->currentTime);
-    text(x + 126, y, 19, car->ctrl.absOff ? Red : Green, GFUI_ALIGN_HL, "ABS");
-    text(x + 172, y, 19, car->ctrl.tcs < 0 ? Red : Green, GFUI_ALIGN_HL, "TCS");
-    text(x + 218, y, 19, Yellow, GFUI_ALIGN_HL, "%s", Modes[mode >= 0 && mode < 4 ? mode : 0]);
+    const bool noAbs = car->priv.aids & RM_AID_ABS_NONE;
+    const int shift = noAbs ? 48 : 0;
+    if (noAbs)
+        text(x + 126, y, 19, car->ctrl.brakeHelp ? Yellow : Grey, GFUI_ALIGN_HL, car->ctrl.brakeHelp ? "aide frein" : "pas d'ABS");
+    else
+        text(x + 126, y, 19, car->ctrl.absOff ? Red : Green, GFUI_ALIGN_HL, "ABS");
+    text(x + 172 + shift, y, 19, car->ctrl.tcs < 0 ? Red : Green, GFUI_ALIGN_HL, "TCS");
+    text(x + 218 + shift, y, 19, Yellow, GFUI_ALIGN_HL, "%s", Modes[mode >= 0 && mode < 4 ? mode : 0]);
     text(x + 390, y, 19, Grey, GFUI_ALIGN_HR, "%.0f i/s", fps);
 
     y -= 36;

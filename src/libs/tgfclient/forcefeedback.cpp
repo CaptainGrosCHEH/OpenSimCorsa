@@ -451,7 +451,7 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
         in.groundMu += 0.5f * Loose[k].mu;
     }
 
-    in.abs = car->ctrl.absOff || car->_brakeCmd <= 0.0f ? 0.0f
+    in.abs = car->ctrl.absOff || car->priv.aids & RM_AID_ABS_NONE || car->_brakeCmd <= 0.0f ? 0.0f
         : clampf((in.lockSlip - 0.06f) / 0.05f, 0.0f, 1.0f);
     // Some gearboxes go through neutral: compare with the last gear engaged
     in.shiftUp = in.shiftDown = 0.0f;

@@ -128,6 +128,9 @@ AIDES ET BOITE
 A : ABS en marche / coupe.   T : antipatinage (TCS) en marche / coupe.
 Un message confirme a l'ecran. Un bouton du volant peut aussi etre choisi dans le
 launcher, page Pilotage, "Autres boutons".
+Une voiture sans ABS (Frelon WRC) affiche "pas d'ABS" dans la telemetrie : ses
+roues se bloquent, comme en vrai. La touche A y met une aide qui relache un peu
+les freins ; elle est coupee au depart (launcher, page Pilotage).
 Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 1re, point mort (N), marche arriere (R). Palette de droite dans l'autre sens.
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.

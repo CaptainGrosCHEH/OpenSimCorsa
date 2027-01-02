@@ -537,6 +537,7 @@ typedef struct
 #define RM_AID_TCS_OFF      0x08    /**< switched off by the driver */
 #define RM_AID_ESP          0x10    /**< a side of the car is braked more than the other */
 #define RM_AID_LIMITER      0x20    /**< the engine is at its limiter */
+#define RM_AID_ABS_NONE     0x80    /**< the car has no ABS */
 #define RM_AID_AERO         0x40    /**< the car has active aerodynamics */
     t3Dd	normal;
     t3Dd	collpos;                /**< Collision position, useful for sound ; Simu V2 only */
@@ -656,6 +657,7 @@ typedef struct
     int	wingControlMode;        /**< 0: No wing control; 1 fixed wing angles; 2 variable wing angles */
     int	singleWheelBrakeMode;   /**< 0: No single wheel brake; 1 single wheel brake mode */
     int	absOff;                 /**< 1: the driver switched the ABS of the car off (see FEAT_ABSINSIMU) */
+    int	brakeHelp;              /**< help of the player for a car without ABS. 0: off, 1: on, 2: it releases the brakes */
     int	tcs;                    /**< traction control of the player: 1 on, -1 off, 0 for the robots, that have their own */
     int	shiftMode;              /**< for display. 0: unknown, 1: automatic, 2: automatic but the paddles were used, 3: by the driver */
     int	telemetryMode;          /**< Define mode for telemetry output: 0: no output; 1: full output; ... see car.cpp SimCarUpdate2 */

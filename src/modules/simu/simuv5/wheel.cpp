@@ -1139,7 +1139,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     // ... Option TCL
 
     // Option ABS ...
-    if (car->features & FEAT_ABSINSIMU)
+    if (car->features & FEAT_ABSINSIMU && wheel->brake.EnableABS)
         SimWheelUpdateAbs(car, index, sx, sy, v);
     // ... Option ABS
 }
