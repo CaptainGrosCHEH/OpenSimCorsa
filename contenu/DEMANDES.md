@@ -154,6 +154,8 @@ L = z[0] + 1.2 * z[2] + roadLevel * s[4]; R = z[1] + 1.2 * z[2] + roadLevel * s[
 
 ## 2027-01-01 : spéciale de rallye, liste des besoins
 
+**2027-01-02 : les quatre points sont vérifiés, merci.** Cinq robots sur cinq finissent, avec la Cavallo et la Frelon, sur terre, boue et neige. Rien d'autre à demander.
+
 Circuit livré : `contenu/tracks/circuit/lannes-champigny` (route ouverte en terre, 4 980 m ; départ 6 %, longueur 83 %). Il marche déjà sans ces changements. Par ordre d'importance :
 
 1. **Le circuit fixe son départ et son arrivée.** Aujourd'hui ils se règlent à la main, en % : une mauvaise valeur met le départ ou l'arrivée derrière le mur du bout.
