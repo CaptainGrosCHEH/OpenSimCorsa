@@ -93,7 +93,7 @@ t = section(t, 'Light', nb('Light', E['feux']), '\t\t')
 t = re.sub(r'\t\t<section name="Wipers">\n.*?\n\t\t</section>\n\n?', '', t, flags=re.S); t = re.sub(r'\t<section name="Dashboard">\n.*?\n\t</section>\n\n?', '', t, flags=re.S)
 t = t.replace('\t\t<section name="Steer Wheel">', nb('Wipers', E['balais']) + '\n\n\t\t<section name="Steer Wheel">', 1)
 t = section(t, 'Ranges', nb('Ranges', [dict(threshold=30, car=ID + '.acc', wheels='yes'), dict(threshold=0, car=ID + '-loin.acc', wheels='yes')]), '\t\t')
-t = t.replace('\t<section name="Driver">\n', '\t<section name="Dashboard">\n\t\t<attnum name="xpos" unit="m" val="-0.05"/>\n\t\t<attnum name="ypos" unit="m" val="0.36"/>\n\t\t<attnum name="zpos" unit="m" val="0.985"/>\n\t\t<attnum name="pitch" val="2"/>\n\t\t<attnum name="fov" val="50"/>\n\t</section>\n\n\t<section name="Driver">\n', 1)
+t = t.replace('\t<section name="Driver">\n', '\t<section name="Dashboard">\n\t\t<attnum name="xpos" unit="m" val="0.05"/>\n\t\t<attnum name="ypos" unit="m" val="0.36"/>\n\t\t<attnum name="zpos" unit="m" val="1.03"/>\n\t\t<attnum name="pitch" val="2"/>\n\t\t<attnum name="fov" val="62"/>\n\t</section>\n\n\t<section name="Driver">\n', 1)
 c.text = t
 def place(sec, x, y, z):
     for k, v in zip(('xpos', 'ypos', 'zpos'), (x, y, z)): c.set(sec, k, v)
@@ -122,12 +122,13 @@ c.set('Car', 'GC height', 0.24); c.set('Central Differential', 'ratio', PONT_TER
 # 70 % (maximum permis par le fichier) : l'arriere part un peu moins en freinant dans un virage qu'avec 68 %. Frein a main : 13000, comme sur asphalte (7000 ne bloquait pas sur route)
 c.set('Brake System', 'max pressure', 11500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 13000)
 c.set('Front Differential', 'coast max slip bias', 0.15); c.set('Rear Differential', 'coast max slip bias', 0.60)
-c.set('Front Anti-Roll Bar', 'spring', 12); c.set('Rear Anti-Roll Bar', 'spring', 6)
+# Barres : l'arriere plus ferme que l'avant aide a tourner (usage en rallye, focaljet.com, forum) ; valeurs estimees. Petit effet au banc
+c.set('Front Anti-Roll Bar', 'spring', 6); c.set('Rear Anti-Roll Bar', 'spring', 12)
 for w in WHEELS:
     av = w.startswith('Front'); cote = -1 if 'Right' in w else 1; s = w + ' Wheel'
     for k, v in (('rim diameter', 15), ('tire width', 185), ('tire height-width ratio', 0.727), ('camber', -1.5 if av else -1.0), ('mass', 20), ('inertia', 1.15), ('wear', 0.9)): c.set(s, k, v)
-    # Le moteur monte deja des pneus terre a toutes les voitures sur la terre (surface.cpp) : 1 en moyenne ; un peu plus a l'arriere pour la stabilite au frein, estimation
-    c.set(s, 'loose mu factor', 0.96 if av else 1.04)
+    # Meme pneu aux quatre roues, comme la vraie, et le moteur monte deja des pneus terre (surface.cpp) : 1 partout. Avant : 0,96 et 1,04, sans source ; ca sous-virait
+    c.set(s, 'loose mu factor', 1)
     c.range(s, 'ride height', 120, 220); c.set(s, 'ride height', 180); c.range(w + ' Suspension', 'spring', 15, 80)
     s = w + ' Suspension'
     for k, v in (('spring', 37 if av else 33), ('suspension course', 0.27), ('slow bump', 3.2 if av else 2.8), ('slow rebound', 4.3 if av else 3.8), ('fast bump', 3.3 if av else 2.9), ('fast rebound', 2.7 if av else 2.4)): c.set(s, k, v)

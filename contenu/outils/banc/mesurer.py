@@ -3,7 +3,8 @@
 
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
   mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
-            p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve), u (bosses : charge des roues et secousses, avec SOL=terre)
+            v (coup de volant a 150 km/h)
+            p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve), e (epingle, volant tenu a 171 degres sur 270 : glisse avant et arriere), u (bosses : charge des roues et secousses, avec SOL=terre)
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
 Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc. SOL=terre : la meme piste, en terre.
 """
@@ -91,6 +92,19 @@ if 'c' in quoi:
     for v, b in ((70, .5), (90, .35)):
         r = [q for q in essai('c', v, b) if q['phase'] == 2]; t0 = r[0]['t']; a = [q for q in r if 1 < q['t'] - t0 < 1.7]
         print('appel-contre-appel a %d km/h, pied leve : lacet %.0f degres/s, derive %.0f degres a la remise des gaz, %.0f au plus' % (v, max(abs(math.degrees(q['yaw'])) for q in a), abs(math.degrees(a[-1]['beta'])), max(abs(math.degrees(q['beta'])) for q in r)))
+if 'e' in quoi:
+    g = lambda r, k: math.degrees(math.atan(statistics.mean(abs(q[k]) for q in r)))
+    for v, b in ((60, .633), (80, .633)):
+        r = [q for q in essai('e', v, b) if q['phase'] == 2]; t0 = r[0]['t']; f = [q for q in r if .9 < q['t'] - t0 < 1.4]; a = [q for q in r if q['t'] - t0 > 1.6]
+        h = 0; t9 = None
+        for p, q in zip(r, r[1:]):
+            h += abs(math.degrees(q['yaw'])) * (q['t'] - p['t'])
+            if t9 is None and h >= 90: t9 = q['t'] - t0
+        print('epingle a %d km/h, volant 171 degres : glisse a l inscription avant %.0f, arriere %.0f ; aux gaz avant %.0f, arriere %.0f ; lacet %.0f degres/s ; 90 degres en %s s ; rayon %.0f m' % (v, g(f, 'a0'), g(f, 'a2'), g(a, 'a0'), g(a, 'a2'),
+              max(abs(math.degrees(q['yaw'])) for q in r), '%.1f' % t9 if t9 else '-', statistics.median(q['v'] / 3.6 / max(.01, abs(q['yaw'])) for q in a)))
+if 'v' in quoi:          # coup de volant et pied leve a grande vitesse
+    for v, b in ((150, .12), (150, .2)):
+        r = [q for q in essai('c', v, b) if q['phase'] == 2]; print('coup de volant a %d km/h (%.0f degres au volant), pied leve : lacet %.0f degres/s, derive %.0f degres au plus, %.0f a la fin' % (v, b * 270, max(abs(math.degrees(q['yaw'])) for q in r), max(abs(math.degrees(q['beta'])) for q in r), abs(math.degrees(r[-1]['beta']))))
 if 'u' in quoi:          # ecart type de la charge : plus il est petit, plus le pneu accroche ; secousses : ce que sent le pilote
     for v in (80, 140):
         t = essai('u', v); z = t[0]; r = [q for q in t if q['phase'] == 2]; r = [q for q in r if q['t'] - r[0]['t'] > 2]

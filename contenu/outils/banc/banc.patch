@@ -1,7 +1,7 @@
 diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.cpp
---- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 13:41:53.735442413 +0100
-+++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 13:41:53.736205613 +0100
-@@ -286,10 +286,86 @@
+--- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 14:00:23.376109205 +0100
++++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 14:00:23.376866255 +0100
+@@ -286,10 +286,94 @@
      driver[index]->NewRace(index, car, s);
  }
  
@@ -51,6 +51,14 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +    else if (phase == 2 && mode[0] == 'u')   // steady speed on the bumps
 +    {
 +        gas = std::max(0., std::min(1., 0.25 + 0.15 * (V - v))); if (s->currentTime - t0 > 15) exit(0);
++    }
++    else if (phase == 2 && mode[0] == 'e')   // hairpin: brake, turn and hold the wheel, then gas
++    {
++        static double turned = 0; static double before = t0;
++        double t = s->currentTime - t0, r = atof(getenv("BANC_R"));
++        turned += fabs(car->_yaw_rate) * (s->currentTime - before); before = s->currentTime;
++        brk = t < 0.8 ? 0.5 : 0; gas = t < 1 ? 0 : 0.5; st = r * std::min(1., std::max(0., (t - 0.4) / 0.4));
++        if (t > 6 || turned > 3.0 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
 +    }
 +    else if (phase == 2 && mode[0] == 'd')   // hand brake, straight on
 +    {

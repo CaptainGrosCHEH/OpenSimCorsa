@@ -29,6 +29,8 @@ Version terre : variante "wrc-frelon-terre" (contenu/variantes/), categorie WRC-
   Centre de gravite a 0,42 m du sol (0,37 sur asphalte) : 0,40 m sur une WRC (Croft-White, these, Cranfield, 2006, annexe C) ; estimation pour chaque version.
     Dans le fichier, GC height se compte depuis le bas de caisse : 0,24 + 0,18 et 0,26 + 0,11.
   Estime aussi : hauteur de caisse 180 mm (110 sur asphalte), amortisseurs, barres, pont plus court, pneus de 185 mm.
+  Adherence sur terre : la meme aux quatre roues (loose mu factor 1), car une WRC a quatre pneus identiques.
+  Barres 6 et 12 kN/m, plus fermes derriere : usage en rallye (focaljet.com, forum), valeurs estimees.
   Amortisseurs refaits le 2027-01-02 avec le pneu qui s'ecrase : regles au banc sur les bosses, et pour encaisser une chute de 0,6 m (calcul).
   Sur la terre, la version asphalte garde des pneus de route : il n'y a pas de pneu terre pour ses jantes de 18 pouces.
 
