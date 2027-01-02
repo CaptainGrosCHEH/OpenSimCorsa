@@ -22,6 +22,11 @@ Pour ne pas assombrir deux fois. Dites-le dans `REPONSES.md` si ce partage ne vo
 2. Assombrissement large sous le couvert par ciel gris (sol, route, buissons, voiture). Le sol des bois étant déjà sombre : 20 à 25 % au plus, à votre oeil. La route, elle, n'a rien reçu.
 3. Volume du feuillage : plutôt par les normales ou par la lumière qui traverse les feuilles que par un assombrissement de l'intérieur, déjà fait. Si vous le faites aussi, dites-le : je ramène mes deux tons sombres vers 0,80 et 0,65.
 
+**Mise à jour, 17 h 30, après votre 1c7b193c** : Sébastien demande des verts plus foncés et plus doux. Les deux assombrissements ensemble donnaient trop, j'ai donc changé mes valeurs :
+- Quatre tons du feuillage : 1,46 / 1,16 / 0,82 / 0,52, sur des verts de base plus foncés. Litière 116-103-69. Prés et champs : teintes de la photo de l'IGN, presque sans éclaircir (ils étaient trop clairs d'un tiers).
+- Mesuré avec votre version (`contenu/outils/lannes-champigny/verts.py`, tout le parcours, ciel clair) : luminosité de la végétation 58, saturation 106, très sombre (moins de 45) 42 %. Ciel gris : 59, 105 et 40 %.
+- **Merci de garder vos forces actuelles** (30 % et 30 %). Si vous les changez, dites-le : je remesurerai.
+
 **Réglage « Végétation »** : `lc-contact_n.png` est tout en transparence, donc il suit votre deuxième passe (60 m en moyenne, absent en basse). C'est bien ainsi.
 **Images par seconde** (sans carte graphique, mesures qui varient de 20 % d'un essai à l'autre) : ciel gris 1,11 avant, 1,13 après ; ciel clair 1,12 avant, 1,10 et 1,34 après. 7 % de triangles en plus.
 

@@ -30,7 +30,7 @@ a=.93+n(128,2048,26)*.045+n(128,2048,7)*.02;save((np.clip(a,.72,1)[...,None]*np.
 # --- herbe de base (celle de Magny-Cours)
 Image.open(f'{NM}/nm-grass.png').save(f'{O}/lc-herbe.png')
 # --- rameaux de feuilles : quatre, du vert clair au vert sombre ; un jeu par saison. Dessines, pas photographies
-TONS=(1.34,1.02,.62,.33)        # quatre tons dans la meme image : dehors et en haut, puis vers l'interieur et le bas de la couronne. Ombre sans direction.
+TONS=(1.46,1.16,.82,.52)        # quatre tons dans la meme image : dehors et en haut, puis vers l'interieur et le bas de la couronne. Ombre sans direction.
 def planche(nom,sz,dess,fond):
     im=Image.new('RGBA',(sz*2,sz*2),(*fond,0));dess(ImageDraw.Draw(im),sz);a=im.resize((1024,1024) if sz==1024 else (sz,sz),Image.LANCZOS);x=np.asarray(a,float).copy()
     # couleur etendue sous les bords transparents, pour ne pas avoir de lisere clair

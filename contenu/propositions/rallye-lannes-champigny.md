@@ -8,3 +8,4 @@
 - ~~Traces de roues de l'image accordées à la physique ; essais avec la Frelon WRC, sous la pluie et sur la neige~~ (2027-01-02)
 - ~~Flore en volume, pierres, ornières, repères de vitesse et de freinage~~ (2027-01-02)
 - ~~Décor trop plat : feuillage à quatre tons, litière de feuilles, pied des objets assombri~~ (2027-01-02)
+- ~~Verts trop clairs et trop vifs, zones sombres dans la végétation, accord avec le moteur~~ (2027-01-02)

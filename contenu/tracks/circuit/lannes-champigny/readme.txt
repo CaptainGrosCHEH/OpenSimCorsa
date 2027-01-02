@@ -23,7 +23,7 @@ Données
 Images
 - Base de l'herbe du sol : circuit Jarama de Speed Dreams, L. Vergara (leillo1975), Licence Art Libre.
 - Arbres, pins, buissons, herbe et pierres : objets en volume fabriqués par flore.py ; feuilles, écorce et cailloux dessinés par tex.py.
-- lc-sol-pres.png : d'après la photo aérienne de l'IGN (Licence Ouverte 2.0), éclaircie et reverdie.
+- lc-sol-pres.png : d'après la photo aérienne de l'IGN (Licence Ouverte 2.0), un peu reverdie.
 - Les autres images (lc-*.png, background-sky.png) sont créées pour ce circuit. Pas de vraies marques.
 
 Repères (inventés, mais du type qu'on trouve sur ces routes)

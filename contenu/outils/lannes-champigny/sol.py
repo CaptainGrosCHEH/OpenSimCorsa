@@ -18,7 +18,7 @@ b=np.load('bois.npz')['foret'];m=Image.fromarray((b*255).astype('uint8')).resize
 # teintes de la photo de l'IGN, a peine eclaircies, voile bleu retire
 c=a*np.array((1.14,1.10,.86));r,v,bl=a[...,0],a[...,1],a[...,2];ve=np.clip((v-r+3)/12,0,1)[...,None];L=a.mean(-1,keepdims=True)
 c=c*(1-ve*.75)+(L*np.array((1.08,1.20,.72))+4)*ve*.75
-c=np.minimum(c,188);sf=np.array((98,86,57.))*(1+.10*bruit(X,Y,3.,1)+.08*bruit(X,Y,1.3,0))[...,None];c=c*(1-fo)+sf*fo
+c=np.minimum(c,188);sf=np.array((116,103,69.))*(1+.10*bruit(X,Y,3.,1)+.08*bruit(X,Y,1.3,0))[...,None];c=c*(1-fo)+sf*fo
 p,bord,_=parcelle(X,Y);p=np.where(((bord<4)|bois(X,Y))[...,None],(72,88,50),p)*.78;k=gf(vide.astype(float),4)[...,None].clip(0,1);c=c*(1-k)+p*k
 ecrire(c,'lc-sol-pres.png');saisons(c,'lc-sol-pres.png',fo)
 # loin : x, y de -2600 a 6400
