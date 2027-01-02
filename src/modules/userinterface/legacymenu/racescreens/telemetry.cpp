@@ -203,7 +203,7 @@ static void openFile(const tCarElt *car)
     for (int k = 0; k < 4; k++)
         fprintf(file, ",%s_susp_mm,%s_charge_kg,%s_gliss,%s_angle_deg,%s_adherence,%s_pneu_c,%s_frein_c,%s_usure,%s_frein_nm,%s_sol",
                 Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k]);
-    fprintf(file, ",echappement_c,petarades,force_petarade,flamme,turbo_bar,batterie_pct,electrique_kw,energie_tour_mj,recupere_tour_mj\n");
+    fprintf(file, ",echappement_c,petarades,force_petarade,flamme,turbo_bar,batterie_pct,electrique_kw,energie_tour_mj,recupere_tour_mj,ffb_poids,ffb_sol,ffb_suspension,ffb_grain\n");
 }
 
 static void writeLine(const tSituation *s, const tCarElt *car)
@@ -224,8 +224,9 @@ static void writeLine(const tSituation *s, const tCarElt *car)
         fprintf(file, ",%.1f,%.0f,%.1f,%.2f,%.2f,%.1f,%.0f,%.2f,%.0f,%s", d.travel, d.load, d.slip, d.angle,
                 d.grip, d.tyre, d.brake, d.wear, car->priv.wheel[Order[k]].brakeTq, d.ground);
     }
-    fprintf(file, ",%.0f,%d,%.2f,%d,%.3f,%.1f,%.1f,%.3f,%.3f\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame,
-            car->priv.boost, car->priv.charge * 100.0f, car->priv.electricPower, car->priv.energyLap, car->priv.energyBack);
+    fprintf(file, ",%.0f,%d,%.2f,%d,%.3f,%.1f,%.1f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame,
+            car->priv.boost, car->priv.charge * 100.0f, car->priv.electricPower, car->priv.energyLap, car->priv.energyBack,
+            car->priv.steerPart[0], car->priv.steerPart[1], car->priv.steerPart[2], car->priv.steerPart[3]);
 }
 
 /* ---- State ---- */
@@ -383,9 +384,18 @@ static void circle(float x, float y, float r)
 }
 
 // Height of the lines that only some cars have
+// Loose ground under the front left wheel
+static bool offTarmac(const tCarElt *car)
+{
+    const tTrackSeg *seg = car->_wheelSeg(FRNT_LFT);
+    const int kind = seg && seg->surface ? seg->surface->kind : TR_KIND_ASPHALT;
+
+    return kind != TR_KIND_ASPHALT && kind != TR_KIND_KERB;
+}
+
 static float moreLines(const tCarElt *car)
 {
-    return (car->priv.boostMax > 0.0f ? 20.0f : 0.0f) + (car->priv.hybrid ? 20.0f : 0.0f);
+    return (offTarmac(car) ? 80.0f : 0.0f) + (car->priv.boostMax > 0.0f ? 20.0f : 0.0f) + (car->priv.hybrid ? 20.0f : 0.0f);
 }
 
 static void drawPanel(const tSituation *s, const tCarElt *car, float W)
@@ -459,6 +469,23 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
     y -= 22;
     snprintf(buf, sizeof(buf), "%.0f %%", car->priv.steerForce * 100.0f);
     centredBar(x, y, "Retour F.", car->priv.steerForce, Orange, buf);
+
+    // On loose ground, what this force is made of: the largest of the last moments, or it could not be read
+    if (offTarmac(car))
+    {
+        static const char *const Parts[4] = { "  poids", "  sol", "  suspens.", "  grain" };
+        static float held[4];
+
+        for (int i = 0; i < 4; i++)
+        {
+            const float now = car->priv.steerPart[i];
+
+            held[i] = fabsf(now) > fabsf(held[i]) ? now : held[i] * 0.94f;
+            y -= 20;
+            snprintf(buf, sizeof(buf), "%.0f %%", held[i] * 100.0f);
+            centredBar(x, y, Parts[i], held[i], i ? Yellow : Orange, buf);
+        }
+    }
 
     // Accelerations: 1 g per circle, braking downwards
     const float cx = x + 66, cy = y - 72, g = 31;

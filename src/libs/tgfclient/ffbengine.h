@@ -37,6 +37,11 @@ struct FfbInput
     float abs;         // [0, 1], activity of the ABS
     float loose;       // [0, 1], earth, gravel, snow or ice under the front wheels
     float groundMu;    // usual friction of that ground, for loose > 0
+    float depth;       // [0, 1], gravel lying there: 0 swept down to the hard ground, 1 three centimetres or more
+    float rut;         // [0, 1], 1 for a rut of five centimetres
+    float soft;        // [0, 1], grass under the front wheels
+    float rearSlip;    // rear tyre slip across, 1 being the slip of maximum grip
+    float wheelAngle;  // rad, angle of the steering wheel of the car, positive to the left
     float shiftUp;     // [0, 1], gear changed up just now
     float shiftDown;   // [0, 1], gear changed down just now
     float impact;      // [-1, 1], collision just now
@@ -57,6 +62,8 @@ struct FfbSettings
     float lockup;       // vibration when front wheels lock
     float engine;       // engine vibration
     float road;         // texture of the ground and shocks
+    float drag;         // resistance of loose ground to the turning of the wheels
+    float suspension;   // slow movements of the suspension on loose ground
     float fine;         // small variations of the tyres and of the ground
     float shiftUp;      // jolt when changing up
     float shiftDown;    // jolt when changing down
@@ -79,6 +86,9 @@ public:
     // Returns the force in [-1, 1]. Must be called once per physics step.
     float step(const FfbInput &in, const FfbSettings &set);
 
+    // What made the last force: weight, resistance of the ground, suspension, grain
+    const float *parts() const { return part; }
+
 private:
     bool first;
     float age;          // s since reset, for the fade-in
@@ -97,6 +107,10 @@ private:
     float jitter, grit[2];
     float looseNow, scaleNow;   // the ground, followed without a jolt
     float shakePower, weightNow;
+    float anchor, angleNow;     // rad, where the friction of the ground holds the steering wheel
+    float dragNow, dragSize;
+    float slowLoad[3], slowTorque[2];
+    float part[4];
     unsigned seed;
 
     float random();

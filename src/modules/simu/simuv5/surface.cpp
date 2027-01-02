@@ -263,12 +263,12 @@ void SimSurfaceShutdown(void)
     Tiles.clear();
 }
 
-tdble SimSurfaceRelief(const tTrackSurface *surface, tdble x, tdble y)
+tdble SimSurfaceRut(const tTrackSurface *surface, tdble x, tdble y)
 {
     if (surface->relief <= 0.0f || Tiles.empty())
         return 0.0f;
 
-    // Ruts, from square to square without a step
+    // From square to square without a step
     const float u = (x - TilesX) / SquareSize - 0.5f, v = (y - TilesY) / SquareSize - 0.5f;
     const int i = (int)floorf(u), j = (int)floorf(v);
     const float a = u - i, b = v - j;
@@ -278,7 +278,15 @@ tdble SimSurfaceRelief(const tTrackSurface *surface, tdble x, tdble y)
         if (const Square *s = groundAt(i + (n & 1), j + (n >> 1), false))
             rut += s->rut * (n & 1 ? a : 1.0f - a) * (n >> 1 ? b : 1.0f - b);
 
-    return surface->relief * unevenness(x, y) - rut;
+    return rut;
+}
+
+tdble SimSurfaceRelief(const tTrackSurface *surface, tdble x, tdble y)
+{
+    if (surface->relief <= 0.0f || Tiles.empty())
+        return 0.0f;
+
+    return surface->relief * unevenness(x, y) - SimSurfaceRut(surface, x, y);
 }
 
 tdble SimSurfaceDepth(const tTrackSurface *surface, tdble x, tdble y, tdble toMiddle)

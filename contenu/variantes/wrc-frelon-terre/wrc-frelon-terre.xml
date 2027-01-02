@@ -704,6 +704,7 @@
 	</section>
 
 	<section name="Steer">
+		<attnum name="mechanical trail" unit="mm" val="45"/>
 		<attnum name="steer lock" unit="deg" min="1" max="45" val="30"/>
 		<attnum name="steering wheel rotation" unit="deg" min="5.092958" max="1200" val="540"/>
 		<attnum name="max steer speed" unit="deg/s" val="120"/>

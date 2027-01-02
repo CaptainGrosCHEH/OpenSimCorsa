@@ -138,6 +138,8 @@ void ForceFeedbackManager::readConfiguration(const std::string &carName){
     advanced["engine"] = 20;
     advanced["road"] = 100;
     advanced["fine"] = 100;
+    advanced["groundDrag"] = 100;
+    advanced["suspension"] = 100;
     advanced["shiftUp"] = 100;
     advanced["shiftDown"] = 100;
 
@@ -318,8 +320,11 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     set.stop = 0.9f * wheel.gain / 100.0f;
 
     set.pneumatic = getLevel("advanced", "align", 100);
-    set.trail = set.pneumatic
-        * clampf(getValue("advanced", "mechanicalTrail", 20) / 1000.0f, 0.0f, 0.1f);
+    // The caster of the car: trail on the ground, 20 mm when its file says nothing. The setting is made for these 20 mm.
+    const float carTrail = car->_carHandle ? GfParmGetNum(car->_carHandle, SECT_STEER, "mechanical trail", "m", 0.020f) : 0.020f;
+    set.trail = set.pneumatic * clampf(getValue("advanced", "mechanicalTrail", 20) / 20.0f * carTrail, 0.0f, 0.1f);
+    set.drag = getLevel("advanced", "groundDrag", 100);
+    set.suspension = getLevel("advanced", "suspension", 100);
     set.understeer = std::min(1.0f, getLevel("advanced", "understeer", 50));
     set.detail = getLevel("advanced", "detail", 60);
     set.bumps = getLevel("advanced", "bumps", 100);
@@ -433,8 +438,8 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
 
     in.texture = in.grain = 0.0f;
     // Friction of the usual tyres there, see surface.cpp of the physics
-    static const struct { float loose, mu; } Loose[] = {{0, 1}, {0, 1}, {0, 1}, {1, 0.70f}, {1, 0.45f}, {1, 0.25f}, {0, 1}};
-    in.loose = in.groundMu = 0.0f;
+    static const struct { float loose, mu; } Loose[] = {{0, 1}, {0, 1}, {1, 0.50f}, {1, 0.70f}, {1, 0.45f}, {1, 0.25f}, {1, 0.50f}};
+    in.loose = in.groundMu = in.depth = in.rut = in.soft = in.rearSlip = 0.0f;
 
     for (int i = FRNT_RGT; i <= FRNT_LFT; i++)
     {
@@ -449,7 +454,22 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
         in.grain += 0.5f * Grounds[k].grain;
         in.loose += 0.5f * Loose[k].loose;
         in.groundMu += 0.5f * Loose[k].mu;
+        in.soft += kind == TR_KIND_GRASS ? 0.5f : 0.0f;
+        in.depth += 0.5f * (kind == TR_KIND_GRAVEL ? 1.0f : std::min(1.0f, (float)car->priv.wheel[i].loose / 0.03f));
+        in.rut += 0.5f * std::min(1.0f, (float)car->priv.wheel[i].rut / 0.05f);
     }
+
+    for (int i = REAR_RGT; i <= REAR_LFT; i++)
+    {
+        const float load = car->_wheelFz(REAR_RGT) + car->_wheelFz(REAR_LFT);
+
+        if (load > 1.0f && car->_wheelSlipOpt(i) > 0.0f)
+            in.rearSlip += std::fabs(car->_wheelSlipSide(i)) / std::max(3.0f, in.speed) / car->_wheelSlipOpt(i) * car->_wheelFz(i) / load;
+    }
+
+    // Some cars have a made up rotation: see rthumandriver
+    const float lock = std::max(0.05f, (float)car->_steerLock), ratio = car->_steerWheelRot / 2.0f / lock;
+    in.wheelAngle = in.steer * (ratio >= 7.0f && ratio <= 25.0f ? car->_steerWheelRot / 2.0f : std::min(14.0f * lock, 7.85f));
 
     in.abs = car->ctrl.absOff || car->priv.aids & RM_AID_ABS_NONE || car->_brakeCmd <= 0.0f ? 0.0f
         : clampf((in.lockSlip - 0.06f) / 0.05f, 0.0f, 1.0f);
@@ -480,6 +500,8 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
 
     this->force = (int)(result * 32767.0f);
     car->priv.steerForce = result;
+    for (int i = 0; i < 4; i++)
+        car->priv.steerPart[i] = state.engine.parts()[i] * (state.settings.reverse ? -1.0f : 1.0f);
     gfctrlJoyForceSample(index, result, dt, state.rate);
 }
 

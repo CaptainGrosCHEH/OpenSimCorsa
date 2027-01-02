@@ -64,6 +64,7 @@ void SimSurfaceAdvise(tSituation *s);
 tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble speed, bool ownDry, tdble wet = -1.0f, tdble depth = -1.0f);
 
 // Loose grounds: bumps and ruts at a place (m), to be added to the height of the track.
+tdble SimSurfaceRut(const tTrackSurface *surface, tdble x, tdble y); // m
 tdble SimSurfaceRelief(const tTrackSurface *surface, tdble x, tdble y);
 
 // The depth of what lies there (m): the cars sweep it away, or pack it. ToMiddle: of the road.

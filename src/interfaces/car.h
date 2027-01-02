@@ -381,6 +381,7 @@ typedef struct {
     tdble         slipOpt;		                /**< the value of slipNorm giving maximal grip */
     tdble         wet;                            /**< water under this wheel: 0 dry, 0.5 wet, 1 flooded */
     tdble         loose;                          /**< gravel or snow lying under this wheel (m) */
+    tdble         rut;                            /**< depth of the rut in which this wheel rolls (m) */
     tdble         bump;                           /**< speed of the ground under the tyre, up and down (m/s): what shakes the wheel */
     tdble         slipSide;
     tdble         slipAccel;
@@ -550,6 +551,7 @@ typedef struct
     tMemPoolCar	memoryPool;
     tdble       driveSkill;          /**< Skill level for robots: 0.0 means as fast as possible; 10.0 means at a slower speed so players can easier win */
     tdble       steerTqCenter;       /**< torques on steering wheel for force feedback, this is the centering torque, linear with steering angle */
+    float	steerPart[4];		     /**< what makes this force, in fractions of the strongest: weight of the tyres, resistance of the ground, suspension, grain */
     tdble	steerForce;		     /**< force sent to the steering wheel of the player, -1 to 1 */
     tdble	steerTqAlign;		     /**< force feedback torque: tire aligning torque from magic formula */
     tDashboardItem dashboardInstant[NR_DI_INSTANT];

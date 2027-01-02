@@ -960,6 +960,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     const tdble depth = surface->relief > 0.0f
         ? SimSurfaceDepth(surface, wheel->pos.x, wheel->pos.y, car->trkPos.toMiddle + wheel->staticPos.y) : 0.0f;
     car->carElt->priv.wheel[index].loose = depth;
+    car->carElt->priv.wheel[index].rut = surface->relief > 0.0f ? SimSurfaceRut(surface, wheel->pos.x, wheel->pos.y) : 0.0f;
     const tGroundGrip ground = SimSurfaceGrip(surface, wheel->tireSet, v, wheel->ownMu, wetHere, depth);
 
     if (wheel->forces.z > 100.0f)

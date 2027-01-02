@@ -68,7 +68,7 @@ static void advance(float &phase, float freq, float dt)
 FfbSettings::FfbSettings() :
     gain(1.0f), pneumatic(1.0f), trail(0.020f), refTorque(300.0f),
     refLoad(6000.0f), refMu(1.0f), understeer(0.5f), detail(0.3f), bumps(0.5f), lockup(0.5f), engine(0.5f), road(0.5f),
-    fine(1.0f), shiftUp(1.0f), shiftDown(1.0f),
+    drag(1.0f), suspension(1.0f), fine(1.0f), shiftUp(1.0f), shiftDown(1.0f),
     damping(0.1f), parking(0.5f), stop(0.9f), smoothing(0.002f), minimum(0.0f),
     reverse(false)
 {
@@ -88,6 +88,9 @@ void FfbEngine::reset()
     impactLeft = jitter = torqueFast = 0.0f;
     looseNow = shakePower = weightNow = 0.0f;
     scaleNow = 1.0f;
+    anchor = angleNow = dragNow = dragSize = 0.0f;
+    slowLoad[0] = slowLoad[1] = slowLoad[2] = slowTorque[0] = slowTorque[1] = 0.0f;
+    part[0] = part[1] = part[2] = part[3] = 0.0f;
     upAge = downAge = 10.0f;
     upSize = downSize = 0.0f;
     loadFast[0] = loadFast[1] = grit[0] = grit[1] = 0.0f;
@@ -148,9 +151,13 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     // the tyre reaches its limit, which is how a driver feels understeer.
     // The mechanical part does not, so lighten both for a clear message.
     const float light = 1.0f - 0.6f * set.understeer * smoothstep((in.slip - 0.9f) / 1.1f);
-    // On loose ground, the caster is all that is left in a slide: the wheels go by themselves towards where the car is
-    // heading, and pull the hands to the opposite lock. It stays whole.
-    const float caster = light + (1.0f - light) * loose;
+    // On loose ground, the caster is all that is left near the limit. When the rear slides more than the front, the wheels go by
+    // themselves towards where the car is heading, and pull the hands to the opposite lock: it stays whole. When the front
+    // slides more, the wheel lightens at once: both must not be taken for one another.
+    // The pull to the opposite lock is raised by a third: an exaggeration, as the seat does not tell that the rear leaves.
+    const float rear = smoothstep((in.rearSlip - 0.80f * in.slip) / (0.50f * in.slip + 0.1f));
+    const float plough = smoothstep((in.slip - 0.90f) / 0.75f) * (1.0f - rear);
+    const float caster = light + (1.0f - 0.80f * set.understeer * plough + 0.35f * rear * smoothstep((in.rearSlip - 1.0f) / 0.5f) - light) * loose;
     const float torque = loose > 0.0f
         ? rolling / reference * (light * in.alignTorque * set.pneumatic - caster * in.lateral * set.trail)
         : light * rolling / set.refTorque * (in.alignTorque * set.pneumatic - in.lateral * set.trail);
@@ -163,6 +170,9 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
         loadFast[0] = in.loadRight;
         loadFast[1] = in.loadLeft;
         torqueFast = torque;
+        slowTorque[0] = slowTorque[1] = torque;
+        slowLoad[0] = slowLoad[1] = slowLoad[2] = load;
+        anchor = angleNow = in.wheelAngle;
         prevSteer = in.steer;
         prevBeyond = in.beyond;
         first = false;
@@ -171,14 +181,13 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     lowpass(torqueSlow, torque, dt, 0.030f);
     lowpass(torqueBase, torque, dt, 0.050f + 0.070f * loose);
 
-    // On loose ground the real bumps are in the load of the wheels, and so in the torque of the tyres: the same one must not
-    // be counted again as a detail, as a bump, as grain and as texture.
+    // On loose ground all of this is replaced, further down
     const float once = 1.0f - loose;
-    float force = torque + set.detail * (1.0f - 0.60f * loose) * (torque - torqueSlow);
+    float force = torque + set.detail * (torque - torqueSlow);
 
     // Bumps and kerbs: sudden load difference between left and right.
     lowpass(loadSlow, load, dt, 0.080f);
-    force += 0.25f * set.bumps * (1.0f - 0.50f * loose) * rolling * clampf(load - loadSlow, -1.0f, 1.0f);
+    force += 0.25f * set.bumps * rolling * clampf(load - loadSlow, -1.0f, 1.0f);
 
     // Fine grain of the tyres and suspensions: what changes within a few hundredths of a
     // second, on each wheel, and which the weight of the steering used to cover.
@@ -188,8 +197,8 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     lowpass(loadFast[0], in.loadRight, dt, 0.018f);
     lowpass(loadFast[1], in.loadLeft, dt, 0.018f);
     lowpass(torqueFast, torque, dt, 0.018f);
-    force += set.fine * rolling * (0.40f * once * expand(right - left, 0.12f)
-        + 0.60f * once * expand(clampf(torque - torqueFast, -0.4f, 0.4f), 0.08f));
+    force += set.fine * rolling * (0.40f * expand(right - left, 0.12f)
+        + 0.60f * expand(clampf(torque - torqueFast, -0.4f, 0.4f), 0.08f));
 
     // A tyre that works slides a little all the time, by tiny steps: a rustle that comes
     // well before the limit, and grows with it.
@@ -203,6 +212,8 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     // the wheel is left out.
     const float scrub = smoothstep((in.slip - 0.80f) / 0.5f);
 
+    if (loose > 0.0f && in.grain <= 0.05f)
+        travelled = std::fmod(travelled + in.speed * dt, 100000.0);
     if (in.grain > 0.05f && in.speed > 0.0f)
     {
         travelled = std::fmod(travelled + in.speed * dt, 100000.0);
@@ -211,7 +222,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
         const float fine = profile(travelled / (0.31 * in.grain) + 500000.0)
             * clampf(45.0f * in.grain / (in.speed + 1.0f), 0.0f, 1.0f);
 
-        force += 0.20f * set.road * (1.0f - 0.65f * loose) * in.texture * smoothstep(in.speed / 12.0f)
+        force += 0.20f * set.road * in.texture * smoothstep(in.speed / 12.0f)
             * (0.65f * coarse + 0.35f * fine) * (1.0f + 0.5f * scrub);
 
         // Patches and joints of the tarmac, a few metres apart, and its stones: two more
@@ -220,35 +231,80 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
         const float stones = profile(travelled / (0.13 * in.grain) + 300000.0)
             * clampf(18.0f * in.grain / (in.speed + 1.0f), 0.0f, 1.0f);
 
-        force += 0.13f * set.fine * set.road * (1.0f - 0.50f * loose) * std::min(0.35f, in.texture)
+        force += 0.13f * set.fine * set.road * std::min(0.35f, in.texture)
             * smoothstep(in.speed / 8.0f) * (0.7f + 1.3f * work)
             * (0.7f * patches * std::fabs(patches) + 0.5f * stones + 0.4f * coarse);
     }
 
-    // What the ground shakes never covers what the tyres say: a third of the weight at most, and a little in a straight
-    // line, where there is none.
+    // The steering command is refreshed once every few steps
+    lowpass(angleNow, in.wheelAngle, dt, 0.015f);
+
+    float drag = 0.0f, suspension = 0.0f, grain = 0.0f;
+
+    // Loose ground: four messages, each one counted once.
     if (loose > 0.0f)
     {
-        float shake = force - torqueBase;
+        const float press = clampf((in.loadRight + in.loadLeft) / set.refLoad, 0.0f, 1.8f);
+
+        // 1. The weight of the tyres is torqueBase.
+
+        // 2. To turn, the wheels must push the gravel aside: a friction, which holds the steering wheel where it is. The more
+        // gravel, load and angle, the more of it, and more in a rut or when stopped. It is a spring that slips beyond a few
+        // degrees: nothing to shake the hands when the wheel does not move, and it only takes energy away.
+        // The size is an estimate: a berm of gravel, 0.1 of the load, 4 cm from the axis, is a tenth of the full force.
+        const float size = set.drag * loose * press * (1.0f - 0.45f * in.soft)
+            * (0.080f + 0.060f * in.depth + 0.070f * in.rut) * (0.80f + 0.70f * std::fabs(in.steer)) * (1.0f + 1.4f * (1.0f - rolling));
+        const float reach = 0.070f; // rad, 4 degrees
+
+        lowpass(dragSize, size, dt, 0.10f);
+        anchor = clampf(anchor, angleNow - reach, angleNow + reach);
+        // As it rolls, the tyre makes its new track: once the wheel is held still, nothing is left after some metres
+        lowpass(anchor, angleNow, dt, in.speed > 0.5f ? 8.0f / in.speed : 1000.0f);
+        drag = -dragSize * (angleNow - anchor) / reach;
+
+        // 3. The suspension: what is slow enough to be told from a vibration, from 1 to about 8 times per second. One side that
+        // is pressed, comes down or hits its stop pulls on the wheel; all the front that is pressed makes it heavier.
+        lowpass(slowLoad[0], load, dt, 0.019f);
+        lowpass(slowLoad[1], slowLoad[0], dt, 0.019f);
+        lowpass(slowLoad[2], load, dt, 0.250f);
+        lowpass(slowTorque[0], torque, dt, 0.019f);
+        lowpass(slowTorque[1], slowTorque[0], dt, 0.019f);
+        suspension = set.suspension * loose * (0.80f * set.bumps * rolling * (slowLoad[1] - slowLoad[2]) + (slowTorque[1] - torqueBase));
+
+        // 4. The grain: what is faster, and the texture of each ground. Light, and never more than a part of the weight.
+        float shake = 0.50f * (torque - slowTorque[1]) + 0.13f * set.fine * work * rolling * (grit[0] - grit[1]);
+        const float roll = smoothstep(in.speed / 15.0f);
+
+        // Hard earth: a fine and regular rustle
+        shake += 0.050f * set.road * (1.0f - in.soft) * (1.0f - 0.6f * in.depth) * roll
+            * profile(travelled / 0.33 + 700000.0);
+        // Gravel: stones, one by one
+        const float stone = profile(travelled / 0.47 + 200000.0);
+        shake += 0.16f * set.road * (1.0f - in.soft) * in.depth * roll * stone * stone * stone;
+        // Grass: soft and long
+        shake += 0.050f * set.road * in.soft * roll * profile(travelled / 1.9 + 400000.0);
 
         lowpass(shakePower, shake * shake, dt, 0.25f);
         lowpass(weightNow, std::fabs(torqueBase), dt, 0.20f);
 
-        const float allowed = 0.05f + 0.20f * weightNow;
-        const float size = std::sqrt(shakePower);
+        const float allowed = 0.035f + 0.11f * weightNow;
+        const float power = std::sqrt(shakePower);
 
-        shake *= size > allowed ? allowed / size : 1.0f;
-        shake = softclip(shake, 1.5f * allowed, 3.0f * allowed);
-        force = torqueBase + (force - torqueBase) * once + shake * loose;
+        shake *= power > allowed ? allowed / power : 1.0f;
+        grain = loose * softclip(shake, 1.5f * allowed, 3.0f * allowed);
+        suspension = softclip(suspension, 0.10f + 0.20f * weightNow, 0.25f + 0.40f * weightNow);
+        force = torqueBase + (force - torqueBase) * once;
     }
+    else
+        anchor = angleNow;
 
     // The steering command is refreshed once every few steps: filter twice.
     lowpass(rate1, (in.steer - prevSteer) / dt, dt, 0.020f);
     lowpass(rate2, rate1, dt, 0.020f);
     prevSteer = in.steer;
 
-    force -= 0.25f * set.parking * (1.0f - rolling) * std::tanh(rate2 / 0.3f);
-    force -= 0.25f * set.damping * clampf(rate2 / 4.0f, -1.0f, 1.0f);
+    force -= 0.25f * set.parking * (1.0f - rolling) * once * std::tanh(rate2 / 0.3f);
+    force -= 0.25f * (set.damping + 1.0f * loose * std::min(1.0f, in.speed / 30.0f)) * clampf(rate2 / 4.0f, -1.0f, 1.0f);
 
     const float lock = clampf((in.lockSlip - 0.25f) / 0.35f, 0.0f, 1.0f);
     advance(lockPhase, LockFreq, dt);
@@ -317,8 +373,16 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     const float base = torqueBase * set.gain;
     // Only this weight is compressed near full force, and stops a little before it: otherwise
     // the details vanished in the fast corners, where they tell the most.
-    float target = softclip(std::copysign(1.15f * (1.0f - 0.22f * loose) * std::pow(std::fabs(base), 1.4f - 0.35f * loose), base), 0.70f, 0.93f)
-        + 1.15f * (filtered * set.gain - base);
+    const float weight = softclip(std::copysign(1.15f * (1.0f - 0.38f * loose) * std::pow(std::fabs(base), 1.4f - 0.35f * loose), base), 0.70f, 0.93f);
+    float target = weight + 1.15f * (filtered * set.gain - base);
+
+    if (loose > 0.0f)
+        target += set.gain * (drag + suspension + grain);
+
+    part[0] = weight;
+    part[1] = set.gain * drag;
+    part[2] = set.gain * suspension;
+    part[3] = target - part[0] - part[1] - part[2];
     target = softclip(target, 0.92f);
 
     // Compensate for the friction of the motor. Ramped around zero, as a step

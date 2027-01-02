@@ -174,9 +174,11 @@ void pageControls()
     };
     static const Option feel[] =
     {
-        { "Retour au centre", "Le poids de la direction, donné par les pneus.", FFA, "align", "", 0, 0, 200, 100, "%d %%" },
+        { "Retour au centre", "Le poids de la direction, donné par les pneus, et le rappel quand la voiture glisse.", FFA, "align", "", 0, 0, 200, 100, "%d %%" },
         { "Allègement en sous-virage", 0, FFA, "understeer", "", 0, 0, 100, 50, "%d %%" },
-        { "Texture de la route", 0, FFA, "road", "", 0, 0, 200, 100, "%d %%" },
+        { "Terre : résistance du sol", "Le gravier que les roues poussent quand tu tournes le volant.", FFA, "groundDrag", "", 0, 0, 200, 100, "%d %%" },
+        { "Terre : suspension", "Les grands mouvements : compression, talonnage, roue qui retombe.", FFA, "suspension", "", 0, 0, 200, 100, "%d %%" },
+        { "Texture de la route", "Le grain du sol : asphalte, terre, gravier, herbe.", FFA, "road", "", 0, 0, 200, 100, "%d %%" },
         { "Bosses et vibreurs", 0, FFA, "bumps", "", 0, 0, 200, 100, "%d %%" },
         { "Frottement des pneus", 0, FFA, "detail", "", 0, 0, 200, 60, "%d %%" },
         { "Blocage et ABS", 0, FFA, "lockup", "", 0, 0, 200, 100, "%d %%" },
