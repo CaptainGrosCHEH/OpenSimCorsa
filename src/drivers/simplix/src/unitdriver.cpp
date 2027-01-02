@@ -1658,7 +1658,12 @@ void TDriver::NewRace(PtCarElt Car,	PSituation Situation)
     }
     if (LooseParts * 2 > oTrack->nseg)
     {
-        const double Margin = SnowParts * 2 > oTrack->nseg ? 0.60 : 0.90;
+        // Tyres made for tarmac: the file of the car tells how much less they give there
+        const char* const Wheels[] = {SECT_FRNTRGTWHEEL, SECT_FRNTLFTWHEEL, SECT_REARRGTWHEEL, SECT_REARLFTWHEEL};
+        double Tyres = 1.0;
+        for (const char* Wheel : Wheels)
+            Tyres = MIN(Tyres, (double) GfParmGetNum(Car->_carHandle, Wheel, "loose mu factor", NULL, 1.0f));
+        const double Margin = (SnowParts * 2 > oTrack->nseg ? 0.60 : 0.90) * MAX(0.5, Tyres);
         oRain = true;                   // softer on the pedals
         oTclSlip = MIN(oTclSlip, 2.0);
         Param.oCarParam.oScaleMu *= Margin;
