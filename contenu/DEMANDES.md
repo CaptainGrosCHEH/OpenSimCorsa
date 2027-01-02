@@ -203,3 +203,11 @@ Un avertissement dans le journal ferait gagner du temps.
 
 **Rampe de phares amovible** (moins pressé) : pouvoir montrer ou cacher un objet du `.acc` et ses feux selon un réglage, par exemple un objet nommé `option-rampe`. Sans ça, il faudrait une deuxième voiture.
 Liste de la voiture à recopier : `contenu/propositions/voiture-frelon-wrc.md`.
+
+## 2027-01-02 : les robots croient que la Frelon terre saute
+
+`shadow` lève le pied dès que sa voiture est à plus de 15 cm du sol (`FLY_HEIGHT`, `src/drivers/shadow/src/Driver.h`). La Frelon terre a 18 cm de garde, comme une vraie : il la croit toujours en l'air.
+
+- Mesuré à Lannes - Champigny : 201 s aujourd'hui, 178 à 181 s avec le seuil à 30 cm. Aucun autre réglage de la voiture ne change ce temps.
+- Demande : compter cette hauteur **en plus** de la garde de la voiture (`ride height`), pour `shadow`, et vérifier `fly height` dans `simplix` (6 cm) et les autres.
+- Pour information : la version terre est une variante, dans sa propre catégorie `WRC-Terre`, pour que le jeu ne mélange pas les deux versions parmi les adversaires.

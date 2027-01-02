@@ -22,11 +22,11 @@ Turbo, d'apres les vraies WRC de 2011 (reglages : section Engine de wrc-frelon.x
   Temps de reponse : environ 1 s sans anti-lag (thedrive.com), turbo lag 0.5 dans le jeu : estimation.
   Soupape de decharge : aucune dans son.xml (bov = none), l'anti-lag en tient lieu ; a revoir si une source dit le contraire.
 
-Terre, pas encore reglee. Valeurs de depart, presque toutes estimees :
-  Jantes 7x15, disques 300 mm : dossier de presse. Amortisseurs a quatre reglages : meme source.
-  Debattement : 210 a 220 mm sur d'anciennes WRC, davantage ensuite (forum specialstage.com, peu sur) ; 250 mm retenus.
-  Ressorts : 26 N/mm environ sur une S2000 d'usine (meme forum) ; 30 devant, 26 derriere retenus. Asphalte : 62 et 50, 190 mm : estimation.
-  Hauteur de caisse : 180 mm sur terre, 110 sur asphalte : estimation. Pneus terre : 17/65-15, diametre 650 mm au plus (FIA).
+Version terre : variante "wrc-frelon-terre" (contenu/variantes/), categorie WRC-Terre.
+  Publie : jantes 7x15, disques de 300 mm, amortisseurs a quatre reglages (dossier de presse) ; roue de 650 mm au plus (FIA).
+  Estime : debattement 270 mm, ressorts 30 et 26 N/mm, hauteur de caisse 180 mm (110 sur asphalte), pont plus court, pneus de 185 mm.
+    Reperes : 210 a 220 mm de debattement sur d'anciennes WRC, 26 N/mm sur une S2000 d'usine (forum specialstage.com, peu sur).
+  Sur la terre, la version asphalte garde des pneus de route : il n'y a pas de pneu terre pour ses jantes de 18 pouces.
 
 Valeurs publiees et valeurs estimees : liste en tete de contenu/outils/wrc.py.
 
