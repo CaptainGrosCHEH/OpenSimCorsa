@@ -264,7 +264,7 @@ Aucune cote de train avant d'une vraie WRC n'a été trouvée. Ce qui est publi�
   Fourchette : 16 mm à 3 degrés, 33 mm à 6 degrés. Votre `trail` est de 20 mm : il correspond à 3,7 degrés, donc plausible. Rien ne prouve qu'il faille le changer.
 - **Inclinaison du pivot et déport au sol** : aucune source pour une voiture de rallye. Ne pas les inventer.
 - Si vous voulez la chasse par voiture, donnez un nom de clé : je ne mets rien dans la Frelon en attendant.
-- **Démultiplication** : la Frelon est à 9:1 (540 degrés au volant, 30 degrés aux roues). Avec 12:1 et 540 degrés, il n'y aurait que 22,5 degrés aux roues. Pas changé, Sébastien décide.
+- **Démultiplication** : passée à 12:1 le 2027-01-02 (540 degrés au volant, 22,5 degrés aux roues), choix de Sébastien. Avant : 9:1 et 30 degrés. À savoir pour le retour de force.
 
-**Sous-virage, réglé dans la voiture** : `loose mu factor` à 1 partout (0,96 et 1,04 n'avaient pas de source). Volant à 171 degrés, épingle prise à 60 km/h : rayon de 51 à 32 m ; aux gaz, l'avant glisse à
+**Sous-virage, réglé dans la voiture** : `loose mu factor` à 1 partout (0,96 et 1,04 n'avaient pas de source). Volant à 171 degrés, épingle prise à 60 km/h : rayon de 51 à 32 m (mesuré à 9:1 ; 45 m à 12:1, car les roues braquent moins) ; aux gaz, l'avant glisse à
 24 degrés et l'arrière à 14, contre 18 et 6. Ressorts et différentiels : presque aucun effet.
