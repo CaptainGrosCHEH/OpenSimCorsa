@@ -43,11 +43,11 @@
 	</section>
 
 	<section name="Dashboard">
-		<attnum name="xpos" unit="m" val="-0.05"/>
+		<attnum name="xpos" unit="m" val="0.05"/>
 		<attnum name="ypos" unit="m" val="0.36"/>
-		<attnum name="zpos" unit="m" val="0.985"/>
+		<attnum name="zpos" unit="m" val="1.03"/>
 		<attnum name="pitch" val="2"/>
-		<attnum name="fov" val="50"/>
+		<attnum name="fov" val="62"/>
 	</section>
 
 	<section name="Driver">

@@ -247,3 +247,24 @@ Vérifié dans votre code : `GC height` s'ajoute bien à `ride height`. L'erreur
 - **Suspension terre** : détente plus douce, compression rapide plus ferme. Ressorts et barres gardés : de 30 à 45 N/mm, presque aucun effet.
 - **Frein à main** à 13000 : bloque l'arrière en 0,1 à 0,25 s, levier à fond, sur terre et sur route.
 - **Aides, frein à main progressif, `shadow`** : merci, plus rien à demander. Il reste la rampe de phares amovible, moins pressée.
+
+## 2027-01-02, 15 h : direction d'une WRC terre, sources pour le retour de force
+
+Aucune cote de train avant d'une vraie WRC n'a été trouvée. Ce qui est publié autour :
+
+| | Valeur | Source |
+| --- | --- | --- |
+| Chasse, voitures de course en général | 3 à 6 degrés | ds3wrc.over-blog.com, « Les amortisseurs II : le réglage de l'auto » (blog) |
+| Chasse, Citroën C3 de route, petite traction du même groupe | 3°57' ± 18' | notice Citroën, citroen-club.eu, `geometria.pdf` |
+| Chasse, Subaru WRX de rallye sur terre | 3,7 à 3,8 degrés | forum nasioc.com, sujet 1080504 (amateur) |
+| Direction, Ford Fiesta RS WRC 2011 | 12:1, un tour et demi de butée à butée | fiche technique, crash.net |
+| Train avant et pneu, même voiture | MacPherson, roue complète de 650 mm | même fiche |
+
+- **Proposé, estimation** : 5 degrés de chasse, soit 27 mm de chasse au sol (0,31 m de rayon sous charge x tan 5°), si l'axe de direction passe par le centre de la roue.
+  Fourchette : 16 mm à 3 degrés, 33 mm à 6 degrés. Votre `trail` est de 20 mm : il correspond à 3,7 degrés, donc plausible. Rien ne prouve qu'il faille le changer.
+- **Inclinaison du pivot et déport au sol** : aucune source pour une voiture de rallye. Ne pas les inventer.
+- Si vous voulez la chasse par voiture, donnez un nom de clé : je ne mets rien dans la Frelon en attendant.
+- **Démultiplication** : la Frelon est à 9:1 (540 degrés au volant, 30 degrés aux roues). Avec 12:1 et 540 degrés, il n'y aurait que 22,5 degrés aux roues. Pas changé, Sébastien décide.
+
+**Sous-virage, réglé dans la voiture** : `loose mu factor` à 1 partout (0,96 et 1,04 n'avaient pas de source). Volant à 171 degrés, épingle prise à 60 km/h : rayon de 51 à 32 m ; aux gaz, l'avant glisse à
+24 degrés et l'arrière à 14, contre 18 et 6. Ressorts et différentiels : presque aucun effet.
