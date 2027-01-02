@@ -53,6 +53,7 @@ SimBrakeConfig(void *hdle, const char *section, tBrake *brake)
     brake->I = GfParmGetNum(hdle, section, PRM_INERTIA, (char*)NULL, 0.13f);
     brake->radius = diam/2.0f;
     brake->electric = 0.0f;
+    brake->byHand = false;
     brake->felt = -1.0f;
 }
 
@@ -74,7 +75,7 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
     // Option ABS ...
     if (car->features & FEAT_ABSINSIMU)
     {
-        if (brake->EnableABS)
+        if (brake->EnableABS && !brake->byHand)
             brake->Tq *= brake->ABS;
     }
     // ... Option ABS
@@ -227,7 +228,15 @@ SimBrakeSystemUpdate(tCar *car)
         car->wheel[REAR_RGT].brake.pressure = car->wheel[REAR_LFT].brake.pressure = ctrl * (1 - brkSyst->rep);
     }
 
-    if ( (car->ctrl->ebrakeCmd > 0) && (car->wheel[REAR_RGT].brake.pressure < brkSyst->ebrake_pressure) ) {
-        car->wheel[REAR_RGT].brake.pressure = car->wheel[REAR_LFT].brake.pressure = brkSyst->ebrake_pressure;
+    // The pressure goes with the pull of the lever
+    const tdble hand = MAX(0.0f, MIN(1.0f, car->ctrl->ebrakeCmd)) * brkSyst->ebrake_pressure;
+
+    for (int i = REAR_RGT; i <= REAR_LFT; i++)
+    {
+        tBrake *brake = &(car->wheel[i].brake);
+
+        brake->byHand = hand > 0.0f && hand >= brake->pressure;
+        if (brake->byHand)
+            brake->pressure = hand;
     }
 }

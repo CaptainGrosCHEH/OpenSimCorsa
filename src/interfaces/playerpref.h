@@ -50,6 +50,9 @@
 #define HM_ATT_EBRAKE_CMD	"ebrake cmd"
 #define HM_ATT_EBRAKE_MIN	"ebrake min"
 #define HM_ATT_EBRAKE_MAX	"ebrake max"
+// Ends of the travel of a lever, both 0 if unknown: see HmHandbrakeRange
+#define HM_ATT_EBRAKE_REST	"ebrake rest"
+#define HM_ATT_EBRAKE_FULL	"ebrake full"
 
 #define HM_ATT_TELEMETRY_CMD	"telemetry cmd"
 #define HM_ATT_TELEMETRY_MIN	"telemetry min"
@@ -245,5 +248,26 @@ typedef enum {
 #define CMD_RAINLIGHT 35
 
 #define CMD_END_OF_LIST 28	/* Change this to same value as last item */
+
+// A hand brake on an axis is saved as a button: "ebrake min", a third of its travel, and "ebrake max", beyond its end. Both
+// ends of the lever are found back from there when they were not saved.
+static inline void HmHandbrakeRange(float min, float max, float *rest, float *full)
+{
+    if (*rest != *full)
+        return;
+    *full = max > min ? 1.0f : -1.0f;
+    *rest = (min - 0.33f * *full) / 0.67f;
+    if (*rest < -1.0f) *rest = -1.0f;
+    if (*rest > 1.0f) *rest = 1.0f;
+}
+
+// Pull of the lever from 0 to 1, with 5 % of play at the start and 3 % at the end
+static inline float HmHandbrakePull(float ax, float rest, float full)
+{
+    if (rest == full)
+        return 0.0f;
+    const float x = ((ax - rest) / (full - rest) - 0.05f) / 0.92f;
+    return x < 0.0f ? 0.0f : x > 1.0f ? 1.0f : x;
+}
 
 #endif /* _PLAYERPREF_H_ */

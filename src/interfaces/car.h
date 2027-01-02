@@ -651,7 +651,7 @@ typedef struct
 #define RM_LIGHT_AUTO2		0x00000200	/**< the same for head light 2 */
 #define RM_LIGHT_AUTO3		0x00000400	/**< the same for the rain light */
 
-    int	ebrakeCmd;          /**< Parking/Emergency Brake command */
+    tdble	ebrakeCmd;      /**< hand brake [0.0, 1.0] */
 
     int	wingControlMode;        /**< 0: No wing control; 1 fixed wing angles; 2 variable wing angles */
     int	singleWheelBrakeMode;   /**< 0: No single wheel brake; 1 single wheel brake mode */

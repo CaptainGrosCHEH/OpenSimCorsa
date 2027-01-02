@@ -209,6 +209,12 @@ static float position(const Command &c)
     if (from == to)
         return 0;
     const float p = (ax - from) / (to - from);
+    if (c.kind == Hand && ref.type == GFCTRL_TYPE_JOY_ATOB)
+    {
+        float rest = value(HM_ATT_EBRAKE_REST, 0), full = value(HM_ATT_EBRAKE_FULL, 0);
+        HmHandbrakeRange(from, to, &rest, &full);
+        return HmHandbrakePull(ax, rest, full);
+    }
     if (ref.type == GFCTRL_TYPE_JOY_ATOB)
         return p >= 0 ? 1.0f : 0.0f;
     return p < 0 ? 0.0f : p > 1 ? 1.0f : p;
@@ -222,6 +228,11 @@ static void invert(const Command &c)
         setSteer(ref.index, value(HM_ATT_LEFTSTEER_MAX, -1) < 0 ? 1.0f : -1.0f);
     else if (ref.type == GFCTRL_TYPE_JOY_ATOB)
     {
+        float rest = value(HM_ATT_EBRAKE_REST, 0), full = value(HM_ATT_EBRAKE_FULL, 0);
+        HmHandbrakeRange(value(c.min, 0), value(c.max, 1), &rest, &full);
+        Cfg::setNum(HM_PREF_FILE, Sect, HM_ATT_EBRAKE_REST, 0, full);
+        Cfg::setNum(HM_PREF_FILE, Sect, HM_ATT_EBRAKE_FULL, 0, rest);
+
         // Only the end of the travel, where the button is on
         const float end = value(c.min, 0) + value(c.max, 1) > 0 ? -1.0f : 1.0f;
         setRange(c, end * 0.34f, end * 1.01f, 0);
@@ -371,6 +382,8 @@ static void watch()
             const char *name = GfctrlGetNameByRef(GFCTRL_TYPE_JOY_ATOB, moved);
             Cfg::setStr(HM_PREF_FILE, Sect, c.att, name ? name : "");
             setRange(c, ax + (peak - ax) * 0.33f, peak > ax ? 1.01f : -1.01f, 0);
+            Cfg::setNum(HM_PREF_FILE, Sect, HM_ATT_EBRAKE_REST, 0, ax);
+            Cfg::setNum(HM_PREF_FILE, Sect, HM_ATT_EBRAKE_FULL, 0, peak);
         }
         else
         {

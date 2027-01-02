@@ -526,7 +526,7 @@ unsigned int SDCockpit::lamp(int signal, double now, float warning) const
     case Esp:
         return aid(2, RM_AID_ESP | RM_AID_TCS, RM_AID_TCS_OFF);
     case Handbrake:
-        return test || car->_ebrakeCmd > 0 ? Red : Off;
+        return test || car->_ebrakeCmd > 0.05f ? Red : Off;
     case EngineLight:
         return car->_dammage > 7000 || car->_state & RM_CAR_STATE_BROKEN ? Red : test || car->_dammage > 3000 ? Amber : Off;
     case Fuel:

@@ -287,7 +287,7 @@ void SDCarLight::update(const SDCar &car, double now)
     {
     case CAR_LIGHT_TYPE_BRAKE:
     case CAR_LIGHT_TYPE_BRAKE2:
-        lit = running && (c->_brakeCmd > 0.01f || c->_ebrakeCmd > 0);
+        lit = running && (c->_brakeCmd > 0.01f || c->_ebrakeCmd > 0.05f);
         break;
     case CAR_LIGHT_TYPE_FRONT:
         lit = (lights & RM_LIGHT_HEAD1) != 0;

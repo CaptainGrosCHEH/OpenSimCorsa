@@ -357,7 +357,7 @@ SimTransmissionUpdate(tCar *car)
 
 		// Rally cars : the hydraulic hand brake also opens a clutch towards the rear axle, or the engine
 		// and the front wheels would keep the rear ones turning. All the torque then goes to the front.
-		const bool freeRear = trans->handbrakeClutch && car->ctrl->ebrakeCmd > 0;
+		const bool freeRear = trans->handbrakeClutch && car->ctrl->ebrakeCmd > 0.05f;
 		if (freeRear)
 			differential->inAxis[1]->spinVel = differential->inAxis[0]->spinVel;
 

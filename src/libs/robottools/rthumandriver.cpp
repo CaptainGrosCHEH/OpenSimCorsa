@@ -118,6 +118,8 @@ typedef struct HumanContext
     tDriveType	driveTrain;
     bool		autoClutch;
     float		idle;           // rad/s
+    bool		handbrakeClutch; // the hand brake only frees the rear axle
+    float		ebrakeRest, ebrakeFull; // ends of the travel of its lever
     tControlCmd		*cmdControl;
     bool		mouseControlUsed;
     int			lightCmd;
@@ -734,6 +736,7 @@ void HumanDriver::new_race(int index, tCarElt* car, tSituation *s)
     // Set up the autoclutch
     tControlCmd	*cmd = HCtx[idx]->cmdControl;
     HCtx[idx]->autoClutch = true;
+    HCtx[idx]->handbrakeClutch = !strcmp(GfParmGetStr(car->_carHandle, SECT_DRIVETRAIN, "handbrake clutch", "no"), "yes");
     HCtx[idx]->idle = GfParmGetNum(car->_carHandle, SECT_ENGINE, PRM_TICKOVER, (char*)NULL, 100.0f);
 
     HCtx[idx]->blipTime = 0.0f;
@@ -1733,17 +1736,18 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     // Ebrake here so that it can override the clutch control
     if ((cmd[CMD_EBRAKE].type == GFCTRL_TYPE_JOY_BUT && joyInfo->levelup[cmd[CMD_EBRAKE].val])
             || (cmd[CMD_EBRAKE].type == GFCTRL_TYPE_MOUSE_BUT && mouseInfo->button[cmd[CMD_EBRAKE].val])
-            || (cmd[CMD_EBRAKE].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_EBRAKE].val)].state == GFUI_KEY_DOWN)
-            || (cmd[CMD_EBRAKE].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_EBRAKE].deadZone != 0))
-    {
-        car->_ebrakeCmd = 1;
-        if (HCtx[idx]->autoClutch)
-            car->_clutchCmd = 1;
-    }
+            || (cmd[CMD_EBRAKE].type == GFCTRL_TYPE_KEYBOARD && keyInfo[lookUpKeyMap(cmd[CMD_EBRAKE].val)].state == GFUI_KEY_DOWN))
+        car->_ebrakeCmd = 1.0f;
+    else if (cmd[CMD_EBRAKE].type == GFCTRL_TYPE_JOY_ATOB)
+        // A lever: as much as it is pulled
+        car->_ebrakeCmd = HmHandbrakePull(joyInfo->ax[cmd[CMD_EBRAKE].val], HCtx[idx]->ebrakeRest, HCtx[idx]->ebrakeFull);
     else
-    {
-        car->_ebrakeCmd = 0;
-    }
+        car->_ebrakeCmd = 0.0f;
+
+    // The engine must not turn the wheels that it blocks. In a rally car, a clutch of its own frees the rear axle, and the
+    // front wheels keep pulling.
+    if (car->_ebrakeCmd > 0.15f && HCtx[idx]->autoClutch && !HCtx[idx]->handbrakeClutch)
+        car->_clutchCmd = 1;
 
     switch (cmd[CMD_THROTTLE].type)
     {
@@ -2752,6 +2756,12 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
         }
 
     }//for cmd
+
+    HCtx[idx]->ebrakeRest = (float)GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_REST, (char*)NULL, 0.0f);
+    HCtx[idx]->ebrakeFull = (float)GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_FULL, (char*)NULL, 0.0f);
+    HmHandbrakeRange(GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_MIN, (char*)NULL, (tdble)cmdCtrl[CMD_EBRAKE].min),
+                     GfParmGetNum(PrefHdle, sstring, HM_ATT_EBRAKE_MAX, (char*)NULL, (tdble)cmdCtrl[CMD_EBRAKE].max),
+                     &HCtx[idx]->ebrakeRest, &HCtx[idx]->ebrakeFull);
 
     prm = GfParmGetStr(PrefHdle, defaultSettings, HM_ATT_REL_BUT_NEUTRAL, Yn[HCtx[idx]->relButNeutral].c_str());
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_REL_BUT_NEUTRAL, prm);

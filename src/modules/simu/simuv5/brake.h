@@ -27,6 +27,7 @@ typedef struct
     tdble	I;
     tdble	radius;
     tdble	temp;
+    bool	byHand;		/* held by the hand brake, which the ABS does not control */
     tdble	felt;	/* temp that the disc would have without the motor of a hybrid car: the pedal goes by it */
     tdble	electric;	/* part of Tq that a hybrid motor does, 0 to 1 */
 
