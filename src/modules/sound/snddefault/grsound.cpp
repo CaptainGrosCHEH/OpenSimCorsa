@@ -64,7 +64,9 @@ void grInitSound(tSituation* s, int ncars)
 
 	// The drops on the roof are a computed sound, not a recorded one: off unless the player wants them
 	CarSoundData::roofVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_ROOF_VOLUME, "%", 0.0f) / 100.0f;
-	CarSoundData::speedVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_SPEED_VOLUME, "%", 100.0f) / 100.0f;
+	CarSoundData::earthVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_EARTH_VOLUME, "%", 100.0f) / 100.0f;
+	CarSoundData::stonesVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_STONES_VOLUME, "%", 100.0f) / 100.0f;
+	CarSoundData::windVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_WIND_VOLUME, "%", 100.0f) / 100.0f;
 	CarSoundData::waterVolume = GfParmGetNum(paramHandle, SND_SCT_SOUND, SND_ATT_TYREWATER_VOLUME, "%", 100.0f) / 100.0f;
 	if (!strcmp(optionName, soundDisabledStr)) {
 		sound_mode = DISABLED;

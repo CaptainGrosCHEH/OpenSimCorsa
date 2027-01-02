@@ -225,8 +225,9 @@ Launcher, page Pilotage : images, voix, avance, et "Partout" pour l'avoir sur ci
 SENSATION DE VITESSE
 La tete du pilote bouge un peu au freinage, en virage et sur les bosses (vues
 interieure et tableau de bord). Le bruit de la terre, des cailloux sous la voiture
-et du vent monte avec la vitesse. Deux reglages dans le launcher, page Affichage et
-son, 0 pour les couper. Au meme endroit, "Angle de vue d'apres ton ecran" calcule
+et du vent reste derriere le moteur. Trois reglages dans le launcher, page Affichage
+et son : "Roulement sur la terre", "Cailloux sous la caisse", "Vent". 0 pour couper.
+Au meme endroit, "Angle de vue d'apres ton ecran" calcule
 l'angle avec la taille de ton ecran et ta distance. Aucun flou de mouvement.
 
 COCKPIT

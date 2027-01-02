@@ -32,7 +32,9 @@
 #define SND_ATT_SOUND_VOLUME          "volume"
 #define SND_ATT_ROOF_VOLUME           "rain on the roof"    /* %, 0: none */
 
-#define SND_ATT_SPEED_VOLUME          "ground and wind"          /* %, 100: as it should be */
+#define SND_ATT_EARTH_VOLUME          "earth under the tyres"    /* %, 100: as it should be */
+#define SND_ATT_STONES_VOLUME         "stones under the floor"   /* % */
+#define SND_ATT_WIND_VOLUME           "wind"                     /* % */
 #define SND_ATT_TYREWATER_VOLUME      "water under the tyres"    /* %, 100: as it should be */
 
 #define SND_SCT_MUSIC                 "Music Settings"
