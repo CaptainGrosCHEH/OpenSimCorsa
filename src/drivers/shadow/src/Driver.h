@@ -469,6 +469,8 @@ private:
     int				m_steerLimit;
     double			m_prevSteer;
     int				m_flying;				// for landing better.
+    double			m_restHeight;			// height of the car at rest, -1: not known yet.
+    bool			m_onGrid;				// not started yet.
     int				m_nCars;
     int				m_myOppIdx;
     Opponent		m_opp[cMAX_OPP];		// info about other cars.

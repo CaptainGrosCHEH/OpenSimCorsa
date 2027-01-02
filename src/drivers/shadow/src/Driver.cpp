@@ -169,6 +169,8 @@ Driver::Driver(int index) :	INDEX(index),
       m_steerLimit(0),
       m_prevSteer(0),
       m_flying(0),
+      m_restHeight(-1),
+      m_onGrid(true),
       m_avgAY(0),
       m_raceStart(false),
       m_avoidS(1),
@@ -849,6 +851,8 @@ void	Driver::NewRace( int index, tCarElt* pCar, tSituation* pS )
         m_driveType = TRANS_4WD;
 
     m_flying = 0;
+    m_restHeight = -1;
+    m_onGrid = true;
     m_raceStart = true;
 
     m_avoidS = 0;
@@ -2604,7 +2608,14 @@ void	Driver::Drive( int, tCarElt* car, tSituation* s )
 
     //	DEBUGF( "**** wheel fz %g %g %g %g\n", h[0], h[1], h[2], h[3] );
 
-    if( h[0] > m_priv[PATH_NORMAL].FLY_HEIGHT )
+    // The height is counted from that of the car at rest, and 3 cm more as in simplix: a car whose
+    // center is high, or a high ride height, was flying all along.
+    if( m_restHeight < 0 || (m_onGrid && car->_speed_xy < 1) )
+        m_restHeight = h[0];
+    else
+        m_onGrid = false;
+
+    if( h[0] > m_restHeight + 0.03 + m_priv[PATH_NORMAL].FLY_HEIGHT )
     {
         m_flying = MN(FLY_COUNT, m_flying + (FLY_COUNT / 2));
     }
