@@ -367,8 +367,17 @@ void ForceFeedbackManager::updateSettings(tCarElt *car, int index)
     set.refTorque = 1.45f * set.refLoad * mu * 0.036f;
     state.configured = true;
 
-    GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m\n",
-              wheel.name, state.rate, set.gain, set.refTorque);
+    GfLogInfo("Force feedback: %s profile, %d Hz, gain %.2f, reference %.0f N.m, trail %.0f mm\n",
+              wheel.name, state.rate, set.gain, set.refTorque, set.trail * 1000.0f);
+
+    // All the settings, as the player has them: -1 stands for the one of the wheel
+    std::string all;
+    static const char *const Groups[] = {"globalEffect", "advanced"};
+
+    for (const char *group : Groups)
+        for (const auto &value : this->effectsConfig[group])
+            all += (all.empty() ? "" : ", ") + value.first + " " + std::to_string(value.second);
+    GfLogInfo("Force feedback settings: %s\n", all.c_str());
 }
 
 void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float beyond)

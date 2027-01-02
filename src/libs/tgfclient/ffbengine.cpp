@@ -155,10 +155,10 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     // On loose ground, the caster is all that is left near the limit. When the rear slides more than the front, the wheels go by
     // themselves towards where the car is heading, and pull the hands to the opposite lock: it stays whole. When the front
     // slides more, the wheel lightens at once: both must not be taken for one another.
-    // The pull to the opposite lock is raised by a third: an exaggeration, as the seat does not tell that the rear leaves.
+    // The pull to the opposite lock is raised: an exaggeration, as the seat does not tell that the rear leaves.
     const float rear = smoothstep((in.rearSlip - 0.80f * in.slip) / (0.50f * in.slip + 0.1f));
     const float plough = smoothstep((in.slip - 0.90f) / 0.75f) * (1.0f - rear);
-    const float caster = light + (1.0f - 0.80f * set.understeer * plough + 0.35f * rear * smoothstep((in.rearSlip - 1.0f) / 0.5f) - light) * loose;
+    const float caster = light + (1.0f - 0.80f * set.understeer * plough + 0.90f * rear * smoothstep((in.rearSlip - 1.0f) / 0.5f) - light) * loose;
     const float torque = loose > 0.0f
         ? rolling / reference * (light * in.alignTorque * set.pneumatic - caster * in.lateral * set.trail)
         : light * rolling / set.refTorque * (in.alignTorque * set.pneumatic - in.lateral * set.trail);
@@ -254,7 +254,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
         // degrees: nothing to shake the hands when the wheel does not move, and it only takes energy away.
         // The size is an estimate: a berm of gravel, 0.1 of the load, 4 cm from the axis, is a tenth of the full force.
         const float size = set.drag * loose * press * (1.0f - 0.45f * in.soft)
-            * (0.080f + 0.060f * in.depth + 0.070f * in.rut) * (0.80f + 0.70f * std::fabs(in.steer)) * (1.0f + 1.4f * (1.0f - rolling));
+            * (0.080f + 0.060f * in.depth + 0.070f * in.rut) * (0.80f + 0.70f * std::fabs(in.steer)) * (0.35f + 2.0f * (1.0f - rolling));
         const float reach = 0.070f; // rad, 4 degrees
 
         lowpass(dragSize, size, dt, 0.10f);
@@ -305,7 +305,8 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     prevSteer = in.steer;
 
     force -= 0.25f * set.parking * (1.0f - rolling) * once * std::tanh(rate2 / 0.3f);
-    force -= 0.25f * (set.damping + 1.0f * loose * std::min(1.0f, in.speed / 30.0f)) * clampf(rate2 / 4.0f, -1.0f, 1.0f);
+    // Three times more at speed on loose ground, or the wheel swings for long once released. It follows the setting of the player.
+    force -= 0.25f * set.damping * (1.0f + 2.0f * loose * std::min(1.0f, in.speed / 30.0f)) * clampf(rate2 / 4.0f, -1.0f, 1.0f);
 
     const float lock = clampf((in.lockSlip - 0.25f) / 0.35f, 0.0f, 1.0f);
     advance(lockPhase, LockFreq, dt);
@@ -380,7 +381,7 @@ float FfbEngine::step(const FfbInput &in, const FfbSettings &set)
     const float base = torqueBase * set.gain;
     // Only this weight is compressed near full force, and stops a little before it: otherwise
     // the details vanished in the fast corners, where they tell the most.
-    const float weight = softclip(std::copysign(1.15f * (1.0f - 0.14f * loose) * std::pow(std::fabs(base), 1.4f - 0.35f * loose), base), 0.70f, 0.93f);
+    const float weight = softclip(std::copysign(1.15f * (1.0f - 0.47f * loose) * std::pow(std::fabs(base), 1.4f - 0.35f * loose), base), 0.70f, 0.93f);
     float target = weight + 1.15f * (filtered * set.gain - base);
 
     if (loose > 0.0f)
