@@ -1004,7 +1004,14 @@ void SimWheelUpdateForce(tCar *car, int index)
     {
         const tdble q = MIN(1.0f, (s - wheel->slipOpt) / 0.60f);
 
-        F += ground.plough / ground.grip * q * (2.0f - q);
+        // Across, the tread skims over the stones that it has loosened instead of piling them up in front
+        const tdble across = sy * sy / (s * s);
+
+        F += ground.plough / ground.grip * q * (2.0f - q) * (ground.drop > 0.0f ? 1.0f - across : 1.0f);
+
+        const tdble beyond = MIN(1.0f, (s - wheel->slipOpt) / MAX(0.05f, 0.5f - wheel->slipOpt));
+
+        F *= 1.0f - ground.drop * across * beyond * beyond * (3.0f - 2.0f * beyond);
     }
 
     // load sensitivity

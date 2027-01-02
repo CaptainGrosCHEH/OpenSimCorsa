@@ -39,6 +39,7 @@ typedef struct
     tdble slide;     // least share of the force left when sliding: 1 if the
                      // tyre digs into the ground
     bool  loose;     // the ground gives way, not the rubber: grip is the friction itself, whatever the mu of the tyre
+    tdble drop;      // share of that force lost when the tyre slides across at a large angle, 30 degrees and more
     tdble plough;    // friction added by what a sliding tyre pushes in front of it
     tdble roll;      // rolling resistance added by what the wheel sinks into
 } tGroundGrip;

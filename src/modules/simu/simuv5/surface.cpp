@@ -62,6 +62,10 @@ static const tdble Tarmac[TYRE_NB][3] =
 //   (MacNabb and others, ESV 98-S2-W-36; also NHTSA, SAE 1999-01-1287: 27 % longer with ABS);
 // - snow: summer tyre 0.26 to 0.30, winter tyre 0.39, studded 0.45 to 0.51; smooth ice 0.08, studded 0.11 to 0.16
 //   (Svendenius, Lund, measures of truck and car tyres); studs on ice 0.14 to 0.26 (Nordstrom and Samuelsson, VTI).
+// - gravel tyre of a WRC car across the slide: 2000 N at most for 3000 N of load, at 12 degrees, then 1250 N near 30 degrees
+//   (M. Croft-White, thesis, Cranfield 2006, 4.5). Rear axle, erratic commands, wheels driven or braked at the same time: a
+//   part of this fall is force used along the wheel. Wong gives 8 % only, for a wheel locked straight on. Hence 24 % across
+//   here, and a third with some drive. ESTIMATE between both.
 // Estimates: tyres for gravel, 12 % above road ones on hard earth and 20 % on gravel; the studs of rally, longer than
 // those of the road, 0.30 on ice; slicks a little under road tyres; deep snow.
 enum { GND_EARTH, GND_GRAVEL, GND_MUD, GND_SNOW, GND_DEEP, GND_ICE, GND_GRASS, GND_TRAP, GND_NB };
@@ -619,7 +623,7 @@ tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble spe
     g.stiffness = SimCompounds[compound].stiffness;
     g.slide = 0.0f;
     g.loose = surface->kind != TR_KIND_ASPHALT && surface->kind != TR_KIND_KERB;
-    g.plough = g.roll = 0.0f;
+    g.plough = g.roll = g.drop = 0.0f;
     if (g.loose)
         g.stiffness = 1.0f;
 
@@ -638,6 +642,7 @@ tGroundGrip SimSurfaceGrip(const tTrackSurface *surface, int compound, tdble spe
         g.stiffness = (0.85f - 0.20f * gravel) * (1.0f - 0.20f * mud);
         g.roll = 0.012f * more + 0.030f * mud;
         g.slide = 0.95f;
+        g.drop = 0.20f;
         break;
     }
     case TR_KIND_GRAVEL:
