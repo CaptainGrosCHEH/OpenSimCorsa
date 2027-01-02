@@ -379,6 +379,7 @@ void pageDisplay()
     static const Choice shadows[] = { {GR_ATT_SHADOW_NONE, "Aucune"}, {GR_ATT_SHADOW_LSPM, "Dynamiques"}, {0, 0} };
     static const Choice shadowOf[] = { {GR_ATT_AGR_NULL, "Voitures"}, {GR_ATT_AGR_LITTLE, "Voitures et piste"},
         {GR_ATT_AGR_FULL, "Tout"}, {0, 0} };
+    static const Choice plants[] = { {"low", "Basse"}, {"medium", "Moyenne"}, {"high", "Haute"}, {0, 0} };
     static const Choice reflections[] = { {"256", "Simples"}, {"512", "Nets"}, {"1024", "Très nets"}, {0, 0} };
     static const Choice monitors[] = { {GR_VAL_MONITOR_NONE, "Automatique"}, {GR_VAL_MONITOR_16BY9, "16:9"},
         {GR_VAL_MONITOR_21BY9, "21:9"}, {GR_VAL_MONITOR_4BY3, "4:3"}, {0, 0} };
@@ -414,6 +415,8 @@ void pageDisplay()
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_FINALIMAGE, 0, YesNo, 0, 0, 0 },
         { "Creux assombris", "Sous les voitures et dans les coins. Demande l'image finale.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_HOLLOWS, 0, YesNo, 0, 0, 0 },
+        { "Végétation", "Distance jusqu'où l'herbe et les pierres sont dessinées, et finesse du bord des feuilles. Basse : pour gagner des images par seconde.",
+          GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_VEGETATION, 0, plants, 0, 0, 1 },
         { "Reflets des voitures", 0, GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_REFLECTIONS, 0, reflections, 0, 0, 1 },
         { "Vernis des voitures", "Reflets plus forts sur les bords, comme un vrai vernis. Paillettes pour les peintures métallisées.",
           GR_PARAM_FILE, GR_SCT_GRAPHIC, GR_ATT_METALLIC, 0, YesNo, 0, 0, 0 },

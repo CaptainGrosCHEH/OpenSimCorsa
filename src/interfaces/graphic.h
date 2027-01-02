@@ -116,6 +116,7 @@
 #define GR_ATT_SHADERS      "shaders"
 
 #define GR_ATT_FINALIMAGE   "final image"       // high lights rounded off, halo
+#define GR_ATT_VEGETATION   "vegetation"                /* low, medium, high: see SDScenery::LoadTrack */
 #define GR_ATT_HOLLOWS      "ambient occlusion"
 #define GR_ATT_SCENERYLIGHT "scenery light"     // track lit at each pixel
 #define GR_ATT_SOFTSHADOWS  "soft shadows"      // and on the cars too

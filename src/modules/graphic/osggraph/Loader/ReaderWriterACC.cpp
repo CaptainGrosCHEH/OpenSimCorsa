@@ -606,7 +606,11 @@ osg::Node* ReaderWriterACC::readObject(std::istream& stream, FileData& fileData,
                     primitiveBins[i].finalize(group.get(), fileData.getMaterial(i), textureData);
 
                 if (!m_bCar)
+                {
                     splitTranslucent(group.get(), firstNew);
+                    if (!strncmp(strName.c_str(), "FL", 2))
+                        group->setName(strName); // plants: see SDScenery
+                }
             }
         }
         else if (token == "kids")
