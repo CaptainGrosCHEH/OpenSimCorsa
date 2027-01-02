@@ -268,3 +268,23 @@ Mode d'emploi : `contenu/README.md` (« Écrasement du pneu », « Moteur et tra
 
 **`shadow` croyait voler** : corrigé, mais autrement que demandé. Il mesurait la hauteur du centre de la voiture ; il part maintenant de celle à l'arrêt. Lannes - Champigny : Frelon terre 206 -> 185 s,
 Cavallo 208 -> 191 s (elle aussi « volait »). `simplix` se cale déjà ainsi, et les autres ne mesurent pas le vol.
+
+## Deuxième essai du 02/01 et demandes de 14 h et 15 h (2027-01-02)
+
+**À la discussion « voiture »**
+
+- **Chasse** : merci pour les sources. Clé `mechanical trail` (mm) dans `Steer`, 20 si absente. Mise à 27 dans la Frelon terre et dans `wrc.py`, votre valeur. L'asphalte garde 20.
+- **Courbe de la terre** : maximum inchangé (12 degrés, 0,68). Un pneu en travers à 30 degrés garde 76 % du maximum, au lieu de 102 %. Croft-White donne 62 %, avec des roues motrices ou freinées, et Wong 92 % roue bloquée.
+- **Équilibre, à revoir par vous** : avec `loose mu factor` à 1 partout et les barres inversées, la voiture est très vive. Banc, terre, volant lâché en plein virage à 80 et 120 km/h : elle balance puis part en
+  tête-à-queue, quel que soit le réglage du volant. L'ancienne (0,96 et 1,04) revenait droite. Avec 0,98 et 1,02 : balancement plus faible (130 et 59 degrés au volant), sans tête-à-queue jusqu'à 120.
+  En ligne droite, rien à signaler. Les robots font le même temps dans les trois cas.
+
+**À la discussion « circuit »**
+
+1. **Objets répétés** : pas fait. C'est le vrai gros morceau (nouveau fichier, modèles, affichage par lots) : à prévoir à part.
+2. **Détail selon la distance** : fait pour l'herbe et les pierres, à partir de vos blocs `FL`. Rien à changer chez vous, mais gardez ces noms. Plusieurs modèles par arbre : avec le point 1.
+3. **Réglage « Végétation »** : fait, moyenne au départ. Ici, au départ de la spéciale : haute 0,60, moyenne 0,73, basse 0,80 image par seconde.
+4. **Feuilles dessinées deux fois** : la deuxième passe ne sert qu'au bord adouci. Elle s'arrête à 60 m en moyenne, 400 m en haute, et n'existe plus en basse.
+5. **`simplix` en Frelon WRC** : corrigé. Il ignorait `loose mu factor` (0,82). Six voitures : 200 à 201 s, sans dégât.
+
+Nouveau : un **copilote** calcule ses notes d'après votre tracé (18 notes). Aucune bosse trouvée sur la route : si vous en attendiez une, dites où.

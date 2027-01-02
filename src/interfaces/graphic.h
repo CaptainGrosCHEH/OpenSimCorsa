@@ -46,7 +46,7 @@
 /* View of the dashboard, without the steering wheel */
 #define GR_ATT_HEAD_MOVES	"head movements"		/* %, of the driver's head in the cabin. 0: none */
 #define GR_ATT_SCREEN_SIZE	"screen diagonal"		/* in, for the field of view */
-#define GR_ATT_SCREEN_AWAY	"screen distance"		/* cm from the eyes */
+#define GR_ATT_SCREEN_AWAY	"eyes to screen"		/* cm from the eyes */
 #define GR_ATT_DASH_HEIGHT	"dashboard view height"		/* cm, added to the place given by the car */
 #define GR_ATT_DASH_FORWARD	"dashboard view forward"	/* cm */
 #define GR_ATT_DASH_FIELD	"dashboard view field"		/* deg, height of the picture */
