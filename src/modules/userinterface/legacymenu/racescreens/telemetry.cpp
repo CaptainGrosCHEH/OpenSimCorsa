@@ -203,7 +203,7 @@ static void openFile(const tCarElt *car)
     for (int k = 0; k < 4; k++)
         fprintf(file, ",%s_susp_mm,%s_charge_kg,%s_gliss,%s_angle_deg,%s_adherence,%s_pneu_c,%s_frein_c,%s_usure,%s_frein_nm,%s_sol",
                 Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k], Keys[k]);
-    fprintf(file, ",echappement_c,petarades,force_petarade,flamme\n");
+    fprintf(file, ",echappement_c,petarades,force_petarade,flamme,turbo_bar,batterie_pct,electrique_kw,energie_tour_mj,recupere_tour_mj\n");
 }
 
 static void writeLine(const tSituation *s, const tCarElt *car)
@@ -224,7 +224,8 @@ static void writeLine(const tSituation *s, const tCarElt *car)
         fprintf(file, ",%.1f,%.0f,%.1f,%.2f,%.2f,%.1f,%.0f,%.2f,%.0f,%s", d.travel, d.load, d.slip, d.angle,
                 d.grip, d.tyre, d.brake, d.wear, car->priv.wheel[Order[k]].brakeTq, d.ground);
     }
-    fprintf(file, ",%.0f,%d,%.2f,%d\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame);
+    fprintf(file, ",%.0f,%d,%.2f,%d,%.3f,%.1f,%.1f,%.3f,%.3f\n", car->priv.exhaustTemp, car->priv.backfires, car->priv.backfirePower, car->priv.backfireFlame,
+            car->priv.boost, car->priv.charge * 100.0f, car->priv.electricPower, car->priv.energyLap, car->priv.energyBack);
 }
 
 /* ---- State ---- */
@@ -381,13 +382,21 @@ static void circle(float x, float y, float r)
     glEnd();
 }
 
+// Height of the lines that only some cars have
+static float moreLines(const tCarElt *car)
+{
+    return (car->priv.boostMax > 0.0f ? 20.0f : 0.0f) + (car->priv.hybrid ? 20.0f : 0.0f);
+}
+
 static void drawPanel(const tSituation *s, const tCarElt *car, float W)
 {
     const float x = W - 410;
     char buf[64];
     float y = 802;
 
-    box(W - 420, 302, 412, 526, Black, 0.84f);
+    const float more = moreLines(car);
+
+    box(W - 420, 302 - more, 412, 526 + more, Black, 0.84f);
 
     // Time first: it lines the videos up with the file.
     static const char *Modes[] = { "", "auto", "palettes", "manuel" };
@@ -516,6 +525,20 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
 
     for (int i = 0; i < 9; i++, y -= 20)
         text(x, y, 19, Grey, GFUI_ALIGN_HL, "%s", Rows[i]);
+
+    // Only the cars that have them
+    if (car->priv.boostMax > 0.0f)
+    {
+        text(x, y, 19, Grey, GFUI_ALIGN_HL, "Turbo");
+        text(x + 390, y, 19, White, GFUI_ALIGN_HR, "%.2f / %.2f bar", car->priv.boost, car->priv.boostMax);
+        y -= 20;
+    }
+    if (car->priv.hybrid)
+    {
+        text(x, y, 19, Grey, GFUI_ALIGN_HL, "Batterie");
+        text(x + 390, y, 19, car->priv.charge < 0.1f ? Orange : White, GFUI_ALIGN_HR, "%.0f %%  %+.0f kW  %.2f MJ/tour", car->priv.charge * 100.0f,
+             car->priv.electricPower, car->priv.energyLap);
+    }
 }
 
 // ---------------------------------------------------------------- race control
@@ -672,7 +695,7 @@ void RmTelemetryDraw(tSituation *s)
         const bool left = corner.find("left") != std::string::npos, bottom = corner.find("bottom") != std::string::npos;
 
         glPushMatrix();
-        glTranslatef(left ? 8 - (W - 420) * size : W - 8 - (W - 8) * size, bottom ? 8 - 302 * size : 828 - 828 * size, 0);
+        glTranslatef(left ? 8 - (W - 420) * size : W - 8 - (W - 8) * size, bottom ? 8 - (302 - moreLines(car)) * size : 828 - 828 * size, 0);
         glScalef(size, size, 1);
         drawPanel(s, car, W);
         glPopMatrix();

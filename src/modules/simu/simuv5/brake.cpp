@@ -52,6 +52,8 @@ SimBrakeConfig(void *hdle, const char *section, tBrake *brake)
 
     brake->I = GfParmGetNum(hdle, section, PRM_INERTIA, (char*)NULL, 0.13f);
     brake->radius = diam/2.0f;
+    brake->electric = 0.0f;
+    brake->felt = -1.0f;
 }
 
 void
@@ -60,10 +62,14 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
     brake->Tq = brake->coeff * brake->pressure;
 
     // Pads bite less when cold, and fade when they are too hot.
-    if (brake->temp < 0.15f)
-        brake->Tq *= 0.88f + 0.8f * brake->temp;
-    else if (brake->temp > 0.65f)
-        brake->Tq *= MAX(0.45f, 1.0f - 1.3f * (brake->temp - 0.65f));
+    // In a hybrid car, the discs work less: the computer of the brakes makes up for it, and the pedal stays the same.
+    const bool hybrid = car->hybrid.place != tHybrid::None;
+    const tdble temp = hybrid && brake->felt > 0.0f ? brake->felt : brake->temp;
+
+    if (temp < 0.15f)
+        brake->Tq *= 0.88f + 0.8f * temp;
+    else if (temp > 0.65f)
+        brake->Tq *= MAX(0.45f, 1.0f - 1.3f * (temp - 0.65f));
 
     // Option ABS ...
     if (car->features & FEAT_ABSINSIMU)
@@ -87,10 +93,12 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
     const tdble capacity = 4200.0f * (brake->radius / 0.19f) * (brake->radius / 0.19f); // J/K
     const tdble cooling = 14.0f + 1.5f * fabs(car->DynGC.vel.x);                        // W/K
 
-    brake->temp += SimDeltaTime / capacity * (brake->Tq * fabs(wheel->spinVel) / 1000.0f
+    brake->temp += SimDeltaTime / capacity * (brake->Tq * (1.0f - brake->electric) * fabs(wheel->spinVel) / 1000.0f
         - cooling * brake->temp);
     if (brake->temp < 0.02f) brake->temp = 0.02f;
     if (brake->temp > 1.2f) brake->temp = 1.2f;
+    if (hybrid)
+        brake->felt = MAX(0.02f, MIN(1.2f, temp + SimDeltaTime / capacity * (brake->Tq * fabs(wheel->spinVel) / 1000.0f - cooling * temp)));
 }
 
 void

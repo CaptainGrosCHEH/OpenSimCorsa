@@ -182,6 +182,7 @@ void grInitSound(tSituation* s, int ncars)
 	sound_interface->setMetalSkidSound("data/sound/skid_metal.wav");
 	sound_interface->setAxleSound("data/sound/axle.wav");
 	sound_interface->setTurboSound("data/sound/turbo1.wav");
+	sound_interface->setElectricSound("data/sound/electrique.wav");
 	sound_interface->setBackfireLoopSound("data/sound/backfire_loop.wav");
 	sound_interface->setSnowRideSound("data/sound/snow_ride.wav");
 	sound_interface->setRainSounds("data/sound/pneu-eau.wav", "data/sound/pneu-eau-dedans.wav", "data/sound/choc-eau.wav", "data/sound/pluie-toit.wav");

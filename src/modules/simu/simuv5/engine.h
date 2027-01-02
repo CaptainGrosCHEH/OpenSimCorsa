@@ -60,6 +60,16 @@ typedef struct
     tdble		exhaust_refract;
     tdble		timeInLimiter; /* time to still spend with fuel cut, in secundum */
 
+    // Turbocharger: only if the file of the car gives "turbo pressure"
+    bool		turbo;
+    tdble		boostMax;	// bar, absolute
+    tdble		boostRads;	// speed from which it can be had
+    tdble		boostShare;	// part of the torque that comes from it, 0 to 1
+    tdble		boostLag;	// s, from no boost to 90 % at boostRads
+    tdble		boostFlow;	// bar x rad/s that the restrictor lets through, 0: no restrictor
+    tdble		antiLag;	// part of the boost kept with the throttle closed
+    tdble		boost;		// bar, absolute
+
 	tdble		TCL;		// Optional TCL
 	bool		EnableTCL;	// Enable optional TCL
 } tEngine;

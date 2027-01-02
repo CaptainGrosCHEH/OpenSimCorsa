@@ -11,6 +11,7 @@
       <attnum name="texture size" unit="m" val="10" />
       <attnum name="friction" val="0.8" />
       <attnum name="rolling resistance" val="0.03" />
+      <attnum name="loose depth" unit="m" val="0.012" />
       <attnum name="roughness" unit="m" val="0.008" />
       <attnum name="roughness wavelength" unit="m" val="3.0" />
     </section>
@@ -20,6 +21,7 @@
       <attnum name="texture size" unit="m" val="10" />
       <attnum name="friction" val="0.72" />
       <attnum name="rolling resistance" val="0.045" />
+      <attnum name="loose depth" unit="m" val="0.03" />
       <attnum name="roughness" unit="m" val="0.014" />
       <attnum name="roughness wavelength" unit="m" val="2.0" />
     </section>
@@ -64,6 +66,7 @@
     <attnum name="finish" unit="m" val="5340" />
     <attstr name="only" val="yes" />
     <attnum name="max cars" val="6" />
+    <attnum name="cars before" val="10" />
   </section>
   <section name="Local Info">
     <attnum name="altitude" unit="m" val="442" />

@@ -53,6 +53,7 @@ static tTrackSurface *findSurface(void *handle, const char *material)
     s->kRollRes = GfParmGetNum(handle, path, TRK_ATT_ROLLRES, NULL, 0.001f);
     s->kRoughness = GfParmGetNum(handle, path, TRK_ATT_ROUGHT, NULL, 0.0f) / 2.0f;
     s->kRoughWaveLen = (tdble)(2.0 * PI / GfParmGetNum(handle, path, TRK_ATT_ROUGHTWL, NULL, 1.0f));
+    s->loose = GfParmGetNum(handle, path, "loose depth", NULL, -1.0f);
     s->kDammage = GfParmGetNum(handle, path, TRK_ATT_DAMMAGE, NULL, 10.0f);
     s->kRebound = GfParmGetNum(handle, path, TRK_ATT_REBOUND, NULL, 1.0f);
     s->next = theTrack->surfaces;

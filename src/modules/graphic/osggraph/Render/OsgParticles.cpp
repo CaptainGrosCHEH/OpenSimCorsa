@@ -530,10 +530,10 @@ void SDParticleSystemManager::emit(int effect, int wheel, float rate, float dt, 
             v += osg::Vec3(0.7f * random11(), 0.7f * random11(), 0.4f + 0.8f * random01());
             break;
         case Dust:
-            puff.life = 1.2f + 1.2f * random01();
+            puff.life = 1.2f + 1.2f * random01() + 1.6f * strength;
             puff.size0 = 0.35f * size;
             puff.size1 = (1.8f + 1.4f * strength) * size;
-            puff.alpha0 = 0.10f + 0.16f * strength;
+            puff.alpha0 = 0.10f + 0.24f * strength;
             puff.alpha1 = 0.0f;
             v += osg::Vec3(0.9f * random11(), 0.9f * random11(), 0.4f + 1.0f * random01());
             break;
@@ -696,23 +696,38 @@ void SDParticleSystemManager::update(tSituation *s)
             {
                 const float churn = clamp01(slide / 8.0f) * (0.4f + 0.6f * load);
                 const bool dirt = kind == TR_KIND_DIRT;
+                // Gravel left there, 1 on an earth road that nobody swept; mud, which makes no dust
+                const float gravel = dirt ? std::min(2.0f, (float)w.loose / 0.012f) : 0.0f;
+                const float mud = clamp01(track->local.wetness * 2.5f), fast = clamp01(speed / 30.0f);
 
-                color = dirt ? Furrow : Clod;
-                strength = 0.45f * clamp01((slide - 0.8f) / 4.0f);
-                if (dirt && speed > 4.0f)
-                    emit(Dust, wheel, 6.0f + 50.0f * std::max(churn, clamp01(speed / 45.0f)), dt, ground, thrown,
-                         0.6f, std::max(churn, 0.3f), Earth);
-                if (slide > 1.5f)
-                    emit(Clods, wheel, 60.0f * churn, dt, ground, thrown * 1.4f, 0.009f + 0.012f * random01(), 1.0f, Clod);
+                color = dirt ? (mud > 0.4f ? Clod : Furrow) : Clod;
+                strength = 0.45f * clamp01((slide - 0.8f) / 4.0f) + (dirt ? 0.25f * mud * clamp01(speed) : 0.0f);
+                if (dirt && speed > 4.0f && mud < 0.8f)
+                {
+                    // Dust grows with the speed (it does as its square or so behind cars on unpaved roads) and with the slide
+                    const float cloud = clamp01(fast * fast + 0.8f * churn) * (0.45f + 0.35f * gravel) * (1.0f - mud);
+
+                    emit(Dust, wheel, 8.0f + 48.0f * cloud, dt, ground, thrown, 0.45f + 0.35f * cloud, std::max(cloud, 0.10f), Earth);
+                }
+                if (dirt && mud < 0.6f && gravel > 0.1f && (slide > 1.0f || speed > 8.0f))
+                    emit(Stones, wheel, 70.0f * gravel * clamp01(churn + 0.25f * fast), dt, ground, thrown * 1.5f,
+                         0.005f + 0.008f * random01(), 1.0f, Pebble);
+                if (slide > 1.5f || (mud > 0.2f && speed > 6.0f))
+                    emit(Clods, wheel, 60.0f * churn + (dirt ? 90.0f * mud * clamp01(fast + churn) : 0.0f), dt, ground,
+                         thrown * 1.4f, (0.009f + 0.012f * random01()) * (1.0f + 0.6f * mud), 1.0f, Clod);
             }
             else if (touching && kind == TR_KIND_SNOW)
             {
-                const float churn = clamp01(std::max(slide / 8.0f, speed / 40.0f));
+                const float deep = clamp01((float)w.loose / 0.10f); // 0 where it is packed
+                const float churn = clamp01(std::max(slide / 8.0f, speed / 40.0f)) * (0.55f + 0.45f * deep);
 
                 color = osg::Vec3(0.55f, 0.57f, 0.62f);
-                strength = speed > 0.5f ? 0.35f : 0.0f;
+                strength = speed > 0.5f ? 0.25f + 0.25f * deep : 0.0f;
                 if (churn > 0.1f)
-                    emit(Dust, wheel, 60.0f * churn, dt, ground, thrown, 0.5f, churn, Snow);
+                    emit(Dust, wheel, 60.0f * churn, dt, ground, thrown, 0.45f + 0.35f * deep, churn, Snow);
+                if (slide > 1.5f || (deep > 0.3f && speed > 5.0f))
+                    emit(Clods, wheel, 70.0f * clamp01(slide / 8.0f + deep * speed / 30.0f), dt, ground, thrown * 1.4f,
+                         0.012f + 0.018f * random01(), 1.0f, Snow);
             }
 
             marks.add(wheel, ground, width, color, strength);

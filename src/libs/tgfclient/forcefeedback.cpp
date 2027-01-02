@@ -439,7 +439,9 @@ void ForceFeedbackManager::physicsStep(tCarElt *car, float dt, int index, float 
         const int k = kind >= 0 && kind < 7 ? kind : 0;
 
         if (car->_wheelFz(i) > 0.0f)
-            in.texture += 0.5f * Grounds[k].texture;
+            // Less of it where the cars have swept the gravel away
+            in.texture += 0.5f * Grounds[k].texture * (kind == TR_KIND_DIRT
+                ? 0.55f + 0.45f * std::min(1.0f, (float)car->priv.wheel[i].loose / 0.02f) : 1.0f);
         in.grain += 0.5f * Grounds[k].grain;
     }
 

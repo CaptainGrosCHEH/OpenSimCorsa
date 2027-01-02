@@ -489,6 +489,10 @@ tdble RtTrackHeightL(tTrkLocPos *p)
         return seg->vertex[TR_SR].z + p->toStart * seg->Kzl + tr * tan(seg->angle[TR_XS] + p->toStart * seg->Kzw) +
                (kerb->height + kerb->surface->kRoughness * sin(kerb->surface->kRoughWaveLen * lg)) * in / kerb->width;
 
+    // Loose grounds have uneven bumps, which the physics engine adds: see its surface.cpp
+    if (seg->surface->relief > 0.0f)
+        return seg->vertex[TR_SR].z + p->toStart * seg->Kzl + tr * tan(seg->angle[TR_XS] + p->toStart * seg->Kzw);
+
     return seg->vertex[TR_SR].z + p->toStart * seg->Kzl + tr * tan(seg->angle[TR_XS] + p->toStart * seg->Kzw) +
            seg->surface->kRoughness * sin(seg->surface->kRoughWaveLen * tr) * sin(seg->surface->kRoughWaveLen * lg);
 }

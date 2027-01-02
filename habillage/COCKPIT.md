@@ -26,7 +26,9 @@ se placer 1 mm devant la planche), `width`, `height`, `angle` (inclinaison autou
 `signal` d'un voyant : `handbrake`, `abs`, `tcs`, `esp`, `engine`, `fuel`, `water temperature`, `oil temperature`,
 `lights`, `high beam`, `limiter`, `aero`, `battery`, `alert` (dégâts).
 `signal` d'un chiffre, d'un cadran ou d'une barre : `gear`, `speed`, `rpm`, `fuel`, `fuel laps`, `water temperature`,
-`oil temperature`, `lap time`, `last lap`, `best lap`, `lap`, `position`, `brake bias`, `air temperature`.
+`oil temperature`, `lap time`, `last lap`, `best lap`, `lap`, `position`, `brake bias`, `air temperature`,
+`boost` (turbo, bar absolus), `boost gauge` (bar au-dessus de l'air extérieur, comme un manomètre de voiture de route),
+`charge` (batterie, %), `energy lap` (MJ électriques utilisés depuis le début du tour), `electric power` (kW, négatif quand la batterie se recharge).
 
 ABS, antipatinage et ESP : clignotent quand ils agissent, fixes quand le joueur les a coupés. Le jeu n'a pas de vrai ESP :
 ce voyant suit l'antipatinage et la correction au freinage. Moteur : orange à 3000 de dégâts, rouge à 7000.
@@ -172,3 +174,7 @@ voiture ordinaire ; plus haut, moins d'isolant. Ce qui vient du moteur et de l'a
   Avec trois modèles d'aileron (`Rear Wing Angle`), ils suivent : ouvert, normal, frein.
 - Section `Steer` : `rear steer lock` (0 : pas de roues arrière directrices), `rear steer low speed` (50 km/h, à l'opposé
   en dessous), `rear steer high speed` (80 km/h, du même côté au-dessus).
+- Turbo, lien rigide avant-arrière (`SPOOL` au centre) et `handbrake clutch` : `contenu/README.md`, « Moteur et transmission ». Avec `turbo pressure`, le
+  sifflement du moteur simulé (`blown` = `turbo` dans `son.xml`) suit la vraie pression, et l'anti-lag claque à l'échappement (`Afterfire` : `sport` ou `race`).
+- Hybride : `contenu/README.md`, « Hybride ». Le moteur électrique a son propre son (`data/sound/electrique.wav`, fait par `outils/son-electrique.py`), plus fort quand il pousse ou
+  freine ; seul dans les stands, c'est tout ce qu'on entend du moteur. Batterie, puissance et énergie du tour sont aussi dans la télémétrie (touche I et fichier `.csv`).

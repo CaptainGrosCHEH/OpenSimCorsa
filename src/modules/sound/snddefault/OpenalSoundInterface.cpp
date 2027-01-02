@@ -300,6 +300,7 @@ OpenalSoundInterface::OpenalSoundInterface(float sampling_rate, int n_channels)
 	metal_skid.schar = &CarSoundData::drag_collision;
 	backfire_loop.schar = &CarSoundData::engine_backfire;
 	turbo.schar = &CarSoundData::turbo;
+	electric.schar = &CarSoundData::electric;
 	axle.schar = &CarSoundData::axle;
 
 	n_static_sources_in_use = 0;
@@ -537,6 +538,10 @@ void OpenalSoundInterface::update(CarSoundData** car_sound_data, int n_cars, sgV
 	turbo.snd = turbo_sound;
 	sortSingleQueue (car_sound_data, &turbo, n_cars);
 	setMaxSoundCar (car_sound_data, &turbo);
+
+	electric.snd = electric_sound;
+	sortSingleQueue (car_sound_data, &electric, n_cars);
+	setMaxSoundCar (car_sound_data, &electric);
 
 	axle.snd = axle_sound;
 	sortSingleQueue (car_sound_data, &axle, n_cars);

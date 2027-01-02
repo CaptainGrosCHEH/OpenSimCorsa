@@ -58,6 +58,7 @@ typedef struct
     tdble	driveI[MAX_GEARS];		/* Inertia (including engine) */
     tdble	freeI[MAX_GEARS];		/* Inertia when clutch is applied (wheels side) */
     tdble	gearEff[MAX_GEARS];		/* Gear Efficiency */
+    bool	handbrakeClutch;	/* 4WD : the hand brake frees the rear axle */
     tdble	curOverallRatio;
     tdble	curI;
 

@@ -99,6 +99,18 @@ extern void SimDifferentialConfig(tCar *car, int index);
 extern void SimDifferentialReConfig(tCar *car, int index);
 extern void SimDifferentialUpdate(tCar *car, tDifferential *differential, int first);
 
+// Hybrid cars, see hybrid.cpp
+void SimHybridConfig(tCar *car);
+
+// After the forces of the wheels, before the transmission
+void SimHybridUpdate(tCar *car);
+
+// The motor pushes this wheel: for the traction control
+bool SimHybridDrives(const tCar *car, int wheel);
+
+// Power left to the engine under the limit of the car, < 0: no limit
+tdble SimHybridEnginePower(const tCar *car);
+
 extern void SimEngineConfig(tCar *car);
 extern void SimEngineReConfig(tCar *car);
 extern void SimEngineUpdateTq(tCar *car);

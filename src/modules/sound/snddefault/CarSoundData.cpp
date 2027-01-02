@@ -42,6 +42,8 @@ CarSoundData::CarSoundData(int id, SoundInterface* sound_interface)
     axle.f = 0.0f;
     turbo.a = 0.0f;
     turbo.f = 0.0f;
+    electric.a = 0.0f;
+    electric.f = 1.0f;
     engine_backfire.a=0.0f;
     engine_backfire.f = 0.0f;
     curb.a = 0.0f;
@@ -206,6 +208,7 @@ void CarSoundData::calculateEngineSound (tCarElt* car)
         engine.lp = 1.0;
         turbo.a = 0.0f;
         turbo.f = 1.0f;
+        electric.a = 0.0f;
         return;
     }
     //assert(car->index == eng_pri.id);
@@ -215,7 +218,22 @@ void CarSoundData::calculateEngineSound (tCarElt* car)
     axle.f = (pre_axle + mpitch)*0.05f*fabs(gear_ratio);
     pre_axle = (pre_axle + mpitch)*0.5f;
 
-    if (turbo_on) {
+    // The motor of a hybrid car whistles with its speed, eight times per turn, and louder when it pushes or brakes. Alone in
+    // the pit lane, it is all that is heard. Levels: estimates.
+    if (car->priv.hybrid) {
+        electric.f = MAX(0.05f, MIN(4.0f, car->priv.motorSpeed * 8.0f / 1000.0f));
+        electric.a = (car->priv.motorSpeed > 2.0f ? 0.010f + 0.07f * sqrt(car->priv.motorLoad) : 0.0f) * throughBody();
+    } else {
+        electric.a = 0.0f;
+    }
+
+    if (car->priv.boostMax > 1.0f) {
+        // The pressure of the physics: the turbine turns as its square root, 2.5 times faster at full boost than at rest
+        const float boost = MAX(0.0f, (car->priv.boost - 1.0f) / (car->priv.boostMax - 1.0f));
+
+        turbo.a = 0.1f * boost;
+        turbo.f = 0.6f + 1.2f * sqrt(boost);
+    } else if (turbo_on) {
         float turbo_target = 0.1f;
         float turbo_target_vol = 0.0f;
         if (car->_enginerpm > turbo_rpm) {
@@ -249,9 +267,10 @@ void CarSoundData::calculateEngineSound (tCarElt* car)
 /// What the simulated engine needs to know, and from where it is heard.
 void CarSoundData::calculateSynthInput (tCarElt* car)
 {
-    synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN));
+    synth.on = !(car->_state & (RM_CAR_STATE_NO_SIMU | RM_CAR_STATE_BROKEN)) && car->priv.hybrid != 2;
     synth.rpm = car->_enginerpm * 60.0f / (2.0f * (float)PI);
     synth.gas = car->ctrl.accelCmd;
+    synth.boost = car->priv.boostMax > 1.0f ? MAX(0.0f, (car->priv.boost - 1.0f) / (car->priv.boostMax - 1.0f)) : -1.0f;
     // The automatic clutch closes the throttle as the gear changes: remember it for a moment
     synthFoot = MAX(car->ctrl.accelCmd, 0.85f * synthFoot);
     synth.speed = car->_speed_xy;
@@ -539,6 +558,10 @@ void CarSoundData::calculateTyreSound(tCarElt* car)
             float tmppitch = tmpvol*(0.5f + 0.5f*roughnessFreq);
 
             tmpvol = (0.5f+0.2f*tanh(0.5f*roughness))*tmpvol * ride;
+            // Louder on the bumps, and where stones are left: a swept line is quieter
+            if (car->priv.wheel[i].seg->surface->relief > 0.0f)
+                tmpvol *= (0.75f + 0.5f * MIN(1.0f, (float)fabs(car->priv.wheel[i].bump) / 0.30f))
+                    * (0.80f + 0.25f * MIN(1.6f, car->priv.wheel[i].loose / 0.012f));
 
             if ((s)
                 &&

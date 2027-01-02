@@ -30,6 +30,7 @@
 #include "wheel.h"
 #include "transmission.h"
 #include "engine.h"
+#include "hybrid.h"
 #include "simulationOptions.h"
 
 typedef struct
@@ -48,6 +49,7 @@ typedef struct
     tBrakeSyst	brkSyst;
     tAero		aero;
     tWing		wing[2];
+    tHybrid     hybrid;
     tTransmission	transmission;	/* includes clutch, gearbox and driveshaft */
     tEngine		engine;
 
@@ -83,6 +85,8 @@ typedef struct
     tdble	wheeltrack;
     sgMat4	posMat;
     DtShapeRef	shape;		/* for collision */
+    bool	onBody;			// Body work on the ground: on its side or on its roof
+    tdble	downTime;		// s, since when
     int		blocked;		// Flag to show if the car has had already a collision in the same timestep.
     int		dammage;
 

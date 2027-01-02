@@ -186,9 +186,120 @@ Route **ouverte**, de A à B, essayée le 2027-01-01 avec `outils/circuit/essai_
 - **Exemple complet** : `outils/lannes-champigny` (Haute-Marne, 4,98 km). Ses scripts se reprennent pour une autre spéciale : axe de la BD TOPO calé sur la photo, altitudes LiDAR, bois lus sur la photo.
 - **Peu de voitures** : sur 4,5 m de large, on ne double pas. Conseiller 5 adversaires et 30 s d'écart.
 - **Terrain** : `opensimracing-trackgen -a` plante sur une route ouverte. Il fabrique bien la route seule (sans `-a`) ; le terrain se fait par script, comme `outils/magny-cours/build.py`.
-- **Terre** : nommer la matière avec `dirt` (`gravel` et `sand` marchent aussi pour la route elle-même). Le moteur donne 0,80 d'adhérence et 0,030 de résistance à son propre sol « terre ».
+- **Terre, neige, glace** : voir « Sols meubles », juste en dessous.
 - **Robots** : tous vont bien sur 4,5 m de large depuis le 2027-01-01 (`shadow` se traînait : ses trajectoires pour doubler n'avaient pas la place de la voiture).
 - **Axe, largeur, altitudes** : BD TOPO (chemins compris), recalée sur la photo, et LiDAR HD tous les 10 à 20 m. Les bosses et les cassures de pente font le caractère d'une route.
+
+### Sols meubles : terre, gravier, boue, neige, glace
+
+Le **nom** de la matière dit au moteur de quoi il s'agit. Le reste se règle dans `Surfaces`, matière par matière.
+
+| Nom contenant | Sol |
+| --- | --- |
+| `dirt` | terre dure, avec un peu de gravier dessus |
+| `grav` ou `sand`, pour la route elle-même | route de gravier. En dehors de la route : bac à gravier, qui freine beaucoup |
+| `snow` | neige ; tassée ou profonde selon `loose depth` |
+| `ice` | glace |
+| `grass` | herbe |
+
+La **boue** vient toute seule quand il pleut sur la terre.
+
+| Réglage | Sens | Sans lui |
+| --- | --- | --- |
+| `friction` | 0,80 : adhérence normale de ce sol. Plus ou moins : en proportion | |
+| `roughness`, en m | hauteur des bosses (moyenne quadratique). 0,004 : terre lisse ; 0,008 : bonne route ; 0,013 : route abîmée ; 0,040 au plus | 0,002 |
+| `loose depth`, en m | épaisseur de gravier ou de neige qui bouge sous le pneu. Dès 0,03 de gravier ou 0,12 de neige, le pneu ne touche plus le dur | terre 0,012 ; gravier 0,030 ; neige 0,02 |
+| `roughness wavelength` | ne sert plus sur ces sols : les bosses sont irrégulières, de 60 cm à 10 m, toujours les mêmes au même endroit | |
+| `cars before`, dans `Rally Stage` | nombre de voitures déjà passées : deux traces balayées, du gravier au milieu et sur les bords | 0 : route intacte |
+
+Pendant la course, chaque roue balaie le gravier (6 % par passage, estimation), en repousse sur les côtés et creuse des ornières, surtout dans la boue et la neige.
+
+**Adhérence du moteur** (frottement, pneu conseillé par le jeu ; la gomme de la voiture ne compte presque pas) :
+
+| Sol | Pneu de route | Pneu terre | Pneu neige clouté |
+| --- | --- | --- | --- |
+| terre dure | 0,62 | 0,76 | 0,62 |
+| gravier épais | 0,46 | 0,56 | 0,50 |
+| boue | 0,34 | 0,52 | 0,46 |
+| neige tassée | 0,26 | 0,36 | 0,48 |
+| neige profonde | 0,22 | 0,31 | 0,40 |
+| glace | 0,08 | 0,10 | 0,30 |
+
+Sources : J. Y. Wong, *Theory of Ground Vehicles* ; essais ESV 98-S2-W-36 et SAE 1999-01-1287 pour le gravier ; Svendenius (Lund) et VTI pour la neige et les clous.
+**Estimations** : les pneus terre, la boue avec ces pneus, la neige profonde et les clous de rallye. Une roue bloquée ou en grand angle pousse le gravier devant elle et freine mieux : sur la terre, l'ABS allonge le freinage.
+
+**Dans le fichier de la voiture**, pour chaque roue : `loose mu factor` (pneus meilleurs ou moins bons que la normale sur sol meuble, 1 par défaut) et `studs factor` (clous, 1 : clous de rallye ; environ 0,5 : clous de route).
+
+## Moteur et transmission
+
+Réglages du fichier de la voiture. Sans eux, rien ne change.
+
+### Turbo (section `Engine`)
+
+**Règle : la courbe de couple d'une voiture est donnée à pleine pression.** Le turbo enlève du couple tant que la pression n'est pas là ; il n'en ajoute jamais au-dessus de la courbe.
+
+| Réglage | Sens | Sans lui |
+| --- | --- | --- |
+| `turbo pressure` | pression maximale, en bar **absolus** (air ambiant = 1). C'est lui qui met le turbo dans la physique | pas de turbo dans la physique |
+| `turbo` | `false` : coupé. `true` seul ne change que le son, comme avant | |
+| `turbo rpm`, en `rpm` | régime à partir duquel la pleine pression est possible | environ 2900 |
+| `turbo lag` | secondes pour avoir 90 % de la pression, pied au plancher, à `turbo rpm`. Plus long en dessous (comme le carré du régime), plus court au-dessus | 0,8 |
+| `turbo factor` | part du couple qui vient de la pression, 0 à 0,9 | 1 - 1 / pression : 0,60 à 2,5 bar |
+| `turbo restrictor` | bride d'admission, diamètre en mm **sans `unit`**. Demande aussi `capacity` (cylindrée en litres). Elle fait baisser la pression à haut régime ; la courbe de couple doit déjà en tenir compte | pas de bride |
+| `anti-lag` | part de la pression gardée pied levé, 0 à 1. Brûle de l'essence, chauffe l'échappement et claque | 0 |
+
+Exemple, WRC 1.6 de 2011 à 2016 : `turbo pressure` 2.5, `turbo restrictor` 33 (règlement FIA) ; `turbo rpm` 3500, `turbo lag` 0.5 et `anti-lag` 0.7 sont des estimations.
+Mesuré sur une copie de la Frelon, en 3e : 0,45 s à 3000 tr/min, 0,18 s à 4000 ; un gros turbo ancien (`turbo lag` 1.5, `turbo rpm` 4500) : 1,75 s et 0,9 s.
+La pédale reste progressive : le manque ne se sent que si on demande plus que ce que la pression permet.
+Source des temps : Honda R&D Technical Review 21-2, figure 3. Bride : débit sonique de l'air, moteur rempli à 95 % et air à 50 degrés (estimations).
+
+### Transmission (section `Drivetrain` et différentiels)
+
+- `SPOOL` dans `Central Differential` : vrai lien rigide entre l'avant et l'arrière. Avant le 2027-01-02, l'arrière était entraîné gratuitement et on ne pouvait pas le bloquer.
+- `handbrake clutch` = `yes` dans `Drivetrain` (quatre roues motrices) : le frein à main débraye l'arrière, tout le couple va à l'avant.
+- Un `type` de différentiel absent de la liste de la catégorie est remplacé sans message par celui de la catégorie : vérifier `contenu/cars/categories`.
+
+### Hybride (section `Hybrid`)
+
+Une voiture sans `motor power` n'a rien de tout ça. Les valeurs sont **sans `unit`**, sauf les deux vitesses.
+
+| Réglage | Sens | Sans lui |
+| --- | --- | --- |
+| `motor` | où pousse le moteur : `front`, `rear` ou `gearbox` (à l'entrée de la boîte) | `rear` |
+| `motor power` | kW tirés de la batterie, au plus | pas d'hybride |
+| `recovery power` | kW rendus à la batterie au freinage, au plus | `motor power` |
+| `motor torque` | N.m à l'axe du moteur, au plus | pleine puissance dès le quart du régime maximal |
+| `motor ratio` | tours du moteur pour un tour de roue (ou de l'entrée de boîte pour `gearbox`) | 8 (1 pour `gearbox`) |
+| `motor max speed`, `unit="rpm"` | régime maximal, au-dessus il ne pousse plus | 25 000 |
+| `motor efficiency`, `battery efficiency` | rendements | 0,95 et 0,97, estimations |
+| `min speed`, `unit="km/h"` | pas de poussée en dessous, sauf dans les stands | 0 |
+| `battery capacity` | kWh utilisables | 1,35 |
+| `start charge` | charge au départ, 0 à 1 | 0,8 |
+| `battery reserve` | part gardée pour les stands. En dessous, plus de poussée jusqu'à 5 % de plus | 0,10 |
+| `energy per lap` | MJ que le moteur peut utiliser par tour | 0 : pas de limite |
+| `total power` | kW, moteurs thermique et électrique ensemble. Le thermique laisse sa place à l'électrique | 0 : pas de limite |
+| `brake recovery` | `no` : pas de récupération au freinage | `yes` |
+| `lift recovery` | kW rendus pied levé, sans frein. Il ralentit la voiture | 0 |
+| `electric pits` | `no` : garde le moteur thermique dans les stands | `yes` |
+
+**Freinage** : la pédale donne toujours le même couple. Le moteur en fait une partie, les disques le reste, et ils chauffent moins. Mesuré : 200 à 0 km/h en 139,4 m avec ou sans récupération.
+
+**Stands** : le moteur thermique s'arrête dans la zone à vitesse limitée et redémarre à la sortie, ou si la batterie est vide.
+
+Valeurs des règlements :
+
+| | LMH, moteur à l'avant | LMDh |
+| --- | --- | --- |
+| `motor` | `front` | `gearbox` |
+| `motor power` | 200 (règlement FIA/ACO 2027, article 5.3.2) | 50 (système commun Bosch) |
+| `recovery power` | 200 | 200 |
+| `min speed` | fixée par la BoP, environ 190 km/h pour Ferrari et Toyota en 2026 | 0 |
+| `motor max speed` | 25 000 | estimation |
+| `total power` | 500, avec 480 à 520 selon la BoP (annexe 4b) | 500, même courbe (article 5.1.2) |
+| `battery capacity` | non trouvée : estimation | 1,35 (WAE) |
+
+Les deux règlements limitent aussi la puissance selon le régime : 246 kW sous 55 % du régime maximal. C'est à mettre dans la courbe de couple du moteur.
+Non simulé : les limites d'énergie par relais de la BoP, et les 20 kW au plus sous voiture de sécurité.
 
 ## Licences
 

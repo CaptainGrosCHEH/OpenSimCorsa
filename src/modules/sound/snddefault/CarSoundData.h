@@ -62,6 +62,7 @@ public:
 	QSoundChar engine;
 	QSoundChar drag_collision;
 	QSoundChar turbo;
+	QSoundChar electric;	///< motor of hybrid cars
 	QSoundChar axle;
 	QSoundChar engine_backfire;
 	QSoundChar curb;
