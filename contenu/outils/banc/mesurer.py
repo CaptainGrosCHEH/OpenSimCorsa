@@ -3,7 +3,7 @@
 
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
   mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
-            v (coup de volant a 150 km/h)
+            v (coup de volant a 150 km/h), r (volant lache en plein virage ; BANC_LAG=0.4 : volant lent, 0.15 par defaut)
             p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve), e (epingle, volant tenu a 171 degres sur 270 : glisse avant et arriere), u (bosses : charge des roues et secousses, avec SOL=terre)
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
 Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc. SOL=terre : la meme piste, en terre.
@@ -105,6 +105,11 @@ if 'e' in quoi:
 if 'v' in quoi:          # coup de volant et pied leve a grande vitesse
     for v, b in ((150, .12), (150, .2)):
         r = [q for q in essai('c', v, b) if q['phase'] == 2]; print('coup de volant a %d km/h (%.0f degres au volant), pied leve : lacet %.0f degres/s, derive %.0f degres au plus, %.0f a la fin' % (v, b * 270, max(abs(math.degrees(q['yaw'])) for q in r), max(abs(math.degrees(q['beta'])) for q in r), abs(math.degrees(r[-1]['beta']))))
+if 'r' in quoi:          # volant lache : il suit les roues avant avec un retard, BANC_LAG (estimation)
+    for v, b in ((80, .5), (120, .3)):
+        r = [q for q in essai('r', v, b) if q['phase'] == 2]; t0 = r[0]['t'] + 2; a = [q for q in r if q['t'] > t0]
+        print('volant lache en virage a %d km/h : derive %.0f degres avant, %.0f au plus apres, %.0f a la fin ; volant jusqu a %.0f degres%s' % (v, abs(math.degrees(a[0]['beta'])), max(abs(math.degrees(q['beta'])) for q in a), abs(math.degrees(a[-1]['beta'])), 270 * max(abs(q['steer']) for q in a),
+              ' ; TETE-A-QUEUE' if max(abs(q['beta']) for q in a) > .9 else ''))
 if 'u' in quoi:          # ecart type de la charge : plus il est petit, plus le pneu accroche ; secousses : ce que sent le pilote
     for v in (80, 140):
         t = essai('u', v); z = t[0]; r = [q for q in t if q['phase'] == 2]; r = [q for q in r if q['t'] - r[0]['t'] > 2]

@@ -1,7 +1,7 @@
 diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.cpp
---- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 14:00:23.376109205 +0100
-+++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 14:00:23.376866255 +0100
-@@ -286,10 +286,94 @@
+--- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 15:13:59.725735845 +0100
++++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 15:13:59.726485275 +0100
+@@ -286,10 +286,107 @@
      driver[index]->NewRace(index, car, s);
  }
  
@@ -59,6 +59,19 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +        turned += fabs(car->_yaw_rate) * (s->currentTime - before); before = s->currentTime;
 +        brk = t < 0.8 ? 0.5 : 0; gas = t < 1 ? 0 : 0.5; st = r * std::min(1., std::max(0., (t - 0.4) / 0.4));
 +        if (t > 6 || turned > 3.0 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
++    }
++    else if (phase == 2 && mode[0] == 'r')   // steady corner, then hands off: the front wheels go by themselves towards where the car is heading
++    {
++        static double w = 0; static double before = t0;
++        double t = s->currentTime - t0, dt = s->currentTime - before, r = atof(getenv("BANC_R")); before = s->currentTime;
++        gas = std::max(0., std::min(1., 0.25 + 0.15 * (V - v)));
++        if (t < 2) w = r * std::min(1., t / 0.5);
++        else
++        {
++            const double to = atan2(car->_speed_y + 1.08 * car->_yaw_rate, std::max(1.f, car->_speed_x)) / car->_steerLock;
++            w += (std::max(-1., std::min(1., to)) - w) * std::min(1., dt / (getenv("BANC_LAG") ? atof(getenv("BANC_LAG")) : 0.15));
++        }
++        st = w; if (t > 6 || v < 15 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
 +    }
 +    else if (phase == 2 && mode[0] == 'd')   // hand brake, straight on
 +    {
