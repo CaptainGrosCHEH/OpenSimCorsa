@@ -152,6 +152,7 @@ void pageControls()
         { "ABS au départ", "En course : touche A, ou un bouton du volant.", PREF, HM_ATT_ABS, 0, YesNo, 0, 0, 0 },
         { "Aide au freinage sans ABS", "Pour les voitures qui n'ont pas d'ABS, comme la Frelon WRC : relâche un peu les freins\nquand une roue se bloque. Non : comme en vrai. En course : touche A.", PREF, HM_ATT_BRAKE_HELP, 0, YesNo, 0, 0, 1 },
         { "Antipatinage (TCS) au départ", "En course : touche T, ou un bouton du volant.", PREF, HM_ATT_ASR, 0, YesNo, 0, 0, 0 },
+        { "Aide antipatinage sans TCS", "Pour les voitures qui n'ont pas d'antipatinage, comme la Frelon WRC.\nNon : comme en vrai. En course : touche T.", PREF, HM_ATT_TRACTION_HELP, 0, YesNo, 0, 0, 1 },
         { "Niveau du pilote", "La physique est la même à tous les niveaux.\nLe niveau change les dégâts subis et la sévérité des règles.",
           DRV, ROB_ATTR_LEVEL, 0, skills, 0, 0, 1 },
         { "Arrêts au stand prévus", "Sert à calculer l'essence au départ.", PREF, HM_ATT_NBPITS, 0, 0, 0, 10, 0, "%d" },

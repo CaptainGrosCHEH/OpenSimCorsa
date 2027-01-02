@@ -404,13 +404,31 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
 
     text(x + 112, y, 19, White, GFUI_ALIGN_HR, "t = %.2f s", s->currentTime);
     const bool noAbs = car->priv.aids & RM_AID_ABS_NONE;
-    const int shift = noAbs ? 48 : 0;
-    if (noAbs)
-        text(x + 126, y, 19, car->ctrl.brakeHelp ? Yellow : Grey, GFUI_ALIGN_HL, car->ctrl.brakeHelp ? "aide frein" : "pas d'ABS");
+    const bool noTcs = car->priv.aids & RM_AID_TCS_NONE;
+    float at = x + 126;
+    const auto aid = [&](const char *what, const float *color, float width)
+    {
+        text(at, y, 19, color, GFUI_ALIGN_HL, "%s", what);
+        at += width;
+    };
+
+    // Only what the car really has, or the helps that replace it
+    if (noAbs && noTcs && !car->ctrl.brakeHelp && car->ctrl.tcs <= 0)
+        aid("ni ABS ni TCS", Grey, 132);
     else
-        text(x + 126, y, 19, car->ctrl.absOff ? Red : Green, GFUI_ALIGN_HL, "ABS");
-    text(x + 172 + shift, y, 19, car->ctrl.tcs < 0 ? Red : Green, GFUI_ALIGN_HL, "TCS");
-    text(x + 218 + shift, y, 19, Yellow, GFUI_ALIGN_HL, "%s", Modes[mode >= 0 && mode < 4 ? mode : 0]);
+    {
+        if (!noAbs)
+            aid("ABS", car->ctrl.absOff ? Red : Green, 46);
+        else if (car->ctrl.brakeHelp)
+            aid("aide frein", Yellow, 94);
+        else if (!noTcs)
+            aid("pas d'ABS", Grey, 94);
+        if (!noTcs)
+            aid("TCS", car->ctrl.tcs < 0 ? Red : Green, 46);
+        else if (car->ctrl.tcs > 0)
+            aid("aide TCS", Yellow, 86);
+    }
+    text(at, y, 19, Yellow, GFUI_ALIGN_HL, "%s", Modes[mode >= 0 && mode < 4 ? mode : 0]);
     text(x + 390, y, 19, Grey, GFUI_ALIGN_HR, "%.0f i/s", fps);
 
     y -= 36;

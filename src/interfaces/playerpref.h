@@ -182,6 +182,7 @@
 #define HM_ATT_TRANS	"transmission"
 #define HM_ATT_ABS	"ABS on"
 #define HM_ATT_BRAKE_HELP	"brake help"	// for the cars without ABS
+#define HM_ATT_TRACTION_HELP	"traction help"	// for the cars without traction control
 #define HM_ATT_ASR	"ASR on"
 #define HM_ATT_NBPITS	"programmed pit stops"
 

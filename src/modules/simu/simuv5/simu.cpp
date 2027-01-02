@@ -106,7 +106,9 @@ updateInstruments(tCar *car)
         for (int i = 0; i < 4; i++)
             if (car->wheel[i].brake.pressure > 0.0f && car->wheel[i].brake.ABS < 0.97f)
                 aids |= RM_AID_ABS;
-    if (ctrl->tcs < 0)
+    if (ctrl->noTcs)
+        aids |= RM_AID_TCS_NONE;
+    if (ctrl->tcs < 0 && !ctrl->noTcs)
         aids |= RM_AID_TCS_OFF;
     else if (ctrl->tcs > 0 && car->tcsFactor < 0.97f && ctrl->accelCmd > 0.05f)
         aids |= RM_AID_TCS;

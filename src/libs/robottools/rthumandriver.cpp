@@ -112,6 +112,8 @@ typedef struct HumanContext
     bool		paramAbs;
     bool		absInCar;           // the physics engine simulates the ABS of the car
     bool		brakeHelp;          // for the cars without ABS
+    bool		noTcs;              // the car says that it has no traction control
+    bool		tractionHelp;       // for these cars
     bool		relButNeutral;
     bool		seqShftAllowNeutral;
     bool		seqShftAllowReverse;
@@ -606,6 +608,9 @@ void HumanDriver::init_track(int index,
             GfParmGetNum(carHandle, BrakeSect[w], PRM_ABSINSIMU, (char*)NULL, 0.0f)) > 0.0f;
     HCtx[idx]->absInCar = absOnWheels && !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_ABSINSIMU,
         GfParmGetStr(carHandle, SECT_FEATURES, PRM_ABSINSIMU, VAL_NO)), VAL_YES);
+    // The traction control works with any car. Those that say nothing keep it.
+    HCtx[idx]->noTcs = !strcmp(GfParmGetStr(*carParmHandle, SECT_FEATURES, PRM_TCLINSIMU,
+        GfParmGetStr(carHandle, SECT_FEATURES, PRM_TCLINSIMU, "")), VAL_NO);
     HCtx[idx]->brakeRep = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKREP, (char*)NULL, 0.5);
     HCtx[idx]->brakeCorr = GfParmGetNum(*carParmHandle, (char*) SECT_BRKSYST, PRM_BRKCOR_FR, (char*)NULL, 0.0f);
     HCtx[idx]->useESP = HCtx[idx]->brakeCorr != 0;
@@ -1254,14 +1259,23 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
             || (cmd[CMD_ASR].type == GFCTRL_TYPE_JOY_ATOB && cmd[CMD_ASR].deadZone == 1)
             || keyTcs)
     {
-        HCtx[idx]->paramAsr = !HCtx[idx]->paramAsr;
-        GfuiNotice(HCtx[idx]->paramAsr ? "Antipatinage (TCS) : en marche" : "Antipatinage (TCS) : coup\xC3\xA9");
         snprintf(sstring, sizeof(sstring), "%s/%s/%d", HM_SECT_PREF, HM_LIST_DRV, index);
-        GfParmSetStr(PrefHdle, sstring, HM_ATT_ASR, Yn[!HCtx[idx]->paramAsr].c_str());
+        if (!HCtx[idx]->noTcs)
+        {
+            HCtx[idx]->paramAsr = !HCtx[idx]->paramAsr;
+            GfuiNotice(HCtx[idx]->paramAsr ? "Antipatinage (TCS) : en marche" : "Antipatinage (TCS) : coup\xC3\xA9");
+            GfParmSetStr(PrefHdle, sstring, HM_ATT_ASR, Yn[!HCtx[idx]->paramAsr].c_str());
+        }
+        else
+        {
+            HCtx[idx]->tractionHelp = !HCtx[idx]->tractionHelp;
+            GfuiNotice(HCtx[idx]->tractionHelp ? "Pas de TCS. Aide antipatinage : en marche" : "Pas de TCS. Aide antipatinage : coup\xC3\xA9""e");
+            GfParmSetStr(PrefHdle, sstring, HM_ATT_TRACTION_HELP, Yn[!HCtx[idx]->tractionHelp].c_str());
+        }
         GfParmWriteFile(NULL, PrefHdle, "Human");
     }
 
-    sprintf(car->_msgCmd[0], "%s %s", ((HCtx[idx]->absInCar ? HCtx[idx]->paramAbs : HCtx[idx]->brakeHelp) ? "ABS" : ""), (HCtx[idx]->paramAsr ? "TCS" : ""));
+    sprintf(car->_msgCmd[0], "%s %s", ((HCtx[idx]->absInCar ? HCtx[idx]->paramAbs : HCtx[idx]->brakeHelp) ? "ABS" : ""), ((HCtx[idx]->noTcs ? HCtx[idx]->tractionHelp : HCtx[idx]->paramAsr) ? "TCS" : ""));
     memcpy(car->_msgColorCmd, color, sizeof(car->_msgColorCmd));
 
     if ((cmd[CMD_SPDLIM].type == GFCTRL_TYPE_JOY_BUT && joyInfo->edgeup[cmd[CMD_SPDLIM].val])
@@ -1940,7 +1954,8 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     }
 
     // Done by the physics engine, wheel by wheel
-    car->ctrl.tcs = HCtx[idx]->paramAsr ? 1 : -1;
+    car->ctrl.noTcs = HCtx[idx]->noTcs;
+    car->ctrl.tcs = (HCtx[idx]->noTcs ? HCtx[idx]->tractionHelp : HCtx[idx]->paramAsr) ? 1 : -1;
 
     if (speedLimiter)
     {
@@ -2672,6 +2687,7 @@ void HumanDriver::human_prefs(const int robot_index, int player_index)
     //ABS on/off
     prm = GfParmGetStr(PrefHdle, sstring, HM_ATT_ABS, Yn[HCtx[idx]->paramAbs].c_str());
     HCtx[idx]->paramAbs = (prm == Yn[0]);
+    HCtx[idx]->tractionHelp = Yn[0] == GfParmGetStr(PrefHdle, sstring, HM_ATT_TRACTION_HELP, Yn[1].c_str());
     HCtx[idx]->brakeHelp = Yn[0] == GfParmGetStr(PrefHdle, sstring, HM_ATT_BRAKE_HELP, Yn[1].c_str());
 
     //ASR on/off
