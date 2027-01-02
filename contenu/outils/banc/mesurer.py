@@ -3,7 +3,7 @@
 
 Usage : contenu/outils/banc/mesurer.py voiture [mesures] [Section:attribut=valeur ...]
   mesures : a (acceleration, vitesse maximale, appui), f (freinage), l (virage : G et derive), s (frein en virage), h (frein a main tire une seconde a l'entree d'un virage). Par defaut : afls
-            p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve)
+            p (pedale dosee de 30 a 100 % : quelles roues se bloquent), d (frein a main en ligne droite), c (appel-contre-appel, pied leve), u (bosses : charge des roues et secousses, avec SOL=terre)
   ex. : mesurer.py sc-boxer-rs fl "Brake System:max pressure=20000"   essaie un reglage sans toucher au depot
 Le fichier de la voiture est relu dans contenu/ (ou habillage/data, ou speed-dreams-data) a chaque fois. BANC=dossier si ce n'est pas /tmp/banc. SOL=terre : la meme piste, en terre.
 """
@@ -64,7 +64,7 @@ if 'l' in quoi:
         t = essai('l', v, .08); z = t[0]; r = [q for q in t if q['phase'] == 2]
         if len(r) < 26: print('virage a %d km/h : vitesse non atteinte' % v); continue
         m, k = max((abs(statistics.mean(q['gy'] for q in r[i:i + 25])), i + 12) for i in range(len(r) - 25)); q = r[k]
-        print('virage a %.0f km/h : %.2f g, derive %.1f degres, %s' % (q['v'], m, abs(math.degrees(q['beta'])), appui(q, z)))
+        print('virage a %.0f km/h : %.2f g, derive %.1f degres, roulis %.1f degres, %s' % (q['v'], m, abs(math.degrees(q['beta'])), statistics.mean(abs(math.degrees(w['roll'])) for w in r[k - 12:k + 13]), appui(q, z)))
 if 's' in quoi:
     for v, b in ((105, .14), (150, .09), (200, .06)):
         o = []
@@ -91,3 +91,9 @@ if 'c' in quoi:
     for v, b in ((70, .5), (90, .35)):
         r = [q for q in essai('c', v, b) if q['phase'] == 2]; t0 = r[0]['t']; a = [q for q in r if 1 < q['t'] - t0 < 1.7]
         print('appel-contre-appel a %d km/h, pied leve : lacet %.0f degres/s, derive %.0f degres a la remise des gaz, %.0f au plus' % (v, max(abs(math.degrees(q['yaw'])) for q in a), abs(math.degrees(a[-1]['beta'])), max(abs(math.degrees(q['beta'])) for q in r)))
+if 'u' in quoi:          # ecart type de la charge : plus il est petit, plus le pneu accroche ; secousses : ce que sent le pilote
+    for v in (80, 140):
+        t = essai('u', v); z = t[0]; r = [q for q in t if q['phase'] == 2]; r = [q for q in r if q['t'] - r[0]['t'] > 2]
+        e = lambda n: 100 * statistics.pstdev(q[n] for q in r) / z[n]
+        print('bosses a %d km/h : charge variable de %.0f %% devant, %.0f %% derriere ; roue en l air %.1f %% du temps ; secousses de caisse %.2f g ; debattement %.0f mm devant, %.0f mm derriere'
+              % (v, e('fz0'), e('fz2'), 100 * statistics.mean(min(q['fz%d' % i] for i in range(4)) <= 0 for q in r), statistics.pstdev(q['gz'] for q in r), *(1000 * (max(q[n] for q in r) - min(q[n] for q in r)) for n in ('sx0', 'sx2'))))

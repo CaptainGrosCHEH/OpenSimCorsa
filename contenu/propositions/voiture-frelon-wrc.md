@@ -13,16 +13,17 @@
 - ~~Robots~~ : six à Jarama, sec et pluie, tous à l'arrivée (2027-01-01)
 - ~~Turbo (2,5 bar, bride de 33 mm, anti-lag), manomètre, lien rigide avant-arrière, frein à main qui débraye l'arrière~~ (2027-01-02)
 - ~~Version terre (`wrc-frelon-terre`, catégorie `WRC-Terre`)~~ : roues de 15 pouces, suspension haute et souple, peinture poussiéreuse ; 0 à 100 en 4,9 s, 100 à 0 en 53 m, 0,61 g sur terre ; cinq robots sur cinq finissent à Lannes - Champigny, deux frottent le décor (2027-01-02)
-- ~~Ni ABS, ni antipatinage, ni ESP (FIA, article 262)~~ : dans la voiture ; le jeu les donne encore au joueur, voir `DEMANDES.md` (2027-01-02)
+- ~~Ni ABS, ni antipatinage, ni ESP (FIA, article 262)~~ : dans la voiture ; le moteur ne les donne plus (2027-01-02)
 - ~~Freins terre~~ : blocage à 80 % de pédale ; l'avant et l'arrière ensemble, à cause du lien rigide (2027-01-02)
 - ~~Frein à main~~ : bloque l'arrière sur route et sur terre, les deux versions (2027-01-02)
-- ~~Transfert de masse terre~~ : centre de gravité, ressorts et inertie revus avec des sources ; suspension provisoire (2027-01-02)
+- ~~Transfert de masse terre~~ : ressorts et inertie revus avec des sources (2027-01-02)
 - ~~Différentiel arrière au lever de pied~~ : 0,6 n'empêche pas de pivoter, gardé (2027-01-02)
+- ~~Centre de gravité~~ : 0,42 m du sol sur terre, 0,37 m sur asphalte ; il était 11 et 18 cm trop haut (2027-01-02)
+- ~~Suspension terre refaite avec l'écrasement du pneu~~ : détente plus douce, compression rapide plus ferme (2027-01-02)
+- ~~Frein à main revérifié avec la commande progressive~~ : à fond, l'arrière bloque sur route et sur terre (2027-01-02)
 
 ## Reste à faire
 
-- Suspension terre définitive : après l'écrasement vertical du pneu (moteur)
-- Frein à main : à revérifier avec la commande progressive (moteur)
 
 - Rampe de phares amovible : demande au moteur un objet qu'on montre ou cache
 - Vérifier sous Windows 11 64 bits et au volant T300RS

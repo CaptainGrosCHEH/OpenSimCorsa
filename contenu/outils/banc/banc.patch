@@ -1,7 +1,7 @@
 diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.cpp
---- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 12:30:04.814931344 +0100
-+++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 12:30:04.815651094 +0100
-@@ -286,10 +286,82 @@
+--- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 13:41:53.735442413 +0100
++++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 13:41:53.736205613 +0100
+@@ -286,10 +286,86 @@
      driver[index]->NewRace(index, car, s);
  }
  
@@ -16,7 +16,7 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +    const char *mode = getenv("BANC");
 +    const float v = car->_speed_x * 3.6f;
 +    static const float V = getenv("BANC_V") ? atof(getenv("BANC_V")) : 100;
-+    if (!f) { f = fopen(getenv("BANC_F"), "w"); fprintf(f, "t,phase,v,rpm,gear,gx,gy,yaw,beta,steer,x,fz0,fz1,fz2,fz3,mu0,mu2,a0,a2,s0,s2,T0,T2,brk0,d\n"); }
++    if (!f) { f = fopen(getenv("BANC_F"), "w"); fprintf(f, "t,phase,v,rpm,gear,gx,gy,yaw,beta,steer,x,fz0,fz1,fz2,fz3,mu0,mu2,a0,a2,s0,s2,T0,T2,brk0,d,gz,roll,sx0,sx2\n"); }
 +    if (y0 > 1e8) y0 = car->_trkPos.toMiddle;
 +    d += (s->currentTime - last) * car->_speed_x; last = s->currentTime;
 +    car->ctrl.tcs = getenv("BANC_TCS") ? atoi(getenv("BANC_TCS")) : 1; car->ctrl.absOff = 0; car->ctrl.singleWheelBrakeMode = 0;
@@ -48,6 +48,10 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +        if (t > 1.5 && getenv("BANC_B")) brk = atof(getenv("BANC_B"));
 +        if (t > 5.5 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
 +    }
++    else if (phase == 2 && mode[0] == 'u')   // steady speed on the bumps
++    {
++        gas = std::max(0., std::min(1., 0.25 + 0.15 * (V - v))); if (s->currentTime - t0 > 15) exit(0);
++    }
 +    else if (phase == 2 && mode[0] == 'd')   // hand brake, straight on
 +    {
 +        double t = s->currentTime - t0;
@@ -73,7 +77,7 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +    fprintf(f, ",%.3f,%.3f", car->_tyreEffMu(0), car->_tyreEffMu(2));
 +    for (int i = 0; i < 4; i += 2) { double vx = car->_wheelSpinVel(i) * car->_wheelRadius(i); fprintf(f, ",%.4f", car->_wheelSlipSide(i) / std::max(1.f, car->_speed_x)); (void)vx; }
 +    for (int i = 0; i < 4; i += 2) fprintf(f, ",%.4f", car->_wheelSlipAccel(i) / std::max(1.f, car->_speed_x));
-+    fprintf(f, ",%.0f,%.0f,%.0f,%.2f\n", car->_tyreT_mid(0) - 273.15, car->_tyreT_mid(2) - 273.15, car->_brakeTemp(0) * 1000, d);
++    fprintf(f, ",%.0f,%.0f,%.0f,%.2f,%.3f,%.4f,%.4f,%.4f\n", car->_tyreT_mid(0) - 273.15, car->_tyreT_mid(2) - 273.15, car->_brakeTemp(0) * 1000, d, car->_DynGC.acc.z / 9.81, car->_roll, car->priv.wheel[0].relPos.z, car->priv.wheel[2].relPos.z);
 +}
 +
  // Drive during race.

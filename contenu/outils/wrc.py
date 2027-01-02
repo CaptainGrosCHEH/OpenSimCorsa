@@ -23,7 +23,7 @@ MU = 1.20, 1.38; APPUI = 0.20, 0.35     # total, part avant
 
 c = Car(open(BASE, encoding='utf-8').read().replace('\r\n', '\n').replace('sc-cavallo-360', ID).replace('name="Cavallo 360"', 'name="%s"' % NOM))
 c.text = section(c.text, 'data points', points(COUPLE), '\t\t')
-for k, v in (('category', CAT), ('body length', 3.948), ('overall length', 3.948), ('body width', 1.82), ('overall width', 1.82), ('body height', 1.36), ('mass', MASSE), ('GC height', 0.37),
+for k, v in (('category', CAT), ('body length', 3.948), ('overall length', 3.948), ('body width', 1.82), ('overall width', 1.82), ('body height', 1.36), ('mass', MASSE), ('GC height', 0.26),
              ('front-rear weight repartition', AVANT), ('mass repartition coefficient', 0.85), ('fuel tank', 75)): c.set('Car', k, v)
 c._attr('Car', 'initial fuel', lambda l: '\t\t<attnum name="initial fuel" unit="l" min="1.0" max="75.0" val="25.0"/>')
 for k, v in (('Cx', 0.42), ('front area', 2.15), ('front Clift', APPUI[0] * APPUI[1]), ('rear Clift', APPUI[0] * (1 - APPUI[1]))): c.set('Aerodynamics', k, v)
@@ -109,13 +109,15 @@ write(c, 'contenu/cars/models/%s/%s.xml' % (ID, ID))
 # PUBLIE : jantes 7x15, disques de 300 mm, amortisseurs a quatre reglages (dossier de presse 2010) ; roue complete 650 mm au plus (FIA 255A).
 # 270 mm de debattement et 300 mm de disque au plus sur terre : annexe J, article 262 (Rally1, 2024), paragraphes 700 et 803, repris comme repere.
 # Ressorts : 37 a 57 N/mm sur une R5 de pointe, le plus souple pour la terre (myfocusrs.blogspot.com, 2018). Centre de gravite : 0,40 m mesure sur une WRC (Croft-White, 2006).
-# ESTIME : centre de gravite a 0,42 m (caisse plus haute de 70 mm que sur asphalte), ressort arriere, barres, amortisseurs (environ 0,45 de l'amortissement critique en
-# compression, 0,8 en detente), hauteur, pont, pneus. SUSPENSION PROVISOIRE : a refaire quand le moteur aura l'ecrasement du pneu.
+# `GC height` se compte depuis le bas de caisse : le jeu ajoute `ride height`. 0,24 + 0,18 = 0,42 m du sol ; asphalte 0,26 + 0,11 = 0,37 m.
+# ESTIME : centre de gravite a 0,42 m (caisse plus haute que sur asphalte), ressort arriere, barres, hauteur, pont, pneus, amortisseurs.
+# Amortisseurs, avec le pneu qui s'ecrase (banc, essai u, et speciale Lannes - Champigny) : detente plus douce qu'avant, la charge des roues varie moins ;
+# compression rapide plus ferme, pour encaisser une chute de 0,6 m sans talonner (calcul d'un quart de voiture). Ressorts de 30 a 45 N/mm et barres : presque sans effet.
 # Differentiel arriere au lever de pied : de 0,2 a 0,8, l'appel-contre-appel ne change que de 1 a 2 degres (banc, essai c) ; 0,6 garde.
 IDT = ID + '-terre'; PONT_TERRE = 4.3
 c.text = c.text.replace(ID, IDT).replace('name="%s"' % NOM, 'name="%s Terre"' % NOM)
 c.set('Car', 'category', CAT + '-Terre')      # a part : sinon le jeu mele les deux versions parmi les adversaires
-c.set('Car', 'GC height', 0.42); c.set('Central Differential', 'ratio', PONT_TERRE)
+c.set('Car', 'GC height', 0.24); c.set('Central Differential', 'ratio', PONT_TERRE)
 # Banc, terre, 80 km/h : blocage a 80 % de pedale (cible 75-85 % : estimation). Lien rigide : l'avant et l'arriere bloquent a 0,1 s pres de 68 a 80 % devant.
 # 70 % (maximum permis par le fichier) : l'arriere part un peu moins en freinant dans un virage qu'avec 68 %. Frein a main : 13000, comme sur asphalte (7000 ne bloquait pas sur route)
 c.set('Brake System', 'max pressure', 11500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 13000)
@@ -128,7 +130,7 @@ for w in WHEELS:
     c.set(s, 'loose mu factor', 0.96 if av else 1.04)
     c.range(s, 'ride height', 120, 220); c.set(s, 'ride height', 180); c.range(w + ' Suspension', 'spring', 15, 80)
     s = w + ' Suspension'
-    for k, v in (('spring', 37 if av else 33), ('suspension course', 0.27), ('slow bump', 3.2 if av else 2.8), ('slow rebound', 5.8 if av else 5.1), ('fast bump', 2.3 if av else 2.0), ('fast rebound', 3.5 if av else 3.1)): c.set(s, k, v)
+    for k, v in (('spring', 37 if av else 33), ('suspension course', 0.27), ('slow bump', 3.2 if av else 2.8), ('slow rebound', 4.3 if av else 3.8), ('fast bump', 3.3 if av else 2.9), ('fast rebound', 2.7 if av else 2.4)): c.set(s, k, v)
     c.set(w + ' Brake', 'disk diameter', 300)
 c.text = c.text.replace('val="roue-fr"', 'val="roue-te"')
 os.makedirs('contenu/variantes/' + IDT, exist_ok=True); write(c, 'contenu/variantes/%s/%s.xml' % (IDT, IDT))

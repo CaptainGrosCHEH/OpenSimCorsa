@@ -26,9 +26,10 @@ Version terre : variante "wrc-frelon-terre" (contenu/variantes/), categorie WRC-
   Publie : jantes 7x15, disques de 300 mm, amortisseurs a quatre reglages (dossier de presse) ; roue de 650 mm au plus (FIA).
   Debattement 270 mm et disques de 300 mm : maximum de la FIA sur terre (annexe J, article 262, Rally1 2024, pris comme repere).
   Ressorts 37 et 33 N/mm : 37 a 57 sur une R5 de pointe, le plus souple pour la terre (myfocusrs.blogspot.com, 2018) ; l'arriere est estime.
-  Centre de gravite 0,42 m : 0,40 m sur une WRC (Croft-White, these, Cranfield, 2006, annexe C) ; plus haut ici car la caisse l'est : estimation.
+  Centre de gravite a 0,42 m du sol (0,37 sur asphalte) : 0,40 m sur une WRC (Croft-White, these, Cranfield, 2006, annexe C) ; estimation pour chaque version.
+    Dans le fichier, GC height se compte depuis le bas de caisse : 0,24 + 0,18 et 0,26 + 0,11.
   Estime aussi : hauteur de caisse 180 mm (110 sur asphalte), amortisseurs, barres, pont plus court, pneus de 185 mm.
-  Suspension provisoire : a refaire quand le moteur aura l'ecrasement vertical du pneu.
+  Amortisseurs refaits le 2027-01-02 avec le pneu qui s'ecrase : regles au banc sur les bosses, et pour encaisser une chute de 0,6 m (calcul).
   Sur la terre, la version asphalte garde des pneus de route : il n'y a pas de pneu terre pour ses jantes de 18 pouces.
 
 Aides, freins, inertie (les deux versions) :

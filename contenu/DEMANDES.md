@@ -225,3 +225,12 @@ Demande : si la voiture dit `no`, ne pas donner l'aide et ne pas l'afficher. Une
 À décider avec Sébastien : garder ou non un moyen de forcer l'aide pour un débutant.
 
 **À nous dire quand c'est fait** : la commande progressive du frein à main, et l'écrasement vertical du pneu. La suspension de la Frelon terre est provisoire jusque-là.
+
+## 2027-01-02, 14 h : Frelon, centre de gravité et suspension refaits, merci
+
+Vérifié dans votre code : `GC height` s'ajoute bien à `ride height`. L'erreur venait de la voiture, rien à changer dans le moteur.
+
+- **Centre de gravité** : 0,42 m du sol sur terre (`GC height` 0,24), 0,37 m sur asphalte (0,26). Roulis à 83 km/h : 1,6 au lieu de 2,3 degrés sur terre, 2,2 au lieu de 2,7 sur asphalte.
+- **Suspension terre** : détente plus douce, compression rapide plus ferme. Ressorts et barres gardés : de 30 à 45 N/mm, presque aucun effet.
+- **Frein à main** à 13000 : bloque l'arrière en 0,1 à 0,25 s, levier à fond, sur terre et sur route.
+- **Aides, frein à main progressif, `shadow`** : merci, plus rien à demander. Il reste la rampe de phares amovible, moins pressée.

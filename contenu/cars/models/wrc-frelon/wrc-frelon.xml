@@ -535,7 +535,7 @@
 		<attnum name="overall length" unit="m" val="3.948"/>
 		<attnum name="overall width" unit="m" val="1.82"/>
 		<attnum name="mass" unit="kg" val="1360"/>
-		<attnum name="GC height" unit="m" val="0.37"/>
+		<attnum name="GC height" unit="m" val="0.26"/>
 		<!-- weight bias -->
 		<attnum name="front-rear weight repartition" val="0.56"/>
 		<attnum name="front right-left weight repartition" val="0.5"/>
