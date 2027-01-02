@@ -1,7 +1,7 @@
 diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.cpp
---- a/src/drivers/shadow/src/Shadow.cpp	2027-01-01 23:29:06.330223497 +0100
-+++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-01 23:29:06.333982627 +0100
-@@ -286,10 +286,71 @@
+--- a/src/drivers/shadow/src/Shadow.cpp	2027-01-02 12:30:04.814931344 +0100
++++ b/src/drivers/shadow/src/Shadow.cpp	2027-01-02 12:30:04.815651094 +0100
+@@ -286,10 +286,82 @@
      driver[index]->NewRace(index, car, s);
  }
  
@@ -48,7 +48,18 @@ diff -u -r a/src/drivers/shadow/src/Shadow.cpp b/src/drivers/shadow/src/Shadow.c
 +        if (t > 1.5 && getenv("BANC_B")) brk = atof(getenv("BANC_B"));
 +        if (t > 5.5 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
 +    }
-+    else if (phase == 2) { brk = 1; if (v < 1) { fclose(f); exit(0); } }
++    else if (phase == 2 && mode[0] == 'd')   // hand brake, straight on
++    {
++        double t = s->currentTime - t0;
++        tirer = t > 0.5; if (t > 2.5 || v < 15) exit(0);
++    }
++    else if (phase == 2 && mode[0] == 'c')   // Scandinavian flick: turn the wrong way, lift off, then into the corner
++    {
++        double t = s->currentTime - t0, r = atof(getenv("BANC_R"));
++        gas = t < 0.5 ? 0.4 : t < 1.6 ? 0 : 0.5; st = t < 0.5 ? -r * t / 0.5 : t < 0.7 ? -r : t < 1.0 ? -r + 2 * r * (t - 0.7) / 0.3 : r;
++        if (t > 3 || fabs(car->_trkPos.toMiddle) > 43) exit(0);
++    }
++    else if (phase == 2) { brk = getenv("BANC_B") ? atof(getenv("BANC_B")) : 1; if (v < 1) { fclose(f); exit(0); } }
 +    if (car->_gear <= 0 && phase) car->ctrl.gear = 1; else car->ctrl.gear = car->_gear;
 +    float rpm = car->_enginerpm * 9.549f;
 +    if (phase == 1 && v > 60 && rpm > car->_enginerpmRedLine * 9.43f && car->_gear + 1 < car->_gearNb) car->ctrl.gear = car->_gear + 1;

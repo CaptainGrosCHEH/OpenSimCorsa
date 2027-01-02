@@ -60,8 +60,13 @@ def pont(n, typ, couple, biais, roue_libre, ratio, rendement):
 # Le rapport de pont est lu au centre en 4 roues motrices.
 c.text = section(c.text, 'Front Differential', pont('Front', '1.5 WAY LSD', 300, 0.55, 0.10, 1.0, 0.98) + '\n\n' + pont('Central', 'SPOOL', 300, 0.5, 0.5, PONT, 0.98))
 c.text = section(c.text, 'Rear Differential', pont('Rear', '1.5 WAY LSD', 300, 0.65, 0.80, 1.0, 0.98))
+# Aucune aide : annexe J, article 262 (Rally1, 2024), paragraphe 20 : ABS, antipatinage, ESP et boite automatisee interdits ; 255A (2012) de meme pour l'ABS et l'antipatinage
+for k in ('enable abs', 'enable tcl', 'enable esp'): c.text, n = re.subn(r'(<attstr name="%s" in="yes,no" val=")yes' % k, r'\1no', c.text); assert n == 1, k
+# Inertie. Mesure : WRC de 2006, 2700 kg.m2 en lacet, centre de gravite a 0,40 m de haut et 1,10 m de l'essieu avant (M. Croft-White, these, Cranfield 2006, tableau C.1).
+# Estime : ramene a cette voiture, plus courte, en proportion de masse x distances aux deux essieux : 2250. Tangage : 0,92 fois le lacet.
+c.add('Car', '<attnum name="yaw rotational inertia" unit="kg.m2" val="2250"/>'); c.add('Car', '<attnum name="pitch rotational inertia" unit="kg.m2" val="2070"/>')
 c.set('Steer', 'steer lock', 30); c.set('Steer', 'steering wheel rotation', 540)
-c.set('Brake System', 'max pressure', 13500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 9000)
+c.set('Brake System', 'max pressure', 13500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 13000)      # bloque l'arriere sur route en 0,16 s a 60 km/h (9000 ne suffit pas) ; estimation, reglee au banc
 c.set('Front Axle', 'xpos', 1.083); c.set('Rear Axle', 'xpos', -1.378)
 c.set('Front Anti-Roll Bar', 'spring', 30); c.set('Rear Anti-Roll Bar', 'spring', 8)
 for w in WHEELS:
@@ -102,12 +107,18 @@ write(c, 'contenu/cars/models/%s/%s.xml' % (ID, ID))
 
 # ---- version terre : une variante (contenu/variantes/) qui reprend le modele de la version asphalte ; ne change que ce qui suit
 # PUBLIE : jantes 7x15, disques de 300 mm, amortisseurs a quatre reglages (dossier de presse 2010) ; roue complete 650 mm au plus (FIA 255A).
-# ESTIME : tout le reste. Debattement : 210 a 220 mm sur d'anciennes WRC, davantage ensuite ; ressorts : 26 N/mm sur une S2000 d'usine (forum specialstage.com, peu sur).
+# 270 mm de debattement et 300 mm de disque au plus sur terre : annexe J, article 262 (Rally1, 2024), paragraphes 700 et 803, repris comme repere.
+# Ressorts : 37 a 57 N/mm sur une R5 de pointe, le plus souple pour la terre (myfocusrs.blogspot.com, 2018). Centre de gravite : 0,40 m mesure sur une WRC (Croft-White, 2006).
+# ESTIME : centre de gravite a 0,42 m (caisse plus haute de 70 mm que sur asphalte), ressort arriere, barres, amortisseurs (environ 0,45 de l'amortissement critique en
+# compression, 0,8 en detente), hauteur, pont, pneus. SUSPENSION PROVISOIRE : a refaire quand le moteur aura l'ecrasement du pneu.
+# Differentiel arriere au lever de pied : de 0,2 a 0,8, l'appel-contre-appel ne change que de 1 a 2 degres (banc, essai c) ; 0,6 garde.
 IDT = ID + '-terre'; PONT_TERRE = 4.3
 c.text = c.text.replace(ID, IDT).replace('name="%s"' % NOM, 'name="%s Terre"' % NOM)
 c.set('Car', 'category', CAT + '-Terre')      # a part : sinon le jeu mele les deux versions parmi les adversaires
-c.set('Car', 'GC height', 0.44); c.set('Central Differential', 'ratio', PONT_TERRE)
-c.set('Brake System', 'max pressure', 9000); c.set('Brake System', 'front-rear brake repartition', 0.62); c.set('Brake System', 'emergency brake pressure', 7000)
+c.set('Car', 'GC height', 0.42); c.set('Central Differential', 'ratio', PONT_TERRE)
+# Banc, terre, 80 km/h : blocage a 80 % de pedale (cible 75-85 % : estimation). Lien rigide : l'avant et l'arriere bloquent a 0,1 s pres de 68 a 80 % devant.
+# 70 % (maximum permis par le fichier) : l'arriere part un peu moins en freinant dans un virage qu'avec 68 %. Frein a main : 13000, comme sur asphalte (7000 ne bloquait pas sur route)
+c.set('Brake System', 'max pressure', 11500); c.set('Brake System', 'front-rear brake repartition', 0.70); c.set('Brake System', 'emergency brake pressure', 13000)
 c.set('Front Differential', 'coast max slip bias', 0.15); c.set('Rear Differential', 'coast max slip bias', 0.60)
 c.set('Front Anti-Roll Bar', 'spring', 12); c.set('Rear Anti-Roll Bar', 'spring', 6)
 for w in WHEELS:
@@ -117,7 +128,7 @@ for w in WHEELS:
     c.set(s, 'loose mu factor', 0.96 if av else 1.04)
     c.range(s, 'ride height', 120, 220); c.set(s, 'ride height', 180); c.range(w + ' Suspension', 'spring', 15, 80)
     s = w + ' Suspension'
-    for k, v in (('spring', 30 if av else 26), ('suspension course', 0.27), ('slow bump', 2.9 if av else 2.5), ('slow rebound', 5.2 if av else 4.6), ('fast bump', 2.1 if av else 1.8), ('fast rebound', 3.2 if av else 2.8)): c.set(s, k, v)
+    for k, v in (('spring', 37 if av else 33), ('suspension course', 0.27), ('slow bump', 3.2 if av else 2.8), ('slow rebound', 5.8 if av else 5.1), ('fast bump', 2.3 if av else 2.0), ('fast rebound', 3.5 if av else 3.1)): c.set(s, k, v)
     c.set(w + ' Brake', 'disk diameter', 300)
 c.text = c.text.replace('val="roue-fr"', 'val="roue-te"')
 os.makedirs('contenu/variantes/' + IDT, exist_ok=True); write(c, 'contenu/variantes/%s/%s.xml' % (IDT, IDT))
