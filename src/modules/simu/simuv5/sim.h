@@ -78,6 +78,7 @@ extern void SimSteerReConfig(tCar *car);
 extern void SimSteerUpdate(tCar *car);
 
 extern void SimBrakeConfig(void *hdle, const char *section, tBrake *brake);
+extern bool SimBrakeHasAbs(const tCar *car, const tBrake *brake);
 extern void SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake);
 extern void SimBrakeSystemConfig(tCar *car);
 extern void SimBrakeSystemReConfig(tCar *car);

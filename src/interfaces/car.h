@@ -660,7 +660,7 @@ typedef struct
     int	wingControlMode;        /**< 0: No wing control; 1 fixed wing angles; 2 variable wing angles */
     int	singleWheelBrakeMode;   /**< 0: No single wheel brake; 1 single wheel brake mode */
     int	absOff;                 /**< 1: the driver switched the ABS of the car off (see FEAT_ABSINSIMU) */
-    int	brakeHelp;              /**< help of the player for a car without ABS. 0: off, 1: on, 2: it releases the brakes */
+    int	brakeHelp;              /**< 1: the player wants an ABS in a car that has none */
     int	noTcs;                  /**< 1: the car has no traction control, tcs > 0 is then a help that the player asked for */
     int	tcs;                    /**< traction control of the player: 1 on, -1 off, 0 for the robots, that have their own */
     int	shiftMode;              /**< for display. 0: unknown, 1: automatic, 2: automatic but the paddles were used, 3: by the driver */

@@ -433,9 +433,9 @@ static void drawPanel(const tSituation *s, const tCarElt *car, float W)
         if (!noAbs)
             aid("ABS", car->ctrl.absOff ? Red : Green, 46);
         else if (car->ctrl.brakeHelp)
-            aid("aide frein", Yellow, 94);
+            aid("aide ABS", Yellow, 86);
         else if (!noTcs)
-            aid("pas d'ABS", Grey, 94);
+            aid("ni ABS", Grey, 66);
         if (!noTcs)
             aid("TCS", car->ctrl.tcs < 0 ? Red : Green, 46);
         else if (car->ctrl.tcs > 0)

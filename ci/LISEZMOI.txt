@@ -130,7 +130,9 @@ Un message confirme a l'ecran. Un bouton du volant peut aussi etre choisi dans l
 launcher, page Pilotage, "Autres boutons".
 La Frelon WRC n'a ni ABS ni antipatinage, comme les vraies (interdits par la FIA) :
 ses roues se bloquent et patinent. Les touches A et T y mettent une aide ;
-les deux sont coupees au depart (launcher, page Pilotage).
+les deux sont coupees au depart (launcher, page Pilotage). "ABS d'aide" relache
+chaque roue juste avant qu'elle se bloque : tu peux tourner en freinant a fond, mais
+tu t'arretes un peu plus loin sur la terre. Le frein a main bloque toujours l'arriere.
 Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 1re, point mort (N), marche arriere (R). Palette de droite dans l'autre sens.
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.

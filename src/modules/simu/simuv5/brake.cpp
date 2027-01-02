@@ -58,6 +58,13 @@ SimBrakeConfig(void *hdle, const char *section, tBrake *brake)
     brake->felt = -1.0f;
 }
 
+// The ABS of the car, or the one that the player asked for in a car without any
+bool
+SimBrakeHasAbs(const tCar *car, const tBrake *brake)
+{
+    return (car->features & FEAT_ABSINSIMU && brake->EnableABS) || car->ctrl->brakeHelp;
+}
+
 void
 SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
 {
@@ -74,11 +81,8 @@ SimBrakeUpdate(tCar *car, tWheel *wheel, tBrake *brake)
         brake->Tq *= MAX(0.45f, 1.0f - 1.3f * (temp - 0.65f));
 
     // Option ABS ...
-    if (car->features & FEAT_ABSINSIMU)
-    {
-        if (brake->EnableABS && !brake->byHand)
-            brake->Tq *= brake->ABS;
-    }
+    if (SimBrakeHasAbs(car, brake) && !brake->byHand)
+        brake->Tq *= brake->ABS;
     // ... Option ABS
 
     // Option TCL ...
@@ -236,8 +240,11 @@ SimBrakeSystemUpdate(tCar *car)
     {
         tBrake *brake = &(car->wheel[i].brake);
 
-        brake->byHand = hand > 0.0f && hand >= brake->pressure;
-        if (brake->byHand)
+        const bool harder = hand > 0.0f && hand >= brake->pressure;
+
+        // As soon as the lever is pulled, the help never releases the rear wheels: the player wants them locked
+        brake->byHand = harder || (car->ctrl->brakeHelp && hand > 0.02f * brkSyst->ebrake_pressure);
+        if (harder)
             brake->pressure = hand;
     }
 

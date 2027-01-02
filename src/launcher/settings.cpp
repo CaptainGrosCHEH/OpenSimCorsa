@@ -193,7 +193,7 @@ void pageControls()
         { "Boîte de vitesses", 0, PREF, HM_ATT_TRANS, 0, gears, 0, 0, 0 },
         { "Marche arrière automatique", "En boîte automatique seulement.", PREF, HM_ATT_AUTOREVERSE, 0, YesNo, 0, 0, 0 },
         { "ABS au départ", "En course : touche A, ou un bouton du volant.", PREF, HM_ATT_ABS, 0, YesNo, 0, 0, 0 },
-        { "Aide au freinage sans ABS", "Pour les voitures qui n'ont pas d'ABS, comme la Frelon WRC : relâche un peu les freins\nquand une roue se bloque. Non : comme en vrai. En course : touche A.", PREF, HM_ATT_BRAKE_HELP, 0, YesNo, 0, 0, 1 },
+        { "ABS d'aide (voitures sans ABS)", "ABS d'aide pour les voitures sans ABS, comme la Frelon WRC : chaque roue est relâchée juste\navant de se bloquer. Interdit en vrai sur une WRC. En course : touche A, ou le bouton ABS du volant.", PREF, HM_ATT_BRAKE_HELP, 0, YesNo, 0, 0, 1 },
         { "Antipatinage (TCS) au départ", "En course : touche T, ou un bouton du volant.", PREF, HM_ATT_ASR, 0, YesNo, 0, 0, 0 },
         { "Aide antipatinage sans TCS", "Pour les voitures qui n'ont pas d'antipatinage, comme la Frelon WRC.\nNon : comme en vrai. En course : touche T.", PREF, HM_ATT_TRACTION_HELP, 0, YesNo, 0, 0, 1 },
         { "Niveau du pilote", "La physique est la même à tous les niveaux.\nLe niveau change les dégâts subis et la sévérité des règles.",

@@ -1248,7 +1248,7 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
         else
         {
             HCtx[idx]->brakeHelp = !HCtx[idx]->brakeHelp;
-            GfuiNotice(HCtx[idx]->brakeHelp ? "Pas d'ABS. Aide au freinage : en marche" : "Pas d'ABS. Aide au freinage : coup\xC3\xA9""e");
+            GfuiNotice(HCtx[idx]->brakeHelp ? "ABS d'aide : en marche (interdit en vrai)" : "ABS d'aide : coup\xC3\xA9");
             GfParmSetStr(PrefHdle, sstring, HM_ATT_BRAKE_HELP, Yn[!HCtx[idx]->brakeHelp].c_str());
         }
         GfParmWriteFile(NULL, PrefHdle, "Human");
@@ -1904,51 +1904,8 @@ static void common_drive(const int index, tCarElt* car, tSituation *s)
     // Much finer than what can be done here, once per frame
     car->ctrl.absOff = !HCtx[idx]->paramAbs;
 
+    // An ABS for a car that has none, only if the player asks for it
     car->ctrl.brakeHelp = !HCtx[idx]->absInCar && HCtx[idx]->brakeHelp;
-
-    if (car->ctrl.brakeHelp)
-    {
-        if (fabs(car->_speed_x) > 10.0 && car->_brakeCmd > 0.0)
-        {
-            tdble brake1 = car->_brakeCmd, brake2 = car->_brakeCmd, brake3 = car->_brakeCmd;
-            //tdble rearskid = MAX(0.0, MAX(car->_skid[2], car->_skid[3]) - MAX(car->_skid[0], car->_skid[1]));
-            int i;
-
-            // reduce brake if car sliding sideways
-            tdble skidAng = atan2(car->_speed_Y, car->_speed_X) - car->_yaw;
-            NORM_PI_PI(skidAng);
-
-            if (car->_speed_x > 5 && fabs(skidAng) > 0.2)
-                brake1 = MIN(car->_brakeCmd, 0.10 + 0.70 * cos(skidAng));
-
-#if 0
-            // reduce brake if car steering sharply
-            if (fabs(car->_steerCmd) > 0.1)
-            {
-                tdble decel = ((fabs(car->_steerCmd)-0.1) * (1.0 + fabs(car->_steerCmd)) * 0.2);
-                brake2 = MIN(car->_brakeCmd, MAX(0.35, 1.0 - decel));
-            }
-#endif
-
-            const tdble abs_slip = 1.0;
-            const tdble abs_range = 9.0;
-
-            // reduce brake if wheels are slipping
-            tdble slip = 0;
-            for (i = 0; i < 4; i++)
-            {
-                slip = MAX(slip, car->_speed_x - (car->_wheelSpinVel(i) * car->_wheelRadius(i)));
-            }
-
-            if (slip > abs_slip)
-                brake3 = MAX(MIN(0.35, car->_brakeCmd), car->_brakeCmd - MIN(car->_brakeCmd*0.8, (slip - abs_slip) / abs_range));
-
-            const tdble helped = MIN(brake1, MIN(brake2, brake3));
-            if (helped < 0.97f * car->_brakeCmd)
-                car->ctrl.brakeHelp = 2;
-            car->_brakeCmd = helped;
-        }
-    }
 
     // Done by the physics engine, wheel by wheel
     car->ctrl.noTcs = HCtx[idx]->noTcs;

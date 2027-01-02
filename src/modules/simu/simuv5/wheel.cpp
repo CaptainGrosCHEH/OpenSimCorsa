@@ -788,7 +788,7 @@ static void SimWheelUpdateAbs(tCar *car, int index, tdble sx, tdble sy, tdble v)
     static const tdble MinSpeed = 1.5f;      // m/s, wheels may lock below
     tBrake *brake = &(car->wheel[index].brake);
 
-    if (car->ctrl->absOff || brake->pressure <= 0.0f || v < MinSpeed)
+    if ((car->ctrl->absOff && !car->ctrl->brakeHelp) || brake->pressure <= 0.0f || v < MinSpeed)
     {
         brake->ABS = 1.0f;
         return;
@@ -804,7 +804,11 @@ static void SimWheelUpdateAbs(tCar *car, int index, tdble sx, tdble sy, tdble v)
     else
         brake->ABS += MIN(1.0f, -2.0f * excess) * SimDeltaTime / ApplyTime;
 
-    brake->ABS = MAX(0.05f, MIN(1.0f, brake->ABS));
+    // At walking pace the wheels of an axle rock against each other, and the slip no longer tells anything: the help, which
+    // came with no tuning for the car, lets go little by little between 16 and 5 km/h.
+    const tdble least = car->ctrl->brakeHelp ? MAX(0.05f, MIN(1.0f, (4.5f - v) / (4.5f - MinSpeed))) : 0.05f;
+
+    brake->ABS = MAX(least, MIN(1.0f, brake->ABS));
 }
 
 void SimWheelUpdateForce(tCar *car, int index)
@@ -1147,7 +1151,7 @@ void SimWheelUpdateForce(tCar *car, int index)
     // ... Option TCL
 
     // Option ABS ...
-    if (car->features & FEAT_ABSINSIMU && wheel->brake.EnableABS)
+    if (SimBrakeHasAbs(car, &wheel->brake))
         SimWheelUpdateAbs(car, index, sx, sy, v);
     // ... Option ABS
 }
