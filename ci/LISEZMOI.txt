@@ -133,7 +133,7 @@ Marche arriere aux palettes : arrete-toi, puis palette de gauche (descendre) :
 En roulant a plus de 20 km/h, la palette ne descend pas en dessous de la 1re.
 En boite automatique, les palettes prennent la main quelques secondes.
 Telemetrie (touche I) : les voitures a turbo montrent leur pression, en bar, et
-les hybrides leur batterie. Aucune voiture fournie n'en a encore.
+les hybrides leur batterie. La Frelon WRC a un turbo ; aucune n'est encore hybride.
 
 TELEMETRIE
 I : affiche ou cache la telemetrie en course (pedales, volant, retour de force,
